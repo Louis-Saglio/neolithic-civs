@@ -81,7 +81,7 @@ Civilisations are more specialised than in 0 A.D., where they differ too little.
   | China | millet in the north, rice in the south; pigs, dogs |
   | Africa | cattle herding before farming, later sorghum |
   | Americas (several centres) | maize, beans, squash; no draught animal |
-  | New Guinea → Pacific | taro, banana; seafaring |
+  | New Guinea → Pacific | taro, banana, yam; seafaring (in New Zealand, the sweet potato, kūmara) |
 
 ## Mechanics that change
 
@@ -110,23 +110,41 @@ and designed, to learn early what the mod can and cannot do.
 
 ## Initial selection
 
-| Culture | Origin | Window (approx.) |
+| Culture | Origin | Window |
 |---|---|---|
-| Çatal Höyük | Fertile Crescent → Europe | 7100–6000 BC |
-| Linear Pottery (LBK) | Fertile Crescent → Europe | 5500–4900 BC |
-| Cardial | Fertile Crescent → Europe | 5800–5000 BC |
-| Cucuteni–Trypillia | Fertile Crescent → Europe | 4800–3000 BC |
-| Neolithic Orkney | Fertile Crescent → Europe | 3300–2400 BC |
-| Yamnaya | steppe, herding borrowed from farmers | 3300–2600 BC |
-| Yangshao | China | 5000–3000 BC |
-| Hemudu | China | 5000–4500 BC |
-| Mississippian (Cahokia) | Americas | AD 1050–1350 |
-| Ancestral Puebloans (Chaco) | Americas | AD 850–1150 |
-| Māori | New Guinea → Pacific | AD 1300–1800 |
-| Saharan pastoralists | Africa | 5000–2500 BC |
+| [Çatal Höyük](research/catalhoyuk.md) | Fertile Crescent → Europe | 7100–5950 BC |
+| [Linear Pottery (LBK)](research/linear-pottery.md) | Fertile Crescent → Europe | 5500–4900 BC |
+| [Cardial](research/cardial.md) | Fertile Crescent → Europe | 5600–5000 BC |
+| [Cucuteni–Trypillia](research/cucuteni-trypillia.md) | Fertile Crescent → Europe | 4000–3600 BC (mega-site phase) |
+| [Neolithic Orkney](research/orkney.md) | Fertile Crescent → Europe | 3300–2500 BC |
+| [Yamnaya](research/yamnaya.md) | steppe, herding borrowed from farmers | 3300–2600 BC |
+| [Yangshao](research/yangshao.md) | China | 4800–3500 BC |
+| [Hemudu](research/hemudu.md) | China | 5000–4500 BC |
+| [Mississippian (Cahokia)](research/mississippian.md) | Americas | AD 1050–1350 |
+| [Ancestral Puebloans (Chaco)](research/ancestral-puebloan.md) | Americas | AD 850–1150 |
+| [Māori](research/maori.md) | New Guinea → Pacific | AD 1500–1769 |
+| [Saharan pastoralists](research/saharan-pastoralists.md) | Africa | 5200–2500 BC |
 
-The windows are first estimates; each dossier sets its own, and a culture that
-fails the criteria on research leaves the list.
+Each window is the one its dossier adopts, with the reasons there. A culture
+that fails the criteria on research leaves the list.
+
+## Open questions
+
+Raised by the dossiers, to settle before the cultures concerned are designed:
+
+- **Hemudu and the production economy.** Rice was still being domesticated
+  (about 39 % domesticated-type spikelet bases at Tianluoshan), and part of the
+  literature reads Hemudu as a nut-gathering wetland economy rather than a
+  farming one.
+- **Cahokia and the state.** Most authors describe a complex chiefdom; a
+  minority argue for a state, and its 1050–1200 core is the most state-like
+  part of the window.
+- **Yamnaya and arsenical copper.** Smelted copper with arsenic, sometimes
+  called arsenical bronze; no tin bronze is reported. Whether it counts as
+  "copper" for the criterion.
+- **Māori and herding.** The only domestic animal was the dog: the
+  civilisation has no livestock role, and horticulture is limited to the
+  North Island and the north of the South Island.
 
 ## Proposals under discussion
 
