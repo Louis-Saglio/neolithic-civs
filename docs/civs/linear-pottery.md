@@ -1,0 +1,480 @@
+# Linear Pottery (LBK)
+
+Design of the Linear Pottery civilisation, built from the research dossier
+[../research/linear-pottery.md](../research/linear-pottery.md) (cited as §n).
+Window: the culture's span 5500–4900 BC, with the dossier's recommended focus
+c. 5300–5000 BC (Flomborn to Younger LBK) as the civilisation at its height.
+Region: the best-documented core (Rhineland, Saxony-Anhalt, Bohemia, the
+Slovak–Hungarian west); where east and west differ, the design says which it
+follows.
+
+Numbers are relative to the named vanilla 0 A.D. 0.28 parent template unless a
+cost is given in full. Every parent named below exists in
+`binaries/data/mods/public/simulation/templates/`. Engine names (`metal`,
+`Barracks`, `phase_town`) are given where they help translate the design into
+templates.
+
+## 1. Identity
+
+The longhouse farmers. A Linear Pottery player builds a village of great timber
+longhouses that grow section by section, keeps cattle from the first minute and
+milks them, and clears the forest with the hafted stone adze, which is also the
+weapon of every man. The economy is broad and sturdy: wood comes fast, food comes
+from emmer fields and from cattle penned in yards and byres, and the best flint
+comes from far away, by mining camps beyond the border or by exchange. The army is
+narrow: adze-men and bowmen, with no spear line, no skirmisher and no tower. It
+wins by numbers, by hitting buildings hard and by training soldiers from every
+finished longhouse, not by unit variety. In the last phase the village closes
+itself inside ditches and palisades, and its champions are raiders.
+
+- **Strengths**: wood and construction (adze carpentry, cheap timber buildings),
+  steady food from cattle from Phase 1, distributed training (every full longhouse
+  is a small barracks), adze-men strong against buildings, fast spread with
+  daughter hamlets.
+- **Weaknesses**: timber buildings with less health than stone ones, no
+  defence tower, only two citizen-soldier types, no fast unit except a scouting
+  dog, archers dependent on flint, almost no water presence.
+
+## 2. Phases
+
+| Phase | Name | Content | Basis |
+|---|---|---|---|
+| 1 (`phase_village`) | **Pioneer hamlet** | A few longhouses by a stream on loess, cattle and fields, palisade. The earliest LBK (c. 5500–5300 BC): small houses of one or two sections, sheep, goats and cattle from the start. | §1, §3.1, §3.2, §5.2 |
+| 2 (`phase_town`) | **Settlement chamber** | A cluster of farms and daughter hamlets in one valley; full three-section longhouses, timber-lined wells, flint mining camps, exchange of flint, adze rock and shell; cemetery. Flomborn to middle LBK (c. 5300–5150 BC). Requires 5 Village structures, cost 500 food, 500 wood (vanilla). | §3.1, §3.4, §5.3, §9.1 |
+| 3 (`phase_city`) | **Agglomeration** | The large village of the Younger LBK (Vráble, 313 houses in three neighbourhoods; Langweiler 8), deep wells, double ditch and palisade enclosures, Great longhouse, raids; the Herxheim ritual enclosure as wonder. c. 5150–4950 BC. Requires 3 Town structures; cost 750 wood, 500 flint, 200 stone instead of vanilla 750 stone, 750 flint (timber society, stone used only for querns and adzes). | §3.1, §3.5, §7, §9.2, §10 |
+
+The phase effects of vanilla (structure arrows ×1.2, capture regeneration,
+civic centre territory ×1.25) are kept.
+
+## 3. Start
+
+| Entity | Count | Note |
+|---|---|---|
+| Founders' longhouse (civic centre) | 1 | |
+| Woman | 4 | vanilla start |
+| Adze-man | 2 | replaces the 2 melee infantry |
+| Bowman | 2 | replaces the 2 ranged infantry |
+| Herd dog | 1 | replaces the starting cavalry: scouting and hunting the first animals |
+| Cows | 2 (*hypothesis*) | if the map places starting livestock by civ, two cows instead of chickens (chickens do not belong to the LBK, §5.2); otherwise the map's default |
+
+## 4. Buildings
+
+| Building | Role (vanilla parent) | Phase | Trains / researches | What sets it apart | Basis |
+|---|---|---|---|---|---|
+| **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Herd dog; phase techs, household techs | A very long timber house with a yard. Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health −10 % (timber); pop bonus 20 as vanilla. | §3.2 |
+| **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. The settlement chamber of up to forty sites in one valley. | §3.1, §1 |
+| **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | stage 3: Woman (after *Extended households*), Adze-man, Bowman | See below: grows by sections; the full house is also a food dropsite and a trainer. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
+| **Storage pits** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming and gathering techs | A cluster of sealed beehive pits under a small shelter. As parent. | §3.3, §5.3 |
+| **Carpentry yard** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | wood, stone and flint techs | Timber stacks, split planks, adze work. As parent. | §3.4, §6.4 |
+| **Flint-mining camp** | Stone and flint dropsite (`template_structure_economic_storehouse`) | 2 | — | Accepts only stone and flint. Can be built in own **or neutral** territory (as the vanilla outpost), so that a distant flint source can be worked; cost 150 wood; loses health slowly in neutral territory unless one unit is garrisoned (territory decay); health −40 %. | §5.3 |
+| **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. As parent. | §5.1 |
+| **Cattle pen** | Livestock (`template_structure_resource_corral`) | 1 | Cow, Sheep, Goat, Pig; herding techs | Cows trainable from Phase 1 (vanilla: Phase 3); garrisoned animals give the reduced LBK trickle (section 7). | §5.2 |
+| **Toolmaker's yard** | Craft (`template_structure_military_forge`) | 2 | weapon and armour techs | Knapping floor and adze grinding stones; cost 150 wood, 50 stone (vanilla 200 wood). | §6.1, §6.4 |
+| **Cemetery** | Worship (`template_structure_civic_temple`) | 2 | Elder healer; rite techs | A flat-grave cemetery with a small timber shelter; heals garrisoned units as the vanilla temple. Cost 200 wood, 100 stone (vanilla 300 stone); health −30 %. | §9.1 |
+| **Exchange place** | Exchange (`template_structure_economic_market`) | 2 | Exchange carrier; exchange techs | Barter and trade as vanilla; open ground with racks, no stalls. | §5.3, §9.4 |
+| **Timber-lined well** | Unique economic (`template_structure_economic_farmstead` stripped of its dropsite) | 2 | upgrade to *Deep box well* | Non-stackable aura: Emmer fields within 30 m +10 % grain rate. Minimum 60 m between wells. Cost 150 wood, 50 stone. | §3.4, §5.1 |
+| **Palisade** | Defence (`template_structure_defensive_palisade`) | 1 | — | As parent. | §3.5 |
+| **Ditch and palisade** (long, medium, short) | Defence (`template_structure_defensive_wall_long`, `_medium`, `_short`) | 2 | ditch techs | An interrupted V-ditch with an inner palisade. Stone cost replaced by the same amount of wood plus half of it in food (the labour of digging); health −30 % vs vanilla walls; the wall-tower joints are **Corner posts** (`template_structure_defensive_wall_tower`) with no arrows and no garrison, health −50 %. | §3.5 |
+| **Screened gate** | Gate (`template_structure_defensive_wall_gate`) | 2 | — | Baffled or screened entrance. Garrison 5 infantry, 1 default arrow + 1 per garrisoned Bowman (the only arrow-shooting defence besides the civic centres and the Great longhouse). | §3.5 |
+| **Great longhouse** | Elite (`template_structure_military_fortress`) | 3 | Veteran adze-bearer, Disc-mace bearer, Raider bowman, heroes; raid techs | A longhouse of 45 m or more. Cost 700 wood, 150 stone, 150 flint (vanilla 300 wood, 600 stone); health −20 %. | §3.2 (largest houses), *hypothesis* (function) |
+| **River landing** | Water (`template_structure_military_dock`) | 2 | Dugout canoe | Only fishing and a small transport; no warship. | *hypothesis* (§8) |
+| **Ritual enclosure** | Wonder (`template_structure_wonder`) | 3 | — | Section 9. | §9.2, §7.2 |
+
+**The Longhouse grows by sections** (engine `Upgrade` component; each stage
+is a template):
+
+| Stage | Name | Phase | Cost | Population | Function | Basis |
+|---|---|---|---|---|---|---|
+| 1 | Longhouse, living section | 1 | 75 wood, build time as `template_structure_civic_house` | 5 | housing | §3.2 (smaller buildings with one module [39]) |
+| 2 | + byre section | 1 | +60 wood, 25 s | 7 | garrisons 2 animals, which give the Cattle pen trickle (a small corral) | §3.2 (north-west section read as winter stall) |
+| 3 | + grain loft | 2 | +75 wood, 30 s | 10 | food dropsite; trains Adze-man and Bowman (and Woman after *Extended households*), one at a time (`BatchTimeModifier` 1.0, no batch discount) | §3.2 (south-east section read as raised grain loft), §3.3 |
+
+A full longhouse costs 210 wood for 10 population, against 150 for the vanilla
+big house: the extra 60 wood pays for the dropsite and the training queue. The
+three-part reading is the usual one, but a phosphate study found no functional
+difference between sections (§3.2); this is noted in section 13.
+
+## 5. Units
+
+Rates and stats are relative to the parent; "as parent" means unchanged.
+
+| Unit | Role (vanilla parent) | Weapon | Phase | Trained at | What sets it apart | Basis |
+|---|---|---|---|---|---|---|
+| **Woman** | Support worker (`template_unit_support_female_citizen`) | none | 1 | Founders' longhouse, Daughter hamlet, full Longhouse (tech) | Grain rate +10 % (saddle querns); otherwise as parent. Hide and linen clothing techs. | §4.4, §5.1, §6.4 |
+| **Herd dog** | Scout (`template_unit_dog`) | bite | 1 | Founders' longhouse | Fills cavalry's scouting role. Cost 40 food (parent 100); attack −60 %, health −30 %, vision +20 %, speed as parent; pop 1; cannot capture. | §5.2 (dogs domestic); herding/scouting use *hypothesis* |
+| **Adze-man** | Melee citizen-soldier (`template_unit_infantry_melee_axeman`) | hafted shoe-last adze | 1 | Founders' longhouse, Daughter hamlet, full Longhouse | Cost 50 food, 40 wood, 10 stone (parent: 10 flint; the adze blade is ground rock, not flint). +2 crush damage (heavy stone head, good against buildings); wood rate +15 %; meat rate +10 % (butchery tools in men's graves). | §6.1, §7.1, §4.4, §5.3 |
+| **Bowman** | Ranged citizen-soldier (`template_unit_infantry_ranged_archer`) | self bow, flint or bone arrowheads | 1 | Founders' longhouse, Daughter hamlet, full Longhouse | Cost 50 food, 40 wood, 10 flint (parent 50 food, 50 wood). As parent otherwise; arrowhead techs choose west or east. | §7.1 |
+| **Elder** | Healer (`template_unit_support_healer`) | none | 2 | Cemetery | An older man or woman. Heal rate −10 %, cost 100 food, 20 stone (parent 30 flint); aura: soldiers within 15 m need −10 % experience to promote (status came with age). | §4.4, §12; healing *hypothesis* |
+| **Exchange carrier** | Trader (`template_unit_support_trader`) | none | 2 | Exchange place | On foot, a pack on the back, no animal. Walk speed −10 %, cost 100 food, 40 flint (parent 80 flint). | §5.3, §8 |
+| **Dugout canoe** | Fishing and small transport (`template_unit_ship_fishing`) | none | 2 | River landing | Fishing as parent; garrison 5 for crossing; health −30 %. | *hypothesis* (§8) |
+| **Veteran adze-bearer** | Champion melee (`template_unit_champion_infantry_axeman`) | heavy U-section shoe-last adze | 3 | Great longhouse | Cost: parent's flint cost moved to stone and flint half each. +3 crush; walk speed −5 %. The older men buried with heavy adzes. | §4.4, §6.1, §7.1 |
+| **Disc-mace bearer** | Champion melee (`template_unit_champion_infantry_maceman`) | drilled disc-shaped stone mace | 3 (after *Drilled stone*) | Great longhouse | Crush damage +20 %, capture attack +25 %; limited to 10 at a time. | §6.1 (Schwanfeld *Scheibenkeule*); use as status weapon *hypothesis* |
+| **Raider bowman** | Champion ranged (`template_unit_champion_infantry_archer`) | bow, elongated triangular points | 3 | Great longhouse | Walk speed +10 %, health −10 %; the western raiding bowmen of the late phase. | §7.1, §7.3 |
+| **Master carpenter** | Hero (`template_unit_hero_infantry_axeman`) | adze | 2 | Great longhouse or Founders' longhouse | Section 8. | §3.4, §6.4 |
+| **Arm-ring bearer of Vedrovice** | Hero (`template_unit_hero_infantry_axeman`) | light flat adze | 2 | as above | Section 8. | §4.3, §5.3 |
+| **Raid leader** | Hero (`template_unit_hero_infantry_archer`) | bow | 3 | Great longhouse | Section 8. | §7 |
+| **Cow** | Livestock (`gaia/fauna_cattle_cow_trainable`) | — | 1 (vanilla 3) | Cattle pen | Cost 150 food as parent; LBK trickle when garrisoned (section 7). | §5.2 |
+| **Sheep** | Livestock (`gaia/fauna_sheep_trainable`) | — | 1 | Cattle pen | As parent. | §5.2 |
+| **Goat** | Livestock (`gaia/fauna_goat_trainable`) | — | 1 | Cattle pen | As parent. | §5.2 |
+| **Pig** | Livestock (`gaia/fauna_pig_trainable`) | — | 1 | Cattle pen | As parent. | §5.2 |
+
+Count: 13 trainable units and heroes plus 4 livestock.
+
+No spearman: spears are not attested (§7.1), and with no cavalry in the mod the
+spearman's anti-cavalry role is gone. No slinger: the sling is not attested and
+the Herxheim clay pellets are debated (§7.1, §11).
+
+## 6. Technologies
+
+Costs in food (F), wood (W), stone (S), flint (Fl). Basis in the last column.
+Vanilla analogues are named so that templates can be copied.
+
+### Founders' longhouse
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 1 | **Settlement chamber** (phase 2) | 1 | 500 F, 500 W | Phase 2; vanilla phase effects. | §3.1 |
+| 2 | **Agglomeration** (phase 3) | 2 | 750 W, 500 Fl, 200 S | Phase 3; vanilla phase effects. | §3.1, §10 |
+| 3 | **Extended households** | 1 | 200 F, 100 W | Full Longhouses train Women (analogue `unlock_females_house`). | §3.2 (extended families [16]) |
+| 4 | **Wives from other villages** | 2 | 200 F | Women train 20 % faster. | §4.1 (virilocal pattern) |
+| 5 | **Status by age** | 2 | 300 F, 100 Fl | Citizen-soldiers need −25 % experience to promote. | §4.4 |
+| 6 | **Spindle and loom weights** | 3 | 300 F, 100 W | Women +1 hack and +1 pierce resistance (woven linen and bast). | §4.2, §6.3 (whorls; loom weights at Herxheim) |
+
+### Longhouse
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 7 | **Wattle and daub** | 1 | 150 W | Longhouses and Founders' longhouse +20 % health. | §3.2 (clay pits for daub) |
+| 8 | **Trench-bedded walls** | 2 | 200 W, 50 S | Longhouses +25 % capture points. | §3.2 (continuous bedding trenches in later houses) |
+| 9 | **Bowmen at the door** | 2 | 200 W, 100 Fl | Full Longhouses take 3 garrisoned infantry and shoot 1 arrow per garrisoned Bowman (`BuildingAI`, no default arrow). | *hypothesis* (compensates the missing tower) |
+| 10 | **Sealed storage jars** | 2 | 150 W, 50 S | Longhouses and Storage pits lose 50 % less loot when destroyed. | §3.2 (vessel sunk in floor at Bylany), §6.2 |
+
+(The byre and grain-loft upgrades are listed in section 4 and not counted here.)
+
+### Storage pits
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 11 | **Flint sickle blades** | 1 | 200 W, 50 Fl | Grain rate ×1.2 (replaces vanilla `gather_farming_plows`). | §5.1 |
+| 12 | **Saddle querns** | 2 | 200 W, 200 S | Grain rate ×1.2 (stone resource). | §5.1, §6.1 |
+| 13 | **Manured plots** | 3 | 400 W, 200 F | Grain rate ×1.2. | §5.1 (manured crops at Vaihingen, long-lived plots) |
+| 14 | **Lentils and peas** | 2 | 200 F | Emmer field cost −20 %. | §5.1 |
+| 15 | **Wild apples and berries** | 1 | 100 W | Fruit rate ×1.5 (analogue `gather_wicker_baskets`). | §5.1 |
+| 16 | **Beehive pits** | 2 | 150 W, 50 S | Storage pits +50 % health; Women +5 food capacity. | §3.3 (sealed pits, one per house at Vráble) |
+
+### Cattle pen
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 17 | **Mixed herds** | 1 | 100 F | Livestock train −25 % time (analogue `gather_animals_stockbreeding`). | §5.2 |
+| 18 | **Dairying** | 2 | 200 F, 100 W | Garrisoned Cows +1 food per trickle (1 → 2). | §5.2 (milk fats in pots), §6.2 |
+| 19 | **Mature herds** | 3 | 300 F, 100 W | Garrisoned Cows +1 food per trickle (2 → 3, the vanilla value); Cow food amount +20 %. | §5.2 (adult, mostly female herds for milk and meat) |
+| 20 | **Neighbourhood herds** | 3 | 300 F | Sheep and Pig cost −20 %. | §5.2 (Vráble neighbourhoods specialised in sheep, pigs, cattle) |
+| 21 | **Hide scraping** | 1 | 100 F | Women health ×1.5 (hide garments; analogue `health_females_01`). | §4.2, §4.4, §6.4 |
+
+### Carpentry yard
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 22 | **Bark bags and cord** | 1 | 150 F, 150 W | Workers +5 capacity for every resource (analogue `gather_capacity_basket`). | §3.4 (Altscherbitz bark bags, cords) |
+| 23 | **Hafted adzes** | 1 | 200 W, 50 S | Wood rate ×1.25. | §6.1 |
+| 24 | **Wedges and mauls** | 2 | 300 W, 100 S | Wood rate ×1.25. | §3.4 |
+| 25 | **Split planks** | 3 | 500 W, 150 S | Structures −10 % wood cost. | §3.4, §6.4 |
+| 26 | **Tusk-tenon joinery** | 3 | 400 W, 200 Fl | Structures +15 % health. | §3.4, §6.4 |
+| 27 | **Residual-loam pits** | 1 | 200 F, 100 W | Flint rate ×1.25. | §5.3 (Rijckholt-type flint from loams) |
+| 28 | **Producer settlements** | 2 | 400 F, 150 W | Flint rate ×1.25; Flint-mining camp −25 % cost. | §5.3 |
+| 29 | **Adze-rock quarries** | 1 | 200 F, 100 W | Stone rate ×1.25. | §5.3 (amphibolite, Jistebsko) |
+| 30 | **Blanks at the source** | 3 | 400 F, 200 W | Stone rate ×1.25. | §5.3, §6.4 (adze blanks at Wange) |
+
+### Toolmaker's yard
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 31 | **Shoe-last adzes** | 2 | 200 F, 100 S | Melee infantry hack damage +15 %. | §6.1 |
+| 32 | **Heavy adze heads** | 3 | 400 F, 200 S | Melee infantry hack and crush damage +15 %. | §4.4 (100–400 g U-section adzes), §6.1 |
+| 33a | **Elongated points** (pair with 33b) | 2 | 200 F, 150 Fl | Archers pierce damage +15 %. | §7.1 (western triangular, retouched points) |
+| 33b | **Bone points** (pair with 33a) | 2 | 200 F, 100 W | Archers flint cost −10 (to 0), Bowman wood cost +10. | §7.1 (bone arrowpoints at Schwetzingen; eastern trapezes) |
+| 34 | **Retouched armatures** | 3 | 400 F, 250 Fl | Archers pierce damage +15 %. | §6.1, §7.1 |
+| 35 | **Hide wraps** | 2 | 200 F, 50 W | Soldiers +1 hack resistance. | §4.2, §6.4; protective use *hypothesis* |
+| 36 | **Thick hide wraps** | 3 | 400 F, 100 W | Soldiers +1 hack and +1 pierce resistance. | as 35, *hypothesis* |
+| 37 | **Specialist knappers** | 2 | 300 F, 100 W | Flint costs of units −10 %. | §6.4 (debated specialisation; Hesbaye) |
+| 38 | **Drilled stone** | 3 | 300 S, 200 Fl | Unlocks the Disc-mace bearer. | §6.1 (Schwanfeld disc mace head) |
+
+### Cemetery
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 39 | **Burial among the houses** | 2 | 300 F, 100 W | Structures except walls heal garrisoned units +1 hp/s (analogue `garrison_heal`). | §9.1 (settlement burials beside houses) |
+| 40 | **Red ochre** | 2 | 200 F, 50 S | Elders heal rate +20 %. | §4.3, §9.1 (ochre in graves); healing *hypothesis* |
+| 41 | **Broken figurines** | 2 | 200 F, 100 W | Structures +1 capture regeneration per garrisoned unit. | §9.3 |
+| 42 | **Grave goods for the old** | 3 | 400 F, 200 S | Veteran adze-bearer and Elder −15 % cost. | §4.4, §9.1 |
+
+### Exchange place
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 43 | **Spondylus exchange** | 2 | 150 W, 150 Fl | Trade gain +15 %. | §4.3, §5.3 |
+| 44 | **Obsidian from the east** | 3 | 300 W, 200 Fl | Trade gain +15 %; Exchange carriers +10 % walk speed. | §5.3 (obsidian at Vráble) |
+| 45 | **Boundary pots** | 2 | 200 F, 100 W | Shared vision with allies (analogue `unlock_shared_los`). | §9.4 (Limburg ware as boundary objects) |
+
+### Great longhouse
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 46 | **Raiding parties** | 3 | 500 F, 200 Fl | Champions +10 % walk speed and +15 % capture attack. | §7.2, §7.3 |
+| 47 | **Gathering of the old men** | 3 | 400 F, 100 S | Heroes −25 % cost and training time. | §4.4, §12 (authority of elders, *hypothesis*) |
+
+### Ditch and palisade
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 48 | **Communal digging** | 2 | 300 F | Ditch and palisade, gates, palisade −25 % build time. | §3.5 (Vráble ditch as communal project) |
+| 49 | **V-section ditch** | 3 | 300 F, 300 W | Ditch and palisade and gates +25 % health. | §3.5 (V and Y sections) |
+| 50 | **Baffled gates** | 3 | 300 W, 150 Fl | Screened gates garrison arrows ×1.5. | §3.5 (baffled, offset, crab-claw gates) |
+
+### Timber-lined well (upgrade)
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 51 | **Deep box well** (upgrade) | 3 | 200 W, 100 S | Aura becomes +15 % and also +1 capture regeneration to structures within 30 m (water secured inside the enclosure). | §3.4 (13–15 m wells, 5100 BC), §3.5 |
+
+### River landing
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 52 | **Fire-hollowed hulls** | 2 | 200 W | Dugout canoes +20 % health and fish capacity +5. | *hypothesis* (§3.4 charring, §8) |
+
+**Count: 52 technologies** (two of them a choice pair, 33a/33b), plus the two
+Longhouse upgrades. Vanilla techs the civilisation does **not** get: every
+`gather_farming_*` and `gather_lumbering_*` (iron plough, iron axes), towers,
+siege, ships beyond fishing, cavalry, `gather_capacity_carts`/`wheelbarrow`,
+`hellenistic`/`roman` specials.
+
+## 7. Civilisation bonuses
+
+1. **Timber builders** (§3.2, §3.4, §6.4). Every structure is timber: no
+   structure costs stone beyond small amounts for querns and grave goods;
+   structures build −15 % faster and have −10 % health (except the wonder).
+   Damping: the health loss makes buildings easier to raze by adze-men and maces
+   of others.
+2. **Cattle first** (§5.2). Cows are trainable from Phase 1 (vanilla: Phase 3), in
+   the Cattle pen and in byre longhouses. Their garrison trickle starts at +1 food
+   (vanilla +3) and reaches the vanilla value only with *Dairying* (Phase 2) and
+   *Mature herds* (Phase 3). Damping: a pen of 8 cows costs 1200 food for
+   1.6 food/s in Phase 1, a slow return that cannot snowball into an early boom;
+   the trickle stays capped by pen and byre garrison slots.
+3. **Flint from afar** (§5.3). Barter buy price of flint ×0.85
+   (`Player/BarterMultiplier/Buy/metal`, `template_player.xml`), and the
+   Flint-mining camp can be built in neutral territory. Damping: barter needs the
+   Phase 2 Exchange place; the camp decays in neutral territory unless garrisoned.
+4. **One house plan across the loess** (§1, §3.1, §13.7). Daughter hamlets build
+   −25 % faster. Damping: their territory radius is −30 % and pop bonus 10
+   (vs 20), so they claim land cheaply but hold it weakly.
+
+**Team bonus** (vanilla has one per civilisation): **Adze trade**: allies' wood
+rate +5 %. Basis: LBK adzes were the first implements to reach northern
+non-farmers (§9.4).
+
+## 8. Heroes
+
+No individual is known by name (§10). Heroes are two archetypes and one known
+burial; no name is invented. One hero at a time, as vanilla.
+
+| Hero | Who | Parent | Effect | Basis |
+|---|---|---|---|---|
+| **Master carpenter** | Archetype: the builders of the Altscherbitz, Kückhoven and Morschenich wells, felling oaks of up to 1 m with stone adzes | `template_unit_hero_infantry_axeman` | Aura 40 m: builders +30 % build and repair rate; own structures +15 % health. | §3.4, §6.4 |
+| **Arm-ring bearer of Vedrovice** | The burial at Vedrovice that held a *Spondylus* arm ring, one of the earliest long-distance exchange goods; sex not stated in the sources read | `template_unit_hero_infantry_axeman` (attack −25 %, light flat adze) | Global: trade gain +15 % and barter buy price of flint ×0.9 (stacks with the civ bonus). Aura 30 m: workers +10 % gather rate. | §4.3, §5.3, §10 |
+| **Raid leader** | Archetype: the leader of the late western raids (Talheim, Schöneck-Kilianstädten), whose victims were killed by adze blows and arrows | `template_unit_hero_infantry_archer` | Aura 40 m: soldiers +10 % walk speed and +10 % attack; enemy structures within 20 m −20 % capture regeneration. | §7.2, §7.3 |
+
+The violence is given to an archetype, not to a people: the sources disagree on
+who attacked whom (other LBK communities, hunter-gatherers, or ritual
+executions, §7.3).
+
+## 9. Wonder
+
+**Ritual enclosure** (`template_structure_wonder`), after Herxheim: a double ring
+of connected long pits around an open area, with feasting hearths and deposits of
+smashed fine pottery, grinding stones, animal bones and human remains.
+
+- Cost: 1500 food (feasting and digging), 1500 wood, 800 flint, 300 stone
+  (vanilla 1000 wood, 1500 stone, 1000 flint). No masonry: the monument is an
+  earthwork.
+- Effect: vanilla wonder population bonus and research (`wonder_population_cap`);
+  aura over the player's territory: Elders +20 % heal rate and soldiers +10 %
+  health regeneration while idle.
+- Basis: §9.2 (a ritual of large scale, feasting, deep pits, fine pottery fired to
+  be smashed), §7.2. The Herxheim enclosure is late LBK and its reading (ritual
+  centre vs war) is disputed (§7.3); the design takes the ritual reading of its
+  excavators, which fits a monument role. Alternatives in section 15.
+
+## 10. Missing roles
+
+| Role | Status | Compensation |
+|---|---|---|
+| Military training (`Barracks`) | **None.** No military building is attested. | Every full Longhouse (stage 3) and every centre trains Adze-men and Bowmen, one at a time without batch discount. More trainers, slower batches. |
+| Archery range, stable | None | No cavalry in the mod; Bowmen from houses. |
+| Defence tower | **None.** No tower or lookout is attested (§3.5). | Screened gates shoot; *Bowmen at the door* lets longhouses shoot; Great longhouse and centres shoot as vanilla. |
+| Fortress | Filled by the **Great longhouse** (*hypothesis* on its function). | — |
+| Temple | Filled by the **Cemetery**. | — |
+| Dock and navy | Degraded: **River landing** with dugout canoe (*hypothesis*), fishing and small transport only; no warship. | On water maps the civilisation is weak by design; island maps need the canoe transport. |
+| Siege engines | None (mod-wide). | Adze-men with +2 crush, Veteran adze-bearers, Disc-mace bearers; capture. |
+| Cavalry (raid, hunt, scout) | None (mod-wide). | Herd dog scouts; Raider bowmen and *Raiding parties* for raids; Raid leader aura. |
+| Spear line, skirmisher | None (not attested). | Adze-men are both line and anti-building; Bowmen with arrowhead pair. |
+| Arsenal, embassy, theatre, library | None. | — |
+
+## 11. Common core
+
+The Fertile Crescent → Europe core holds only what all five members had
+(Çatal Höyük, Linear Pottery, Cardial, Cucuteni–Trypillia, Neolithic Orkney).
+Proposed for the core, with dossier evidence:
+
+| Proposed core item | Evidence in each dossier |
+|---|---|
+| **Cereal field** (role shared; crop and look per culture) | LBK emmer, einkorn, barley minor (§5.1); Çatal Höyük emmer, einkorn, naked barley (catalhoyuk §5); Cardial naked wheat, barley (cardial §5); Cucuteni emmer, einkorn, barley (cucuteni-trypillia §5.1); Orkney barley only (orkney §5.2). Barley is the one crop in all five. |
+| **Cattle and sheep** as livestock | LBK (§5.2); Çatal sheep from the start, domestic cattle only from c. 6500 BC (catalhoyuk §5); Cardial (cardial §5); Cucuteni (§5.2); Orkney cattle and sheep (§5.1). |
+| **Pottery** | present in all five (each §11). |
+| **Bow and arrow** (bowman unit) | LBK arrowheads and wounds; Cardial yew bows at La Draga; Çatal, Cucuteni and Orkney arrowheads, bow probable (each §11). |
+| **Spinning or weaving** (a women's clothing tech) | LBK whorls and loom weights; Çatal bast cloth; Cardial spindles and loom weights; Cucuteni loom weights; Orkney cloth impressions (each §11). |
+| **Polished stone axe or adze** (wood-cutting tech, melee weapon) | LBK adzes (§6.1); Çatal axes (catalhoyuk §6); Cardial polished adzes and axes (cardial §8); Cucuteni axes and adzes (§5.3); Orkney polished axes (orkney §6). |
+| **Grinding stones / querns** (grain tech) | LBK (§5.1); Çatal (catalhoyuk §6); Cucuteni (§5.3); Orkney saddle quern (§5.3). Cardial: not seen in the sections skimmed; **to check** before adding. |
+| **Shared absences** | No wheel in use, no riding, no sail, no writing, no sling attested, in all five (each §11). Cucuteni has wheel models only and copper; neither enters the core. |
+
+Not core, although several members share them: goats (absent from Orkney's
+lists), pigs (not kept at Çatal Höyük), dogs (attested in LBK, Çatal Höyük,
+Cardial; hypothesis for Cucuteni and Orkney), dairying (not shown for Orkney),
+maceheads (not reported for the Cardial), boats (no LBK find).
+
+**Unique to Linear Pottery**: the modular Longhouse and its byre and loft, the
+Founders' longhouse and Daughter hamlets, the Timber-lined well and Deep box well,
+the Flint-mining camp in neutral territory, the Adze-man as the main melee
+soldier (shoe-last adze), cows from Phase 1 with the dairying trickle path, the
+Ditch and palisade with Screened gates, the Great longhouse, the Cemetery as worship
+building, the Herxheim Ritual enclosure, *Spondylus* exchange, the three heroes.
+
+## 12. Anachronism check
+
+Each line of the dossier's §11, against the design.
+
+| Dossier item | Status | In the design |
+|---|---|---|
+| Metal (copper, gold, bronze) | Absent | No copper unit, tech or look. Flint uses engine code `metal` only. |
+| Wheel, cart, wagon | Absent | No cart, wagon or wheelbarrow tech; Exchange carrier on foot. |
+| Domestic horse, riding | Absent | No cavalry, no horse in the Cattle pen; wild horse may appear as map fauna only. |
+| Draught animals, plough | Not attested | No plough tech (`gather_farming_plows` replaced by flint sickles); cows do not pull or carry. |
+| Pottery | Present | In art, *Sealed storage jars*, *Dairying*, wonder deposits. |
+| Weaving, textile fibre | Present as tools and plants | *Spindle and loom weights* (Phase 3, loom weights from late Herxheim). |
+| Bow and arrow | Present | Bowman, Raider bowman, Raid leader. |
+| Sling | Not attested | No slinger, no sling tech. |
+| Boats and sails | No LBK boat; no sail | Dugout canoe kept as a marked hypothesis (degraded mode); no sail, no warship. |
+| Writing | Absent | None; no signs on any building. |
+| Stone axe blades | Absent (adzes do the felling) | All felling is by **adze**: tech names and art use adzes; the Woikos `axe` prop is not used. |
+| Ard plough | Not attested | None. |
+| Monumental stone architecture, megaliths | Absent | All buildings timber; the wonder is an earthwork. |
+| State, cities, hereditary kings | Absent | No chief or king title; heroes are archetypes and one burial; the Great longhouse is a large house, not a palace. |
+
+Also checked: no chicken (not in the LBK fauna, §5.2), no domestic aurochs
+(aurochs were wild, §5.2), no poppy (not confirmed, §5.1), no stone tower, no
+rondels (*Kreisgrabenanlagen* are later, §9.2).
+
+## 13. Hypotheses
+
+| Element | Reasoning |
+|---|---|
+| Longhouse sections with distinct functions (byre, loft) | The usual reading of the tripartite plan (§3.2); a phosphate study found no functional difference. Kept because it gives the house a playable growth; the look stays the same if the reading falls. |
+| Longhouse trains soldiers; no barracks | No military building is attested; households as the unit of society (§3.1, §12) make the house the natural trainer. |
+| Great longhouse as elite building | The largest houses (over 45 m) were once read as "clubhouses" but their finds do not differ (§3.2). Its function here is gameplay. |
+| Flint-mining camp in neutral territory | Mining sites 25–30 km from user settlements and producer/user settlements (§5.3); how access was organised is unknown. |
+| Herd dog as scout | Dogs are domestic (§5.2); herding and scouting use is not attested. |
+| Elder as healer | Status came with age (§4.4); no evidence of healing practice. |
+| Hide wraps as protection | Leather and hide working attested (§4.2, §6.4); no armour of any kind is attested (§7.1). |
+| Bowmen at the door | No evidence; compensates the missing tower. |
+| Dugout canoe and River landing | No LBK boat find; oak felling and fire-hollowing skills attested (§3.4), fish among wild resources (§5.2, §8). Degraded mode rather than a ban. |
+| Disc-mace bearer as status warrior | One broken disc mace head (§6.1); its use as a weapon of a few is a reading. |
+| Raider bowman, Raid leader | Arrows and adzes at massacre sites (§7.2); who led raids, and whether there were raids or executions, is disputed (§7.3). |
+| Women grain bonus (querns) | Querns ubiquitous (§5.1); who ground the grain is not stated. |
+| Bow construction | No bow survives (§7.1, §12); arrowheads and arrow wounds imply it. |
+| Thatched roofs | Roof covering not preserved (§3.2). |
+| Starting cows | Map-level choice, not a finding. |
+| All clothing and hair | No garment survives (§4.2); flax, sheep, hide tools attested. |
+
+## 14. Art notes
+
+General look (§4, §12): no clothing survives. Garments of linen or bast and
+leather, simple wraps or tunics in natural undyed tones (*hypothesis*); *Spondylus*
+beads, pendants and oval buckles, bone ornaments, red ochre in graves (§4.3).
+Hair and skin: not documented, leave neutral. Tools: hafted adzes with the blade
+**transverse** to the handle (§3.4), never axes; flint blades; bows plain.
+
+**Reusable Woikos models** (`~/Projects/woikos/mod/art/actors/`): structures
+`woikos/longhouse.xml` (+ `fndn_longhouse.xml`), `granary.xml`, `palisade.xml`,
+`pen.xml`, `work_camp.xml`; unit actors `units/woikos/lbk/adze_male.xml`,
+`adze_female.xml`, `bow_male.xml`, `bow_female.xml`, `unarmed_male.xml`,
+`unarmed_female.xml`; props `adze.xml`, `bow.xml`, `quiver_back.xml`, `hoe.xml`,
+`knife.xml`. The `axe_*` actors and `axe.xml` prop do **not** fit the LBK (no stone
+axe blades, §11). Vanilla fauna: `fauna_cattle_cow`, `fauna_sheep`, `fauna_goat`,
+`fauna_pig`, `fauna_dog_*` (look to adjust), `fauna_deer`, `fauna_boar`,
+`fauna_wolf`, `fauna_bear_brown`, `fauna_horse` (wild only). No aurochs model
+exists; `fauna_cattle_bull` is not one.
+
+| Item | Look | Reuse |
+|---|---|---|
+| Founders' longhouse | 40–45 m timber longhouse, three sections, gabled thatch, wattle-and-daub walls with the line of clay pits along both sides, NW–SE axis, entrance at the SE gable; yard with pits, oven, small pen | Woikos longhouse scaled up, plus yard props |
+| Longhouse stages | Stage 1: 10–15 m living section; stage 2: + NW section with full wall trench (byre); stage 3: + SE section with heavy double posts (raised loft); 20–35 m long, 5.5–8 m wide (§3.2) | Woikos longhouse, cut into three modules |
+| Daughter hamlet | A small longhouse of two sections with palisaded yard | Woikos longhouse |
+| Great longhouse | Over 45 m, three full sections | Woikos longhouse stretched |
+| Storage pits | Round sealed pits (beehive shape below ground), clay caps, a low shelter, coarse jars | new; Woikos `granary.xml` only as stand-in |
+| Carpentry yard | Oak trunks, split planks, wedges, mauls, charred ends | Woikos `work_camp.xml` |
+| Flint-mining camp | Pits dug into loam, heaps of nodules, knapping debris | new |
+| Emmer field | Emmer/einkorn with strips of peas, lentils, blue-flowered flax | vanilla field, retextured |
+| Cattle pen | Wattle or post fence, small cattle, sheep, goats, pigs | Woikos `pen.xml` |
+| Toolmaker's yard | Knapping floor with long blades and cores, grinding slabs for adzes, blanks of dark green amphibolite | new |
+| Cemetery | Flat graves (no mounds), a few marker posts, a timber shelter | new |
+| Exchange place | Open ground with racks of flint blades, adze blanks, shell, pots | new |
+| Timber-lined well | Square box of oak planks with notched corners, rising above a clay ring, a pole and a bark bucket (§3.4) | new |
+| Palisade / Ditch and palisade | Posts; V-ditch with interrupted causeways and an inner palisade; Screened gate with an offset or crab-claw entrance (§3.5) | Woikos `palisade.xml`; ditch new |
+| River landing | Bank with a log jetty, dugout under construction | new (*hypothesis*) |
+| Ritual enclosure | Two rings of connected long pits, feasting hearths, heaps of smashed decorated pottery, grinding stones, animal bones, skull caps (§9.2) | new |
+| Pottery everywhere | Round-bottomed three-quarter-spherical bowls (*Kümpfe*) with incised bands of curved lines, spirals, meanders and later stroke ornament; plain coarse jars (§6.2). Surface colour not documented: earthy brown-grey (*hypothesis*) | props |
+| Woman | Wrap or tunic, *Spondylus* beads; quern, sickle, hide scraper | `lbk/unarmed_female`, `adze_female` (light flat adze, §4.4) |
+| Adze-man | Hafted shoe-last adze (D-section blade), leather wrap | `lbk/adze_male` |
+| Bowman | Plain bow, quiver; elongated triangular points (west) or trapezes (east) | `lbk/bow_male`, `bow_female` not used for soldiers unless decided (section 15) |
+| Herd dog | Medium dog | vanilla `fauna_dog_*`, smaller |
+| Elder | Older man or woman with ornaments, ochre | Woikos unarmed actors aged |
+| Exchange carrier | Pack frame or bark bag, flint blades, shells | new prop on `lbk/unarmed_male` |
+| Veteran adze-bearer | Older man, heavy U-section adze, many ornaments | `lbk/adze_male` with props |
+| Disc-mace bearer | Drilled serpentinite disc on a haft | new prop |
+| Raider bowman | Light gear, bow, ochre | `lbk/bow_male` |
+| Master carpenter | Adze, wedges and maul at the belt | `lbk/adze_male` |
+| Arm-ring bearer | *Spondylus* arm ring, beads, buckle; light flat adze | new |
+| Raid leader | Bow and adze, ornaments | `lbk/bow_male` |
+| Dugout canoe | Oak log hollowed by fire, adze marks | new |
+
+## 15. Open questions
+
+1. **No barracks.** Petra counts `Barracks` and `Range` classes before attacking
+   (`ai/petra/attackManager.js`, `headquarters.js`). Does the AI still play the
+   civilisation well, or does the full Longhouse need a class Petra reads as a
+   trainer? Fallback: give the Great longhouse's early form, a "men's house"
+   (*hypothesis*), the `Barracks` class in Phase 1.
+2. **Wonder choice.** Herxheim ritual enclosure (chosen), the Deep box well as
+   wonder (the culture's most famous carpentry, 1000 m³ dug at Morschenich), or
+   the Vráble double-ditch enclosure. The Herxheim theme is grim (dismembered
+   bodies); same standard as any culture, but the owner may prefer the well.
+3. **Longhouse as dropsite and trainer.** Strong merge of roles; needs testing
+   against vanilla-style civilisations (Phase 2 timing, territory coverage).
+4. **Cattle trickle in Phase 1.** +1 food per cow per trickle is a guess; measure
+   with self-play whether a cattle opening beats a field opening.
+5. **East or west.** Arrowheads (33a/33b) let the player choose; violence and
+   fortification follow the western record (§7.3). Should the civilisation be
+   explicitly western (Rhineland)?
+6. **Women as soldiers.** Some flat adzes and arrowheads lie in women's graves
+   (§4.4, disputed). Should Bowmen or Adze-men have female variants (Woikos has
+   `bow_female`, `adze_female`), or should women stay civilian?
+7. **Dugout canoe.** Keep the hypothesis (island maps playable) or drop water
+   entirely?
+8. **Arm-ring bearer's sex.** The sources read do not give it; check the
+   Vedrovice publication before modelling the hero.
+9. **Querns in the core.** Confirm grinding stones in the Cardial dossier before
+   adding them to the common core.
+10. **Captives.** The dossier reports possible abduction of young women (§7.2,
+    §7.3). 0 A.D. has no capture of units; left out.
