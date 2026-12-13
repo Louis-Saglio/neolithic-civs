@@ -1,0 +1,9 @@
+{
+	"name": "neolithic-harness",
+	"version": "0.1.0",
+	"label": "Neolithic test harness",
+	"description": "Test harness of the Neolithic civilisations mod (tools/run.py): prints the state of each player as JSON lines and ends the game after a set number of minutes. Tooling only.",
+	"dependencies": [
+		"0ad=0.28.0"
+	]
+}

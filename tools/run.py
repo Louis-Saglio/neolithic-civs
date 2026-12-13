@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Run a game of the mod headless (or in a window) and report what happened.
+
+Each run gets its own HOME under the scratch directory, with the working
+copy's mod/ linked in as `neolithic` plus the test harness mod
+(tools/harness/mod), which prints the state of each player as
+`[NEOLITHIC] {json}` lines every few game minutes and ends the game after
+--minutes.
+
+    tools/run.py                                   # Petra against Petra, Linear Pottery, 30 minutes
+    tools/run.py --map random/mainland --seed 3 --minutes 10
+    tools/run.py --visual --reveal --speed 2       # watch it (AI against AI, observer)
+    tools/run.py --civ athen --minutes 2           # a vanilla civilisation (hidden in game setup)
+
+The JSON lines go to OUT/report.jsonl and the engine's output to
+OUT/stdout.log; errors and warnings of the engine log are printed at the end
+and make the exit code non-zero, as does an engine crash.
+"""
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+REPO = Path(__file__).resolve().parent.parent
+SCRATCH = Path(os.environ.get("TMPDIR", "/tmp")) / "neolithic-run"
+
+
+def isolated_env(home):
+    """The engine honours XDG_*_HOME before HOME: drop them so a run stays in its HOME."""
+    env = {k: v for k, v in os.environ.items() if not (k.startswith("XDG_") and k.endswith("_HOME"))}
+    env["HOME"] = str(home)
+    return env
+
+
+def prepare_home(home, args):
+    shutil.rmtree(home, ignore_errors=True)
+    mods = home / ".local/share/0ad/mods"
+    mods.mkdir(parents=True)
+    (mods / "neolithic").symlink_to(REPO / "mod")
+    shutil.copytree(REPO / "tools/harness/mod", mods / "neolithic-harness")
+    settings = {"minutes": args.minutes, "reportEvery": args.report_every}
+    (mods / "neolithic-harness/simulation/data/neolithic_harness.json").write_text(json.dumps(settings))
+
+
+def build_command(args):
+    cmd = [
+        "stdbuf",
+        "-oL",
+        "pyrogenesis",
+        f"-autostart={args.map}",
+        f"-autostart-seed={args.seed}",
+        f"-autostart-aiseed={args.seed}",
+        f"-autostart-size={args.size}",
+        f"-autostart-players={args.players}",
+        "-mod=public",
+        "-mod=neolithic",
+        "-mod=neolithic-harness",
+    ]
+    if args.biome:
+        cmd.append(f"-autostart-biome={args.biome}")
+    for player in range(1, args.players + 1):
+        cmd.append(f"-autostart-civ={player}:{args.civ}")
+        if player != args.human:
+            cmd += [f"-autostart-ai={player}:{args.ai}", f"-autostart-aidiff={player}:{args.difficulty}"]
+    if args.visual:
+        # Sound stays on (muted): the session GUI assumes music exists.
+        if args.reveal:
+            cmd.append("-autostart-visibility=revealed")
+        cmd += [
+            f"-autostart-player={args.human or -1}",
+            "-conf=sound.mastergain:0",
+            "-conf=windowed:true",
+            "-xres=1600",
+            "-yres=900",
+            f"-autostart-speed={args.speed}",
+        ]
+    else:
+        cmd += ["-autostart-nonvisual", "-autostart-player=-1", "-autostart-disable-replay"]
+    return cmd
+
+
+def summarise(state):
+    """One line per report: minute, then per player phase, population, soldiers and fights."""
+    parts = [f"min {state['minute']:5.1f}"]
+    for p in state["players"]:
+        longhouses = [p["counts"].get(f"structures/lbk/longhouse_{stage}", 0) for stage in (1, 2, 3)]
+        parts.append(
+            f"P{p['player']} {p['state'][:3]} {p['phase']:7} pop {p['population']:3}/{p['popLimit']:3} "
+            f"sold {p['soldiers']:3} (in enemy land {p['soldiersInEnemyTerritory']:2}) "
+            f"lh {'/'.join(map(str, longhouses))} "
+            f"kills {p['enemyUnitsKilled']:3} razed {p['enemyBuildingsDestroyed']:2}"
+        )
+    return " | ".join(parts)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--map", default="random/mainland", help="map path under maps/, e.g. random/alpine_lakes")
+    parser.add_argument("--biome", help="random-map biome, e.g. generic/temperate (default: the map's choice)")
+    parser.add_argument("--minutes", type=float, default=30, help="game minutes before the harness ends the game")
+    parser.add_argument("--report-every", type=float, default=1, help="game minutes between two reports")
+    parser.add_argument("--players", type=int, default=2)
+    parser.add_argument("--civ", default="lbk", help="civilisation of every player")
+    parser.add_argument("--ai", default="petra")
+    parser.add_argument("--difficulty", type=int, default=3, help="AI difficulty (0 sandbox .. 5 very hard)")
+    parser.add_argument("--human", type=int, default=0, help="visual: this player is played by hand (0: none)")
+    parser.add_argument("--size", type=int, default=256)
+    parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--visual", action="store_true")
+    parser.add_argument("--speed", type=float, default=1, help="visual: game speed (capped at 2 for a player)")
+    parser.add_argument("--reveal", action="store_true", help="visual: the whole map is revealed")
+    parser.add_argument("--timeout", type=float, default=3600, help="wall-clock seconds before the run is killed")
+    parser.add_argument("--out", type=Path, help="output directory (default: scratch)")
+    parser.add_argument("--quiet", action="store_true", help="print only the final summary")
+    args = parser.parse_args()
+
+    tag = f"{args.map.replace('/', '_')}-{args.civ}-p{args.players}-s{args.size}-seed{args.seed}"
+    home = SCRATCH / tag
+    out = args.out or home / "out"
+    prepare_home(home, args)
+    out.mkdir(parents=True, exist_ok=True)
+    report = (out / "report.jsonl").open("w")
+    log = (out / "stdout.log").open("w", buffering=1)
+
+    started = time.monotonic()
+    turns = 0
+    timed_out = False
+    with subprocess.Popen(
+        build_command(args),
+        env=isolated_env(home),
+        cwd=home,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    ) as proc:
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            if line.startswith("Turn "):
+                turns += 1
+                continue
+            log.write(line)
+            if line.startswith("[NEOLITHIC] "):
+                payload = line[len("[NEOLITHIC] ") :]
+                report.write(payload)
+                report.flush()
+                if not args.quiet:
+                    print(summarise(json.loads(payload)), flush=True)
+            if time.monotonic() - started > args.timeout:
+                proc.kill()
+                timed_out = True
+                print("run: timeout", file=sys.stderr)
+                break
+    elapsed = time.monotonic() - started
+
+    errors = []
+    interesting = home / ".local/state/0ad/log/interestinglog.html"
+    if interesting.exists():
+        text = interesting.read_text(errors="replace")
+        entries = re.findall(r"(?:ERROR|WARNING)[^\n]*(?:\n(?!<p)[^\n]*)*", text)
+        errors = [re.sub(r"<[^>]+>", "", entry).strip() for entry in entries]
+    (out / "errors.txt").write_text("\n".join(errors) + ("\n" if errors else ""))
+    print(
+        f"run: {turns} turns in {elapsed:.0f}s, exit {proc.returncode}, "
+        f"{len(errors)} errors/warnings, report {out / 'report.jsonl'}"
+    )
+    for error in errors[:40]:
+        print("  " + error[:600])
+    failed = errors or timed_out or proc.returncode not in (0, None)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

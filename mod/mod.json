@@ -1,0 +1,10 @@
+{
+	"name": "neolithic",
+	"version": "0.1.0",
+	"label": "Neolithic Civilisations",
+	"url": "https://github.com/Louis-Saglio/neolithic-civs",
+	"description": "Civilisations drawn from Neolithic cultures, played with the mechanics of 0 A.D. First civilisation: Linear Pottery (LBK).",
+	"dependencies": [
+		"0ad=0.28.0"
+	]
+}
