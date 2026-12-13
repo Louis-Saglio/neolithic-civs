@@ -513,7 +513,7 @@ slip). No red painted Yangshao-style pots.
    (map design), or should the civ get a land compensation?
 7. **Bridges**: a single-log bridge is attested (§3, §8); 0 A.D. has no
    buildable bridge, and walking over water would need a change to the C++
-   engine (terrain passability). Left out unless the project takes that on.
+   engine (terrain passability), which the mod leaves as released: left out.
    No other mechanic of this design needs a C++ change.
 8. **Who gathered**: the Forager uses the female citizen template; whether to
    show mixed sexes in art (hypothesis 19).

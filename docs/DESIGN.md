@@ -105,10 +105,11 @@ the game: no unit, building, class or value is shaped to suit the AI.
 
 ## Code
 
-New gameplay code is written in JavaScript, as 0 A.D.'s own simulation
-components and technologies are (a cow that gives milk and meat, feasts and
-sacrifices that consume units, gardens that wear out). A change to the C++
-engine is a different matter, weighed case by case.
+The project is a mod of 0 A.D., not a fork: it changes data and JavaScript
+only, and leaves the C++ engine as released. New gameplay code is written in
+JavaScript, as 0 A.D.'s own simulation components and technologies are (a cow
+that gives milk and meat, feasts and sacrifices that consume units, gardens
+that wear out). A mechanic that would need a change to the engine is left out.
 
 ## Development
 
