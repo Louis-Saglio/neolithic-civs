@@ -1,0 +1,16 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Builder"
+	],
+	"modifications": [
+		{
+			"value": "Builder/Rate",
+			"multiply": 1.3
+		}
+	],
+	"auraName": "Master carpenter",
+	"auraDescription": "Builders within 40 m +30 % build and repair rate.",
+	"overlayIcon": "art/textures/ui/session/auras/build_bonus.png"
+}

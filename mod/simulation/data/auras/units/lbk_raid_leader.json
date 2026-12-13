@@ -1,0 +1,40 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1
+		}
+	],
+	"auraName": "Raid leader",
+	"auraDescription": "Soldiers within 40 m +10 % walk speed and attack.",
+	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png"
+}

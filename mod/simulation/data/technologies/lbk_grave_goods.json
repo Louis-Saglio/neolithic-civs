@@ -1,0 +1,45 @@
+{
+	"genericName": "Grave goods for the old",
+	"description": "The richest graves are those of older men and women.",
+	"cost": {
+		"food": 400,
+		"stone": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "sacrifice.png",
+	"researchTime": 80,
+	"tooltip": "Veteran adze-bearers and Elders −15 % cost.",
+	"modifications": [
+		{
+			"value": "Cost/Resources/food",
+			"multiply": 0.85
+		},
+		{
+			"value": "Cost/Resources/wood",
+			"multiply": 0.85
+		},
+		{
+			"value": "Cost/Resources/stone",
+			"multiply": 0.85
+		},
+		{
+			"value": "Cost/Resources/metal",
+			"multiply": 0.85
+		}
+	],
+	"affects": [
+		"Veteran",
+		"Healer"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

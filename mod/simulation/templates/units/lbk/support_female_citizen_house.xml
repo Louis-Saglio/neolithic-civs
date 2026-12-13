@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Woman trained in a full Longhouse, after Extended households.
+-->
+<Entity parent="units/lbk/support_female_citizen">
+  <Identity>
+    <Requirements>
+      <Techs datatype="tokens" replace="">lbk_extended_households</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

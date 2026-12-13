@@ -1,0 +1,18 @@
+{
+	"type": "range",
+	"radius": 20,
+	"affects": [
+		"Structure"
+	],
+	"affectedPlayers": [
+		"Enemy"
+	],
+	"modifications": [
+		{
+			"value": "Capturable/RegenRate",
+			"multiply": 0.8
+		}
+	],
+	"auraName": "Terror",
+	"auraDescription": "Enemy structures within 20 m −20 % capture points regeneration rate."
+}

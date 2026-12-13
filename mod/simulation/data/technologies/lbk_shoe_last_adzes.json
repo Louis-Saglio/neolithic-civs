@@ -1,0 +1,32 @@
+{
+	"genericName": "Shoe-last adzes",
+	"description": "Tall adzes of D section, shaped like a shoe last.",
+	"cost": {
+		"food": 200,
+		"stone": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "battle_axe.png",
+	"researchTime": 60,
+	"tooltip": "Melee infantry +15 % hack damage.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Infantry Melee"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

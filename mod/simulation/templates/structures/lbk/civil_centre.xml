@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Founders' longhouse: the civic centre of Linear Pottery (docs/civs/linear-pottery.md, section 4).
+  Health: the parent's; the Timber builders bonus takes 10 % off every structure.
+-->
+<Entity parent="template_structure_civic_civil_centre">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Founders' longhouse</GenericName>
+    <SpecificName>Founders' longhouse</SpecificName>
+    <Tooltip>Build in own or neutral territory. Territory root. Trains Women, Adze-men, Bowmen and Herd dogs; researches the phases and the household technologies.</Tooltip>
+    <History>A very long timber house with a yard: the house of the founding household, the first of the hamlet.</History>
+  </Identity>
+  <Cost>
+    <BuildTime>500</BuildTime>
+    <Resources>
+      <wood>550</wood>
+      <stone>100</stone>
+      <metal>200</metal>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="14" depth="46"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="12" depth="44"/>
+  </Obstruction>
+  <Loot>
+    <wood>80</wood>
+    <stone>15</stone>
+    <metal>30</metal>
+  </Loot>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/lbk/support_female_citizen
+      units/lbk/infantry_adze_b
+      units/lbk/infantry_bow_b
+      units/lbk/herd_dog
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      phase_town_{civ}
+      phase_city_{civ}
+      lbk_extended_households
+      lbk_wives
+      lbk_status_by_age
+      lbk_spindle
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/neolithic/longhouse_founders.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
+  </VisualActor>
+</Entity>

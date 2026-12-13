@@ -1,0 +1,36 @@
+{
+	"genericName": "Bowmen at the door",
+	"description": "A hypothesis: the household defends its own door, in a culture without towers.",
+	"cost": {
+		"wood": 200,
+		"metal": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "arrow.png",
+	"researchTime": 60,
+	"tooltip": "Full Longhouses hold 3 garrisoned infantry and shoot 1 arrow per garrisoned Bowman.",
+	"modifications": [
+		{
+			"value": "GarrisonHolder/Max",
+			"add": 3
+		},
+		{
+			"value": "GarrisonHolder/List/_string",
+			"tokens": "Infantry"
+		}
+	],
+	"affects": [
+		"LonghouseFull"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

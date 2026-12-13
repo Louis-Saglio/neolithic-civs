@@ -1,0 +1,14 @@
+{
+	"type": "global",
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "Health/IdleRegenRate",
+			"add": 0.5
+		}
+	],
+	"auraName": "Rites of the enclosure",
+	"auraDescription": "Soldiers +0.5 health regeneration rate while idle."
+}

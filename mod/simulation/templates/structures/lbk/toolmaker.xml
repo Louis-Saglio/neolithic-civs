@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Toolmaker's yard: craft (section 4). Stand-in model: the Germanic forge.
+-->
+<Entity parent="template_structure_military_forge">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Toolmaker's yard</GenericName>
+    <SpecificName>Toolmaker's yard</SpecificName>
+    <History>A knapping floor with long blades and cores, grinding slabs for adzes, blanks of dark green amphibolite.</History>
+  </Identity>
+  <Cost>
+    <Resources>
+      <wood>150</wood>
+      <stone>50</stone>
+    </Resources>
+  </Cost>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_shoe_last_adzes
+      lbk_heavy_adze_heads
+      pair_lbk_arrowheads
+      lbk_retouched_armatures
+      lbk_hide_wraps
+      lbk_thick_hide_wraps
+      lbk_specialist_knappers
+      lbk_drilled_stone
+    </Technologies>
+  </Researcher>
+  <Obstruction>
+    <Static width="20.0" depth="20.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/germans/forge.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

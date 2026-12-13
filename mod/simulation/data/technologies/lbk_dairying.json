@@ -1,0 +1,23 @@
+{
+	"genericName": "Dairying",
+	"description": "Milk fats in the pots: cows were milked.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "husbandry.png",
+	"researchTime": 60,
+	"tooltip": "Garrisoned Cows +1 food per trickle (1 → 2).",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

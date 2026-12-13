@@ -1,0 +1,35 @@
+{
+	"genericName": "Fire-hollowed hulls",
+	"description": "A hypothesis: oak logs hollowed by charring and adze.",
+	"cost": {
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "fish.png",
+	"researchTime": 60,
+	"tooltip": "Dugout canoes +20 % health and +5 fish capacity.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2
+		},
+		{
+			"value": "ResourceGatherer/Capacities/food",
+			"add": 5
+		}
+	],
+	"affects": [
+		"FishingBoat"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

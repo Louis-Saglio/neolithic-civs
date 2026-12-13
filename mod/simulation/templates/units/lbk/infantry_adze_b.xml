@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adze-man (section 5): +2 crush damage, wood gather rate +15 %, meat gather rate +10 %;
+  the adze blade is ground rock, so its cost is in stone, not flint.
+-->
+<Entity parent="template_unit_infantry_melee_axeman">
+  <Attack>
+    <Melee>
+      <AttackName>Adze</AttackName>
+      <Damage>
+        <Crush>5</Crush>
+      </Damage>
+    </Melee>
+  </Attack>
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/lbk/civil_centre
+      structures/lbk/daughter_hamlet
+      structures/lbk/longhouse_stage1
+      structures/lbk/storage_pits
+      structures/lbk/carpentry_yard
+      structures/lbk/flint_camp
+      structures/lbk/field
+      structures/lbk/cattle_pen
+      structures/lbk/well
+      structures/lbk/toolmaker
+      structures/lbk/cemetery
+      structures/lbk/exchange_place
+      structures/lbk/river_landing
+      structures/lbk/great_longhouse
+      structures/lbk/ritual_enclosure
+      structures/wallset_palisade
+      structures/lbk/wallset_ditch
+    </Entities>
+  </Builder>
+  <Cost>
+    <Resources>
+      <food>50</food>
+      <wood>40</wood>
+      <stone>10</stone>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Adze-man</GenericName>
+    <SelectionGroupName>units/lbk/infantry_adze_b</SelectionGroupName>
+    <History>The hafted shoe-last adze felled the oaks and was the weapon of every man.</History>
+    <Icon>units/germ/infantry_axeman.png</Icon>
+  </Identity>
+  <Loot>
+    <wood>4</wood>
+    <stone>1</stone>
+    <metal>0</metal>
+  </Loot>
+  <ResourceGatherer>
+    <Rates>
+      <food.meat>1.1</food.meat>
+      <wood.tree>0.8625</wood.tree>
+      <metal.chert>0.5</metal.chert>
+      <metal.obsidian>0.5</metal.obsidian>
+      <metal.radiolarite>0.5</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <Promotion>
+    <Entity>units/lbk/infantry_adze_a</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/adze_male.xml</Actor>
+  </VisualActor>
+</Entity>

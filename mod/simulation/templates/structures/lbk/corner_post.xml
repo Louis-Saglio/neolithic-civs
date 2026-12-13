@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Corner post: the wall-tower joint of the Ditch and palisade (section 4), health 50 % below the parent's.
+-->
+<Entity parent="template_structure_defensive_wall_tower">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Corner post</GenericName>
+    <SpecificName>Corner post</SpecificName>
+    <Tooltip>Joint of the Ditch and palisade. No arrows, no garrison.</Tooltip>
+    <Icon>structures/palisade_wall.png</Icon>
+  </Identity>
+  <Cost>
+    <Resources>
+      <food>24</food>
+      <wood>48</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <GarrisonHolder disable=""/>
+  <Health>
+    <Max>2000</Max>
+  </Health>
+  <Loot>
+    <wood>10</wood>
+    <stone>0</stone>
+  </Loot>
+  <Footprint>
+    <Square width="12.0" depth="12.0"/>
+    <Height>20.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="8.0" depth="8.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>21</HeightOffset>
+  </StatusBars>
+  <WallPiece>
+    <Length>9.0</Length>
+  </WallPiece>
+  <VisualActor>
+    <Actor>structures/neolithic/ditch_post.xml</Actor>
+  </VisualActor>
+</Entity>

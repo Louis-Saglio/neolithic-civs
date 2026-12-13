@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cemetery: worship (section 4), health 30 % below the parent's. Stand-in model: the Germanic temple.
+-->
+<Entity parent="template_structure_civic_temple">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Cemetery</GenericName>
+    <SpecificName>Cemetery</SpecificName>
+    <Tooltip>Trains Elders. Garrison units to heal them.</Tooltip>
+    <History>A flat-grave cemetery with a small timber shelter; the dead also lay among the houses.</History>
+  </Identity>
+  <Cost>
+    <Resources>
+      <wood>200</wood>
+      <stone>100</stone>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>1400</Max>
+  </Health>
+  <Loot>
+    <wood>20</wood>
+    <stone>10</stone>
+  </Loot>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/lbk/support_healer
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_burial_houses
+      lbk_red_ochre
+      lbk_broken_figurines
+      lbk_grave_goods
+    </Technologies>
+  </Researcher>
+  <Footprint>
+    <Square width="30.0" depth="24.0"/>
+  </Footprint>
+  <Obstruction>
+    <Static width="28.0" depth="22.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/germans/temple.xml</Actor>
+    <FoundationActor>structures/fndn_7x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

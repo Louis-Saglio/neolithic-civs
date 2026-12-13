@@ -1,0 +1,32 @@
+{
+	"genericName": "Baffled gates",
+	"description": "Baffled, offset and crab-claw entrances.",
+	"cost": {
+		"wood": 300,
+		"metal": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "murder_holes.png",
+	"researchTime": 80,
+	"tooltip": "Screened gates ×1.5 garrison arrows.",
+	"modifications": [
+		{
+			"value": "BuildingAI/GarrisonArrowMultiplier",
+			"multiply": 1.5
+		}
+	],
+	"affects": [
+		"Gate"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,16 @@
+{
+	"type": "range",
+	"radius": 15,
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "Promotion/RequiredXp",
+			"multiply": 0.9
+		}
+	],
+	"auraName": "Counsel of the old",
+	"auraDescription": "Soldiers within 15 m need −10 % experience to promote.",
+	"overlayIcon": "art/textures/ui/session/auras/xp.png"
+}

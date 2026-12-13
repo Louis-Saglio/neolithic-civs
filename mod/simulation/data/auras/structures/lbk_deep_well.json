@@ -1,0 +1,22 @@
+{
+	"type": "range",
+	"radius": 30,
+	"affects": [
+		"Worker"
+	],
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.15
+		}
+	],
+	"auraName": "Deep well water",
+	"auraDescription": "Workers within 30 m +15 % grain gather rate.",
+	"overlayIcon": "art/textures/ui/session/auras/farm_bonus.png",
+	"rangeOverlay": {
+		"lineTexture": "outline_border.png",
+		"lineTextureMask": "outline_border_mask.png",
+		"lineThickness": 0.075
+	},
+	"stackable": false
+}

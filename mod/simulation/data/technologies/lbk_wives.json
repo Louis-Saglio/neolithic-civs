@@ -1,0 +1,31 @@
+{
+	"genericName": "Wives from other villages",
+	"description": "Women came from other villages to the households of their husbands (the virilocal pattern).",
+	"cost": {
+		"food": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "feminine_mystique.png",
+	"researchTime": 60,
+	"tooltip": "Women −20 % training time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.8
+		}
+	],
+	"affects": [
+		"FemaleCitizen"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

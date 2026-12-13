@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Linear Pottery player: team bonus, Flint from afar (barter buy price of flint x0.85, bonus 3),
+  the Disc-mace bearer limit and the shared-vision technology (Boundary pots).
+-->
+<Entity parent="template_player">
+  <Auras datatype="tokens">
+      teambonuses/lbk_player_teambonus
+    </Auras>
+  <Diplomacy>
+    <SharedLosTech>lbk_boundary_pots</SharedLosTech>
+  </Diplomacy>
+  <EntityLimits>
+    <Limits>
+      <DiscMace>10</DiscMace>
+    </Limits>
+  </EntityLimits>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Linear Pottery</GenericName>
+    <History>Farmers of central Europe, 5500 to 4900 BC, named after the bands incised on their pottery. Pioneer households spread along the loess valleys, each in its timber longhouse, growing emmer and einkorn and keeping cattle from the start. In the late phase the villages closed themselves inside ditches and palisades.</History>
+    <Icon>emblems/emblem_lbk.png</Icon>
+  </Identity>
+  <Player>
+    <BarterMultiplier>
+      <Buy>
+        <metal>0.85</metal>
+      </Buy>
+    </BarterMultiplier>
+  </Player>
+</Entity>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ditch and palisade, long piece (section 4): the parent's stone cost paid in wood plus half of it in food;
+  health 30 % below the parent's. Footprint and turret points of the Germanic wooden wall.
+-->
+<Entity parent="template_structure_defensive_wall_long">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Ditch and palisade</GenericName>
+    <SpecificName>Ditch and palisade</SpecificName>
+    <Tooltip>An interrupted V-ditch with an inner palisade.</Tooltip>
+    <History>Double ditch and palisade enclosures of the late phase, Vráble and Herxheim.</History>
+  </Identity>
+  <Cost>
+    <Resources>
+      <food>18</food>
+      <wood>36</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>2100</Max>
+  </Health>
+  <Loot>
+    <wood>9</wood>
+    <stone>0</stone>
+  </Loot>
+  <ProductionQueue/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_communal_digging
+      lbk_v_ditch
+      lbk_baffled_gates
+    </Technologies>
+  </Researcher>
+  <Upgrade>
+    <Gate>
+      <Entity>structures/lbk/screened_gate</Entity>
+    </Gate>
+  </Upgrade>
+  <Footprint>
+    <Square width="39" depth="12"/>
+    <Height>9.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="36" depth="8"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>11.3</HeightOffset>
+  </StatusBars>
+  <TurretHolder>
+    <TurretPoints>
+      <One>
+        <X>1.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </One>
+      <Two>
+        <X>-1.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Two>
+      <Three>
+        <X>4.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Three>
+      <Four>
+        <X>-4.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Four>
+      <Five>
+        <X>7.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Five>
+      <Six>
+        <X>-7.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Six>
+      <Seven>
+        <X>10.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Seven>
+      <Eight>
+        <X>-10.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Eight>
+      <Nine>
+        <X>1.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Nine>
+      <Ten>
+        <X>-1.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Ten>
+      <Eleven>
+        <X>4.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Eleven>
+      <Twelve>
+        <X>-4.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Twelve>
+      <Thirteen>
+        <X>7.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Thirteen>
+      <Fourteen>
+        <X>-7.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Fourteen>
+      <Fifteen>
+        <X>10.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Fifteen>
+      <Sixteen>
+        <X>-10.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Sixteen>
+    </TurretPoints>
+  </TurretHolder>
+  <VisualActor>
+    <Actor>structures/neolithic/ditch_long.xml</Actor>
+  </VisualActor>
+</Entity>

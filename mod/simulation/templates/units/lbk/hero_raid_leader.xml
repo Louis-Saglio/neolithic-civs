@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Raid leader: hero (section 8).
+-->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Auras datatype="tokens">
+      units/lbk_raid_leader
+      units/lbk_raid_leader_capture
+    </Auras>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Raid leader</GenericName>
+    <Tooltip>Hero. Soldiers within 40 m +10 % walk speed and attack; enemy structures within 20 m -20 % capture points regeneration.</Tooltip>
+    <History>An archetype: the leader of the late western raids, whose victims were killed by adze blows and arrows.</History>
+    <Icon>units/germ/hero_teutobod.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/bow_male.xml</Actor>
+  </VisualActor>
+</Entity>

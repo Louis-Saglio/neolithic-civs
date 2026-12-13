@@ -11,6 +11,7 @@ copy's mod/ linked in as `neolithic` plus the test harness mod
     tools/run.py --map random/mainland --seed 3 --minutes 10
     tools/run.py --visual --reveal --speed 2       # watch it (AI against AI, observer)
     tools/run.py --civ athen --minutes 2           # a vanilla civilisation (hidden in game setup)
+    tools/run.py --validate --minutes 1            # create one entity of every template of the mod first
 
 The JSON lines go to OUT/report.jsonl and the engine's output to
 OUT/stdout.log; errors and warnings of the engine log are printed at the end
@@ -46,7 +47,17 @@ def prepare_home(home, args):
     (mods / "neolithic").symlink_to(REPO / "mod")
     shutil.copytree(REPO / "tools/harness/mod", mods / "neolithic-harness")
     settings = {"minutes": args.minutes, "reportEvery": args.report_every}
+    if args.validate:
+        settings["validate"] = mod_templates()
+        settings["keep"] = args.visual
     (mods / "neolithic-harness/simulation/data/neolithic_harness.json").write_text(json.dumps(settings))
+
+
+def mod_templates():
+    """Every entity template of the mod, by template name (abstract and player templates excluded)."""
+    root = REPO / "mod/simulation/templates"
+    names = sorted(str(path.relative_to(root).with_suffix("")) for path in root.rglob("*.xml"))
+    return [name for name in names if not name.startswith(("special/", "template_", "mixins/"))]
 
 
 def build_command(args):
@@ -90,7 +101,7 @@ def summarise(state):
     """One line per report: minute, then per player phase, population, soldiers and fights."""
     parts = [f"min {state['minute']:5.1f}"]
     for p in state["players"]:
-        longhouses = [p["counts"].get(f"structures/lbk/longhouse_{stage}", 0) for stage in (1, 2, 3)]
+        longhouses = [p["counts"].get(f"structures/lbk/longhouse_stage{stage}", 0) for stage in (1, 2, 3)]
         parts.append(
             f"P{p['player']} {p['state'][:3]} {p['phase']:7} pop {p['population']:3}/{p['popLimit']:3} "
             f"sold {p['soldiers']:3} (in enemy land {p['soldiersInEnemyTerritory']:2}) "
@@ -119,6 +130,7 @@ def main():
     parser.add_argument("--timeout", type=float, default=3600, help="wall-clock seconds before the run is killed")
     parser.add_argument("--out", type=Path, help="output directory (default: scratch)")
     parser.add_argument("--quiet", action="store_true", help="print only the final summary")
+    parser.add_argument("--validate", action="store_true", help="first create one entity of every template of the mod")
     args = parser.parse_args()
 
     tag = f"{args.map.replace('/', '_')}-{args.civ}-p{args.players}-s{args.size}-seed{args.seed}"
@@ -146,6 +158,8 @@ def main():
                 turns += 1
                 continue
             log.write(line)
+            if line.startswith("[NEOLITHIC-VALIDATE] "):
+                print(line.rstrip(), flush=True)
             if line.startswith("[NEOLITHIC] "):
                 payload = line[len("[NEOLITHIC] ") :]
                 report.write(payload)

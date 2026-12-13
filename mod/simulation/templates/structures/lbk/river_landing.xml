@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  River landing: water (section 4, a hypothesis). Stand-in model: the Germanic dock.
+-->
+<Entity parent="template_structure_military_dock">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>River landing</GenericName>
+    <SpecificName>River landing</SpecificName>
+    <Tooltip>Build on the shore. Trains Dugout canoes. Fishing and small transport only.</Tooltip>
+    <History>A bank with a log jetty and a dugout under construction.</History>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/lbk/ship_fishing
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_fire_hollowed
+    </Technologies>
+  </Researcher>
+  <Footprint>
+    <Square width="22.0" depth="22.0"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="20.0" depth="20.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/germans/dock.xml</Actor>
+    <FoundationActor>structures/fndn_4x4_dock.xml</FoundationActor>
+  </VisualActor>
+</Entity>

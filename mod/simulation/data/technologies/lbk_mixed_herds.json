@@ -1,0 +1,31 @@
+{
+	"genericName": "Mixed herds",
+	"description": "Cattle, sheep, goats and pigs kept together from the start.",
+	"cost": {
+		"food": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
+	"icon": "breeding_herd.png",
+	"researchTime": 40,
+	"tooltip": "Livestock −25 % training time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.75
+		}
+	],
+	"affects": [
+		"Domestic"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,23 @@
+{
+	"genericName": "Drilled stone",
+	"description": "The drilled disc mace head of Schwanfeld.",
+	"cost": {
+		"stone": 300,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "stone_blocks.png",
+	"researchTime": 80,
+	"tooltip": "Unlocks the Disc-mace bearer.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

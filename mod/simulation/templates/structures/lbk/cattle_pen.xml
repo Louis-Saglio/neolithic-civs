@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cattle pen: livestock (section 4). Model: the Woikos pen.
+-->
+<Entity parent="template_structure_resource_corral">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Cattle pen</GenericName>
+    <SpecificName>Cattle pen</SpecificName>
+    <Tooltip>Raise Cows (from the Pioneer hamlet), Sheep, Goats and Pigs. Garrison animals to gain a trickle of food.</Tooltip>
+    <History>A wattle or post fence for small cattle, sheep, goats and pigs.</History>
+  </Identity>
+  <Footprint replace="">
+    <Square width="13" depth="13"/>
+    <Height>4.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="11" depth="11"/>
+  </Obstruction>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/lbk/cow
+      units/lbk/sheep
+      units/lbk/goat
+      units/lbk/pig
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_mixed_herds
+      lbk_dairying
+      lbk_mature_herds
+      lbk_neighbourhood_herds
+      lbk_hide_scraping
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/neolithic/pen.xml</Actor>
+  </VisualActor>
+</Entity>

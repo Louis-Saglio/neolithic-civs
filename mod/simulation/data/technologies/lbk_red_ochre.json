@@ -1,0 +1,32 @@
+{
+	"genericName": "Red ochre",
+	"description": "Red ochre was strewn in the graves.",
+	"cost": {
+		"food": 200,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "healing_rate.png",
+	"researchTime": 60,
+	"tooltip": "Elders +20 % heal rate.",
+	"modifications": [
+		{
+			"value": "Heal/Health",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Healer"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

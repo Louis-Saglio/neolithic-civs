@@ -1,0 +1,51 @@
+{
+	"genericName": "Producer settlements",
+	"description": "Mining villages 25 to 30 km from the settlements that used their flint.",
+	"cost": {
+		"food": 400,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "mining_metal_02.png",
+	"researchTime": 60,
+	"tooltip": "Workers +25 % flint gather rate; Flint-mining camps −25 % cost.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 1.25
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.chert",
+			"multiply": 1.25
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.obsidian",
+			"multiply": 1.25
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.radiolarite",
+			"multiply": 1.25
+		},
+		{
+			"value": "Cost/Resources/wood",
+			"multiply": 0.75,
+			"affects": [
+				"FlintCamp"
+			]
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

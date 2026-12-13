@@ -1,0 +1,31 @@
+{
+	"genericName": "Hide scraping",
+	"description": "Flint scrapers for hides: leather garments.",
+	"cost": {
+		"food": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
+	"icon": "armor_leather.png",
+	"researchTime": 40,
+	"tooltip": "Women +50 % health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.5
+		}
+	],
+	"affects": [
+		"FemaleCitizen"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

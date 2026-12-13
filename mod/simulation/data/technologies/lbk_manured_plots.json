@@ -1,0 +1,32 @@
+{
+	"genericName": "Manured plots",
+	"description": "Long-lived, manured plots, as the crops of Vaihingen show.",
+	"cost": {
+		"food": 200,
+		"wood": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "crop_rotation.png",
+	"researchTime": 80,
+	"tooltip": "Workers +20 % grain gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,32 @@
+{
+	"genericName": "Trench-bedded walls",
+	"description": "The later houses stand in continuous bedding trenches.",
+	"cost": {
+		"wood": 200,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "architecture.png",
+	"researchTime": 60,
+	"tooltip": "Longhouses +25 % capture points.",
+	"modifications": [
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"House"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

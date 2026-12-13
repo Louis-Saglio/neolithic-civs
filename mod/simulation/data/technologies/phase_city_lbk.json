@@ -1,0 +1,44 @@
+{
+	"genericName": "Agglomeration",
+	"specificName": {
+		"lbk": "Agglomeration"
+	},
+	"description": "The large village of the late phase, in neighbourhoods, closed by ditches and palisades.",
+	"cost": {
+		"wood": 750,
+		"stone": 200,
+		"metal": 500
+	},
+	"requirements": {
+		"entity": {
+			"class": "Town",
+			"number": 3
+		}
+	},
+	"requirementsTooltip": "Requires three Town Structures.",
+	"supersedes": "phase_town_lbk",
+	"replaces": [
+		"phase_city"
+	],
+	"icon": "city_phase.png",
+	"researchTime": 60,
+	"tooltip": "Advance to City Phase, which unlocks more entities and technologies. Civic Centers +25% territory influence radius. Structures +20% damage and +1 capture points regeneration rate for garrisoned units.",
+	"modifications": [
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"add": 1,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25,
+			"affects": "CivCentre"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_phase.xml"
+}

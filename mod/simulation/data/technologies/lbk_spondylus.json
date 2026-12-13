@@ -1,0 +1,32 @@
+{
+	"genericName": "Spondylus exchange",
+	"description": "Spondylus shell from the Aegean, carried hand to hand into central Europe.",
+	"cost": {
+		"wood": 150,
+		"metal": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "trade_routes.png",
+	"researchTime": 60,
+	"tooltip": "Traders +15 % trade gain.",
+	"modifications": [
+		{
+			"value": "Trader/GainMultiplier",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Trader"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

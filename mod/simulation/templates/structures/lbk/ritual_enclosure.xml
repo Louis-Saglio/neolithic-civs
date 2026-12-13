@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ritual enclosure: the wonder (section 9). Stand-in model: the Germanic wonder.
+-->
+<Entity parent="template_structure_wonder">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Ritual enclosure</GenericName>
+    <SpecificName>Ritual enclosure</SpecificName>
+    <Tooltip>Elders +20 % heal rate; soldiers +0.5 health regeneration rate while idle.</Tooltip>
+    <History>After Herxheim: a double ring of long pits around an open area, with feasting hearths and deposits of smashed fine pottery.</History>
+  </Identity>
+  <Cost>
+    <Resources>
+      <food>1500</food>
+      <wood>1500</wood>
+      <stone>300</stone>
+      <metal>800</metal>
+    </Resources>
+  </Cost>
+  <Auras datatype="tokens">
+      structures/lbk_enclosure_elders
+      structures/lbk_enclosure_soldiers
+    </Auras>
+  <Loot>
+    <food>150</food>
+    <wood>150</wood>
+    <stone>30</stone>
+    <metal>80</metal>
+  </Loot>
+  <Footprint replace="">
+    <Circle radius="20.0"/>
+    <Height>20.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="32.0" depth="32.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/germans/wonder.xml</Actor>
+    <FoundationActor>structures/fndn_9x9.xml</FoundationActor>
+  </VisualActor>
+</Entity>

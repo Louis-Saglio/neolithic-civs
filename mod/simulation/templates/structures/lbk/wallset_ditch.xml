@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ditch and palisade wall set (section 4), Settlement chamber.
+-->
+<Entity parent="template_wallset">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Ditch and palisade</GenericName>
+    <SpecificName>Ditch and palisade</SpecificName>
+    <Tooltip>Close the village inside an interrupted ditch and palisade. Costs wood and food (the labour of digging).</Tooltip>
+    <Icon>structures/palisade_wall.png</Icon>
+  </Identity>
+  <WallSet>
+    <Templates>
+      <Tower>structures/lbk/corner_post</Tower>
+      <Gate>structures/lbk/screened_gate</Gate>
+      <WallLong>structures/lbk/ditch_long</WallLong>
+      <WallMedium>structures/lbk/ditch_medium</WallMedium>
+      <WallShort>structures/lbk/ditch_short</WallShort>
+      <Fort>structures/lbk/great_longhouse</Fort>
+    </Templates>
+    <MaxTowerOverlap>0.80</MaxTowerOverlap>
+    <MinTowerOverlap>0.05</MinTowerOverlap>
+  </WallSet>
+</Entity>

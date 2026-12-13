@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cow (section 5): trainable from the Pioneer hamlet; its garrison trickle starts at +1 food
+  and grows with Dairying and Mature herds (bonus 2).
+  Its garrison aura works in the Cattle pen and in the byre of a Longhouse.
+-->
+<Entity parent="gaia/fauna_cattle_cow_trainable">
+  <Auras datatype="tokens" replace="">
+      units/lbk_cow_milk
+      units/lbk_cow_dairying
+      units/lbk_cow_mature
+    </Auras>
+  <Identity>
+    <Classes datatype="tokens">Cattle</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

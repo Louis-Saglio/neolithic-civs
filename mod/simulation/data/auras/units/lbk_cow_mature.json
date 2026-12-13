@@ -1,0 +1,17 @@
+{
+	"type": "garrison",
+	"affects": [
+		"Corral",
+		"Byre"
+	],
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/food",
+			"add": 1
+		}
+	],
+	"auraName": "Mature herds",
+	"auraDescription": "Garrisoned: +1 more food per trickle (Mature herds).",
+	"stackable": true,
+	"requiredTechnology": "lbk_mature_herds"
+}

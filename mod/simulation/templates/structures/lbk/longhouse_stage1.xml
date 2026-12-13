@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Longhouse, stage 1 (section 4). The footprint is the full house plot at every stage
+  (the yard of the Hofplatz layout), so that the upgrades never collide with neighbours.
+-->
+<Entity parent="template_structure_civic_house_big">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Longhouse</GenericName>
+    <SpecificName>Longhouse, living section</SpecificName>
+    <Tooltip>Housing. Grows by upgrade: a byre (stage 2) and a grain loft (stage 3, Settlement chamber).</Tooltip>
+    <History>A timber house of posts and wattle and daub; it grows section by section with the household.</History>
+  </Identity>
+  <Cost>
+    <BuildTime>30</BuildTime>
+    <Resources>
+      <wood>75</wood>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <Max>3</Max>
+  </GarrisonHolder>
+  <Health>
+    <Max>800</Max>
+  </Health>
+  <Loot>
+    <wood>15</wood>
+  </Loot>
+  <Population>
+    <Bonus>5</Bonus>
+  </Population>
+  <Footprint replace="">
+    <Square width="12" depth="32"/>
+    <Height>7.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="10" depth="30"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_wattle_daub
+      lbk_trench_walls
+      lbk_bowmen_door
+      lbk_sealed_jars
+    </Technologies>
+  </Researcher>
+  <Trainer disable=""/>
+  <Upgrade>
+    <Byre>
+      <Entity>structures/lbk/longhouse_stage2</Entity>
+      <Tooltip>Add a byre section: 7 population, room for 2 animals that give a food trickle, trains Cows.</Tooltip>
+      <Cost>
+        <wood>60</wood>
+      </Cost>
+      <Time>25</Time>
+    </Byre>
+  </Upgrade>
+  <VisualActor>
+    <Actor>structures/neolithic/longhouse_stage1.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
+  </VisualActor>
+</Entity>

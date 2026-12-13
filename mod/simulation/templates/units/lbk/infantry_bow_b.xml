@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bowman (section 5): costs 10 flint for the arrowheads and 10 wood less than the parent.
+-->
+<Entity parent="template_unit_infantry_ranged_archer">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/lbk/civil_centre
+      structures/lbk/daughter_hamlet
+      structures/lbk/longhouse_stage1
+      structures/lbk/storage_pits
+      structures/lbk/carpentry_yard
+      structures/lbk/flint_camp
+      structures/lbk/field
+      structures/lbk/cattle_pen
+      structures/lbk/well
+      structures/lbk/toolmaker
+      structures/lbk/cemetery
+      structures/lbk/exchange_place
+      structures/lbk/river_landing
+      structures/lbk/great_longhouse
+      structures/lbk/ritual_enclosure
+      structures/wallset_palisade
+      structures/lbk/wallset_ditch
+    </Entities>
+  </Builder>
+  <Cost>
+    <Resources>
+      <food>50</food>
+      <wood>40</wood>
+      <metal>10</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Bowman</GenericName>
+    <SelectionGroupName>units/lbk/infantry_bow_b</SelectionGroupName>
+    <History>A plain self bow and flint or bone arrowheads.</History>
+    <Icon>units/cart/infantry_archer.png</Icon>
+  </Identity>
+  <Loot>
+    <wood>4</wood>
+    <metal>1</metal>
+  </Loot>
+  <ResourceGatherer>
+    <Rates>
+      <metal.chert>0.5</metal.chert>
+      <metal.obsidian>0.5</metal.obsidian>
+      <metal.radiolarite>0.5</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <Promotion>
+    <Entity>units/lbk/infantry_bow_a</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/bow_male.xml</Actor>
+  </VisualActor>
+</Entity>

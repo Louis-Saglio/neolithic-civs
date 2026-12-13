@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Veteran adze-bearer: champion (section 5). +3 crush, walk speed -5 %;
+  the parent's flint cost is split between stone and flint.
+-->
+<Entity parent="template_unit_champion_infantry_axeman">
+  <Attack>
+    <Melee>
+      <AttackName>Heavy adze</AttackName>
+      <Damage>
+        <Crush>9</Crush>
+      </Damage>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <stone>40</stone>
+      <metal>40</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Veteran adze-bearer</GenericName>
+    <History>The older men buried with heavy U-section adzes.</History>
+    <Classes datatype="tokens">Veteran</Classes>
+    <Icon>units/germ/champion_infantry_axeman.png</Icon>
+  </Identity>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.95</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/adze_male.xml</Actor>
+  </VisualActor>
+</Entity>

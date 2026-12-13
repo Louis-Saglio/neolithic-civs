@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Raider bowman: champion (section 5). Walk speed +10 %, health 10 % below the parent's.
+-->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Health>
+    <Max>108</Max>
+  </Health>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Raider bowman</GenericName>
+    <History>The western raiding bowmen of the late phase, elongated triangular points.</History>
+    <Icon>units/kush/champion_archer.png</Icon>
+  </Identity>
+  <UnitMotion>
+    <WalkSpeed op="mul">1.1</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/bow_male.xml</Actor>
+  </VisualActor>
+</Entity>

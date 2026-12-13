@@ -1,0 +1,14 @@
+{
+	"type": "player",
+	"affects": [
+		"Player"
+	],
+	"modifications": [
+		{
+			"value": "Player/BarterMultiplier/Buy/metal",
+			"multiply": 0.9
+		}
+	],
+	"auraName": "Exchange partners",
+	"auraDescription": "Flint −10 % barter buy price."
+}

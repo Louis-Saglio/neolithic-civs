@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Longhouse, stage 3: living section, byre and grain loft (section 4): a small barracks and a food dropsite.
+  The bow attack only fires with Bowmen inside, which the Bowmen at the door technology allows.
+-->
+<Entity parent="template_structure_civic_house_big">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Longhouse</GenericName>
+    <SpecificName>Full longhouse</SpecificName>
+    <Tooltip>Housing, food dropsite. Garrison 2 animals in the byre for a food trickle. Trains Adze-men and Bowmen one at a time, Cows, and Women after Extended households.</Tooltip>
+    <History>The south-east section with heavy double posts, read as a raised grain loft.</History>
+    <Classes datatype="tokens">Byre LonghouseFull DropsiteFood</Classes>
+  </Identity>
+  <Cost>
+    <BuildTime>30</BuildTime>
+    <Resources>
+      <wood>210</wood>
+    </Resources>
+  </Cost>
+  <Attack>
+    <Ranged>
+      <AttackName>Bow</AttackName>
+      <Damage>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>50</MaxRange>
+      <PrepareTime>400</PrepareTime>
+      <RepeatTime>4000</RepeatTime>
+      <Projectile>
+        <Speed>100</Speed>
+        <Spread>2</Spread>
+        <Gravity>50</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="3"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>0</DefaultArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Archer</GarrisonArrowClasses>
+  </BuildingAI>
+  <GarrisonHolder>
+    <Max>2</Max>
+    <List datatype="tokens" replace="">Animal</List>
+    <EjectClassesOnDestroy datatype="tokens" replace="">Unit</EjectClassesOnDestroy>
+    <LoadingRange>4</LoadingRange>
+  </GarrisonHolder>
+  <ResourceTrickle>
+    <Rates>
+      <food>0</food>
+    </Rates>
+    <Interval>5000</Interval>
+  </ResourceTrickle>
+  <Health>
+    <Max>1200</Max>
+  </Health>
+  <Loot>
+    <wood>40</wood>
+  </Loot>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <ResourceDropsite>
+    <Types>food</Types>
+    <Sharable>true</Sharable>
+  </ResourceDropsite>
+  <Footprint replace="">
+    <Square width="12" depth="32"/>
+    <Height>7.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="10" depth="30"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_wattle_daub
+      lbk_trench_walls
+      lbk_bowmen_door
+      lbk_sealed_jars
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <BatchTimeModifier>1.0</BatchTimeModifier>
+    <Entities datatype="tokens" replace="">
+      units/lbk/infantry_adze_b
+      units/lbk/infantry_bow_b
+      units/lbk/support_female_citizen_house
+      units/lbk/cow
+    </Entities>
+  </Trainer>
+  <VisualActor>
+    <Actor>structures/neolithic/longhouse_stage3.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
+  </VisualActor>
+</Entity>

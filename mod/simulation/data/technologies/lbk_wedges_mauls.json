@@ -1,0 +1,32 @@
+{
+	"genericName": "Wedges and mauls",
+	"description": "Oak trunks split with wedges into planks and posts.",
+	"cost": {
+		"wood": 300,
+		"stone": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "wood_axe_02.png",
+	"researchTime": 60,
+	"tooltip": "Workers +25 % wood gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

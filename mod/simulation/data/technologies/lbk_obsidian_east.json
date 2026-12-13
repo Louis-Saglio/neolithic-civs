@@ -1,0 +1,36 @@
+{
+	"genericName": "Obsidian from the east",
+	"description": "Carpathian obsidian reached Vráble.",
+	"cost": {
+		"wood": 300,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "trade_caravan.png",
+	"researchTime": 80,
+	"tooltip": "Traders +15 % trade gain and +10 % walk speed.",
+	"modifications": [
+		{
+			"value": "Trader/GainMultiplier",
+			"multiply": 1.15
+		},
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Trader"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

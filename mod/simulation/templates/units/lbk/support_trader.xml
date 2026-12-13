@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Exchange carrier: trader on foot (section 5), walk speed 10 % below the parent's.
+-->
+<Entity parent="template_unit_support_trader">
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <metal>40</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Exchange carrier</GenericName>
+    <History>On foot, a pack on the back: flint blades, adze blanks, shell.</History>
+    <Icon>units/celt/support_trader.png</Icon>
+  </Identity>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.9</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/unarmed_male.xml</Actor>
+  </VisualActor>
+</Entity>

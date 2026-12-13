@@ -1,0 +1,36 @@
+{
+	"genericName": "Spindle and loom weights",
+	"description": "Spindle whorls and, at late Herxheim, loom weights: woven linen and bast.",
+	"cost": {
+		"food": 300,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "loom.png",
+	"researchTime": 80,
+	"tooltip": "Women +1 hack and +1 pierce resistance.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1
+		}
+	],
+	"affects": [
+		"FemaleCitizen"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

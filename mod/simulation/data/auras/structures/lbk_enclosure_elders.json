@@ -1,0 +1,14 @@
+{
+	"type": "global",
+	"affects": [
+		"Healer"
+	],
+	"modifications": [
+		{
+			"value": "Heal/Health",
+			"multiply": 1.2
+		}
+	],
+	"auraName": "Feasts of the enclosure",
+	"auraDescription": "Elders +20 % heal rate."
+}

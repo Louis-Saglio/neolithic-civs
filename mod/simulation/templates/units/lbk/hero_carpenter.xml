@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Master carpenter: hero (section 8).
+-->
+<Entity parent="template_unit_hero_infantry_axeman">
+  <Auras datatype="tokens">
+      units/lbk_carpenter_builders
+      units/lbk_carpenter_structures
+    </Auras>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Master carpenter</GenericName>
+    <Tooltip>Hero. Builders within 40 m +30 % build and repair rate; own structures within 40 m +15 % health.</Tooltip>
+    <History>An archetype: the builders of the Altscherbitz, Kückhoven and Morschenich wells, who felled oaks of up to 1 m with stone adzes.</History>
+    <Icon>units/germ/hero_boiorix.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/adze_male.xml</Actor>
+  </VisualActor>
+</Entity>

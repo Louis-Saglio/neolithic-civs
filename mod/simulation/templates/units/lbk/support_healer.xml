@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Elder: healer (section 5), heal rate 10 % below the parent's. One rank only.
+-->
+<Entity parent="template_unit_support_healer">
+  <Auras datatype="tokens">
+      units/lbk_elder
+    </Auras>
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <stone>20</stone>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Heal>
+    <Health>4.5</Health>
+  </Heal>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Elder</GenericName>
+    <Tooltip>Heal units. Soldiers within 15 m need 10 % less experience to promote.</Tooltip>
+    <History>An older man or woman: status came with age. Healing is a hypothesis.</History>
+    <Icon>units/celt/support_healer.png</Icon>
+  </Identity>
+  <Promotion disable=""/>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/unarmed_male.xml</Actor>
+  </VisualActor>
+</Entity>

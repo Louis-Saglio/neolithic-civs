@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Exchange place: barter and trade (section 4). Stand-in model: the Germanic market.
+-->
+<Entity parent="template_structure_economic_market">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Exchange place</GenericName>
+    <SpecificName>Exchange place</SpecificName>
+    <History>Open ground with racks of flint blades, adze blanks, shell and pots.</History>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/lbk/support_trader
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_spondylus
+      lbk_obsidian_east
+      lbk_boundary_pots
+    </Technologies>
+  </Researcher>
+  <Footprint>
+    <Square width="30.0" depth="30.0"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="30.0" depth="30.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/germans/market.xml</Actor>
+    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+  </VisualActor>
+</Entity>

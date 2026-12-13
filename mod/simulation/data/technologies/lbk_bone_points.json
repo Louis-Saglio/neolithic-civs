@@ -1,0 +1,40 @@
+{
+	"pair": "pair_lbk_arrowheads",
+	"genericName": "Bone points",
+	"description": "Bone arrowheads, as at Schwetzingen; trapezes in the east.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "arrow.png",
+	"researchTime": 60,
+	"tooltip": "Archers −10 flint cost; Bowmen +10 wood cost.",
+	"modifications": [
+		{
+			"value": "Cost/Resources/metal",
+			"add": -10,
+			"affects": [
+				"Archer"
+			]
+		},
+		{
+			"value": "Cost/Resources/wood",
+			"add": 10,
+			"affects": [
+				"Archer CitizenSoldier"
+			]
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

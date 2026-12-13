@@ -1,0 +1,32 @@
+{
+	"genericName": "Saddle querns",
+	"description": "Grinding slabs of sandstone in every house.",
+	"cost": {
+		"wood": 200,
+		"stone": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "grain_harvesting.png",
+	"researchTime": 60,
+	"tooltip": "Workers +20 % grain gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,44 @@
+{
+	"genericName": "Bark bags and cord",
+	"description": "Bags of bark and cords of bast were found in the well of Altscherbitz.",
+	"cost": {
+		"food": 150,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
+	"icon": "gather_basket_empty.png",
+	"researchTime": 40,
+	"tooltip": "Workers +5 capacity for every resource.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Capacities/food",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/wood",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/stone",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/metal",
+			"add": 5
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

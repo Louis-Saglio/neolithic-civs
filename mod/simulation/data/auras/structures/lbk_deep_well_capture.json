@@ -1,0 +1,16 @@
+{
+	"type": "range",
+	"radius": 30,
+	"affects": [
+		"Structure"
+	],
+	"modifications": [
+		{
+			"value": "Capturable/RegenRate",
+			"add": 1
+		}
+	],
+	"auraName": "Water inside the enclosure",
+	"auraDescription": "Structures within 30 m +1 capture points regeneration rate.",
+	"stackable": false
+}

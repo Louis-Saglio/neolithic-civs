@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Timber-lined well (section 4): a farmstead without dropsite, with a grain aura.
+  The aura applies to the workers within 30 m, who are the gatherers of the fields there.
+  Stand-in model: a vanilla well.
+-->
+<Entity parent="template_structure_economic_farmstead">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Timber-lined well</GenericName>
+    <SpecificName>Timber-lined well</SpecificName>
+    <Tooltip>Workers within 30 m +10 % grain gather rate. At least 60 m from another well. Upgrade to a Deep box well in Agglomeration.</Tooltip>
+    <History>A square box of oak planks with notched corners, sunk into the loess.</History>
+    <Classes datatype="tokens">-DropsiteFood</Classes>
+    <VisibleClasses datatype="tokens">-Farmstead -Village Town Well</VisibleClasses>
+    <Icon>structures/farmstead.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources>
+      <wood>150</wood>
+      <stone>50</stone>
+    </Resources>
+  </Cost>
+  <Auras datatype="tokens">
+      structures/lbk_well
+    </Auras>
+  <BuildRestrictions>
+    <Distance>
+      <FromClass>Well</FromClass>
+      <MinDistance>60</MinDistance>
+    </Distance>
+  </BuildRestrictions>
+  <Footprint replace="">
+    <Square width="7" depth="7"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="5" depth="5"/>
+  </Obstruction>
+  <Loot>
+    <wood>20</wood>
+    <stone>5</stone>
+  </Loot>
+  <ResourceDropsite disable=""/>
+  <Researcher disable=""/>
+  <Upgrade>
+    <Deep>
+      <Entity>structures/lbk/well_deep</Entity>
+      <Tooltip>Dig to 15 m: the aura becomes +15 % grain gather rate and +1 capture points regeneration to structures within 30 m.</Tooltip>
+      <Cost>
+        <wood>200</wood>
+        <stone>100</stone>
+      </Cost>
+      <Time>60</Time>
+      <Requirements>
+        <Techs datatype="tokens">phase_city</Techs>
+      </Requirements>
+    </Deep>
+  </Upgrade>
+  <VisualActor>
+    <Actor>props/special/eyecandy/well_1_a.xml</Actor>
+  </VisualActor>
+</Entity>

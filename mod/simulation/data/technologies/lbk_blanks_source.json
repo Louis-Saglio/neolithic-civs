@@ -1,0 +1,32 @@
+{
+	"genericName": "Blanks at the source",
+	"description": "Adze blanks roughed out at the quarry, as at Wange.",
+	"cost": {
+		"food": 400,
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "mining_stone_02.png",
+	"researchTime": 80,
+	"tooltip": "Workers +25 % stone gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/stone.rock",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

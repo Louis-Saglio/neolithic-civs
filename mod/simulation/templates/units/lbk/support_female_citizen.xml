@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Woman (section 5): grain gather rate +10 % (saddle querns).
+-->
+<Entity parent="template_unit_support_female_citizen">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Woman</GenericName>
+    <History>Querns, sickles and hide scrapers: the work of the household.</History>
+    <Icon>units/celt/support_female_citizen.png</Icon>
+  </Identity>
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/lbk/civil_centre
+      structures/lbk/daughter_hamlet
+      structures/lbk/longhouse_stage1
+      structures/lbk/storage_pits
+      structures/lbk/carpentry_yard
+      structures/lbk/flint_camp
+      structures/lbk/field
+      structures/lbk/cattle_pen
+      structures/lbk/well
+      structures/lbk/toolmaker
+      structures/lbk/cemetery
+      structures/lbk/exchange_place
+      structures/lbk/river_landing
+      structures/lbk/great_longhouse
+      structures/lbk/ritual_enclosure
+      structures/wallset_palisade
+      structures/lbk/wallset_ditch
+    </Entities>
+  </Builder>
+  <ResourceGatherer>
+    <Rates>
+      <food.grain>0.55</food.grain>
+      <metal.chert>0.35</metal.chert>
+      <metal.obsidian>0.35</metal.obsidian>
+      <metal.radiolarite>0.35</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/unarmed_female.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -2,8 +2,11 @@
  * Neolithic harness: every few game minutes, prints the state of each player
  * as one "[NEOLITHIC] {json}" line on stdout (phase, population, entities by
  * template, soldiers inside enemy territory, combat statistics); ends the
- * game after the set number of minutes. Settings:
- * simulation/data/neolithic_harness.json (written by tools/run.py).
+ * game after the set number of minutes. With "validate", it first creates
+ * one entity of every listed template for player 1 and loads every
+ * technology and aura, so that schema and missing-file errors of the whole
+ * mod show in one run (in a visual run they stay on the map). Settings: simulation/data/neolithic_harness.json
+ * (written by tools/run.py).
  */
 Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 {
@@ -84,9 +87,43 @@ Trigger.prototype.NeolithicHarnessEnd = function()
 	Engine.QueryInterface(SYSTEM_ENTITY, IID_EndGameManager).MarkPlayersAsWon(players, () => "Harness: time is up.", () => "");
 };
 
+Trigger.prototype.NeolithicHarnessValidate = function(data)
+{
+	const templates = data.templates;
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	const centre = cmpRangeManager.GetEntitiesByPlayer(1).find(entity =>
+		Engine.QueryInterface(entity, IID_Identity)?.HasClass("CivCentre"));
+	const origin = Engine.QueryInterface(centre, IID_Position).GetPosition2D();
+	const failed = [];
+	// A grid of 8 columns, 30 m apart, starting 50 m from the civic centre towards the map centre.
+	const half = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetMapSize() / 2;
+	const forward = new Vector2D(half - origin.x, half - origin.y).normalize();
+	const side = forward.perpendicular();
+	templates.forEach((template, index) => {
+		const entity = Engine.AddEntity(template);
+		if (entity == INVALID_ENTITY)
+		{
+			failed.push(template);
+			return;
+		}
+		Engine.QueryInterface(entity, IID_Ownership)?.SetOwner(1);
+		const row = Math.floor(index / 8);
+		const column = index % 8 - 3.5;
+		const position = Vector2D.add(origin, Vector2D.mult(forward, 50 + 30 * row)).add(Vector2D.mult(side, 30 * column));
+		Engine.QueryInterface(entity, IID_Position)?.JumpTo(position.x, position.y);
+		if (!data.keep)
+			Engine.DestroyEntity(entity);
+	});
+	const techs = Object.keys(TechnologyTemplates.GetAll()).length;
+	const auras = Object.keys(AuraTemplates.GetAll()).length;
+	print("[NEOLITHIC-VALIDATE] " + JSON.stringify({ "templates": templates.length, "failed": failed, "techs": techs, "auras": auras }) + "\n");
+};
+
 {
 	const settings = Engine.ReadJSONFile("simulation/data/neolithic_harness.json");
 	const cmpTrigger = Engine.QueryInterface(SYSTEM_ENTITY, IID_Trigger);
+	if (settings.validate)
+		cmpTrigger.DoAfterDelay(100, "NeolithicHarnessValidate", { "templates": settings.validate, "keep": settings.keep });
 	cmpTrigger.DoAfterDelay(200, "NeolithicHarnessReport", {});
 	cmpTrigger.DoRepeatedly(settings.reportEvery * 60000, "NeolithicHarnessReport", {}, settings.reportEvery * 60000);
 	if (settings.minutes > 0)

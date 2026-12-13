@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Longhouse, stage 2: living section and byre (section 4). Its cost is the sum paid for stage 1 and the upgrade.
+-->
+<Entity parent="template_structure_civic_house_big">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Longhouse</GenericName>
+    <SpecificName>Longhouse with byre</SpecificName>
+    <Tooltip>Housing. Garrison 2 animals in the byre for a food trickle. Trains Cows. Upgrade to stage 3 (grain loft) in Settlement chamber.</Tooltip>
+    <History>The north-west section with a full wall trench, read as a winter stall.</History>
+    <Classes datatype="tokens">Byre</Classes>
+  </Identity>
+  <Cost>
+    <BuildTime>30</BuildTime>
+    <Resources>
+      <wood>135</wood>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <Max>2</Max>
+    <List datatype="tokens" replace="">Animal</List>
+    <EjectClassesOnDestroy datatype="tokens" replace="">Unit</EjectClassesOnDestroy>
+    <LoadingRange>4</LoadingRange>
+  </GarrisonHolder>
+  <ResourceTrickle>
+    <Rates>
+      <food>0</food>
+    </Rates>
+    <Interval>5000</Interval>
+  </ResourceTrickle>
+  <Health>
+    <Max>1000</Max>
+  </Health>
+  <Loot>
+    <wood>25</wood>
+  </Loot>
+  <Population>
+    <Bonus>7</Bonus>
+  </Population>
+  <Footprint replace="">
+    <Square width="12" depth="32"/>
+    <Height>7.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="10" depth="30"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_wattle_daub
+      lbk_trench_walls
+      lbk_bowmen_door
+      lbk_sealed_jars
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <BatchTimeModifier>1.0</BatchTimeModifier>
+    <Entities datatype="tokens" replace="">
+      units/lbk/cow
+    </Entities>
+  </Trainer>
+  <Upgrade>
+    <Loft>
+      <Entity>structures/lbk/longhouse_stage3</Entity>
+      <Tooltip>Add a grain loft: 10 population, food dropsite, trains Adze-men and Bowmen.</Tooltip>
+      <Cost>
+        <wood>75</wood>
+      </Cost>
+      <Time>30</Time>
+      <Requirements>
+        <Techs datatype="tokens">phase_town</Techs>
+      </Requirements>
+    </Loft>
+  </Upgrade>
+  <VisualActor>
+    <Actor>structures/neolithic/longhouse_stage2.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
+  </VisualActor>
+</Entity>

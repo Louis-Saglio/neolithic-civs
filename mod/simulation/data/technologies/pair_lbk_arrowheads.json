@@ -1,0 +1,8 @@
+{
+	"genericName": "Arrowheads",
+	"top": "lbk_elongated_points",
+	"bottom": "lbk_bone_points",
+	"requirements": {
+		"civ": "lbk"
+	}
+}

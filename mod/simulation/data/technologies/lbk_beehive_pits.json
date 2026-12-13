@@ -1,0 +1,39 @@
+{
+	"genericName": "Beehive pits",
+	"description": "Sealed pits shaped like beehives below the ground, one per house at Vráble.",
+	"cost": {
+		"wood": 150,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "mining_pit.png",
+	"researchTime": 60,
+	"tooltip": "Storage pits +50 % health; Women +5 food capacity.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.5,
+			"affects": [
+				"Farmstead"
+			]
+		},
+		{
+			"value": "ResourceGatherer/Capacities/food",
+			"add": 5,
+			"affects": [
+				"FemaleCitizen"
+			]
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

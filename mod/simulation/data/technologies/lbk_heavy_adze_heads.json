@@ -1,0 +1,36 @@
+{
+	"genericName": "Heavy adze heads",
+	"description": "Adzes of 100 to 400 g in the graves of older men.",
+	"cost": {
+		"food": 400,
+		"stone": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "battle_axe_02.png",
+	"researchTime": 80,
+	"tooltip": "Melee infantry +15 % hack and crush damage.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Infantry Melee"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

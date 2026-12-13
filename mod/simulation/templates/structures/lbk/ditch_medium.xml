@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ditch and palisade, medium piece (section 4): the parent's stone cost paid in wood plus half of it in food;
+  health 30 % below the parent's. Footprint and turret points of the Germanic wooden wall.
+-->
+<Entity parent="template_structure_defensive_wall_medium">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Ditch and palisade</GenericName>
+    <SpecificName>Ditch and palisade</SpecificName>
+    <Tooltip>An interrupted V-ditch with an inner palisade.</Tooltip>
+    <History>Double ditch and palisade enclosures of the late phase, Vráble and Herxheim.</History>
+  </Identity>
+  <Cost>
+    <Resources>
+      <food>12</food>
+      <wood>24</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>1400</Max>
+  </Health>
+  <Loot>
+    <wood>6</wood>
+    <stone>0</stone>
+  </Loot>
+  <ProductionQueue/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_communal_digging
+      lbk_v_ditch
+      lbk_baffled_gates
+    </Technologies>
+  </Researcher>
+  <Footprint>
+    <Square width="26.0" depth="12.0"/>
+    <Height>9.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="24.0" depth="8.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>11.3</HeightOffset>
+  </StatusBars>
+  <TurretHolder>
+    <TurretPoints>
+      <One>
+        <X>1.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </One>
+      <Two>
+        <X>-1.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Two>
+      <Three>
+        <X>4.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Three>
+      <Four>
+        <X>-4.5</X>
+        <Y>9.5</Y>
+        <Z>1</Z>
+      </Four>
+      <Five>
+        <X>1.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Five>
+      <Six>
+        <X>-1.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Six>
+      <Seven>
+        <X>4.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Seven>
+      <Eight>
+        <X>-4.5</X>
+        <Y>9.5</Y>
+        <Z>-1</Z>
+      </Eight>
+    </TurretPoints>
+  </TurretHolder>
+  <VisualActor>
+    <Actor>structures/neolithic/ditch_medium.xml</Actor>
+  </VisualActor>
+</Entity>

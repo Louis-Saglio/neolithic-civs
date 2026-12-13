@@ -1,0 +1,16 @@
+{
+	"type": "range",
+	"radius": 30,
+	"affects": [
+		"Worker"
+	],
+	"modifications": [
+		{
+			"value": "ResourceGatherer/BaseSpeed",
+			"multiply": 1.1
+		}
+	],
+	"auraName": "Prestige",
+	"auraDescription": "Workers within 30 m +10 % gather rate.",
+	"overlayIcon": "art/textures/ui/session/auras/build_bonus.png"
+}

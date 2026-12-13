@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Great longhouse: elite building (section 4), health 20 % below the parent's.
+-->
+<Entity parent="template_structure_military_fortress">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Great longhouse</GenericName>
+    <SpecificName>Great longhouse</SpecificName>
+    <Tooltip>Trains champions and heroes. Garrison soldiers for additional arrows.</Tooltip>
+    <History>A longhouse of 45 m or more, the largest of the culture.</History>
+  </Identity>
+  <Cost>
+    <Resources>
+      <wood>700</wood>
+      <stone>150</stone>
+      <metal>150</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>4160</Max>
+  </Health>
+  <Loot>
+    <wood>70</wood>
+    <stone>15</stone>
+    <metal>15</metal>
+  </Loot>
+  <Footprint replace="">
+    <Square width="16" depth="54"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="14" depth="52"/>
+  </Obstruction>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/lbk/champion_infantry_adze
+      units/lbk/champion_infantry_mace
+      units/lbk/champion_infantry_bow
+      units/lbk/hero_carpenter
+      units/lbk/hero_armring
+      units/lbk/hero_raid_leader
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_raiding_parties
+      lbk_old_men
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/neolithic/longhouse_great.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
+  </VisualActor>
+</Entity>

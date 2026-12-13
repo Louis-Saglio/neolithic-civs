@@ -1,0 +1,32 @@
+{
+	"genericName": "Burial among the houses",
+	"description": "The dead were also buried beside the houses.",
+	"cost": {
+		"food": 300,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "hospital.png",
+	"researchTime": 60,
+	"tooltip": "Structures (except walls) heal garrisoned units +1 health per second.",
+	"modifications": [
+		{
+			"value": "GarrisonHolder/BuffHeal",
+			"add": 1
+		}
+	],
+	"affects": [
+		"Structure !Wall"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

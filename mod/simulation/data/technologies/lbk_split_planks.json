@@ -1,0 +1,32 @@
+{
+	"genericName": "Split planks",
+	"description": "Radially split oak planks, as in the box wells.",
+	"cost": {
+		"wood": 500,
+		"stone": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "wood_saw_two_man.png",
+	"researchTime": 80,
+	"tooltip": "Structures −10 % wood cost.",
+	"modifications": [
+		{
+			"value": "Cost/Resources/wood",
+			"multiply": 0.9
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Daughter hamlet: secondary centre and producer settlement (section 4, bonuses 3 and 4).
+  Build time is the parent's minus 25 % (One house plan across the loess);
+  territory radius is the Founders' longhouse's minus 30 %.
+-->
+<Entity parent="template_structure_civic_civil_centre_military_colony">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Daughter hamlet</GenericName>
+    <SpecificName>Daughter hamlet</SpecificName>
+    <Tooltip>Build in own or neutral territory, away from other centres. Territory root. Trains Women, Adze-men and Bowmen. Producer settlement: workers within 50 m +15 % flint and stone gather rate.</Tooltip>
+    <History>A small farm of the settlement chamber, two sections long; planted beside a distant flint source, the mining village.</History>
+  </Identity>
+  <Cost>
+    <BuildTime>225</BuildTime>
+    <Resources>
+      <wood>350</wood>
+      <stone>0</stone>
+      <metal>100</metal>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="11" depth="24"/>
+    <Height>7.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="9" depth="22"/>
+  </Obstruction>
+  <Loot>
+    <wood>50</wood>
+    <stone>0</stone>
+    <metal>15</metal>
+  </Loot>
+  <Population>
+    <Bonus>10</Bonus>
+  </Population>
+  <TerritoryInfluence>
+    <Radius>98</Radius>
+  </TerritoryInfluence>
+  <Auras datatype="tokens">
+      structures/lbk_producer_settlement
+    </Auras>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/lbk/support_female_citizen
+      units/lbk/infantry_adze_b
+      units/lbk/infantry_bow_b
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/neolithic/longhouse_hamlet.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
+  </VisualActor>
+</Entity>

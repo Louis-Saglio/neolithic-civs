@@ -1,0 +1,32 @@
+{
+	"genericName": "Flint sickle blades",
+	"description": "Flint blades set in wooden sickles, glossy from the cereal stems.",
+	"cost": {
+		"wood": 200,
+		"metal": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
+	"icon": "sickle_2.png",
+	"researchTime": 40,
+	"tooltip": "Workers +20 % grain gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,31 @@
+{
+	"genericName": "Timber builders",
+	"autoResearch": true,
+	"description": "Every structure of the culture is timber.",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"icon": "wooden_buildings.png",
+	"tooltip": "Structures (except the wonder) −15 % build time and −10 % health.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.85
+		},
+		{
+			"value": "Health/Max",
+			"multiply": 0.9
+		}
+	],
+	"affects": [
+		"Structure !Wonder"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

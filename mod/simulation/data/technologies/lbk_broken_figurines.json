@@ -1,0 +1,32 @@
+{
+	"genericName": "Broken figurines",
+	"description": "Clay figurines, found broken in the settlements.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "statue_face_stone.png",
+	"researchTime": 60,
+	"tooltip": "Structures +1 capture points regeneration per garrisoned unit.",
+	"modifications": [
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"add": 1
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

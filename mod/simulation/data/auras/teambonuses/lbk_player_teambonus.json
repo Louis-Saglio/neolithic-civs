@@ -1,0 +1,17 @@
+{
+	"type": "global",
+	"affects": [
+		"Worker"
+	],
+	"affectedPlayers": [
+		"MutualAlly"
+	],
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.05
+		}
+	],
+	"auraName": "Adze trade",
+	"auraDescription": "Allies +5 % wood gather rate."
+}

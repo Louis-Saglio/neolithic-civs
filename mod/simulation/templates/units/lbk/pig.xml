@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pig (section 5): trainable from the Pioneer hamlet.
+  Its garrison aura works in the Cattle pen and in the byre of a Longhouse.
+-->
+<Entity parent="gaia/fauna_pig_trainable">
+  <Auras datatype="tokens" replace="">
+      units/lbk_livestock_medium
+    </Auras>
+  <Identity>
+    <Classes datatype="tokens">Pig</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

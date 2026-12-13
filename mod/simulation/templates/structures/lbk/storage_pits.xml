@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Storage pits: food dropsite (section 4). Stand-in model: the Woikos raised granary.
+-->
+<Entity parent="template_structure_economic_farmstead">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Storage pits</GenericName>
+    <SpecificName>Storage pits</SpecificName>
+    <History>Sealed beehive-shaped pits under a small shelter, one per house at Vráble.</History>
+  </Identity>
+  <Footprint replace="">
+    <Square width="10" depth="10"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="8" depth="8"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_flint_sickles
+      lbk_saddle_querns
+      lbk_manured_plots
+      lbk_lentils_peas
+      lbk_wild_apples
+      lbk_beehive_pits
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/neolithic/granary.xml</Actor>
+  </VisualActor>
+</Entity>

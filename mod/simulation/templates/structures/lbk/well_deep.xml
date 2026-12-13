@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep box well: the upgrade of the Timber-lined well (technology 51).
+-->
+<Entity parent="structures/lbk/well">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Deep box well</GenericName>
+    <SpecificName>Deep box well</SpecificName>
+    <Tooltip>Workers within 30 m +15 % grain gather rate; structures within 30 m +1 capture points regeneration.</Tooltip>
+    <History>Wells 13 to 15 m deep, lined with oak boxes, dug around 5100 BC.</History>
+  </Identity>
+  <Auras datatype="tokens" replace="">
+      structures/lbk_deep_well
+      structures/lbk_deep_well_capture
+    </Auras>
+  <Upgrade disable=""/>
+</Entity>

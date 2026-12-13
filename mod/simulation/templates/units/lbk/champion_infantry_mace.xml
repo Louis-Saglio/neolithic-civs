@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Disc-mace bearer: champion (section 5). Crush +20 %, capture attack +25 %; limited to 10 (EntityLimits of the player).
+-->
+<Entity parent="template_unit_champion_infantry_maceman">
+  <Attack>
+    <Capture>
+      <Capture>6.25</Capture>
+    </Capture>
+    <Melee>
+      <AttackName>Disc mace</AttackName>
+      <Damage>
+        <Crush>16.8</Crush>
+      </Damage>
+    </Melee>
+  </Attack>
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Disc-mace bearer</GenericName>
+    <Tooltip>Champion. At most 10 at a time.</Tooltip>
+    <History>A drilled disc-shaped stone mace head was found at Schwanfeld; its use as a weapon of a few is a reading.</History>
+    <Icon>units/kush/infantry_maceman.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">lbk_drilled_stone</Techs>
+    </Requirements>
+  </Identity>
+  <TrainingRestrictions>
+    <Category>DiscMace</Category>
+  </TrainingRestrictions>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/adze_male.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,32 @@
+{
+	"genericName": "Hide wraps",
+	"description": "Hide working is attested; its use as protection is a hypothesis.",
+	"cost": {
+		"food": 200,
+		"wood": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "armor_leather_ax.png",
+	"researchTime": 60,
+	"tooltip": "Soldiers +1 hack resistance.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		}
+	],
+	"affects": [
+		"Soldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

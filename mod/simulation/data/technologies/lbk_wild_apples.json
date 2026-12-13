@@ -1,0 +1,31 @@
+{
+	"genericName": "Wild apples and berries",
+	"description": "Crab apples, hazelnuts and berries from the forest edge.",
+	"cost": {
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
+	"icon": "gather_basket.png",
+	"researchTime": 40,
+	"tooltip": "Workers +50 % fruit gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.fruit",
+			"multiply": 1.5
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

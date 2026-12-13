@@ -1,0 +1,32 @@
+{
+	"genericName": "Retouched armatures",
+	"description": "Carefully retouched arrow armatures.",
+	"cost": {
+		"food": 400,
+		"metal": 250
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"icon": "arrow_02.png",
+	"researchTime": 80,
+	"tooltip": "Archers +15 % pierce damage.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Archer"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

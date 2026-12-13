@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Screened gate (section 4). Stand-in model: the Germanic wooden gate.
+-->
+<Entity parent="template_structure_defensive_wall_gate">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Screened gate</GenericName>
+    <SpecificName>Screened gate</SpecificName>
+    <Tooltip>Gate of the Ditch and palisade. Garrison 5 infantry; 1 arrow, +1 per garrisoned Bowman.</Tooltip>
+    <History>A baffled or screened entrance through the ditch.</History>
+  </Identity>
+  <Attack>
+    <Ranged>
+      <AttackName>Bow</AttackName>
+      <Damage>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>50</MaxRange>
+      <PrepareTime>400</PrepareTime>
+      <RepeatTime>4000</RepeatTime>
+      <Projectile>
+        <Speed>100</Speed>
+        <Spread>2</Spread>
+        <Gravity>50</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="4"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>1</DefaultArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Archer</GarrisonArrowClasses>
+  </BuildingAI>
+  <Cost>
+    <Resources>
+      <food>9</food>
+      <wood>30</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <Max>5</Max>
+    <EjectHealth>0.1</EjectHealth>
+    <EjectClassesOnDestroy datatype="tokens">Unit</EjectClassesOnDestroy>
+    <List datatype="tokens">Infantry</List>
+    <BuffHeal>0</BuffHeal>
+    <LoadingRange>2</LoadingRange>
+  </GarrisonHolder>
+  <Loot>
+    <wood>8</wood>
+    <stone>0</stone>
+  </Loot>
+  <ProductionQueue/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_communal_digging
+      lbk_v_ditch
+      lbk_baffled_gates
+    </Technologies>
+  </Researcher>
+  <Footprint>
+    <Square width="39.0" depth="12.0"/>
+    <Height>9.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Obstructions>
+      <Right width="12" depth="6.5" x="12.5" z="0"/>
+      <Left width="12" depth="6.5" x="-12.5" z="0"/>
+      <Door width="13" depth="6.5" x="0" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>19.0</HeightOffset>
+  </StatusBars>
+  <TurretHolder>
+    <TurretPoints>
+      <One>
+        <X>3</X>
+        <Y>9.5</Y>
+        <Z>2</Z>
+      </One>
+      <Two>
+        <X>-3</X>
+        <Y>9.5</Y>
+        <Z>2</Z>
+      </Two>
+      <Three>
+        <X>8</X>
+        <Y>9.5</Y>
+        <Z>0</Z>
+      </Three>
+      <Four>
+        <X>-8</X>
+        <Y>9.5</Y>
+        <Z>0</Z>
+      </Four>
+    </TurretPoints>
+  </TurretHolder>
+  <VisualActor>
+    <Actor>structures/germans/wooden_wall_gate.xml</Actor>
+  </VisualActor>
+</Entity>

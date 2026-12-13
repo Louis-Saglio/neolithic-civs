@@ -1,0 +1,29 @@
+{
+	"genericName": "Boundary pots",
+	"description": "Limburg ware, read as objects exchanged across boundaries.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "cartography.png",
+	"researchTime": 60,
+	"tooltip": "See what your allies see.",
+	"modifications": [
+		{
+			"value": "Player/sharedLos",
+			"replace": true
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

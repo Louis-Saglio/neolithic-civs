@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ditch and palisade, short piece (section 4): the parent's stone cost paid in wood plus half of it in food;
+  health 30 % below the parent's. Footprint and turret points of the Germanic wooden wall.
+-->
+<Entity parent="template_structure_defensive_wall_short">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Ditch and palisade</GenericName>
+    <SpecificName>Ditch and palisade</SpecificName>
+    <Tooltip>An interrupted V-ditch with an inner palisade.</Tooltip>
+    <History>Double ditch and palisade enclosures of the late phase, Vráble and Herxheim.</History>
+  </Identity>
+  <Cost>
+    <Resources>
+      <food>6</food>
+      <wood>12</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>700</Max>
+  </Health>
+  <Loot>
+    <wood>3</wood>
+    <stone>0</stone>
+  </Loot>
+  <ProductionQueue/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_communal_digging
+      lbk_v_ditch
+      lbk_baffled_gates
+    </Technologies>
+  </Researcher>
+  <Footprint>
+    <Square width="14.0" depth="12.0"/>
+    <Height>9.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="12.0" depth="8.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>11.3</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/neolithic/ditch_short.xml</Actor>
+  </VisualActor>
+</Entity>

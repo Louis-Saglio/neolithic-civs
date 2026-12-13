@@ -1,0 +1,14 @@
+{
+	"type": "global",
+	"affects": [
+		"Trader"
+	],
+	"modifications": [
+		{
+			"value": "Trader/GainMultiplier",
+			"multiply": 1.15
+		}
+	],
+	"auraName": "Spondylus arm ring",
+	"auraDescription": "Traders +15 % trade gain."
+}

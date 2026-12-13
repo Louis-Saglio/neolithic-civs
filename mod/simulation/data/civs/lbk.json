@@ -1,0 +1,122 @@
+{
+	"Code": "lbk",
+	"Culture": "lbk",
+	"Music": [
+		{
+			"File": "Highland_Mist.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Mountain_Idyll.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "As_Seasons_Change.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Celtica.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Whistler.ogg",
+			"Type": "peace"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Timber builders",
+			"History": "Every structure is of timber, wattle and daub; stone served for querns and adzes.",
+			"Description": "Structures (except the wonder) −15 % build time and −10 % health."
+		},
+		{
+			"Name": "Cattle first",
+			"History": "Cattle, sheep, goats and pigs were kept from the first settlements.",
+			"Description": "Cows trainable from the Pioneer hamlet in the Cattle pen and in byre Longhouses; their garrison trickle starts at +1 food and grows with Dairying and Mature herds."
+		},
+		{
+			"Name": "Flint from afar",
+			"History": "The best flint came from mines 25 to 30 km away, by producer settlements and exchange.",
+			"Description": "Flint −15 % barter buy price; every Daughter hamlet gives workers within 50 m +15 % flint and stone gather rate."
+		},
+		{
+			"Name": "One house plan across the loess",
+			"History": "The same longhouse plan was built from the Paris basin to Ukraine.",
+			"Description": "Daughter hamlets −25 % build time."
+		}
+	],
+	"WallSets": [
+		"structures/wallset_palisade",
+		"structures/lbk/wallset_ditch"
+	],
+	"StartEntities": [
+		{
+			"Template": "structures/lbk/civil_centre"
+		},
+		{
+			"Template": "units/lbk/support_female_citizen",
+			"Count": 4
+		},
+		{
+			"Template": "units/lbk/infantry_adze_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/lbk/infantry_bow_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/lbk/herd_dog"
+		}
+	],
+	"StartingAnimal": {
+		"Template": "units/lbk/cow",
+		"Count": 2
+	},
+	"AINames": [
+		"Valley of the Lime",
+		"Clan of the Ox",
+		"Riverbank folk",
+		"People of the Spiral",
+		"House of the Heron",
+		"Hill of Hazels",
+		"Ford people",
+		"Clan of the Elm"
+	],
+	"SkirmishReplacements": {
+		"skirmish/units/default_infantry_melee_b": "units/lbk/infantry_adze_b",
+		"skirmish/units/default_infantry_ranged_b": "units/lbk/infantry_bow_b",
+		"skirmish/units/default_cavalry": "units/lbk/herd_dog",
+		"skirmish/units/default_support_female_citizen": "units/lbk/support_female_citizen",
+		"skirmish/units/default_support_civilian": "units/lbk/support_female_citizen",
+		"skirmish/units/special_starting_unit": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/structures/default_house_5": "structures/lbk/longhouse_stage1",
+		"skirmish/structures/default_house_10": "structures/lbk/longhouse_stage3",
+		"skirmish/structures/default_farmstead": "structures/lbk/storage_pits",
+		"skirmish/structures/default_storehouse": "structures/lbk/carpentry_yard",
+		"skirmish/structures/default_field": "structures/lbk/field",
+		"skirmish/structures/default_corral": "structures/lbk/cattle_pen",
+		"skirmish/structures/default_dock": "structures/lbk/river_landing",
+		"skirmish/structures/default_forge": "structures/lbk/toolmaker",
+		"skirmish/structures/default_market": "structures/lbk/exchange_place",
+		"skirmish/structures/default_temple": "structures/lbk/cemetery",
+		"skirmish/structures/default_fortress": "structures/lbk/great_longhouse",
+		"skirmish/structures/default_wonder": "structures/lbk/ritual_enclosure",
+		"skirmish/structures/default_barracks": "",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_stable": "",
+		"skirmish/structures/default_arsenal": "",
+		"skirmish/structures/default_defense_tower": "",
+		"skirmish/structures/default_sentry_tower": "",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/structures/default_wall_tower": "structures/lbk/corner_post",
+		"skirmish/structures/default_wall_gate": "structures/lbk/screened_gate",
+		"skirmish/structures/default_wall_long": "structures/lbk/ditch_long",
+		"skirmish/structures/default_wall_medium": "structures/lbk/ditch_medium",
+		"skirmish/structures/default_wall_short": "structures/lbk/ditch_short"
+	},
+	"SelectableInGameSetup": true
+}

@@ -1,0 +1,15 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Structure"
+	],
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.15
+		}
+	],
+	"auraName": "Sound joinery",
+	"auraDescription": "Own structures within 40 m +15 % health."
+}
