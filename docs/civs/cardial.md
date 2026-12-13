@@ -13,14 +13,15 @@ package (wheat, barley, pulses, sheep, goats, cattle, pigs, dogs) over 2,500 km
 of coast in about 300 years, in leapfrog canoe voyages (§1, §8). In the game,
 they are the **expansion civilisation**: cheap, light Hamlets, Pioneer camps
 from phase 1, Long dugouts that carry soldiers *and livestock*, a Canoe landing
-from the start, Oval houses that are also food dropsites, and Rock shelters set
+from the start, cheap Storage pits beside every hamlet, and Rock shelters set
 up in neutral land as seasonal herding bases. Their army is archer-first (the
 yew bows of La Draga are the earliest of Neolithic Europe, §7) and light:
 spear bearers without shields, javelin runners, and few elite units.
 
 **Strengths:** fast, cheap spread across the map and along the coast; an
-efficient dispersed economy (food dropped at every house, shellfish and fish,
-small flocks everywhere); naval mobility for raids and landings; good archers;
+efficient dispersed economy (cheap Storage pits wherever the plots are, food
+also dropped at camps and rock shelters, shellfish and fish, small flocks
+everywhere); naval mobility for raids and landings; good archers;
 low flint needs.
 
 **Weaknesses:** fragile buildings (no stone architecture, §11); no towers, no
@@ -37,9 +38,9 @@ not a sequence of cultures.
 
 | Phase | Name | Dates it evokes | Content | Requirement and cost |
 |---|---|---|---|---|
-| 1 (Village) | **Pioneer landing** | c. 5600–5400 BC: pioneer huts (Peiro Signado's oval house, Mas d'Is houses 1–2), hulled wheat, first flocks (§3, §5, §10) | Hamlet, Pioneer camp (limit 1), Oval house, Hoed plot (emmer look), Hurdle fold, Rock shelter, Work camp, Clay pits, Canoe landing, Bowyer's shelter, Lookout post; bowmen, spear bearers, javelin throwers, dogs, fishing canoes, Long dugouts | start |
-| 2 (Town) | **Rooted hamlets** | c. 5500–5250 BC, the Cardial *sensu stricto*: caves as folds, tombs and sanctuaries; naked wheat; obsidian and shell exchange; pressure-flaked blades (§1, §3, §5, §9) | Knapping workshop, Round paved granary, Cave sanctuary, Exchange ground; Axe bearer, Ritual healer, Basket carrier, Trade canoe, cattle; Pioneer camp → Hamlet upgrade; Pioneer camp limit 2 | vanilla cost (500 food, 500 wood); 5 Village structures, of which Pioneer camps and Rock shelters count (dispersed settlement) |
-| 3 (City) | **Lake villages and great ditches** | c. 5300–5000 BC: La Draga's platform huts (5350–4950), Mas d'Is concentric Ditch 4 (c. 5050), Epicardial palisades (§3, §10) | Platform hut, Hurdle palisade, Gathering Ditches (wonder); champions, heroes; Pioneer camp limit 3 | 500 food, 500 stone, 500 flint (parent: 750 stone, 750 metal): a wood-and-earth culture spends less stone; 3 Town structures |
+| 1 (Village) | **Pioneer landing** | c. 5600–5400 BC: pioneer huts (Peiro Signado's oval house, Mas d'Is houses 1–2), hulled wheat, first flocks (§3, §5, §10) | Hamlet, Pioneer camp (limit 1), Oval house, Storage pits, Hoed plot (emmer look), Hurdle fold, Rock shelter, Work camp, Clay pits, Canoe landing, Bowyer's shelter, Lookout post; bowmen, spear bearers, javelin throwers, dogs, fishing canoes, Long dugouts | start |
+| 2 (Town) | **Rooted hamlets** | c. 5500–5250 BC, the Cardial *sensu stricto*: caves as folds, tombs and sanctuaries; naked wheat; obsidian and shell exchange; pressure-flaked blades (§1, §3, §5, §9) | Knapping workshop, Cave sanctuary, Exchange ground; Axe bearer, Ritual healer, Basket carrier, Trade canoe, cattle; Pioneer camp → Hamlet upgrade; Pioneer camp limit 2 | vanilla cost (500 food, 500 wood); 5 Village structures, of which Pioneer camps and Rock shelters count (dispersed settlement) |
+| 3 (City) | **Lake villages and great ditches** | c. 5300–5000 BC: La Draga's platform huts (5350–4950), Mas d'Is concentric Ditch 4 (c. 5050), Epicardial palisades (§3, §10) | Platform hut, Hurdle palisade, Gathering Ditches (wonder); *Round paved granaries*; champions, heroes; Pioneer camp limit 3 | 500 food, 500 stone, 500 flint (parent: 750 stone, 750 metal): a wood-and-earth culture spends less stone; 3 Town structures |
 
 Phase 3 is the culture at its height: the largest waterlogged village known
 (La Draga, over 10,000 m², §2) and the monumental ditches of village
@@ -65,8 +66,8 @@ makes the herding choice.
 | # | Name | Role and vanilla parent | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|---|
 | 1 | **Hamlet** | Centre; `template_structure_civic_civil_centre` | 1 | Household woman, Yew bowman, Spear bearer; heroes (P3); phase and Hamlet techs | Cost 250 wood, 100 stone, 100 flint (parent 300/300/250); build time −20 %; health −25 %; territory radius −15 %; default arrows −1; garrison 15 (parent 20). A cluster of oval huts around pits and a hearth area, no central great house | §3 (small, scattered hamlets 0.5–3 km apart, "family units", no demarcation) |
-| 2 | **Pioneer camp** | Centre (colony); `template_structure_civic_civil_centre_military_colony` | 1 | Household woman, Yew bowman; upgrades into a Hamlet from P2 (150 stone, 100 flint, 120 s) | 150 wood, 100 food, no stone or flint (parent 200 wood, 200 stone, 150 metal); health −40 %; no arrows; garrison 5; minimum distance from a Centre 80 m (parent 120); limit 1 / 2 / 3 by phase; counts as a Village structure; dropsite for all resources. A single oval hut with daub, clay pits and a beached canoe | §1, §8 (leapfrog pioneer colonisation [2][3]); §3 (Peiro Signado "pioneer hut") |
-| 3 | **Oval house** | Housing + food dropsite; `template_structure_civic_house` | 1 | Household woman (after *Family farms*) | +5 population as parent; 90 wood (+15); health −10 %; `DropsiteFood` | §3 (oval post-and-daub house at Peiro Signado; "family units with a degree of self-sufficiency", house pits at Mas d'Is) |
+| 2 | **Pioneer camp** | Centre (colony); `template_structure_civic_civil_centre_military_colony` | 1 | Household woman, Yew bowman; upgrades into a Hamlet from P2 (150 stone, 100 flint, 120 s) | 150 wood, 100 food, no stone or flint (parent 200 wood, 200 stone, 150 metal); health −40 %; no arrows; garrison 5; minimum distance from a Centre 80 m (parent 120); limit 1 / 2 / 3 by phase (a JavaScript component: vanilla limits change only with owned entities, not with technologies); counts as a Village structure; dropsite for all resources. A single oval hut with daub, clay pits and a beached canoe | §1, §8 (leapfrog pioneer colonisation [2][3]); §3 (Peiro Signado "pioneer hut") |
+| 3 | **Oval house** | Housing; `template_structure_civic_house` | 1 | Household woman (after *Family farms*) | +5 population and cost as parent; health −10 % | §3 (oval post-and-daub house at Peiro Signado; "family units with a degree of self-sufficiency", house pits at Mas d'Is) |
 | 4 | **Platform hut** | Housing + wood dropsite; `template_structure_civic_house` | 3 | — | +5 population; 100 wood; `PlacementType` `land-shore` (lake or sea edge, as vanilla uses for some shore buildings); `DropsiteWood`; health +10 % | §3 (La Draga: oak Y-piles, split boards, 22 m² platform, hut of c. 3 m with 3.3 m of open work space) |
 | 5 | **Work camp** | Wood, stone and flint dropsite; `template_structure_economic_storehouse` | 1 | wood, stone and flint gathering techs | 80 wood (−20) | form *hypothesis*; materials §5 |
 | 6 | **Hoed plot** | Crops; `template_structure_resource_field` | 1 | — | Wood cost −20 %; footprint −20 %; one gatherer fewer than parent. Looks change with techs: emmer and einkorn (P1), naked wheat and six-row barley (P2–3), peas and lentils (P3) | §5 (hulled wheats at the Impressa sites, then naked wheat and naked barley; pulses; digging sticks and sickles, no plough) |
@@ -76,7 +77,7 @@ makes the herding choice.
 | 10 | **Canoe landing** | Water; `template_structure_military_dock` | 1 | Fishing canoe, Long dugout; Trade canoe (P2); canoe techs | 150 wood (−50); health −30 %; food (fish) and wood dropsite; a beach with mooring posts and canoes being hollowed | §8 (dugouts, burnt-hollowed and adzed; mooring bollard) — Italian Impressa finds used as analogy; §3 (canoes tied beside houses at La Marmotta, analogy) |
 | 11 | **Bowyer's shelter** | Military training; `template_structure_military_barracks` | 1 | Yew bowman, Spear bearer, Javelin thrower; Axe bearer (P2); Elder bowman and Aurochs hunter (P3); weapon techs | 200 wood, no stone (parent 200 wood, 100 stone); health −30 %; an open shed with yew staves drying | weapons §7; the building itself *hypothesis* |
 | 12 | **Knapping workshop** | Craft; `template_structure_military_forge` | 2 | stone-tool and weapon techs | 150 wood (−50); a work floor of blades and cores, antler punches, a polishing slab | §6 (pressure bladelets, antler indirect percussion, polished axes and adzes) |
-| 13 | **Round paved granary** | Food dropsite + farming techs; `template_structure_economic_farmstead` | 2 | farming techs | 75 wood, 25 stone (parent 100 wood); round, stone-paved floor, light roof | §5 (round paved granaries at La Draga [11], an older museum page partly speculative; roasted cereal stores at Cova de l'Or; large cereal pit at Mas Neuf) |
+| 13 | **Storage pits** | Food dropsite + farming techs; `template_structure_economic_farmstead` | 1 | farming techs | 50 wood (parent 100); build time −30 %; health −30 %; footprint −40 %. A few clay-lined pits with lids, storage jars and coiled baskets under a lean-to; with *Round paved granaries* (P3), a round stone-paved granary with a light roof, health +50 % | §3 (house pits at pioneer Mas d'Is, c. 5620–5481 BC); §5 (a pit with a very large cereal deposit at Mas Neuf; roasted cereal stores at Cova de l'Or; round paved granaries at La Draga [11], an older museum page partly speculative); cost and frailty *hypothesis* |
 | 14 | **Cave sanctuary** | Worship; `template_structure_civic_temple` | 2 | Ritual healer; rite techs | 150 stone, 100 wood (parent 300 stone); health +20 %; capture points +50 %; heals garrisoned units as parent. A cave mouth with painted large human figures, a hearth and pots | §9 (Cova de l'Or and Sarsa as ritual places; Macroschematic art; burials) |
 | 15 | **Exchange ground** | Exchange; `template_structure_economic_market` | 2 | Basket carrier; barter; exchange techs | Land trade gain −20 % (no pack animals); 250 wood (parent 300 wood); an open beach-side ground with mats, baskets of shells and obsidian | §5 (obsidian from Palmarola, Lipari, Sardinia; shells; jasper); form *hypothesis* |
 | 16 | **Lookout post** | Defence (vision only); `template_structure_defensive_outpost` | 1 | — | As parent: vision, no arrows, garrison 1 | *hypothesis*; no tower attested (§3) |
@@ -92,7 +93,7 @@ Centres: a landing that took root. The camp keeps its place and its garrison.
 
 | # | Name | Role and vanilla parent | Weapon | Phase | Trained at | What sets it apart | Basis |
 |---|---|---|---|---|---|---|---|
-| 1 | **Household woman** | Support worker; `template_unit_support_female_citizen` | — (digging stick, sickle) | 1 | Hamlet, Pioneer camp, Oval house (after *Family farms*) | Fruit gather +20 %; gathers *Cockle beds* (section 14: a shore food supply that reuses the `food.fruit` subtype); otherwise as parent | §5 (wild fruit can outnumber crops at early sites; cockles over 80 % of molluscs at Cabecicos Negros) |
+| 1 | **Household woman** | Support worker; `template_unit_support_female_citizen` | — (digging stick, sickle) | 1 | Hamlet, Pioneer camp, Oval house (after *Family farms*) | Fruit gather +20 %; gathers *Cockle beds* (section 14: a shore food supply with its own subtype, `food.shellfish`, a data addition to `simulation/data/resources/food.json`, so fruit bonuses do not apply to it); otherwise as parent | §5 (wild fruit can outnumber crops at early sites; cockles over 80 % of molluscs at Cabecicos Negros) |
 | 2 | **Herding dog** | Animal; `template_unit_dog` | bite | 1 | Hurdle fold | 60 food (parent 100); health −15 %; attack −15 %; same speed; 0 population as parent; limit 6. The scout and raid-chaser that replaces cavalry | §5 (dogs at every site; two sizes at La Marmotta, analogy) |
 | 3 | **Ritual healer** | Healer; `template_unit_support_healer` | — | 2 | Cave sanctuary | 100 food, 20 stone (parent 100 food, 30 metal); red-ochre marks, carries a bone flute | §9 (ochre with burials, raptor-bone "flutes", ritual caves); healing role *hypothesis* |
 | 4 | **Basket carrier** | Land trader; `template_unit_support_trader` | — | 2 | Exchange ground | Cost −25 %; gain −20 %; walk −5 %; carries a coiled basket on the back | §8 (no pack animal or wheel; people carrying loads, *hypothesis*) |
@@ -115,7 +116,7 @@ ram ship, no stone-thrower.
 
 ## 6. Technologies
 
-57 technologies. Costs are absolute; effects are relative to the unit or
+58 technologies. Costs are absolute; effects are relative to the unit or
 building as defined above.
 
 ### Hamlet
@@ -149,7 +150,7 @@ building as defined above.
 | **Hard-rock quarrying** | 3 | 200 food, 200 wood | Stone gather +20 % | §5 (Alpine hard rock for axes at La Marmotta, analogy) |
 | **Elbow adze hafts** | 3 | 250 wood, 100 flint | Wood gather +15 % | §6 (10 elbow-shaped adze handles at La Draga) |
 
-### Round paved granary
+### Storage pits
 
 | Tech | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|
@@ -157,6 +158,7 @@ building as defined above.
 | **Naked wheat** | 2 | 300 food, 150 wood | Grain gather +15 %; Hoed plots change look | §5 (shift to naked wheat, earliest grain 5304–5066 cal BC) |
 | **Six-row naked barley** | 3 | 400 food, 200 wood | Hoed plots wood cost −25 % and build time −25 % | §5 (naked six-row barley as a staple, 5227–5041 cal BC) |
 | **Peas and lentils** | 3 | 400 food, 200 wood, 100 stone | Grain gather +10 % | §5 (pea, lentil, grass pea) |
+| **Round paved granaries** | 3 | 150 wood, 100 stone | Storage pits health +50 %, capture points +50 %; their look becomes a round, stone-paved granary | §3, §5 (round paved granaries in La Draga's storage zone [11], an older museum page partly speculative) |
 
 ### Hurdle fold
 
@@ -257,10 +259,14 @@ building as defined above.
    Basis: §5, §8. *Damping:* canoes are frail and unarmed (−20 % to −30 %
    health or attack), and the bonus is worth nothing on dry maps (open
    question 1).
-3. **Family farms.** Oval houses are food dropsites. Basis: §3 (family units
-   with storage pits). *Damping:* +15 wood per house; Hoed plots take one
-   gatherer fewer; houses carry no farming techs (they live at the Hamlet and
-   the Granary).
+3. **A pit by every hamlet.** Storage pits, the food dropsite and farming
+   building, cost half the parent's wood and build −30 % time, so a dispersed
+   economy always has a store next to its plots, flocks and cockle beds;
+   Pioneer camps and Rock shelters also take food. Basis: §3 (house pits of
+   pioneer Mas d'Is, "family units with a degree of self-sufficiency"), §5
+   (Mas Neuf cereal pit, Cova de l'Or cereal stores); the cost is a game
+   choice *(hypothesis)*. *Damping:* Storage pits are frail (health −30 %)
+   until *Round paved granaries* (P3); Hoed plots take one gatherer fewer.
 4. **Little flint, carried far.** Champions −25 % flint; Pressure-flaked
    bladelets cut flint costs further; but every unit gathers flint −10 %
    (no close sources). Basis: §5 ("absence of quite close sources" at Peiro
@@ -316,12 +322,12 @@ only. The ditches are Cardial, monumental and collective.
 | Cavalry (scout, raid, hunt) | **Missing** (DESIGN) | Herding dog (scout, chaser), Javelin thrower (runner), Long dugout (strategic mobility by sea) |
 | Siege | **Missing** (DESIGN) | Axe bearers (crush), capture by infantry |
 | Pack-animal land trade | **Weak** (no pack animal, §8) | Trade canoes (+10 % gain, cheap in flint); *Languedoc–Valencia networks* in P3 |
-| Separate food dropsite early | **Merged** into the Oval house | Round paved granary in P2 for the farming techs |
+| Granary (farmstead) | **Reshaped** as Storage pits: cheap, small and frail (§3, §5) | *Round paved granaries* (P3) harden them; Pioneer camps and Rock shelters also take food |
 | Craft (pottery) | **Split** from the forge: Clay pits | — |
 
 ## 11. Common core (Fertile Crescent → Europe)
 
-There is no `cores.md` yet; these are the Cardial proposals, held to the rule
+The core is set in [cores.md](cores.md); these are the Cardial proposals, held to the rule
 that the core contains only what every member had by its dossier.
 
 **Proposed for the core (every sibling dossier has it):**
@@ -354,8 +360,7 @@ bow (shortened range, a champion and a hero built on it).
 
 **Unique to the Cardial in this selection:** Canoe landing in phase 1,
 Fishing canoe, Long dugout carrying livestock, Trade canoe; Pioneer camp from
-phase 1 and its upgrade to Hamlet; Oval house as food dropsite; Rock shelter
-in neutral territory; Cave sanctuary; Cockle beds; Platform hut on the shore;
+phase 1 and its upgrade to Hamlet; Rock shelter in neutral territory; Cave sanctuary; Cockle beds; Platform hut on the shore;
 the Gathering Ditches; island-obsidian exchange.
 
 **Lacks, compared with siblings:** draught cattle and copper (Cucuteni only);
@@ -380,7 +385,7 @@ Every row of the dossier's §11, checked against this design.
 | **Sling** | unknown | **absent**: no slinger |
 | **Writing, coinage, state** | absent | **absent**: no royal or administrative building |
 | **Cheese-making vessels** | disputed / later | **absent**: *Goat milk* only adds food; no cheese |
-| **Stone architecture** | marginal | only travertine paving (P3) and paved granary floors; no masonry building |
+| **Stone architecture** | marginal | only travertine paving (P3) and paved granary floors (*Round paved granaries*, P3); no masonry building |
 | **Megaliths** | absent | **absent**: the wonder is an earthwork |
 
 Also kept out: Levantine rock art (not assigned to the Cardial by the
@@ -410,10 +415,12 @@ reported).
    game role.
 9. **Rock shelter as a building** — caves and shelters were used, not built;
    the building stands for a shelter closed with hurdles. Alternative in
-   open question 3.
+   open question 2.
 10. **Cave sanctuary as a building** — same reasoning.
-11. **Round paved granary** — attested only by an older, partly speculative
-    museum page (§3 [11]).
+11. **Storage pits and Round paved granaries** — storage pits and cereal
+    stores are attested (§3, §5); their low cost and frailty are game
+    choices, and the round paved granaries rest only on an older, partly
+    speculative museum page (§3 [11]).
 12. **Hoed plot with one gatherer fewer** — fits small garden-like
     cultivation and the "significant but variable" role of farming (§5); the
     number is a game choice.
@@ -423,7 +430,7 @@ reported).
 15. **Lookout post** — no tower attested; a vision-only post is the lightest
     possible defence.
 16. **Cockle beds** as a map resource — shellfish attested (§5); a gatherable
-    bed is a game form, using the `food.fruit` subtype to avoid engine changes.
+    bed is a game form, with its own `food.shellfish` subtype.
 17. **Muster of hamlets** — segmentary organisation is a specialists' reading
     (§2); the batch-training effect is invented.
 18. **Elder of Sarsa as a living leader** — the burial is real; giving her a
@@ -480,8 +487,10 @@ no shoe-last adze).
 - **Bowyer's shelter:** open lean-to with yew staves and arrow shafts.
 - **Knapping workshop:** work floor with cores, bladelets, antler punches,
   a polishing slab for axes.
-- **Round paved granary:** round stone-paved floor, light roof; the Woikos
-  granary can serve as a stand-in only if it is re-shaped (it is LBK-style).
+- **Storage pits:** a few clay-lined pits with wooden or hide lids, globular
+  jars and coiled baskets under a light lean-to. With *Round paved
+  granaries*: a round stone-paved floor with a light roof; the Woikos granary
+  can serve as a stand-in only if it is re-shaped (it is LBK-style).
 - **Cave sanctuary:** cave mouth painted with large Macroschematic figures
   (double-Y humans with raised arms), pots with figured motifs, a hearth.
 - **Exchange ground:** mats with baskets of shells, obsidian cores, jasper.
@@ -512,27 +521,44 @@ brown-buff-grey colour *(hypothesis)*; red-ochre traces on some.
 
 1. **Dry maps.** The canoes, Cockle beds and Platform huts need water. On a
    landlocked map the civilisation keeps its Pioneer camps, Rock shelters and
-   houses-as-dropsites; is that enough? Option: let Long dugouts use lakes and
+   cheap Storage pits; is that enough? Option: let Long dugouts use lakes and
    rivers; measure land-map win rates in self-play.
-2. **Pioneer camp limits.** Vanilla `EntityLimits` supports fixed limits,
-   `LimitChangers` by owned class and `LimitRemovers` by tech; raising a
-   limit by phase may need a class held by the phase (or a dummy entity).
-   Check before building.
-3. **Caves as map features.** Instead of buildable Rock shelters and Cave
+2. **Caves as map features.** Instead of buildable Rock shelters and Cave
    sanctuaries, Cardial maps could place Gaia caves that any player captures
    and garrisons. More faithful, but civ content would then depend on map
    content.
-4. **How much of La Marmotta to use.** The canoes, textiles and baskets are
+3. **How much of La Marmotta to use.** The canoes, textiles and baskets are
    Italian Impressa. The design uses them as analogy; a stricter line would
    drop the twin-hull and basket techs.
-5. **Second champion.** The Aurochs hunter rests on little. Keep one champion
+4. **Second champion.** The Aurochs hunter rests on little. Keep one champion
    (Elder bowman) and give the melee elite role to upgraded Axe bearers?
-6. **Ditch 4 date.** It falls c. 5050 BC, at the very end of the window and
+5. **Ditch 4 date.** It falls c. 5050 BC, at the very end of the window and
    possibly in an Epicardial context; the wonder could instead be the earlier
    Ditch 5 under the same name.
-7. **Snowball of expansion** (section 7): confirm in self-play that more
+6. **Snowball of expansion** (section 7): confirm in self-play that more
    Centres at minute 15 does not decide the game.
-8. **Shellfish** as `food.fruit` or a new `food.shellfish` subtype (engine
-   data change in `simulation/data/resources/food.json`).
-9. **Phase 2 requirement** counting Pioneer camps and Rock shelters as
+7. **Phase 2 requirement** counting Pioneer camps and Rock shelters as
    Village structures could make the Town phase too fast; check timing.
+8. **Engine.** No mechanic here needs a change to the C++ engine: the camp
+   limit that grows by phase is a JavaScript component, and the
+   `food.shellfish` subtype is data.
+
+### AI adaptations
+
+Changes needed in the mod's copy of Petra; the civilisation itself is not
+shaped to suit the AI.
+
+- **Pioneer camps from phase 1.** Petra builds colonies late, if at all. The
+  mod's Petra founds camps along coasts and near resources from phase 1,
+  ferries colonists (with livestock) in Long dugouts across water, and
+  upgrades camps to Hamlets in phase 2.
+- **Rock shelters in neutral territory.** Petra builds inside its own
+  territory. The mod's Petra places Rock shelters near pasture and game in
+  neutral land, keeps one unit garrisoned so they do not decay before
+  *Transhumant herding*, and trains sheep and goats there.
+- **Storage pits.** Build them beside every group of Hoed plots and flocks,
+  more of them than vanilla farmsteads, and rebuild them after raids.
+- **Cockle beds.** Send Household women to the `food.shellfish` subtype,
+  which vanilla Petra's gatherer logic does not know.
+- **No cavalry.** Scout and chase raiders with Herding dogs and Javelin
+  throwers, where vanilla Petra uses cavalry.

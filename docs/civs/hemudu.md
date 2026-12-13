@@ -83,7 +83,7 @@ wood).
 | **Pile dwelling** | Housing; `template_structure_civic_house_big` (pop +10) | 1 | Forager (after *Clay stoves*); house techs | One long multi-room house, not many small huts. Pop bonus 10 as parent, cost wood +10 %, build time +15 %. Can garrison 5 foragers. | §3 |
 | **Storage pits** | Food dropsite; `template_structure_economic_farmstead` | 1 | rice, fruit and basket techs | A cluster of bell-shaped pits with a light thatched cover, low profile. Cost −30 % wood, health −30 %. | §3 (storage pits), §5 |
 | **Carpenters' yard** | Wood, stone and flint dropsite; `template_structure_economic_storehouse` | 1 | woodworking and stone techs | A timber-dressing floor with stacked piles; all Hemudu woodworking techs live here. Same cost as parent. | §3, §6 |
-| **Forager camp** | Forward food and wood dropsite; `template_structure_economic_storehouse` with `DropsiteFood DropsiteWood`, territory `own neutral` (as `template_structure_defensive_outpost`), min. 60 m between camps | 1 | Bird-lure whistles, Acorn pits | Garrison 5 foragers: each garrisoned forager gives a food trickle of 0.3 food/s ("acorn gathering"). Health −60 %, no territory, decays in enemy territory, limit 4. | §5 (acorns, hunting and fishing zones 2–4 h away [26]); camp form *hypothesis* |
+| **Forager camp** | Forest-edge food and wood dropsite; `template_structure_economic_storehouse` with `DropsiteFood DropsiteWood`, own territory (as parent), min. 60 m between camps | 1 | Bird-lure whistles, Acorn pits | Must stand within 20 m of at least 5 trees (a placement check in JavaScript, extending `BuildRestrictions`). Garrison 5 foragers: each garrisoned forager gives a food trickle of 0.3 food/s ("acorn gathering"). Territory influence radius 40 m (parent 20 m, not a root): a camp built at the border pushes it outward, so a chain of camps carries the village's reach to the forest edge. Health −60 %, decays when cut off from the village's territory (as parent), limit 4. | §5 (acorns; hunting and fishing zones within 2–4 h walk of the village [26]); camp form and territory push *hypothesis* |
 | **Rice field** | Crops; `template_structure_resource_field` | 1 | — | Small wet field with weeds; cost wood −40 %, footprint −20 %, MaxGatherers 4 (parent 5). Grain rate set by the civ bonus "Rice under cultivation". | §3, §5 |
 | **Water-chestnut pond** | Unique food source; `template_structure_resource_field`, `ResourceSupply` type `food.fruit` | 1 | — | Finite, regrowing: 300 food, regrows 1 food every 1.5 s while below max (the `Change/Regrowth` element of `template_gaia_fruit`, about 9× a berry bush), MaxGatherers 3, no diminishing returns. Cost 60 wood. Must lie within 40 m of a Storage pits or Village longhouse; limit 6. | §5 (water chestnut selection [9], foxnut [1]) |
 | **Goose pen** | Livestock; `template_structure_resource_corral` | 1 | Goose; Pig (after *Penned pigs*) | Low reed-fenced pen at the water's edge; garrisoned animals give the parent's corral trickle. | §5 (geese [7], pigs [6]) |
@@ -211,7 +211,7 @@ civ is meant to stay light (section 13).
 | # | Technology | P | Effect | Cost | Basis |
 |---|---|---|---|---|---|
 | 33 | **Wooden drums and whistles** | 2 | Ritual keepers +5 heal range (parent `heal_range`) | 200 food, 100 wood | §6 (rattan-wrapped wooden tubes read as percussion, whistles, ocarina [11]) |
-| 34 | **Pig feasts** | 2 | All infantry +10 % health; requires *Penned pigs* and 3 pigs alive | 400 food | §5 (pigs for "periodic feasts" [6]), §9 (pig imagery) |
+| 34 | **Pig feasts** | 2 | All infantry +10 % health; requires *Penned pigs*; the feast consumes 3 living pigs (a JavaScript component: a technology whose cost includes units) | 250 food, 3 pigs | §5 (pigs for "periodic feasts" [6]), §9 (pig imagery) |
 | 35 | **Garrison under the eaves** | 2 | Structures +1 garrison heal (parent `garrison_heal`, flint replaced by wood) | 300 food, 200 wood | *hypothesis* |
 | 36 | **Two birds facing the sun** | 3 | Heroes +25 % aura range; all structures +10 % capture points | 300 food, 200 wood, 150 flint | §9 (sun-and-bird emblems [16][18]) |
 | 37 | **Ivory carving** | 3 | Ritual keepers +20 % heal rate; Ritual hall trains heroes 20 % faster | 300 food, 100 flint | §6 (ivory pieces [11]) |
@@ -251,7 +251,7 @@ and third wood tiers.
 
 | Bonus | Effect | Damping | Basis |
 |---|---|---|---|
-| **Wetland larder** | Workers +15 % fruit gather rate; Dugout canoes +10 % fish gather rate; the civ builds Water-chestnut ponds and Forager camps (sections 4, 6). | Ponds regrow at a fixed rate whatever the number of workers (adding workers to a pond only empties it faster), are capped at 6 and tied to dropsites; camps are capped at 4 with 5 foragers each. The total is bounded (about 4–5 food/s from ponds, 6–7.5 food/s from camps) and does not grow with the economy, so it front-loads the economy without snowballing. Late food must come from rice fields, which scale worse than vanilla. | §5, §13 |
+| **Wetland larder** | Workers +15 % fruit gather rate; Dugout canoes +10 % fish gather rate; the civ builds Water-chestnut ponds and Forager camps (sections 4, 6). | Ponds regrow at a fixed rate whatever the number of workers (adding workers to a pond only empties it faster), are capped at 6 and tied to dropsites; camps are capped at 4 with 5 foragers each, stand in own territory and need trees nearby. The total is bounded (about 4–5 food/s from ponds, 6–7.5 food/s from camps) and does not grow with the economy, so it front-loads the economy without snowballing. Late food must come from rice fields, which scale worse than vanilla. | §5, §13 |
 | **Pile builders** | All structures +10 % health and +10 % capture points. | Flat; offset by the absence of stone towers, walls and fortress. | §3, §13 |
 | **Bone before stone** | Phase 3, champions and most technologies cost about half the vanilla flint, the difference paid in food and wood. Stone gather rate −10 %. | Food and wood are the contested resources, so the saving is a shift, not a gain; armour is capped at one tier (section 6). | §6 (3,000+ bone tools vs 874 stone pieces [11]; no flint source reported) |
 | **Rice under cultivation** | Rice fields −40 % wood cost; Workers −20 % grain gather rate, recovered by three rice techs to about 83 % of vanilla's final rate. | Itself a malus that grows with the game; the point of the bonus is the cheap early field, not the yield. | §2, §5 (rice 8 → 24 % of remains, domestication incipient [1][2][6]) |
@@ -302,10 +302,11 @@ Tianluoshan sequence is not stated in the dossier (section 13).
 
 ## 11. Common core
 
-`cores.md` does not exist yet; this section proposes the **China core**
-(Hemudu, Yangshao) from both dossiers, keeping only what both had.
+The **China core** (Hemudu, Yangshao) is set in
+[cores.md](cores.md#china); the table gives the evidence from both dossiers
+behind it.
 
-**Proposed for the China core** (both dossiers attest it):
+**China core items** (both dossiers attest them):
 
 | Item | Hemudu evidence | Yangshao evidence | Core form proposed |
 |---|---|---|---|
@@ -330,6 +331,10 @@ edge); ivory carving.
 **Yangshao items Hemudu lacks:** millet, painted red pottery and kilns,
 semi-subterranean round houses around a plaza, large moats, collective
 secondary burial, silk hints, throwing stones. Neither has a sling.
+
+**Patterns reserved to other civilisations** ([cores.md](cores.md#patterns-across-origins)):
+no Hemudu house is a food dropsite (food goes to the Storage pits, the Village
+longhouse and the Landing), and the Forager camp is built in own territory.
 
 ## 12. Anachronism check
 
@@ -393,10 +398,12 @@ Every element of the design not directly attested, with its reasoning.
 9. **Lacquerware as a trade good.** Lacquer is attested on one bowl at
    Hemudu Layer 3, near or just after the window's end (§6). Kept in phase 3
    only, as the culture at its height; its trade use is invented.
-10. **Forager camps and acorn trickle.** Acorns were gathered and stored (§5);
-    the camp as a forward building and the garrison trickle are gameplay
-    forms for "gathering from the forest edge" (hunting and fishing zones lay
-    2–4 h from the village [26]).
+10. **Forager camps, acorn trickle and territory push.** Acorns were gathered
+    and stored (§5); hunting and fishing zones lay within 2–4 h walk of the
+    village [26], a catchment worked from home. The camp as a building, the
+    garrison trickle, the tree requirement and the territory push that
+    carries the catchment outward are gameplay forms for "gathering from the
+    forest edge".
 11. **Water-chestnut ponds as built structures.** *Trapa* was selected and
     cultivated (§5 [9]); a pond the player builds stands for managed water
     stands. Foxnut management is not shown, only its gathering.
@@ -406,7 +413,8 @@ Every element of the design not directly attested, with its reasoning.
 14. **Clay stoves enabling house training.** Stoves are attested (§3); the
     link to forager training stands for household growth.
 15. **Pig feasts.** Pigs read as kept for "periodic feasts" by one study
-    (§5 [6]); the health effect is a gameplay translation.
+    (§5 [6]); the feast consuming the pigs follows that reading, the health
+    effect is a gameplay translation.
 16. **Village dog as scout.** Dogs lived around rice fields, not as hunting
     dogs (§5 [4]); the scouting role is a gameplay need, its bite is weakened
     for that reason.
@@ -495,16 +503,35 @@ slip). No red painted Yangshao-style pots.
 4. **Water buffalo**: should Hemudu maps place wild water buffalo as big game
    (bone spades are 40/50 buffalo scapulae, §6)? It needs a new model; cattle
    would be a wrong stand-in.
-5. **Pond and camp numbers** (6 ponds, 4 camps, 0.67 food/s regrowth, 0.3
-   food/s per garrisoned forager) need self-play measurement: the risk is a
-   rush on early food, the mirror risk a late-game food wall. Proposed test:
-   Petra self-play win rate of Hemudu vs Yangshao at 10, 20 and 30 minutes.
-6. **Forager camp near forest**: data alone cannot require trees nearby;
-   either accept camps anywhere or add a placement check in code.
-7. **Land maps**: without water, Hemudu loses canoes, harpoon use and all
+5. **Pond and camp numbers** (6 ponds, 4 camps with a 40 m territory
+   radius, 0.67 food/s regrowth, 0.3 food/s per garrisoned forager) need
+   self-play measurement: the risk is a rush on early food, the mirror risk
+   a late-game food wall. Proposed test: Petra self-play win rate of Hemudu
+   vs Yangshao at 10, 20 and 30 minutes.
+6. **Land maps**: without water, Hemudu loses canoes, harpoon use and all
    trade. Should the Landing be buildable on rivers and lakes of most maps
    (map design), or should the civ get a land compensation?
-8. **Bridges**: a single-log bridge is attested (§3, §8); 0 A.D. has no
-   buildable bridge. Left out.
-9. **Who gathered**: the Forager uses the female citizen template; whether to
+7. **Bridges**: a single-log bridge is attested (§3, §8); 0 A.D. has no
+   buildable bridge, and walking over water would need a change to the C++
+   engine (terrain passability). Left out unless the project takes that on.
+   No other mechanic of this design needs a C++ change.
+8. **Who gathered**: the Forager uses the female citizen template; whether to
    show mixed sexes in art (hypothesis 19).
+
+### AI adaptations
+
+Changes needed in the mod's copy of Petra; the game is not shaped to suit it.
+
+- **Water-chestnut ponds**: build them within 40 m of Storage pits or the
+  Village longhouse, up to the limit, and treat them as regrowing fruit with
+  at most 3 gatherers, not as fields to saturate.
+- **Forager camps**: place them at the territory border next to at least 5
+  trees, prefer sites that push the border toward forest, and garrison
+  foragers in them for the trickle.
+- **Housing**: count the Great longhouse's +5 population when planning Pile
+  dwellings.
+- **Siege**: treat Adze carpenters as the siege arm when planning attacks on
+  structures.
+- **Trade**: run Exchange canoes between own or allied Landings, with no
+  market and no barter.
+- **Pig feasts**: keep 3 pigs alive before researching the feast.

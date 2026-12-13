@@ -240,7 +240,7 @@ analogue, or 40 s.
 | T49 | **Painted walls** | 3 | 200 food, 200 stone, 100 flint | Great House gains an aura: soldiers within 40 m +1 capture attack, +10 % loyalty regeneration of nearby structures | §3.5, §9.3 (haematite and limonite paint) |
 | T50 | **Decorated dresser** | 3 | 300 stone, 200 flint | Macebearer train time -20 % | §3.5, §9.3 (red-and-yellow sandstone dresser) |
 | T51 | **Cooking on an industrial scale** | 3 | 400 food, 200 wood | Meat carry capacity +10; prerequisite of the feasts | §5.3 (Structure Twelve) |
-| T52 | **Feast of the herds** | 3 | 800 food; requires 5 Cattle garrisoned in the Great House, which are consumed | Soldiers +10 % health, +10 % attack | §5.1, §9.3, §13.4; consumption of the garrison *hypothesis* (implementation, section 15) |
+| T52 | **Feast of the herds** | 3 | 800 food; requires 5 Cattle garrisoned in the Great House, which are consumed | Soldiers +10 % health, +10 % attack | §5.1, §9.3, §13.4; consumption of the garrison *hypothesis* (section 13) |
 | T53 | **Decommissioning feast** | 3 | 2000 food; requires 10 Cattle garrisoned, consumed; requires T52 | Soldiers +10 % health and attack again; Macebearer cost -20 %; **the Great House can no longer train heroes** | §3.5, §9.3 (400 cattle c. 2400 BC around Structure Ten) |
 
 ### Ring of Brodgar
@@ -260,6 +260,11 @@ permanent military buffs that a cattle economy can buy late, not an economic
 multiplier, so they do not snowball the economy. The Decommissioning feast
 trades the Great House's heroes for a stronger, cheaper champion army: a last
 push, which is what it was (the Ness ended with it, §3.5, §9.3).
+
+**Feast component.** Consuming the garrisoned cattle when a feast is
+researched, and removing the heroes from the Great House's training list
+after the Decommissioning feast, need a JavaScript component on the Great
+House.
 
 ## 7. Civilisation bonuses
 
@@ -453,8 +458,9 @@ Every element not attested, with its reasoning.
   winter stock is an inference.
 - **Standing stones' aura** (gather and build). The monuments were gathering
   places and markers of links (§9.2); the economic aura is a game reading.
-- **Feasts consuming garrisoned cattle.** An implementation choice (section
-  15), standing for the slaughter itself.
+- **Feasts consuming garrisoned cattle.** The consumption stands for the
+  slaughter itself (§5.1, §9.3); gathering the animals in the Great House
+  before the feast is a game reading.
 - **Start with two cattle.** The first farmers brought livestock (§1); the
   exact start is balance.
 
@@ -508,37 +514,51 @@ humpback **whales**, fish; driftwood logs (new). There is no seal in vanilla
 
 ## 15. Open questions
 
-1. **Feasts consuming cattle.** Vanilla technologies cannot consume
-   garrisoned units. Options: (a) a small component on the Great House that
-   kills garrisoned cattle when the tech completes; (b) a "Feast" unit
-   trained at the Great House whose cost includes food and which, on spawn,
-   grants a timed aura; (c) drop the cattle requirement and raise the food
-   cost. (a) is closest to the evidence; (c) is pure data.
-2. **Disabling the Great House's hero training** after the Decommissioning
-   feast: `Trainer/Entities` is a token list; check whether a tech's
-   `replace` works on it in 0.28 or whether a component is needed.
-3. **Decommissioning feast inside the window.** It is dated c. 2400 BC, just
+No mechanic of this design needs a change to the C++ engine.
+
+1. **Decommissioning feast inside the window.** It is dated c. 2400 BC, just
    after the adopted end (2500 BC); the dossier keeps it as the terminal
    event. Keep it, or replace it by a feast within the window (the Ness
    cattle bones before 2500 BC, §5.1)?
-4. **Should Orkney get pigs** ("perhaps a few" at Knap of Howar)? Left out
+2. **Should Orkney get pigs** ("perhaps a few" at Knap of Howar)? Left out
    for identity; a phase 1 pig at a higher cost would be the faithful
    compromise.
-5. **Red deer.** Introduced and perhaps managed (§5.1); a trainable deer in
+3. **Red deer.** Introduced and perhaps managed (§5.1); a trainable deer in
    the enclosure would be a strong identity element but rests on a student
    study.
-6. **Black chert.** Flint use fell at Skara Brae late and chert replaced it
+4. **Black chert.** Flint use fell at Skara Brae late and chert replaced it
    (§5.5). A degraded flint supply (chert outcrops gathered at -25 %) would
    show it; it needs a new gaia supply type.
-7. **Land maps.** The Islanders bonus and sea trade vanish on land maps, and
+5. **Land maps.** The Islanders bonus and sea trade vanish on land maps, and
    the civ has no other trade. Is that acceptable, or should the Large hide
    boat's trade role move to a land trader (carrying exchanged gneiss and
    flint, §5.6)?
-8. **Balance of stone-heavy houses.** 50 stone per 5 population is a heavy
+6. **Balance of stone-heavy houses.** 50 stone per 5 population is a heavy
    opening tax; it must be tested against wood-built civs with the AI
    self-play matrix. Lower to 30 stone if the opening is too slow.
-9. **Clubman versus Axeman.** Two melee citizen lines with close roles; the
+7. **Clubman versus Axeman.** Two melee citizen lines with close roles; the
    Clubman may be redundant once costs are tested.
-10. **Fishing by women from the shore.** Isbister women ate more marine food
-    (§4); 0 A.D. land units cannot fish. A shellfish supply on beaches
-    gathered as fruit would show it.
+8. **Fishing by women from the shore.** Isbister women ate more marine food
+   (§4); 0 A.D. land units cannot fish. A shellfish supply on beaches
+   gathered as fruit would show it.
+
+### AI adaptations
+
+Changes needed in the mod's copy of Petra; the civilisation itself is not
+shaped to suit the AI.
+
+- **No barracks.** Petra launches early attacks only once it owns a
+  `Barracks`-class building; it must count the Big House, the Cruciform
+  houses (after *Household levies*) and the Great House as the buildings that
+  train Orkney's army.
+- **Stone houses.** Petra budgets houses in wood; it must gather stone early
+  enough to keep up with Linear houses, and upgrade them to Cruciform houses
+  in phase 2.
+- **Herds before fields.** With 3-gatherer Infield plots, Petra must build
+  Stock enclosures and train cattle as its main food source instead of
+  adding fields.
+- **Labourers.** Petra must send Labourers to stone and to Monument
+  construction, not to fields.
+- **Feasts.** Petra must garrison cattle in the Great House before
+  researching *Feast of the herds* and *Decommissioning feast*, and weigh the
+  loss of hero training against the champion bonus before the second.

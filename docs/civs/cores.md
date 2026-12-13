@@ -97,27 +97,21 @@ Some mechanics recur across origins without being a core:
   slaughtered): Yamnaya, Linear Pottery, Orkney, Saharan pastoralists. Each
   design damps it differently (pen counts, animals per pen, late milk
   technologies); a shared rule would make the four comparable.
-- **The house that does more than house people.** Houses are also food
-  dropsites in six designs (Çatal Höyük, Cardial, Cucuteni–Trypillia, Linear
-  Pottery, Mississippian, and Yangshao from phase 3), and three designs have no
-  barracks (Linear Pottery, Orkney, Ancestral Puebloans), their houses or
-  centres training the army instead.
-- **Buildings in neutral territory**: flint, obsidian or timber camps,
-  forager camps, rock shelters and herd camps in seven designs.
-- **Ditches and earthworks** in place of towers and stone walls in most
-  designs.
-
-Each of these is attested in its culture, but repeated across half the
-civilisations they blurred the differences between them. They are reserved
-for the cultures where they are the identity:
-
-- **Houses as food dropsites**: Çatal Höyük (the house is the only
-  institution), Cucuteni–Trypillia (the house as granary, later burnt) and
-  Linear Pottery (the longhouse with its grain loft). The other
-  civilisations have a granary or another food dropsite of their own.
-- **Building in neutral territory**: Saharan pastoralists (mobility), Cardial
-  (seaborne pioneers) and Çatal Höyük (obsidian expeditions). The other
-  civilisations build their camps in their own territory.
+- **Houses that are also food dropsites** are reserved to the cultures where
+  the house is the identity: Çatal Höyük (the house is the only institution),
+  Cucuteni–Trypillia (the house as granary, later burnt) and Linear Pottery
+  (the longhouse with its grain loft). The others have a granary or storage
+  pits of their own. The Yamnaya ox wagon, a unit that houses people and takes
+  food, is the mobile camp of a people without villages, not a house.
+- **Building camps and dropsites in neutral territory** is reserved to the
+  Saharan pastoralists (mobility), Cardial (seaborne pioneers) and Çatal Höyük
+  (obsidian expeditions). The others build their camps inside their own
+  territory, and some camps push the border outwards. Civic centres, docks and
+  palisades keep vanilla 0 A.D.'s placement rules for everyone.
+- **Civilisations without a barracks** (Linear Pottery, Orkney, Ancestral
+  Puebloans) train their army in houses or centres.
+- **Ditches and earthworks** take the place of towers and stone walls in most
+  designs, each in its culture's form.
 
 ## Engine questions
 

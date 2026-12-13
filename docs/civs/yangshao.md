@@ -70,14 +70,15 @@ Starting resources as vanilla.
 
 ## 4. Buildings
 
-"Class" is the vanilla class the AI reads. Phase is the phase that unlocks it.
+The vanilla parent gives the building its role and classes. Phase is the phase
+that unlocks it.
 
 | Building | Role, vanilla parent | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
 | **Great House** | Centre; `template_structure_civic_civil_centre` | 1 | Villager, Spear hunter, Bowman, Stone thrower; phase techs, Central plaza, Spinning and plain weave, Kin ties, Daughter villages | A large rectangular house (c. 160 m²) on the side of an open plaza. Cost 400 wood, 200 stone, 100 flint (vanilla 300 wood, 300 stone, 250 flint); HP −10 % (timber, mud and thatch); garrison and arrows as parent | §3.1, §3.2 (Banpo central house; Jiangzhai plaza) |
 | **Round pit-house** | Housing; `template_structure_civic_house` | 1 | Fired walls | Half-sunk round house, 5 population. Cost −25 % wood (less timber above ground); HP +20 % (earth-sheltered); build time +20 % (digging) | §3.2 |
-| **Square house** | Housing; `template_structure_civic_house_big` | 2 | Partitioned rooms, Raised storage platforms, Grass-tempered mud | Ground-level square house with partitioned rooms, 10 population. Cost as parent; with Raised storage platforms it becomes a food dropsite | §3.2 (round houses earlier, square multi-room later; Xishuipo, Xiejiahe) |
-| **Storage pits** | Food dropsite; `template_structure_economic_farmstead` | 1 | Harvest knives, Gathering baskets, Slash-and-burn clearing, Bag-shaped pits, Polished stone spades, Perforated polished knives, Manured fields, Nets and barbed hooks | A cluster of lidded storage pits and jars, not a building. Cost 50 wood (−50 %); footprint −40 %; HP −30 %; cannot be garrisoned | §3.3 (over 200 pits at Banpo), §5 |
+| **Square house** | Housing; `template_structure_civic_house_big` | 2 | Partitioned rooms, Grass-tempered mud | Ground-level square house with partitioned rooms, 10 population. Cost as parent | §3.2 (round houses earlier, square multi-room later; Xishuipo, Xiejiahe) |
+| **Storage pits** | Food dropsite; `template_structure_economic_farmstead` | 1 | Harvest knives, Gathering baskets, Slash-and-burn clearing, Bag-shaped pits, Polished stone spades, Millet jars, Perforated polished knives, Manured fields, Nets and barbed hooks | A cluster of lidded storage pits and jars, not a building; with the Great House, the civ's only food dropsite. Cost 50 wood (−50 %); footprint −40 %; HP −30 %; cannot be garrisoned | §3.3 (over 200 pits at Banpo), §5 |
 | **Work shelter** | Wood, stone and flint dropsite; `template_structure_economic_storehouse` | 1 | Heavy felling axes, Polished adzes and chisels, Ground-stone working, Nodule collecting, Basketry, Encirclement hunts | As parent | *hypothesis* (no dropsite structure is reported; a work place for the stone, bone and wood tool kit of §6) |
 | **Millet field** | Crops; `template_structure_resource_field` | 1 | — | Foxtail and broomcorn millet, hoe-tilled. Cost 75 wood (−25 %, civ bonus) | §5 |
 | **Pig pen** | Livestock; `template_structure_resource_corral` | 1 | Pig, Village dog; Millet-fed pigs, Intensive pig husbandry | Trains pigs from phase 1 (vanilla pigs need phase 2). Batch time modifier 1.0 instead of 0.7 (no batch discount) and build limit 6, to damp the pig loop (section 7). No goats, sheep or cattle | §3.3 (two pens at Banpo), §5 |
@@ -143,19 +144,19 @@ stone where the tech uses no flint.
 |---|---|---|---|---|---|
 | 7 | **Fired walls** | Round pit-house | 1 | Houses +25 % HP, +20 % capture points | §3.2 (walls wrapped in grass and burnt; fired floors at Xishuipo) |
 | 8 | **Partitioned rooms** | Square house | 2 | Square houses +2 population | §3.2 (Jiangzhai large houses, Xiejiahe combined houses) |
-| 9 | **Raised storage platforms** | Square house | 3 | Square houses become food dropsites | §3.2 (Xiejiahe horizontal pillar holes read as raised storage) |
-| 10 | **Grass-tempered mud** | Square house | 3 | Houses, Great House, Clan Halls, Great Hall +15 % HP, −10 % build time | §3.2 (Xipo greenish-grey mud and clarifying pools) |
+| 9 | **Grass-tempered mud** | Square house | 3 | Houses, Great House, Clan Halls, Great Hall +15 % HP, −10 % build time | §3.2 (Xipo greenish-grey mud and clarifying pools) |
 
 ### Storage pits (food)
 
 | # | Technology | Phase | Effect | Pattern | Basis |
 |---|---|---|---|---|---|
-| 11 | **Harvest knives** | 1 | Grain gather rate +15 % | `gather_farming_training` | §6 (rectangular stone knives, notched pottery knives) |
-| 12 | **Gathering baskets** | 1 | Fruit (nuts, berries) gather rate +50 % | `gather_wicker_baskets` | §5 (hazelnut, chestnut, pine nut, hackberry), §6 (basketry) |
-| 13 | **Slash-and-burn clearing** | 1 | Millet fields −40 % build time | — | §5 (hoe farming with slash-and-burn and fallow) |
-| 14 | **Nets and barbed hooks** | 1 | Fish gather rate +50 % | — | §5, §6 (net weights, barbed bone hooks, fish spears) |
-| 15 | **Bag-shaped pits** | 2 | Storage pits +100 % HP; workers +5 food carry capacity | `gather_capacity_basket` (food only) | §3.3 (bag-shaped pits at Xishuipo) |
-| 16 | **Polished stone spades** | 2 | Grain gather rate +15 %; cost includes 100 stone | `gather_farming_plows` (structure only; no plough) | §5, §6 (tongue- and heart-shaped polished stone shovels) |
+| 10 | **Harvest knives** | 1 | Grain gather rate +15 % | `gather_farming_training` | §6 (rectangular stone knives, notched pottery knives) |
+| 11 | **Gathering baskets** | 1 | Fruit (nuts, berries) gather rate +50 % | `gather_wicker_baskets` | §5 (hazelnut, chestnut, pine nut, hackberry), §6 (basketry) |
+| 12 | **Slash-and-burn clearing** | 1 | Millet fields −40 % build time | — | §5 (hoe farming with slash-and-burn and fallow) |
+| 13 | **Nets and barbed hooks** | 1 | Fish gather rate +50 % | — | §5, §6 (net weights, barbed bone hooks, fish spears) |
+| 14 | **Bag-shaped pits** | 2 | Storage pits +100 % HP; workers +5 food carry capacity | `gather_capacity_basket` (food only) | §3.3 (bag-shaped pits at Xishuipo) |
+| 15 | **Polished stone spades** | 2 | Grain gather rate +15 %; cost includes 100 stone | `gather_farming_plows` (structure only; no plough) | §5, §6 (tongue- and heart-shaped polished stone shovels) |
+| 16 | **Millet jars** | 2 | Storage pits −50 % cost (25 wood) and −50 % build time, so a pit cluster can be dug beside every group of fields | — | §2, §3.3 (millet and millet husk stored in jars and a pit at Banpo; over 200 pits at Banpo), §5, §6 (bag-shaped pits and jars as the store; cord-marked ware for storage) |
 | 17 | **Perforated polished knives** | 3 | Grain gather rate +15 % | `gather_farming_fertilizer` | §6 (Miaodigou polished rectangular knives, some perforated) |
 | 18 | **Manured fields** | 3 | Grain gather rate +10 %; Millet fields +25 % HP; requires Intensive pig husbandry | — | §5 (isotopes show dung-manured millet at seven Yangshao sites) |
 
@@ -401,6 +402,9 @@ Every element not directly attested, with its reasoning.
   simplest reading.
 - **Wild-cocoon thread.** The cut cocoon (wild, per Good) and stone pupae are
   attested (§4); thread made from them and its trade value are not.
+- **Millet jars.** Millet stored in jars and pits, and the large number of
+  pits, are attested (§2, §3.3); cheaper, quicker pit clusters are the game
+  form of that storage spread among the houses and fields.
 - **Village dog as scout and hunting companion.** Dogs are attested; their
   tasks are not (the ritual-dog survey is pan-Chinese, §9).
 - **Stone thrower.** Throwing stones are attested; the sling is not (§11). A
@@ -472,11 +476,10 @@ Yangshao village diorama, Banpo site hall).
 ## 15. Open questions
 
 - **Bank fishing in the engine.** Vanilla fish are in water and gathered by
-  ships; land units reach only fish within about 2 m of the shore. Either maps
-  place river fish near banks, or the civ has no fish at all. A "fishing spot"
-  on the bank is another route.
-- **Is the Ditch good for the AI?** Petra builds walls poorly; the civ must stay
-  playable by Petra without ditches.
+  ships; land units reach only fish within about 2 m of the shore. Villagers
+  fish from the bank: either maps place river fish within reach, or a "fishing
+  spot" resource stands on the bank (a new gaia entity, with a JavaScript
+  component if gathering it from land needs one). No C++ change is expected.
 - **Ditch numbers.** Food as the cost of digging is new in 0 A.D.; whether it
   makes ditches too cheap or too dear needs play.
 - **Pig loop.** The damping in section 7 must be measured in self-play.
@@ -493,3 +496,17 @@ Yangshao village diorama, Banpo site hall).
   economy; check that phase 3 timing matches the other civs.
 - **Core with Hemudu.** Whether the Hemudu design takes storage pits and the
   deer-hunting bonus as core items, and whether pigs stay unique to Yangshao.
+
+### AI adaptations
+
+Needed in the mod's copy of Petra; none of them changes the civilisation.
+
+- **Ditches.** Petra builds wall sets poorly. The mod's Petra digs ditch
+  segments and causeways around its Great House and across the approaches it
+  defends, and, when attacking a ditched village, routes its army through
+  causeways or sends axemen to fill a segment.
+- **Bank fishing.** Petra fishes with ships only, and this civ has none. The
+  mod's Petra sends villagers to fish within reach of the bank.
+- **Placement rules.** The Kiln yard and the Ancestors' cemetery must stand at
+  least 40 m from any Great House; the mod's Petra looks for sites outside that
+  radius and inside its territory.

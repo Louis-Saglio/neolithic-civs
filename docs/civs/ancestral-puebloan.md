@@ -13,7 +13,8 @@ one great house, a planned masonry block of rooms that visibly gains storeys and
 wings with each phase, and spreads across the map through smaller outlier great
 houses and straight roads. Its economy is maize, beans and squash on scarce
 water, turkeys in pens, deer from the hunt, and timber that must be fetched from
-far away: wood is the bottleneck, stone is plentiful. Its army is light: bowmen
+far away and hauled home in big loads: wood is the bottleneck, stone is
+plentiful. Its army is light: bowmen
 with long fir bows, club warriors with grooved cobble heads, and rock throwers
 on the roofs; there is no spear, no barracks and no tower. At its height it
 runs on long-distance prestige goods (turquoise, Pacific shell, macaws, cacao,
@@ -66,11 +67,11 @@ receives the civilisation bonus *Core-and-veneer masonry* (§7).
 | Building | Role (vanilla parent) | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
 | **Great house** | Centre (`template_structure_civic_civil_centre`) | start | Farmer, Bowman, Cobble-club warrior, Rock thrower; heroes (P3); phase and settlement techs | Cost wood 200, stone 450, flint 100 (wood −100, stone +150, flint −150). Model grows by phase: crescent, walled block, D-shape with wings. Trains all citizen-soldiers (there is no barracks). Garrisoned soldiers shoot from the roof as in vanilla. | §3.2, §3.3, §3.4 |
-| **Outlier great house** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Farmer, Bowman, Cobble-club warrior | Cost wood 150, stone 250, flint 50 (wood −50, stone +50, flint −100). Territory radius −20 %. Own or neutral territory, 120 m from other centres as the parent. A small block of rooms with its own great kiva site. | §3.1 ("about two hundred smaller great houses, one-twentieth the size") |
-| **Unit pueblo** | House (`template_structure_civic_house_big`) | 1 | Farmer (after *Household rooms*) | Population 10. Cost wood 50, stone 100 (wood −100, stone +100); build time +20 %; HP +25 %. Garrison 6 as parent. Carries a `BuildingAI` with no default arrows, enabled by *Roof ladders*. With *Mealing rooms* it becomes a grain dropsite. | §3.1 (Prudden unit: kiva, room block, midden), §3.4, §5.2 |
-| **Storage rooms** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming, gathering and hunting techs | Cost wood 50, stone 60 (wood −50, stone +60). A low block of windowless rooms with sealed doorways. | §3.4 ("large inner rooms … probably storage"), §5.2 |
+| **Outlier great house** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Farmer, Bowman, Cobble-club warrior | Cost wood 150, stone 250, flint 50 (wood −50, stone +50, flint −100). Territory radius −20 %. Placement as the parent, a centre like any vanilla civic centre, 120 m from other centres. The way to bring distant woodland inside the border. A small block of rooms with its own great kiva site. | §3.1 ("about two hundred smaller great houses, one-twentieth the size") |
+| **Unit pueblo** | House (`template_structure_civic_house_big`) | 1 | Farmer (after *Household rooms*) | Population 10. Cost wood 50, stone 100 (wood −100, stone +100); build time +20 %; HP +25 %. Garrison 6 as parent. Carries a `BuildingAI` with no default arrows, enabled by *Roof ladders*. Not a dropsite: food goes to Storage rooms. | §3.1 (Prudden unit: kiva, room block, midden), §3.4, §5.2 |
+| **Storage rooms** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming, gathering and hunting techs | Cost wood 50, stone 60 (wood −50, stone +60). The civilisation's only food dropsite besides the centres; −30 % cost and build time with *Mealing rooms*. A low block of windowless rooms with sealed doorways. | §3.4 ("large inner rooms … probably storage"), §5.2 |
 | **Masons' yard** | Wood, stone, flint dropsite (`template_structure_economic_storehouse`) | 1 | Mason (P2); stone, flint, wood and masonry techs | Cost wood 60, stone 40. Open yard with hammerstones, abraders and stacked beams. | §6.1, §3.4 |
-| **Mountain timber camp** | Remote wood dropsite (`template_structure_economic_storehouse`, with the outpost's `own neutral` territory rule) | 2 | timber techs | Cost wood 50, stone 25. Wood only. Can stand in neutral territory, 60 m from other timber camps; decays there like any vanilla structure unless garrisoned (garrison 5). HP −50 %. No territory. | §5.3, §13.2 (timbers from mountains 75–100 km away) |
+| **Mountain timber camp** | Wood dropsite (`template_structure_economic_storehouse`) | 2 | timber techs | Cost wood 50, stone 25. Wood only. Own territory only, as the parent; 60 m from other timber camps. Garrison 5. HP −50 %. No territory. Stands at the forest edge inside the border; long hauls are paid back by large loads (*Peeled and dried beams*) and faster carriers (*Chuska Mountain logging*). | §5.3, §13.2 (timbers from mountains 75–100 km away, peeled and dried to cut weight, carried by hand) |
 | **Maize field** | Crops (`template_structure_resource_field`) | 1 | — | Maize, beans and squash in one field. Base grain rate −10 % (arid, alkaline soil). Cost wood 100 as parent, −30 % with *Floodwater fields*. | §5.1 |
 | **Canal headgate** | Unique: irrigation (`template_structure_economic`) | 2 | — | Cost stone 120, wood 20. Aura *Diversion canal*: workers within 40 m +15 % grain gather rate (non-stacking, as all vanilla auras). 60 m from other headgates. A masonry gate with a short canal and check dams. | §3.6, §5.1 [21] |
 | **Turkey pen** | Livestock (`template_structure_resource_corral`) | 1 | Turkey, Hunting dog; turkey techs | Cost wood 40, stone 40. Trains turkeys only. Garrisoned turkeys give the vanilla corral food trickle. Each pen raises the hunting-dog limit by 3. | §5.2 [13] |
@@ -142,7 +143,7 @@ patterns follow the vanilla technology named in brackets where one exists.
 | 12 | **Gathering baskets** | 1 | Fruit gather +50 % (pinyon nuts, walnuts, prickly pear, grape) (pattern `gather_wicker_baskets`). | §5.1, §6.3 |
 | 13 | **Mule-deer hunting** | 1 | Soldiers +25 % meat gather rate. | §5.2 (mule deer dominate the bone) |
 | 14 | **Beans and squash** | 2 | Grain gather +15 %. | §5.1 (beans, *C. pepo*, *C. moschata*); intercropping *hypothesis* |
-| 15 | **Mealing rooms** | 2 | Unit pueblos become grain dropsites. | §3.4 (mealing bins), §5.2 (pits and bins in dwelling rooms), §6.1 (metate and mano) |
+| 15 | **Mealing rooms** | 2 | Storage rooms −30 % cost and build time, so one can stand by every group of fields; grain gather +5 %. | §3.4 (mealing bins; inner rooms used for storage), §5.2 (pits and bins in dwelling rooms), §6.1 (metate and mano) |
 | 16 | **Maize from the outliers** | 3 | Each outlier great house +0.4 food per second trickle. | §5.1 [9] (strontium shows some maize came from 80 km away; disputed) |
 
 ### Masons' yard (11)
@@ -153,13 +154,13 @@ patterns follow the vanilla technology named in brackets where one exists.
 | 18 | **Bone chipping tools** | 1 | Flint gather +25 % (pattern `gather_mining_wedgemallet`). | §6.1 |
 | 19 | **Grooved stone axes** | 1 | Wood gather +15 % (vanilla axe techs give +25 %). | §6.1 (few, rude axes from igneous cobbles) |
 | 20 | **Carrying baskets** | 1 | Workers +5 capacity for every resource (pattern `gather_capacity_basket`). | §6.3, §8 (loads carried on foot) |
-| 21 | **Peeled and dried beams** | 2 | Workers +5 wood capacity. | §5.3 (logs peeled and dried to cut weight) |
+| 21 | **Peeled and dried beams** | 2 | Workers +10 wood capacity. | §5.3 (logs peeled and dried to cut weight) |
 | 22 | **Rubble-filled foundation trenches** | 2 | Structures +10 % HP. | §3.4 |
 | 23 | **Walls tapering by storey** | 2 | Great house, outlier and wonder −15 % build time. | §3.4 (upper storeys planned before the first was built) |
 | 24 | **Dense upper-cliff sandstone** | 3 | Structures +15 % HP. Exclusive with 25. | §3.4 (dark-brown sandstone breaking at right angles) |
 | 25 | **Blocky lower-cliff masonry** | 3 | Structures −20 % build time, −10 % stone cost. Exclusive with 24. | §3.4 (McElmo style, Kin Kletso) |
 | 26 | **Zuni Mountain logging** | 2 | Mountain timber camps −25 % cost, +25 % vision. | §5.3 [22] (Zuni Mountains main source before 1020) |
-| 27 | **Chuska Mountain logging** | 3 | Mountain timber camps stop decaying in neutral territory (decay only in enemy territory, as the outpost). | §5.3 [22] (Chuska by 1060) |
+| 27 | **Chuska Mountain logging** | 3 | Workers carrying wood +20 % walk speed; mountain timber camps +50 % HP. The speed applies only while a load of wood is carried: a JavaScript component. | §5.3 [22] (Chuska by 1060, the largest procurement), §8 (roads read by some as built for hauling timber [7]); faster hauling *hypothesis* |
 
 ### Knapping workshop (9)
 
@@ -194,7 +195,7 @@ patterns follow the vanilla technology named in brackets where one exists.
 | 44 | **Carved staffs** | 2 | Kiva elders +4 heal range (pattern `heal_range`). | §6.4, §9 (hundreds of staffs) |
 | 45 | **Offerings in the pilasters** | 2 | Great kivas +2 garrison heal (pattern `garrison_heal`). | §9 (bead deposits in pilasters and kiva roofs) |
 | 46 | **Solstice doorway** | 2 | Grain gather +10 %. | §3.6, §9 (corner doorway marking winter-solstice sunrise); link to farming *hypothesis*, after [21] |
-| 47 | **Casa Rinconada** | 3 | +1 great kiva allowed beyond the per-centre limit; great kivas +15 % HP. | §3.5 [8] (isolated great kiva "central to communities") |
+| 47 | **Casa Rinconada** | 3 | +1 great kiva allowed beyond the per-centre limit (a limit raised by a technology: a JavaScript component); great kivas +15 % HP. | §3.5 [8] (isolated great kiva "central to communities") |
 
 ### Turkey pen (2)
 
@@ -220,10 +221,13 @@ The wonder also researches *Rooms for the gatherings* (§9), the vanilla
    §13.1. Balance: the shift to stone slows the first minutes, when stone
    gathering is slow.
 2. **Timber from the mountains.** Workers +5 wood capacity, −10 % wood gather
-   rate; mountain timber camps (phase 2) can stand in neutral territory. Basis:
-   §5.3 (local woodland gone by about 1000; beams carried 75–100 km by hand),
-   §6.1 (few axes). Balance: a malus while trees are close, a smaller one when
-   they are far.
+   rate; mountain timber camps (phase 2) are cheap wood-only dropsites at the
+   forest edge inside own territory. Basis: §5.3 (local woodland gone by about
+   1000; beams peeled, dried and carried 75–100 km by hand), §6.1 (few axes).
+   Balance: a malus while trees are close, a smaller one when they are far,
+   since large loads (*Peeled and dried beams*) and faster carriers (*Chuska
+   Mountain logging*) count most on long hauls. Woodland beyond the border is
+   reached by founding an outlier great house near it.
 3. **Turkeys, not herds.** The turkey pen trains turkeys only: cheap, fast to
    breed, little food each; garrisoned turkeys trickle food as vanilla corral
    animals do. No sheep, goats, cattle or pigs. Basis: §5.2, §11.
@@ -362,6 +366,7 @@ looks (§4.1); the regional cannibalism and massacre evidence (§7) is not used.
 | Hunting dog | Dogs are attested (§5.2); hunting and scouting use is not. |
 | Great kiva adds population | Reflects the reading of great houses and kivas as places of seasonal gathering (§12, NPS); disputed. |
 | *Solstice doorway* raises grain yield | The solar marker is attested (§9); the link to the farming calendar is an assumption after [21]'s title on ritual predictability and water. |
+| *Chuska Mountain logging* speeds wood carriers | Hand-carried timber is attested (§5.3); organised, faster hauling is inferred from the scale of the Chuska procurement and the practical reading of the roads, which is disputed (§8). |
 | *Maize from the outliers* | Strontium on seven cobs only (§5.1 [9]); import as the rule is unproven. |
 | Outlier great houses as secondary centres | Outliers are attested (§3.1); their political tie to the canyon is debated (§12). |
 | *Roof ladders* and rooftop defence | Ladders and doorless ground floors are attested (§3.4); Judd's defensive reading is contested by the NPS (§3.7). |
@@ -427,8 +432,9 @@ buildings of another culture and are not used.
 - **Rock thrower.** Its basis is historic Pueblo accounts, centuries later
   (§7). An alternative is to give hand-thrown stones to Farmers on roofs only.
 - **Wood scarcity.** Local woodland disappears by about 1000 (§5.3). A stronger
-  version would reduce tree gather rate inside own territory from phase 2;
-  whether the timber camp alone carries the theme.
+  version would lower the tree gather rate near great houses and outliers from
+  phase 2 (a JavaScript component); whether the timber camp and the hauling
+  techs alone carry the theme.
 - **Great kiva population.** Seasonal gatherings are one reading of Chaco
   among several (§12); the population bonus may give it too much weight.
 - **Roads as structures.** Roads exist only as technologies here; 0 A.D. has no
@@ -442,3 +448,23 @@ buildings of another culture and are not used.
   it changes only the looks.
 - **Fish.** No fish bones and an ethnographic taboo (§5.2); the design has no
   fishing at all, which matters only on water maps.
+
+### AI adaptations
+
+Changes needed in the mod's copy of Petra; the game is not shaped to suit it.
+
+- **No barracks.** Petra launches early attacks only once it owns a `Barracks`;
+  it must count great houses and outliers, which train every citizen-soldier.
+- **Timber camps.** Petra must place mountain timber camps at forests inside
+  its territory, found outliers toward woodland once nearby trees run out, and
+  research *Peeled and dried beams* and *Chuska Mountain logging* early given
+  the wood shortage.
+- **Food storage.** Unit pueblos are not dropsites; Petra must keep Storage
+  rooms near each group of maize fields.
+- **Rooftop defence.** Petra must garrison Bowmen and Rock throwers in great
+  houses and (after *Roof ladders*) unit pueblos under attack, since the
+  civilisation has no towers.
+- **Masons.** Petra must use Masons for stone and construction and never
+  assign them to food, which they cannot gather.
+- **Great kiva limit.** Petra must respect the one-per-centre limit when
+  planning temples.

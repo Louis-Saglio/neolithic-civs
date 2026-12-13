@@ -18,14 +18,14 @@ South Island hunters and the moa-hunter phase are outside it.
 A people of hill-forts, gardens and canoes. The Māori player builds open
 hamlets (kāinga) for the economy and earthwork hill-forts (pā) to hold the
 land, the stored kūmara and the people when war comes. The economy rests on
-three legs instead of farming plus herding: **kūmara gardens** that wear out
-and must be re-dug (fallow), **fern-root grounds** that never run out but
-yield little, and **the sea** (fishing canoes, shellfish, fowling). There is
+three legs instead of farming plus herding: **kūmara gardens** that wear out,
+fall to bracken and must be re-dug (fallow), **fern-root grounds** that never
+run out but yield little, and **the sea** (fishing canoes, shellfish, fowling). There is
 no livestock: the only domestic animal is the small dog, the kurī, which
 scouts and helps hunt. The army has **no bow and no sling**: it fights hand to
 hand with spears, short clubs and hardwood staffs, backed by short-range dart
 and stone throwers. What it lacks at range it gets back in close combat, in
-capturing buildings, in earthworks that cost only labour, and in **war canoes**
+capturing buildings and the people inside them, in earthworks that cost only labour, and in **war canoes**
 that carry raiding parties along the coast faster than any army walks.
 
 - **Strengths**: the strongest melee infantry of its phase; cheap and very
@@ -90,8 +90,8 @@ in phase 1 as usual (it is cheaper for this civ, §7 bonus 3).
 | **Rua kūmara** (kūmara pit) | Food dropsite (`template_structure_economic_farmstead`) | 1 | Garden technologies | Accepts food only; a roofed semi-sunken pit, footprint −30 %, HP −30 %, cost −25 %. Also the place where an exhausted garden is re-dug cheaply after *Roofed storage pits*. | §3.4, §5.1 |
 | **Whata** (drying platform) | Food dropsite (`template_structure_economic_farmstead`, no field techs) | 1 | Drying racks, Snares and troughs, Birds preserved in fat | Small (cost −50 %, footprint −50 %), accepts food only; meant for shores and forest edges: fish, shellfish, birds. Trains Fowlers. | §3.4, §5.3, §5.4, §5.5 |
 | **Work floor** (stone and wood camp) | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | Adze and quarry technologies | Open work ground with hammerstones and grindstones, not a closed store: HP −25 %, cost −20 %. | §5.6, §6; form *hypothesis* |
-| **Kūmara garden** | Crops (`template_structure_resource_field`) | 1 | — | **Finite**: `ResourceSupply/Max` 2000 food instead of Infinity, then the garden is exhausted and disappears (fallow; bracken takes over). Gather rate +10 % over vanilla grain (sandy soils, weeded mounds), cost −20 % wood, 4 gatherers (vanilla 5). Re-digging is the damper on the food economy. | §5.1 |
-| **Fern-root ground** (aruhe) | Crops (`template_structure_resource_field`) | 1 | — | Infinite supply, but new subtype `food.root` gathered at 70 % of the vanilla grain rate. Costs only 50 wood, builds 50 % faster. The safe, poor staple. | §5.2 |
+| **Kūmara garden** | Crops (`template_structure_resource_field`) | 1 | — | **Wears out**: `ResourceSupply/Max` 2000 food instead of Infinity; when it is exhausted, bracken takes over and the garden turns into a Fern-root ground on the same spot, owned by the same player (JavaScript component: replace the entity on exhaustion). Gather rate +10 % over vanilla grain (sandy soils, weeded mounds), cost −20 % wood, 4 gatherers (vanilla 5). Re-digging is the damper on the food economy. | §5.1 (cropped about 3 years, then bracken took over exhausted plots) |
+| **Fern-root ground** (aruhe) | Crops (`template_structure_resource_field`) | 1 | — | Infinite supply, but new subtype `food.root` (a data entry in the resource definitions) gathered at 70 % of the vanilla grain rate. Costs only 50 wood, builds 50 % faster. Also left behind by every exhausted Kūmara garden. **Re-digging**: once it has lain 3 minutes as fern ground (the fallow rest), it can be turned back into a Kūmara garden for the garden's cost and build time (vanilla `Upgrade`; the rest timer is part of the garden component). The safe, poor staple. | §5.1 (bracken on fallow ground, hard to clear), §5.2 |
 | **Waka landing** | Water (`template_structure_military_dock`) | 1 | Fishing canoe; War canoe and Trading canoe (phase 2); canoe technologies | Cost −25 % (civ bonus); a beach with a canoe shed and net heaps; food dropsite as vanilla. | §5.4, §8 |
 | **Palisade** | Defence (`template_structure_defensive_palisade` set) | 1 | — | Stout posts with rails; HP +15 % (vanilla palisade is the light wall). | §3.2 |
 | **Gateway** | Defence (`template_structure_defensive_wall_gate`, palisade set) | 1 | — | "Narrow gap": width −30 %, HP +20 %. | §3.2 |
@@ -100,17 +100,24 @@ in phase 1 as usual (it is cheaper for this civ, §7 bonus 3).
 | **Fighting stage** | Defence tower (`template_structure_defensive_tower_sentry`) | 1 | — | A raised platform rather than a tower: range −25 %, damage 50 % pierce / 50 % crush ("darts and stones"), garrison 3 → 5, wood only. Each garrisoned Dart or Stone thrower adds an arrow. Ideally placed against a palisade (see open questions). | §3.2 |
 | **Pātaka** (raised storehouse) | Prestige and exchange (`template_structure_special_library`) | 2 | Prestige technologies; **degraded barter** | Limit 1. Gives the Barter class with sell prices −20 % (gift exchange, §7 missing roles). Required for phase 3 in practice (Town class). Carved bargeboards. | §3.4, §5.1, §5.6 |
 | **Carvers' shelter** | Craft (`template_structure_military_forge`) | 2 | Weapon and armour technologies | Open-sided shelter where carvers work on frames and weapons; HP −20 %. | §6, §7.2; form *hypothesis* |
-| **Pā** (hill-fort) | Elite + territory root + food store + refuge (`template_structure_military_fortress`) | 2 | Huata crews, Tohunga, War captives; Champions and Heroes (phase 3); fort, healer and captive technologies | `TerritoryInfluence/Root` true (as `template_structure_civic_civil_centre_military_colony`), so it holds land on its own; food dropsite (kūmara pits inside); garrison 20 → 30 and accepts Support units (refuge); default arrows 10 → 6, +1 per garrisoned Soldier. HP −15 %, cost: wood and stone only (−30 % total), build limit 4. In phase 2 it trains only Huata crews, Tohunga and War captives. | §3.1, §3.2, §3.4 |
+| **Pā** (hill-fort) | Elite + territory root + food store + refuge (`template_structure_military_fortress`) | 2 | Huata crews, Tohunga; Champions and Heroes (phase 3); fort, healer and captive technologies | `TerritoryInfluence/Root` true (as `template_structure_civic_civil_centre_military_colony`), so it holds land on its own; food dropsite (kūmara pits inside); garrison 20 → 30 and accepts Support units (refuge); default arrows 10 → 6, +1 per garrisoned Soldier. HP −15 %, cost: wood and stone only (−30 % total), build limit 4. Built in own territory only (the fortress rule). In phase 2 it trains only Huata crews and Tohunga. | §3.1, §3.2, §3.4 |
 | **Terraced cone** | Wonder (`template_structure_wonder`) | 3 | — | See §9. | §3.2, §9, §10 |
 
 Not built: corral, market, temple, arsenal, stone tower, stone wall, stable,
 range, embassy (see §10).
 
+Territory: no camp or dropsite stands outside the player's own territory. The
+Kāinga, the Palisade and Gateway, and the Waka landing keep the rules every
+civilisation's centre, palisade and dock have in vanilla; the Pā, though a
+territory root, keeps the fortress rule (own territory only), so it holds and
+widens land the player already has rather than leaping ahead.
+
 ---
 
 ## 5. Units
 
-19 trainable entities. "CS" = citizen-soldier (gathers and fights).
+19 units: 18 trainable, plus the War captive, which is taken in war, not
+trained. "CS" = citizen-soldier (gathers and fights).
 
 | Unit | Role (vanilla parent) | Weapon | Phase | Where | What sets it apart | Basis |
 |---|---|---|---|---|---|---|
@@ -122,7 +129,7 @@ range, embassy (see §10).
 | **Dart thrower** | Ranged CS (`template_unit_infantry_ranged_javelineer`) | Kōpere darts, tete thrown spears | 1 | Kāinga, Weapon school | Range −10 % (27 m); wood cost −10. The only pierce ranged unit. | §7.2 |
 | **Stone thrower** | Ranged CS (`template_unit_infantry_ranged_slinger`) | Hand-thrown stones | 1 | Weapon school | **No sling**: range −45 % (≈25 m), damage turned mostly crush (pierce −70 %, crush ×4), stone cost 30 → 15. Weak in the field, good from fighting stages and against buildings. | §7.3, §3.2, §11 |
 | **Huata crew** | Defensive pike (`template_unit_infantry_melee_pikeman`) | Huata, 3.5–4 m spear held by several men | 2 | Pā | One entity = a crew; **population 2**, cost ×1.8 of pikeman, HP +80 %, range 8 → 11 m, pierce attack +30 %, speed −15 %, does not gather. Holds gates and breaches. | §3.2, §7.2 |
-| **War captive** | Unpaid worker (`template_unit_support_slave`) | — | 2 | Pā (after *War captives*) | Cost 60 food + 20 flint (vanilla 50 metal), pop 0, limit 10; gathers as vanilla slave; cannot build defences. Abstracts prisoners taken in war. | §2, §7.3 |
+| **War captive** | Unpaid worker (`template_unit_support_slave`) | — | 2 | Taken in war (after *War captives*) | Not trained. An enemy Support unit (woman, civilian worker) killed by Māori infantry becomes a War captive of the Māori player at full health instead of dying, and enemy Support units garrisoned in a building the Māori capture come out as War captives (JavaScript component; in vanilla, units never change owner this way). Pop 0, limit 10; beyond the limit they die as usual. Gathers as vanilla slave; cannot build defences. | §2, §7.3 (prisoners, women and children, became slaves) |
 | **Tohunga** | Healer (`template_unit_support_healer`) | Staff | 2 | Pā | Heal rate −10 %, HP +10 %; no temple to train it. | §9; healing *hypothesis* |
 | **Taiaha warrior** | Champion (`template_unit_champion_infantry_spearman`) | Taiaha (point and flat blade) with kākā feathers and dog hair | 3 | Pā | Attack split hack 60 % / pierce 40 %; range +1 m; speed +8 %; no shield (pierce −2); cost flint +20 %. A man of rank: the taiaha "was not used by ordinary warriors". | §7.2 |
 | **Pauku warrior** | Champion (`template_unit_champion_infantry_maceman`) | Patu ōnewa (stone) or patu paraoa (whalebone); twined pauku cloak | 3 | Pā | Pierce armour +3, hack −1 (cloak "impenetrable"); repeat time −15 %; capture attack +30 %. The anti-ranged shock troop. | §4.2, §7.2 |
@@ -169,12 +176,12 @@ the vanilla pattern's level; flint stands for obsidian and traded pounamu.
 | Technology | Phase | Effect | Pattern | Basis |
 |---|---|---|---|---|
 | **Mounded planting** (puke) | 1 | Kūmara garden gather rate +15 %. | `gather_farming_plows` | §5.1 |
-| **Reed fences and windbreaks** | 1 | Kūmara garden supply +25 % (2000 → 2500). | — | §5.1 |
+| **Reed fences and windbreaks** | 1 | Kūmara garden supply +25 % (2000 → 2500) before it falls to bracken. | — | §5.1 |
 | **Digging and storing aruhe** | 1 | `food.root` gather rate +20 %. | `gather_wicker_baskets` | §5.2 (stored almost indefinitely) |
 | **Kete and gourds** | 1 | Food capacity +5 for all workers. | `gather_capacity_basket` | §5.5 |
 | **Gravel and sand soils** | 2 | Kūmara garden supply +50 %, gather rate +10 %. Cost includes stone. | `gather_farming_fertilizer` | §5.1 (plaggen soils, gravel, sand, charcoal) |
 | **Taro hollows and yam beds** | 2 | Kūmara gardens accept 1 more gatherer. | — | §5.1 |
-| **Roofed storage pits** | 2 | Re-digging a garden within 30 m of a Rua kūmara or Pā costs −50 % wood (stored seed tubers). | — | §3.4, §5.1, §3.2 (protecting stored food and seed) |
+| **Roofed storage pits** | 2 | Re-digging a garden within 30 m of a Rua kūmara or Pā costs −50 % wood (stored seed tubers); a cost that depends on position needs a JavaScript component. | — | §3.4, §5.1, §3.2 (protecting stored food and seed) |
 | **Stone rows and terraces** | 3 | Kūmara garden gather rate +15 %. | `gather_farming_fertilizer` | §5.1 |
 
 ### Whata (3)
@@ -227,7 +234,7 @@ the vanilla pattern's level; flint stands for obsidian and traded pounamu.
 | **Huata over the palisade** | 2 | Huata crews attack +15 %, range +1 m. | — | §3.2, §7.2 |
 | **Watching gong** | 2 | Pā and Fighting stage vision +20 %. | `outpost_vision` | §3.2 ([12], a 1966 encyclopedia entry) |
 | **Karakia over the wounded** | 2 | Healers heal rate +25 %. | `heal_rate` | §9; *hypothesis* for the healing effect |
-| **War captives** | 2 | Unlocks War captive at the Pā. | — | §2, §7.3 |
+| **War captives** | 2 | Māori infantry take enemy Support units as War captives (see Units). | — | §2, §7.3 |
 | **Stone-faced banks** | 3 | Ditch and bank HP +25 %; costs stone. | — | §3.2 (Bay of Islands, Taranaki) |
 | **Fall-back zones** | 3 | Pā capture points +30 %, garrison +10. | — | §3.2 (Station Bay, Motutapu) |
 | **Guardian stone** | 3 | Pā capture-point regeneration +50 %, territory decay −50 % around Pā. | — | §9 (stone holding the pā's mana under a corner post) |
@@ -330,7 +337,7 @@ landscapes (§9, §10, §3.2).
 
 | Role | Status | Compensation |
 |---|---|---|
-| **Livestock (Corral)** | Absent: only the dog, a minor food source; pigs and chickens never established (§5.3, §11). | Fishing (bonus 3), finite but productive gardens, infinite fern-root grounds, Fowlers and Kurī for hunting, shellfish for Women. |
+| **Livestock (Corral)** | Absent: only the dog, a minor food source; pigs and chickens never established (§5.3, §11). | Fishing (bonus 3), finite but productive gardens that fall back to fern ground, infinite fern-root grounds, Fowlers and Kurī for hunting, shellfish for Women. |
 | **Cavalry** (scout, hunt, raid) | Absent (§11). | Kurī scout; Fowler hunts; War canoe raids along the coast; unshielded infantry is fast (+8 % spear, *Running drills*). |
 | **Bow and sling** (long-range infantry) | Absent: "no bow and arrow or stone-tipped projectiles of any kind" (§7.2, §11). | Degraded mode: hand-thrown darts and stones at short range; fighting stages; Pauku warriors (pierce armour) to close on enemy archers; capture bonus. |
 | **Temple** | No worship building attested (§9 describes rites, a guardian stone, tohunga, no shrine form). | Tohunga healers and the Tohunga hero at the Pā; healing in garrisoned houses and Pā (*Flax mats and fern bedding*). |
@@ -414,12 +421,14 @@ deposit.
 Every element below is not attested as such in the dossier; each is a game
 abstraction or a reasoned guess.
 
-1. **Finite kūmara gardens** (2000 food, then gone): abstracts cropping for
-   about three years then fallow (§5.1); the number is a balance value.
+1. **Kūmara gardens wearing out into fern ground** (2000 food, then bracken):
+   abstracts cropping for about three years, then fallow under bracken
+   (§5.1); the 3-minute rest stands for 7–14 years of fallow. The numbers are
+   balance values.
 2. **Fern-root ground as a built field**: aruhe was dug from bracken stands,
    which took over exhausted plots (§5.1, §5.2). A built "field" is a gameplay
    form; the low rate reflects a poor but storable staple. Needs a new food
-   subtype `food.root`.
+   subtype `food.root` (data).
 3. **Work floor, Carvers' shelter, Weapon school as buildings**: the
    activities are attested (quarry roughing-out, carving teams, para whakawai
    schools; §5.6, §6, §7.3), the building forms are not. The para whakawai
@@ -444,8 +453,9 @@ abstraction or a reasoned guess.
     extension.
 11. **Tohunga heals**: tohunga were experts and war-god mediums (§9, §7.3);
     healing is the 0 A.D. role mapped onto them.
-12. **War captive trained at the Pā**: prisoners became slaves (§7.3), but
-    the game cannot take them from enemy units; training abstracts it.
+12. **War captives taken from killed Support units**: prisoners, women and
+    children, became slaves (§7.3); turning a unit at the moment it falls,
+    and the limit of 10, are game forms.
 13. **War canoe "arrows" from garrisoned throwers**: no source describes
     throwing from canoes; it is the only way the vanilla warship mechanism
     makes a canoe fight.
@@ -543,12 +553,16 @@ spirals from 1500; serpentine and eastern square styles both recorded in 1769
 
 ## 15. Open questions
 
+No mechanic of this design needs a change to the C++ engine. JavaScript
+components: gardens that wear out into fern ground and the fallow rest
+(Buildings), the position-dependent discount of *Roofed storage pits*
+(Technologies), War captives taken from enemy units (Units).
+
 1. **Pā as a territory root.** It makes the civ's identity (land held by
    forts) but lets a fortress expand like a civic centre. Alternative: a
    normal fortress plus cheaper Kāinga. To test in play.
-2. **Finite gardens.** Is re-digging fun or tedious? Fallback: infinite
-   gardens with a gather rate that drops over time (needs code) or a vanilla
-   field with a lower rate.
+2. **Gardens wearing out.** Is re-digging fun or tedious? Tune the supply
+   (2000) and the fallow rest (3 minutes) in play.
 3. **Fern-root ground** as a built field versus a gaia bracken resource on
    maps (which would depend on the map).
 4. **Ranged weakness**: is short-range darts plus pierce-armoured champions
@@ -559,8 +573,9 @@ spirals from 1500; serpentine and eastern square styles both recorded in 1769
 6. **Huata crew**: a multi-figure 2-pop unit needs special art; simpler
    fallback is a single pikeman with a very long spear.
 7. **Degraded barter at the Pātaka**: keep, or no barter at all?
-8. **War captives**: keep as a trainable unit, or drop because the game
-   cannot model taking them?
+8. **War captives**: is turning every killed enemy Support unit too strong
+   against civilisations whose women gather far from home? A chance per kill
+   (e.g. 50 %) or a lower limit are the levers.
 9. **Map dependence**: shellfish (as `food.fruit` gaia) and New Zealand birds
    exist only on maps that place them; on generic maps the civ uses whatever
    fauna is there.
@@ -571,3 +586,34 @@ spirals from 1500; serpentine and eastern square styles both recorded in 1769
 12. **A Pacific core with one member**: the proposed items (§11) wait for a
     second Pacific culture to be researched before the core is fixed in
     [cores.md](cores.md).
+
+### AI adaptations
+
+Changes needed in the mod's copy of Petra; the civilisation itself is not
+shaped to suit the AI.
+
+- **Gardens that wear out.** Petra builds fields once and keeps them. It must
+  re-dig Fern-root grounds into Kūmara gardens after the fallow rest, keep a
+  few Fern-root grounds as a safe base, and place gardens near a Rua kūmara or
+  Pā once *Roofed storage pits* is researched.
+- **The `food.root` subtype.** Petra's gatherer planning must know the new
+  subtype and its lower rate, and weigh gardens against fern grounds.
+- **No cavalry.** Hunt with Fowlers and Kurī and scout with Kurī, where
+  vanilla Petra uses cavalry for both.
+- **The Pā.** Build it as a territory root and food store, not only as a
+  fortress; garrison Women in it (and in Wharepuni) when attacked; train
+  Huata crews, champions and heroes there.
+- **Earthworks.** Petra builds wall sets poorly. The mod's Petra digs Ditch
+  and bank lines around its Pā (they cost only builder time) and stands
+  Fighting stages on its palisade lines.
+- **Canoes.** Load Dart and Stone throwers into War canoes, since an empty
+  war canoe does not fight, and use them for coastal landings; train Fishing
+  canoes early on water maps.
+- **Huata crews.** Count their population of 2 and keep them at gates and
+  breaches rather than in the field.
+- **War captives.** Research *War captives* and raid enemy gatherers to take
+  them; put captives to gathering.
+- **Barter at the Pātaka.** Petra barters through any `Barter`-class
+  building, but decides it can barter only once it owns a `Market`
+  (`ai/petra/headquarters.js`); it must count the Pātaka and allow for its
+  sell penalty.

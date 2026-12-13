@@ -21,7 +21,8 @@ longhouses that grow section by section, keeps cattle from the first minute and
 milks them, and clears the forest with the hafted stone adze, which is also the
 weapon of every man. The economy is broad and sturdy: wood comes fast, food comes
 from emmer fields and from cattle penned in yards and byres, and the best flint
-comes from far away, by mining camps beyond the border or by exchange. The army is
+comes from far away, by daughter hamlets planted beside the mines or by
+exchange. The army is
 narrow: adze-men and bowmen, with no spear line, no skirmisher and no tower. It
 wins by numbers, by hitting buildings hard and by training soldiers from every
 finished longhouse, not by unit variety. In the last phase the village closes
@@ -55,18 +56,18 @@ civic centre territory ×1.25) are kept.
 | Adze-man | 2 | replaces the 2 melee infantry |
 | Bowman | 2 | replaces the 2 ranged infantry |
 | Herd dog | 1 | replaces the starting cavalry: scouting and hunting the first animals |
-| Cows | 2 (*hypothesis*) | if the map places starting livestock by civ, two cows instead of chickens (chickens do not belong to the LBK, §5.2); otherwise the map's default |
+| Cows | 2 (*hypothesis*) | two cows instead of the vanilla chickens (chickens do not belong to the LBK, §5.2); needs a JavaScript change to the random-map player-base helper, which places chickens for every civilisation |
 
 ## 4. Buildings
 
 | Building | Role (vanilla parent) | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
 | **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Herd dog; phase techs, household techs | A very long timber house with a yard. Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health −10 % (timber); pop bonus 20 as vanilla. | §3.2 |
-| **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. The settlement chamber of up to forty sites in one valley. | §3.1, §1 |
+| **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. Producer settlement aura (civ bonus): workers within 50 m +15 % flint and stone rate. The settlement chamber of up to forty sites in one valley; planted beside a distant flint source, the mining village. | §3.1, §1, §5.3 |
 | **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | stage 3: Woman (after *Extended households*), Adze-man, Bowman | See below: grows by sections; the full house is also a food dropsite and a trainer. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
 | **Storage pits** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming and gathering techs | A cluster of sealed beehive pits under a small shelter. As parent. | §3.3, §5.3 |
 | **Carpentry yard** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | wood, stone and flint techs | Timber stacks, split planks, adze work. As parent. | §3.4, §6.4 |
-| **Flint-mining camp** | Stone and flint dropsite (`template_structure_economic_storehouse`) | 2 | — | Accepts only stone and flint. Can be built in own **or neutral** territory (as the vanilla outpost), so that a distant flint source can be worked; cost 150 wood; loses health slowly in neutral territory unless one unit is garrisoned (territory decay); health −40 %. | §5.3 |
+| **Flint-mining camp** | Stone and flint dropsite (`template_structure_economic_storehouse`) | 2 | — | Accepts only stone and flint. Built in own territory only; a distant flint source is brought into territory by a Daughter hamlet. Cost 150 wood; health −40 %. | §5.3 |
 | **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. As parent. | §5.1 |
 | **Cattle pen** | Livestock (`template_structure_resource_corral`) | 1 | Cow, Sheep, Goat, Pig; herding techs | Cows trainable from Phase 1 (vanilla: Phase 3); garrisoned animals give the reduced LBK trickle (section 7). | §5.2 |
 | **Toolmaker's yard** | Craft (`template_structure_military_forge`) | 2 | weapon and armour techs | Knapping floor and adze grinding stones; cost 150 wood, 50 stone (vanilla 200 wood). | §6.1, §6.4 |
@@ -264,9 +265,12 @@ siege, ships beyond fishing, cavalry, `gather_capacity_carts`/`wheelbarrow`,
    1.6 food/s in Phase 1, a slow return that cannot snowball into an early boom;
    the trickle stays capped by pen and byre garrison slots.
 3. **Flint from afar** (§5.3). Barter buy price of flint ×0.85
-   (`Player/BarterMultiplier/Buy/metal`, `template_player.xml`), and the
-   Flint-mining camp can be built in neutral territory. Damping: barter needs the
-   Phase 2 Exchange place; the camp decays in neutral territory unless garrisoned.
+   (`Player/BarterMultiplier/Buy/metal`, `template_player.xml`), and every
+   Daughter hamlet is a producer settlement: aura 50 m, workers +15 % flint and
+   stone rate (the mining villages 25–30 km from their users, and the
+   producer/user settlements linked by exchange). Damping: barter needs the
+   Phase 2 Exchange place; the aura needs a Phase 2 hamlet at the source, with
+   its −30 % territory radius.
 4. **One house plan across the loess** (§1, §3.1, §13.7). Daughter hamlets build
    −25 % faster. Damping: their territory radius is −30 % and pop bonus 10
    (vs 20), so they claim land cheaply but hold it weakly.
@@ -344,9 +348,11 @@ lists), pigs (not kept at Çatal Höyük), dogs (attested in LBK, Çatal Höyük
 Cardial; hypothesis for Cucuteni and Orkney), dairying (not shown for Orkney),
 maceheads (not reported for the Cardial), boats (no LBK find).
 
-**Unique to Linear Pottery**: the modular Longhouse and its byre and loft, the
+**Unique to Linear Pottery**: the modular Longhouse and its byre and loft (houses
+as food dropsites are shared only with Çatal Höyük and Cucuteni–Trypillia,
+[cores.md](cores.md#patterns-across-origins)), the
 Founders' longhouse and Daughter hamlets, the Timber-lined well and Deep box well,
-the Flint-mining camp in neutral territory, the Adze-man as the main melee
+Daughter hamlets as producer settlements beside the flint mines, the Adze-man as the main melee
 soldier (shoe-last adze), cows from Phase 1 with the dairying trickle path, the
 Ditch and palisade with Screened gates, the Great longhouse, the Cemetery as worship
 building, the Herxheim Ritual enclosure, *Spondylus* exchange, the three heroes.
@@ -383,7 +389,7 @@ rondels (*Kreisgrabenanlagen* are later, §9.2).
 | Longhouse sections with distinct functions (byre, loft) | The usual reading of the tripartite plan (§3.2); a phosphate study found no functional difference. Kept because it gives the house a playable growth; the look stays the same if the reading falls. |
 | Longhouse trains soldiers; no barracks | No military building is attested; households as the unit of society (§3.1, §12) make the house the natural trainer. |
 | Great longhouse as elite building | The largest houses (over 45 m) were once read as "clubhouses" but their finds do not differ (§3.2). Its function here is gameplay. |
-| Flint-mining camp in neutral territory | Mining sites 25–30 km from user settlements and producer/user settlements (§5.3); how access was organised is unknown. |
+| Daughter hamlet as producer settlement | Mining sites 25–30 km from user settlements and the producer/user distinction (§5.3) are a line of research; how access to the mines was organised is unknown. |
 | Herd dog as scout | Dogs are domestic (§5.2); herding and scouting use is not attested. |
 | Elder as healer | Status came with age (§4.4); no evidence of healing practice. |
 | Hide wraps as protection | Leather and hide working attested (§4.2, §6.4); no armour of any kind is attested (§7.1). |
@@ -394,7 +400,7 @@ rondels (*Kreisgrabenanlagen* are later, §9.2).
 | Women grain bonus (querns) | Querns ubiquitous (§5.1); who ground the grain is not stated. |
 | Bow construction | No bow survives (§7.1, §12); arrowheads and arrow wounds imply it. |
 | Thatched roofs | Roof covering not preserved (§3.2). |
-| Starting cows | Map-level choice, not a finding. |
+| Starting cows | Cattle kept from the start (§5.2); two cows in place of chickens is a choice, not a finding. |
 | All clothing and hair | No garment survives (§4.2); flax, sheep, hide tools attested. |
 
 ## 14. Art notes
@@ -451,30 +457,53 @@ exists; `fauna_cattle_bull` is not one.
 
 ## 15. Open questions
 
-1. **No barracks.** Petra counts `Barracks` and `Range` classes before attacking
-   (`ai/petra/attackManager.js`, `headquarters.js`). Does the AI still play the
-   civilisation well, or does the full Longhouse need a class Petra reads as a
-   trainer? Fallback: give the Great longhouse's early form, a "men's house"
-   (*hypothesis*), the `Barracks` class in Phase 1.
-2. **Wonder choice.** Herxheim ritual enclosure (chosen), the Deep box well as
+1. **Wonder choice.** Herxheim ritual enclosure (chosen), the Deep box well as
    wonder (the culture's most famous carpentry, 1000 m³ dug at Morschenich), or
    the Vráble double-ditch enclosure. The Herxheim theme is grim (dismembered
    bodies); same standard as any culture, but the owner may prefer the well.
-3. **Longhouse as dropsite and trainer.** Strong merge of roles; needs testing
+2. **Longhouse as dropsite and trainer.** Strong merge of roles; needs testing
    against vanilla-style civilisations (Phase 2 timing, territory coverage).
-4. **Cattle trickle in Phase 1.** +1 food per cow per trickle is a guess; measure
+3. **Cattle trickle in Phase 1.** +1 food per cow per trickle is a guess; measure
    with self-play whether a cattle opening beats a field opening.
-5. **East or west.** Arrowheads (33a/33b) let the player choose; violence and
+4. **East or west.** Arrowheads (33a/33b) let the player choose; violence and
    fortification follow the western record (§7.3). Should the civilisation be
    explicitly western (Rhineland)?
-6. **Women as soldiers.** Some flat adzes and arrowheads lie in women's graves
+5. **Women as soldiers.** Some flat adzes and arrowheads lie in women's graves
    (§4.4, disputed). Should Bowmen or Adze-men have female variants (Woikos has
    `bow_female`, `adze_female`), or should women stay civilian?
-7. **Dugout canoe.** Keep the hypothesis (island maps playable) or drop water
+6. **Dugout canoe.** Keep the hypothesis (island maps playable) or drop water
    entirely?
-8. **Arm-ring bearer's sex.** The sources read do not give it; check the
+7. **Arm-ring bearer's sex.** The sources read do not give it; check the
    Vedrovice publication before modelling the hero.
-9. **Querns in the core.** Confirm grinding stones in the Cardial dossier before
+8. **Querns in the core.** Confirm grinding stones in the Cardial dossier before
    adding them to the common core.
-10. **Captives.** The dossier reports possible abduction of young women (§7.2,
-    §7.3). 0 A.D. has no capture of units; left out.
+9. **Captives.** The dossier reports a deficit of young women at Talheim and
+   Schletz-Asparn, read as possible abduction (§7.2, §7.3). Capturing units
+   would need a JavaScript component; left out because the reading is disputed
+   and rests on missing bodies, not on finds.
+
+No mechanic of this design needs a change to the C++ engine.
+
+### AI adaptations
+
+Changes needed in the mod's copy of Petra; the civilisation itself is not
+shaped to suit the AI.
+
+- **No barracks.** Petra launches early attacks only once it owns a `Barracks`
+  or `Range` (`ai/petra/attackManager.js`, `headquarters.js`). The mod's Petra
+  counts full Longhouses (stage 3), the Founders' longhouse, Daughter hamlets
+  and the Great longhouse as soldier trainers, and spreads training over many
+  single queues instead of batches.
+- **Longhouse growth.** Petra builds houses by class; it must upgrade
+  Longhouses to stages 2 and 3, and use stage-3 Longhouses as food dropsites
+  and trainers.
+- **Cattle.** Petra must train Cows from Phase 1 and garrison them in the
+  Cattle pen and in byre Longhouses for the trickle, slaughtering only the
+  surplus.
+- **Flint.** Petra must plant Daughter hamlets beside distant flint (the
+  producer settlement aura) and build Flint-mining camps inside that territory.
+- **Ditch and palisade.** Petra builds walls rarely; it must build the Phase 2–3
+  ditches and Screened gates, accounting for their food cost, and garrison
+  Bowmen in the gates.
+- **Herd dog.** Petra scouts and hunts with cavalry; with no cavalry it must
+  use the Herd dog for both.

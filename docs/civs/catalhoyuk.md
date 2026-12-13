@@ -88,7 +88,7 @@ public buildings. Costs are absolute; other values are relative to the parent.
 | **Pen** | Livestock / `template_structure_resource_corral` | 1 | 80 wood | Sheep, goat; domestic cattle after *Domestic cattle* (phase 3); herding technologies | Small, close to the houses; cost −20 %. Garrisoned animals give a food trickle (vanilla corral mechanic) only after the phase 3 technologies. | §3.1 (pens near houses), §5 |
 | **Hunters' house** | Military training / `template_structure_military_barracks` | 1 | 150 wood, 50 stone | Obsidian spearman, Dart thrower, Maceman (2), Hunter-archer (2), Clay-ball slinger (2, by choice); military technologies, the sodality choice | A house whose walls carry hunted-animal installations (boar jaws, bear claws, horns). Cost −25 % wood, −50 % stone (it is a house); health −25 %; also a House (population +5). | §9 (installations); its use as a training place: *hypothesis* |
 | **Knapping house** | Craft / `template_structure_military_forge` | 1 | 150 wood | Weapon and clothing technologies | A house with obsidian caches by the hearth and a knapping place under the roof hole. Flint dropsite. Also a House (population +5). | §5, §6 (knapping by the roof entry, caches, bead workshop of Building 75) |
-| **Expedition camp** | Remote flint dropsite / `template_structure_economic_storehouse` | 2 | 80 wood | Obsidian porter; *Quarry workshops* | Dropsite for flint and stone only. Can be built in own **or neutral** territory (`BuildRestrictions/Territory` own neutral). No territory influence; health −50 %; slowly loses health outside own territory (`TerritoryDecay`). | §5 (expeditions of 10–13 days to the Cappadocian sources), §8; the camp itself is a *hypothesis* |
+| **Expedition camp** | Remote flint dropsite / `template_structure_economic_storehouse` | 2 | 80 wood | Obsidian porter; *Quarry workshops* | Dropsite for flint and stone only. Can be built in own **or neutral** territory (`BuildRestrictions/Territory` own neutral). No territory influence; health −50 %; slowly loses health outside own territory (a JavaScript component: vanilla `TerritoryDecay` would hand the camp to Gaia instead). | §5 (expeditions of 10–13 days to the Cappadocian sources), §8; the camp itself is a *hypothesis* |
 | **House of the Bull Horns** | Elite / `template_structure_military_fortress` | 3 | 300 wood, 400 stone, 100 flint | Bull baiter, Leopard-skin hunter, the three heroes; champion technologies | An elaborate house with wild-bull horns on pedestals and benches, bucrania in niches, leopard reliefs. Health −25 %, cost −30 % stone (mud brick, not stone); default arrows 2. Build limit 1. Also a House (population +5). | §9, §10 (Buildings 52 and 77), §13.3 |
 | **The Mound** | Monument / `template_structure_wonder` | 3 | 1000 food, 1000 wood, 1000 stone, 300 flint | *The Tell Rises* | See section 9. | §1, §11 ("the monument is the mound itself") |
 
@@ -142,7 +142,7 @@ the other.
 |---|---|---|---|
 | The Growing Mound | 1→2 | Phase 2 (as `phase_town_generic`, but House cluster territory +15 % only, not +25 %) | §1, §3.1 |
 | The Town at its Height | 2→3 | Phase 3 (as `phase_city_generic`, territory +15 %) | §1, §9, §10 |
-| Ladders and stairs | 1 | Houses and the House cluster +1 roof turret point; turreted infantry +4 vision | §3.2 (ladder or stair under the roof hole), §10 (ladder rung) |
+| Ladders and stairs | 1 | Houses and the House cluster +1 roof turret point; turreted infantry +4 vision. A technology that adds turret points needs a JavaScript component (vanilla `TurretHolder` reads its points from the template only) | §3.2 (ladder or stair under the roof hole), §10 (ladder rung) |
 | Doubled walls | 2 | Houses, History houses and Edge houses +2 levels of hack and crush resistance | §3.2 (each house had its own four walls) |
 | Timber braces | 2 | All buildings +15 % health | §3.2 (horizontal wooden braces, beam slot of Building 80) |
 | Hand-sized bricks | 2 | All buildings −15 % build time | §3.2 (bricks shrank from 1.5 m to one-hand size) |
@@ -304,7 +304,8 @@ middens at the foot.
   300 flint (vanilla: 1000 wood, 1500 stone, 1000 metal): built from labour,
   beams and plaster rather than precious materials. Build time as parent.
 - Effects: *The Tell Rises* (+10 % population cap); Houses within its
-  territory +10 % health; four roof turret points.
+  territory +10 % health (an aura bounded by territory rather than range: a
+  JavaScript component); four roof turret points.
 
 ## 10. Missing roles
 
@@ -321,12 +322,12 @@ middens at the foot.
 
 ## 11. Common core
 
-`cores.md` does not exist yet, so this section lists what this design proposes
-to share with the Fertile Crescent → Europe core (Linear Pottery, Cardial,
-Cucuteni–Trypillia, Neolithic Orkney), item by item against the sibling
-dossiers. A core holds only what every member had.
+What Çatal Höyük takes from the Fertile Crescent → Europe core
+([cores.md](cores.md#fertile-crescent--europe)), item by item against the
+sibling dossiers, and in what form. Near-core items (bow, querns, dog) are kept
+here as cores.md lists them; the bow is a hypothesis at Çatal Höyük.
 
-**Proposed for the core, with Çatal Höyük's own form**
+**Core and near-core items, in Çatal Höyük's form**
 
 | Core item | Evidence in each dossier | Çatal Höyük's form |
 |---|---|---|
@@ -532,3 +533,33 @@ leather sheath for the Bull baiter. No shields, no helmets, no metal blades.
    citizen-soldiers instead.
 9. **The volcano painting** (§9): not used; it may suit a map or a cosmetic
    element of the House of the Bull Horns.
+
+**New code.** Three mechanics need JavaScript components: turret points added
+by *Ladders and stairs*, the Expedition camp's health loss outside own
+territory, and the Mound's territory-bounded aura. No mechanic of this design
+needs a change to the C++ engine.
+
+### AI adaptations
+
+Changes needed in the mod's copy of Petra (`simulation/ai/petra`) so that it
+plays this civilisation; the game is not changed for them.
+
+1. **Phase 3 requirement.** Petra meets a `Town` requirement by building a
+   market, temple or forge (`headquarters.js`, `checkPhaseRequirements`) and
+   never orders an upgrade. The copy builds the civilisation's own Town
+   structures and upgrades a House into a History house.
+2. **Expedition camps.** The copy places Expedition camps by flint in neutral
+   territory, trains Obsidian porters there, and rebuilds camps that decay.
+3. **Houses as food dropsites.** No farmstead exists: the copy places Fields
+   and Pens by Houses and counts Houses as food dropsites when it plans its
+   economy.
+4. **The block of houses.** The copy builds Houses wall against wall into a
+   block and places Edge houses on its outer face, within their 20 m rule.
+5. **Roof defence.** Petra garrisons buildings but has no handling of turret
+   points. The copy puts infantry on the roof turret points of Houses and Edge
+   houses when the town is attacked, since the civilisation has no walls or
+   towers.
+6. **Hunting dogs.** Petra hunts with fast units that can gather food; dogs
+   cannot gather, so it only scouts with them. The copy also sends them to
+   chase and kill game near its hunters.
+7. **No market.** The copy does not count on barter or trade income.

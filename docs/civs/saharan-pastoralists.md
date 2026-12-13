@@ -26,13 +26,13 @@ of stone circles at the wadis, where the herds and their people gather.
 - **Strengths**: renewable, worker-light food from milk cows; cheap
   dropsites and housing that can be built where the resources are; strong,
   mobile archery; good scouting and raiding (dogs, cattle raiders able to
-  steal enemy livestock); ritual monuments with strong economic and military
-  auras; little need for wood.
+  retake stolen herds and slaughter enemy livestock); ritual monuments
+  with strong economic and military auras; little need for wood.
 - **Weaknesses**: light buildings (low health, few arrows) and no towers or
   stone walls; no spearmen, no shields and no armour line beyond hide, so the
   melee line is soft; a slower plant economy (wild stands, not fields); camps
   outside territory slowly decay; herds are both the economy and the housing,
-  so a raid on the pens hurts twice.
+  and any enemy can capture them, so a raid on the pens hurts twice.
 
 ## 2. Phases
 
@@ -79,7 +79,7 @@ rains", section 7).
 |---|---|---|---|---|---|
 | **Herders' camp** | Centre (`CivCentre`) · `template_structure_civic_civil_centre` | 1 | Herding women, herder archers, club-bearers, camp dogs; phases; 4 technologies | A ring of light shelters, hearths, ash dumps and a tethering-stone line around an open floor. Cost wood 250, stone 100, flint 100 (template 300/300/250); build time −30 %; health −35 %; default arrows −1; territory radius −10 %; population +25 (template +20). | §3, §5 (lakeshore camps); form *hypothesis* |
 | **Dry-season shelter camp** | Secondary centre (`CivCentre`, colony) · `template_structure_civic_civil_centre_military_colony` | 2 | Herding women, herder archers, club-bearers, camp dogs | The occupation of a rock shelter: hearths, mats, dung floor, a low stone enclosure in front. Cost wood 120, stone 100, flint 50 (template 200/200/150); health −30 %; territory −15 %; population +10. Can be built closer to other centres than a vanilla colony (min. distance 90 m instead of 120). | §3, §5 (Takarkori, dry-season shelters, dung layers) |
-| **Herd camp** | Housing **and** livestock (`House Corral`) · `template_structure_resource_corral` with a `Population` bonus | 1 | Milk cows, sheep, goats; 6 technologies | Replaces the house. A pen of stones and thorn with tethering stones, and a few windbreaks around it. Population +6 (a vanilla small house gives +5). Cost wood 80, stone 20 (corral: wood 100). Keeps the corral's animal garrison (8) and food trickle. Each herd camp raises the milk-cow limit by 3. *neutral*. | §3, §4 (tethering stones, dung layers, pen no. 21); shelters *hypothesis* |
+| **Herd camp** | Housing **and** livestock (`House Corral`) · `template_structure_resource_corral` with a `Population` bonus | 1 | Milk cows, sheep, goats; 6 technologies | Replaces the house. A pen of stones and thorn with tethering stones, and a few windbreaks around it. Population +6 (a vanilla small house gives +5). Cost wood 80, stone 20 (corral: wood 100). Keeps the corral's animal garrison (8) and food trickle. Each herd camp raises the milk-cow limit by 3. It is the mobile people's camp, housing and pen together, and takes no food: like the vanilla corral it is not a dropsite, and milk, grain and meat go to the seed store or the herders' camp. *neutral*. | §3, §4 (tethering stones, dung layers, pen no. 21); shelters *hypothesis* |
 | **Seed store** | Food dropsite (`DropsiteFood`) · `template_structure_economic_farmstead` | 1 | 6 technologies | A winnowing floor with baskets, querns and a shallow storage pit. Cost wood 60, stone 20 (template wood 100); build time −30 %; health −30 %. *neutral*. | §5, §6 (stored, sieved, winnowed wild cereals; querns) |
 | **Wild-grass stand** | Crops (`Field`) · `template_structure_resource_field` | 1 | — | A stand of wild fonio, jungle rice and wild sorghum, weeded and protected, never sown as a crop. Cost wood 40 (template 100); build time −40 %; grain gather rate −20 % for every unit; max gatherers 4 (template 5). *neutral*. | §5 ("cultivation without domestication") |
 | **Quarry camp** | Wood, stone and flint dropsite · `template_structure_economic_storehouse` | 1 | 4 technologies | A windbreak and a knapping floor, scattered with flakes and roughouts. Cost wood 60 (template 100); build time −30 %; health −30 %. *neutral*. | §5, §6 (quartzarenite quarries, exotic flint) |
@@ -105,7 +105,7 @@ rains", section 7).
 | **Herding woman** | Support worker · `template_unit_support_female_citizen` | none | 1 | Herders' camp, shelter camp | Cost food 50 (as template). Gathers milk (`food.milk` 0.8/s, between grain 0.5 and fruit 1); builds; can fish from the shore after *Shore fishing*. | §4, §5, §9 (women in shelter burials and camp-life art) |
 | **Herder archer** | Ranged citizen-soldier · `template_unit_infantry_ranged_archer` | self bow, stone-tipped arrows | 1 | Herders' camp, shelter camp, muster ground | Cost food 50, wood 40 (template 50/50); range −10 %; walk speed +5 %; meat gather rate +20 %. The civilisation's main soldier. | §7 (bows in rock art, arrowheads) |
 | **Club-bearer** | Melee citizen-soldier · `template_unit_infantry_melee_maceman` | wooden club or light stone mace | 1 | Herders' camp, shelter camp, muster ground | Cost food 50, wood 40; health −10 % and hack/pierce resistance −1 (no shield, hide only); builds +10 % faster. Holds the line badly; captures and wrecks buildings. | *hypothesis* (§6, §7: no spear attested; mace as a possible club) |
-| **Cattle raider** | Raider/scout (fills the cavalry role) · `template_unit_infantry_ranged_archer` | self bow | 2 | Muster ground | Cost food 60, wood 30, flint 10; walk speed +25 %; health −25 %; attack −15 %; vision +20 %; gathers only meat. Can capture enemy domestic animals at twice the normal rate (section 7). | *hypothesis* (§7 cattle raiding, by analogy) |
+| **Cattle raider** | Raider/scout (fills the cavalry role) · `template_unit_infantry_ranged_archer` | self bow | 2 | Muster ground | Cost food 60, wood 30, flint 10; walk speed +25 %; health −25 %; attack −15 %; vision +20 %; gathers only meat. Captures this civilisation's livestock (stolen or enemy herds) at twice the normal rate; ×3 attack against other domestic animals (section 7). | *hypothesis* (§7 cattle raiding, by analogy) |
 | **Camp dog** | Scout, hunting help · `template_unit_dog` | bite | 1 | Herders' camp, muster ground | Cost food 40 (template 100); attack −40 %, health −30 % (a herding dog, not a war mastiff); vision +30 %. Aura (15 m): own units +15 % meat gather rate. Limit 10. | §9, §11 (dog in Tassili rock art; no bone cited) |
 | **Ochre healer** | Healer · `template_unit_support_healer` | none | 2 | Painted shelter | Cost food 100, flint 20 (template 100/30); heal rate −10 %, heal range +10 %. | *hypothesis* (§4 ochre on grindstones and in graves) |
 | **Flint carrier** | Trader · `template_unit_support_trader` | none | 2 | Barter ground | On foot, carrying stone, beads and hides. Cost food 80, flint 60 (template 100/80); gain −15 % (with the barter ground's); health +10 %. | §5 (flint from hundreds of km; non-local rock in the Late Pastoral) |
@@ -114,9 +114,9 @@ rains", section 7).
 | **Master of the bull sacrifice** | Hero · `template_unit_hero_infantry_maceman` | mace | 3 | Gathering ground | Section 8. | §9 |
 | **Elder woman of the shelter** | Hero · `template_unit_hero_healer` | none | 3 | Gathering ground | Section 8. | §4, §9, §10 |
 | **Leader of the route tumulus** | Hero · `template_unit_hero_infantry_archer` | bow | 3 | Gathering ground | Section 8. | §2, §9 |
-| **Milk cow** | Domestic animal · `gaia/fauna_cattle_cow_trainable` | — | 1 | Herd camp | Cost food 100. Gathered **without being killed**: `food.milk`, 200 food stock, regrows +1 every 2 s up to that stock (like a vanilla fruit bush), max 2 gatherers. Limit 3 per herd camp. Can still be slaughtered (section 13 for the meat question). | §5 (dairying, cattle) |
-| **Sheep** | Domestic animal · `gaia/fauna_sheep_trainable` | — | 1 | Herd camp | As vanilla (meat). | §5 |
-| **Goat** | Domestic animal · `gaia/fauna_goat_trainable` | — | 1 | Herd camp | As vanilla (meat); milkable at a lower yield after *Dry-season flocks* (P3). | §5; milking *hypothesis* |
+| **Milk cow** | Domestic animal · `gaia/fauna_cattle_cow_trainable` | — | 1 | Herd camp | Cost food 100. Gathered **without being killed**: `food.milk`, 200 food stock, regrows +1 every 2 s up to that stock (like a vanilla fruit bush), max 2 gatherers. Limit 3 per herd camp. Slaughtered, it yields 300 meat (as the vanilla cow). Milk while alive and meat when killed need a JavaScript component (two food stocks on one animal). Capturable (section 7). | §5 (dairying, cattle) |
+| **Sheep** | Domestic animal · `gaia/fauna_sheep_trainable` | — | 1 | Herd camp | As vanilla (meat). Capturable (section 7). | §5 |
+| **Goat** | Domestic animal · `gaia/fauna_goat_trainable` | — | 1 | Herd camp | As vanilla (meat); milkable at a lower yield after *Dry-season flocks* (P3). Capturable (section 7). | §5; milking *hypothesis* |
 
 Not trained: spearmen, pikemen, slingers, javelineers, cavalry, siege engines,
 ships, pigs and chickens (section 12).
@@ -144,10 +144,10 @@ technology whose mechanism is reused.
 |---|---|---|---|
 | **Tethering stones** | 1 | Domestic animals train −25 % time (pattern `gather_animals_stockbreeding`). Cost food 100. | §3, §4 (tethering stones by the hundred) |
 | **Milk in pots** | 1 | Milk gather rate +15 %. Cost food 100, wood 50. | §5, §6 (dairy fats in half the pots) |
-| **Larger herds** | 2 | Milk-cow limit +1 per herd camp (3→4). Cost food 400. | §5 (reliance on cattle) |
+| **Larger herds** | 2 | Milk-cow limit +1 per herd camp (3→4); a limit that grows with a technology needs a JavaScript component. Cost food 400. | §5 (reliance on cattle) |
 | **Hide windbreaks** | 2 | Herd camp population +20 % (pattern `pop_house_01`). Cost food 200, wood 100. | §4, §6 (skinning cuts, hides); shelters *hypothesis* |
 | **Dung floors** | 2 | Herd camp garrison heals animals ×2; corral food trickle +50 %. Cost food 200, stone 50. | §3 (dung layers, animals kept inside) |
-| **Dry-season flocks** | 3 | Goats can be milked (`food.milk` 100 stock, regrowth half the cow's), goat cost −30 %, goat limit 4 per herd camp. Cost food 500, wood 100. | §5, §3 (Late Pastoral flock mostly sheep and goat); goat milking *hypothesis* |
+| **Dry-season flocks** | 3 | Goats can be milked (`food.milk` 100 stock, regrowth half the cow's) and keep their meat, through the milk cow's JavaScript component; goat cost −30 %, goat limit 4 per herd camp (set by the technology, JavaScript as for *Larger herds*). Cost food 500, wood 100. | §5, §3 (Late Pastoral flock mostly sheep and goat); goat milking *hypothesis* |
 
 ### Seed store
 
@@ -245,8 +245,10 @@ cloth or quilted armour is attested (§11). This is the soft melee line.
    field and no wood. *Damping*: a cow yields about 0.5 food/s at most, the
    rate of one worker on a vanilla field; cows are capped at 3 (later 4) per
    herd camp, so the herd grows only with the housing, in a straight line;
-   each cow costs 100 food and can be killed or stolen. Basis: §5 (dairying
-   is "unequivocal" in Middle Pastoral pots).
+   each cow costs 100 food and can be killed or captured. Slaughtered, a cow
+   gives its 300 meat once, so each cow is a choice between a lasting milk
+   yield and a one-off meal. Basis: §5 (dairying is "unequivocal" in Middle
+   Pastoral pots).
 2. **Following the rains.** Herd camps, seed stores, quarry camps and
    wild-grass stands can be built in neutral territory, and all of them
    build 30 % faster. *Damping*: outside territory they decay to gaia
@@ -255,14 +257,18 @@ cloth or quilted armour is attested (§11). This is the soft melee line.
    its dropsites to the resources, which are scattered on desert maps, but
    must keep coming back. Basis: §3, §5 (wet-season lake camps, dry-season
    shelters, no investment in durable buildings).
-3. **Cattle are wealth.** Enemy domestic animals can be captured: in this
-   mod, livestock templates carry a `Capturable` component (as vanilla's
-   catafalque, a capturable unit, does), and the civilisation's infantry
-   gets a capture attack against them; cattle raiders capture twice as
-   fast. The same herds are this civilisation's housing (herd camps) and
-   food, so raiding cuts both ways. *Damping*: animals regenerate capture
-   points near their own pens; stolen cows count towards the cow limit.
-   Basis: §7 (cattle raiding by analogy with the African Cattle Complex,
+3. **Cattle are wealth.** This civilisation's own livestock templates (milk
+   cow, sheep, goat) are capturable, by its enemies and by its own
+   infantry; the livestock of other civilisations is not. Capturable living
+   animals need a JavaScript component. Cattle raiders capture twice as
+   fast, so stolen herds are taken back quickly, and a war between two
+   pastoralist players is fought over the herds. Against the pens of other
+   civilisations, raiders slaughter instead: ×3 attack against domestic
+   animals, and they gather the meat they kill. The same herds are this
+   civilisation's food and fill its herd camps, so raiding cuts both ways.
+   *Damping*: animals regenerate capture points near their own pens; stolen
+   cows count towards the cow limit. Basis: §7 (cattle raiding between
+   herding groups, by analogy with the African Cattle Complex,
    *hypothesis*), §9 (cattle as the centre of the ritual world).
 
 ## 8. Heroes
@@ -317,7 +323,7 @@ not a tower.
 
 | Role | Status | Compensation |
 |---|---|---|
-| **House** | No dwelling is known for the pastoral phases (§3, §12). | Merged into the **herd camp**: population comes from pens and their camps, plus a larger centre (+25) and the shelter camp (+10). |
+| **House** | No dwelling is known for the pastoral phases (§3, §12). | Merged into the **herd camp**: population comes from pens and their camps, plus a larger centre (+25) and the shelter camp (+10). The herd camp takes no food; the seed store is the food dropsite. |
 | **Fields** of domesticated crops | Absent (§5, §11). | **Wild-grass stand**, a degraded field (−20 % grain rate), plus renewable **milk**. |
 | **Tower** and **stone wall** | No defence recorded (§3, §7). | Thorn hedge (*hypothesis*), arrows from centres and the gathering ground, route tumuli for vision, dogs and raiders for warning. The civilisation defends by moving and counter-raiding. |
 | **Dock**, boats | Not attested (§8, §11). | **Shore fishing** for women and archers (§5). On water maps the civilisation has no navy and depends on land routes; maps with large lakes are its home. |
@@ -330,19 +336,20 @@ not a tower.
 ## 11. Common core
 
 The Africa core has only this member, so nothing is shared yet and nothing
-is taken from a sibling. `cores.md` does not exist yet. What follows is a
-proposal for the core of the African origin. For each item it gives the
-evidence in this dossier and whether it is likely to hold for future
-African members (by the DESIGN.md table, "cattle herding before farming,
-later sorghum").
+is taken from a sibling ([cores.md](cores.md) lists it as a single-member
+core). What follows is a proposal for the core of the African origin. For
+each item it gives the evidence in this dossier and whether it is likely to
+hold for future African members (by the DESIGN.md table, "cattle herding
+before farming, later sorghum").
 
 **Proposed for the Africa core** (to be kept only if future members share it):
 
 - **Cattle, sheep and goats as the herd; no pigs or chickens** (§5). The
   basis of the origin.
-- **Dairying as a gathering mechanic** (milk from living animals; §5,
-  Dunne et al. [7]). Likely shared by any later African herding culture;
-  for a member without dairy evidence the cow would keep only meat.
+- **Dairying as a gathering mechanic** (milk from living animals, meat on
+  slaughter, through one JavaScript component; §5, Dunne et al. [7]). Likely
+  shared by any later African herding culture; for a member without dairy
+  evidence the cow would keep only meat.
 - **Housing through herd camps rather than houses**, for mobile members
   (§3). Only for mobile members; a sedentary African member would leave it.
 - **Wild or managed grass stands as the plant role** before domesticated
@@ -411,7 +418,8 @@ to the player as a certainty label.
   not, and mobile groups did not invest in stone (§3).
 - **Housing inside the herd camp**: a game abstraction joining the one
   attested camp structure (pens, tethering stones, dung layers) to the
-  population role, so that no house is invented.
+  population role, so that no house is invented. It takes no food, so it
+  stays a pen with its people, not a house-granary.
 - **Thorn hedge**: thorn pens are a dossier hypothesis (§3); a fighting
   hedge is a game use of it, the degraded substitute for walls.
 - **Muster ground**: no military building or warrior group is known; it is
@@ -422,7 +430,9 @@ to the player as a certainty label.
 - **Mace-bearer of the bull** as a combatant: the maces are ritual killing
   tools (§6, §9); their use in war is a functional possibility only (§7).
 - **Cattle raiding** and the **cattle raider**: by analogy with the African
-  Cattle Complex (§7); no archaeological sign is cited.
+  Cattle Complex (§7); no archaeological sign is cited. The dossier speaks of
+  raiding between herding groups, hence capture of this civilisation's own
+  herds and slaughter of other peoples' livestock.
 - **Painted bowman** as an elite: bowmen and body paint are in the art; an
   elite of archers is not.
 - **Healers** using ochre: ochre is attested on grindstones and in graves
@@ -516,18 +526,8 @@ actors (different people and dress). Skeletons and animations can be shared.
 
 ## 15. Open questions
 
-- **Milk and meat on one animal.** An entity has one `ResourceSupply`. If a
-  milk cow cannot carry both a renewable milk stock and a meat yield, either
-  (a) slaughter yields the remaining milk stock as food, or (b) milk is
-  modelled only through the corral garrison trickle. (a) is preferred.
-- **Capturable livestock** changes the fauna templates shared by every
-  civilisation of the mod. Should all civilisations be able to steal cattle
-  (a mod-wide rule), with only this one better at it?
 - **Shore fishing**: whether vanilla fish shoals near shores are reachable
   by land units, or a shallow-water fish entity is needed.
-- **Herd camps as houses**: the AI (Petra) will see both `House` and
-  `Corral` classes; whether it builds enough of them, and whether their
-  large footprint makes housing too spread out.
 - **Neutral-territory dropsites** may be too strong on open maps (forward
   economic camps next to an enemy). If so, add a minimum distance from
   enemy territory, or allow it only from phase 2.
@@ -540,3 +540,24 @@ actors (different people and dress). Skeletons and animations can be shared.
 - **Window split**: if a later design pass wants a pure Middle Pastoral
   civilisation, the Late Pastoral items (*Dry-season flocks*, route tumulus,
   Leader of the tumulus) are the ones to remove.
+- **Engine**: the new mechanics (milk and meat on one animal, capturable
+  livestock, herd limits that grow with technologies) are JavaScript
+  components; none needs a change to the C++ engine.
+
+### AI adaptations
+
+Changes needed in the mod's copy of Petra; the game is not shaped to suit it.
+
+- **Herd camps as houses**: Petra sees both the `House` and `Corral` classes
+  on the herd camp. It must count herd camps as its housing, build enough of
+  them, place them with room for the large pen footprint, and train milk
+  cows in them up to the limit.
+- **Milk cows**: Petra must gather living cows as a renewable food source
+  rather than send hunters to slaughter them, and slaughter only when it
+  chooses meat over milk.
+- **Building in neutral territory**: Petra must place seed stores, quarry
+  camps, wild-grass stands and herd camps in neutral territory next to
+  resources, and rebuild or abandon them as they decay.
+- **Herds under raid**: Petra must garrison its animals in herd camps when
+  raiders come, use cattle raiders to retake captured herds and capture or
+  slaughter enemy livestock.

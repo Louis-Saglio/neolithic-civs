@@ -24,21 +24,22 @@ A river civilisation of earth, maize and the bow. The Mississippians build
 their power by **moving earth**: their temples, elite houses and their wonder
 stand on platform mounds raised in stages by crowds of basket carriers, so
 they spend food and build time where other civilisations spend stone. Their
-economy is **dispersed and diverse**: single-family farmstead houses double as
-food stores among the fields, women farm a mix of native seed crops and maize
+economy is **dispersed and diverse**: single-family farmstead houses stand
+among the fields with small pit granaries dug beside them, women farm a mix of native seed crops and maize
 with stone and shell hoes, archers hunt deer on the bluffs, and canoes fish
 the oxbow lakes. Their army is **archer-heavy**, with club-wielding melee
 infantry and a small noble following; their towns close up behind timber
 stockades with bastions in Phase 3.
 
-**Strengths.** Strong, cheap farming with no wood tax on fields; meat and fish
+**Strengths.** Strong, cheap farming with no wood tax on fields and cheap pit
+granaries close to every field; meat and fish
 on top of fields; the best archers and the best timber defences of the mod's
 early cores; buildings that become very sturdy once raised on mounds; low
 stone needs, so stone can be traded away at the exchange ground.
 
 **Weaknesses.** No livestock (no corral, no sheep or cattle to fall back on);
-no armour beyond hide mantles, so melee infantry is fragile; dispersed
-farmstead houses are soft raid targets; mound buildings take long to build
+no armour beyond hide mantles, so melee infantry is fragile; the small pit
+granaries scattered among the fields are soft raid targets; mound buildings take long to build
 and need many hands; champions are capped and come late; no siege and only
 clubs against buildings.
 
@@ -78,37 +79,43 @@ Starting resources as vanilla.
 
 ## 4. Buildings
 
-19 buildable structures (the stockade counts once as a wall set).
+20 buildable structures (the stockade counts once as a wall set).
 
 | # | Name | Role / vanilla parent | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|---|
 | 1 | **Plaza centre** | Centre / `template_structure_civic_civil_centre` | 1 | Woman farmer, Earth carrier, Bowman, Clubman, Deer hunter, Camp dog; centre techs, phases | Chief's house on a low platform mound beside an open plaza. Cost: stone −100 %, replaced by +150 food; build time +10 %. Upgrade **Raise the chief's mound** (Phase 2; 300 food, 100 wood, 60 s): health +20 %, vision +10 m, +1 default arrow | §3.2 |
 | 2 | **Mound town** | Secondary centre / `template_structure_civic_civil_centre_military_colony` | 2 | Woman farmer, Earth carrier, Bowman, Clubman, Deer hunter | Smaller mound centre (Mitchell, East St. Louis, Trempealeau). Cost −30 % against the Plaza centre, territory −20 %, population bonus 10 (parent 20); capturable more easily (capture points −20 %) | §3.1 |
-| 3 | **Farmstead house** | House + food dropsite / `template_structure_civic_house` + `DropsiteFood` | 1 | Woman farmer, Earth carrier (after *Newcomers from the uplands*); farming and house techs | Single-family wall-trench house with storage pits: a house that is also a food dropsite, for the dispersed farmsteads. Population 4 (parent 5), cost +10 wood, health −10 %. Cannot be built inside 20 m of another Farmstead house (keeps them dispersed, as the dossier's farmsteads) | §3.1, §3.4 |
-| 4 | **Garden plot** | Crops / `template_structure_resource_field` | 1 | — | Mixed plot of maygrass, chenopod, sunflower, squash and later maize. Cost wood −20 % (fire-cleared prairie, not timber fences) | §5 |
-| 5 | **Open-sided shelter** | Wood, stone and flint dropsite + tool craft / `template_structure_economic_storehouse` | 1 | gathering and tool techs | Canopied work shelter; merges the storehouse with tool-making (no workshop is excavated; crafts were household and part-time) | §3.4, §6 |
-| 6 | **Canoe landing** | Water / `template_structure_military_dock` | 1 | Fishing dugout, Trade dugout; fishing and canoe techs | Food (fish) dropsite on a creek or lake shore; trains no warship. Cost −25 %, health −30 % | §8 (*analogy*) |
-| 7 | **Council house** | Military training + weapon techs / `template_structure_military_barracks` | 1 | Bowman, Clubman, Deer hunter; weapon techs | Large square meeting house where kin war parties muster; it is not a garrison barracks. Also holds the weapon techs a forge would hold. Garrison 10 (parent as is) | §3.4 (Grossmann, Range) |
-| 8 | **Sweat lodge** | Healing (garrison) / `template_structure_civic_temple` | 1 | — | Small round lodge: garrison 6, heals garrisoned units at the parent temple's rate; trains no healer, no aura. Cost 100 wood, 50 stone | §3.4 (Range nodal hamlets) |
-| 9 | **Log palisade** | Defence / `template_structure_defensive_palisade` | 1 | — | Vanilla palisade, oak and hickory logs | §3.3 |
-| 10 | **Lookout platform** | Tower / `template_structure_defensive_tower_sentry` | 1 | lookout tech | Raised log platform for archers; does not upgrade to a stone tower (no stone towers). Cost wood only (+20 wood, stone −100 %) | *hypothesis* (§3.3 bastions) |
-| 11 | **Mound-top temple** | Worship / `template_structure_civic_temple` | 2 | Curer; temple techs | Thatched temple on a platform mound. Cost: stone −50 %, replaced by food; build time +25 %. Upgrade **Raise the temple mound** (Phase 3; 400 food, 100 wood, 90 s): health +30 %, aura range +50 %, vision +10 m | §3.2, §9 |
-| 12 | **Ridge-top mound** | Mortuary monument / `template_structure_special` | 2 | mortuary techs | Low ridge-topped burial mound (Mound 72). Limit 1. Aura: structures within 60 m +2 capture points regeneration per second; heroes within 60 m +10 % attack | §3.2, §9 |
-| 13 | **Post circle** | Calendar monument / `template_structure_special` | 2 | calendar techs | Ring of red-cedar posts aligned to solstices and equinoxes (woodhenge). Limit 1. Global aura: Woman farmers +5 % grain gather rate. Cost wood only (300 wood), build time long (120 s) | §3.2, §9 |
-| 14 | **Chunkey ground** | Games plaza / `template_structure_special` | 2 | chunkey techs | Levelled plaza for chunkey. Limit 1 per centre. Aura: own soldiers within 50 m gain experience slowly while idle (+1 XP per 2 s; see §13 for the engine check) | §6, §9 |
-| 15 | **Exchange ground** | Exchange / `template_structure_economic_market` | 2 | Porter; exchange techs | Open landing and plaza for down-the-line exchange of hoes, shell, copper, mica. Barter and land trade as the parent | §5 |
-| 16 | **Paramount's mound house** | Elite / `template_structure_military_fortress` | 3 | Noble bowman, Noble clubman, heroes; elite techs | Large house (400–800 m² summit building) on a terraced platform mound. Cost: stone −60 %, replaced by food; build time +30 %. Upgrade **Add a terrace** (once; 500 food, 150 wood, 120 s): health +25 %, +3 default arrows, vision +15 m | §3.2 |
-| 17 | **Copper workshop** | Prestige craft / `template_structure_military_forge` | 3 | copper techs | Small building on a mound with a ceremonial fire, where native copper is hammered and annealed into sheet. Limit 1. No weapon or armour techs | §2, §6 (Mound 34) |
-| 18 | **Bastioned stockade** | Wall set / `template_structure_defensive_wall_long`, `_medium`, `_short`, `_wall_tower`, `_wall_gate` | 3 | stockade techs | Timber stockade with a bastion every wall segment and screened gates. Wood instead of stone (cost: stone → same amount of wood ×1.2); health −15 % against the vanilla stone wall; bastions (`_wall_tower`) shoot arrows when garrisoned | §3.3 |
-| 19 | **Great Mound** | Wonder / `template_structure_wonder` | 3 | wonder tech | See section 9 | §3.2 |
+| 3 | **Farmstead house** | House / `template_structure_civic_house` | 1 | Woman farmer, Earth carrier (after *Newcomers from the uplands*); house techs | Single-family wall-trench house of mat walls with earth banked against them, scattered among the fields. Population 5 (as parent), health −10 % | §3.1, §3.4 |
+| 4 | **Pit granary** | Food dropsite / `template_structure_economic_farmstead` | 1 | farming techs | Bell-shaped, mat-lined storage pits beside a small semi-subterranean granary, with a drying rack for meat and maize; takes all food. Cost wood −50 %, build time −30 %, footprint about half the parent's, health −40 %: cheap enough to dig one beside every few plots, so the farmsteads stay dispersed among their fields | §3.4 (storage pits, semi-subterranean granaries, drying racks), §5 (harvests stored in underground pits) |
+| 5 | **Garden plot** | Crops / `template_structure_resource_field` | 1 | — | Mixed plot of maygrass, chenopod, sunflower, squash and later maize. Cost wood −20 % (fire-cleared prairie, not timber fences) | §5 |
+| 6 | **Open-sided shelter** | Wood, stone and flint dropsite + tool craft / `template_structure_economic_storehouse` | 1 | gathering and tool techs | Canopied work shelter; merges the storehouse with tool-making (no workshop is excavated; crafts were household and part-time) | §3.4, §6 |
+| 7 | **Canoe landing** | Water / `template_structure_military_dock` | 1 | Fishing dugout, Trade dugout; fishing and canoe techs | Food (fish) dropsite on a creek or lake shore; trains no warship. Cost −25 %, health −30 % | §8 (*analogy*) |
+| 8 | **Council house** | Military training + weapon techs / `template_structure_military_barracks` | 1 | Bowman, Clubman, Deer hunter; weapon techs | Large square meeting house where kin war parties muster; it is not a garrison barracks. Also holds the weapon techs a forge would hold. Garrison 10 (parent as is) | §3.4 (Grossmann, Range) |
+| 9 | **Sweat lodge** | Healing (garrison) / `template_structure_civic_temple` | 1 | — | Small round lodge: garrison 6, heals garrisoned units at the parent temple's rate; trains no healer, no aura. Cost 100 wood, 50 stone | §3.4 (Range nodal hamlets) |
+| 10 | **Log palisade** | Defence / `template_structure_defensive_palisade` | 1 | — | Vanilla palisade, oak and hickory logs | §3.3 |
+| 11 | **Lookout platform** | Tower / `template_structure_defensive_tower_sentry` | 1 | lookout tech | Raised log platform for archers; does not upgrade to a stone tower (no stone towers). Cost wood only (+20 wood, stone −100 %) | *hypothesis* (§3.3 bastions) |
+| 12 | **Mound-top temple** | Worship / `template_structure_civic_temple` | 2 | Curer; temple techs | Thatched temple on a platform mound. Cost: stone −50 %, replaced by food; build time +25 %. Upgrade **Raise the temple mound** (Phase 3; 400 food, 100 wood, 90 s): health +30 %, aura range +50 %, vision +10 m | §3.2, §9 |
+| 13 | **Ridge-top mound** | Mortuary monument / `template_structure_special` | 2 | mortuary techs | Low ridge-topped burial mound (Mound 72). Limit 1. Aura: structures within 60 m +2 capture points regeneration per second; heroes within 60 m +10 % attack | §3.2, §9 |
+| 14 | **Post circle** | Calendar monument / `template_structure_special` | 2 | calendar techs | Ring of red-cedar posts aligned to solstices and equinoxes (woodhenge). Limit 1. Global aura: Woman farmers +5 % grain gather rate. Cost wood only (300 wood), build time long (120 s) | §3.2, §9 |
+| 15 | **Chunkey ground** | Games plaza / `template_structure_special` | 2 | chunkey techs | Levelled plaza for chunkey. Limit 1 per centre. Aura: own soldiers within 50 m gain experience slowly while idle (+1 XP per 2 s); no vanilla aura grants experience, so this needs a JavaScript component | §6, §9 |
+| 16 | **Exchange ground** | Exchange / `template_structure_economic_market` | 2 | Porter; exchange techs | Open landing and plaza for down-the-line exchange of hoes, shell, copper, mica. Barter and land trade as the parent | §5 |
+| 17 | **Paramount's mound house** | Elite / `template_structure_military_fortress` | 3 | Noble bowman, Noble clubman, heroes; elite techs | Large house (400–800 m² summit building) on a terraced platform mound. Cost: stone −60 %, replaced by food; build time +30 %. Upgrade **Add a terrace** (once; 500 food, 150 wood, 120 s): health +25 %, +3 default arrows, vision +15 m | §3.2 |
+| 18 | **Copper workshop** | Prestige craft / `template_structure_military_forge` | 3 | copper techs | Small building on a mound with a ceremonial fire, where native copper is hammered and annealed into sheet. Limit 1. No weapon or armour techs | §2, §6 (Mound 34) |
+| 19 | **Bastioned stockade** | Wall set / `template_structure_defensive_wall_long`, `_medium`, `_short`, `_wall_tower`, `_wall_gate` | 3 | stockade techs | Timber stockade with a bastion every wall segment and screened gates. Wood instead of stone (cost: stone → same amount of wood ×1.2); health −15 % against the vanilla stone wall; bastions (`_wall_tower`) shoot arrows when garrisoned | §3.3 |
+| 20 | **Great Mound** | Wonder / `template_structure_wonder` | 3 | wonder tech | See section 9 | §3.2 |
 
-**Mound upgrades.** Raising a mound is an Upgrade (0 A.D.'s `Upgrade`
-component, as the sentry tower's upgrade to a defence tower), not a new
-building: the player builds the house or temple, then pays food and time to
-heap earth under it. Upgrades cost mostly **food** (feeding the carriers) and
-long time, little wood and no stone, so the civilisation's monumental
-investment is time and food, never stone (§3.2: earth carried in baskets from
-borrow pits).
+**Mound upgrades.** Raising a mound is an upgrade of the standing building,
+not a new building: the player builds the house or temple, then pays food and
+sends builders to heap earth under it. The upgrade is worked like a
+foundation: progress scales with the builders on it (Earth carriers best), and
+the building keeps working, with its garrison, production queue and health
+ratio, while the mound rises. Vanilla upgrades (the `Upgrade` component, as the
+sentry tower's upgrade to a defence tower) are timed and take no builders, so
+this needs a JavaScript extension of `Upgrade`; the times given are base build
+times, as for a foundation. Upgrades cost mostly **food** (feeding the
+carriers) and long time, little wood and no stone, so the civilisation's
+monumental investment is time and food, never stone (§3.2: earth carried in
+baskets from borrow pits).
 
 ## 5. Units
 
@@ -138,7 +145,8 @@ Plaza centre tech *Newcomers from the uplands*.
 
 **Champion cap.** Noble bowmen and Noble clubmen together are limited to 15
 (raised to 20 by *Noble lineages*), with 0 A.D.'s `EntityLimits` on a
-`Champion` class. They are the kin of the noble lineages, not a standing army
+`Champion` class; vanilla limits change only with entities, so the rise by a
+technology needs a small JavaScript component. They are the kin of the noble lineages, not a standing army
 (§2). To make up for it, both champions cost 10 % less than their parents and
 train 20 % faster.
 
@@ -166,7 +174,7 @@ adds to `Trainer/BatchTimeModifier`…).
 | 6 | Phase 2: Planned centre | 1→2 | see section 2 | Phase 2 | §1, §3.2 |
 | 7 | Phase 3: Paramount centre | 2→3 | see section 2 | Phase 3 | §3.2 |
 
-### Farmstead house (farming and housing)
+### Pit granary (farming)
 
 | # | Tech | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|
@@ -176,6 +184,11 @@ adds to `Trainer/BatchTimeModifier`…).
 | 11 | Maize | 2 | 400 food, 200 wood | Woman farmers +15 % grain gather rate; maize appears in the plots | §5 (maize present, rising) |
 | 12 | Mill Creek chert hoes | 2 | 300 food, 150 flint | Woman farmers +15 % grain gather rate (requires Mussel-shell hoes) | §5, §6 (imported chert hoes) |
 | 13 | Green-corn harvest | 3 | 800 food, 300 wood, 100 flint | Woman farmers +15 % grain gather rate (requires Maize) | §5 (maize dominant late) |
+
+### Farmstead house (housing)
+
+| # | Tech | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
 | 14 | Curtain-wall framing | 1 | 100 wood | Farmstead houses −30 % build time | §3.4 (Alt and Pauketat's prefabricated walls) |
 | 15 | Sleeping platforms | 2 | 200 food, 200 wood | Farmstead houses +1 population | §3.4 (platforms along the walls) |
 | 16 | Earth-banked walls | 2 | 150 food, 150 wood | Farmstead houses +30 % health, +30 % capture points | §3.4 (earth banked against mat walls) |
@@ -250,7 +263,7 @@ adds to `Trainer/BatchTimeModifier`…).
 
 | # | Tech | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|
-| 48 | Down-the-line exchange | 2 | 300 food, 200 wood | Barter prices recover 25 % faster after a trade | §5 (down-the-line exchange) |
+| 48 | Down-the-line exchange | 2 | 300 food, 200 wood | Barter prices recover 25 % faster after a trade (JavaScript: vanilla barter recovery is a fixed constant) | §5 (down-the-line exchange) |
 | 49 | Shell-bead microdrills | 2 | 300 food, 150 flint | Porters and Trade dugouts +10 % trade gain | §6 (microdrills; shell beads as the first craft specialisation) |
 | 50 | Ramey ware abroad | 3 | 500 food, 300 wood | Porters and Trade dugouts +10 % trade gain, +20 % health | §6, §10 (Ramey Incised and Powell Plain at Spiro) |
 
@@ -259,7 +272,7 @@ adds to `Trainer/BatchTimeModifier`…).
 | # | Tech | Building | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|---|
 | 51 | Repoussé copper plates | Copper workshop | 3 | 400 food, 400 flint | Hero auras +50 % range | §6, §9 (copper plates; hammering and annealing) |
-| 52 | Copper gifts | Copper workshop | 3 | 300 food, 300 flint | Tributes sent cost nothing extra and allies receive +10 %; trade gain +5 % | §5 (copper worked and exported as diplomatic gifts, one reading) |
+| 52 | Copper gifts | Copper workshop | 3 | 300 food, 300 flint | Tributes sent cost nothing extra and allies receive +10 % (JavaScript: vanilla tribute has no multiplier); trade gain +5 % | §5 (copper worked and exported as diplomatic gifts, one reading) |
 | 53 | Shell-bead bier | Ridge-top mound | 2 | 300 food, 200 stone | Heroes +20 % health | §9 (beaded burial on 20,000 shell beads) |
 | 54 | Great mortuary rite | Ridge-top mound | 3 | 800 food, 300 flint | Ridge-top mound aura range ×2; all structures +1 capture points regeneration | §9 (Mound 72 mass graves; O'Brien's threat-of-force reading) |
 | 55 | Noble lineages | Paramount's mound house | 3 | 500 food, 300 flint | Champion cap 15 → 20; champions −10 % train time | §2 (ranked clans and lineages) |
@@ -279,7 +292,7 @@ Mound's three terraces (section 9).
    §13.1.
 2. **Women's fields.** Woman farmers +10 % grain gather rate; Garden plots
    −20 % wood. *Damping:* no corral and no livestock to add a second food
-   engine; Farmstead houses are fragile, scattered dropsites, so a farming
+   engine; Pit granaries are fragile, scattered dropsites, so a farming
    economy is a raidable one. Basis §4, §5 (Fritz: women the main farmers).
 3. **A bow people.** Bowmen and Noble bowmen +4 m range; soldiers +25 % meat
    gather rate. *Damping:* no armour techs beyond hide mantles, melee
@@ -293,10 +306,10 @@ Mound's three terraces (section 9).
 **Snowball check.** No bonus multiplies itself: farming and fishing scale with
 the number of workers like vanilla, and the large farming tech total
 (+75 % for women from techs and buildings, comparable to vanilla's farming
-line) is paid in food and flint over three phases. The strongest compounding
-risk is Farmstead houses as dropsites (more houses, shorter walks, more food,
-more houses); it is damped by the 20 m spacing rule, the lower population per
-house (4) and the houses' lower health.
+line) is paid in food and flint over three phases. The cheap Pit granary
+shortens the walk from field to dropsite as a well-placed vanilla farmstead
+does, without growing with the number of houses; its low health makes the
+farming economy raidable rather than compounding.
 
 ## 8. Heroes
 
@@ -306,7 +319,7 @@ at a time (vanilla limit).
 
 | Hero | Who | Parent | Effect | Basis |
 |---|---|---|---|---|
-| **The paramount** | The chief living in the summit building on the great mound, who greets the solstice sun from the mound top (a museum reconstruction) | `template_unit_hero_infantry_archer` | Aura *Command of labour*: own structures and foundations within 60 m are built and repaired 25 % faster. Aura *Solstice greeting*: when garrisoned in the Paramount's mound house or the Great Mound, all soldiers +10 % attack (global) | §3.2 (summit residence), §9, §10 |
+| **The paramount** | The chief living in the summit building on the great mound, who greets the solstice sun from the mound top (a museum reconstruction) | `template_unit_hero_infantry_archer` | Aura *Command of labour*: own structures and foundations within 60 m are built and repaired 25 % faster. Aura *Solstice greeting*: when garrisoned in the Paramount's mound house or the Great Mound, all soldiers +10 % attack (global; the garrison condition needs a JavaScript component) | §3.2 (summit residence), §9, §10 |
 | **The noblewoman of the beaded burial** | The female half of the central male–female pair on the shell-bead bed in Mound 72; nobility of both sexes (Emerson 2016) | `template_unit_hero_infantry_archer`, attack −50 % | Aura *Noble lineage*: Woman farmers and Earth carriers within 80 m +15 % gather and build rate. Aura *Kin obligations*: champions −15 % cost while she lives | §4, §9 (Mound 72 reanalysis), §10 |
 | **The falcon dancer** | A ritual performer in a falcon costume, from engraved shell scenes and the Bird Man Tablet (an illustration, not a find) | `template_unit_hero_infantry_swordsman` (long chert knife) | Aura *Falcon dance*: own soldiers within 40 m +15 % attack and +10 % walk speed. Aura *Upper world*: own Mound-top temples heal 30 % faster | §4, §6 (Ramey knives), §9, §10 |
 
@@ -315,9 +328,9 @@ at a time (vanilla limit).
 **The Great Mound** (Monks Mound), parent `template_structure_wonder`.
 
 - A four-terraced platform mound with a large thatched summit house. Built
-  in **stages** with the `Upgrade` component: the player builds the base (the
-  first terrace, the widest, with the south ramp of log steps), then raises
-  the second, third and summit terraces as three upgrades.
+  in **stages** with the worked mound upgrades of section 4: the player builds
+  the base (the first terrace, the widest, with the south ramp of log steps),
+  then raises the second, third and summit terraces as three upgrades.
 - **Cost:** base 1500 food, 1000 wood, 300 stone, long build time (vanilla
   wonder time +20 %); each terrace 800 food, 200 wood, 120 s. No terrace
   costs stone. The total resource cost matches a vanilla wonder, shifted to
@@ -340,7 +353,6 @@ at a time (vanilla limit).
 | Cavalry | Missing (no riding animal) | Deer hunter (fast archer, scout, hunter), Camp dog (scout) | §8, §11 |
 | Siege | Missing | Clubmen with crush bonus, *Celt-headed clubs*, capture | §7 |
 | Forge | **Split**: weapon techs at the Council house, tool techs at the Open-sided shelter; the Copper workshop is prestige only | Weapon and tool lines still exist, at two buildings; no armour line | §6 (no workshops apart from copper) |
-| Food dropsite (`Farmstead`) | **Merged** into the Farmstead house | The dispersed house-dropsite | §3.1, §3.4 |
 | Armour | Weak: hide mantles only | Range, numbers, mound-raised buildings and the stockade | §4, §7 |
 | Warships | Missing (no evidence of naval fighting) | Trade dugouts ferry infantry; archers fight from the bank | §8 |
 | Stone towers and walls | Missing | Lookout platforms, bastioned timber stockade | §3.3 |
@@ -367,7 +379,7 @@ core holds only what both members had.
 | Monumental building by carried loads | §3.2 (earth in baskets) | §5.3 (timber carried 75–100 km) | **Core role**, unique forms: mounds here, masonry great houses there |
 
 **Unique to the Mississippian** (not core): earth mounds and mound upgrades;
-Farmstead house as dropsite; Earth carrier; fishing and dugout canoes (fish
+Earth carrier; fishing and dugout canoes (fish
 are absent at Chaco, §5.2 of the Puebloan dossier); the bastioned timber
 stockade; cold-worked native copper (Chaco only imported copper bells, its
 §5.3, §11); chunkey; Black Drink; Mill Creek chert hoes; Eastern Agricultural
@@ -421,8 +433,8 @@ bureaucracy, champions capped as nobles).
 | Sweat lodge healing | Small round buildings with atypical hearths are read as sweat lodges (§3.4); healing is the game's reading of them |
 | Canoes at Cahokia itself | Attested for Mississippian peoples by an Arkansas dugout later than most of the window (§8); likely at Cahokia given floodplain fishing and bulk exchange |
 | Trade dugout carrying soldiers | Transport of people by canoe is not attested; needed on water maps |
-| Chunkey ground XP aura | Chunkey is attested (§6, §9); its effect on fighting skill is game abstraction. **Engine check:** no vanilla aura grants experience; if a new component is too heavy, replace with *+10 % capture attack within 50 m* |
-| Farmstead house 20 m spacing | Abstraction of the dispersed farmsteads (§3.1). **Engine check:** needs a placement distance rule (the vanilla `BuildRestrictions/Distance` applies to the same category; verify it accepts a house-to-house minimum) |
+| Chunkey ground XP aura | Chunkey is attested (§6, §9); its effect on fighting skill is game abstraction. No vanilla aura grants experience; a JavaScript component does |
+| Pit granary cheaper than the parent | Storage pits and semi-subterranean granaries are attested (§3.4, §5); their low cost, as dug and mat-lined rather than built of timber, is game abstraction |
 | Earth carrier as a male civilian | Basket carriers of both sexes are likely (§3.2: earth carried "on people's backs"); a separate builder unit splits labour from farming (women as main farmers, §5) for gameplay |
 | Noblewoman hero fighting with a bow | Her rank is attested; her bow is not. Heroes must be units |
 | Falcon dancer as a fighting hero | The falcon dancer is a museum reconstruction from engraved shell (§4), and the warrior reading of this iconography is criticised (§7). Kept as a ritual leader whose aura inspires, with a ritual knife |
@@ -446,7 +458,8 @@ pottery, red ochre), white shell, copper sheen for elites.
 |---|---|---|---|
 | Plaza centre | Rectangular wall-trench house with steep thatch on a low flat-topped mound with a log-step ramp; levelled plaza in front with a single tall post | §3.2, §3.4 | Woikos longhouse roof logic, retextured to grass thatch and mat walls |
 | Mound town | Smaller mound with one house, a few houses at its foot | §3.1 | as above |
-| Farmstead house | Small rectangular semi-subterranean house (about 5 × 4 m), steep thatch, mat walls, earth banked to knee height, a smoke hole; storage pits with mat lids and a drying rack beside it | §3.4 | Woikos work camp for the rack; new small house |
+| Farmstead house | Small rectangular semi-subterranean house (about 5 × 4 m), steep thatch, mat walls, earth banked to knee height, a smoke hole | §3.4 | new small house |
+| Pit granary | Two or three round pits with mat lids, a low semi-subterranean granary under grass thatch, a drying rack with meat, gourds and maize | §3.4 | Woikos granary, sunk and re-roofed in grass thatch; Woikos work camp for the rack |
 | Garden plot | Mixed hills of maygrass, chenopod, sunflower and squash; maize added after *Maize*; no rows, no ridges | §5, §11 | vanilla field mesh, new crop props |
 | Open-sided shelter | Thatched roof on posts, no walls; piles of chert nodules, logs, baskets | §3.4 | Woikos work camp |
 | Canoe landing | Mud bank with posts, nets drying, two dugouts drawn up | §8 | new; nets from Woikos props if any |
@@ -485,30 +498,51 @@ anyway, §5). No livestock models are needed.
 1. **Mound 72 sacrifice.** The mass sacrifices are a distinctive trait
    (§13.4). This design keeps them abstract (the Ridge-top mound and
    *Great mortuary rite*). Alternative: the rite consumes garrisoned support
-   units for its effect, as a real cost. Which fits the project's fidelity
+   units for its effect, as a real cost (a JavaScript component, so the choice
+   is one of fidelity, not of engine). Which fits the project's fidelity
    standard better without making the mechanic gratuitous?
-2. **Farmstead house as dropsite.** Strong for farming and new to Petra. Does
-   Petra build them as houses and use them as dropsites sensibly? Test in
-   self-play; fall back to a separate Granary (`template_structure_economic_farmstead`)
-   if not.
-3. **Food-for-stone shift.** Mound structures, phases and the wonder move
+2. **Food-for-stone shift.** Mound structures, phases and the wonder move
    stone costs to food. Does that leave stone too useless? If stone piles up,
    lower the barter penalty for selling stone or give the Earth carrier a
    stone tech line.
-4. **Champion cap of 15–20.** Enough to compete late against civilisations
+3. **Champion cap of 15–20.** Enough to compete late against civilisations
    with uncapped champions? Measure with the self-play win matrix.
-5. **No armour line.** Hide mantles are the only resistance tech. If the
+4. **No armour line.** Hide mantles are the only resistance tech. If the
    civilisation loses melee fights badly, add a second protective tech
    (for example cane or hide shields) only if a dossier source supports it;
    otherwise raise Bowman range or numbers.
-6. **The 1350 end of the window.** The design has no Moorehead or Sand
+5. **The 1350 end of the window.** The design has no Moorehead or Sand
    Prairie content beyond the copper workshop. Should the stockade rebuilds
    or late maize dominance carry a cost (flood-prone fields, §12) as flavour,
    or stay out because phases are growth?
-7. **Engine checks:** XP aura for the Chunkey ground; house-to-house
-   placement distance; `Upgrade` keeping garrison and production queue on
-   mound upgrades; whether a `BuildTimeModifier` per template (vanilla sets
-   0.7 in `special/filter/foundation.xml`) can soften diminishing returns
-   for many builders on mounds, as an alternative to the Earth carrier bonus.
+6. **Code.** JavaScript components: the Chunkey ground's experience aura; the
+   worked mound upgrades (builders, garrison, production queue and health kept);
+   the champion cap raised by *Noble lineages*; the paramount's
+   garrison-conditioned global aura; barter recovery for *Down-the-line
+   exchange*; the ally bonus of *Copper gifts*. No mechanic in this design
+   needs a change to the C++ engine.
+7. **Engine checks:** shore fishing by Woman farmers needs fish placed within
+   reach of the shore, or a new resource; whether a `BuildTimeModifier` per
+   template (vanilla sets 0.7 in `special/filter/foundation.xml`) can soften
+   diminishing returns for many builders on mounds, as an alternative to the
+   Earth carrier bonus.
 8. **Turkey.** If future research shows turkeys were kept at Cahokia in the
    window, a small pen (corral role) could be added; until then there is none.
+
+### AI adaptations
+
+Needed in the mod's copy of Petra, to check in self-play:
+
+- **Pit granaries.** Build the cheap pits beside the garden plots, more of them
+  than vanilla farmsteads, and rebuild them after raids.
+- **Earth carriers.** Send them to build and to work mound upgrades, never to
+  the fields (they cannot gather grain); keep Woman farmers on the fields.
+- **Mound upgrades.** Decide when to raise a mound and send builders to the
+  worked upgrade, which vanilla Petra does not know.
+- **No cavalry.** Hunt with Deer hunters and Bowmen and scout with Deer
+  hunters and Camp dogs, where vanilla Petra uses cavalry for both.
+- **Food in place of stone.** Plan phases, mound structures and the wonder on
+  their food costs, and sell surplus stone at the Exchange ground.
+- **Shore fishing.** After *Seine nets*, send Woman farmers to shore fish when
+  fields are full.
+- **Chunkey ground.** Park idle soldiers within its aura.

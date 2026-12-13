@@ -23,7 +23,9 @@ dossier puts most of it in imports and in the western zone (§2, §5).
 The Yamnaya play as **wagon herders without a town**. Their food comes from
 herds, not fields: stock pens are food dropsites, cattle are available from the
 start, and animals kept in a pen give a steady trickle of milk while the
-player decides when to slaughter them for meat. Ox wagons are slow mobile
+player decides when to slaughter them for meat. A pen grazed without rest
+wears out, so the herds move between pens as the Yamnaya moved between valley
+and plateau pastures. Ox wagons are slow mobile
 dropsites, and with painted mat covers they become dwellings, so part of the
 population cap moves with the herds. The few fixed buildings are light (reed
 mats, hides, timber) and fall quickly; the one solid place, a stone-walled hill
@@ -44,7 +46,7 @@ elite.
 - **Weaknesses:** buildings with low hit points and no defence tower; few and
   late walls; little body armour (two hide techs, no shields); scarce crop
   farming; wagons and pens are soft targets whose loss costs both food and
-  population room; copper elites are expensive and late; no boats.
+  population room; pens overgraze unless their herds are rotated; copper elites are expensive and late; no boats.
 
 ## 2. Phases
 
@@ -85,11 +87,11 @@ timber:
 | Building | Role, vanilla parent | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
 | **Valley camp** | Centre; `template_structure_civic_civil_centre` | 1 | Herder, Archer, Axe-hammer warrior, Ox wagon; phase, wagon, foraging and ditch techs | Cost 250 wood, 150 stone, 100 flint (vanilla 300/300/250); HP −25 %; arrows as vanilla. Class `ValleyCamp` (used by limits). A camp of tents and pit-houses round a hearth, on a river terrace | §3 (Mikhailovka, Repin, Generalka 2) |
-| **Wagon camp** | Secondary centre; `template_structure_civic_civil_centre_military_colony` | 2 | Herder, Archer, Ox wagon | Cost 150 wood, 100 stone, 50 flint, 150 food (vanilla 200/200/150 flint); HP −30 %; territory radius as the parent. Raises the pen limit (+2) like a Valley camp. The summer camp on the plateau | §4 (winter/summer kurgan groups), §5 (plateau pastures 15–50 km) |
+| **Wagon camp** | Secondary centre; `template_structure_civic_civil_centre_military_colony` | 2 | Herder, Archer, Ox wagon | Cost 150 wood, 100 stone, 50 flint, 150 food (vanilla 200/200/150 flint); HP −30 %. Built in own territory only (`Territory` own; the parent also allows neutral), so it extends an existing territory rather than founding one apart; territory radius +20 % over the parent (75 → 90 m) to reach the summer pastures from the valley's edge. Raises the pen limit (+2) like a Valley camp. The summer camp on the plateau | §4 (winter/summer kurgan groups), §5 (plateau pastures 15–50 km from the valley, used in a "localized" cycle) |
 | **Mat tent** | Housing; `template_structure_civic_house` | 1 | — | Pop 5 (as parent); cost 40 wood, 25 food (hides) instead of 75 wood; build time −40 %; HP −50 % | §3 (portable houses, reed-mat lining: hypothesis on shape) |
 | **Pit-house** | Housing; `template_structure_civic_house_big` | 1 | — | Pop 10 (as parent); cost −20 % wood; HP +10 % (sunken, earth-banked); cannot be built outside the territory of a Valley camp (it is a valley house, not a wagon camp one) | §3 (Mikhailovka II pit-houses) |
 | **Store pits** | Wood, stone and flint dropsite; `template_structure_economic_storehouse` | 1 | Gathering and capacity techs | Cost 75 wood (vanilla 100); HP −30 %. Pits and a covered woodpile | §3 (pits at Mikhailovka II); layout hypothesis |
-| **Stock pen** | Livestock **and food dropsite**; `template_structure_resource_corral` + `DropsiteFood` | 1 | Sheep, Goat, Cattle (phase 1), Horse (phase 2, tech), Herding dog; dairy and herd techs | Garrison 6 (vanilla 8); garrisoned animals give the vanilla corral trickle (small +1, medium +2, large +3 food per 5 s). No pigs. Build limit: 2, +2 per Valley camp or Wagon camp (`EntityLimits` with `LimitChangers`). HP −20 % | §5 (herds, dairy), §11 (no pig in the dossier) |
+| **Stock pen** | Livestock **and food dropsite**; `template_structure_resource_corral` + `DropsiteFood` | 1 | Sheep, Goat, Cattle (phase 1), Horse (phase 2, tech), Herding dog; dairy and herd techs | Garrison 6 (vanilla 8); garrisoned animals give the vanilla corral trickle (small +1, medium +2, large +3 food per 5 s). **Overgrazing** (JavaScript component): after 5 minutes with animals inside, the pen's trickle falls 10 % per minute to a floor of 60 %; an empty pen recovers 20 % per minute. No pigs. Build limit: 2, +2 per Valley camp or Wagon camp (`EntityLimits` with `LimitChangers`). HP −20 % | §5 (herds, dairy; Shishlina: repeated use degraded soils), §11 (no pig in the dossier) |
 | **Grain plot** | Crops; `template_structure_resource_field` | 2 (tech) | — | Unlocked by *Small grain plots*. Limit 1 per Valley camp (not per Wagon camp); 3 farmers per plot (vanilla 5). Barley/wheat patch hoed by hand | §5 (occasional small fields at Mikhailovka, Anthony; against Kaiser) |
 | **Feasting ground** | Military training; `template_structure_military_barracks` | 1 | Archer, Axe-hammer warrior, Dart thrower; feasting and hunting techs | An open-air ground with hearths, spits and a heap of cattle bones; cost 150 wood, 100 food (vanilla 200 wood 100 stone); HP −40 %; cannot be garrisoned beyond 5 | §2, §3 (feasting reading of the Mikhailovka bone deposit, Anthony); the structure is a hypothesis |
 | **Smith's hearth** | Craft; `template_structure_military_forge` | 1 | Flint, hide and copper techs | Cost 150 wood, 50 stone; HP −25 %. Knapping floor in phase 1; crucible, bivalve moulds, anvil stones from phase 2 | §5 (Turganik), §6 (smiths' kits, moulds, flint inventory), §7 |
@@ -241,7 +243,7 @@ every ship and siege technology, towers.
 
 | Bonus | Effect | Trait | Damping |
 |---|---|---|---|
-| **Herders, not farmers** | Cattle from phase 1; Stock pens are food dropsites; garrisoned animals give the corral trickle from the start. Grain plots limited and late | §5, §13 trait 3 | Pen limit 2 + 2 per camp, pen garrison 6 (vanilla 8), dairy techs capped at about +45 % trickle in total; animals cost food and breeding time, and a raided pen ejects its animals to be killed. Worked example: one pen of 6 cattle gives 6 × 3 food / 5 s = 3.6 food/s (5.2 with every dairy tech) for 780 food of cattle plus 100 wood, so it pays back in about 3.5 minutes; two pens per camp cap the trickle per territory |
+| **Herders, not farmers** | Cattle from phase 1; Stock pens are food dropsites; garrisoned animals give the corral trickle from the start. Grain plots limited and late | §5, §13 trait 3 | Pen limit 2 + 2 per camp, pen garrison 6 (vanilla 8), dairy techs capped at about +45 % trickle in total, overgrazing after 5 minutes of use; animals cost food and breeding time, and a raided pen ejects its animals to be killed. Worked example: one pen of 6 cattle gives 6 × 3 food / 5 s = 3.6 food/s (5.2 with every dairy tech) for 780 food of cattle plus 100 wood, so it pays back in about 3.5 minutes, before overgrazing starts; left grazed it falls to 2.2 food/s (3.1). Two pens per camp cap the trickle per territory, and moving the herd between them keeps it near full |
 | **Wagon dwellers** | Ox wagons are mobile dropsites for every resource; with *Painted mat tilts* each one houses 5 | §8, §13 trait 1 | Wagons are slow (the slowest unit), soft to crush damage, cost food and wood per 5 pop at twice the price of a tent; a lost wagon removes its pop room |
 | **Tall and robust** | Herders and citizen-soldiers +10 % health | §4 (Volga Yamnaya "very tall and robust"; stature figure unverified) | Offsets the lack of shields and of the third armour level |
 | **Ancestors' mounds** | Kurgans root their own territory (they keep it when cut off from a camp) and heal garrisoned units | §9, §13 trait 2 | Kurgans can only be built in own territory; they cannot be captured but can be destroyed |
@@ -317,7 +319,8 @@ any settled village architecture beyond a few western sites (§3), the plough
 **Unique to the Yamnaya:** four-wheeled ox wagons as mobile dropsites and
 dwellings; horses as herd animals and mare's milk; kurgans as rooted territory
 and healing buildings; stelae; copper and arsenical copper as technologies and
-elites; the feasting ground; the walled central place limited to one.
+elites; the feasting ground; the walled central place limited to one; pens
+that overgraze and must be rested.
 
 Copper is shared with Cucuteni–Trypillia (§2 and §13 of its dossier: copper
 axes and ornaments, present but scarce) but not with the other Fertile Crescent members, so it
@@ -377,6 +380,8 @@ Each item is not attested; the game shows it without any label.
 | H13 | Gates and wall corners on the stone wall | Only wall lengths and heights are reported (§3) |
 | H14 | Pit-house restricted to Valley camp territory | Pit-houses are attested only at Mikhailovka; the east had no settlements (§3) |
 | H15 | Copper costs paid in stone and wood, not flint | Ore (malachite, azurite) is rock and smelting needs fuel (§5); flint stays for flint |
+| H16 | Overgrazing at the scale of a pen | Shishlina reports soils degraded by repeated use of the pastures by the end of the period (§5); a pen's trickle wearing out in minutes and recovering when rested is the game's rendering of that cycle |
+| H17 | Wagon camp extending the valley territory | Summer kurgan groups lie on plateaus 15–50 km from the valley ones (§4, §5); a camp joined to the home territory renders the "localized" cycle, not a separate settlement |
 
 ## 14. Art notes
 
@@ -447,24 +452,41 @@ animations but not clothing (linen and LBK ornaments are wrong here).
    culture still passes on clean Kargaly copper.
 2. **Mounted herder (H1)**: include the optional variant, or keep the
    civilisation strictly on foot?
-3. **Copper costs in stone and wood** (H15) rather than flint: coherent, but
-   Petra weighs `metal` for champions; check it still trains them.
-4. **Pen limits**: 2 + 2 per camp is a guess; measure the dairy economy in
+3. **Pen limits**: 2 + 2 per camp is a guess; measure the dairy economy in
    self-play against the field economies of farming civilisations, and whether
    pens snowball (how often the player with more camps at 12 minutes wins).
-5. **Overgrazing** (Shishlina: soil degraded by repeated use, §5): a pen whose
-   trickle falls after long use would be a faithful damper, but needs new code;
-   idea for a later version.
-6. **Rooted kurgans** could become cheap territory anchors in team games: watch
+   The limits stay tied to camps (`LimitChangers`) because the herds follow
+   the camps; none grows with a technology.
+4. **Overgrazing values** (5 minutes of grace, −10 % per minute, floor 60 %,
+   recovery 20 % per minute): tune in self-play so that rotating two pens per
+   camp is worth the clicks without being mandatory micro.
+5. **Rooted kurgans** could become cheap territory anchors in team games: watch
    kurgan spam; a `Kurgan` limit per camp is the fallback.
-7. **Engine checks before building**: technologies cannot raise `EntityLimits`
-   (limits are read once in `EntityLimits.Init`), so every limit here is set by
-   `LimitChangers` on buildings; confirm `TerritoryInfluence/Root` on a temple
-   parent behaves as on a centre; confirm a corral parent accepts
-   `ResourceDropsite`.
-8. **Grain plot**: one plot per Valley camp follows Anthony for the west; Kaiser
+6. **Code and engine checks before building.** Overgrazing needs a JavaScript
+   component (a pen trickle that decays with use and recovers when empty).
+   Arsenical copper multiplies other technologies' bonuses, which needs either
+   a JavaScript modifier or the bonuses restated in its own data. Data checks:
+   `TerritoryInfluence/Root` is read from any entity by `CCmpTerritoryManager`,
+   so a rooted temple needs data only; confirm a corral parent accepts
+   `ResourceDropsite`. No mechanic here needs a change to the C++ engine.
+7. **Grain plot**: one plot per Valley camp follows Anthony for the west; Kaiser
    doubts any grain. Drop it entirely if play shows the civilisation fine
    without.
-9. **Window edges**: Turganik layer 5 and the Repin phase are Yamnaya for some
+8. **Window edges**: Turganik layer 5 and the Repin phase are Yamnaya for some
    authors, pre-Yamnaya for others (§12); the design uses only finds inside
    3300–2600 BC.
+
+### AI adaptations
+
+Needed in the mod's copy of Petra; the game is not shaped around them.
+
+- **Champions without metal**: the copper champions cost stone and flint
+  (H15); Petra's champion planning must budget those instead of `metal`.
+- **Pens as the food economy**: Petra must treat Stock pens as food dropsites,
+  keep them garrisoned with animals, slaughter surplus for meat, and move herds
+  to a rested pen when overgrazing sets in.
+- **Wagons as dwellings and dropsites**: Petra must count Ox wagons with
+  *Painted mat tilts* as housing and park them by resources, and protect them
+  as it protects houses.
+- **No towers**: Petra's defence must rely on the Valley camp, the Walled
+  central place, archers and garrisoned kurgans.
