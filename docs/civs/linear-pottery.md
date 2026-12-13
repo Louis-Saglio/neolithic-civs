@@ -304,8 +304,10 @@ smashed fine pottery, grinding stones, animal bones and human remains.
   (vanilla 1000 wood, 1500 stone, 1000 flint). No masonry: the monument is an
   earthwork.
 - Effect: vanilla wonder population bonus and research (`wonder_population_cap`);
-  aura over the player's territory: Elders +20 % heal rate and soldiers +10 %
-  health regeneration while idle.
+  aura over the player's territory: Elders +20 % heal rate and soldiers +0.5
+  health per second while idle (vanilla soldiers have no idle regeneration, so
+  a percentage would do nothing). 0 A.D.'s auras cover a range or the whole
+  map; the territory aura is a JavaScript component of the mod.
 - Basis: §9.2 (a ritual of large scale, feasting, deep pits, fine pottery fired to
   be smashed), §7.2. The Herxheim enclosure is late LBK and its reading (ritual
   centre vs war) is disputed (§7.3); the design takes the ritual reading of its

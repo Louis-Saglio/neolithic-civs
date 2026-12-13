@@ -6,10 +6,30 @@ Cahokia, Māori, and more), played against each other with 0 A.D.'s mechanics.
 Each civilisation's units, buildings, technologies and looks come from what
 archaeology knows of its culture.
 
-Nothing is playable yet: the project is at the research and design stage.
+One civilisation is playable: **Linear Pottery** (central Europe,
+5500–4900 BC), against a human or against 0 A.D.'s AI. The others are at the
+research and design stage. Many models are stand-ins.
 
-- [docs/DESIGN.md](docs/DESIGN.md): the general design.
-- [docs/research/](docs/research/): one research dossier per culture.
+## Quick start
+
+With 0 A.D. 0.28 installed:
+
+```sh
+tools/install.sh        # link mod/ into 0 A.D.'s user mod folder
+tools/play.sh           # start 0 A.D. with the mod; Single player > Matches
+tools/play.sh --quick   # straight into Linear Pottery against the AI
+```
+
+## Documentation
+
+- [User guide](docs/USER_GUIDE.md): installing, starting a game, playing
+  Linear Pottery.
+- [Developer guide](docs/DEVELOPER_GUIDE.md): layout of the mod, tools,
+  tests, the new code and the AI.
+- [Changelog](CHANGELOG.md).
+- [docs/DESIGN.md](docs/DESIGN.md): the general design;
+  [docs/civs/](docs/civs/): one design per civilisation;
+  [docs/research/](docs/research/): one research dossier per culture.
 
 ## License
 
