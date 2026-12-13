@@ -10,6 +10,7 @@ copy's mod/ linked in as `neolithic` plus the test harness mod
     tools/run.py                                   # Petra against Petra, Linear Pottery, 30 minutes
     tools/run.py --map random/mainland --seed 3 --minutes 10
     tools/run.py --visual --reveal --speed 2       # watch it (AI against AI, observer)
+    tools/run.py --visual --reveal --camera 6      # the camera tours the villages and fights
     tools/run.py --civ athen --minutes 2           # a vanilla civilisation (hidden in game setup)
     tools/run.py --validate --minutes 1            # create one entity of every template of the mod first
     tools/run.py --scenario mechanics --human 1 --minutes 1   # check the new code and key mechanics
@@ -48,6 +49,8 @@ def prepare_home(home, args):
     (mods / "neolithic").symlink_to(REPO / "mod")
     shutil.copytree(REPO / "tools/harness/mod", mods / "neolithic-harness")
     settings = {"minutes": args.minutes, "reportEvery": args.report_every}
+    if args.camera:
+        settings["camera"] = args.camera
     if args.scenario:
         settings["scenario"] = args.scenario
     if args.validate:
@@ -137,6 +140,9 @@ def main():
     parser.add_argument("--visual", action="store_true")
     parser.add_argument("--speed", type=float, default=1, help="visual: game speed (capped at 2 for a player)")
     parser.add_argument("--reveal", action="store_true", help="visual: the whole map is revealed")
+    parser.add_argument(
+        "--camera", type=float, default=0, help="visual: seconds between camera moves (villages and fights)"
+    )
     parser.add_argument("--timeout", type=float, default=3600, help="wall-clock seconds before the run is killed")
     parser.add_argument("--out", type=Path, help="output directory (default: scratch)")
     parser.add_argument("--quiet", action="store_true", help="print only the final summary")
@@ -171,7 +177,7 @@ def main():
                 turns += 1
                 continue
             log.write(line)
-            if line.startswith(("[NEOLITHIC-VALIDATE] ", "[NEOLITHIC-MECHANICS] ")):
+            if line.startswith(("[NEOLITHIC-VALIDATE] ", "[NEOLITHIC-MECHANICS] ", "[CAMERA] ")):
                 print(line.rstrip(), flush=True)
             if line.startswith("[NEOLITHIC] "):
                 payload = line[len("[NEOLITHIC] ") :]
@@ -179,6 +185,13 @@ def main():
                 report.flush()
                 if not args.quiet:
                     print(summarise(json.loads(payload)), flush=True)
+            # A visual game stays open on its summary screen once over: close it.
+            if args.visual and line.startswith("[NEOLITHIC-END]"):
+                time.sleep(2)
+                proc.terminate()
+                proc.wait()
+                proc.returncode = 0
+                break
             if time.monotonic() - started > args.timeout:
                 proc.kill()
                 timed_out = True

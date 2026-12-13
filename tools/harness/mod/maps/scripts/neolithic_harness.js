@@ -29,7 +29,10 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 			counts[name] = (counts[name] || 0) + 1;
 			continue;
 		}
-		const name = template.replace(/^.*\|/, "");
+		// Other filtered templates (mirages of the fog of war, previews) are not real entities.
+		if (template.indexOf("|") != -1)
+			continue;
+		const name = template;
 		counts[name] = (counts[name] || 0) + 1;
 		const cmpIdentity = Engine.QueryInterface(entity, IID_Identity);
 		if (!cmpIdentity?.HasClass("Soldier"))

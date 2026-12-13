@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Neolithic harness: the camera tour of a visual run (the camera option of tools/run.py). -->
+<object name="neolithicHarnessCamera" ghost="true" hidden="true" size="0 0 0 0">
+	<script directory="gui/session/neolithic_harness/"/>
+	<action on="Tick">g_NeolithicHarnessCamera.onTick();</action>
+</object>

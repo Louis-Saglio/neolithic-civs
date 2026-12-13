@@ -10,8 +10,10 @@ Reports, against the installed public.zip plus mod/:
   - every technology icon without art/textures/ui/session/portraits/technologies/<icon>
   - every aura overlay icon that does not exist
   - every actor named by a template (VisualActor/Actor, FoundationActor) that does not exist
+  - every XML file of mod/ and of the harness with a double hyphen inside a comment
 A missing cursor crashes the game in SDL minutes in; a missing icon or actor
-only logs an error. Exit code 1 when something is missing.
+only logs an error; an XML comment with a double hyphen makes the whole file
+fail to load. Exit code 1 when something is missing or broken.
 """
 
 import json
@@ -63,7 +65,12 @@ def main() -> int:
         if icon and not exists(icon):
             missing.append(f"aura icon {icon} ({f.relative_to(MOD)})")
 
-    print("\n".join(missing) or "check_assets: all cursors, icons and actors present")
+    for f in sorted([*MOD.rglob("*.xml"), *(REPO / "tools/harness/mod").rglob("*.xml")]):
+        for comment in re.findall(r"<!--(.*?)-->", f.read_text(), re.DOTALL):
+            if "--" in comment:
+                missing.append(f"double hyphen in an XML comment ({f.relative_to(REPO)})")
+
+    print("\n".join(missing) or "check_assets: all cursors, icons and actors present, XML comments valid")
     return 1 if missing else 0
 
 
