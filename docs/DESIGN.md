@@ -98,9 +98,17 @@ granary, palisade, pen, Blender pipeline) are reused.
 
 ## AI
 
-Not a concern for now. Petra, 0 A.D.'s AI, reads buildings and units by class
-(civic centre, house, field, dropsite) rather than by name, so it may play the
-new civilisations as they are; otherwise it can be adapted, or replaced.
+Petra, 0 A.D.'s AI, reads buildings and units by class (civic centre, house,
+field, dropsite) rather than by name. Where it plays a civilisation badly, the
+fix goes into the AI (a modified copy of Petra shipped with the mod), not into
+the game: no unit, building, class or value is shaped to suit the AI.
+
+## Code
+
+New gameplay code is written in JavaScript, as 0 A.D.'s own simulation
+components and technologies are (a cow that gives milk and meat, feasts and
+sacrifices that consume units, gardens that wear out). A change to the C++
+engine is a different matter, weighed case by case.
 
 ## Development
 

@@ -108,26 +108,36 @@ Some mechanics recur across origins without being a core:
   designs.
 
 Each of these is attested in its culture, but repeated across half the
-civilisations they blur the differences between them.
+civilisations they blurred the differences between them. They are reserved
+for the cultures where they are the identity:
+
+- **Houses as food dropsites**: Çatal Höyük (the house is the only
+  institution), Cucuteni–Trypillia (the house as granary, later burnt) and
+  Linear Pottery (the longhouse with its grain loft). The other
+  civilisations have a granary or another food dropsite of their own.
+- **Building in neutral territory**: Saharan pastoralists (mobility), Cardial
+  (seaborne pioneers) and Çatal Höyük (obsidian expeditions). The other
+  civilisations build their camps in their own territory.
 
 ## Engine questions
 
-Points the designs rely on that the engine does not do as it stands, or that
-need checking before building:
+Points the designs rely on that need new code or checking before building.
+Gameplay code is JavaScript (see [../DESIGN.md](../DESIGN.md#code)); AI
+problems are solved in the AI.
 
 - **The AI's barracks check.** Petra launches early attacks only once it owns a
-  building of class `Barracks` (`ai/petra/attackManager.js`). A civilisation
-  without a barracks gives the class to whatever trains its soldiers.
+  building of class `Barracks` (`ai/petra/attackManager.js`). For the
+  civilisations without a barracks, the mod's copy of Petra counts whatever
+  trains their soldiers.
 - **Entity limits** change only with the presence of entities
-  (`LimitChangers` in `components/EntityLimits.js`), not with technologies: a
-  limit that grows by phase is tied to a phase building.
-- **One resource per entity**: a cow gives milk or meat, not both, without new
-  code.
+  (`LimitChangers` in `components/EntityLimits.js`), not with technologies:
+  a limit that grows by phase needs a small component, or a phase building.
+- **A cow that gives milk and meat**, rites that consume units (feasts,
+  sacrifices), technologies that remove a unit from a training list, gardens
+  that wear out: new JavaScript components.
 - **Shore fishing**: vanilla fish are reached by boats; land gatherers need
   fish placed within reach of the shore, or a new resource.
-- **Rites that consume units** (feasts, sacrifices) and technologies that remove
-  a unit from a training list need a small component.
-- **Capturable livestock** changes animal templates shared by every
-  civilisation.
-- **Houses as dropsites, house upgrades and buildings outside territory** are
-  data-only, but how Petra uses them is to be checked in self-play.
+- **Capturable livestock**: limited to the templates of the civilisations that
+  use it.
+- **Houses as dropsites, house upgrades, buildings outside territory**: data
+  only; how the AI uses them is checked in self-play and fixed in the AI.
