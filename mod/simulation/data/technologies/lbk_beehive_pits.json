@@ -23,16 +23,12 @@
 		{
 			"value": "Health/Max",
 			"multiply": 1.5,
-			"affects": [
-				"Farmstead"
-			]
+			"affects": "Farmstead"
 		},
 		{
 			"value": "ResourceGatherer/Capacities/food",
 			"add": 5,
-			"affects": [
-				"FemaleCitizen"
-			]
+			"affects": "FemaleCitizen"
 		}
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

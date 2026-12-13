@@ -24,16 +24,12 @@
 		{
 			"value": "Cost/Resources/metal",
 			"add": -10,
-			"affects": [
-				"Archer"
-			]
+			"affects": "Archer"
 		},
 		{
 			"value": "Cost/Resources/wood",
 			"add": 10,
-			"affects": [
-				"Archer CitizenSoldier"
-			]
+			"affects": "Archer CitizenSoldier"
 		}
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

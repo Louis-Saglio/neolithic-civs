@@ -39,9 +39,7 @@
 		{
 			"value": "Cost/Resources/wood",
 			"multiply": 0.75,
-			"affects": [
-				"FlintCamp"
-			]
+			"affects": "FlintCamp"
 		}
 	],
 	"affects": [

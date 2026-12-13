@@ -52,6 +52,7 @@ def prepare_home(home, args):
         settings["scenario"] = args.scenario
     if args.validate:
         settings["validate"] = mod_templates()
+        settings["techs"] = mod_techs()
         settings["keep"] = args.visual
     (mods / "neolithic-harness/simulation/data/neolithic_harness.json").write_text(json.dumps(settings))
 
@@ -61,6 +62,12 @@ def mod_templates():
     root = REPO / "mod/simulation/templates"
     names = sorted(str(path.relative_to(root).with_suffix("")) for path in root.rglob("*.xml"))
     return [name for name in names if not name.startswith(("special/", "template_", "mixins/"))]
+
+
+def mod_techs():
+    """Every technology of the mod, by name."""
+    root = REPO / "mod/simulation/data/technologies"
+    return sorted(str(path.relative_to(root).with_suffix("")) for path in root.rglob("*.json"))
 
 
 def build_command(args):

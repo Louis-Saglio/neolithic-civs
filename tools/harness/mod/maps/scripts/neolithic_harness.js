@@ -4,8 +4,8 @@
  * template, soldiers inside enemy territory, combat statistics); ends the
  * game after the set number of minutes. With "validate", it first creates
  * one entity of every listed template for player 1 and loads every
- * technology and aura, so that schema and missing-file errors of the whole
- * mod show in one run (in a visual run they stay on the map). Settings: simulation/data/neolithic_harness.json
+ * technology and aura and researches the mod's technologies, so that schema,
+ * missing-file and modification errors of the whole mod show in one run (in a visual run they stay on the map). Settings: simulation/data/neolithic_harness.json
  * (written by tools/run.py).
  */
 Trigger.prototype.NeolithicHarnessPlayerState = function(player)
@@ -21,8 +21,14 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 	for (const entity of cmpRangeManager.GetEntitiesByPlayer(player))
 	{
 		const template = cmpTemplateManager.GetCurrentTemplateName(entity);
-		if (!template || template.startsWith("foundation|"))
+		if (!template)
 			continue;
+		if (template.startsWith("foundation|"))
+		{
+			const name = "foundation|" + template.replace(/^.*\|/, "");
+			counts[name] = (counts[name] || 0) + 1;
+			continue;
+		}
 		const name = template.replace(/^.*\|/, "");
 		counts[name] = (counts[name] || 0) + 1;
 		const cmpIdentity = Engine.QueryInterface(entity, IID_Identity);
@@ -55,12 +61,14 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		"soldiersInEnemyTerritory": soldiersInEnemyTerritory,
 		"trained": statistics.unitsTrained.total,
 		"soldiersTrained": statistics.unitsTrained.Infantry || 0,
-		"enemyUnitsKilled": statistics.enemyUnitsKilled.total,
-		"unitsLost": statistics.unitsLost.total,
-		"enemyBuildingsDestroyed": statistics.enemyBuildingsDestroyed.total,
-		"enemyBuildingsCaptured": statistics.buildingsCaptured.total,
-		"buildingsLost": statistics.buildingsLost.total,
+		// Only "trained" keeps a total; the other counters are per class ("Unit", "Structure").
+		"enemyUnitsKilled": statistics.enemyUnitsKilled.Unit,
+		"unitsLost": statistics.unitsLost.Unit,
+		"enemyBuildingsDestroyed": statistics.enemyBuildingsDestroyed.Structure,
+		"enemyBuildingsCaptured": statistics.buildingsCaptured.Structure,
+		"buildingsLost": statistics.buildingsLost.Structure,
 		"researched": Array.from(cmpTechnologyManager.GetResearchedTechs()).filter(tech => !tech.startsWith("phase_village")).length,
+		"gathered": Object.fromEntries(Object.entries(statistics.resourcesGathered).filter(([, amount]) => typeof amount == "number").map(([type, amount]) => [type, Math.round(amount)])),
 		"counts": counts
 	};
 };
@@ -116,7 +124,18 @@ Trigger.prototype.NeolithicHarnessValidate = function(data)
 	});
 	const techs = Object.keys(TechnologyTemplates.GetAll()).length;
 	const auras = Object.keys(AuraTemplates.GetAll()).length;
-	print("[NEOLITHIC-VALIDATE] " + JSON.stringify({ "templates": templates.length, "failed": failed, "techs": techs, "auras": auras }) + "\n");
+	// Research every technology of the mod for player 1, so that their modifications are applied once.
+	const cmpTechnologyManager = QueryPlayerIDInterface(1, IID_TechnologyManager);
+	for (const tech of data.techs || [])
+		if (TechnologyTemplates.Get(tech) && !TechnologyTemplates.Get(tech).top)
+			cmpTechnologyManager.ResearchTechnology(tech);
+	print("[NEOLITHIC-VALIDATE] " + JSON.stringify({
+		"templates": templates.length,
+		"failed": failed,
+		"techs": techs,
+		"auras": auras,
+		"researched": (data.techs || []).filter(tech => cmpTechnologyManager.IsTechnologyResearched(tech)).length
+	}) + "\n");
 };
 
 /**
@@ -177,7 +196,7 @@ Trigger.prototype.NeolithicHarnessMechanicsReport = function()
 	const settings = Engine.ReadJSONFile("simulation/data/neolithic_harness.json");
 	const cmpTrigger = Engine.QueryInterface(SYSTEM_ENTITY, IID_Trigger);
 	if (settings.validate)
-		cmpTrigger.DoAfterDelay(100, "NeolithicHarnessValidate", { "templates": settings.validate, "keep": settings.keep });
+		cmpTrigger.DoAfterDelay(100, "NeolithicHarnessValidate", { "templates": settings.validate, "keep": settings.keep, "techs": settings.techs });
 	if (settings.scenario == "mechanics")
 		cmpTrigger.DoAfterDelay(500, "NeolithicHarnessMechanicsSetup", {});
 	cmpTrigger.DoAfterDelay(200, "NeolithicHarnessReport", {});
