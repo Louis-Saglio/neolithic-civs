@@ -128,23 +128,28 @@ and designed, to learn early what the mod can and cannot do.
 Each window is the one its dossier adopts, with the reasons there. A culture
 that fails the criteria on research leaves the list.
 
-## Open questions
+## Borderline cases
 
-Raised by the dossiers, to settle before the cultures concerned are designed:
+The dossiers raised four borderline cases. All four cultures stay, on these
+readings:
 
-- **Hemudu and the production economy.** Rice was still being domesticated
+- **Hemudu: a mixed wetland economy.** Rice was still being domesticated
   (about 39 % domesticated-type spikelet bases at Tianluoshan), and part of the
-  literature reads Hemudu as a nut-gathering wetland economy rather than a
-  farming one.
-- **Cahokia and the state.** Most authors describe a complex chiefdom; a
-  minority argue for a state, and its 1050–1200 core is the most state-like
-  part of the window.
-- **Yamnaya and arsenical copper.** Smelted copper with arsenic, sometimes
-  called arsenical bronze; no tin bronze is reported. Whether it counts as
-  "copper" for the criterion.
-- **Māori and herding.** The only domestic animal was the dog: the
-  civilisation has no livestock role, and horticulture is limited to the
-  North Island and the north of the South Island.
+  literature reads Hemudu as a nut-gathering economy rather than a farming one.
+  Rice was cultivated nonetheless, which is a production economy, however
+  small. The civilisation plays that mix: fields exist, gathering and fishing
+  weigh more than elsewhere.
+- **Cahokia: a complex chiefdom.** That is the majority reading; a minority
+  argue for a state. The civilisation has ranked elites and great collective
+  works, and no state machinery (administration, taxation, standing army).
+- **Yamnaya: arsenical copper counts as copper.** The arsenic comes with the
+  ores, and no tin bronze is reported. Metal stays modest (daggers, awls, axes,
+  a mace) and is never called bronze in the game.
+- **Māori: no livestock.** The dog was the only domestic animal; kūmara
+  horticulture, limited to the North Island and the north of the South Island,
+  is the production economy. The civilisation lacks the livestock role and
+  makes up for it with hunting, birding and fishing. It is a North Island
+  horticultural chiefdom, not the whole of New Zealand.
 
 ## Proposals under discussion
 
