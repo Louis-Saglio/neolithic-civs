@@ -164,15 +164,12 @@ readings:
 
 Suggestions not settled yet:
 
-- Keep the engine's resource code `metal` and only display it as "Flint", so
-  0 A.D.'s AI and GUI work unchanged.
 - Fill the roles of cavalry (raiding, hunting, scouting) with light runners
   (javelins, slings) and dogs.
 - Yamnaya wagons as mobile dropsites (0 A.D.'s worker elephant is one already).
 - Megalithic and monumental wonders (Göbekli Tepe, Stonehenge, Newgrange,
   Carnac, Rapa Nui).
 - Heroes as archetypes (chief, shaman) or as famous dead known from burials.
-- No siege engines: buildings fall by capture, fire or carried rams.
 - Dugout canoes for fishing and transport.
 - Linear Pottery as the first civilisation built, since Woikos' art covers it.
 - Measuring balance with AI self-play: a win matrix of every civilisation
