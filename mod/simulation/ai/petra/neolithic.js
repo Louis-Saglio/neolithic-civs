@@ -1,5 +1,6 @@
 import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
+import { GarrisonManager } from "simulation/ai/petra/garrisonManager.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
@@ -246,6 +247,11 @@ NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
 	const cows = gameState.getOwnUnits().filter(ent => ent.templateName() == civ.cattle);
 	for (const cow of cows.values())
 	{
+		// A penned cow stays in for good, like a trader on board a ship: without
+		// this type, Petra's garrison manager warns about an unknown garrison
+		// and turns the cow out of a longhouse under attack.
+		if (cow.getMetadata(PlayerID, "garrisonType") != GarrisonManager.TYPE_TRADE)
+			cow.setMetadata(PlayerID, "garrisonType", GarrisonManager.TYPE_TRADE);
 		if (!cow.position() || !cow.isIdle())
 			continue;
 		let target;
