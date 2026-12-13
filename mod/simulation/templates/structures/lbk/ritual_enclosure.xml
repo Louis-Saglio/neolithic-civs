@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Ritual enclosure: the wonder (section 9). Stand-in model: the Germanic wonder.
+  Ritual enclosure: the wonder (section 9). Its aura covers the owner's territory (TerritoryAura component).
+  Stand-in model: the Germanic wonder.
 -->
 <Entity parent="template_structure_wonder">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Ritual enclosure</GenericName>
     <SpecificName>Ritual enclosure</SpecificName>
-    <Tooltip>Elders +20 % heal rate; soldiers +0.5 health regeneration rate while idle.</Tooltip>
+    <Tooltip>In own territory: Elders +20 % heal rate; soldiers +0.5 health regeneration rate while idle.</Tooltip>
     <History>After Herxheim: a double ring of long pits around an open area, with feasting hearths and deposits of smashed fine pottery.</History>
   </Identity>
   <Cost>
@@ -18,10 +19,10 @@
       <metal>800</metal>
     </Resources>
   </Cost>
-  <Auras datatype="tokens">
-      structures/lbk_enclosure_elders
-      structures/lbk_enclosure_soldiers
-    </Auras>
+  <TerritoryAura>
+    <Auras datatype="tokens">structures/lbk_enclosure_elders structures/lbk_enclosure_soldiers</Auras>
+    <Interval>1000</Interval>
+  </TerritoryAura>
   <Loot>
     <food>150</food>
     <wood>150</wood>

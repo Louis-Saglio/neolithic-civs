@@ -119,11 +119,67 @@ Trigger.prototype.NeolithicHarnessValidate = function(data)
 	print("[NEOLITHIC-VALIDATE] " + JSON.stringify({ "templates": templates.length, "failed": failed, "techs": techs, "auras": auras }) + "\n");
 };
 
+/**
+ * Scenario "mechanics" (player 1 should be left without AI, tools/run.py
+ * --human 1): checks the mechanics that are code or easy to get wrong in data.
+ * It places a Ritual enclosure, a full Longhouse with two Cows in its byre,
+ * an Elder inside and one outside the territory and a Daughter hamlet, and
+ * after a few seconds prints what the engine computes for them.
+ */
+Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
+{
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	const centreOf = player => cmpRangeManager.GetEntitiesByPlayer(player).find(entity =>
+		Engine.QueryInterface(entity, IID_Identity)?.HasClass("CivCentre"));
+	const own = Engine.QueryInterface(centreOf(1), IID_Position).GetPosition2D();
+	const enemy = Engine.QueryInterface(centreOf(2), IID_Position).GetPosition2D();
+	const spawn = (template, x, z) => {
+		const entity = Engine.AddEntity(template);
+		Engine.QueryInterface(entity, IID_Ownership).SetOwner(1);
+		Engine.QueryInterface(entity, IID_Position).JumpTo(x, z);
+		return entity;
+	};
+	const toward = Vector2D.sub(enemy, own).normalize();
+	const at = distance => Vector2D.add(own, Vector2D.mult(toward, distance));
+	let point = at(-60);
+	const enclosure = spawn("structures/lbk/ritual_enclosure", point.x, point.y);
+	point = at(45);
+	const longhouse = spawn("structures/lbk/longhouse_stage3", point.x, point.y);
+	const cows = [0, 1].map(() => spawn("units/lbk/cow", point.x + 8, point.y));
+	const garrisoned = cows.map(cow => Engine.QueryInterface(cow, IID_Garrisonable).Garrison(longhouse));
+	point = at(30);
+	const elderIn = spawn("units/lbk/support_healer", point.x, point.y);
+	const soldierIn = spawn("units/lbk/infantry_adze_b", point.x + 3, point.y);
+	point = Vector2D.add(enemy, Vector2D.mult(toward, -20));
+	const elderOut = spawn("units/lbk/support_healer", point.x, point.y);
+	this.neolithicMechanics = { enclosure, longhouse, cows, garrisoned, elderIn, soldierIn, elderOut };
+	this.DoAfterDelay(5000, "NeolithicHarnessMechanicsReport", {});
+};
+
+Trigger.prototype.NeolithicHarnessMechanicsReport = function()
+{
+	const m = this.neolithicMechanics;
+	const value = (path, base, entity) => ApplyValueModificationsToEntity(path, base, entity);
+	print("[NEOLITHIC-MECHANICS] " + JSON.stringify({
+		"cowsGarrisonedInByre": m.garrisoned,
+		"byreTrickle": Engine.QueryInterface(m.longhouse, IID_ResourceTrickle).GetRates(),
+		"elderHealInTerritory": Engine.QueryInterface(m.elderIn, IID_Heal).GetHealth(),
+		"elderHealOutside": Engine.QueryInterface(m.elderOut, IID_Heal).GetHealth(),
+		"soldierIdleRegenInTerritory": value("Health/IdleRegenRate", 0, m.soldierIn),
+		"startingCows": Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).GetEntitiesByPlayer(1).filter(entity =>
+			Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).GetCurrentTemplateName(entity) == "units/lbk/cow").length - m.cows.length,
+		"structureHealthFactor": value("Health/Max", 1000, m.longhouse) / 1000,
+		"barterBuyFlint": QueryPlayerIDInterface(1).GetBarterMultiplier().buy.metal
+	}) + "\n");
+};
+
 {
 	const settings = Engine.ReadJSONFile("simulation/data/neolithic_harness.json");
 	const cmpTrigger = Engine.QueryInterface(SYSTEM_ENTITY, IID_Trigger);
 	if (settings.validate)
 		cmpTrigger.DoAfterDelay(100, "NeolithicHarnessValidate", { "templates": settings.validate, "keep": settings.keep });
+	if (settings.scenario == "mechanics")
+		cmpTrigger.DoAfterDelay(500, "NeolithicHarnessMechanicsSetup", {});
 	cmpTrigger.DoAfterDelay(200, "NeolithicHarnessReport", {});
 	cmpTrigger.DoRepeatedly(settings.reportEvery * 60000, "NeolithicHarnessReport", {}, settings.reportEvery * 60000);
 	if (settings.minutes > 0)

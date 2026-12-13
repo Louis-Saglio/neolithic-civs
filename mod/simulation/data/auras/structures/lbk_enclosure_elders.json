@@ -1,5 +1,5 @@
 {
-	"type": "global",
+	"type": "territory",
 	"affects": [
 		"Healer"
 	],
@@ -10,5 +10,5 @@
 		}
 	],
 	"auraName": "Feasts of the enclosure",
-	"auraDescription": "Elders +20 % heal rate."
+	"auraDescription": "Elders in own territory +20 % heal rate (TerritoryAura of the Ritual enclosure)."
 }

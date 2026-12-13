@@ -12,6 +12,7 @@ copy's mod/ linked in as `neolithic` plus the test harness mod
     tools/run.py --visual --reveal --speed 2       # watch it (AI against AI, observer)
     tools/run.py --civ athen --minutes 2           # a vanilla civilisation (hidden in game setup)
     tools/run.py --validate --minutes 1            # create one entity of every template of the mod first
+    tools/run.py --scenario mechanics --human 1 --minutes 1   # check the new code and key mechanics
 
 The JSON lines go to OUT/report.jsonl and the engine's output to
 OUT/stdout.log; errors and warnings of the engine log are printed at the end
@@ -47,6 +48,8 @@ def prepare_home(home, args):
     (mods / "neolithic").symlink_to(REPO / "mod")
     shutil.copytree(REPO / "tools/harness/mod", mods / "neolithic-harness")
     settings = {"minutes": args.minutes, "reportEvery": args.report_every}
+    if args.scenario:
+        settings["scenario"] = args.scenario
     if args.validate:
         settings["validate"] = mod_templates()
         settings["keep"] = args.visual
@@ -131,6 +134,9 @@ def main():
     parser.add_argument("--out", type=Path, help="output directory (default: scratch)")
     parser.add_argument("--quiet", action="store_true", help="print only the final summary")
     parser.add_argument("--validate", action="store_true", help="first create one entity of every template of the mod")
+    parser.add_argument(
+        "--scenario", choices=["mechanics"], help="test scenario of the harness (mechanics: use with --human 1)"
+    )
     args = parser.parse_args()
 
     tag = f"{args.map.replace('/', '_')}-{args.civ}-p{args.players}-s{args.size}-seed{args.seed}"
@@ -158,7 +164,7 @@ def main():
                 turns += 1
                 continue
             log.write(line)
-            if line.startswith("[NEOLITHIC-VALIDATE] "):
+            if line.startswith(("[NEOLITHIC-VALIDATE] ", "[NEOLITHIC-MECHANICS] ")):
                 print(line.rstrip(), flush=True)
             if line.startswith("[NEOLITHIC] "):
                 payload = line[len("[NEOLITHIC] ") :]

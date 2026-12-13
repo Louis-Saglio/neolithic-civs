@@ -1,5 +1,5 @@
 {
-	"type": "global",
+	"type": "territory",
 	"affects": [
 		"Soldier"
 	],
@@ -10,5 +10,5 @@
 		}
 	],
 	"auraName": "Rites of the enclosure",
-	"auraDescription": "Soldiers +0.5 health regeneration rate while idle."
+	"auraDescription": "Soldiers in own territory +0.5 health regeneration rate while idle (TerritoryAura of the Ritual enclosure)."
 }
