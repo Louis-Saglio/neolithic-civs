@@ -100,11 +100,13 @@ TrainingPlan.prototype.start = function(gameState)
 			if (b.hasClass("Civic") && !supportUnit)
 				bb += 10;
 			// And support units should not be too near to dangerous place
+			// NEOLITHIC: a mobile trainer (the Yamnaya Tilt wagon) may be
+			// garrisoned, without a position.
 			if (supportUnit)
 			{
-				if (gameState.ai.HQ.isNearInvadingArmy(a.position()))
+				if (a.position() && gameState.ai.HQ.isNearInvadingArmy(a.position()))
 					aa += 50;
-				if (gameState.ai.HQ.isNearInvadingArmy(b.position()))
+				if (b.position() && gameState.ai.HQ.isNearInvadingArmy(b.position()))
 					bb += 50;
 			}
 			// Give also priority to buildings with the right accessibility

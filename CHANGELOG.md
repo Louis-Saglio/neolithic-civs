@@ -244,6 +244,11 @@
 
 ### Fixed
 
+- Petra no longer warns `unknown type in garrisonManager` for Archers inside
+  a building: an Archer released from a broken Shelter wagon cleared the
+  garrison type that Petra's defence had just given him. A support unit
+  planned while a Yamnaya Tilt wagon had no position no longer stops Petra
+  with a script error.
 - Hafted tools sit as gravity and the blow want: the Linear Pottery adzes
   (every rank, champion and hero), the Trypillia and Yamnaya axe-hammers and
   copper axes and the Flint miner's antler pick hang their head down at

@@ -754,7 +754,11 @@ their own:
   within 150 m of the main centre; a dog under a third of its health comes
   home. Shelter wagons each take Archers from the workers (role
   `neolithicSheltered`; garrison type `trade`, which Petra's garrison
-  manager keeps inside when it takes charge of an attacked holder) and
+  manager keeps inside when it takes charge of an attacked holder; an
+  Archer released from a broken wagon drops that type only while he still
+  holds it, since Petra's defence may already be sending him into a
+  building with the type `protection`, and a unit inside without a type
+  makes the garrison manager warn) and
   stand by the largest group of own herd animals away from the centre;
   the first follows the largest attack under way; Archers put out go back
   to work. Mounted herders: the first rides toward each enemy centre in

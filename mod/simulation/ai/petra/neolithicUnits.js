@@ -259,7 +259,12 @@ export function manageShelterWagons(gameState, queues, civ, state)
 		{
 			archer.setMetadata(PlayerID, "role", Worker.ROLE_WORKER);
 			archer.setMetadata(PlayerID, "shelter", undefined);
-			archer.setMetadata(PlayerID, "garrisonType", undefined);
+			// Clear only the type given here: an Archer put out of a broken
+			// wagon may already be on his way into a building that Petra's
+			// defence garrisons (type "protection"), and its garrison manager
+			// warns about a unit inside without a type.
+			if (archer.getMetadata(PlayerID, "garrisonType") == GARRISON_KEEP)
+				archer.setMetadata(PlayerID, "garrisonType", undefined);
 		}
 	}
 	if (!wagons.length)
