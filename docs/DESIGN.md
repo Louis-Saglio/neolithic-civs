@@ -166,7 +166,6 @@ Suggestions not settled yet:
 
 - Fill the roles of cavalry (raiding, hunting, scouting) with light runners
   (javelins, slings) and dogs.
-- Yamnaya wagons as mobile dropsites (0 A.D.'s worker elephant is one already).
 - Megalithic and monumental wonders (Göbekli Tepe, Stonehenge, Newgrange,
   Carnac, Rapa Nui).
 - Heroes as archetypes (chief, shaman) or as famous dead known from burials.

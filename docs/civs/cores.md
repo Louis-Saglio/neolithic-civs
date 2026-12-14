@@ -79,6 +79,24 @@ canoes and fishing, earthen mounds, chunkey (Mississippian).
 Shared absences: wheel, pack and draught animals, sling, smelted metal,
 writing.
 
+## Shared items
+
+Items that several civilisations share are the same parent templates with the
+same numbers (`template_core_*` at the root of `mod/simulation/templates/`), so
+that every difference in play between two civilisations comes from a listed
+specific. Each civilisation's template derives from the shared parent and
+changes only names, looks and what its design lists.
+
+| Item | Values | Used by |
+|---|---|---|
+| Bowman | 50 food, 40 wood, 10 flint; vanilla archer stats | Yamnaya (Archer) |
+| Axe-hammer warrior | 50 food, 30 wood, 20 stone; vanilla maceman stats | Yamnaya |
+| Healer | 100 food, 20 stone; heal rate −10 % | Yamnaya (Ritual elder) |
+| Herd dog | 40 food, 1 population; attack −60 %, health −30 %, vision +20 %, no limit | Yamnaya |
+| Plain ditch | long piece 24 food, 6 wood, health 1050, not capturable, no garrison, no arrows; medium and short pieces in proportion; **Causeway** (its gate) 12 food, no garrison, no arrows; plain ends, no tower | Yamnaya (Ditch and bank) |
+
+Damage to the ditch follows the wall parent (no immunity to a damage type).
+
 ## Single-member cores
 
 [Yamnaya](yamnaya.md) (steppe), [Māori](maori.md) (Pacific) and the
