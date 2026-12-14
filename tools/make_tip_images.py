@@ -125,7 +125,7 @@ SCENES: dict[str, Scene] = {
             person(unit(LBK, "infantry_adze_b"), -2, 4, "w1", 0.5),
             person(unit(LBK, "infantry_bow_b"), 4, 3, "w2", -0.5),
             person(unit(LBK, "support_female_citizen"), 0, 3, "w3", 0.2),
-            Item(structure(LBK, "carpentry_yard"), -16, 6, FACING),
+            Item(structure(LBK, "stone_yard"), -16, 6, FACING),
         ],
         look=(-2, 6),
         yaw=20,
