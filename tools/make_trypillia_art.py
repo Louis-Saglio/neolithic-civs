@@ -97,7 +97,8 @@ def gradient(image, dark, light):
 
 
 def textures():
-    for source in sorted(SKINS.glob("lbk_*.png")):
+    # The plain tunic and dress only: the Linear Pottery ranks' vests, leather and painted skins are theirs.
+    for source in sorted([*SKINS.glob("lbk_tunic_0*.png"), *SKINS.glob("lbk_dress_0*.png")]):
         gradient(Image.open(source), FLAX_DARK, FLAX_LIGHT).save(SKINS / source.name.replace("lbk_", "tryp_"))
     gradient(Image.open(PROPS / "tools.png"), COPPER_DARK, COPPER_LIGHT).save(PROPS / "tools_copper.png")
 

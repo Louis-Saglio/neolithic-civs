@@ -3,13 +3,15 @@
   <castshadow/>
   <group>
     <variant>
-      <mesh>skeletal/new/m_tunic_short.dae</mesh>
+      <mesh>skeletal/new/m_tunic_long.dae</mesh>
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/farmer_male.xml"/>
-        <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
+        <prop attachpoint="bevor" actor="props/units/neolithic/pectoral.xml"/>
         <prop attachpoint="armpad_L" actor="props/units/neolithic/armring.xml"/>
+        <prop attachpoint="armpad_R" actor="props/units/neolithic/armring_R.xml"/>
         <prop attachpoint="fauld" actor="props/units/neolithic/buckle.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/adze_flat.xml"/>
+        <prop attachpoint="root" actor="units/neolithic/lbk/capes/hero_armring.xml"/>
       </props>
       <textures>
         <texture file="default_norm.png" name="normTex"/>

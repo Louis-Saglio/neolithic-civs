@@ -4,10 +4,11 @@
   <castshadow/>
   <group>
     <variant>
-      <mesh>skeletal/new/m_tunic_short.dae</mesh>
+      <mesh>skeletal/new/m_tunic_long.dae</mesh>
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/elder_male.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/staff.xml"/>
+        <prop attachpoint="root" actor="units/neolithic/lbk/capes/elder_male.xml"/>
       </props>
       <textures>
         <texture file="default_norm.png" name="normTex"/>

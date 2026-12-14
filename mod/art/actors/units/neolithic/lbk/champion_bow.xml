@@ -3,9 +3,9 @@
   <castshadow/>
   <group>
     <variant>
-      <mesh>skeletal/new/m_tunic_short.dae</mesh>
+      <mesh>skeletal/new/m_pants.dae</mesh>
       <props>
-        <prop attachpoint="head" actor="props/units/heads/neolithic/ochre_male.xml"/>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/ochre_tuft_male.xml"/>
         <prop attachpoint="back" actor="props/units/neolithic/quiver_back.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
         <prop attachpoint="weapon_bow" actor="props/units/neolithic/bow.xml"/>
@@ -18,19 +18,19 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="lbk_tunic_01">
+    <variant frequency="1" name="lbk_raider_01">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_01.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_raider_01.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="lbk_tunic_02">
+    <variant frequency="1" name="lbk_raider_02">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_02.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_raider_02.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="lbk_tunic_03">
+    <variant frequency="1" name="lbk_raider_03">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_03.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_raider_03.png" name="baseTex"/>
       </textures>
     </variant>
   </group>

@@ -382,6 +382,11 @@ def _image(assets, file):
     if path is None and file.endswith(".png"):
         path = assets.file(f"art/textures/skins/{file[:-4]}.dds", cached=(".cached.dds",))
     image = bpy.data.images.load(str(path)) if path else None
+    if image is not None:
+        # The alpha channel is a mask (player colour, object colour), not coverage: with Blender's
+        # default (straight alpha, premultiplied on load) a texel of alpha 0 loses its colour and the
+        # player-coloured cloth renders black.
+        image.alpha_mode = "CHANNEL_PACKED"
     _IMAGES[file] = image
     return image
 

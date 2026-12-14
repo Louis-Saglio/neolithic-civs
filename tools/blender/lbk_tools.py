@@ -83,8 +83,13 @@ NAMES = [
     "oak",
     "amphibolite",
     "bark",
+    "shell_red",
+    "serpentine_pale",
+    "tusk",
+    "ochre_hide",
+    "fur",
 ]
-REGIONS = {name: (8 + (i % 4) * 126, 8 + (i // 4) * 126, 114, 114) for i, name in enumerate(NAMES)}
+REGIONS = {name: (6 + (i % 5) * 101, 6 + (i // 5) * 101, 88, 88) for i, name in enumerate(NAMES)}
 
 
 # --------------------------------------------------------------------------- painters
@@ -106,6 +111,44 @@ def serpentine(h: int, w: int, seed: int = 311) -> Painted:
     rgb = mix(hex_rgb("#2E3B2C"), hex_rgb("#5E7254"), np.clip(base * 1.2, 0, 1))
     rgb = mix(rgb, hex_rgb("#A3B08E"), veins * 0.5)
     return Painted(np.clip(rgb, 0, 1), base * 0.3)
+
+
+def shell_red(h: int, w: int, seed: int = 305) -> Painted:
+    """The coral-red outer layer of the Spondylus valve, ground into beads."""
+    tone = fbm((h, w), beta=2.2, seed=seed)
+    rgb = mix(hex_rgb("#8E2F22"), hex_rgb("#C2563A"), np.clip(tone * 1.2, 0, 1))
+    return Painted(np.clip(rgb, 0, 1), tone * 0.4)
+
+
+def serpentine_pale(h: int, w: int, seed: int = 315) -> Painted:
+    """The pale green-white serpentinite of the Schwanfeld disc maces, polished, with darker veins."""
+    base = fbm((h, w), beta=2.4, seed=seed)
+    veins = smoothstep(0.45, 0.5, np.abs(fbm((h, w), beta=1.8, seed=seed + 1) - 0.5) * -1 + 0.95)
+    rgb = mix(hex_rgb("#9DAE93"), hex_rgb("#D6DECB"), np.clip(base * 1.2, 0, 1))
+    rgb = mix(rgb, hex_rgb("#4F6449"), veins * 0.6)
+    return Painted(np.clip(rgb, 0, 1), base * 0.3)
+
+
+def tusk(h: int, w: int, seed: int = 325) -> Painted:
+    """Boar tusk: ivory with a yellowed base."""
+    tone = fbm((h, w), beta=2.0, seed=seed)
+    rows = np.linspace(0, 1, h)[:, None] * np.ones((1, w))
+    rgb = mix(hex_rgb("#C9B48A"), hex_rgb("#F1EAD8"), np.clip(rows * 0.8 + tone * 0.4, 0, 1))
+    return Painted(np.clip(rgb, 0, 1), tone * 0.3)
+
+
+def ochre_hide(h: int, w: int, seed: int = 335) -> Painted:
+    """A strip of hide rubbed with red ochre."""
+    tone = fbm((h, w), beta=2.0, seed=seed)
+    rgb = mix(hex_rgb("#5A2016"), hex_rgb("#8E3A24"), np.clip(tone * 1.3, 0, 1))
+    return Painted(np.clip(rgb, 0, 1), tone * 0.4)
+
+
+def fur(h: int, w: int, seed: int = 345) -> Painted:
+    """Short brown fur, streaked along the hair."""
+    streak = fbm((h, w), beta=1.4, seed=seed, stretch=(1.0, 8.0))
+    rgb = mix(hex_rgb("#2E2219"), hex_rgb("#7A5E44"), np.clip(streak * 1.3, 0, 1))
+    return Painted(np.clip(rgb, 0, 1), streak * 0.6)
 
 
 def cobble(h: int, w: int, seed: int = 321) -> Painted:
@@ -167,6 +210,11 @@ def paint(atlas: Atlas) -> None:
         ("oak", oak(*atlas.size_of("oak"))),
         ("amphibolite", amphibolite(*atlas.size_of("amphibolite"))),
         ("bark", bark(*atlas.size_of("bark"))),
+        ("shell_red", shell_red(*atlas.size_of("shell_red"))),
+        ("serpentine_pale", serpentine_pale(*atlas.size_of("serpentine_pale"))),
+        ("tusk", tusk(*atlas.size_of("tusk"))),
+        ("ochre_hide", ochre_hide(*atlas.size_of("ochre_hide"))),
+        ("fur", fur(*atlas.size_of("fur"))),
     ]:
         atlas.paint(name, painted, wrap_x=True, wrap_y=True)
 
@@ -269,8 +317,9 @@ def adze_standard(atlas: Atlas) -> MeshBuilder:
 
 
 def adze_heavy(atlas: Atlas) -> MeshBuilder:
-    """The heavy shoe-last adze: a long blade, U-section, high back (older men's graves)."""
-    return adze(atlas, length=0.68, thick=0.019, blade=0.32, width=0.024, height=0.026, region="amphibolite")
+    """The heavy shoe-last adze: a long blade, U-section, high back (older men's graves), dark amphibolite;
+    drawn longer and deeper than the common adze so that it can be told from it at the game's distance."""
+    return adze(atlas, length=0.74, thick=0.021, blade=0.42, width=0.03, height=0.036, region="amphibolite")
 
 
 def adze_flat(atlas: Atlas) -> MeshBuilder:
@@ -380,14 +429,42 @@ def maul(atlas: Atlas) -> MeshBuilder:
 
 
 def disc_mace(atlas: Atlas) -> MeshBuilder:
-    """Disc mace (Scheibenkeule, Schwanfeld): a flat drilled disc of green stone, the haft through its hole."""
+    """Disc mace (Scheibenkeule, Schwanfeld): a flat drilled disc of pale serpentinite, the haft through its
+    hole (so the disc lies across the haft). About 23 cm across, 4.5 cm thick at the hole and thin at the
+    rim, drawn large so that it reads at the game's distance as a disc, not a knob; a short, stout haft,
+    a dark ring of pitch round the hole and a dark lashing under the head."""
     b = MeshBuilder()
-    haft(b, atlas, [(0, 0, -0.08), (0, 0, 0.2), (0, 0, 0.5), (0, 0, 0.6)], [0.016, 0.016, 0.017, 0.015], seed=14)
-    # About 17 cm across and 3.5 cm thick, drawn large so that it reads at the game's distance as a flat
-    # disc, not a knob.
-    ring = [(0.05 * math.cos(2 * math.pi * k / 20), 0.05 * math.sin(2 * math.pi * k / 20), 0.53) for k in range(20)]
-    b.tube(ring, [(0.034, 0.017)] * 20, 8, atlas.uv("serpentine"), up=(0, 0, 1), closed=True, seed=15)
-    lashing(b, atlas, (0, 0, 0.49), "z", 0.019, 2, 0.012, thickness=0.004)
+    haft(b, atlas, [(0, 0, -0.06), (0, 0, 0.16), (0, 0, 0.38), (0, 0, 0.5)], [0.021, 0.021, 0.022, 0.02], seed=14)
+    top = 0.44
+    # The disc: a lens turned about the haft, from the hole (r 0.022) to the rim (r 0.115).
+    radii = [0.024, 0.05, 0.085, 0.108, 0.115]
+    halves = [0.023, 0.02, 0.014, 0.007, 0.0]
+    sides = 24
+    for sign in (1, -1):
+        for k in range(len(radii) - 1):
+            for i in range(sides):
+                a0, a1 = 2 * math.pi * i / sides, 2 * math.pi * (i + 1) / sides
+                r0, r1 = radii[k], radii[k + 1]
+                z0, z1 = top + sign * halves[k], top + sign * halves[k + 1]
+                p = [
+                    (r0 * math.cos(a0), r0 * math.sin(a0), z0),
+                    (r1 * math.cos(a0), r1 * math.sin(a0), z1),
+                    (r1 * math.cos(a1), r1 * math.sin(a1), z1),
+                    (r0 * math.cos(a1), r0 * math.sin(a1), z0),
+                ]
+                u0, v0, u1, v1 = atlas.uv(
+                    "serpentine_pale", 0.1 + 0.8 * i / sides, 0.1, 0.1 + 0.8 * (i + 1) / sides, 0.9
+                )
+                b.polygon(
+                    p,
+                    [(u0, v0), (u0, v1), (u1, v1), (u1, v0)],
+                    smooth=("disc", sign),
+                    outward_from=(0, 0, top - sign * 1.0),
+                )
+    for z in (top + 0.024, top - 0.024):  # the dark ring of pitch round the hole, both faces
+        ring = [(0.028 * math.cos(2 * math.pi * k / 12), 0.028 * math.sin(2 * math.pi * k / 12), z) for k in range(12)]
+        b.tube(ring, [0.007] * 12, 5, atlas.uv("leather", 0.1, 0.1, 0.3, 0.3), closed=True, seed=15)
+    lashing(b, atlas, (0, 0, top - 0.05), "z", 0.025, 3, 0.012, thickness=0.005)
     return b
 
 
@@ -533,26 +610,36 @@ def pack(atlas: Atlas) -> MeshBuilder:
         wobble=0.05,
         seed=40,
     )
-    for x in (-0.15, 0.15):  # the frame sticks, from the hips to above the shoulders
+    # The frame sticks, from the hips to well above the head, so that the load shows from the front too.
+    for x in (-0.15, 0.15):
         b.tube(
-            [(x, -0.34, 0.05), (x * 1.05, 0.0, 0.06), (x * 1.1, 0.3, 0.07)],
-            [0.013, 0.013, 0.011],
+            [(x, -0.34, 0.05), (x * 1.05, 0.0, 0.06), (x * 1.1, 0.3, 0.08), (x * 1.12, 0.62, 0.1)],
+            [0.014, 0.014, 0.013, 0.011],
             6,
             atlas.uv("wood"),
             cap=atlas.uv("wood", 0.2, 0.2, 0.8, 0.8),
             seed=41,
         )
-    b.tube(  # rolled hide on top
-        [(-0.2, 0.24, 0.1), (0.0, 0.25, 0.1), (0.2, 0.24, 0.1)],
-        [0.055, 0.06, 0.055],
-        10,
-        atlas.uv("leather"),
-        up=(0, 1, 0),
-        cap=atlas.uv("leather", 0.2, 0.2, 0.8, 0.8),
-        seed=42,
+    b.tube(  # the crossbar at the top
+        [(-0.19, 0.58, 0.1), (0.0, 0.59, 0.1), (0.19, 0.58, 0.1)],
+        [0.012, 0.012, 0.012],
+        6,
+        atlas.uv("wood"),
+        cap=atlas.uv("wood", 0.2, 0.2, 0.8, 0.8),
+        seed=44,
     )
-    lashing(b, atlas, (-0.12, 0.25, 0.1), "x", 0.062, 1, 0.0, thickness=0.006)
-    lashing(b, atlas, (0.12, 0.25, 0.1), "x", 0.062, 1, 0.0, thickness=0.006)
+    for y, r, seed in ((0.27, 0.06, 42), (0.42, 0.075, 45)):  # rolled hides tied on, one above the other
+        b.tube(
+            [(-0.21, y - 0.01, 0.11), (0.0, y, 0.11), (0.21, y - 0.01, 0.11)],
+            [r * 0.92, r, r * 0.92],
+            10,
+            atlas.uv("leather" if seed == 42 else "hide"),
+            up=(0, 1, 0),
+            cap=atlas.uv("leather", 0.2, 0.2, 0.8, 0.8),
+            seed=seed,
+        )
+        lashing(b, atlas, (-0.12, y, 0.11), "x", r + 0.003, 1, 0.0, thickness=0.006)
+        lashing(b, atlas, (0.12, y, 0.11), "x", r + 0.003, 1, 0.0, thickness=0.006)
     # A bundle of long flint blades, standing at the side of the bag.
     for k in range(5):
         x0 = 0.2 + 0.012 * k
@@ -633,6 +720,51 @@ def tools_belt(atlas: Atlas) -> MeshBuilder:
     return b
 
 
+def placed(b: MeshBuilder, rotation: np.ndarray, offset) -> MeshBuilder:
+    """Turn every face of a builder by a 3x3 rotation, then move it (to sling a tool in another frame)."""
+    off = np.asarray(offset, dtype=np.float64)
+    for face in b._faces:
+        face.points = [rotation @ p + off for p in face.points]
+        face.normal = rotation @ face.normal
+    b.prop_points = {k: rotation @ v + off for k, v in b.prop_points.items()}
+    return b
+
+
+def turn(axis: str, degrees: float) -> np.ndarray:
+    a = math.radians(degrees)
+    c, s = math.cos(a), math.sin(a)
+    return {
+        "x": np.array([[1, 0, 0], [0, c, -s], [0, s, c]]),
+        "y": np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]),
+        "z": np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]),
+    }[axis]
+
+
+def maul_back(atlas: Atlas) -> MeshBuilder:
+    """The master carpenter's great beetle, slung across the back, its oak head above the right shoulder.
+    'back' prop frame after swap_yz: X across the back, Z up it, Y away from it (metres)."""
+    b = MeshBuilder()
+    haft(b, atlas, [(0, 0, -0.05), (0, 0, 0.3), (0, 0, 0.62)], [0.019, 0.02, 0.022], seed=12, region="oak")
+    b.tube(
+        [(-0.17, 0, 0.68), (-0.08, 0, 0.68), (0.08, 0, 0.68), (0.17, 0, 0.68)],
+        [0.07, 0.078, 0.078, 0.072],
+        12,
+        atlas.uv("oak"),
+        up=(0, 0, 1),
+        cap=atlas.uv("oak", 0.2, 0.2, 0.8, 0.8),
+        wobble=0.05,
+        seed=13,
+    )
+    return placed(b, turn("y", -38), (0.14, 0.13, -0.36))
+
+
+def quiver_adze(atlas: Atlas) -> MeshBuilder:
+    """The raid leader's quiver with his adze slung across it, head above the left shoulder."""
+    b = quiver_back(atlas)
+    b.extend(placed(adze(atlas), turn("y", 32) @ turn("z", 90), (-0.12, 0.15, -0.3)))
+    return b
+
+
 # --------------------------------------------------------------------------- ornaments fitted to the bodies
 
 
@@ -691,58 +823,81 @@ def to_prop_frame(model: pf.Model, point: str, pts: np.ndarray) -> np.ndarray:
     return local[:, [0, 2, 1]] / UNITS_PER_METRE
 
 
-def beads(b: MeshBuilder, atlas: Atlas, path: np.ndarray, size: float, seed: int) -> None:
-    """A closed string of round beads along a loop (bead every other ring of the tube)."""
-    radii = [size if k % 2 == 0 else size * 0.55 for k in range(len(path))]
-    b.tube(list(path), radii, 6, atlas.uv("shell"), closed=True, wobble=0.1, seed=seed)
+def beads(b: MeshBuilder, atlas: Atlas, path: np.ndarray, size: float, seed: int, every: int = 3) -> None:
+    """A closed string of small barrel beads on a thin cord, white Spondylus with a red bead every `every`."""
+    n = len(path)
+    b.tube(list(path), [size * 0.3] * n, 4, atlas.uv("cord"), closed=True, seed=seed)
+    for k in range(0, n, 2):
+        along = path[(k + 1) % n] - path[k - 1]
+        region = "shell_red" if (k // 2) % every == 0 else "shell"
+        lump(b, atlas, region, path[k], (size * 1.8, size * 2, size * 2), seed=seed + k, axis=along, sides=5)
 
 
-def necklace(mesh: str, front_drop: float) -> Callable[[Atlas], MeshBuilder]:
+def pendant(b: MeshBuilder, atlas: Atlas, at: np.ndarray, width: float, height: float, seed: int) -> None:
+    """A flat oval of Spondylus hanging below a point (frame: Y out of the chest), its rim the shell's red."""
+    drops = (0.0, 0.25, 0.6, 0.9, 1.0)
+    widths = (0.35, 0.85, 1.0, 0.8, 0.3)
+    path = [at + np.array((0, -0.006 - 0.004 * t, -0.006 - height * t)) for t in drops]
+    b.tube(
+        path,
+        [(width / 2 * w, 0.0035 + 0.004 * w) for w in widths],
+        10,
+        atlas.uv("shell"),
+        up=(0, 1, 0),
+        cap=atlas.uv("shell", 0.3, 0.3, 0.7, 0.7),
+        seed=seed,
+    )
+    rim = [
+        at
+        + np.array((0, -0.01, -0.006 - height * 0.6))
+        + np.array((width / 2 * math.cos(a), 0, height * 0.55 * math.sin(a)))
+        for a in np.linspace(0, 2 * math.pi, 14, endpoint=False)
+    ]
+    b.tube(rim, [0.0035] * 14, 5, atlas.uv("shell_red"), closed=True, seed=seed + 1)
+
+
+def necklace(
+    mesh: str, front_drop: float, pendant_size: tuple[float, float] = (0.035, 0.045)
+) -> Callable[[Atlas], MeshBuilder]:
+    """Beads hanging low on the chest in a U (not a collar round the neck), one Spondylus pendant."""
+
     def build(atlas: Atlas) -> MeshBuilder:
         model = body(mesh)
         neck = model.bone_translations[16]  # the head bone, top of the neck
-        centre = np.array([0.0, neck[1] - 0.16, 0.03])
+        centre = np.array([0.0, neck[1] - 0.14, 0.03])
 
         def height(a: float) -> float:
-            return -front_drop * ((1 + math.cos(a)) / 2) ** 1.6
+            return -front_drop * ((1 + math.cos(a)) / 2) ** 1.4
 
-        loop = surface_ring(model, centre, (0, 1, 0), height, 36, 0.05, 0.6)
+        loop = surface_ring(model, centre, (0, 1, 0), height, 48, 0.035, 0.6)
         path = to_prop_frame(model, "bevor", loop)
         b = MeshBuilder()
-        beads(b, atlas, path, 0.013, seed=80)
-        # The pendant: a flat oval of shell hanging at the front.
-        low = path[0]
-        b.tube(
-            [low + np.array(d) for d in ((0, -0.004, -0.008), (0, -0.006, -0.032), (0, -0.006, -0.05))],
-            [(0.012, 0.004), (0.02, 0.005), (0.01, 0.004)],
-            8,
-            atlas.uv("shell"),
-            up=(0, 1, 0),
-            cap=atlas.uv("shell", 0.3, 0.3, 0.7, 0.7),
-            seed=81,
-        )
+        beads(b, atlas, path, 0.0075, seed=80)
+        pendant(b, atlas, path[0], *pendant_size, seed=81)
         return b
 
     return build
 
 
-def armring(atlas: Atlas) -> MeshBuilder:
-    """A Spondylus arm ring on the left upper arm: a thick ring of cut shell, fitted to the arm."""
-    model = body("m_tunic_short")
-    shoulder, elbow = model.bone_translations[5], model.bone_translations[6]
-    axis = elbow - shoulder
-    centre = shoulder + axis * 0.55
-    loop = surface_ring(model, centre, axis, lambda _a: 0.0, 18, 0.015, 0.25)
-    b = MeshBuilder()
-    b.tube(
-        list(to_prop_frame(model, "armpad_L", loop)),
-        [(0.012, 0.016)] * 18,
-        8,
-        atlas.uv("shell"),
-        closed=True,
-        seed=82,
-    )
-    return b
+def armring(side: str) -> Callable[[Atlas], MeshBuilder]:
+    """A broad Spondylus arm ring on an upper arm (Vedrovice), a band of cut shell fitted to the arm,
+    drawn broad (5 cm) so that it shows from above."""
+    arm, forearm = (5, 6) if side == "L" else (20, 21)
+
+    def build(atlas: Atlas) -> MeshBuilder:
+        model = body("m_tunic_short")
+        shoulder, elbow = model.bone_translations[arm], model.bone_translations[forearm]
+        axis = elbow - shoulder
+        centre = shoulder + axis * 0.5
+        loop = surface_ring(model, centre, axis, lambda _a: 0.0, 18, 0.02, 0.25)
+        frame = to_prop_frame(model, f"armpad_{side}", np.vstack([loop, [centre, centre + axis]]))
+        along = frame[-1] - frame[-2]
+        b = MeshBuilder()
+        # Sections: e1 = across the ring (radial), e2 = along the arm: a thin, broad band.
+        b.tube(list(frame[:-2]), [(0.008, 0.025)] * 18, 8, atlas.uv("shell"), up=tuple(along), closed=True, seed=82)
+        return b
+
+    return build
 
 
 def buckle(atlas: Atlas) -> MeshBuilder:
@@ -763,6 +918,64 @@ def buckle(atlas: Atlas) -> MeshBuilder:
         cap=atlas.uv("shell", 0.3, 0.3, 0.7, 0.7),
         seed=83,
     )
+    return b
+
+
+class _Surface:
+    """Positions and faces, enough for `section` and `surface_ring`."""
+
+    def __init__(self, positions: np.ndarray, faces: np.ndarray) -> None:
+        self.positions, self.faces = positions, faces
+
+
+def headband(atlas: Atlas) -> MeshBuilder:
+    """The raid leader's headband (hypothesis): a strip of ochre-red hide round the brow, two boar tusks
+    at the temples and two feathers standing at the back. At the `helmet` point, fitted to his head."""
+    model = body("m_tunic_short")
+    head = pf.read_pmd(pf.vanilla("art/meshes/props/new/head_beard_longhair.dae"))
+    m = model.prop_matrix("head")
+    pts = (m[:3, :3] @ head.positions.T).T + m[:3, 3]
+    surface = _Surface(pts, head.faces)
+    top, chin = pts[:, 1].max(), pts[:, 1].min()
+    centre = np.array([pts[:, 0].mean(), top - (top - chin) * 0.3, pts[:, 2].mean()])
+    loop = surface_ring(surface, centre, (0, 1, 0), lambda a: 0.02 * math.cos(a), 24, 0.012, 0.6)
+    path = to_prop_frame(model, "helmet", loop)
+    b = MeshBuilder()
+    b.tube(list(path), [(0.012, 0.004)] * 24, 6, atlas.uv("ochre_hide"), closed=True, seed=90)
+    n = len(path)
+    centre_p = path.mean(axis=0)
+    up = to_prop_frame(model, "helmet", np.array([(*centre, 0, 1, 0), centre]))
+    up = (up[0] - up[1]) / np.linalg.norm(up[0] - up[1])
+    for k in (n // 6, n - n // 6):  # tusks hanging at the temples, their points curving forward
+        base = path[k]
+        out = (base - centre_p) / np.linalg.norm(base - centre_p)
+        front = path[0] - centre_p
+        front = front / np.linalg.norm(front)
+        tusk_path = [
+            base + out * 0.006,
+            base + out * 0.014 - up * 0.025,
+            base + out * 0.016 - up * 0.05 + front * 0.012,
+            base + out * 0.012 - up * 0.065 + front * 0.03,
+        ]
+        b.tube(
+            tusk_path,
+            [0.007, 0.0065, 0.0045, 0.0012],
+            6,
+            atlas.uv("tusk"),
+            cap=atlas.uv("tusk", 0.3, 0.3, 0.7, 0.7),
+            seed=91 + k,
+        )
+    for k, lean in ((n // 2 - 1, -0.3), (n // 2 + 1, 0.3)):  # feathers at the back
+        base = path[k]
+        out = (base - centre_p) / np.linalg.norm(base - centre_p)
+        side = np.cross(up, out)
+        tip = base + up * 0.05 + out * 0.17 + side * lean * 0.1  # lying back, not standing like horns
+        mid = (base + tip) / 2
+        for sign in (-1, 1):
+            off = side * 0.018 * sign
+            b.quad(base, tip, tip + off * 0.3, mid + off, uv=atlas.uv("feather", 0.2, 0, 0.8, 1))
+            b.quad(base, mid + off, tip + off * 0.3, tip, uv=atlas.uv("feather", 0.2, 0, 0.8, 1))
+        b.tube([base, tip], [0.003, 0.0015], 4, atlas.uv("antler"), seed=95 + k)
     return b
 
 
@@ -791,9 +1004,14 @@ MODEL = PropSet(
         "shuttle_flint": shuttle_flint,
         "shuttle_stone": shuttle_stone,
         "tools_belt": tools_belt,
-        "necklace_m": necklace("m_tunic_short", 0.2),
-        "necklace_f": necklace("f_dress", 0.24),
-        "armring": armring,
+        "maul_back": maul_back,
+        "quiver_adze": quiver_adze,
+        "necklace_m": necklace("m_tunic_short", 0.36),
+        "necklace_f": necklace("f_dress", 0.36),
+        "pectoral": necklace("m_tunic_short", 0.42, (0.11, 0.1)),
+        "armring": armring("L"),
+        "armring_R": armring("R"),
+        "headband": headband,
         "buckle": buckle,
     },
     scale=UNITS_PER_METRE,

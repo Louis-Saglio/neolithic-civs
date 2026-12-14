@@ -9,6 +9,7 @@
         <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
         <prop attachpoint="fauld" actor="props/units/neolithic/buckle.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/adze_heavy.xml"/>
+        <prop attachpoint="root" actor="units/neolithic/lbk/capes/adze_e.xml"/>
       </props>
       <textures>
         <texture file="default_norm.png" name="normTex"/>
@@ -17,19 +18,19 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="lbk_tunic_01">
+    <variant frequency="1" name="lbk_tunic_ochre_01">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_01.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_tunic_ochre_01.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="lbk_tunic_02">
+    <variant frequency="1" name="lbk_tunic_ochre_02">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_02.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_tunic_ochre_02.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="lbk_tunic_03">
+    <variant frequency="1" name="lbk_tunic_ochre_03">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_03.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_tunic_ochre_03.png" name="baseTex"/>
       </textures>
     </variant>
   </group>

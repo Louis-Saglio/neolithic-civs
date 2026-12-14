@@ -8,7 +8,9 @@
         <prop attachpoint="head" actor="props/units/heads/neolithic/bearded_male.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
         <prop attachpoint="sheath_L" actor="props/units/neolithic/tools_belt.xml"/>
+        <prop attachpoint="back" actor="props/units/neolithic/maul_back.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/adze.xml"/>
+        <prop attachpoint="root" actor="units/neolithic/lbk/capes/hero_carpenter.xml"/>
       </props>
       <textures>
         <texture file="default_norm.png" name="normTex"/>
@@ -17,19 +19,19 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="lbk_tunic_01">
+    <variant frequency="1" name="lbk_leather_01">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_01.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_leather_01.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="lbk_tunic_02">
+    <variant frequency="1" name="lbk_leather_02">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_02.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_leather_02.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="lbk_tunic_03">
+    <variant frequency="1" name="lbk_leather_03">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_03.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_leather_03.png" name="baseTex"/>
       </textures>
     </variant>
   </group>

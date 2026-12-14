@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="collecting_treasure">
+  <animations>
+    <animation file="biped/gatherer/gather_fruit_m.dae" name="collecting_treasure" speed="100"/>
+  </animations>
+</variant>

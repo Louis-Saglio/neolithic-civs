@@ -8,6 +8,7 @@
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/elder_female.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/staff.xml"/>
+        <prop attachpoint="root" actor="units/neolithic/lbk/capes/elder_female.xml"/>
       </props>
       <textures>
         <texture file="default_norm.png" name="normTex"/>

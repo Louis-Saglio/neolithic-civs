@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="attack_ranged">
+  <animations>
+    <animation file="biped/infantry/archer/attack_ranged.dae" name="attack_ranged" speed="200" event="0.45" load="0.72" id="Attack1"/>
+    <animation file="biped/infantry/archer/attack_ranged.dae" name="attack_ranged" speed="200" event="0.45" load="0.72" id="Attack2"/>
+  </animations>
+</variant>

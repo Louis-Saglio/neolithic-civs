@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import actor_lib
+import bpy
+from mathutils import Vector
 
 
 REPO = Path(__file__).resolve().parent.parent.parent
@@ -35,21 +37,36 @@ EXTRA = (
 )
 VEHICLE_VIEW = {"azimuth": -125, "elevation": 24, "lens": 70, "margin": 0.03}
 
-UNIT_VIEW = {"azimuth": -25, "elevation": 6, "lens": 90, "crop_bottom": 0.3, "margin": 0.04}
+UNIT_VIEW = {"azimuth": -25, "elevation": 6, "lens": 90, "margin": 0.04}
 ANIMAL_VIEW = {"azimuth": -60, "elevation": 14, "lens": 80, "margin": 0.05}
 STRUCTURE_VIEW = {"azimuth": -38, "elevation": 30, "lens": 50, "margin": 0.04}
 
 ANIMALS = ("cow", "goat", "pig", "sheep", "herd_dog")
-HERO_VIEW = {**UNIT_VIEW, "crop_bottom": 0.42}
 # Light linen clothes burn out under the technology icons' key light.
 LIGHTS = {"units": {"key": 0.7, "fill": 0.8}}
 
-# The moment each soldier is shown in: (template name pattern, animation, fraction of the animation).
-# Melee soldiers raise their weapon; bowmen stand idle with the bow, everyone else is idle.
-POSES = [
-    (r"bow|raid_leader", "idle", 0.0),
-    (r"adze|mace|carpenter|armring", "attack_melee", 0.2),
-]
+# People are shown as busts, as 0 A.D.'s portraits are: the head and shoulders fill the frame, with
+# what tells the unit apart beside them (the weapon's head, the mantle, the pack). Each unit has its
+# own moment and angle, so that no two portraits are the same picture:
+# template stem -> (animation, fraction of it, camera azimuth, elevation, depth of the bust below the
+# top of the head in mesh units (a person is 3.85), horizontal reach kept round the head).
+BUSTS = {
+    "support_female_citizen": ("idle", 0.0, -22, 8, 1.5, 0.9),
+    "infantry_adze_b": ("attack_melee", 0.22, -28, 6, 1.55, 1.2),
+    "infantry_adze_a": ("idle", 0.0, 28, 8, 1.5, 1.0),
+    "infantry_adze_e": ("attack_melee", 0.12, -40, 10, 1.6, 1.3),
+    "infantry_bow_b": ("attack_ranged", 0.5, -38, 6, 1.5, 1.3),
+    "infantry_bow_a": ("attack_ranged", 0.35, -32, 8, 1.5, 1.3),
+    "infantry_bow_e": ("idle", 0.0, 22, 8, 1.6, 1.0),
+    "champion_infantry_adze": ("attack_melee", 0.2, -20, 12, 1.6, 1.3),
+    "champion_infantry_mace": ("attack_melee", 0.3, 30, 8, 1.6, 1.3),
+    "champion_infantry_bow": ("attack_ranged", 0.6, -18, 6, 1.55, 1.3),
+    "hero_carpenter": ("idle", 0.0, 62, 14, 1.55, 1.2),
+    "hero_armring": ("idle", 0.0, -12, 6, 1.6, 1.1),
+    "hero_raid_leader": ("idle", 0.0, 34, 10, 1.5, 1.2),
+    "support_healer": ("idle", 0.0, -30, 8, 1.6, 1.2),
+    "support_trader": ("walk", 0.3, 55, 10, 1.7, 1.2),
+}
 # Variants of vanilla animals that look like Neolithic stock (no black-and-white dairy breeds).
 ANIMAL_LOOKS = ("beige", "cattle_horned")
 
@@ -103,13 +120,15 @@ def portraits(assets):
             if parent and parent.startswith(f"{kind}/lbk/") and template_actor(assets, parent) == actor:
                 continue
             stem = re.sub(r"_b$", "", f.stem)
+            pose = ("idle", 0.0)
             if kind == "structures":
                 view = STRUCTURE_VIEW
             elif f.stem in ANIMALS or f.stem.startswith("ship"):
                 view = ANIMAL_VIEW
             else:
-                view = HERO_VIEW if f.stem.startswith("hero") else UNIT_VIEW
-            pose = next(((a, t) for p, a, t in POSES if kind == "units" and re.search(p, f.stem)), ("idle", 0.0))
+                anim, frame, azimuth, elevation, depth, reach = BUSTS.get(f.stem, ("idle", 0.0, -25, 8, 1.6, 1.1))
+                view = {**UNIT_VIEW, "azimuth": azimuth, "elevation": elevation}
+                pose = (anim, frame, depth, reach)
             out.append((f"{kind}/lbk/{stem}.png", actor, view, kind, pose))
     for name in EXTRA:
         actor = template_actor(assets, name)
@@ -119,16 +138,42 @@ def portraits(assets):
 
 
 def build(assets, actor, kind, pose=("idle", 0.0)):
-    objects = _load(assets, actor, kind, pose)
+    objects = _load(assets, actor, kind, pose[:2])
     for obj in objects:
         if obj.get("decal"):
             obj["nofit"] = True
+    if len(pose) > 2:
+        bust(objects, *pose[2:])
     return objects
+
+
+def bust(objects, depth, reach):
+    """Frame a person's head and shoulders: the camera fits a vertex-only helper (it renders nothing)
+    spanning every surface point from `depth` below the top of the head to just above it, within
+    `reach` of the head sideways; the meshes themselves are left out of the fit."""
+    head = objects[1] if len(objects) > 1 else objects[0]  # the body, then its first prop, the head
+    head_points = [head.matrix_world @ v.co for v in head.data.vertices]
+    top = max(p.z for p in head_points)
+    centre = sum(head_points, Vector()) / len(head_points)
+    lo, hi = top - depth, top + 0.12
+    points = []
+    for obj in objects:
+        obj["nofit"] = True
+        for v in obj.data.vertices:
+            p = obj.matrix_world @ v.co
+            if lo <= p.z <= hi and (p.xy - centre.xy).length <= reach:
+                points.append(p)
+    xs, ys, zs = [p.x for p in points], [p.y for p in points], [p.z for p in points]
+    corners = [(x, y, z) for x in (min(xs), max(xs)) for y in (min(ys), max(ys)) for z in (min(zs), max(zs))]
+    data = bpy.data.meshes.new("bust_fit")
+    data.from_pydata(corners, [], [])
+    helper = bpy.data.objects.new("bust_fit", data)
+    bpy.context.scene.collection.objects.link(helper)
 
 
 def _load(assets, actor, kind, pose):
     if kind == "units":
         return actor_lib.load_actor(
-            assets, actor, prefer=("idle", "alive", "base", *ANIMAL_LOOKS), animation=pose[0], frame=pose[1]
+            assets, actor, prefer=("idle", "alive", "base", "necklace", *ANIMAL_LOOKS), animation=pose[0], frame=pose[1]
         )
     return actor_lib.load_actor(assets, actor, prefer=("alive", "base", "idle"), animation="idle", frame=0.0)

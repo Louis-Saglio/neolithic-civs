@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="carry_wood">
+  <animations>
+    <animation file="biped/gatherer/idle_carry_wood_f.dae" name="Idle" speed="25"/>
+    <animation file="biped/gatherer/carry_wood_f.dae" name="Walk" speed="25"/>
+    <animation file="biped/gatherer/carry_wood_f.dae" name="Run" speed="25"/>
+  </animations>
+</variant>
