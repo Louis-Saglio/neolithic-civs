@@ -3,8 +3,8 @@
     blender -b --factory-startup --python tools/blender/render_preview.py -- \
         --script tools/blender/lbk_longhouses.py --mesh longhouse_stage3 --out shot.png [--view corner]
 
-The mesh is built as the script builds it (before the half turn the export adds), textured with the shared
-atlas already written in mod/art, lit by a sun, and shown next to grey figures 3.8 m tall (the height of a
+The mesh is built as the script builds it (before the half turn the export adds), textured with the
+structure's atlas already written in mod/art, lit by a sun, and shown next to grey figures 3.8 m tall (the height of a
 unit) for scale. The game's own look is checked with tools/art-preview/preview.py.
 """
 
@@ -19,7 +19,6 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import bpy
-from neolithic_art import lbk_atlas
 from neolithic_art.structures import TEXTURE_DIR
 
 
@@ -70,10 +69,10 @@ def main() -> None:
     sys.argv = [sys.argv[0]]  # the script must not parse our arguments
     spec.loader.exec_module(module)
     structure = module.STRUCTURE
-    atlas = lbk_atlas.new_atlas()
+    atlas = structure.atlas.new_atlas()
     builder = structure.meshes[args.mesh](atlas)
     obj = builder.to_blender(args.mesh)
-    obj.data.materials.append(material("atlas", REPO / "mod/art" / TEXTURE_DIR / f"{lbk_atlas.NAME}.png"))
+    obj.data.materials.append(material("atlas", REPO / "mod/art" / TEXTURE_DIR / f"{structure.atlas.NAME}.png"))
     xs = [v.co.x for v in obj.data.vertices]
     ys = [v.co.y for v in obj.data.vertices]
     zs = [v.co.z for v in obj.data.vertices]

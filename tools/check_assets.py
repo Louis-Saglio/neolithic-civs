@@ -87,6 +87,8 @@ def merge(base: ET.Element, layer: ET.Element) -> None:
             continue
         if child.text and child.text.strip():
             existing.text = child.text
+        # Attributes of a layer override the parent's (an Obstruction's Static width and depth).
+        existing.attrib.update({k: v for k, v in child.attrib.items() if k not in ("replace", "filtered", "merge")})
         merge(existing, child)
 
 

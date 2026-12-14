@@ -5,9 +5,10 @@ A building script (tools/blender/lbk_<name>.py) declares a `Structure` and calls
     blender -b --factory-startup --python tools/blender/lbk_pits.py -- --out mod/art
 
 A `Structure` lists every mesh the building needs (the finished building, its
-foundation, its ruin) as builders using the shared atlas (`lbk_atlas`), the
-ground decals painted for it, and the actors that put them together. `main`
-paints the shared atlas (unless `--skip-atlas`), builds each mesh, turns it by
+foundation, its ruin) as builders using one atlas (by default the Linear Pottery
+`lbk_atlas`; another civilisation names its own, `yamn_atlas`), the ground decals
+painted for it, and the actors that put them together. `main` paints the atlas
+(the shared Linear Pottery one unless `--skip-atlas`), builds each mesh, turns it by
 half a turn (the engine draws models at rotation + pi, docs/DEVELOPER_GUIDE.md,
 section Art), writes the COLLADA files, the decal textures and the actor XML.
 Everything written is generated: edit the script, not the output.
@@ -21,6 +22,7 @@ import sys
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import ModuleType
 
 import numpy as np
 
@@ -65,7 +67,7 @@ class Ground:
 
 @dataclass
 class Actor:
-    """One actor XML under art/actors/structures/neolithic/.
+    """One actor XML under art/actors/structures/neolithic/ (`name` may hold a folder: `yamn/mat_tent`).
 
     kind: "building" (alive/death groups, garrison flag), "foundation" (Idle/scaffold groups with dust),
     "rubble" (smoke and embers of the burnt ruin), "plain" (a mesh and its props, nothing else)."""
@@ -89,6 +91,8 @@ class Structure:
     actors: list[Actor]
     grounds: list[Ground] = field(default_factory=list)
     ambient_occlusion: bool = False  # bake an occlusion texture for each finished building (ao.py)
+    # The atlas module (NAME, new_atlas(), paint(atlas)): the Linear Pottery one unless a civilisation has its own.
+    atlas: ModuleType = lbk_atlas
 
 
 def parse_args() -> argparse.Namespace:
@@ -105,10 +109,10 @@ def _props_xml(props: list[tuple[str, str]], indent: str) -> str:
     return "".join(f'{indent}<prop actor="{a}" attachpoint="{p}"/>\n' for a, p in props)
 
 
-def actor_xml(actor: Actor) -> str:
+def actor_xml(actor: Actor, atlas_name: str = lbk_atlas.NAME) -> str:
     textures = (
-        f'        <texture file="structural/neolithic/{lbk_atlas.NAME}.png" name="baseTex"/>\n'
-        f'        <texture file="structural/neolithic/{lbk_atlas.NAME}_norm.png" name="normTex"/>\n'
+        f'        <texture file="structural/neolithic/{atlas_name}.png" name="baseTex"/>\n'
+        f'        <texture file="structural/neolithic/{atlas_name}_norm.png" name="normTex"/>\n'
         '        <texture file="null_black.dds" name="specTex"/>\n'
     )
     if actor.ao:
@@ -227,10 +231,13 @@ def main(structure: Structure) -> None:
 
     args = parse_args()
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    atlas = lbk_atlas.new_atlas()
-    if not args.skip_atlas:
-        lbk_atlas.paint(atlas)
-        written = atlas.save(args.out / TEXTURE_DIR, lbk_atlas.NAME, normal_strength=1.6)
+    kit = structure.atlas
+    atlas = kit.new_atlas()
+    # `--skip-atlas` spares repainting the atlas every Linear Pottery script shares; an atlas of its own is painted
+    # by each script that uses it (painting is seeded: the files come out the same).
+    if not args.skip_atlas or kit is not lbk_atlas:
+        kit.paint(atlas)
+        written = atlas.save(args.out / TEXTURE_DIR, kit.NAME, normal_strength=1.6)
         print(f"[art] atlas: {', '.join(str(p) for p in written)}")
     only = set(args.only.split(",")) if args.only else None
     rubble = {a.mesh: a for a in structure.actors if a.kind == "rubble" and a.ground is None}
@@ -276,7 +283,7 @@ def main(structure: Structure) -> None:
     for actor in structure.actors:
         path = args.out / ACTOR_DIR / f"{actor.name}.xml"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(actor_xml(actor))
+        path.write_text(actor_xml(actor, kit.NAME))
         print(f"[art] actor {path.relative_to(args.out)}")
     if args.blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(args.blend))
