@@ -31,7 +31,7 @@ dossier's hypothesis, docs/research/linear-pottery.md section 4.2):
 | lbk_vest_NN | gaul/pants_basic_01 | m_pants | bare arms, a sleeveless hide vest, a dyed hip wrap |
 | lbk_vest_ochre_NN | the same | m_pants | the vest, ochre stripes on the arms |
 | lbk_raider_NN | the same | m_pants | bare torso painted with ochre stripes, a dyed hip wrap |
-| lbk_dress_NN | germ/dress_female_01_01 | f_dress | linen dress, hide belt and pouch |
+| lbk_dress_NN | germ/dress_female_01_01 | f_dress | linen dress, hide apron, belt and pouch |
 
 Every man wears hide leggings, bast or hide bindings, a plain twisted hide belt
 (vanilla's studded buckle read as metal) and a player-coloured hem, sash or hip wrap.
@@ -184,6 +184,7 @@ def save(rgba: np.ndarray, directory: Path, name: str) -> None:
 LINEN = [(0.70, 0.64, 0.52), (0.64, 0.59, 0.48), (0.58, 0.55, 0.47)]
 # Tanned leather for leggings, shoes, straps and leather tunics.
 LEATHER = [(0.44, 0.31, 0.20), (0.36, 0.27, 0.19), (0.50, 0.38, 0.26)]
+APRON = [(0.36, 0.25, 0.16), (0.3, 0.22, 0.15), (0.4, 0.29, 0.19)]  # the women's hide aprons
 TUNIC_LEATHER = [(0.42, 0.29, 0.18), (0.34, 0.24, 0.16), (0.46, 0.34, 0.22)]
 
 
@@ -238,6 +239,12 @@ def chevrons(rgb: np.ndarray, rows: tuple[int, int], colour=OCHRE, period: int =
         paint = np.clip(width - np.abs(yy - zig), 0, 1)
         out = out * (1 - 0.8 * paint[..., None]) + np.array(colour) * 0.8 * paint[..., None]
     return out
+
+
+def dress_map() -> texture_maps.TexelMap:
+    """Where the dress layout's texels lie on the woman's body (f_dress)."""
+    model = pf.read_pmd(pf.vanilla("art/meshes/skeletal/new/f_dress.dae"))
+    return texture_maps.position_map(model, (256, 256))
 
 
 def body_map() -> texture_maps.TexelMap:
@@ -367,6 +374,16 @@ def dress(n: int) -> None:
     rgb = tinted(rgb, strip, LINEN[n - 1], contrast=0.35, smooth=2)  # the top strip holds sleeves and the lower skirt
     folds = noise(body.shape, 100 + n, cells=(3, 6), stretch=(1, 4))
     rgb[cloth] *= (0.9 + 0.2 * folds[cloth])[:, None]
+    # Painted on the body (f_dress: front at -Z, 3.86 high): the vanilla's hard shadow under the breasts is
+    # softened, and a darker apron of hide is tied over the front of the skirt, so that the palest figure of
+    # the set gets a second value.
+    texels = dress_map()
+    y, z, x = texels.position[..., 1], texels.position[..., 2], texels.position[..., 0]
+    chest = texels.covered & (y > 2.35) & (y < 2.95) & (z < 0.0) & cloth
+    rgb[chest] = 0.45 * rgb[chest] + 0.55 * np.array(LINEN[n - 1]) * (0.85 + 0.15 * folds[chest])[:, None]
+    apron = texels.covered & (y > 1.05) & (y < 2.3) & (z < -0.02) & (np.abs(x) < 0.5) & cloth
+    hide = hide_grain(np.zeros_like(rgb), np.ones(apron.shape, bool), APRON[n - 1], seed=110 + n, depth=0.22)
+    rgb[apron] = hide[apron] * (0.85 + 0.25 * folds[apron])[:, None]
     rgba = np.concatenate([rgb, img[..., 3:]], axis=-1)
     rgba[..., 3] = 1.0
     hem_band(rgba, DRESS_HEM)
