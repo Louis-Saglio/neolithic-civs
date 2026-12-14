@@ -439,7 +439,7 @@ Exchange place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure
 | Ditch and palisade | 39, 26, 14 × 12 m | weathered split oak stakes 6.4 m high, touching, bound by withies; behind them a bank of the ditch's spoil 2.5 m high, where the turret points stand (template Z −1.4 and −2.5: negative Z is the bank's side); the V-ditch on the outer side (decal) and a low spoil heap on its lip; the ditch stops 1.6 m short of each end, so that joints are causeways |
 | Corner post | 12 × 12 m | a closed ring of stakes as tall as the wall round an earth platform, a post of 10.5 m with a hide in the owner's colour |
 | Screened gate | 39 × 12 m | the palisade turned outwards on both sides of a 12 m passage into wings 7 m long (crab-claw, with their own obstructions `WingLeft`/`WingRight`), the gate posts at their tips; two wattle hurdles, a skinned prop at the `leaves` point (section Art, Gate leaves) |
-| Emmer field | 28 × 28 m | rows of emmer to a person's chest, tufts of peas and lentils, a strip of blue-flowered flax: alpha-tested cards swaying in the wind, with their own texture and actor (`field_crop`, `neolithic_art/lbk_crop.py`), every card vertex with the normal straight up (both faces take the same light at any rotation) and the lower half of the emmer strip solid (no see-through at a distance); a low fence |
+| Emmer field | 28 × 28 m | one of five looks drawn at random for each field (the actor's first group, by the entity's actor seed; the placement preview shows the one the field gets): emmer with strips of peas, lentils and blue-flowered flax and a low fence; einkorn in rows across with a strip of peas and a fallow corner of weeds; peas and lentils on dark manured soil among stumps, with an emmer strip and brushwood; flax beside einkorn behind a wattle fence; emmer half reaped, the stubble set with stooks. Crops are alpha-tested cards swaying in the wind, with their own texture and actors (`field_crop*`, `neolithic_art/lbk_crop.py`), every card vertex with the normal straight up (both faces take the same light at any rotation) and the lower half of the cereal strips solid (no see-through at a distance); each look has its own decal (soil tone, furrows along or across) |
 | River landing | 22 × 22 m | a log jetty of 6 × 14 m on posts towards the water (the front: the engine checks that a dock's front is in water), a dugout moored to it, a pole with a painted hide, a dugout being hollowed by fire on the bank, a fish rack, a net drying, paddles |
 
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
@@ -594,6 +594,7 @@ tools/art-preview/preview.py --scene classes     # two of every class of each ci
 tools/art-preview/preview.py --scene battle_tryp_yamn   # two armies closing in (also battle_lbk_yamn)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
 tools/art-preview/preview.py --scene longhouse_upgrade   # two Longhouses upgrading: before, each step of the site, after
+tools/art-preview/preview.py --scene fields      # twelve fields side by side and 0 A.D.'s (also fields_steppe)
 tools/art-preview/preview.py --row "structures/lbk/storage_pits|" --show-gui --select 0   # selection panel
 tools/art-preview/preview.py --scene-file village.json   # a scene written by a script (below)
 ```

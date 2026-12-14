@@ -3,8 +3,12 @@
     blender -b --factory-startup --python tools/blender/lbk_field_landing.py -- --out mod/art
 
 Archaeology (docs/research/linear-pottery.md, 5.1): small, permanent garden plots worked by hoe and
-digging stick (no plough), emmer and einkorn with peas, lentils and flax. The low fence and the heap
-of cleared stones are hypotheses. The River landing is the design's hypothesis (docs/civs/
+digging stick (no plough), emmer and einkorn with peas, lentils and flax, some manured; fields beside
+fallow and woodland (3.1). Each field draws one of five looks (`LOOKS`): emmer with strips of pulses and
+flax; einkorn with peas and a fallow corner; peas and lentils on dark manured soil among the stumps of
+the cleared wood, an emmer strip; a flax plot beside einkorn behind a wattle fence; emmer half reaped,
+the stubble set with stooks. The fences, the stones, the stumps and the brushwood are hypotheses.
+The River landing is the design's hypothesis (docs/civs/
 linear-pottery.md, section 14): a log jetty on posts and a dugout hollowed by fire and adze on the bank.
 
 The field's crops stand to a person's chest (emmer about 1.1 m, scaled like the people): they are
@@ -15,6 +19,8 @@ and lentils in low tufts, flax in a strip with its blue flowers; the decal is th
 import math
 import os
 import sys
+from collections.abc import Callable
+from dataclasses import dataclass
 
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +29,7 @@ import numpy as np
 from neolithic_art import lbk_ground as ground
 from neolithic_art.camps import Place
 from neolithic_art.geometry import MeshBuilder
+from neolithic_art.lbk_crop import Plot
 from neolithic_art.lbk_parts import (
     basket,
     block,
@@ -39,7 +46,7 @@ from neolithic_art.lbk_parts import (
     wattle_fence,
     woodstack,
 )
-from neolithic_art.structures import Actor, Ground, Structure, main
+from neolithic_art.structures import Actor, Alternative, Ground, Structure, main
 from neolithic_art.texture import hex_rgb, mix, smoothstep
 
 
@@ -86,6 +93,203 @@ def paint_field_ground(h, w):
     path = ((np.abs(c.x) < 1.0) | ((c.x > 0) & (np.abs(c.y - 4.7) < 0.6))) & (np.abs(c.y) < HALF)
     c.rgb = mix(c.rgb, hex_rgb("#7A6448"), path[..., None] * 0.8)
     return c.done()
+
+
+# ------------------------------------------------------------------ the other looks of the field
+
+PATH = "#7A6448"
+UNDER = {  # the soil under each crop
+    "emmer": "#6E5E3A",
+    "einkorn": "#7A6A42",
+    "stubble": "#8C7A52",
+    "pulses": "#4C5A2C",
+    "flax": "#4E5A3E",
+    "weeds": "#55602E",
+}
+STUMPS = ((4.0, -6.0, 0.62), (8.6, 3.6, 0.5), (1.4, 7.8, 0.56))
+STOOKS = ((-8.4, -8.2), (-2.2, -9.6), (4.2, -7.6), (9.4, -9.8), (-5.6, -3.6), (0.8, -4.4), (6.6, -3.2))
+
+
+@dataclass
+class Look:
+    """A look of the field: its crops (lbk_crop.Plot), its soil and paths, what lies about (`dress`)."""
+
+    name: str
+    plots: list[Plot]
+    soil: str
+    paths: list[tuple[float, float, float, float]]
+    dress: Callable
+    comment: str
+    seed: int
+
+
+def paint_look(look: Look):
+    def paint(h, w):
+        c = ground.canvas(
+            h, w, 30.0, 30.0, seed=look.seed, half_x=HALF + 0.6, half_y=HALF + 0.6, sharp=6.0, opacity=0.95
+        )
+        worked = ((np.abs(c.x) < HALF) & (np.abs(c.y) < HALF)).astype(float)
+        c.rgb = mix(c.rgb, hex_rgb(look.soil), (worked * 0.45)[..., None])
+        rows = c.noise(1.2, 11)
+        for plot in look.plots:
+            x0, y0, x1, y1 = plot.rect
+            if plot.kind == "stooks":
+                continue
+            if plot.kind != "weeds":
+                ground.furrows(c, plot.rect, spacing=plot.spacing, colour=look.soil, along=plot.along or "y")
+            inside = ((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)).astype(float)
+            share = 0.75 if plot.kind == "weeds" else 0.5
+            c.rgb = mix(c.rgb, hex_rgb(UNDER[plot.kind]), (inside * (share + 0.3 * rows))[..., None])
+        for x0, y0, x1, y1 in look.paths:
+            path = (c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)
+            c.rgb = mix(c.rgb, hex_rgb(PATH), path[..., None] * 0.8)
+        return c.done()
+
+    return paint
+
+
+def stump(b: MeshBuilder, atlas, x: float, y: float, r: float, seed: int) -> None:
+    """The stump of a felled tree left in the plot, cut at knee height, its roots spreading into the soil."""
+    b.post(
+        (x, y, 0.0), 1.1, r, 9, atlas.uv("post"), top_radius=r * 0.9, cap=atlas.uv("log_ends"), wobble=0.15, seed=seed
+    )
+    for k in range(5):
+        a = 2 * math.pi * k / 5 + seed
+        log(
+            b,
+            atlas,
+            (x + r * 0.7 * math.cos(a), y + r * 0.7 * math.sin(a), 0.45),
+            (x + r * 2.6 * math.cos(a), y + r * 2.6 * math.sin(a), -0.1),
+            r * 0.32,
+            seed=seed + k,
+            end_radius=r * 0.12,
+        )
+
+
+def brushwood(b: MeshBuilder, atlas, x: float, y: float, seed: int) -> None:
+    """Branches of the cleared wood heaped at the edge of the field."""
+    rng = np.random.RandomState(seed)
+    for k in range(16):
+        a = rng.uniform(0, math.pi)
+        ln = rng.uniform(2.0, 4.2)
+        z = rng.uniform(0.1, 1.2)
+        dx, dy = ln / 2 * math.cos(a), ln / 2 * math.sin(a)
+        ox, oy = rng.uniform(-1.0, 1.0), rng.uniform(-0.8, 0.8)
+        log(
+            b,
+            atlas,
+            (x + ox - dx, y + oy - dy, z),
+            (x + ox + dx, y + oy + dy, z + rng.uniform(-0.4, 0.4)),
+            rng.uniform(0.05, 0.12),
+            seed=seed + k,
+            caps=False,
+        )
+
+
+def dress_einkorn(b: MeshBuilder, atlas) -> None:
+    wattle_fence(b, atlas, [(-13.4, -13.4), (-13.4, 2.4)], height=1.5, seed=1510)
+    wattle_fence(b, atlas, [(-13.4, 13.4), (-0.8, 13.4)], height=1.5, seed=1511)
+    for k, (sx, sy) in enumerate([(13.4, -13.4), (13.4, 13.4), (-13.4, 6.0)]):
+        stake(b, atlas, sx, sy, 2.4, 0.14, seed=1515 + k)
+    stones(b, atlas, 11.2, 10.8, 1.2, 16, 0.34, "stones", seed=1520)  # in the fallow corner
+    log(b, atlas, (-3.0, 4.0, 0.08), (-0.4, 4.4, 0.12), 0.05, seed=1521)  # a digging stick on the path
+    basket(b, atlas, 1.6, 4.2, fill=None, seed=1522)
+
+
+def dress_pulses(b: MeshBuilder, atlas) -> None:
+    for k, (sx, sy, r) in enumerate(STUMPS):
+        stump(b, atlas, sx, sy, r, seed=1610 + 10 * k)
+    brushwood(b, atlas, 11.0, -11.2, seed=1640)
+    for k, (sx, sy) in enumerate([(-13.4, -13.4), (13.4, -13.4), (13.4, 13.4), (-13.4, 13.4)]):
+        stake(b, atlas, sx, sy, 2.4, 0.14, seed=1650 + k)
+    log(b, atlas, (-6.2, -3.0, 0.08), (-5.8, -0.4, 0.12), 0.05, seed=1655)
+    log(b, atlas, (-5.8, -0.6, 0.12), (-5.3, -0.5, 0.3), 0.08, region="bone", seed=1656)  # antler hoe
+    basket(b, atlas, -6.0, 6.0, fill="grain", seed=1657)
+
+
+def dress_flax(b: MeshBuilder, atlas) -> None:
+    wattle_fence(b, atlas, [(-13.4, -13.4), (-13.4, 13.4), (-1.0, 13.4)], height=1.7, seed=1710)
+    for k, (sx, sy) in enumerate([(13.4, -13.4), (13.4, 13.4)]):
+        stake(b, atlas, sx, sy, 2.4, 0.14, seed=1715 + k)
+    stones(b, atlas, 12.4, -12.4, 1.0, 12, 0.32, "stones", seed=1720)
+    basket(b, atlas, 4.0, -2.0, fill=None, seed=1722)
+
+
+def dress_reaped(b: MeshBuilder, atlas) -> None:
+    wattle_fence(b, atlas, [(-13.4, -13.4), (-1.6, -13.4)], height=1.5, seed=1810)
+    wattle_fence(b, atlas, [(1.6, -13.4), (13.4, -13.4), (13.4, -2.0)], height=1.5, seed=1811)
+    # The stooks are crop cards (lbk_crop, `stooks`): straw of the same texture as the standing emmer.
+    basket(b, atlas, 2.2, 0.2, fill="grain", seed=1835)
+    log(b, atlas, (-1.6, 0.3, 0.08), (0.6, 0.6, 0.1), 0.05, seed=1837)  # a sickle's haft left on the edge
+    stones(b, atlas, -12.6, 12.6, 1.0, 12, 0.32, "stones", seed=1836)
+
+
+LOOKS = [
+    Look(
+        "einkorn",
+        [
+            Plot("einkorn", (-12.0, -12.0, 12.0, 3.2), 1.25, 0.7, "x"),
+            Plot("pulses", (-12.0, 5.2, 0.6, 12.0), 0.8, 0.95, "y"),
+            Plot("weeds", (2.4, 5.2, 12.0, 12.0), 1.1, 0.9, None, jitter=0.45, gaps=0.3),
+        ],
+        "#6A5539",
+        [(-12.6, 3.4, 12.6, 5.0), (0.6, 5.0, 2.4, 12.6)],
+        dress_einkorn,
+        "einkorn in rows across, a strip of peas, a fallow corner gone to weeds",
+        1500,
+    ),
+    Look(
+        "pulses",
+        [
+            Plot("emmer", (-12.0, -12.0, -6.8, 12.0), CROP, 0.8, "y"),
+            Plot("pulses", (-5.2, -12.0, 12.0, 12.0), 0.85, 1.0, "y", avoid=tuple((x, y, 1.5) for x, y, _ in STUMPS)),
+        ],
+        "#4A3A28",
+        [(-6.8, -12.6, -5.2, 12.6)],
+        dress_pulses,
+        "peas and lentils on dark manured soil among the stumps of the cleared wood, a strip of emmer",
+        1600,
+    ),
+    Look(
+        "flax",
+        [
+            Plot("flax", (-12.0, -12.0, 3.2, 12.0), 1.2, 0.8, "x"),
+            Plot("einkorn", (4.8, -12.0, 12.0, 12.0), 1.25, 0.75, "y"),
+        ],
+        "#5C4832",
+        [(3.2, -12.6, 4.8, 12.6)],
+        dress_flax,
+        "a plot of flax in blue flower beside einkorn, behind a wattle fence",
+        1700,
+    ),
+    Look(
+        "reaped",
+        [
+            Plot("emmer", (-12.0, 1.4, 12.0, 12.0), CROP, 0.8, "x"),
+            Plot("stubble", (-12.0, -12.0, 12.0, -0.4), 0.4, 0.55, "x"),
+            Plot("stooks", (-12.0, -12.0, 12.0, -0.4), 2.3, spots=STOOKS),
+        ],
+        "#6E5C40",
+        [],
+        dress_reaped,
+        "emmer half reaped: stubble set with stooks of sheaves, the rest standing",
+        1800,
+    ),
+]
+EMMER_PLOTS = [Plot("emmer", r, CROP, 0.8, "y") for r in EMMER] + [
+    Plot("pulses", PULSES, 0.8, 0.9, None),
+    Plot("flax", FLAX, 1.2, 0.8, None),
+]
+
+
+def build_look(look: Look):
+    def build(atlas):
+        b = MeshBuilder()
+        b.prop_point("crop", (0.0, 0.0, 0.0))
+        look.dress(b, atlas)
+        return b
+
+    return build
 
 
 def build_field_foundation(atlas):
@@ -313,6 +517,12 @@ def paint_landing_ground(h, w):
 
 GROUNDS = {
     "field_ground": Ground("field_ground", 30.0, 30.0, paint_field_ground, pixels_per_metre=34.0, normal_strength=3.0),
+    **{
+        f"field_{look.name}_ground": Ground(
+            f"field_{look.name}_ground", 30.0, 30.0, paint_look(look), pixels_per_metre=17.0, normal_strength=3.0
+        )
+        for look in LOOKS
+    },
     "river_landing_ground": Ground("river_landing_ground", 24.0, 24.0, paint_landing_ground, pixels_per_metre=20.0),
 }
 
@@ -323,8 +533,21 @@ ACTORS = [
         ground=GROUNDS["field_ground"],
         destruction="medium",
         garrison=False,
-        comment="Emmer field: plots of emmer to the chest, strips of peas, lentils and flax, a low fence.",
+        comment=(
+            "Emmer field, one of five looks drawn at random for each field: plots of emmer to the chest, strips of "
+            "peas, lentils and flax, a low fence; " + "; ".join(look.comment for look in LOOKS) + "."
+        ),
         props=[("structures/neolithic/field_crop.xml", "crop")],
+        look="emmer",
+        alternatives=[
+            Alternative(
+                look.name,
+                f"field_{look.name}",
+                GROUNDS[f"field_{look.name}_ground"],
+                [(f"structures/neolithic/field_crop_{look.name}.xml", "crop")],
+            )
+            for look in LOOKS
+        ],
     ),
     Actor(
         "fndn_field",
@@ -354,6 +577,7 @@ ACTORS = [
 
 MESHES = {
     "field": build_field,
+    **{f"field_{look.name}": build_look(look) for look in LOOKS},
     "fndn_field": build_field_foundation,
     "field_rubble": build_field_ruin,
     "river_landing": build_landing,
@@ -371,12 +595,15 @@ def build_crop() -> None:
     from neolithic_art.structures import ACTOR_DIR, MESH_DIR, TEXTURE_DIR, parse_args
 
     out = parse_args().out
-    b = lbk_crop.crop(EMMER, PULSES, FLAX, CROP, seed=1260)
-    b.rotate_z(math.pi)  # like every mesh (structures.main): the prop point is in the field's turned frame
-    stats = write_dae(b.to_blender("field_crop"), out / MESH_DIR / "field_crop.dae")
-    print(f"[art] field_crop: {stats['vertices']} vertices, {stats['triangles']} triangles")
+    crops = [("field_crop", EMMER_PLOTS, 1260, "the Emmer field")]
+    crops += [(f"field_crop_{look.name}", look.plots, look.seed + 60, f"a field ({look.comment})") for look in LOOKS]
+    for name, plots, seed, what in crops:
+        b = lbk_crop.crop(plots, seed=seed)
+        b.rotate_z(math.pi)  # like every mesh (structures.main): the prop point is in the field's turned frame
+        stats = write_dae(b.to_blender(name), out / MESH_DIR / f"{name}.dae")
+        print(f"[art] {name}: {stats['vertices']} vertices, {stats['triangles']} triangles")
+        (out / ACTOR_DIR / f"{name}.xml").write_text(lbk_crop.actor_xml(name, what))
     lbk_crop.save(out / TEXTURE_DIR)
-    (out / ACTOR_DIR / "field_crop.xml").write_text(lbk_crop.actor_xml("field_crop"))
 
 
 if __name__ == "__main__":

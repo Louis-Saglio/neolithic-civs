@@ -525,9 +525,46 @@ def longhouse_upgrade(terrain: str):
     return items, shots, templates, 1, {"terrain": terrain}
 
 
+def fields(terrain: str, columns: int = 4, rows: int = 3):
+    """A block of Linear Pottery fields side by side (each draws its look from its actor seed, its entity id),
+    0 A.D.'s field and a few people for scale: at the game's default zoom, then each row closer."""
+    gap = 31.0
+    items = []
+    for r in range(rows):
+        for c in range(columns):
+            x = CENTRE + (c - (columns - 1) / 2) * gap
+            z = CENTRE + (r - (rows - 1) / 2) * gap
+            items.append({"template": "structures/lbk/field", "x": x, "z": z, "angle": 0.0, "player": 1})
+    edge = CENTRE + (columns / 2) * gap + 4.0
+    items.append({"template": "structures/brit/field", "x": edge + 14.0, "z": CENTRE, "angle": 0.0, "player": 1})
+    items += [
+        {
+            "template": "units/lbk/support_female_citizen",
+            "x": edge - 2.0,
+            "z": CENTRE - 4.0 + 2.5 * k,
+            "angle": 1.5,
+            "player": 1,
+        }
+        for k in range(3)
+    ]
+    shots = [
+        {**game_shot("_warmup", CENTRE, CENTRE, 160.0), "settle": 9000},
+        game_shot("_warmup2", CENTRE, CENTRE, 120.0),
+        game_shot("default", CENTRE, CENTRE, 120.0),
+        game_shot("far", CENTRE, CENTRE, 200.0),
+    ]
+    for r in range(rows):
+        z = CENTRE + (r - (rows - 1) / 2) * gap
+        shots.append(game_shot(f"row{r}_left", CENTRE - gap, z, 60.0))
+        shots.append(game_shot(f"row{r}_right", CENTRE + gap, z, 60.0))
+    return items, shots, {}, 1, {"terrain": terrain, "hideTerritory": True}
+
+
 SCENES = {
     "longhouse_upgrade": lambda _n=None: longhouse_upgrade("temperate_grass_04"),
     "longhouse_upgrade_steppe": lambda _n=None: longhouse_upgrade("steppe_grass_02"),
+    "fields": lambda _n=None: fields("temperate_grass_04"),
+    "fields_steppe": lambda _n=None: fields("steppe_grass_02"),
     "variety_lbk": lambda _n=None: variety("lbk"),
     "variety_tryp": lambda _n=None: variety("tryp"),
     "variety_yamn": lambda _n=None: variety("yamn"),

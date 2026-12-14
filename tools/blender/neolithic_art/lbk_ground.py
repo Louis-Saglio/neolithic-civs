@@ -204,11 +204,14 @@ def stain(c: Canvas, spots: Sequence[tuple[float, float, float]], colour: str, s
     c.alpha = np.maximum(c.alpha, zone * 0.9)
 
 
-def furrows(c: Canvas, rect: tuple[float, float, float, float], spacing: float, colour: str = "#5C4630") -> None:
-    """Parallel ridges along Y inside rect (x0, y0, x1, y1): worked soil."""
+def furrows(
+    c: Canvas, rect: tuple[float, float, float, float], spacing: float, colour: str = "#5C4630", along: str = "y"
+) -> None:
+    """Parallel ridges along Y (or X) inside rect (x0, y0, x1, y1): worked soil."""
     x0, y0, x1, y1 = rect
     inside = ((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)).astype(float)
-    wave = 0.5 + 0.5 * np.sin((c.x - x0) / spacing * 2 * math.pi + c.noise(3.0, 7) * 1.5)
+    across = (c.x - x0) if along == "y" else (c.y - y0)
+    wave = 0.5 + 0.5 * np.sin(across / spacing * 2 * math.pi + c.noise(3.0, 7) * 1.5)
     c.rgb = mix(c.rgb, hex_rgb(colour), (inside * (0.5 + 0.4 * wave))[..., None])
     c.height += inside * wave * 4
     c.alpha = np.maximum(c.alpha, inside * 0.97)

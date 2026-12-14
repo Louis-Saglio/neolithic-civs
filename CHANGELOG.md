@@ -10,7 +10,12 @@
   stores of poles, planks, reed and clay beside it, instead of growing at
   once when the time is up. A new component, `UpgradeSteps`, selects the
   actor's variant from the upgrade's progress. The art preview has an
-  `upgrade` order and the scene `longhouse_upgrade`.
+  `upgrade` order and the scenes `longhouse_upgrade` and `fields`.
+- Linear Pottery: five looks of the Emmer field, one drawn at random for
+  each field: emmer with pulses and flax; einkorn with peas and a fallow
+  corner; peas and lentils among stumps on manured soil; flax beside
+  einkorn; emmer half reaped with stooks. Each has its own crops, soil and
+  fences.
 - Rank technologies for the three civilisations: one chain per
   citizen-soldier type, a Phase 2 technology that has it trained at the
   Advanced rank and a Phase 3 one at the Elite rank, priced about as a phase

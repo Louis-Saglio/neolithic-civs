@@ -540,7 +540,7 @@ exists; `fauna_cattle_bull` is not one.
 | Storage pits | Round sealed pits (beehive shape below ground), clay caps, a low shelter, coarse jars | `lbk_yards.py` |
 | Carpentry yard | Oak trunks, split planks, wedges, mauls, charred ends; wood only, no stone | `lbk_yards.py` |
 | Stone yard | A heap of black flint nodules in their pale cortex, a heap of dark green adze-rock blocks and blanks, querns of sandstone being pecked into shape and finished ones, a tall tripod of poles lifting a quern block on a cord (*hypothesis*), pack frames and baskets of the carriers, a shelter; trampled loam with spalls | `lbk_yards.py` |
-| Emmer field | Emmer/einkorn with strips of peas, lentils, blue-flowered flax | `lbk_field_landing.py` |
+| Emmer field | Five looks drawn at random: emmer with strips of peas, lentils and blue-flowered flax; einkorn with peas and a fallow corner; peas and lentils on manured soil, an emmer strip; flax beside einkorn; emmer half reaped with stooks (crops and manuring §5.1, fallow beside the fields §3.1). Barley, rye and spelt (small amounts, §5.1) are left out of the looks; poppy is not confirmed (§5.1). Stumps and brushwood of a newly cleared plot, wattle fences and stone heaps are *hypotheses* | `lbk_field_landing.py` |
 | Stock pen | Wattle fence, hurdle gate, thatched shelter, trough; pigs | `lbk_pen_wells.py` |
 | Toolmaker's yard | Knapping floor with long blades and cores, grinding slabs for adzes, blanks of dark green amphibolite | `lbk_yards.py` |
 | Cemetery | Flat graves (no mounds), a few marker posts, a timber shelter | `lbk_sacred.py` |
