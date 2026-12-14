@@ -1,0 +1,32 @@
+{
+	"genericName": "Herd Guards",
+	"description": "Cattle were kept inside the settlement and the flocks pastured outside it: men guarded both.",
+	"cost": {
+		"food": 600,
+		"metal": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "tryp/rank2_spear.png",
+	"researchTime": 60,
+	"tooltip": "Spearmen are trained at the Advanced rank: +25 % health, +10 % melee attack, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/tryp/infantry_spear_b>units/tryp/infantry_spear_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

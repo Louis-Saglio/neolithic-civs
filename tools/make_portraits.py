@@ -132,6 +132,45 @@ def draw_badge(image, numeral):
     image.paste(plaque, (4, 4), plaque)
 
 
+def draw_rank_badge(image, level):
+    """The game's rank mark in the top left corner: two silver chevrons for the advanced rank (level 2),
+    three gold ones for the elite rank (level 3), as 0 A.D. draws them over its units."""
+    scale = 4
+    size = image.size[0]
+    count = 2 if level == 2 else 3
+    colour, edge = ((214, 216, 222, 255), (60, 62, 70, 255)) if level == 2 else ((246, 196, 64, 255), (92, 60, 10, 255))
+    w = int(size * 0.3) * scale
+    step = int(w * 0.2)
+    h = int(w * 0.38) + step * (count - 1) + 4 * scale
+    badge = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(badge)
+    thick = int(w * 0.16)
+    for k in range(count):
+        top = 2 * scale + k * step
+        peak, left, right = (w / 2, top), (2 * scale, top + w * 0.38), (w - 2 * scale, top + w * 0.38)
+        outer = [
+            left,
+            peak,
+            right,
+            (right[0], right[1] + thick * 0.6),
+            (w / 2, top + thick),
+            (left[0], left[1] + thick * 0.6),
+        ]
+        draw.polygon(outer, fill=edge)
+        inset = 1.6 * scale
+        inner = [
+            (left[0] + inset, left[1] - inset * 0.2),
+            (peak[0], peak[1] + inset),
+            (right[0] - inset, right[1] - inset * 0.2),
+            (right[0] - inset, right[1] + thick * 0.6 - inset),
+            (w / 2, top + thick - inset * 0.6),
+            (left[0] + inset, left[1] + thick * 0.6 - inset),
+        ]
+        draw.polygon(inner, fill=colour)
+    badge = badge.resize((w // scale, h // scale), Image.Resampling.LANCZOS)
+    image.paste(badge, (4, 4), badge)
+
+
 # 0 A.D. technology icons laid beside the mod's in the contact sheet (`--sheet`).
 SHEET_VANILLA = (
     "anvil",
@@ -279,7 +318,9 @@ def main():
                 write_resource_icon(Image.open(renders / path), REPO / "mod/art/textures/ui/session" / path)
                 continue
             icon = compose(Image.open(renders / path), int(size), 1.2 if path.startswith("technologies/") else 1.0)
-            if badge:
+            if badge and badge[0].startswith("rank"):
+                draw_rank_badge(icon, int(badge[0][4:]))
+            elif badge:
                 draw_badge(icon, badge[0])
             (PORTRAITS / path).parent.mkdir(parents=True, exist_ok=True)
             icon.save(PORTRAITS / path)

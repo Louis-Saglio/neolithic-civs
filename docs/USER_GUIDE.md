@@ -42,6 +42,22 @@ icon, gathered from the mines of every map. Bowmen, centres, phase 3 and
 many technologies need it. The best supply is often far away: plant a
 Daughter hamlet beside it.
 
+## Trained soldiers
+
+Soldiers are trained at the basic rank and rise by fighting. Each
+civilisation can also have them trained at a higher rank, one soldier type
+at a time: a Phase 2 technology trains that type at the Advanced rank
+(two silver chevrons on its icon), a Phase 3 one at the Elite rank (three
+gold chevrons). Each costs about as much as a phase, in food and the
+material of the soldier's weapon, and the soldier keeps its price, but
+trains longer and gathers less, as every promoted unit: pick the type your
+army is made of. Linear Pottery
+researches them in the Toolmaker's yard (Adze-men, Bowmen, Clubmen; the
+Longhouses then train the higher rank too), Cucuteni–Trypillia in the
+Settlement Hall (Axe-hammer Warriors, Bowmen, Spearmen, Dart Throwers), the
+Yamnaya in the Feasting ground (Archers, Axe-hammer warriors, Staff
+herders, Dart throwers).
+
 ## Playing Linear Pottery
 
 The longhouse farmers: a village of timber longhouses, cattle from the first

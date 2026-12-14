@@ -1,0 +1,36 @@
+{
+	"genericName": "Gathering the Villages",
+	"description": "Some read the mega-sites as places where the villages assembled by season: fast men carried the call.",
+	"cost": {
+		"food": 1000,
+		"metal": 600
+	},
+	"supersedes": "tryp_rank2_dart",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_rank2_dart"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Runners of the Streets.",
+	"icon": "tryp/rank3_dart.png",
+	"researchTime": 90,
+	"tooltip": "Dart Throwers are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/tryp/infantry_dart_b>units/tryp/infantry_dart_e units/tryp/infantry_dart_a>units/tryp/infantry_dart_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

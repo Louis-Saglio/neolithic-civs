@@ -1,0 +1,32 @@
+{
+	"genericName": "Stick fighting",
+	"description": "A hypothesis: boys fought with sticks before they carried the root-knob club.",
+	"cost": {
+		"food": 400,
+		"wood": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "lbk/rank2_club.png",
+	"researchTime": 60,
+	"tooltip": "Clubmen are trained at the Advanced rank: +25 % health, +10 % melee attack, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/lbk/infantry_club_b>units/lbk/infantry_club_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,32 @@
+{
+	"genericName": "Game Hunters",
+	"description": "Early on more than half of the meat came from the hunt, and some sites kept hunting: boys learnt the bow on game.",
+	"cost": {
+		"food": 600,
+		"metal": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "tryp/rank2_bow.png",
+	"researchTime": 60,
+	"tooltip": "Bowmen are trained at the Advanced rank: +25 % health, −20 % spread, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/tryp/infantry_bow_b>units/tryp/infantry_bow_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

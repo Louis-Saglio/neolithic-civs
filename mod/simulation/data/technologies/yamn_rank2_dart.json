@@ -1,0 +1,32 @@
+{
+	"genericName": "Grave dart heads",
+	"description": "Twenty-four large flint dart heads lie in Yamnaya graves: the darts a man kept to his death.",
+	"cost": {
+		"food": 600,
+		"metal": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "yamn/rank2_dart.png",
+	"researchTime": 60,
+	"tooltip": "Dart throwers are trained at the Advanced rank: +25 % health, −20 % spread, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/yamn/infantry_dart_b>units/yamn/infantry_dart_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

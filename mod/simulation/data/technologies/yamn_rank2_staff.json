@@ -1,0 +1,32 @@
+{
+	"genericName": "Plateau pastures",
+	"description": "Herders drove the herds 15 to 50 km to the summer pastures on the plateaus and kept them there.",
+	"cost": {
+		"food": 400,
+		"wood": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "yamn/rank2_staff.png",
+	"researchTime": 60,
+	"tooltip": "Staff herders are trained at the Advanced rank: +25 % health, +10 % melee attack, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/yamn/infantry_staff_b>units/yamn/infantry_staff_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

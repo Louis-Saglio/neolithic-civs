@@ -1,0 +1,32 @@
+{
+	"genericName": "Men of the Quarter",
+	"description": "Neighbourhoods of three to twenty-five houses met in their assembly houses: their men stood together.",
+	"cost": {
+		"food": 600,
+		"stone": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "tryp/rank2_axe_hammer.png",
+	"researchTime": 60,
+	"tooltip": "Axe-hammer Warriors are trained at the Advanced rank: +25 % health, +10 % melee attack, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/tryp/infantry_axe_hammer_b>units/tryp/infantry_axe_hammer_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -121,6 +121,45 @@ archers beat the line. The pack dog and the flint miner give two civilisations
 the same answer to the same role: a raider that hunts, and a reason to hold an
 outpost by a distant flint source.
 
+### Rank technologies
+
+Every civilisation of the mod has one chain of two technologies per
+citizen-soldier type (not champions, heroes, support units or dogs): the
+rank-2 technology (Phase 2) makes every building that trains the soldier
+train it at the Advanced rank, the rank-3 one (Phase 3, requires the rank-2
+one and takes its place in the panel) at the Elite rank. Experience exists
+in every culture; a technology that trains it in from the start stands for
+a community rich enough to spare men for training and to give them better
+weapons. Each design names its technologies from its own dossier; that the
+training was organised is a *hypothesis* everywhere.
+
+| | Rank 2 | Rank 3 |
+|---|---|---|
+| Phase | 2 | 3, after rank 2 |
+| Cost | 600 food and 400 of the soldier's weapon material | 1000 food and 600 |
+| Cost for the cheap soldiers (Clubman, Staff herder) | 400 food, 300 wood | 700 food, 400 wood |
+| Research time | 60 s | 90 s |
+
+The food pays for the men fed while they train, the material for their
+weapons: stone for adzes and axe-hammers, flint for bows, spears and darts,
+wood for clubs and staffs. Rank 2 costs about what ten soldiers of the type
+cost and what the Phase 2 technology costs; rank 3 about what the Phase 3
+technology costs: a chain pays only for a type the army trains in numbers,
+and one for every type costs a fortune.
+
+The soldier keeps the price of the basic rank. The game's own rank rules
+apply to it: Advanced units have +25 % health, +10 % melee attack, −20 %
+spread, +20 % training time and −30 % gather rate; Elite units the same
+again. The slower training and the lost work in the fields and woods are
+the cost of men given to training.
+
+Mechanism: the technology swaps the soldier's template for its promoted one
+in the training lists (`Trainer/Entities/_string`, tokens `x_b>x_a`), so
+that it reaches every trainer, including batches already queued; the
+Linear Pottery Longhouses train house versions of the higher ranks, as slow
+as their basic one. Petra's own research choice ignores these technologies;
+the mod's Petra researches them (developer guide, "The AI").
+
 ## Single-member cores
 
 [Yamnaya](yamnaya.md) (steppe), [Māori](maori.md) (Pacific) and the

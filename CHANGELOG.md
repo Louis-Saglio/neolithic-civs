@@ -4,6 +4,17 @@
 
 ### Added
 
+- Rank technologies for the three civilisations: one chain per
+  citizen-soldier type, a Phase 2 technology that has it trained at the
+  Advanced rank and a Phase 3 one at the Elite rank, priced about as a phase
+  (food and the weapon's material); the trainers swap the soldier for its
+  promoted template, the Linear Pottery Longhouses for house versions of
+  the higher ranks. 22 technologies named from the dossiers (Linear
+  Pottery: Toolmaker's yard; Cucuteni–Trypillia: Settlement Hall; Yamnaya:
+  Feasting ground), icons with the game's rank chevrons. Petra researches
+  one once 12 soldiers of its type serve, and its queued plans follow the
+  new rank. Run reports list the rank technologies and the soldiers trained
+  at a higher rank.
 - Linear Pottery: the Stone yard, a Phase 1 dropsite for stone and flint
   (100 wood, the vanilla storehouse's size): heaps of flint nodules and adze
   rock, querns being shaped, a lifting tripod; it holds the flint and stone

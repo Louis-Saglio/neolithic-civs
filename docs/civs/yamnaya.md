@@ -100,7 +100,7 @@ in timber:
 | **Mat tent** | Housing; `template_structure_civic_house` | 1 | — | Pop 5 (as parent); cost 40 wood, 25 food (hides) instead of 75 wood; build time −40 %; HP −50 % | §3 (portable houses, reed-mat lining: hypothesis on shape) |
 | **Pit-house** | Housing; `template_structure_civic_house_big` | 1 | — | Pop 10 (as parent); cost 120 wood; HP +10 % (sunken, earth-banked); at most 120 m from a Valley camp (it is a valley house, not a wagon camp one) | §3 (Mikhailovka II pit-houses) |
 | **Stock pen** | Livestock **and food dropsite**; `template_structure_resource_corral` + `DropsiteFood` | 1 | Sheep, Cattle, Horse (after *Horse keeping*), Herd dog, Pack dog (phase 2), Mounted herder (phase 3, *Horse keeping*); herd and dairy techs, *Hide sacks* | Cost 100 wood; HP −20 %; takes 6 animals in as shelter from a raid, which gives nothing (no corral trickle); no build limit. No pigs | §5 (herds, dairy), §11 (no pig in the dossier) |
-| **Feasting ground** | Military training; `template_structure_military_barracks` | 1 | Archer, Axe-hammer warrior, Staff herder, Dart thrower (phase 2); feasting and hunting techs | An open-air ground with hearths, spits and a heap of cattle bones; cost 150 wood, 100 food (vanilla 200 wood 100 stone); HP −40 %; garrison 5 | §2, §3 (feasting reading of the Mikhailovka bone deposit, Anthony); the structure is a hypothesis |
+| **Feasting ground** | Military training; `template_structure_military_barracks` | 1 | Archer, Axe-hammer warrior, Staff herder, Dart thrower (phase 2); feasting, hunting and rank techs | An open-air ground with hearths, spits and a heap of cattle bones; cost 150 wood, 100 food (vanilla 200 wood 100 stone); HP −40 %; garrison 5 | §2, §3 (feasting reading of the Mikhailovka bone deposit, Anthony); the structure is a hypothesis |
 | **Smith's hearth** | Craft; `template_structure_military_forge` | 1 | Weapon, hide and copper techs; wood, flint and stone gathering techs | Cost 150 wood, 50 stone; HP −25 %; class `Village` instead of the parent's `Town`. Knapping floor in phase 1; crucible, bivalve moulds, anvil stones from phase 2 | §5 (Kargaly), §6 (smiths' kits, moulds, flint inventory), §7 |
 | **Exchange ground** | Exchange; `template_structure_economic_market` | 2 | Trade wagon; barter; exchange techs | Cost 200 wood, 100 food; HP −30 %. A meeting place at a river crossing | §3 (crossings of the Dnieper and Don), §5 (Caucasus contacts, Usatovo silver); site form hypothesis |
 | **Kurgan** | Worship; `template_structure_civic_temple` | 1 | Ritual elder; burial and ancestor techs | Cost 150 food (funeral feast), 100 wood (grave roof), 100 stone (vanilla 300 stone); build time +20 % (earth moving). **Rooted territory** (`TerritoryInfluence/Root`); heals garrisoned units as a temple; vision +25 %. Cannot be captured, only destroyed. Class `Village` instead of `Town`, class `Kurgan`. Limit 2, +1 per Valley camp, +1 per Wagon camp | §9 (kurgans, ochre, cromlechs), §13 |
@@ -193,6 +193,18 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 | Hunting on the steppe | 1 | Citizen-soldiers +25 % meat gather rate; Archers +10 % vision | §5 (hunting a complementary source, Kaiser) |
 | Chiefs' feasts | 2 | Faster batch training at the Feasting ground (vanilla `barracks_batch_training`: batch time exponent −0.1) | §2, §3 (Anthony's sponsored feasts) |
 | Feasts for outside guests | 3 | Citizen-soldiers −15 % food cost | §3 (bone deposit read as feasting for guests) |
+| Arrowmakers' kits | 2 | Archers trained at the Advanced rank (600 food, 400 flint) | §7 (arrowmakers' manufacture kits in graves) |
+| Chiefs' archers | 3 | Archers trained at the Elite rank (1000 food, 600 flint; replaces the above) | §2 (chiefs who sponsored feasts, Anthony); a following of archers is a *hypothesis* |
+| Feasting contests | 2 | Axe-hammer warriors trained at the Advanced rank (600 food, 400 stone) | §2, §3 (Anthony's feasts); contests are a *hypothesis* |
+| Men of forty | 3 | Axe-hammer warriors trained at the Elite rank (1000 food, 600 stone; replaces the above) | §7 (axe-hammers and axe-adzes with men aged 40–50, read as weapons) |
+| Plateau pastures | 2 | Staff herders trained at the Advanced rank (400 food, 300 wood) | §5 (summer pastures 15–50 km from the valley) |
+| Crooks on the stelae | 3 | Staff herders trained at the Elite rank (700 food, 400 wood; replaces the above) | §4, §9 (crooks on the stelae; attribution not secure) |
+| Grave dart heads | 2 | Dart throwers trained at the Advanced rank (600 food, 400 flint) | §7 (24 dart heads among the large bifaces in graves) |
+| Youth bands | 3 | Dart throwers trained at the Elite rank (1000 food, 600 flint; replaces the above) | §7: bands of young warriors (Kristiansen and colleagues), against which Furholt finds no remarkable trauma: **debated** |
+
+The last eight are the rank technologies of every civilisation of the mod
+(prices, rank effects and mechanism: [cores.md](cores.md#rank-technologies)),
+one chain per citizen soldier, at the ground where the soldiers are made.
 
 ### Smith's hearth
 
@@ -242,7 +254,7 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 | Stone foundations | 3 | Pit-houses, Valley camps and the Walled central place +25 % HP | §3 (stone foundations at Mikhailovka III) |
 | Chiefs' retinues | 3 | Champions −15 % training time | §2 (ranked society, chiefs); retinue hypothesis |
 
-**Total: 47 technologies** (8 + 8 + 3 + 17 + 6 + 3 + 2, the two phase
+**Total: 55 technologies** (8 + 8 + 11 + 17 + 6 + 3 + 2, the two phase
 technologies included).
 
 Vanilla technologies deliberately left out: every farming technology (no
@@ -416,6 +428,7 @@ Each item is not attested; the game shows it without any label.
 | H18 | Shelter wagon | Heavy wagons are attested (§6, §8); a wagon screened with hides as a fighting shelter is not; the *Wagenburg* is far later |
 | H19 | The crook as a weapon (Staff herder) | Crooks are carved on the stelae (§4); their use in a fight is not attested |
 | H20 | Pack dogs hunting and raiding | Dogs are attested among sacrificed animals (§5); their use is not |
+| H21 | Rank technologies | Weapons, herding and feasts are attested (§2, §5, §7); the training of warriors is not, and large-scale war is neither shown nor ruled out (§7) |
 
 ## 14. Art notes
 

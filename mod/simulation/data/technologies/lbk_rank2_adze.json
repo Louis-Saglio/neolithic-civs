@@ -1,0 +1,32 @@
+{
+	"genericName": "Felling crews",
+	"description": "Crews of men felled oaks up to a metre thick with the hafted adze, the tool and the weapon of every man.",
+	"cost": {
+		"food": 600,
+		"stone": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"icon": "lbk/rank2_adze.png",
+	"researchTime": 60,
+	"tooltip": "Adze-men are trained at the Advanced rank, in Longhouses too: +25 % health, +10 % melee attack, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/lbk/infantry_adze_b>units/lbk/infantry_adze_a units/lbk/infantry_adze_house>units/lbk/infantry_adze_house_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

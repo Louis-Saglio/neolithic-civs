@@ -1,0 +1,32 @@
+{
+	"genericName": "Feasting contests",
+	"description": "Chiefs gave feasts for guests: young men showed their strength there.",
+	"cost": {
+		"food": 600,
+		"stone": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "yamn/rank2_axe_hammer.png",
+	"researchTime": 60,
+	"tooltip": "Axe-hammer warriors are trained at the Advanced rank: +25 % health, +10 % melee attack, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/yamn/infantry_axe_hammer_b>units/yamn/infantry_axe_hammer_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

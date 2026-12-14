@@ -49,6 +49,14 @@
       yamn_hunting_steppe
       yamn_chiefs_feasts
       yamn_guest_feasts
+      yamn_rank2_bow
+      yamn_rank3_bow
+      yamn_rank2_axe_hammer
+      yamn_rank3_axe_hammer
+      yamn_rank2_staff
+      yamn_rank3_staff
+      yamn_rank2_dart
+      yamn_rank3_dart
     </Technologies>
   </Researcher>
   <VisualActor>

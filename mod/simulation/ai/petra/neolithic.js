@@ -81,7 +81,8 @@ const ROLES = {
  *  - soldierTrainers: classes of the buildings that train citizen soldiers
  *    (the civilisation may have no Barracks);
  *  - houseSoldiers (optional): soldier template -> its slower version trained
- *    in houses, with houseSoldiersPerTrainer houses counted as one trainer;
+ *    in houses, with houseSoldiersPerTrainer houses counted as one trainer
+ *    (every rank: the rank technologies make houses train the higher ones);
  *  - cattle: the kept animal (it grows and gives milk), trained in buildings
  *    of the class cattleTrainer up to the player's entity limit "Cattle"; the
  *    slaughter animal comes from Petra's own corral logic;
@@ -120,7 +121,11 @@ const CIVS = {
 		"soldierTrainers": ["CivCentre", "Fortress"],
 		"houseSoldiers": {
 			"units/lbk/infantry_adze_b": "units/lbk/infantry_adze_house",
-			"units/lbk/infantry_bow_b": "units/lbk/infantry_bow_house"
+			"units/lbk/infantry_bow_b": "units/lbk/infantry_bow_house",
+			"units/lbk/infantry_adze_a": "units/lbk/infantry_adze_house_a",
+			"units/lbk/infantry_bow_a": "units/lbk/infantry_bow_house_a",
+			"units/lbk/infantry_adze_e": "units/lbk/infantry_adze_house_e",
+			"units/lbk/infantry_bow_e": "units/lbk/infantry_bow_house_e"
 		},
 		"houseSoldiersPerTrainer": 8,
 		"cattle": "units/lbk/cow",
@@ -475,6 +480,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		buildEarlyForge(gameState, queues, civ);
 	if (turn % 7 == 4 && civ.keyTechs)
 		researchKeyTechs(gameState, queues, civ);
+	if (turn % 7 == 6)
+		this.researchRankTechs(gameState, queues);
 	if (turn % 10 == 1)
 		this.manageHealers(gameState, queues);
 	if (turn % 10 == 6 && this.ditchOrdered)
@@ -493,6 +500,59 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		manageRiders(gameState, queues, civ, this.units);
 	if (turn % 3 == 0 && civ.ditch)
 		manGates(gameState, this.units);
+};
+
+/**
+ * Soldiers of one type, every rank and house version counted, from which a
+ * rank technology is researched.
+ */
+const RANK_TECH_SOLDIERS = 12;
+
+/**
+ * The soldier templates a rank technology swaps in the training lists (its
+ * "Trainer/Entities/_string" tokens "old>new", both sides), or none for
+ * another technology.
+ */
+function rankTechTypes(template)
+{
+	const types = new Set();
+	for (const modification of template._template.modifications || [])
+		if (modification.value == "Trainer/Entities/_string" && modification.tokens)
+			for (const token of modification.tokens.split(/\s+/))
+				if (token.indexOf(">") != -1)
+					token.split(">").forEach(type => types.add(type));
+	return [...types];
+}
+
+/**
+ * Rank technologies (docs/civs/*.md, section 6): each makes the trainers of
+ * one soldier type train it at a higher rank. Petra's research choice does
+ * not value them (it reads attack, armour and gather modifications), so one
+ * is researched once the army holds RANK_TECH_SOLDIERS of the type it
+ * upgrades, the type with the most soldiers first, outside a phase-up. The
+ * training plans already queued for the lower rank follow (TrainingPlan,
+ * canStart).
+ */
+NeolithicManager.prototype.researchRankTechs = function(gameState, queues)
+{
+	if (queues.minorTech.hasQueuedUnits() || gameState.ai.HQ.saveResources || gameState.ai.HQ.phasing)
+		return;
+	let best;
+	let bestCount = RANK_TECH_SOLDIERS - 1;
+	for (const [name, template] of gameState.findAvailableTech())
+	{
+		const types = rankTechTypes(template);
+		if (!types.length)
+			continue;
+		const count = types.reduce((sum, type) => sum + gameState.countEntitiesByType(type, true), 0);
+		if (count > bestCount)
+		{
+			best = name;
+			bestCount = count;
+		}
+	}
+	if (best)
+		queues.minorTech.addPlan(new ResearchPlan(gameState, best));
 };
 
 /**

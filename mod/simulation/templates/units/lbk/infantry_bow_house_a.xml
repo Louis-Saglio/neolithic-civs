@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bowman trained in a Longhouse at the advanced rank, once the rank technology of the Bowman
+  is researched (docs/civs/linear-pottery.md, section 6): the house version of units/lbk/infantry_bow_a,
+  trained eight times slower, as units/lbk/infantry_bow_house is at the basic rank.
+-->
+<Entity parent="units/lbk/infantry_bow_a">
+  <Cost>
+    <BuildTime>80</BuildTime>
+  </Cost>
+</Entity>

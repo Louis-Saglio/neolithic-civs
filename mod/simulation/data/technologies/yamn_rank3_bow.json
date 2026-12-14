@@ -1,0 +1,36 @@
+{
+	"genericName": "Chiefs' archers",
+	"description": "Chiefs sponsored feasts and kept men about them: the best archers among them.",
+	"cost": {
+		"food": 1000,
+		"metal": 600
+	},
+	"supersedes": "yamn_rank2_bow",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_rank2_bow"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place. Requires Arrowmakers' kits.",
+	"icon": "yamn/rank3_bow.png",
+	"researchTime": 90,
+	"tooltip": "Archers are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/yamn/infantry_bow_b>units/yamn/infantry_bow_e units/yamn/infantry_bow_a>units/yamn/infantry_bow_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

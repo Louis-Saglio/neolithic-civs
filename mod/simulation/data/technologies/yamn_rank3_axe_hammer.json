@@ -1,0 +1,36 @@
+{
+	"genericName": "Men of forty",
+	"description": "Drilled axe-hammers and axe-adzes lie with men of forty to fifty, read as their weapons.",
+	"cost": {
+		"food": 1000,
+		"stone": 600
+	},
+	"supersedes": "yamn_rank2_axe_hammer",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_rank2_axe_hammer"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place. Requires Feasting contests.",
+	"icon": "yamn/rank3_axe_hammer.png",
+	"researchTime": 90,
+	"tooltip": "Axe-hammer warriors are trained at the Elite rank: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/yamn/infantry_axe_hammer_b>units/yamn/infantry_axe_hammer_e units/yamn/infantry_axe_hammer_a>units/yamn/infantry_axe_hammer_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

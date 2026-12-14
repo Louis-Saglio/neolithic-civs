@@ -3784,3 +3784,58 @@ def _resource_population(_p):
     # couple).
     actor("units/neolithic/lbk/woman.xml", (0.42, 0.45, 0), heading=-14, prefer=("lbk_dress_02",))
     actor("units/neolithic/lbk/unarmed_male.xml", (-0.38, 0.0, 0), heading=12)
+
+
+# ---------------------------------------------------------------- rank technologies
+
+# The technologies that make a soldier type trained at a higher rank (docs/civs/*.md, section 6): two
+# soldiers of that type in the clothes of the rank (rank 2: the advanced actor, rank 3: the elite one),
+# the front one striking; the rank's chevrons (make_portraits.py, badge "rank2" or "rank3") tell the two
+# levels apart at 48 px, as the game's rank marks do over the units.
+# (civilisation, technology key) -> (actor stem, pose of the front soldier: animation, fraction of it,
+# heading in degrees).
+RANK_ICONS = {
+    ("lbk", "adze"): ("adze", "attack_melee", 0.22, -12),
+    ("lbk", "bow"): ("bow", "attack_ranged", 0.45, -12),
+    ("lbk", "club"): ("club", "attack_melee", 0.2, -30),
+    ("tryp", "axe_hammer"): ("axe_hammer", "attack_melee", 0.22, -12),
+    ("tryp", "bow"): ("bow", "attack_ranged", 0.45, -12),
+    ("tryp", "spear"): ("spear", "idle", 0.0, -30),
+    ("tryp", "dart"): ("dart", "idle", 0.0, -20),
+    ("yamn", "bow"): ("archer", "attack_ranged", 0.45, -12),
+    ("yamn", "axe_hammer"): ("axe_hammer", "attack_melee", 0.22, -12),
+    ("yamn", "staff"): ("staff", "attack_melee", 0.3, -12),
+    ("yamn", "dart"): ("dart", "idle", 0.0, -20),
+}
+
+
+def rank_pair(civ, stem, rank, animation, fraction, heading):
+    """Two soldiers of one type and rank: one in front, striking, and one standing further back on the left
+    (low enough in the frame to leave the corner to the rank badge), each its own look."""
+    path = f"units/neolithic/{civ}/{stem}_{rank}.xml"
+    for loc, turn, anim, frame, seed in (
+        ((-0.8, 2.2, 0), 18, "idle", 0.0, 7),
+        ((0.35, -0.2, 0), heading, animation, fraction, 3),
+    ):
+        m = Matrix.Translation((loc[0], loc[2], loc[1])) @ Matrix.Rotation(math.radians(turn), 4, "Y")
+        actor_lib.load_actor(
+            ASSETS, path, m, prefer=("idle", "alive", "base"), animation=anim, frame=frame, rng=random.Random(seed)
+        )
+
+
+def _register_rank_icons():
+    for (civ, key), (stem, animation, fraction, heading) in RANK_ICONS.items():
+        for level, rank in ((2, "a"), (3, "e")):
+
+            def build(_p, c=civ, st=stem, r=rank, a=animation, f=fraction, h=heading):
+                rank_pair(c, st, r, a, f, h)
+
+            scene(
+                f"rank{level}_{key}",
+                civ=None if civ == "lbk" else civ,
+                frame={"azimuth": -18, "elevation": 6, "lens": 80, "crop_bottom": 0.42},
+                badge=f"rank{level}",
+            )(build)
+
+
+_register_rank_icons()

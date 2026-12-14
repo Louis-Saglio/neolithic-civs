@@ -1,0 +1,36 @@
+{
+	"genericName": "Crooks on the stelae",
+	"description": "The stelae of the steppe show men with shepherd's crooks; their attribution to the Yamnaya is not secure.",
+	"cost": {
+		"food": 700,
+		"wood": 400
+	},
+	"supersedes": "yamn_rank2_staff",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_rank2_staff"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place. Requires Plateau pastures.",
+	"icon": "yamn/rank3_staff.png",
+	"researchTime": 90,
+	"tooltip": "Staff herders are trained at the Elite rank: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/yamn/infantry_staff_b>units/yamn/infantry_staff_e units/yamn/infantry_staff_a>units/yamn/infantry_staff_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -70,7 +70,7 @@ civic centre territory ×1.25) are kept.
 | **Stone yard** | Stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | flint and stone techs | Heaps of flint nodules and adze-rock blocks brought from the sources, querns being pecked into shape, a shelter. Takes stone and flint only; cost 100 wood, 15 × 15 m, health 800, as parent; no build limit. | §5.3, §5.1, §6.1, §6.4 |
 | **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. As parent. | §5.1 |
 | **Stock pen** | Livestock (`template_structure_resource_corral`) | 1 | Pig; *Mixed herds*, *Hide scraping* | Raises Pigs for slaughter. No garrison and no trickle: the Cows live in the open and come from the byres (section 7). | §5.2 |
-| **Toolmaker's yard** | Craft (`template_structure_military_forge`) | 2 | weapon and armour techs | Knapping floor and adze grinding stones; cost 150 wood, 50 stone (vanilla 200 wood). | §6.1, §6.4 |
+| **Toolmaker's yard** | Craft (`template_structure_military_forge`) | 2 | weapon, armour and rank techs | Knapping floor and adze grinding stones; cost 150 wood, 50 stone (vanilla 200 wood). | §6.1, §6.4 |
 | **Cemetery** | Worship (`template_structure_civic_temple`) | 2 | Elder healer; rite techs | A flat-grave cemetery with a small timber shelter; heals garrisoned units as the vanilla temple. Cost 200 wood, 100 stone (vanilla 300 stone); health −30 %. | §9.1 |
 | **Exchange place** | Exchange (`template_structure_economic_market`) | 2 | Exchange carrier; exchange techs | Barter and trade as vanilla; open ground with racks, no stalls. | §5.3, §9.4 |
 | **Timber-lined well** | Unique economic (`template_structure_economic_farmstead` stripped of its dropsite) | 2 | upgrade to *Deep box well* | Non-stackable aura: Emmer fields within 30 m +10 % grain rate. Minimum 60 m between wells. Cost 150 wood, 50 stone. | §3.4, §5.1 |
@@ -91,7 +91,8 @@ is a template):
 
 Every stage trains Adze-men and Bowmen eight times slower than a centre (80 s
 instead of 10: house versions of the two soldiers, `infantry_adze_house` and
-`infantry_bow_house`, which promote into the ordinary ranks), so that ten houses
+`infantry_bow_house`, which promote into the ordinary ranks; after a rank
+technology, house versions of the higher rank), so that ten houses
 train about as fast as one barracks and a village of many houses trains many
 soldiers without a military building. Every stage also garrisons Support units
 as the vanilla house, trains one unit at a
@@ -248,6 +249,17 @@ takes its place in the building's panel (`supersedes`).
 | 29 | **Retouched armatures** | 3 | 400 F, 250 Fl | Archers pierce damage +15 %. | §6.1, §7.1 |
 | 30 | **Hide wraps** | 2 | 200 F, 50 W | Soldiers +1 hack resistance. | §4.2, §6.4; protective use *hypothesis* |
 | 31 | **Thick hide wraps** | 3 | 400 F, 100 W | Soldiers +1 hack and +1 pierce resistance. | as 30, *hypothesis* |
+| 44 | **Felling crews** | 2 | 600 F, 400 S | Adze-men trained at the Advanced rank, in the Longhouses too. | §3.4, §6.1 (oaks up to 1 m felled with hafted adzes), §7.1 (the adze as weapon) |
+| 45 | **Adzes of the old men** (replaces 44) | 3 | 1000 F, 600 S | Adze-men trained at the Elite rank. | §4.4 (only older men buried with ground-stone adzes: status came with age) |
+| 46 | **Hunting parties** | 2 | 600 F, 400 Fl | Bowmen trained at the Advanced rank, in the Longhouses too. | §5.2 (red deer, wild pig), §7.1 (arrowheads against game and people) |
+| 47 | **Western bowmen** (replaces 46) | 3 | 1000 F, 600 Fl | Bowmen trained at the Elite rank. | §7.1 (points up to 20 % of the assemblages in the west), §7.3 |
+| 48 | **Stick fighting** | 2 | 400 F, 300 W | Clubmen trained at the Advanced rank. | *hypothesis* (the club itself is one, §7.3) |
+| 49 | **Village feuds** (replaces 48) | 3 | 700 F, 400 W | Clubmen trained at the Elite rank. | §7.3 (Vráble: tensions inside the large late villages) |
+
+Techs 44 to 49 are the rank technologies of every civilisation of the mod
+(prices, rank effects and mechanism: [cores.md](cores.md#rank-technologies)),
+one chain per citizen soldier, in the Toolmaker's yard with the other
+military technologies.
 
 ### Cemetery
 
@@ -291,7 +303,7 @@ takes its place in the building's panel (`supersedes`).
 |---|---|---|---|---|---|
 | 43 | **Fire-hollowed hulls** | 2 | 200 W | Dugout canoes +20 % health and fish capacity +5. | *hypothesis* (§3.4 charring, §8) |
 
-**Count: 43 technologies** (two of them a choice pair, 28a/28b), plus the two
+**Count: 49 technologies** (two of them a choice pair, 28a/28b), plus the two
 Longhouse upgrades. Each one has an effect worth its price in the phase where
 it comes: a technology whose effect is worth a few resources, or that unlocks
 a single limited unit, is left out. Vanilla techs the civilisation does **not** get:
@@ -466,6 +478,7 @@ rondels (*Kreisgrabenanlagen* are later, §9.2).
 | Flint miner as a trained specialist | Mining sites and producer settlements are attested (§5.3); who dug the flint, and whether it was a trade of its own, is not. |
 | Elder as healer | Status came with age (§4.4); no evidence of healing practice. |
 | Hide wraps as protection | Leather and hide working attested (§4.2, §6.4); no armour of any kind is attested (§7.1). |
+| Rank technologies (44–49) | Men felled, hunted and fought with these weapons (§6.1, §7.1, §7.3); no training of warriors is attested. Shared rule of the mod ([cores.md](cores.md#rank-technologies)). |
 | Bowmen at the door | No evidence; compensates the missing tower. |
 | Dugout canoe and River landing | No LBK boat find; oak felling and fire-hollowing skills attested (§3.4), fish among wild resources (§5.2, §8). Degraded mode rather than a ban. |
 | Disc-mace bearer as status warrior | One broken disc mace head (§6.1); its use as a weapon of a few is a reading. |

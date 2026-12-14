@@ -1,0 +1,36 @@
+{
+	"genericName": "Western bowmen",
+	"description": "In the west arrowheads make up to a fifth of the flint, and the late violence was dealt with adzes, clubs and arrows.",
+	"cost": {
+		"food": 1000,
+		"metal": 600
+	},
+	"supersedes": "lbk_rank2_bow",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "lbk_rank2_bow"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration. Requires Hunting parties.",
+	"icon": "lbk/rank3_bow.png",
+	"researchTime": 90,
+	"tooltip": "Bowmen are trained at the Elite rank, in Longhouses too: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/lbk/infantry_bow_b>units/lbk/infantry_bow_e units/lbk/infantry_bow_a>units/lbk/infantry_bow_e units/lbk/infantry_bow_house>units/lbk/infantry_bow_house_e units/lbk/infantry_bow_house_a>units/lbk/infantry_bow_house_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

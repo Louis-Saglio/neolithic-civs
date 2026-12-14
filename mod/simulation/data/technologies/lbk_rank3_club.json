@@ -1,0 +1,36 @@
+{
+	"genericName": "Village feuds",
+	"description": "In the great villages of the late culture, fights broke out between neighbours as well as with strangers.",
+	"cost": {
+		"food": 700,
+		"wood": 400
+	},
+	"supersedes": "lbk_rank2_club",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "lbk_rank2_club"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration. Requires Stick fighting.",
+	"icon": "lbk/rank3_club.png",
+	"researchTime": 90,
+	"tooltip": "Clubmen are trained at the Elite rank: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/lbk/infantry_club_b>units/lbk/infantry_club_e units/lbk/infantry_club_a>units/lbk/infantry_club_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,36 @@
+{
+	"genericName": "Youth bands",
+	"description": "Bands of young warriors, as some propose; others find no trace of their wounds in the graves.",
+	"cost": {
+		"food": 1000,
+		"metal": 600
+	},
+	"supersedes": "yamn_rank2_dart",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_rank2_dart"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place. Requires Grave dart heads.",
+	"icon": "yamn/rank3_dart.png",
+	"researchTime": 90,
+	"tooltip": "Dart throwers are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/yamn/infantry_dart_b>units/yamn/infantry_dart_e units/yamn/infantry_dart_a>units/yamn/infantry_dart_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

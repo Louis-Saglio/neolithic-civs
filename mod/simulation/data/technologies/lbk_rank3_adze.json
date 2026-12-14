@@ -1,0 +1,36 @@
+{
+	"genericName": "Adzes of the old men",
+	"description": "Only older men went to the grave with ground-stone adzes: skill, and standing, came with age.",
+	"cost": {
+		"food": 1000,
+		"stone": 600
+	},
+	"supersedes": "lbk_rank2_adze",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "lbk_rank2_adze"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration. Requires Felling crews.",
+	"icon": "lbk/rank3_adze.png",
+	"researchTime": 90,
+	"tooltip": "Adze-men are trained at the Elite rank, in Longhouses too: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/lbk/infantry_adze_b>units/lbk/infantry_adze_e units/lbk/infantry_adze_a>units/lbk/infantry_adze_e units/lbk/infantry_adze_house>units/lbk/infantry_adze_house_e units/lbk/infantry_adze_house_a>units/lbk/infantry_adze_house_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

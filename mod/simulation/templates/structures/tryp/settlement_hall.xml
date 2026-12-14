@@ -60,6 +60,14 @@
       tryp_shell_copper
       tryp_radial_streets
       tryp_palisaded_bank
+      tryp_rank2_axe_hammer
+      tryp_rank3_axe_hammer
+      tryp_rank2_bow
+      tryp_rank3_bow
+      tryp_rank2_spear
+      tryp_rank3_spear
+      tryp_rank2_dart
+      tryp_rank3_dart
     </Technologies>
   </Researcher>
   <Auras datatype="tokens">

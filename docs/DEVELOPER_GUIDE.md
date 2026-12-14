@@ -649,6 +649,12 @@ tools/make_portraits.py --keep /tmp/renders               # also keep the transp
   camera about its axis (`roll`) so that a long subject lies on the diagonal,
   and leaves a background surface (a hide, the loam) out of the fit with
   `nofit` so that it runs out of the frame.
+- **Badges.** A scene's `badge` draws a mark in the top left corner: a
+  Roman numeral on a bronze plaque for the phases (`"II"`), the game's rank
+  chevrons for the rank technologies (`"rank2"`: two silver, `"rank3"`:
+  three gold, as over the units). The rank technology scenes are generated
+  from `RANK_ICONS` in `tools/blender/tech_icons.py`: two soldiers of the
+  type in the clothes of the rank (the `_a` or `_e` actor).
 - `tools/make_portraits.py --sheet sheet.png` writes a contact sheet of every
   technology icon at 48 px (`--sheet-size`), each row under a row of 0 A.D.'s
   icons, the size at which the game shows them.
@@ -714,6 +720,17 @@ their own:
   cost, without counters: a guard (a soldier with a bonus against `Runner`)
   is chosen only while the guards are fewer than three, plus one per enemy
   dog or runner, plus a tenth of the citizen soldiers (`guardsAsNeeded`).
+- **Rank technologies** ([cores.md](civs/cores.md#rank-technologies)).
+  Petra's research choice reads attack, armour and gather modifications and
+  ignores a swap of training lists, so `researchRankTechs` researches a
+  rank technology once the army holds 12 soldiers of the type it upgrades
+  (every rank and house version, read from the technology's
+  `Trainer/Entities/_string` tokens), the largest type first, outside a
+  phase-up. A training plan queued for the lower rank finds no trainer
+  afterwards and would block its queue: it follows the unit's promotion to
+  the first template a building trains (`followPromotion`,
+  `queueplanTraining.js`). `houseSoldiers` lists the house version of every
+  rank.
 - **Transports.** A fishing boat that carries people and is trained as a
   transport (no worker role) counts as a transport ship
   (`navalManager.js`): the Dugout canoe, the only boat of the mod's

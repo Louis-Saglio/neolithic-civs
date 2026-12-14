@@ -3,7 +3,8 @@
  * as one "[NEOLITHIC] {json}" line on stdout (phase, population, entities by
  * template, what the non-soldier units do, soldiers inside enemy territory,
  * combat statistics, what lies around each dropsite and where gatherers
- * drop); ends the
+ * drop, the rank technologies and the soldiers trained at a higher rank);
+ * ends the
  * game after the set number of minutes. With "validate", it first creates
  * one entity of every listed template for player 1 and loads every
  * technology and aura and researches the mod's technologies, so that schema,
@@ -151,6 +152,9 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		"gathered": Object.fromEntries(Object.entries(statistics.resourcesGathered).filter(([, amount]) => typeof amount == "number").map(([type, amount]) => [type, Math.round(amount)])),
 		// Animals trained so far, by template (Cows kept, Pigs for slaughter).
 		"animalsTrained": (this.neolithicAnimalsTrained || {})[player] || {},
+		// Rank technologies researched, and the citizen soldiers trained at a higher rank since.
+		"rankTechs": Array.from(cmpTechnologyManager.GetResearchedTechs()).filter(tech => /_rank[23]_/.test(tech)),
+		"rankTrained": (this.neolithicRankTrained || {})[player] || {},
 		"herd": {
 			"head": herd.head,
 			"limit": QueryPlayerIDInterface(player, IID_EntityLimits)?.GetLimits().Cattle ?? null,
@@ -170,13 +174,26 @@ Trigger.prototype.NeolithicHarnessTrained = function(data)
 	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
 	this.neolithicAnimalsTrained ??= {};
 	this.neolithicAnimalsTrained[data.owner] ??= {};
+	this.neolithicRankTrained ??= {};
+	this.neolithicRankTrained[data.owner] ??= {};
 	const counts = this.neolithicAnimalsTrained[data.owner];
+	const ranks = this.neolithicRankTrained[data.owner];
 	for (const entity of data.entities)
-		if (Engine.QueryInterface(entity, IID_Identity)?.HasClass("Animal"))
+	{
+		const cmpIdentity = Engine.QueryInterface(entity, IID_Identity);
+		if (cmpIdentity?.HasClass("Animal"))
 		{
 			const template = cmpTemplateManager.GetCurrentTemplateName(entity);
 			counts[template] = (counts[template] || 0) + 1;
 		}
+		// Soldiers trained above the basic rank (the rank technologies), by template.
+		else if (cmpIdentity?.HasClass("Soldier") && !cmpIdentity.HasClass("Champion") && !cmpIdentity.HasClass("Hero") &&
+			(cmpIdentity.GetRank() == "Advanced" || cmpIdentity.GetRank() == "Elite"))
+		{
+			const template = cmpTemplateManager.GetCurrentTemplateName(entity);
+			ranks[template] = (ranks[template] || 0) + 1;
+		}
+	}
 };
 
 Trigger.prototype.NeolithicHarnessReport = function()

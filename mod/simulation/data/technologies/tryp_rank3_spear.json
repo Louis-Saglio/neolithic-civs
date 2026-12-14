@@ -1,0 +1,36 @@
+{
+	"genericName": "Ring Defenders",
+	"description": "Most readings explain the mega-sites by defence: the ditch and the rings of houses to hold.",
+	"cost": {
+		"food": 1000,
+		"metal": 600
+	},
+	"supersedes": "tryp_rank2_spear",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_rank2_spear"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Herd Guards.",
+	"icon": "tryp/rank3_spear.png",
+	"researchTime": 90,
+	"tooltip": "Spearmen are trained at the Elite rank: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/tryp/infantry_spear_b>units/tryp/infantry_spear_e units/tryp/infantry_spear_a>units/tryp/infantry_spear_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

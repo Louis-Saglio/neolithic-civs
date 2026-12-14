@@ -1,0 +1,36 @@
+{
+	"genericName": "Fights between Villages",
+	"description": "Trypillians fought among themselves, one reading holds; the skulls of Verteba Cave bear lethal blows.",
+	"cost": {
+		"food": 1000,
+		"metal": 600
+	},
+	"supersedes": "tryp_rank2_bow",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_rank2_bow"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Game Hunters.",
+	"icon": "tryp/rank3_bow.png",
+	"researchTime": 90,
+	"tooltip": "Bowmen are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/tryp/infantry_bow_b>units/tryp/infantry_bow_e units/tryp/infantry_bow_a>units/tryp/infantry_bow_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

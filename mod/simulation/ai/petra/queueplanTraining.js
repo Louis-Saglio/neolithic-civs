@@ -31,10 +31,37 @@ TrainingPlan.prototype = Object.create(QueuePlan.prototype);
 TrainingPlan.prototype.canStart = function(gameState)
 {
 	this.trainers = this.getBestTrainers(gameState);
+	// NEOLITHIC: a rank technology makes every trainer of a soldier train its
+	// promoted template instead; a plan queued for the lower rank would never
+	// find a trainer and would block its queue: it trains the new rank.
+	if (!this.trainers && isNeolithicCiv(gameState) && this.followPromotion(gameState))
+		this.trainers = this.getBestTrainers(gameState);
 	if (!this.trainers)
 		return false;
 	this.cost = new ResourcesManager(this.template.cost(this.trainers[0]), +this.template._template.Cost.Population);
 	return true;
+};
+
+/**
+ * NEOLITHIC: retargets the plan to the first promoted template of its unit
+ * that one of our buildings trains; false when none does.
+ */
+TrainingPlan.prototype.followPromotion = function(gameState)
+{
+	let type = this.type;
+	for (let step = 0; step < 3; ++step)
+	{
+		type = gameState.getTemplate(type)?.get("Promotion/Entity");
+		if (!type)
+			return false;
+		if (gameState.findTrainers(type).hasEntities())
+		{
+			this.type = type;
+			this.template = gameState.getTemplate(type);
+			return true;
+		}
+	}
+	return false;
 };
 
 TrainingPlan.prototype.getBestTrainers = function(gameState)

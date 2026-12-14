@@ -84,7 +84,7 @@ Eleven buildable structures plus two forms a House can take by upgrade.
 
 | Building | Role (vanilla parent) | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
-| **Settlement Hall** | Centre + Exchange (`template_structure_civic_civil_centre`, adds classes `Market`, `Barter`, `Trade` and a land `Market` component) | 1 | Household Worker, Axe-hammer Warrior, Bowman, Spearman, Flint Miner; Ox Sledge and Work Sledge (P2, *Ox Traction*). Phases, *Ox Traction*, *Salt Routes*, *Shell and Copper Exchange*, *Radial Streets*, *Palisaded Bank* | Cost 500 wood, 100 stone, 250 flint (vanilla 300/300/250); health −10 % (timber and daub, not stone); the market of the civilisation: barter from the start, at a sell price of 0.7 until phase 2, and trade routes to other Settlement Halls and to allied markets; no separate Market building. Footprint about 32 × 28 m: a hall of one and a half house lengths in a yard that shows its roles (storage jars and grinding troughs, a timber stack and a flint heap, a small pen, racks of painted pots) | integrative building with surplus storage, food preparation and decision-making (§3.3, Maidanetske mega-structure 3) |
+| **Settlement Hall** | Centre + Exchange (`template_structure_civic_civil_centre`, adds classes `Market`, `Barter`, `Trade` and a land `Market` component) | 1 | Household Worker, Axe-hammer Warrior, Bowman, Spearman, Flint Miner; Ox Sledge and Work Sledge (P2, *Ox Traction*). Phases, *Ox Traction*, *Salt Routes*, *Shell and Copper Exchange*, *Radial Streets*, *Palisaded Bank*, the rank technologies | Cost 500 wood, 100 stone, 250 flint (vanilla 300/300/250); health −10 % (timber and daub, not stone); the market of the civilisation: barter from the start, at a sell price of 0.7 until phase 2, and trade routes to other Settlement Halls and to allied markets; no separate Market building. Footprint about 32 × 28 m: a hall of one and a half house lengths in a yard that shows its roles (storage jars and grinding troughs, a timber stack and a flint heap, a small pen, racks of painted pots) | integrative building with surplus storage, food preparation and decision-making (§3.3, Maidanetske mega-structure 3) |
 | **House** | Housing + Food dropsite (`template_structure_civic_house`, adds `ResourceDropsite` food and class `DropsiteFood`) | 1 | Household Worker (P2, *Household Workers*), Pig (*Household Pigs*). House and farming techs | Population 8 (parent 5); cost 120 wood (parent 75); build time 40 s; health 1000; capture points +25 %; garrison 3; footprint 19 × 8 m (the 12.7 × 4.8 m house at ×1.5, beside 3.8 m tall people). No Farmstead exists | rectangular clay-platform house, 61 m² standard; grain kept in vessels on ledges and in bins; no granaries known (§3.2, §5.2) |
 | ↳ **Two-storey House** | upgrade of the House (`Upgrade` component, as `structures/cart/house` → `apartment`) | 2, *Upper Floors* | as the House | Upgrade 80 wood, 40 s; population 12; health 1300; garrison 8, infantry as well as support units; shoots arrows: 0 by default, +1 per garrisoned ranged infantry, at most 4, at the sentry tower's range and rate (60 m, every 3.5 s), so that Bowmen inside are not outranged by Bowmen outside; same footprint; still a food dropsite | painted clay models of two-storey houses; full storeys disputed (§3.2, §12) — *hypothesis* for the arrows |
 | ↳ **Burnt House Mound** | upgrade result of either House form (`template_structure`) | 2 | — | "Burn the House": 100 wood and 20 s (Two-storey: 150 wood, 30 s); the house's population, garrison and dropsite are lost. Health 1500, capturable, subject to territory decay like any structure; class `BurntHouse`. Aura *Remembered House* (40 m, not stacking): own Houses +1 population; own Houses, Halls and Pens +20 % capture points and +50 % capture-point regeneration; Workers +15 % build rate. Three mounds are the wonder's requirement | deliberate burning at the end of a house's life over ~70 generations; burning took up to ten times the timber of building; ~9 % of burnings left a mound that became a landmark; rituals at the ruin (§3.1, §9.1) |
@@ -156,7 +156,7 @@ Pen).
 
 ## 6. Technologies
 
-Fifty-two technologies. Costs are indicative and sized on the vanilla
+Sixty technologies. Costs are indicative and sized on the vanilla
 technology each one replaces (named in brackets when there is one). "Basis"
 gives the dossier section, or *hypothesis*.
 
@@ -171,6 +171,21 @@ gives the dossier section, or *hypothesis*.
 | Shell and Copper Exchange (`trade_gain_02`) | 3 | 300 food, 200 flint | trade gain +15 %; barter buy price −10 % | Spondylus in hoards; the copper hoard and smelting pit of Kamianets-Podilskyi (§5.3, §10) |
 | Radial Streets | 2 | 300 wood | Settlement and Neighbourhood Halls gain an aura (60 m, not stacking): own units +10 % walk speed | ~50 radial streets at Nebelivka, a ring corridor ~100 m wide at Maidanetske (§3.1, §8) |
 | Palisaded Bank | 2 | 200 wood | Enclosure Ditch pieces +100 % health | palisades at Maidanetske and Nebelivka per Videiko, contested (§3.4) |
+| Men of the Quarter | 2 | 600 food, 400 stone | Axe-hammer Warriors trained at the Advanced rank | neighbourhoods of 3–25 houses and their assembly houses (§3.1, §3.3) |
+| Symbols of Power (replaces the above) | 3 | 1000 food, 600 stone | Axe-hammer Warriors trained at the Elite rank | several hundred battle axes, axe-hammers as symbols of power, after Videiko, *interpretive* (§6, §7) |
+| Game Hunters | 2 | 600 food, 400 flint | Bowmen trained at the Advanced rank | more than half of the meat from hunting early on, game at some sites later (§5.2) |
+| Fights between Villages (replaces the above) | 3 | 1000 food, 600 flint | Bowmen trained at the Elite rank | Videiko's "fought among themselves", unbacked by excavation, **debated**; lethal blows on the Verteba skulls (§7) |
+| Herd Guards | 2 | 600 food, 400 flint | Spearmen trained at the Advanced rank | cattle kept inside the settlement, flocks pastured outside (§5.2) |
+| Ring Defenders (replaces the above) | 3 | 1000 food, 600 flint | Spearmen trained at the Elite rank | most models explain the mega-sites by defence (§3.4) |
+| Runners of the Streets | 2 | 600 food, 400 flint | Dart Throwers trained at the Advanced rank | ~50 radial streets at Nebelivka (§3.1, §8) |
+| Gathering the Villages (replaces the above) | 3 | 1000 food, 600 flint | Dart Throwers trained at the Elite rank | the mega-sites as seasonal assembly places, Nebbia et al.'s proposal (§3.3) |
+
+The last eight are the rank technologies of every civilisation of the mod
+(prices, rank effects and mechanism: [cores.md](cores.md#rank-technologies)),
+one chain per citizen soldier. They stand in the Settlement Hall, which
+trains three of the four soldiers: the Neighbourhood Hall, the barracks,
+and the Potters' Kiln, the forge, have no room left in their panels (ten
+buttons).
 
 ### House
 
@@ -280,8 +295,8 @@ weakness, as Hofmann et al. tie centralisation to the end of the mega-sites.
 |---|---|---|---|---|
 | Gathering of the Many (`wonder_population_cap`) | 3 | as vanilla | population cap +20 % (vanilla effect) | the largest population agglomerations of 4th-millennium Europe (§3.1) |
 
-**Count**: Settlement Hall 7, House 11, Neighbourhood Hall 7, Potters' Kiln 12,
-Work Camp 8, Cattle Pen 3, Plaza Hall 3, Great Assembly House 1: **52**.
+**Count**: Settlement Hall 15, House 11, Neighbourhood Hall 7, Potters' Kiln 12,
+Work Camp 8, Cattle Pen 3, Plaza Hall 3, Great Assembly House 1: **60**.
 
 ## 7. Civilisation bonuses
 
@@ -456,6 +471,9 @@ Elements of the design not directly attested, with the reasoning.
 - **Leather Carrying Bags.** Tanning is attested, bags are not.
 - **Neighbourhood Muster.** Neighbourhoods are attested (§3.1); mustering by
   neighbourhood is a game abstraction.
+- **Rank technologies.** The weapons, the hunt, the herds and the
+  neighbourhoods are attested (§3.1, §5.2, §6, §7); the training of men for
+  war is not, and violence itself is rare and poorly sampled (§7).
 - **Manure from the living cow as a field aura.** Manuring tied to livestock
   is attested by crop isotopes (§5.1); cattle grazing among the fields is the
   game's way of showing it.

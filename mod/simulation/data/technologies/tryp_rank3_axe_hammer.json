@@ -1,0 +1,36 @@
+{
+	"genericName": "Symbols of Power",
+	"description": "Several hundred stone and copper axe-hammers, read as battle axes and symbols of power.",
+	"cost": {
+		"food": 1000,
+		"stone": 600
+	},
+	"supersedes": "tryp_rank2_axe_hammer",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_rank2_axe_hammer"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Men of the Quarter.",
+	"icon": "tryp/rank3_axe_hammer.png",
+	"researchTime": 90,
+	"tooltip": "Axe-hammer Warriors are trained at the Elite rank: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/tryp/infantry_axe_hammer_b>units/tryp/infantry_axe_hammer_e units/tryp/infantry_axe_hammer_a>units/tryp/infantry_axe_hammer_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}
