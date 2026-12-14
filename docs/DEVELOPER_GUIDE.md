@@ -58,6 +58,8 @@ civilisation code (`lbk_`).
 | `tools/import_woikos_art.py` | Copies the Woikos models (longhouse, granary, palisade, pen, work camp, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/build_meshes.py` | Scales the longhouse and its foundation frame into its stages and buildings; repeats the palisade into the ditch pieces. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
+| `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
+| `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
 
 `npm install` once provides ESLint and 0 A.D.'s plugins; ruff and shellcheck
 come from the system.
@@ -141,6 +143,58 @@ gathers (the engine plays the animation named after the subtype).
 removed: game setup and random civilisation choice skip them, and maps and
 replays that use them still load. Rerun `tools/hide_vanilla_civs.py` after a
 0 A.D. update.
+
+## Art
+
+Models are Blender Python scripts, exported as COLLADA meshes and PNG
+textures into `mod/art`, where hand-written or generated actor XML picks them
+up. Nothing is modelled by hand: a model is a script, a rebuild is one command.
+The pipeline comes from Woikos (same author, MIT).
+
+```
+tools/blender/<model>.py  ──blender -b──▶  mod/art/meshes/.../<model>.dae, textures/skins/.../<model>.png
+tools/blender/neolithic_art/               shared kit: mesh builder, painters, atlas, COLLADA writer
+tools/build_art.py [model...]             rebuilds every script that ends with main(MODEL)
+tools/art-preview/preview.py              shows it in 0 A.D. and takes screenshots
+```
+
+Blender (4.1 or later) runs with a minimal `PATH`: with a Python virtualenv
+first on `PATH`, it loads that interpreter's standard library and fails with
+`No module named 'math'`. Builds are seeded, so a rebuild without a change
+leaves `git status` clean.
+
+### Conventions
+
+- **Axes.** Blender X = width, Y = length, Z = up, 1 unit = 1 m, ground at
+  z = 0. The COLLADA writer exports `Y_UP`: Blender's Y is the game's Z.
+- **Front.** Buildings are authored with the front at +Y; `neolithic_art.model`
+  turns them by π, since the engine draws every model turned by π
+  (`CCmpPosition`), so the front faces the entity's heading.
+- **One mesh, one material, one atlas** per model, at most 65 535 vertices.
+  Texture alpha is the player-colour mask (0 = tinted by the owner's colour).
+  `*_norm.png` is a tangent-space normal map; `specTex` is `null_black.dds`.
+- **Props** (hand-held tools, ornaments) are modelled in the prop frame of the
+  vanilla skeleton: Blender Z is the long axis (grip at the origin), X where a
+  blade points, Y the thickness. They are written in metres and scaled by
+  2.24 (`UNITS_PER_METRE`, a 1.72 m person is 3.85 mesh units).
+
+### Previewing
+
+`tools/art-preview/preview.py` copies `mod/` into an isolated HOME next to the
+`neolithic-art-preview` mod (a flat map and a camera director), starts the game
+in a window, screenshots each shot with `grim` and prints the engine's errors.
+The copy lets files change while the game runs.
+
+```sh
+tools/art-preview/preview.py --row units/britons/citizen_female.xml units/neolithic/lbk/adze_male.xml
+tools/art-preview/preview.py --row "units/lbk/infantry_adze_b|" "units/lbk/cow|"   # templates, with a '|'
+tools/art-preview/preview.py --scene work      # real units at work (tools/art-preview/scenes.py)
+tools/art-preview/preview.py longhouse --shots corner
+```
+
+The first run after a texture change can show placeholder textures (the engine
+converts PNGs in the background): run it twice. The camera pivot stays on the
+ground; the scenes shift it along the view so that people are framed.
 
 ## The AI
 
