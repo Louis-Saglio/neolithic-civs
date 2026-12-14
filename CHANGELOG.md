@@ -26,6 +26,11 @@
   longhouse is a full longhouse beside its yard (storage pits, oven,
   woodstack, flint, a small pen), 27 × 33 m instead of 14 × 46 m; the
   Daughter hamlet has a palisaded yard (20 × 22 m).
+- Livestock, shared by the civilisations: a Cow is born carrying 150 food,
+  grows to 300 in 10 minutes and gives milk (1 food every 5 s) while alive,
+  wherever it stands; the herd is limited to one Cow per 5 population (at
+  least 2); gatherers no longer walk on from a carcass to a live Cow. A Pig
+  costs 60 food, trains in 30 s and gives 150 meat.
 - 0 A.D.'s own civilisations are hidden from game setup and from random
   civilisation choice; scenario maps that use them still load.
 

@@ -28,8 +28,9 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
     data/resources/metal.json  Flint: the `metal` resource renamed, with its subtypes
     data/technologies/       lbk_*.json, phase_*_lbk.json, civbonuses/
     data/auras/              structures/, units/, teambonuses/ (lbk_*)
+    templates/template_core_*.xml  parents shared by the civilisations (livestock)
     templates/structures/lbk/, units/lbk/, special/players/lbk.xml, special/rallypoints/lbk.xml
-    components/              new simulation components (TerritoryAura)
+    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals)
     ai/petra/                Petra's files that change, and neolithic.js
   maps/random/rmgen-common/player_neolithic.js   starting animals per civilisation
   art/                       actors, meshes, textures, variants (Woikos models and stand-ins)
@@ -86,9 +87,13 @@ tools/run.py --visual --reveal --speed 2 --camera 6   # watch it; the camera tou
 `--validate` creates one entity of every template of the mod and researches
 every technology of the mod for player 1 at the start: a schema error, a
 missing file or a bad modification shows in one run. `--scenario mechanics`
-places a Ritual enclosure, a full Longhouse with two Cows in its byre and
-Elders inside and outside the territory, and prints what the engine computes
-(trickle, heal rates, regeneration, structure health, barter price).
+places a Ritual enclosure, a full Longhouse, Elders inside and outside the
+territory, a herd of Cows and Pigs, some slaughtered and butchered, and prints
+what the engine computes (a Cow's growth and milk, carcasses, whether
+butchers walk on to live Cows or to the next Pig, the herd limit, heal rates,
+regeneration, structure health, barter price). Each report line also gives
+each player's herd: head, limit, food on the hoof, milk per second and milk
+given so far.
 `--camera N` (visual) moves the camera every N seconds to player 1's
 village, the largest fight between players, player 2's village, and prints a
 `[CAMERA] {json}` line at each move, for screenshots.
@@ -127,6 +132,50 @@ so it runs after `player.js`. Maps that choose another animal keep it.
 modifications of ordinary aura files to the owner's matching entities inside
 the owner's territory, checked every `Interval` ms, and removes them from
 entities that leave. The Ritual enclosure uses it.
+
+### Livestock (`templates/template_core_cow.xml`, `template_core_pig.xml`, `components/HerdLimit.js`, `components/UnitAI_KeptAnimals.js`)
+
+Shared by every civilisation that keeps animals: each one has a **kept
+animal** and a **slaughter animal**, derived from the core parents and
+changed only where its design says so.
+
+- **Kept animal** (`template_core_cow`): born carrying 150 food, it grows to
+  300 while alive (`ResourceSupply/Initial` and a `Change` with `State`
+  `alive`, 2 food every 8 s), and gives 1 food every 5 s to its owner wherever
+  it stands (`ResourceTrickle` on the unit; no building, no garrison). Its
+  carcass keeps the amount reached, and neither grows nor gives (the corpse
+  has no Health and no ResourceTrickle). Classes `Cattle` and `Kept`;
+  training category `Cattle`. A bonus to growth changes
+  `ResourceSupply/Change/Growth/Value` (+1 is +50 %), never the `Interval`:
+  a running timer keeps its interval. A bonus to milk changes
+  `ResourceTrickle/Rates/food`.
+- **Slaughter animal** (`template_core_pig`): 60 food, 30 s, 150 meat at
+  once, no growth, no milk.
+- **HerdLimit** (component of the player entity): every `Interval` ms, sets
+  the `EntityLimits` limit of `Category` to the population divided by
+  `PopulationPerHead`, rounded down, at least `Min`. The category must be
+  listed in the player's `EntityLimits/Limits` (with any value: it is
+  overwritten) and have no `LimitChangers`. A lower limit refuses new
+  animals and kills none. A technology changes
+  `HerdLimit/PopulationPerHead` with a modification without `affects`.
+  The training button shows the count and the limit.
+- **UnitAI_KeptAnimals**: a gatherer who finishes a carcass looks for the
+  next one of the same template within 64 m (`UnitAI.FindNearbyResource`),
+  which would be the next live Cow. Live entities of class `Kept` are never
+  picked that way: they are slaughtered on an explicit order only.
+  Carcasses and slaughter animals keep vanilla's behaviour.
+
+A civilisation adds to its player template:
+
+```xml
+<EntityLimits><Limits><Cattle>2</Cattle></Limits></EntityLimits>
+<HerdLimit>
+  <Category>Cattle</Category>
+  <PopulationPerHead>5</PopulationPerHead>
+  <Min>2</Min>
+  <Interval>2000</Interval>
+</HerdLimit>
+```
 
 ### Flint
 

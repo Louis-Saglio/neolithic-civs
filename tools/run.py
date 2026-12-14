@@ -119,7 +119,8 @@ def summarise(state):
             f"P{p['player']} {p['state'][:3]} {p['phase']:7} pop {p['population']:3}/{p['popLimit']:3} "
             f"sold {p['soldiers']:3} (in enemy land {p['soldiersInEnemyTerritory']:2}) "
             f"lh {'/'.join(map(str, longhouses))} "
-            f"kills {p['enemyUnitsKilled']:3} razed {p['enemyBuildingsDestroyed']:2}"
+            + (f"herd {p['herd']['head']}/{p['herd']['limit']} " if p.get("herd", {}).get("limit") is not None else "")
+            + f"kills {p['enemyUnitsKilled']:3} razed {p['enemyBuildingsDestroyed']:2}"
         )
     return " | ".join(parts)
 

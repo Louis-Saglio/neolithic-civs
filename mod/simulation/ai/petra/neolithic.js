@@ -270,7 +270,8 @@ NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
 		free.set(target, free.get(target) - 1);
 		cow.garrison(target);
 	}
-	if (queues.corral.hasQueuedUnits() || gameState.getResources().food < 250 || cows.length >= slots)
+	const limit = gameState.getEntityLimits().Cattle ?? Infinity;
+	if (queues.corral.hasQueuedUnits() || gameState.getResources().food < 250 || cows.length >= Math.min(slots, limit))
 		return;
 	const pen = pens.filter(filters.isBuilt()).toEntityArray().find(ent => !ent.trainingQueue()?.length);
 	if (pen)

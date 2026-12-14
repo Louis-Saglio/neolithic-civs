@@ -18,6 +18,8 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 	const counts = {};
 	let soldiers = 0;
 	let soldiersInEnemyTerritory = 0;
+	// Live kept animals (Cows): how many, the food they carry, the milk they give per second.
+	const herd = { "head": 0, "onHoof": 0, "milkPerSecond": 0 };
 	for (const entity of cmpRangeManager.GetEntitiesByPlayer(player))
 	{
 		const template = cmpTemplateManager.GetCurrentTemplateName(entity);
@@ -35,6 +37,14 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		const name = template;
 		counts[name] = (counts[name] || 0) + 1;
 		const cmpIdentity = Engine.QueryInterface(entity, IID_Identity);
+		if (cmpIdentity?.HasClass("Kept") && Engine.QueryInterface(entity, IID_Health))
+		{
+			++herd.head;
+			herd.onHoof += Engine.QueryInterface(entity, IID_ResourceSupply)?.GetCurrentAmount() || 0;
+			const cmpTrickle = Engine.QueryInterface(entity, IID_ResourceTrickle);
+			if (cmpTrickle?.GetRates()?.food)
+				herd.milkPerSecond += cmpTrickle.GetRates().food * 1000 / cmpTrickle.GetInterval();
+		}
 		if (!cmpIdentity?.HasClass("Soldier"))
 			continue;
 		++soldiers;
@@ -72,6 +82,13 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		"buildingsLost": statistics.buildingsLost.Structure,
 		"researched": Array.from(cmpTechnologyManager.GetResearchedTechs()).filter(tech => !tech.startsWith("phase_village")).length,
 		"gathered": Object.fromEntries(Object.entries(statistics.resourcesGathered).filter(([, amount]) => typeof amount == "number").map(([type, amount]) => [type, Math.round(amount)])),
+		"herd": {
+			"head": herd.head,
+			"limit": QueryPlayerIDInterface(player, IID_EntityLimits)?.GetLimits().Cattle ?? null,
+			"onHoof": Math.round(herd.onHoof),
+			"milkPerSecond": Math.round(herd.milkPerSecond * 100) / 100,
+			"milk": Math.round(cmpPlayer.neolithicHarnessMilk || 0)
+		},
 		"counts": counts
 	};
 };
@@ -144,9 +161,11 @@ Trigger.prototype.NeolithicHarnessValidate = function(data)
 /**
  * Scenario "mechanics" (player 1 should be left without AI, tools/run.py
  * --human 1): checks the mechanics that are code or easy to get wrong in data.
- * It places a Ritual enclosure, a full Longhouse with two Cows in its byre,
- * an Elder inside and one outside the territory and a Daughter hamlet, and
- * after a few seconds prints what the engine computes for them.
+ * It places a Ritual enclosure, a full Longhouse, an Elder inside and one
+ * outside the territory, a herd of four Cows (one slaughtered and butchered
+ * by two Women, one slaughtered and left) and two Pigs (one slaughtered and
+ * butchered by two Women), and prints what the engine computes for them
+ * (the herd after 50 seconds).
  */
 Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 {
@@ -162,34 +181,96 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 		return entity;
 	};
 	const toward = Vector2D.sub(enemy, own).normalize();
-	const at = distance => Vector2D.add(own, Vector2D.mult(toward, distance));
+	const side = toward.perpendicular();
+	const at = (distance, across = 0) => Vector2D.add(own, Vector2D.mult(toward, distance)).add(Vector2D.mult(side, across));
 	let point = at(-60);
 	const enclosure = spawn("structures/lbk/ritual_enclosure", point.x, point.y);
 	point = at(45);
 	const longhouse = spawn("structures/lbk/longhouse_stage3", point.x, point.y);
-	const cows = [0, 1].map(() => spawn("units/lbk/cow", point.x + 8, point.y));
-	const garrisoned = cows.map(cow => Engine.QueryInterface(cow, IID_Garrisonable).Garrison(longhouse));
 	point = at(30);
 	const elderIn = spawn("units/lbk/support_healer", point.x, point.y);
 	const soldierIn = spawn("units/lbk/infantry_adze_b", point.x + 3, point.y);
 	point = Vector2D.add(enemy, Vector2D.mult(toward, -20));
 	const elderOut = spawn("units/lbk/support_healer", point.x, point.y);
-	this.neolithicMechanics = { enclosure, longhouse, cows, garrisoned, elderIn, soldierIn, elderOut };
-	this.DoAfterDelay(5000, "NeolithicHarnessMechanicsReport", {});
+	point = at(-25, 25);
+	const cows = [0, 1, 2, 3].map(i => spawn("units/lbk/cow", point.x + 5 * i, point.y));
+	const cowWomen = [0, 1].map(i => spawn("units/lbk/support_female_citizen", point.x + 2 * i, point.y - 4));
+	point = at(-25, -25);
+	const pigs = [0, 1].map(i => spawn("units/lbk/pig", point.x + 5 * i, point.y));
+	const pigWomen = [0, 1].map(i => spawn("units/lbk/support_female_citizen", point.x + 2 * i, point.y - 4));
+	// Slaughtered at birth: cows[0] for the butchers, cows[1] left alone; pigs[0] for the butchers.
+	for (const animal of [cows[0], cows[1], pigs[0]])
+		Engine.QueryInterface(animal, IID_Health).Kill();
+	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen };
+	this.DoAfterDelay(1000, "NeolithicHarnessMechanicsButcher", {});
+	this.DoAfterDelay(5000, "NeolithicHarnessMechanicsEarly", {});
+	this.DoAfterDelay(50000, "NeolithicHarnessMechanicsReport", {});
+};
+
+Trigger.prototype.NeolithicHarnessMechanicsButcher = function()
+{
+	const m = this.neolithicMechanics;
+	// The dead entities are gone: find their carcasses by template and place.
+	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	const carcasses = cmpRangeManager.GetEntitiesByPlayer(1).concat(cmpRangeManager.GetEntitiesByPlayer(0))
+		.filter(ent => cmpTemplateManager.GetCurrentTemplateName(ent)?.startsWith("resource|"));
+	const of = template => carcasses.filter(ent => cmpTemplateManager.GetCurrentTemplateName(ent) == "resource|" + template);
+	const cowCarcasses = of("units/lbk/cow");
+	const pigCarcasses = of("units/lbk/pig");
+	m.cowCarcass = cowCarcasses[0];
+	m.leftCarcass = cowCarcasses[1];
+	m.pigCarcass = pigCarcasses[0];
+	m.leftCarcassAmount = m.leftCarcass && Engine.QueryInterface(m.leftCarcass, IID_ResourceSupply).GetCurrentAmount();
+	// Small carcasses, so that the butchers finish within the scenario.
+	for (const [carcass, women] of [[m.cowCarcass, m.cowWomen], [m.pigCarcass, m.pigWomen]])
+	{
+		if (!carcass)
+			continue;
+		Engine.QueryInterface(carcass, IID_ResourceSupply).SetAmount(20);
+		for (const woman of women)
+			Engine.QueryInterface(woman, IID_UnitAI).Gather(carcass, false);
+	}
+};
+
+/**
+ * The Elder in enemy territory does not live 50 seconds: read the auras early.
+ */
+Trigger.prototype.NeolithicHarnessMechanicsEarly = function()
+{
+	const m = this.neolithicMechanics;
+	m.early = {
+		"elderHealInTerritory": Engine.QueryInterface(m.elderIn, IID_Heal).GetHealth(),
+		"elderHealOutside": Engine.QueryInterface(m.elderOut, IID_Heal).GetHealth(),
+		"soldierIdleRegenInTerritory": ApplyValueModificationsToEntity("Health/IdleRegenRate", 0, m.soldierIn)
+	};
 };
 
 Trigger.prototype.NeolithicHarnessMechanicsReport = function()
 {
 	const m = this.neolithicMechanics;
 	const value = (path, base, entity) => ApplyValueModificationsToEntity(path, base, entity);
+	const alive = entity => !!Engine.QueryInterface(entity, IID_Health);
+	const target = woman => Engine.QueryInterface(woman, IID_UnitAI).order?.data?.target;
+	const cmpEntityLimits = QueryPlayerIDInterface(1, IID_EntityLimits);
 	print("[NEOLITHIC-MECHANICS] " + JSON.stringify({
-		"cowsGarrisonedInByre": m.garrisoned,
-		"byreTrickle": Engine.QueryInterface(m.longhouse, IID_ResourceTrickle).GetRates(),
-		"elderHealInTerritory": Engine.QueryInterface(m.elderIn, IID_Heal).GetHealth(),
-		"elderHealOutside": Engine.QueryInterface(m.elderOut, IID_Heal).GetHealth(),
-		"soldierIdleRegenInTerritory": value("Health/IdleRegenRate", 0, m.soldierIn),
+		"cowSupply": Engine.QueryInterface(m.cows[2], IID_ResourceSupply).GetCurrentAmount(),
+		"cowSupplyMax": Engine.QueryInterface(m.cows[2], IID_ResourceSupply).GetMaxAmount(),
+		"cowMilk": Engine.QueryInterface(m.cows[2], IID_ResourceTrickle).GetRates(),
+		"cowMilkInterval": Engine.QueryInterface(m.cows[2], IID_ResourceTrickle).GetInterval(),
+		"carcasses": [!!m.cowCarcass, !!m.leftCarcass, !!m.pigCarcass],
+		"leftCarcassAtDeath": m.leftCarcassAmount,
+		"leftCarcassNow": m.leftCarcass && Engine.QueryInterface(m.leftCarcass, IID_ResourceSupply)?.GetCurrentAmount(),
+		"leftCarcassTrickle": m.leftCarcass && !!Engine.QueryInterface(m.leftCarcass, IID_ResourceTrickle),
+		"liveCowsKept": [m.cows[2], m.cows[3]].filter(alive).length,
+		"cowButchersOnLiveCows": m.cowWomen.filter(woman => [m.cows[2], m.cows[3]].indexOf(target(woman)) != -1).length,
+		"pigButchersMovedOn": !alive(m.pigs[1]) || m.pigWomen.some(woman => target(woman) == m.pigs[1]),
+		"herdLimit": cmpEntityLimits.GetLimits().Cattle,
+		"herdCount": cmpEntityLimits.GetCounts().Cattle,
+		"population": QueryPlayerIDInterface(1).GetPopulationCount(),
+		...m.early,
 		"startingCows": Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).GetEntitiesByPlayer(1).filter(entity =>
-			Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).GetCurrentTemplateName(entity) == "units/lbk/cow").length - m.cows.length,
+			Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).GetCurrentTemplateName(entity) == "units/lbk/cow").length - [m.cows[2], m.cows[3]].filter(alive).length,
 		"structureHealthFactor": value("Health/Max", 1000, m.longhouse) / 1000,
 		"barterBuyFlint": QueryPlayerIDInterface(1).GetBarterMultiplier().buy.metal
 	}) + "\n");

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Slaughter animal, shared by the civilisations of the mod (docs/DEVELOPER_GUIDE.md, "Livestock"):
+  60 food, 30 s, 150 meat at once; it never grows and gives nothing alive.
+-->
+<Entity parent="gaia/fauna_pig_trainable">
+  <Auras disable=""/>
+  <Cost>
+    <BuildTime>30</BuildTime>
+    <Resources>
+      <food>60</food>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Tooltip>Raised for slaughter: kill it to gather meat quickly.</Tooltip>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+</Entity>
