@@ -8,13 +8,14 @@ the actors of `art/actors/props/units/neolithic/` (tools/build_actors.py):
 
 | mesh           | what                                                             | attach point  |
 |----------------|------------------------------------------------------------------|---------------|
-| adze           | shoe-last adze (Schuhleistenkeil): polished blade on a knee      | weapon_R/L    |
-| adze_heavy     | the long, high-backed adze of the older men's graves             | weapon_R/L    |
-| adze_flat      | flat adze (Flachhacke): short, broad and thin                    | weapon_R/L    |
+| adze           | shoe-last adze (Schuhleistenkeil): polished blade on a knee      | weapon_R      |
+| adze_heavy     | the long, high-backed adze of the older men's graves             | weapon_R      |
+| adze_flat      | flat adze (Flachhacke): short, broad and thin                    | weapon_R      |
+| adze*_fell     | the same three, blade at +X, for the felling swing               | weapon_L      |
 | hoe            | the adze on a long haft, for tilling                             | weapon_R      |
 | sickle         | wooden haft with flint blades set along its inner edge           | weapon_R      |
 | knife          | flint blade, wooden grip, lashing                                | weapon_R      |
-| pick           | red-deer antler pick                                             | weapon_R      |
+| pick           | red-deer antler pick (pick_mine: blade at +X, the mining swing)  | weapon_R      |
 | hammerstone    | quartzite cobble, for breaking rock                              | weapon_R      |
 | maul           | wooden beetle (mallet), for building                             | weapon_R      |
 | disc_mace      | drilled disc-shaped stone mace head on a haft                    | weapon_R      |
@@ -51,6 +52,11 @@ mesh units tall). Ornaments are fitted to the vanilla bodies: the bind pose of
 `m_tunic_short` and `f_dress` (read from the installed game) gives the shape
 of the neck, the arm and the waist, and the prop point's frame turns that
 model-space shape into the prop's own frame.
+
+Which way a blade must point depends on the animation that moves the hand, not
+on the tool: tools held at rest and swung in a fight are turned so that their
+blade lies at -Y (`leading`), those of the felling and mining swings keep it at
++X. A tool used in both is written twice.
 """
 
 import math
@@ -913,6 +919,24 @@ def maul_back(atlas: Atlas) -> MeshBuilder:
     return placed(b, turn("y", -38), (0.14, 0.13, -0.36))
 
 
+def leading(build: Callable[[Atlas], MeshBuilder]) -> Callable[[Atlas], MeshBuilder]:
+    """The tool turned a quarter about its haft, its blade from +X to -Y: the way a hafted tool must sit
+    in the right hand at rest and in vanilla's melee swings (`tools/build_actors.py`).
+
+    In the prop frame of `weapon_R`, 0 A.D.'s idle and walk animations of men and women hang the haft
+    from the hand with -Y (the game's -Z) pointing to the ground, and their one-handed axe swings
+    (`biped/infantry/axe/attack_melee_*`) move the head toward -Y at the blow: 0 A.D.'s own weapon axes
+    have their blade there. +X (the convention of 0 A.D.'s tool axe, `art/meshes/props/tool_axe.dae`)
+    leads only in the felling swing in the left hand and the mining swing (`biped/gatherer/gather_wood`,
+    `gather_mine`). So the shoe-last adze, its blade across the haft as a hoe's, hangs its blade down at
+    rest and strikes edge first only when turned."""
+
+    def built(atlas: Atlas) -> MeshBuilder:
+        return placed(build(atlas), turn("z", -90), (0, 0, 0))
+
+    return built
+
+
 def quiver_adze(atlas: Atlas) -> MeshBuilder:
     """The raid leader's quiver with his adze slung across it, head above the left shoulder."""
     b = quiver_back(atlas)
@@ -1140,15 +1164,22 @@ MODEL = PropSet(
     regions=REGIONS,
     paint=paint,
     props={
-        "adze": adze_standard,
-        "adze_heavy": adze_heavy,
-        "adze_flat": adze_flat,
+        # Held at rest and swung in a fight (blade leading, `leading`); the `_fell` ones in the felling swing.
+        "adze": leading(adze_standard),
+        "adze_heavy": leading(adze_heavy),
+        "adze_flat": leading(adze_flat),
+        "adze_fell": adze_standard,
+        "adze_heavy_fell": adze_heavy,
+        "adze_flat_fell": adze_flat,
         "hoe": hoe,
         "sickle": sickle,
         "knife": knife,
-        "pick": pick,
+        # The Flint miner's pick at rest; `pick_mine` in the mining swing.
+        "pick": leading(pick),
+        "pick_mine": pick,
         "hammerstone": hammerstone,
-        "maul": maul,
+        # The builder's beetle strikes with a face of its head, which the swing moves toward -Y.
+        "maul": leading(maul),
         "disc_mace": disc_mace,
         "club": club,
         "spear": spear,

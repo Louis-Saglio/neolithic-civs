@@ -54,7 +54,7 @@ SITE_XML = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 
-def template_xml(parent: str, gatherer: bool) -> str:
+def template_xml(parent: str, gatherer: bool, passive: bool = False) -> str:
     # A small load (10, at the game's own rates of 0.35 to 1.1 a second): the first shot shows the work and
     # the late one, 20 to 30 s in, the full load carried.
     small_load = (
@@ -63,10 +63,12 @@ def template_xml(parent: str, gatherer: bool) -> str:
         if gatherer
         else ""
     )
+    # A unit left idle stays put: otherwise it walks off to attack the dummies of the other stations.
+    stance = "  <UnitAI><DefaultStance>passive</DefaultStance></UnitAI>\n" if passive else ""
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <Entity parent="{parent}">
   <Health><Max>1000000</Max></Health>
-{small_load}</Entity>
+{small_load}{stance}</Entity>
 """
 
 
@@ -75,7 +77,7 @@ class Station:
     """One unit, what it works on, and how to look at it."""
 
     template: str  # the unit's template (units/lbk/...)
-    order: str  # gather | attack | repair | heal | walk (repair of a "foundation|..." target lays it first)
+    order: str  # gather | attack | repair | heal | walk | idle (repair of a "foundation|..." target lays it first)
     target: str | None = None  # template of the thing it works on, or None
     offset: tuple[float, float] = (3.0, 0.0)  # the target's offset from the unit (x, z), metres
     name: str = ""  # shot name prefix
@@ -85,7 +87,7 @@ class Station:
     yaw: float = 20.0  # from the unit's side: the unit stands left of its target
     late: int | None = None  # a second shot this many ms later (carrying what was gathered)
     walk_to: tuple[float, float] | None = None
-    foe: bool = False  # a dummy of player 2 as the target
+    foe: bool = False  # a dummy of player 2 as the target, or the `target` owned by player 2
     wounded: bool = False  # a wounded ally of player 1 as the target
     look: tuple[float, float] | None = None  # where to look, from the unit (default: halfway to the target)
 
@@ -124,13 +126,26 @@ def build(
         # Civilisation and unit: units of several civilisations share names (units/*/infantry_bow_b).
         stem = "_".join(st.template.split("/")[-2:])
         template = f"art_preview/{stem}_{st.order}"
-        templates[template] = template_xml(st.template, st.order == "gather")
+        templates[template] = template_xml(st.template, st.order == "gather", passive=st.order in ("idle", "gather"))
         x = first_x + i * spacing
         unit_tag = f"u{i}"
         # Facing the camera (which looks along +Z): rotation pi.
         items.append({"template": template, "x": x, "z": z, "angle": math.pi, "player": 1, "tag": unit_tag})
         target_tag = None
-        if st.foe or st.wounded:
+        if st.foe and st.target:
+            players = 2
+            target_tag = f"t{i}"
+            items.append(
+                {
+                    "template": st.target,
+                    "x": x + st.offset[0],
+                    "z": z + st.offset[1],
+                    "angle": 0.0,
+                    "player": 2,
+                    "tag": target_tag,
+                }
+            )
+        elif st.foe or st.wounded:
             if st.foe:
                 players = 2
             name = "art_preview/dummy" if st.foe else "art_preview/wounded"
@@ -199,7 +214,8 @@ def build(
             "pitch": st.pitch,
             "zoom": st.zoom + CHEST / math.sin(pitch),
         }
-        shots.append({**base, "name": f"{st.name or st.order}_{stem}", "orders": [order], "settle": st.settle})
+        orders = [] if st.order == "idle" else [order]
+        shots.append({**base, "name": f"{st.name or st.order}_{stem}", "orders": orders, "settle": st.settle})
         if st.late:
             shots.append({**base, "name": f"{st.name or st.order}_{stem}_late", "settle": st.late})
     return items, shots, templates, players
@@ -237,6 +253,36 @@ def fight(soldier: str, ranged: bool) -> Station:
 def walk(unit: str, x: float) -> Station:
     return Station(unit, "walk", name="walk", settle=2500, yaw=90, walk_to=(x, CENTRE - 14.0), look=(2.0, -3.0))
 
+
+def hafted(unit: str, building: bool = True, fell: bool = False) -> list[Station]:
+    """A unit with a hafted tool at rest, striking a unit (twice, two moments of the swing), striking a
+    building (no capture), and felling a tree: where the blade points in each animation."""
+    stations = [
+        Station(unit, "idle", name="idle", settle=2500, zoom=6.5, yaw=60, look=(0.0, 0.0)),
+        Station(unit, "attack", offset=(2.0, 0.0), foe=True, name="fight", settle=3000, late=1100, zoom=7.5),
+    ]
+    if building:
+        stations.append(
+            Station(
+                unit,
+                "attack",
+                HUT,
+                (11.0, 0.0),
+                foe=True,
+                name="fight_building",
+                settle=6000,
+                late=900,
+                zoom=8,
+                yaw=35,
+                look=(2.0, 0.0),
+            )
+        )
+    if fell:
+        stations.append(Station(unit, "gather", TREE, (2.0, 2.5), name="tree", settle=5000, late=900))
+    return stations
+
+
+HUT = "structures/lbk/storage_pits"
 
 SCENES = {
     "work_woman": lambda n=None: build(work(U + "support_female_citizen"), n),
@@ -370,6 +416,27 @@ SCENES = {
             )
         ],
         n,
+    ),
+    # Hafted tools (adzes, axe-hammers, the miner's pick) at rest and in every swing.
+    "hafted": lambda n=None: build(
+        [
+            *hafted(U + "infantry_adze_b", fell=True),
+            *hafted(U + "champion_infantry_adze"),
+            *hafted(U + "hero_armring", building=False),
+            Station(U + "support_flint_miner", "idle", name="idle", settle=2500, zoom=6.5, yaw=60, look=(0.0, 0.0)),
+            Station(U + "support_flint_miner", "gather", FLINT, (2.5, 3.0), name="flint", settle=5000, late=900),
+        ],
+        n,
+        spacing=30.0,
+    ),
+    "hafted_derived": lambda n=None: build(
+        [
+            *hafted("units/tryp/infantry_axe_hammer_b"),
+            *hafted("units/yamn/infantry_axe_hammer_b", building=False),
+            *hafted("units/tryp/champion_copper_axe", building=False),
+        ],
+        n,
+        spacing=30.0,
     ),
     "heal": lambda n=None: build(
         [

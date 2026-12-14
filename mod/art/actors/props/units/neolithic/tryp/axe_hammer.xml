@@ -4,7 +4,7 @@
   <castshadow/>
   <group>
     <variant name="Base">
-      <mesh>props/neolithic/tryp/axe_hammer.dae</mesh>
+      <mesh>props/neolithic/tryp/axe_hammer_held.dae</mesh>
       <textures>
         <texture file="props/neolithic/tryp/tools.png" name="baseTex"/>
         <texture file="props/neolithic/tryp/tools_norm.png" name="normTex"/>

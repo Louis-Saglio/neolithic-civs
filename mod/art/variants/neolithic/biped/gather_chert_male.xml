@@ -4,7 +4,7 @@
     <animation file="biped/gatherer/gather_mine.dae" name="gather_chert" speed="120" event="0.4"/>
   </animations>
   <props>
-    <prop attachpoint="weapon_R" actor="props/units/neolithic/pick.xml"/>
+    <prop attachpoint="weapon_R" actor="props/units/neolithic/pick_mine.xml"/>
     <prop attachpoint="weapon_L"/>
     <prop attachpoint="weapon_bow"/>
     <prop attachpoint="shield"/>

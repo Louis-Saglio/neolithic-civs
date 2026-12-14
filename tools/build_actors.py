@@ -92,10 +92,14 @@ PROPS = [
     "adze",
     "adze_heavy",
     "adze_flat",
+    "adze_fell",
+    "adze_heavy_fell",
+    "adze_flat_fell",
     "hoe",
     "sickle",
     "knife",
     "pick",
+    "pick_mine",
     "hammerstone",
     "maul",
     "disc_mace",
@@ -254,18 +258,22 @@ def write_variants() -> list[str]:
         xml_file(CAPE_VARIANTS / f"{stem}.xml", bare_variant(text))
         stems.append(stem)
 
-    knife, pick, hammer, sickle, maul = (TOOL.format(n) for n in ("knife", "pick", "hammerstone", "sickle", "maul"))
+    knife, pick, hammer, sickle, maul = (
+        TOOL.format(n) for n in ("knife", "pick_mine", "hammerstone", "sickle", "maul")
+    )
     for sex, s in SEX_LETTER.items():
-        # Felling: the adze held in both hands, vanilla's felling swing; one variant per adze.
+        # Felling: the adze held in both hands, vanilla's felling swing; one variant per adze. The swing in
+        # the left hand leads with the prop's +X, the blade of the `_fell` meshes; carried to the tree, the
+        # adze hangs as at rest (tools/blender/lbk_tools.py, `leading`).
         for adze in ("adze", "adze_heavy", "adze_flat"):
-            tool = TOOL.format(adze)
+            tool = TOOL.format(f"{adze}_fell")
             if sex == "male":
                 put(
                     f"approach_tree_{adze}",
                     variant(
                         "approach_tree",
                         [animation("biped/gatherer/idle_axe_01.dae", "Idle", 20), *walk("biped/gatherer/walk_axe.dae")],
-                        {"weapon_L": tool},
+                        {"weapon_L": TOOL.format(adze)},
                     ),
                 )
             put(

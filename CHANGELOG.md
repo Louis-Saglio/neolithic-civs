@@ -232,6 +232,13 @@
 
 ### Fixed
 
+- Hafted tools sit as gravity and the blow want: the Linear Pottery adzes
+  (every rank, champion and hero), the Trypillia and Yamnaya axe-hammers and
+  copper axes and the Flint miner's antler pick hang their head down at
+  rest, and the adzes and axes strike blade first when they attack a unit
+  or a building (the blade stuck out sideways in both); felling and mining
+  keep their own copies of the tools, whose swings lead the other way. The
+  builder's beetle strikes with the face of its head.
 - Units no longer show 0 A.D.'s *Battering Team* aura: the mod has no rams.
 - Missing prop points: the burnt Emmer field (smoke, embers) and the garrison
   flag of the Storage pits, Carpentry yard, Toolmaker's yard, Exchange place,

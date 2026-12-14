@@ -327,6 +327,20 @@ leaves `git status` clean.
   vanilla skeleton: Blender Z is the long axis (grip at the origin), X where a
   blade points, Y the thickness. They are written in metres and scaled by
   2.24 (`UNITS_PER_METRE`, a 1.72 m person is 3.85 mesh units).
+- **Which way a blade points** depends on the animation that moves the hand.
+  In the right hand, 0 A.D.'s idle and walk animations hang the haft with the
+  frame's -Y toward the ground, and its one-handed axe swings move the head
+  toward -Y at the blow (0 A.D.'s weapon axes have their blade there); +X
+  leads only in the felling swing (left hand) and the mining swing. So the
+  tools held at rest and swung in fights (adzes, the axe-hammers, the
+  miner's pick, the builder's beetle) are written turned a quarter about the
+  haft (`leading` in `tools/blender/lbk_tools.py`; the Woikos axe-hammer as
+  `axe_hammer_held.dae` by `tools/make_trypillia_art.py`), and the felling
+  and mining variants hold copies with the blade at +X (`adze_fell`,
+  `adze_heavy_fell`, `adze_flat_fell`, `pick_mine`). A new hafted tool is
+  checked with `tools/art-preview/preview.py --scene hafted` (and
+  `hafted_derived`): each unit at rest, striking a unit, striking a building
+  and felling or mining, close up.
 
 ### Buildings
 
@@ -492,6 +506,7 @@ tools/art-preview/preview.py --row units/britons/citizen_female.xml units/neolit
 tools/art-preview/preview.py --row "units/lbk/infantry_adze_b|" "units/lbk/cow|"   # templates, with a '|'
 tools/art-preview/preview.py --scene work_woman  # real units at work (tools/art-preview/scenes.py)
 tools/art-preview/preview.py --scene new_units   # the second army: fighting, mining (also new_vehicles)
+tools/art-preview/preview.py --scene hafted      # hafted tools at rest, striking a unit and a building, felling, mining
 tools/art-preview/preview.py longhouse_stage3 --shots corner
 tools/art-preview/preview.py --row "structures/lbk/storage_pits|" --show-gui --select 0   # selection panel
 tools/art-preview/preview.py --scene-file village.json   # a scene written by a script (below)

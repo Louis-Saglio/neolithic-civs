@@ -12,7 +12,9 @@ subtype, building, fighting) carries over:
     flax with red-brown shading (skeletal/neolithic/tryp_*.png);
   - Axe-hammer Warrior: the adze actor with a stone axe (the Woikos axe,
     meshes/props/neolithic/tryp/axe_hammer.dae, textures/skins/props/neolithic/tryp/tools.png),
-    which it keeps in hand when it fights;
+    which it keeps in hand when it fights; the axe is held as `axe_hammer_held.dae`, the same mesh
+    turned a quarter about its haft so that the blade hangs down at rest and leads in the swing
+    (tools/blender/lbk_tools.py, `leading`);
   - Copper-axe Bearer: the same axe with a copper-tinted texture;
   - Dart Thrower: the unarmed actor with 0 A.D.'s javelin and javelin throw;
   - Spearman: the guard source actor (a flint-tipped spear, a hide over the
@@ -30,6 +32,7 @@ Pottery unit actors change, so that Trypillia keeps their animations.
 """
 
 import io
+import re
 import zipfile
 from pathlib import Path
 
@@ -56,7 +59,7 @@ AXE_PROP = """<?xml version="1.0" encoding="utf-8"?>
   <castshadow/>
   <group>
     <variant name="Base">
-      <mesh>props/neolithic/tryp/axe_hammer.dae</mesh>
+      <mesh>props/neolithic/tryp/axe_hammer_held.dae</mesh>
       <textures>
         <texture file="props/neolithic/tryp/{texture}.png" name="baseTex"/>
         <texture file="props/neolithic/tryp/tools_norm.png" name="normTex"/>
@@ -88,6 +91,27 @@ FLAG = """<?xml version="1.0" encoding="utf-8"?>
   <material>basic_trans_norm_spec.xml</material>
 </actor>
 """
+
+
+def held_axe():
+    """`axe_hammer_held.dae`: the Woikos axe (blade at +X of the prop frame, as 0 A.D.'s tool axe) turned a
+    quarter about its haft, blade to the prop frame's -Y, as `leading` turns the Linear Pottery tools.
+    In the COLLADA file's Y-up axes a Blender point (x, y, z) is (x, z, -y): the turn maps (X, Y, Z) to
+    (-Z, Y, X), for positions and normals alike."""
+    meshes = ART / "meshes/props/neolithic/tryp"
+    text = (meshes / "axe_hammer.dae").read_text()
+
+    def turned(match):
+        values = [float(v) for v in match.group(2).split()]
+        out = []
+        for i in range(0, len(values), 3):
+            x, y, z = values[i : i + 3]
+            out += [-z, y, x]
+        return match.group(1) + " ".join(f"{v:.6g}" for v in out) + match.group(3)
+
+    text, count = re.subn(r'(<float_array id="[^"]*-(?:pos|nrm)-array"[^>]*>)([^<]*)(<)', turned, text)
+    assert count == 2, "axe_hammer.dae: positions and normals not found"
+    (meshes / "axe_hammer_held.dae").write_text(text)
 
 
 def gradient(image, dark, light):
@@ -123,6 +147,7 @@ def actors():
     OUT_ACTORS.mkdir(parents=True, exist_ok=True)
     props = ART / "actors/props/units/neolithic/tryp"
     props.mkdir(parents=True, exist_ok=True)
+    held_axe()
     (props / "axe_hammer.xml").write_text(AXE_PROP.format(what="Stone axe-hammer", texture="tools"))
     (props / "copper_axe.xml").write_text(AXE_PROP.format(what="Copper hammer-axe", texture="tools_copper"))
     derive("unarmed_female.xml", "worker_female.xml", "Household Worker, female")

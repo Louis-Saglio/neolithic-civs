@@ -5,7 +5,7 @@
   </animations>
   <props>
     <prop attachpoint="weapon_R"/>
-    <prop attachpoint="weapon_L" actor="props/units/neolithic/adze_flat.xml"/>
+    <prop attachpoint="weapon_L" actor="props/units/neolithic/adze_flat_fell.xml"/>
     <prop attachpoint="weapon_bow"/>
     <prop attachpoint="shield"/>
     <prop attachpoint="shield_arm"/>
