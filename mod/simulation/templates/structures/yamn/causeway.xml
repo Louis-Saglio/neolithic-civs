@@ -15,6 +15,6 @@
     </Requirements>
   </Identity>
   <VisualActor>
-    <Actor>structures/germans/wooden_wall_gate.xml</Actor>
+    <Actor>structures/neolithic/tryp/causeway.xml</Actor>
   </VisualActor>
 </Entity>

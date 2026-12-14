@@ -15,6 +15,6 @@
     </Requirements>
   </Identity>
   <VisualActor>
-    <Actor>structures/neolithic/ditch_short.xml</Actor>
+    <Actor>structures/neolithic/tryp/ditch_short.xml</Actor>
   </VisualActor>
 </Entity>

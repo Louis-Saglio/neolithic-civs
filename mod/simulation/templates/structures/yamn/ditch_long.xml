@@ -24,6 +24,6 @@
     </Gate>
   </Upgrade>
   <VisualActor>
-    <Actor>structures/neolithic/ditch_long.xml</Actor>
+    <Actor>structures/neolithic/tryp/ditch_long.xml</Actor>
   </VisualActor>
 </Entity>

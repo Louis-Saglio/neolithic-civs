@@ -17,7 +17,7 @@
   </Cost>
   <Footprint replace="">
     <Circle radius="25.0"/>
-    <Height>9.0</Height>
+    <Height>14.0</Height>
   </Footprint>
   <Identity>
     <Civ>yamn</Civ>
@@ -30,6 +30,7 @@
     <Static width="42.0" depth="42.0"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/germans/wonder.xml</Actor>
+    <Actor>structures/neolithic/yamn_great_kurgan.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_yamn_great_kurgan.xml</FoundationActor>
   </VisualActor>
 </Entity>

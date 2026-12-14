@@ -21,8 +21,8 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Circle radius="12.0"/>
-    <Height>5.0</Height>
+    <Circle radius="13.5"/>
+    <Height>8.0</Height>
   </Footprint>
   <Identity>
     <Civ>yamn</Civ>
@@ -43,7 +43,7 @@
     <stone>20</stone>
   </Loot>
   <Obstruction>
-    <Static width="20.0" depth="20.0"/>
+    <Static width="24.0" depth="24.0"/>
   </Obstruction>
   <TerritoryInfluence>
     <Root>true</Root>
@@ -68,7 +68,7 @@
     <Range>50</Range>
   </Vision>
   <VisualActor>
-    <Actor>props/special/eyecandy/standing_stones.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn_kurgan.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_yamn_kurgan.xml</FoundationActor>
   </VisualActor>
 </Entity>
