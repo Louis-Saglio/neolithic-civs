@@ -19,9 +19,9 @@ a bed 1 m wide and 2.4 m long, a fixed axle under each end, a driver's box
 seat on vertical struts, a pole to a yoke over a pair of oxen. The Tilt wagon
 adds a tilt of painted reed mats on bent hoops (red, white and black stripes,
 one band in the owner's colour); the Trade wagon carries bundled hides; the
-Shelter wagon (a hypothesis) is screened on both sides by hides stretched on
-tall stakes, a painted mat across each end, so that archers inside are
-covered. Sizes
+Shelter wagon (a hypothesis) is screened on both sides by whole hides tied
+by their legs to tall stakes and wattle hurdles under hides, a painted mat
+across each end, so that archers inside are covered. Sizes
 are real sizes times 2.3, the scale of the units (wheels 80 cm across, gauge
 1.6 m). The oxen are the mod's cattle (fauna/neolithic/cow.xml) at two prop
 points, so they walk, idle and fall with the wagon.
@@ -181,11 +181,14 @@ def paint_pot(h: int, w: int, yamnaya: bool) -> Painted:
 
 
 def paint_stone(h: int, w: int) -> Painted:
-    """Quarried sandstone blocks: pale grey-brown, pitted."""
+    """Quarried sandstone blocks: warm brown and ochre, stained with iron, pitted (a grey stone reads pale
+    blue under the game's sky light)."""
     n = fbm((h, w), beta=2.4, seed=455)
     pits = smoothstep(0.72, 0.88, fbm((h, w), beta=0.8, seed=456))
-    rgb = mix(hex_rgb("#7E766A"), hex_rgb("#B8AE9A"), np.clip(n * 1.2, 0, 1))
-    rgb *= (1 - 0.3 * pits)[..., None]
+    stain = smoothstep(0.55, 0.8, fbm((h, w), beta=1.6, seed=457))
+    rgb = mix(hex_rgb("#5E4A36"), hex_rgb("#957A58"), np.clip(n * 1.2, 0, 1))
+    rgb = mix(rgb, hex_rgb("#8A5A34"), stain * 0.6)
+    rgb *= (1 - 0.35 * pits)[..., None]
     return Painted(np.clip(rgb, 0, 1), n - pits)
 
 
@@ -438,32 +441,60 @@ def wagon_body(atlas: Atlas, load: str) -> MeshBuilder:
     return b
 
 
+def stretched_hide(
+    b: MeshBuilder, atlas: Atlas, x: float, sign: int, y0: float, y1: float, z0: float, z1: float, smooth
+):
+    """A whole hide hung in a side bay: the outline of a skin (its sides drawn in between the four leg
+    tabs, the tabs tied to the stakes with cords), bulging out and sagging so that it does not read as a
+    board."""
+    hide, cord = atlas.uv("hide"), atlas.uv("cord")
+
+    def surface(s, t):
+        pinch_s = 0.5 + (s - 0.5) * (1 - 0.3 * math.sin(math.pi * t))  # the flanks drawn in
+        pinch_t = 0.5 + (t - 0.5) * (1 - 0.22 * math.sin(math.pi * s))  # the neck and tail edges
+        y = y0 + (y1 - y0) * pinch_s
+        z = z0 + (z1 - z0) * pinch_t - 0.08 * math.sin(math.pi * s) * (1 - t)  # the lower edge sags
+        bulge = 0.12 * math.sin(math.pi * s) * math.sin(math.pi * t)
+        return (x + sign * bulge, y, z)
+
+    b.grid(surface, 6, 6, hide, smooth=smooth, flip=sign < 0)
+    for s, t in ((0, 0), (1, 0), (0, 1), (1, 1)):  # the leg tabs tied to the stakes
+        p = np.array(surface(s, t))
+        stake = np.array((x, y0 - 0.07 if s == 0 else y1 + 0.07, p[2]))
+        b.tube([tuple(p), tuple(stake)], [0.02, 0.02], 4, cord)
+
+
+def hurdle(b: MeshBuilder, atlas: Atlas, x: float, y0: float, y1: float, z0: float, z1: float, seed: int):
+    """A wattle hurdle in a side bay: upright rods and withies woven in and out of them."""
+    oak, rods = atlas.uv("oak"), np.linspace(y0, y1, 5)
+    for y in rods:
+        b.beam((x, y, z0), (x, y, z1 + 0.06), 0.022, 4, oak)
+    rng = np.random.RandomState(700 + seed)
+    for k, z in enumerate(np.arange(z0 + 0.06, z1, 0.085)):
+        ys = np.linspace(y0 - 0.02, y1 + 0.02, 9)
+        path = [(x + 0.035 * (1 if (j + k) % 2 else -1), y, z + rng.uniform(-0.01, 0.01)) for j, y in enumerate(ys)]
+        b.tube(path, [0.03] * len(path), 5, oak)
+
+
 def shelter(b: MeshBuilder, atlas: Atlas) -> None:
-    """The Shelter wagon (a hypothesis): tall stakes along both sides of the bed with hides stretched
-    between them to above a man's head, a painted mat across the back and one behind the driver's seat,
-    the tops of the hides lashed to a rail; a rolled hide and a pot on the floor inside."""
+    """The Shelter wagon (a hypothesis): tall stakes along both sides of the bed, whole hides and wattle
+    hurdles under hides between them to above a man's head, a painted mat across the back and one behind
+    the driver's seat, a rail along the stake tops; a rolled hide and a pot on the floor inside."""
     top = 3.75
-    oak, hide, mat = atlas.uv("oak"), atlas.uv("hide"), atlas.uv("mat")
+    oak, mat = atlas.uv("oak"), atlas.uv("mat")
     ys = np.linspace(BED_Y0 + 0.95, BED_Y1 - 0.05, 5)
     for x in (-BED_X - 0.06, BED_X + 0.06):
         for y in ys:  # the stakes, lashed to the side boards
             b.beam((x, y, FLOOR - 0.1), (x * 1.04, y, top + 0.2), 0.065, 6, oak, cap=atlas.uv("end_grain"))
         b.beam((x * 1.04, ys[0], top - 0.05), (x * 1.04, ys[-1], top - 0.05), 0.05, 5, oak)  # the rail
-        for k in range(len(ys) - 1):  # a hide between each pair of stakes, sagging a little
+        sign = 1 if x > 0 else -1
+        for k in range(len(ys) - 1):  # hides and wattle hurdles in turn between the stakes
             y0, y1 = ys[k] + 0.07, ys[k + 1] - 0.07
-            sign = 1 if x > 0 else -1
-
-            def panel(s, t, y0=y0, y1=y1, x=x, sign=sign):
-                y = y0 + (y1 - y0) * s
-                z = SIDE_TOP - 0.25 + (top - 0.1 - SIDE_TOP + 0.25) * t
-                sag = 0.06 * math.sin(math.pi * s) * math.sin(math.pi * t)
-                return (x * 1.02 - sign * sag, y, z)
-
-            b.grid(panel, 3, 3, hide, smooth=("shelter", k, sign), flip=x < 0)
-            for t in (0.25, 0.75):  # lashings of the hide to the stakes
-                z = SIDE_TOP + (top - SIDE_TOP) * t
-                for y in (y0, y1):
-                    b.beam((x * 1.0, y, z - 0.04), (x * 1.06, y, z + 0.04), 0.025, 4, atlas.uv("cord"))
+            if (k + (sign > 0)) % 2:
+                hurdle(b, atlas, x * 1.02, y0, y1, SIDE_TOP - 0.2, SIDE_TOP + 1.0, seed=k + 3 * (sign > 0))
+                stretched_hide(b, atlas, x * 1.03, sign, y0, y1, SIDE_TOP + 0.85, top - 0.1, ("shelter", k, sign))
+            else:
+                stretched_hide(b, atlas, x * 1.02, sign, y0, y1, SIDE_TOP - 0.25, top - 0.1, ("shelter", k, sign))
     for y, flip in ((ys[-1] + 0.02, False), (ys[0] - 0.02, True)):  # painted mats across the back and the front
 
         def end(s, t, y=y):
