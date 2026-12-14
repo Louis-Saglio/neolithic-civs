@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "wheel.png",
+	"icon": "yamn/plank_wheels.png",
 	"researchTime": 40,
 	"tooltip": "Ox wagons and Tilt wagons −25 % training time and +20 % health.",
 	"modifications": [

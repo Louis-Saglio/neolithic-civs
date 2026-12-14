@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "tenement.png",
+	"icon": "tryp/upper_floors.png",
 	"researchTime": 60,
 	"tooltip": "Houses can be upgraded to Two-storey Houses.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

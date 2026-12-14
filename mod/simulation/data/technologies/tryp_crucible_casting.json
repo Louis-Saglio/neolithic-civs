@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "forging.png",
+	"icon": "tryp/crucible_casting.png",
 	"researchTime": 80,
 	"tooltip": "Trains Copper-axe Bearers at the Plaza Hall.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

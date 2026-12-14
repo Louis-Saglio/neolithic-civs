@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "metal_pot.png",
+	"icon": "tryp/polychrome_ware.png",
 	"researchTime": 60,
 	"tooltip": "Ox Sledges +10 % trade gain; barter sell prices +10 %.",
 	"modifications": [

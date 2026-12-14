@@ -67,7 +67,7 @@ civilisation code (`lbk_`).
 | `tools/pyrogenesis_files.py` | Reads and writes the engine's `.pmd` meshes and `.psa` animations (used by the tools above). |
 | `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
-| `tools/make_portraits.py [name...]` | Renders the Linear Pottery portraits (technologies, units, structures) with Blender (section Art, Portraits). |
+| `tools/make_portraits.py [name...]` | Renders the portraits (Linear Pottery technologies, units and structures; Trypillia and Yamnaya technologies and vehicles) with Blender (section Art, Portraits). |
 | `tools/make_trypillia_art.py` | Derives the Cucuteni–Trypillia unit actors from the Linear Pottery ones (other clothes and weapons, same animations), its axe props, rally flag, emblem and minimap frame. |
 | `tools/make_yamnaya_art.py` | Derives the Yamnaya unit actors from the Linear Pottery ones (hide clothing, no Linear Pottery ornaments, their own weapons, same animations). Both derivations use `tools/actor_derivation.py`. |
 | `tools/build_vehicles.py` | Models the Yamnaya wagons (skinned meshes and animations written as `.pmd`/`.psa`) and the Cucuteni–Trypillia ox sledge, their texture and actors (section Art, Vehicles). |
@@ -421,13 +421,13 @@ draw its construction preview.
 
 ### Portraits
 
-`tools/make_portraits.py` renders every Linear Pottery icon with Blender
+`tools/make_portraits.py` renders the mod's icons with Blender
 (Cycles on the CPU) and lays each render on the dark backdrop of 0 A.D.'s
 portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 
 | Kind | Source | Output |
 |---|---|---|
-| Technologies | a small modelled scene per technology, `tools/blender/tech_icons.py` | `technologies/lbk/<name>.png`, 128 px; the technology's `icon` is `lbk/<name>.png` |
+| Technologies | a small modelled scene per technology, `tools/blender/tech_icons.py`; a scene of another civilisation is registered as `<civ>/<name>` (`yamn/plank_wheels`) | `technologies/<civ>/<name>.png`, 128 px; the technology (`<civ>_<name>.json` or `<name>_<civ>.json`) gets `icon` `<civ>/<name>.png` |
 | Units | the actor of `units/lbk/<template>`, posed by its idle animation, from the knees up | `units/lbk/<template>.png`, 256 px |
 | Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
 | Vehicles of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py` (the Yamnaya wagons, the Trypillia ox sledge), seen from behind the vehicle with its team beyond | `units/<civ>/<template>.png`, 256 px |

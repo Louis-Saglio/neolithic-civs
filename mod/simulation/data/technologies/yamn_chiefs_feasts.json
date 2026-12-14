@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "fist_spear_fire.png",
+	"icon": "yamn/chiefs_feasts.png",
 	"researchTime": 60,
 	"tooltip": "Batch training time of units trained at the Feasting ground reduced (batch time exponent −0.1).",
 	"modifications": [

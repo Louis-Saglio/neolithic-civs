@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Central place.",
-	"icon": "trade_caravan.png",
+	"icon": "yamn/wagon_convoys.png",
 	"researchTime": 80,
 	"tooltip": "Trade wagons +25 % health and +10 % walk speed.",
 	"modifications": [

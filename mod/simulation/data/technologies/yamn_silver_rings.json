@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Central place.",
-	"icon": "coins.png",
+	"icon": "yamn/silver_rings.png",
 	"researchTime": 80,
 	"tooltip": "Barter: buy prices −5 % and sell prices +5 % (fees −10 %).",
 	"modifications": [

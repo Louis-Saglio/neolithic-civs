@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Caucasian exchange.",
-	"icon": "battle_axe_02.png",
+	"icon": "yamn/porphyrite_maces.png",
 	"researchTime": 60,
 	"tooltip": "Axe-hammer warriors and Mace-bearers +15 % crush attack.",
 	"modifications": [

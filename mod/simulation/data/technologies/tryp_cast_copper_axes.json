@@ -22,7 +22,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site Requires Crucible Casting, Sandstone Shaft-hole Axes.",
-	"icon": "battle_axe_02.png",
+	"icon": "tryp/cast_copper_axes.png",
 	"researchTime": 80,
 	"tooltip": "Melee infantry +15 % attack.",
 	"modifications": [

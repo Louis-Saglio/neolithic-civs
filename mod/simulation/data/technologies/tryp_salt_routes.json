@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "amphore.png",
+	"icon": "tryp/salt_routes.png",
 	"researchTime": 60,
 	"tooltip": "Traders +15 % trade gain.",
 	"modifications": [

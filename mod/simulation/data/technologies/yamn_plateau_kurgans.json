@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "sentries.png",
+	"icon": "yamn/plateau_kurgans.png",
 	"researchTime": 60,
 	"tooltip": "Kurgans +30 % vision and +20 % health.",
 	"modifications": [

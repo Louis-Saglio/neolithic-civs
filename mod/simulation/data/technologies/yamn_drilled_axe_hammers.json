@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "battle_axe.png",
+	"icon": "yamn/drilled_axe_hammers.png",
 	"researchTime": 40,
 	"tooltip": "Melee citizen-soldiers +15 % attack.",
 	"modifications": [

@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site Requires Crucible Casting.",
-	"icon": "anvil.png",
+	"icon": "tryp/forged_copper.png",
 	"researchTime": 80,
 	"tooltip": "Copper-axe Bearers and the Axe-bearer +20 % hack attack and +1 hack resistance.",
 	"modifications": [

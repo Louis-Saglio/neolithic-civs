@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "battle_axe.png",
+	"icon": "tryp/sandstone_axes.png",
 	"researchTime": 60,
 	"tooltip": "Melee infantry +15 % attack.",
 	"modifications": [

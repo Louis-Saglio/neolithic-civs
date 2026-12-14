@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "fist_spear_fire.png",
+	"icon": "tryp/neighbourhood_muster.png",
 	"researchTime": 80,
 	"tooltip": "Neighbourhood Halls: batch training time −10 %.",
 	"modifications": [

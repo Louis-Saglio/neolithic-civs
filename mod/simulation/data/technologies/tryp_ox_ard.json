@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site Requires Ox Traction.",
-	"icon": "plow.png",
+	"icon": "tryp/ox_ard.png",
 	"researchTime": 80,
 	"tooltip": "Workers +10 % grain gather rate.",
 	"modifications": [

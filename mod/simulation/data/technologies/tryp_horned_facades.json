@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "statue_face_stone.png",
+	"icon": "tryp/horned_facades.png",
 	"researchTime": 60,
 	"tooltip": "Houses +25 % capture points.",
 	"modifications": [

@@ -8,13 +8,13 @@ and structures their own actors as the game shows them
 lays each render on the shared dark backdrop of 0 A.D.'s portraits and writes
 it at the game's size under mod/art/textures/ui/session/portraits/:
 
-    technologies/lbk/<name>.png         128 x 128
+    technologies/<civ>/<name>.png       128 x 128
     units/lbk/<template>.png            256 x 256
     structures/lbk/<template>.png       256 x 256
 
     tools/make_portraits.py [--blender /usr/sbin/blender] [--keep DIR] [NAME ...]
 
-NAME is a technology scene (`flint_sickles`) or a portrait path
+NAME is a technology scene (`flint_sickles`, `yamn/plank_wheels`) or a portrait path
 (`units/lbk/infantry_adze.png`); without names, everything. Rendering is
 deterministic (fixed seeds), so a rerun only changes the icons whose scene or
 model changed. Rerun after a model changes. Each template and technology with a
@@ -194,17 +194,17 @@ def set_icons():
         path = TEMPLATES / f"{template}.xml"
         if path.exists() and (PORTRAITS / icon).exists() and set_template_icon(path, icon):
             changed.append(path)
-    for png in sorted((PORTRAITS / "technologies/lbk").glob("*.png")):
-        name = png.stem
+    for png in sorted((PORTRAITS / "technologies").glob("*/*.png")):
+        name, civ = png.stem, png.parent.name
         candidates = [
-            TECHNOLOGIES / f"lbk_{name}.json",
-            TECHNOLOGIES / f"{name}_lbk.json",
-            TECHNOLOGIES / "civbonuses" / f"lbk_{name}.json",
+            TECHNOLOGIES / f"{civ}_{name}.json",
+            TECHNOLOGIES / f"{name}_{civ}.json",
+            TECHNOLOGIES / "civbonuses" / f"{civ}_{name}.json",
         ]
         for tech in candidates:
             if tech.exists():
                 text = tech.read_text()
-                icon = f"lbk/{png.name}"
+                icon = f"{civ}/{png.name}"
                 if json.loads(text).get("icon") != icon:
                     text = re.sub(r'"icon":\s*"[^"]*"', f'"icon": "{icon}"', text, count=1)
                     tech.write_text(text)

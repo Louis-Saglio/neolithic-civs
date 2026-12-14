@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Central place. Requires Horse keeping.",
-	"icon": "horse_trainer.png",
+	"icon": "yamn/mares_milk.png",
 	"researchTime": 80,
 	"tooltip": "Horses give milk: 1.5 food per 5 s.",
 	"modifications": [

@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Smelting and bivalve moulds.",
-	"icon": "sword_01.png",
+	"icon": "yamn/copper_daggers.png",
 	"researchTime": 60,
 	"tooltip": "Melee citizen-soldiers +1 hack attack; champions +10 % hack attack.",
 	"modifications": [

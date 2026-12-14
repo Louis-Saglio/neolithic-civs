@@ -17,7 +17,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "laurel_wreath.png",
+	"icon": "tryp/central_assembly.png",
 	"researchTime": 80,
 	"tooltip": "Plaza Halls −25 % train time; Workers +5 % gather rates; Houses −15 % capture points.",
 	"modifications": [

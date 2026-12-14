@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "handcart_empty.png",
+	"icon": "yamn/wagon_households.png",
 	"researchTime": 60,
 	"tooltip": "Tilt wagons train Herders.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

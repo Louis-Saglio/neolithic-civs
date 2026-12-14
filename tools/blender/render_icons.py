@@ -2,7 +2,7 @@
 
     blender -b --factory-startup -P tools/blender/render_icons.py -- OUT_DIR ZIP [NAME ...]
 
-NAME is a technology scene of tech_icons.py (`flint_sickles`) or a portrait
+NAME is a technology scene of tech_icons.py (`flint_sickles`, `yamn/plank_wheels`) or a portrait
 path of portrait_scenes.py (`units/lbk/infantry_adze.png`); without names,
 everything. Each render goes to OUT_DIR/<portrait path>, and one line
 `[ICON] <portrait path> <size> [badge]` is printed per render.
@@ -40,7 +40,8 @@ def main():
             "lights": {**TECH_LIGHTS, **view.get("lights", {})},
             "look": view.get("look", TECH_LOOK),
         }
-        jobs.append((f"technologies/{view.get('civ', 'lbk')}/{name}.png", name, build, view, 128))
+        path = f"technologies/{name}.png" if "/" in name else f"technologies/lbk/{name}.png"
+        jobs.append((path, name, build, view, 128))
     for path, actor, view, kind, pose in portrait_scenes.portraits(assets):
 
         def build(_palette, a=actor, k=kind, ps=pose):

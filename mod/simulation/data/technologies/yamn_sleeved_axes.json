@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Central place. Requires Smelting and bivalve moulds.",
-	"icon": "wood_axe_03.png",
+	"icon": "yamn/sleeved_axes.png",
 	"researchTime": 80,
 	"tooltip": "Axe-hammer warriors +10 % hack attack; Copper-axe warriors +15 % hack attack; Workers +10 % wood gather rate.",
 	"modifications": [

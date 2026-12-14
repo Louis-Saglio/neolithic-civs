@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "statue_face_stone.png",
+	"icon": "yamn/carved_stelae.png",
 	"researchTime": 60,
 	"tooltip": "Unlocks the Carved stela.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

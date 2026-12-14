@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "forging.png",
+	"icon": "yamn/smelting.png",
 	"researchTime": 60,
 	"tooltip": "Smith's hearths −15 % research time. Required by every copper technology.",
 	"modifications": [

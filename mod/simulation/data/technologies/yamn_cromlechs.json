@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "crenelations.png",
+	"icon": "yamn/cromlechs.png",
 	"researchTime": 60,
 	"tooltip": "Kurgans +25 % territory radius.",
 	"modifications": [
