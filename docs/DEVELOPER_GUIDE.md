@@ -57,7 +57,7 @@ civilisation code (`lbk_`).
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every loading-screen tip names only the mod's own text and image (512 x 512). |
-| `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
+| `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/make_hide_skins.py` | Recolours the Linear Pottery clothing textures into the Yamnaya hide clothing. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
@@ -235,7 +235,8 @@ A civilisation adds to its player template:
 Flint is the engine resource `metal` with the display name "Flint", so the
 GUI, the barter, the AI and every vanilla mine work unchanged. Its subtypes
 (`ore` shown as Flint, `chert`, `obsidian`, `radiolarite`, `ruins`) each need
-a GUI icon (`gui/common/resources/metal_<subtype>.xml`), a gather cursor, and
+a GUI icon (`gui/common/resources/metal_<subtype>.xml`), a gather cursor
+(`tools/build_cursors.py`: the Flint icon in the colour of the stone), and
 `gather_<subtype>` and `approach_<subtype>` variants in every unit actor that
 gathers (the engine plays the animation named after the subtype).
 

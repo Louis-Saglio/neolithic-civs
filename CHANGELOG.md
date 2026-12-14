@@ -76,6 +76,11 @@
 
 ### Changed
 
+- Stone and Flint cursors show the mod's own resource icons in 0 A.D.'s
+  cursor style: gathering rock and returning stone show the Stone icon (they
+  were 0 A.D.'s cut blocks), Flint mines and returning flint the Flint icon
+  (they were grey-tinted stone blocks), chert, obsidian and radiolarite the
+  Flint icon in their colour, ruins both.
 - Linear Pottery houses grow one section per phase: the byre in Phase 2, the
   grain loft in Phase 3; the Founders' longhouse trains Cows from Phase 1, so
   that cattle still come first. *Bowmen at the door* moves to Phase 3, with
