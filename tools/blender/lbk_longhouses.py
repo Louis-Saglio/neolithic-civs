@@ -25,6 +25,7 @@ from neolithic_art.geometry import MeshBuilder
 from neolithic_art.lbk_parts import (
     Longhouse,
     bowl,
+    goods_pole,
     hanging_hide,
     hay_heap,
     house_posts,
@@ -156,7 +157,18 @@ def paint_stage_ground(stage: int):
 
 # ------------------------------------------------------------------ the Founders' longhouse and its yard
 
-FOUNDERS = Longhouse([BYRE, ("living", 12.0), LOFT], wall_x=4.8, plate_top=5.3, door_half=1.2, door_height=4.4, seed=21)
+# The founding household's house is the village's landmark: wider, taller walls and a steeper roof than any
+# other house (ridge about 14 m, the vanilla civic centres' 16 m with the poles at its yard gate).
+FOUNDERS = Longhouse(
+    [BYRE, ("living", 12.0), LOFT],
+    wall_x=5.2,
+    plate_top=6.2,
+    pitch=52.0,
+    overhang_x=1.3,
+    door_half=1.3,
+    door_height=4.8,
+    seed=21,
+)
 FOUNDERS_X = -6.6  # the house stands on the west side of the footprint, the yard on the east
 
 
@@ -193,6 +205,11 @@ def founders_yard(b, atlas) -> None:
     spots = rack(b, atlas, Place(10.0, 9.6, math.pi / 2), width=3.0, height=2.8, levels=1, seed=18)
     hanging_hide(b, atlas, Place(10.0, 9.6, math.pi / 2), (0.0, 0.0, 2.6), width=2.2, drop=1.8, region="hide", seed=19)
     del spots
+    # Two tall poles at the yard's gate with painted hides and shell strings: the founders' mark, seen from
+    # the whole village (a reconstruction).
+    goods_pole(b, atlas, 13.2, 5.4, height=16.0, angle=math.pi / 2, seed=20)
+    goods_pole(b, atlas, 13.2, -2.2, height=15.0, angle=math.pi / 2, seed=24)
+    b.prop_point("hearth", (4.2 + 1.5 * math.cos(0.2), 3.0 + 1.5 * math.sin(0.2), 1.6))
 
 
 def build_founders(atlas):
@@ -266,10 +283,10 @@ def build_hamlet(atlas):
     for k, (px, py) in enumerate(pts):
         b.post(
             (px, py, 0.0),
-            rng_heights[k % 7],
-            0.2,
+            rng_heights[k % 7] * 1.3,
+            0.33,  # stakes touching, as a palisade, not a picket fence
             5,
-            atlas.uv("split"),
+            atlas.uv("split", 0.0, 0.0, 0.27, 1.0),  # weathered
             top_radius=0.05,
             cap=atlas.uv("split", 0.1, 0.9, 0.2, 1.0),
             wobble=0.25,
@@ -324,9 +341,10 @@ def paint_hamlet_ground(h, w):
 GREAT = Longhouse(
     [("byre", 12.0), ("living", 22.0), ("loft", 14.0)],
     wall_x=5.4,
-    plate_top=5.6,
+    plate_top=6.0,
+    pitch=48.0,
     door_half=1.3,
-    door_height=4.6,
+    door_height=4.8,
     overhang_x=1.2,
     seed=41,
 )
@@ -339,7 +357,40 @@ def build_great(atlas):
     # The gathering place before the door: a hearth, logs to sit on, pots, a rack of hides.
     from neolithic_art.lbk_parts import hearth
 
-    hearth(b, atlas, 0.0, half + 2.6, radius=0.9, seed=42)
+    # The elite house's front: a porch on heavy doubled posts under the gable, painted hides hung either side of
+    # the door, a large hearth before it (a reconstruction).
+    wx = GREAT.wall_x
+    for sx in (-1, 1):
+        for dx in (0.0, 0.7):
+            b.post(
+                (sx * (wx - 1.2 + dx), half + 3.2, 0.0),
+                GREAT.plate_top + 1.2,
+                0.42,
+                9,
+                atlas.uv("post"),
+                top_radius=0.36,
+                cap=atlas.uv("log_ends"),
+                wobble=0.1,
+                seed=60 + int(sx * 10 + dx * 10),
+            )
+        log(
+            b,
+            atlas,
+            (sx * (wx - 1.2), half - 0.2, GREAT.plate_top + 1.0),
+            (sx * (wx - 1.2), half + 3.4, GREAT.plate_top + 1.0),
+            0.2,
+        )
+        hide_place = Place(sx * (GREAT.door_half + 1.9), half + 0.45, 0.0)
+        log(b, atlas, hide_place((-1.2, 0.0, 4.6)), hide_place((1.2, 0.0, 4.6)), 0.08, seed=70 + sx)
+        hanging_hide(b, atlas, hide_place, (0.0, 0.0, 4.6), width=2.2, drop=3.2, region="hide", seed=72 + sx)
+    log(
+        b,
+        atlas,
+        (-(wx - 0.8), half + 3.2, GREAT.plate_top + 1.15),
+        (wx - 0.8, half + 3.2, GREAT.plate_top + 1.15),
+        0.24,
+    )
+    hearth(b, atlas, 0.0, half + 2.3, radius=1.3, seed=42)
     for k, a in enumerate((-0.4, 0.4)):
         log(
             b,
@@ -349,12 +400,12 @@ def build_great(atlas):
             0.36,
             seed=43 + k,
         )
-    jar(b, atlas, 3.6, half + 1.2, seed=45)
-    jar(b, atlas, 4.2, half + 2.0, scale=0.8, seed=46)
-    bowl(b, atlas, 2.4, half + 3.4, seed=47)
+    jar(b, atlas, 6.4, half + 1.2, seed=45)
+    jar(b, atlas, 7.0, half + 2.0, scale=0.8, seed=46)
+    bowl(b, atlas, 2.4, half + 3.0, seed=47)
     woodstack(b, atlas, Place(GREAT.wall_x + 1.0, -6.0, 0.0), length=4.0, rows=3, radius=0.3, seed=48)
     woodstack(b, atlas, Place(-GREAT.wall_x - 1.0, 4.0, 0.0), length=4.0, rows=3, radius=0.3, seed=49)
-    b.prop_point("hearth", (0.0, half + 2.6, 0.2))
+    b.prop_point("hearth", (0.0, half + 2.3, 0.2))
     return b
 
 
@@ -376,7 +427,7 @@ def build_great_ruin(atlas):
 def paint_great_ground(h, w):
     c = ground.canvas(h, w, 23.0, 60.0, seed=340, half_x=10.4, half_y=28.4, sharp=3.5)
     ground.lateral_pits(c, GREAT.wall_x, [(y0, y1) for _, y0, y1 in GREAT.section_spans()], gap=0.6, width=1.1)
-    ground.ash(c, [(0.0, GREAT.length / 2 + 2.6, 1.2)])
+    ground.ash(c, [(0.0, GREAT.length / 2 + 2.3, 1.7)])
     return c.done()
 
 
@@ -429,7 +480,7 @@ ACTORS += [
         "longhouse_founders",
         "longhouse_founders",
         ground=GROUNDS["longhouse_founders_ground"],
-        props=SMOKE,
+        props=[*SMOKE, ("particle/smoke_light.xml", "hearth")],
         comment="Founders' longhouse: a full longhouse and its yard (pits, oven, woodstack, flint, a small pen).",
     ),
     Actor(
@@ -499,7 +550,7 @@ MESHES = {
     "longhouse_great_rubble": build_great_ruin,
 }
 
-STRUCTURE = Structure("longhouses", MESHES, ACTORS, list(GROUNDS.values()))
+STRUCTURE = Structure("longhouses", MESHES, ACTORS, list(GROUNDS.values()), ambient_occlusion=True)
 
 if __name__ == "__main__":
     main(STRUCTURE)

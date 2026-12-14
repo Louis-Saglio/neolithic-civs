@@ -27,7 +27,7 @@
   </Researcher>
   <Footprint>
     <Square width="24" depth="24"/>
-    <Height>6.0</Height>
+    <Height>9.5</Height>
   </Footprint>
   <Obstruction>
     <Static width="22" depth="22"/>

@@ -18,6 +18,7 @@
         <texture file="structural/neolithic/lbk_structures.png" name="baseTex"/>
         <texture file="structural/neolithic/lbk_structures_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
+        <texture file="structural/neolithic/longhouse_great_ao.png" name="aoTex"/>
       </textures>
     </variant>
   </group>
@@ -33,5 +34,5 @@
     <variant name="alive" frequency="1"/>
     <variant file="structures/destruction_large.xml"/>
   </group>
-  <material>player_trans_norm_spec.xml</material>
+  <material>player_trans_ao_norm_spec.xml</material>
 </actor>

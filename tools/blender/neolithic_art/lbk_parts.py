@@ -371,9 +371,10 @@ def _gable(
     door: tuple[float, float] | None,
     hatch: bool = False,
 ) -> None:
-    """A solid wattle-and-daub gable wall up to the thatch, with an optional doorway and loft hatch."""
+    """A solid wattle-and-daub gable wall up to the thatch, painted above the wall plate (`gable` region),
+    with an optional doorway and loft hatch."""
     uv_low = atlas.uv(region, 0.0, 0.0, 0.9, 1.0)
-    uv_up = atlas.uv("daub_plain", 0.0, 0.15, 0.9, 0.85)
+    uv_up = atlas.uv("gable", 0.0, 0.0, 1.0, 1.0)  # painted: ochre and white friezes, the owner's band
     edge = atlas.uv("dark", 0.1, 0.1, 0.9, 0.9)
     hw = half_width
 
@@ -476,7 +477,7 @@ def longhouse(b: MeshBuilder, atlas: Atlas, house: Longhouse) -> GabledRoof:
             if kind == "byre":
                 plank_row(b, atlas, side * wx, y0, y1, wall_top, side, seed=house.seed * 10 + k + side)
             else:
-                region = "daub" if kind == "living" else "daub_plain"
+                region = "daub" if kind in ("living", "loft") else "daub_plain"  # the painted band
                 wall_grid(
                     b, atlas, region, side * wx, y0, y1, 0.0, wall_top, side, tile_length=4.5, seed=house.seed + k
                 )
@@ -531,6 +532,10 @@ def longhouse(b: MeshBuilder, atlas: Atlas, house: Longhouse) -> GabledRoof:
     _door(b, atlas, half, half - t, house.door_half, house.door_height, house.seed)
     if back_kind == "byre":
         _plank_gable(b, atlas, roof, -half, -half + 0.55, wx, 16)
+        # A painted hide over a pole high on the plank gable: the owner's colour seen from behind too.
+        z = wall_top + 0.9
+        log(b, atlas, (-1.9, -half - 0.35, z), (1.9, -half - 0.35, z), 0.09, seed=house.seed + 90)
+        hanging_hide(b, atlas, Place(0.0, -half - 0.35, 0.0), (0.0, 0.0, z), 3.0, 2.8, region="hide", seed=house.seed)
     else:
         _gable(b, atlas, roof, -half + t, -half, wx, wall_top, "daub_plain", None)
     # Planned sections: their corner stakes and the cord between them.
@@ -560,10 +565,10 @@ def storage_pit(
 ) -> None:
     """A beehive-shaped storage pit, seen from above ground.
 
-    sealed: a low dome of clay over the mouth with a rim of trodden loam; open: the dark mouth with its
-    clay cap broken beside it and a jar ready; covered: a hide (player colour) stretched over the mouth,
-    held by stones."""
-    dome(b, atlas, "earth", x, y, radius * 1.35, radius * 1.35, 0.25, seed=seed, sides=14, stacks=3)
+    sealed: a dome of clay over the mouth (about half a metre in life, at handling scale here), on a rim
+    of dug loam; open: the dark mouth with its clay cap broken beside it and a jar ready; covered: a hide
+    stretched over the mouth, held by stones."""
+    dome(b, atlas, "earth", x, y, radius * 1.4, radius * 1.4, 0.45, seed=seed, sides=14, stacks=3)
     if state == "sealed":
         dome(
             b,
@@ -573,9 +578,11 @@ def storage_pit(
             y,
             radius * 0.95,
             radius * 0.95,
-            0.55,
+            radius * 0.9,
             seed=seed + 1,
-            z=0.15,
+            z=0.2,
+            sides=14,
+            stacks=6,
             uv=atlas.uv("daub_plain", 0.1, 0.1, 0.5, 0.6),
         )
     elif state == "open":
@@ -1295,3 +1302,158 @@ def goods_hide(
                 _blob(b, (x, y, 0.08), 0.2, 0.12, atlas.uv("shell"), seed + k, sides=6, stacks=2)
         else:
             bowl(b, atlas, x, y, scale=0.9, seed=seed + k, z=0.05)
+
+
+# ------------------------------------------------------------------ tall yard features (silhouettes)
+
+
+def stook(b: MeshBuilder, atlas: Atlas, x: float, y: float, count: int = 6, height: float = 3.6, seed: int = 0) -> None:
+    """Sheaves stood up leaning together to dry in the field or the yard, ears up."""
+    for k in range(count):
+        a = 2 * math.pi * k / count + seed
+        foot = (x + 0.75 * math.cos(a), y + 0.75 * math.sin(a), 0.0)
+        top = (x + 0.15 * math.cos(a), y + 0.15 * math.sin(a), height)
+        mid = tuple((np.asarray(foot) + np.asarray(top)) / 2)
+        b.tube(
+            [foot, mid, top],
+            [0.42, 0.3, 0.5],
+            7,
+            atlas.uv("grain", 0, 0, 1, 1),
+            cap=atlas.uv("grain", 0.2, 0.8, 0.8, 1.0),
+            seed=seed + k,
+        )
+
+
+def sheaf_rack(
+    b: MeshBuilder, atlas: Atlas, place: Place, width: float = 5.2, height: float = 7.2, seed: int = 0
+) -> None:
+    """A tall drying rack of two posts and three poles, sheaves hung head down from each pole
+    (a reconstruction: drying before threshing and storage)."""
+    spots = rack(b, atlas, place, width=width, height=height, levels=3, seed=seed)
+    rng = np.random.RandomState(seed)
+    for k, (sx, sy, sz) in enumerate(spots):
+        for d in (-0.35, 0.35):
+            lx = d * math.cos(place.angle)
+            ly = d * math.sin(place.angle)
+            ln = rng.uniform(1.3, 1.7)
+            b.tube(
+                [(sx + lx, sy + ly, sz + 0.1), (sx + lx, sy + ly, sz - ln * 0.5), (sx + lx, sy + ly, sz - ln)],
+                [0.18, 0.24, 0.32],
+                6,
+                atlas.uv("grain", 0, 0, 1, 1),
+                cap=atlas.uv("grain", 0.2, 0.8, 0.8, 1.0),
+                seed=seed + 10 * k + (d > 0),
+            )
+
+
+def plank_rack(
+    b: MeshBuilder, atlas: Atlas, place: Place, width: float = 4.6, height: float = 6.4, boards: int = 8, seed: int = 0
+) -> None:
+    """Split oak planks stood on end against a frame of two posts and a pole: fresh boards drying."""
+    for sx in (-1, 1):
+        b.post(
+            place((sx * width / 2, 0.0, 0.0)),
+            height,
+            0.2,
+            7,
+            atlas.uv("post"),
+            top_radius=0.16,
+            cap=atlas.uv("log_ends"),
+            wobble=0.1,
+            seed=seed + sx,
+        )
+    log(b, atlas, place((-width / 2 - 0.3, 0.0, height - 0.3)), place((width / 2 + 0.3, 0.0, height - 0.3)), 0.12)
+    rng = np.random.RandomState(seed)
+    w = (width - 0.4) / boards
+    for k in range(boards):
+        x = -width / 2 + 0.2 + (k + 0.5) * w
+        top = height - 0.3 - rng.uniform(0.0, 0.9)
+        foot = place((x, rng.uniform(2.1, 2.5), 0.0))  # leaning enough for the tube to keep its width along X
+        head = place((x + rng.uniform(-0.1, 0.1), -0.22, top))
+        u = 0.3 + 0.7 * (k % 4) / 4
+        b.tube([foot, head], [(w * 0.46, 0.09), (w * 0.44, 0.08)], 8, atlas.uv("split", u, 0.0, u + 0.17, 1.0))
+
+
+def haft_rack(
+    b: MeshBuilder, atlas: Atlas, place: Place, width: float = 4.0, height: float = 5.4, seed: int = 0
+) -> None:
+    """A rack of long hafts (ash and maple for adzes, shafts) stood up to season, leaning on a pole."""
+    for sx in (-1, 1):
+        b.post(
+            place((sx * width / 2, 0.0, 0.0)),
+            height * 0.8,
+            0.16,
+            7,
+            atlas.uv("post"),
+            top_radius=0.13,
+            cap=atlas.uv("log_ends"),
+            seed=seed + sx,
+        )
+    log(b, atlas, place((-width / 2 - 0.2, 0.0, height * 0.75)), place((width / 2 + 0.2, 0.0, height * 0.75)), 0.09)
+    rng = np.random.RandomState(seed)
+    for k in range(11):
+        x = -width / 2 + 0.3 + (width - 0.6) * k / 10 + rng.uniform(-0.1, 0.1)
+        foot = place((x + rng.uniform(-0.2, 0.2), 1.2 + rng.uniform(0, 0.3), 0.0))
+        top = place((x + rng.uniform(-0.3, 0.3), -0.25, height * rng.uniform(0.9, 1.05)))
+        log(b, atlas, foot, top, 0.07, region="split", seed=seed + 10 + k)
+
+
+def hide_frame(
+    b: MeshBuilder,
+    atlas: Atlas,
+    place: Place,
+    width: float = 3.4,
+    height: float = 4.2,
+    region: str = "hide_plain",
+    seed: int = 0,
+) -> None:
+    """A hide laced into a frame of four poles to dry and be scraped, standing upright."""
+    z0, z1 = 0.6, 0.6 + height
+    for sx in (-1, 1):
+        log(b, atlas, place((sx * width / 2, 0.0, 0.0)), place((sx * width / 2, 0.0, z1 + 0.5)), 0.11, seed=seed + sx)
+    for zz in (z0, z1):
+        log(b, atlas, place((-width / 2 - 0.3, 0.0, zz)), place((width / 2 + 0.3, 0.0, zz)), 0.09, seed=seed + 5)
+    u = atlas.uv(region, 0.04, 0.04, 0.96, 0.96)
+
+    def skin(s: float, t: float) -> tuple[float, float, float]:
+        x = (s - 0.5) * (width - 0.5) * (1 - 0.12 * math.sin(math.pi * t) ** 2)
+        z = z0 + 0.25 + t * (height - 0.5)
+        return place((x, 0.04 * math.sin(s * 7 + t * 5 + seed), z))
+
+    b.grid(skin, 5, 5, u, smooth=("frame", seed))
+    b.grid(skin, 5, 5, u, flip=True, smooth=("frame_back", seed))
+
+
+def pot_stack(b: MeshBuilder, atlas: Atlas, x: float, y: float, seed: int = 0) -> None:
+    """Pots for exchange stacked in a pyramid of three rows, mouths down on the top rows."""
+    rng = np.random.RandomState(seed)
+    for row, (n, z) in enumerate(((4, 0.0), (3, 0.82), (1, 1.62))):
+        for k in range(n):
+            px = x + (k - (n - 1) / 2) * 1.0 + rng.uniform(-0.05, 0.05)
+            sub = MeshBuilder()
+            jar(sub, atlas, 0.0, 0.0, scale=0.95, seed=seed + 10 * row + k)
+            sub.translate((px, y + (0.25 if row == 1 else 0.0), z))
+            b.extend(sub)
+
+
+def goods_pole(
+    b: MeshBuilder, atlas: Atlas, x: float, y: float, height: float = 9.0, angle: float = 0.0, seed: int = 0
+) -> None:
+    """A tall pole with a crossbar at the head of the Exchange place: strings of shell beads and a painted
+    hide hang from it, seen from afar (a reconstruction)."""
+    b.post(
+        (x, y, 0.0),
+        height,
+        0.26,
+        8,
+        atlas.uv("post"),
+        top_radius=0.2,
+        cap=atlas.uv("log_ends"),
+        wobble=0.08,
+        seed=seed,
+    )
+    place = Place(x, y, angle)
+    bar = height - 1.0
+    log(b, atlas, place((-1.8, 0.0, bar)), place((1.8, 0.0, bar)), 0.1, seed=seed + 1)
+    bead_strings(b, atlas, place, (-1.0, 0.0, bar - 0.1), count=3, drop=2.6, seed=seed + 2)
+    hanging_hide(b, atlas, place, (0.9, 0.0, bar), width=1.6, drop=2.6, region="hide", seed=seed + 3)

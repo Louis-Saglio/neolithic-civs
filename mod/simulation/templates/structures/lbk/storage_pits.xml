@@ -15,7 +15,7 @@
   </Health>
   <Footprint replace="">
     <Square width="16" depth="16"/>
-    <Height>6.0</Height>
+    <Height>9.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="14" depth="14"/>

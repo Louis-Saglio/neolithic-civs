@@ -10,11 +10,13 @@
       <mesh>structural/neolithic/carpentry_yard.dae</mesh>
       <props>
         <prop actor="props/structures/neolithic/carpentry_yard_ground.xml" attachpoint="root"/>
+        <prop actor="particle/smoke_light.xml" attachpoint="hearth"/>
       </props>
       <textures>
         <texture file="structural/neolithic/lbk_structures.png" name="baseTex"/>
         <texture file="structural/neolithic/lbk_structures_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
+        <texture file="structural/neolithic/carpentry_yard_ao.png" name="aoTex"/>
       </textures>
     </variant>
   </group>
@@ -30,5 +32,5 @@
     <variant name="alive" frequency="1"/>
     <variant file="structures/destruction_medium.xml"/>
   </group>
-  <material>player_trans_norm_spec.xml</material>
+  <material>player_trans_ao_norm_spec.xml</material>
 </actor>

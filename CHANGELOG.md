@@ -57,6 +57,16 @@
 
 ### Changed
 
+- Linear Pottery buildings: the yards rise to 8–10 m and each has a tall
+  feature of its own (sheaf rack, split oak trunk and plank rack, haft rack,
+  goods poles); the Founders' longhouse is the village's landmark (ridge
+  14 m, poles of 15–16 m with painted hides at its yard gate); a new palette
+  keeps thatch, daub, timber and ground apart, and every building has baked
+  ambient occlusion; painted gables and hides carry the owner's colour on
+  every side. The Emmer field's crops are swaying cards of emmer, pulses and
+  flax; the Ritual enclosure shows its rings of dug pits; graves are cut in
+  grass; the River landing has a 14 m jetty with a moored dugout; the Great
+  longhouse a porch.
 - The Yamnaya Ox wagon, Tilt wagon and Trade wagon have their own model: four
   solid three-plank wheels (no spokes), a bed with a driver's seat, a pair of
   oxen on a pole and yoke; the Tilt wagon is covered with painted reed mats

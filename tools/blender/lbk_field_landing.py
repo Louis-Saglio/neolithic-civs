@@ -7,8 +7,9 @@ digging stick (no plough), emmer and einkorn with peas, lentils and flax. The lo
 of cleared stones are hypotheses. The River landing is the design's hypothesis (docs/civs/
 linear-pottery.md, section 14): a log jetty on posts and a dugout hollowed by fire and adze on the bank.
 
-The field's crops stand to a person's chest (emmer about 1.1 m, scaled like the people); the low pulses
-and the flax are painted on the decal, with the soil between the plots.
+The field's crops stand to a person's chest (emmer about 1.1 m, scaled like the people): they are
+alpha-tested cards with their own texture and actor (`neolithic_art/lbk_crop.py`), emmer in rows, peas
+and lentils in low tufts, flax in a strip with its blue flowers; the decal is the hoed soil.
 """
 
 import math
@@ -21,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from neolithic_art import lbk_ground as ground
 from neolithic_art.camps import Place
-from neolithic_art.geometry import MeshBuilder, smooth_noise
+from neolithic_art.geometry import MeshBuilder
 from neolithic_art.lbk_parts import (
     basket,
     block,
@@ -52,47 +53,9 @@ FLAX = (1.0, 9.6, 12.0, 12.0)
 CROP = 1.45  # emmer height
 
 
-def crop_bed(b: MeshBuilder, atlas, rect: tuple[float, float, float, float], seed: int = 0) -> None:
-    """A plot of standing emmer sown in rows along Y: each row a ridge of stalks under its ears, its top
-    uneven, the soil showing between the rows."""
-    x0, y0, x1, y1 = rect
-    spacing = 0.95
-    rows = max(1, round((x1 - x0) / spacing))
-    rng = np.random.RandomState(seed)
-    for r in range(rows):
-        cx = x0 + (r + 0.5) * (x1 - x0) / rows
-        ya, yb = y0 + rng.uniform(0.1, 0.6), y1 - rng.uniform(0.1, 0.6)
-        n = max(2, round((yb - ya) / 0.9))
-        for side in (-1, 1):
-
-            def surf(s: float, t: float, side=side, cx=cx, ya=ya, yb=yb, r=r) -> tuple[float, float, float]:
-                y = ya + s * (yb - ya)
-                h = CROP * (0.8 + 0.4 * float(smooth_noise(cx * 0.5 + r, y * 0.6, seed=seed)))
-                ends = min(1.0, min(y - ya, yb - y) / 0.6 + 0.35)
-                wob = 0.12 * float(smooth_noise(y * 1.3, r * 0.7, seed=seed + 1)) - 0.06
-                half = 0.48 * (1 - t) + 0.16 * t
-                return cx + wob + side * half, y, h * ends * t
-
-            def uv(i: int, j: int) -> tuple[float, float, float, float]:
-                return atlas.uv("grain", (i % 3) / 3, 0.15 + 0.85 * j / 2, (i % 3 + 1) / 3, 0.15 + 0.85 * (j + 1) / 2)
-
-            b.grid(surf, n, 2, uv, flip=side > 0, smooth=("crop", seed + r))
-
-        # The ears: a narrow cap along the top of the row.
-        def cap(s: float, t: float, cx=cx, ya=ya, yb=yb, r=r) -> tuple[float, float, float]:
-            y = ya + s * (yb - ya)
-            h = CROP * (0.8 + 0.4 * float(smooth_noise(cx * 0.5 + r, y * 0.6, seed=seed)))
-            ends = min(1.0, min(y - ya, yb - y) / 0.6 + 0.35)
-            wob = 0.12 * float(smooth_noise(y * 1.3, r * 0.7, seed=seed + 1)) - 0.06
-            return cx + wob + (t - 0.5) * 0.32, y, h * ends + 0.08 * math.sin(math.pi * t)
-
-        b.grid(cap, n, 1, atlas.uv("grain", 0.0, 0.85, 1.0, 1.0), flip=True, smooth=("ears", seed + r))
-
-
 def build_field(atlas):
     b = MeshBuilder()
-    for k, rect in enumerate(EMMER):
-        crop_bed(b, atlas, rect, seed=1200 + k)
+    b.prop_point("crop", (0.0, 0.0, 0.0))  # the standing crops, an actor of their own (lbk_crop.py)
     # A low wattle fence on the two sides towards the woods (+X, -Y), gaps for the paths.
     wattle_fence(b, atlas, [(-13.4, -13.4), (-1.6, -13.4)], height=1.5, seed=1210)
     wattle_fence(b, atlas, [(1.6, -13.4), (13.4, -13.4), (13.4, 4.0)], height=1.5, seed=1211)
@@ -113,25 +76,12 @@ def paint_field_ground(h, w):
     c = ground.canvas(h, w, 30.0, 30.0, seed=1200, half_x=HALF + 0.6, half_y=HALF + 0.6, sharp=6.0, opacity=0.95)
     # Hoed soil everywhere, then the crops on their plots.
     ground.furrows(c, (-HALF, -HALF, HALF, HALF), spacing=0.9, colour="#5A452E")
-    for rect in EMMER:
-        x0, y0, x1, y1 = rect
-        inside = ((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)).astype(float)
-        c.rgb = mix(c.rgb, hex_rgb("#8C7A3E"), inside[..., None] * 0.8)
     rows = c.noise(1.2, 11)
-    # Peas and lentils: low dark-green rows.
-    x0, y0, x1, y1 = PULSES
-    inside = ((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)).astype(float)
-    row = smoothstep(0.35, 0.8, 0.5 + 0.5 * np.sin((c.y - y0) / 0.8 * 2 * math.pi)) * (0.6 + 0.4 * rows)
-    c.rgb = mix(c.rgb, mix(hex_rgb("#4F6A2C"), hex_rgb("#7E9A48"), rows[..., None]), (inside * row)[..., None])
-    c.height += inside * row * 6
-    # Flax: blue-green, speckled with its blue flowers.
-    x0, y0, x1, y1 = FLAX
-    inside = ((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)).astype(float)
-    fine = c.noise(0.3, 12)
-    speck = (fine > np.quantile(fine, 0.72)).astype(float)
-    c.rgb = mix(c.rgb, hex_rgb("#5F7650"), inside[..., None] * 0.9)
-    c.rgb = mix(c.rgb, hex_rgb("#6F86D0"), (inside * speck)[..., None] * 0.85)
-    c.height += inside * 3
+    # Under the crops: straw-strewn soil under the emmer, green under the pulses and the flax.
+    for rects, colour in ((EMMER, "#6E5E3A"), ([PULSES], "#4C5A2C"), ([FLAX], "#4E5A3E")):
+        for x0, y0, x1, y1 in rects:
+            inside = ((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)).astype(float)
+            c.rgb = mix(c.rgb, hex_rgb(colour), (inside * (0.5 + 0.3 * rows))[..., None])
     # A path between the plots.
     path = ((np.abs(c.x) < 1.0) | ((c.x > 0) & (np.abs(c.y - 4.7) < 0.6))) & (np.abs(c.y) < HALF)
     c.rgb = mix(c.rgb, hex_rgb("#7A6448"), path[..., None] * 0.8)
@@ -177,7 +127,7 @@ def build_field_ruin(atlas):
 # ------------------------------------------------------------------ River landing (22 x 22 m)
 # The front (+Y) is the water side: the engine checks that the front of a dock's obstruction is in water.
 
-JETTY = (-1.6, 1.6, 0.0, 10.0)  # x0, x1, y0, y1 of the deck
+JETTY = (-3.0, 3.0, -0.5, 13.5)  # x0, x1, y0, y1 of the deck: 6 x 14 m, as far out as the Gaul dock
 DECK = 0.9
 
 
@@ -185,7 +135,7 @@ def jetty(b: MeshBuilder, atlas, seed: int = 0) -> None:
     """A deck of logs laid across stringers, on pairs of posts driven into the river bed."""
     x0, x1, y0, y1 = JETTY
     for k, y in enumerate(np.arange(y0 + 1.0, y1 + 0.01, 2.25)):
-        for sx in (x0 + 0.1, x1 - 0.1):
+        for sx in (x0 + 0.1, 0.0, x1 - 0.1):
             b.post(
                 (sx, y, -4.0),
                 4.0 + DECK + 0.9,
@@ -197,8 +147,8 @@ def jetty(b: MeshBuilder, atlas, seed: int = 0) -> None:
                 wobble=0.12,
                 seed=seed + 10 * k + int(sx > 0),
             )
-    for sx in (x0 + 0.1, x1 - 0.1):
-        log(b, atlas, (sx, y0 - 0.5, DECK - 0.25), (sx, y1 + 0.3, DECK - 0.25), 0.2, seed=seed + 90 + int(sx > 0))
+    for sx in (x0 + 0.1, 0.0, x1 - 0.1):
+        log(b, atlas, (sx, y0 - 0.5, DECK - 0.25), (sx, y1 + 0.3, DECK - 0.25), 0.2, seed=seed + 90 + int(sx * 10))
     n = round((y1 - y0) / 0.46)
     rng = np.random.RandomState(seed)
     for k in range(n):
@@ -252,9 +202,49 @@ def dugout(
         b.quad(*end, uv=atlas.uv("charred", 0.2, 0.2, 0.8, 0.6), outward_from=p(0.0, 0.0, radius))
 
 
+def fish_rack(b: MeshBuilder, atlas, place: Place, width: float = 4.0, seed: int = 0) -> None:
+    """A rack of fish split and hung to dry over the smoke (fish shown as dark, slender bundles)."""
+    spots = rack(b, atlas, place, width=width, height=3.4, levels=2, seed=seed)
+    rng = np.random.RandomState(seed)
+    for k, (sx, sy, sz) in enumerate(spots):
+        for d in (-0.22, 0.22):
+            dx, dy = d * math.cos(place.angle), d * math.sin(place.angle)
+            ln = rng.uniform(0.9, 1.2)
+            b.tube(
+                [(sx + dx, sy + dy, sz), (sx + dx, sy + dy, sz - ln * 0.5), (sx + dx, sy + dy, sz - ln)],
+                [(0.05, 0.04), (0.2, 0.06), (0.05, 0.03)],
+                5,
+                atlas.uv("amphibolite", 0.2, 0.2, 0.8, 0.8),
+                seed=seed + 10 * k + (d > 0),
+            )
+
+
+def net_frame(b: MeshBuilder, atlas, place: Place, seed: int = 0) -> None:
+    """A net hung between two poles to dry: a sagging mesh of cords."""
+    width, top = 4.4, 3.6
+    for sx in (-1, 1):
+        log(b, atlas, place((sx * width / 2, 0.0, 0.0)), place((sx * width / 2, 0.0, top + 0.4)), 0.1, seed=seed + sx)
+    for k in range(7):
+        z = top - k * 0.42
+        pts = [place((-width / 2 + width * t / 6, 0.0, z - 0.25 * math.sin(math.pi * t / 6))) for t in range(7)]
+        b.tube(pts, [0.03] * 7, 4, atlas.uv("cord"), seed=seed + 10 + k)
+    for k in range(9):
+        x = -width / 2 + width * k / 8
+        sag = 0.25 * math.sin(math.pi * k / 8)
+        b.tube([place((x, 0.0, top - sag)), place((x, 0.0, top - sag - 2.6))], [0.03, 0.03], 4, atlas.uv("cord"))
+
+
 def build_landing(atlas):
     b = MeshBuilder()
     jetty(b, atlas, seed=1400)
+    # A dugout moored at the jetty, afloat; a painted hide on a pole at the jetty's root: the owner's mark.
+    dugout(b, atlas, 4.6, 9.0, 8.5, 0.62, math.pi / 2, -0.7, worked=1.0, seed=1455)
+    log(b, atlas, (3.4, 9.0, DECK), (4.2, 9.2, 0.0), 0.04, region="cord", seed=1456, caps=False)
+    from neolithic_art.lbk_parts import goods_pole
+
+    goods_pole(b, atlas, -3.6, -0.4, height=8.0, angle=0.0, seed=1457)
+    fish_rack(b, atlas, Place(7.6, -4.0, math.pi / 2), width=4.4, seed=1460)
+    net_frame(b, atlas, Place(7.0, 3.0, math.pi / 2 + 0.2), seed=1465)
     # The bank: a dugout on blocks being hollowed, a fire to char it, its adze chips.
     for u in (-3.0, 0.0, 3.0):
         block(b, atlas, -5.2 + u * 0.1, -3.6 + u, radius=0.35, height=0.5, seed=1410 + int(u))
@@ -262,8 +252,7 @@ def build_landing(atlas):
     hearth(b, atlas, -2.4, -6.8, radius=0.7, seed=1425)
     woodstack(b, atlas, Place(-8.6, -6.0, math.pi / 2), length=2.6, rows=3, radius=0.22, seed=1426)
     # A finished dugout drawn up on the bank beside the jetty, paddles on a rack.
-    dugout(b, atlas, 4.4, -1.6, 8.0, 0.62, math.pi / 2 + 0.15, 0.0, worked=1.0, seed=1430)
-    place = Place(6.8, -6.8, 0.3)
+    place = Place(2.4, -8.6, 0.3)
     spots = rack(b, atlas, place, width=3.0, height=2.6, levels=1, seed=1435)
     for k, (sx, sy, sz) in enumerate(spots[:3]):
         b.tube([(sx - 0.3, sy + 0.5, 0.0), (sx, sy, sz)], [0.06, 0.06], 5, atlas.uv("split"), seed=1436 + k)
@@ -274,7 +263,7 @@ def build_landing(atlas):
             atlas.uv("split"),
             seed=1440 + k,
         )
-    shelter(b, atlas, Place(-7.0, -8.0, 0.0), 4.4, 3.8, eave=3.6, seed=1445, walls=("y-",))
+    shelter(b, atlas, Place(-7.0, -8.0, 0.0), 4.4, 3.8, eave=4.8, pitch=42.0, seed=1445, walls=("y-",))
     basket(b, atlas, -6.2, -8.6, fill="flint", seed=1450)
     basket(b, atlas, 2.2, -0.6, fill="grain", seed=1451)
     b.prop_point("hearth", (-2.4, -6.8, 0.2))
@@ -311,11 +300,12 @@ def build_landing_ruin(atlas):
 
 def paint_landing_ground(h, w):
     c = ground.canvas(h, w, 24.0, 24.0, seed=1400, half_x=10.4, half_y=10.4, sharp=2.6)
-    land = smoothstep(2.0, -1.0, c.y)  # the bank fades out into the water
+    shore = c.y + (c.noise(2.0, 41) - 0.5) * 4.0  # a ragged waterline, not a straight cut
+    land = smoothstep(2.0, -1.0, shore)  # the bank fades out into the water
     c.alpha = c.alpha * land
     ground.debris(c, [(-5.0, -3.6, 4.0)], colour="#C9A86E", density=0.78)  # adze chips
     ground.ash(c, [(-2.4, -6.8, 1.0)])
-    ground.stain(c, [(0.0, 0.0, 4.0), (4.4, -1.6, 4.5)], "#4E4232", 0.5)  # wet, trodden mud
+    ground.stain(c, [(0.0, 0.0, 4.0), (3.0, -2.0, 4.5)], "#4E4232", 0.5)  # wet, trodden mud
     return c.done()
 
 
@@ -334,6 +324,7 @@ ACTORS = [
         destruction="medium",
         garrison=False,
         comment="Emmer field: plots of emmer to the chest, strips of peas, lentils and flax, a low fence.",
+        props=[("structures/neolithic/field_crop.xml", "crop")],
     ),
     Actor(
         "fndn_field",
@@ -370,7 +361,24 @@ MESHES = {
     "river_landing_rubble": build_landing_ruin,
 }
 
-STRUCTURE = Structure("field_landing", MESHES, ACTORS, list(GROUNDS.values()))
+STRUCTURE = Structure("field_landing", MESHES, ACTORS, list(GROUNDS.values()), ambient_occlusion=True)
+
+
+def build_crop() -> None:
+    """The field's standing crops: their cards, texture and actor (lbk_crop.py)."""
+    from neolithic_art import lbk_crop
+    from neolithic_art.collada import write_dae
+    from neolithic_art.structures import ACTOR_DIR, MESH_DIR, TEXTURE_DIR, parse_args
+
+    out = parse_args().out
+    b = lbk_crop.crop(EMMER, PULSES, FLAX, CROP, seed=1260)
+    b.rotate_z(math.pi)  # like every mesh (structures.main): the prop point is in the field's turned frame
+    stats = write_dae(b.to_blender("field_crop"), out / MESH_DIR / "field_crop.dae")
+    print(f"[art] field_crop: {stats['vertices']} vertices, {stats['triangles']} triangles")
+    lbk_crop.save(out / TEXTURE_DIR)
+    (out / ACTOR_DIR / "field_crop.xml").write_text(lbk_crop.actor_xml("field_crop"))
+
 
 if __name__ == "__main__":
     main(STRUCTURE)
+    build_crop()

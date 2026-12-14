@@ -289,12 +289,26 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
   real person. Heights of buildings are 1.5 to 2 times the real ones,
   footprints close to the vanilla building of the same role, house lengths
   are kept; things people handle (doors, pots, fences, logs, querns) are
-  scaled like the people, by about 2.2.
+  scaled like the people, by about 2.2. Work yards rise to 8–10 m (a
+  shelter and one tall feature each: the sheaf rack, the split trunk and
+  the plank rack, the haft rack, the goods poles), the Founders' longhouse
+  to 14 m with poles of 15–16 m at its yard gate.
 - **One atlas for every building** (`lbk_structures.png`,
   `neolithic_art/lbk_atlas.py`, 2048 px): thatch, daub, planks, posts,
   wattle, hides, pottery, flint, shell, grain and the charred wood of ruins,
-  one palette for the village. The player colour is on the painted zigzag
-  band of the daub, the hide door curtains and the hides on racks.
+  one palette for the village. The materials are kept apart in value (aged
+  grey-brown thatch, pale daub, dark timber, ground decals darker than the
+  daub) so that buildings separate from their ground on every biome. The
+  player colour is on a broad painted band of the daub walls, a band of the
+  painted gables and the paint of the hides (door curtains, covers,
+  banners, the hide on the back gable of the houses).
+- **Ambient occlusion.** Each finished building has its own
+  `<mesh>_ao.png`, baked with Cycles over a ground plane on a second UV set
+  (`neolithic_art/ao.py`); the actor passes it as `aoTex` with
+  `player_trans_ao_norm_spec.xml`, which darkens the ambient light under
+  eaves, at wall feet and between stacked things. Bakes are cached by a hash
+  of the mesh (`neolithic_art/ao_cache.json`): an unchanged mesh is not
+  baked again.
 - **Decals** are painted in the model frame and turned by π like the
   meshes, so that pits and ash fall under what the mesh puts there.
 - **Prop points** are empty `prop-<name>` nodes of the COLLADA file
@@ -314,22 +328,22 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
 | Building | Footprint (template) | Model |
 |---|---|---|
 | Longhouse, stages 1 to 3 | 12 × 32 m from stage 1 | 28 m of walls in three sections (byre 8, living 11, loft 9 m), roof 11 m wide, ridge 10 m; stages 1 and 2 stake out the sections to come |
-| Founders' longhouse | 27 × 33 m | a full longhouse (29 m) beside its yard: storage pits, oven, woodstack and trunks, flint and adze rock, a small pen |
+| Founders' longhouse | 27 × 33 m | a full longhouse (29 m), wider and taller than the others (ridge 14 m), beside its yard: storage pits, oven, woodstack and trunks, flint and adze rock, a small pen; two poles of 15–16 m with painted hides and shell strings at the yard gate, smoke from the oven |
 | Daughter hamlet | 20 × 22 m | a longhouse of two sections (18 m) beside a palisaded yard with flint |
-| Great longhouse | 16 × 54 m | 48 m of walls, ridge 12 m, a hearth before the door |
-| Storage pits | 16 × 16 m | beehive pits (sealed, open, covered), a thatched shelter with jars, sacks and a quern, sheaves |
-| Carpentry yard | 15 × 15 m | an oak trunk split with wedges on bearers, half-trunks, planks, a charring fire, flint and adze rock, a shelter |
-| Toolmaker's yard | 18 × 18 m | knapping floor, grinding slabs, amphibolite blanks, hafts drying under a shelter |
-| Exchange place | 24 × 24 m | open ground: racks of shell beads and hides, goods laid out on hides, boards, pots, two shelters, a hearth |
+| Great longhouse | 16 × 54 m | 48 m of walls, ridge 13 m, a porch on doubled posts before the door, painted hides either side of it, a large hearth |
+| Storage pits | 16 × 16 m | beehive pits (sealed under clay domes, open, covered with a hide), a tall rack of sheaves drying, stooks, big jars, a thatched shelter with jars, sacks and a quern |
+| Carpentry yard | 15 × 15 m | an oak trunk of 11.6 m on cribs, split open along its top with wedges, half-trunks, planks stood on end against a frame, a smoking charring fire, flint and adze rock, a shelter |
+| Toolmaker's yard | 18 × 18 m | knapping floor and a pale heap of knapping waste, grinding slabs, large amphibolite blanks, hafts seasoning on a tall rack, a hide in a frame, a shelter |
+| Exchange place | 24 × 24 m | open ground: two tall poles hung with shell strings and painted hides, racks of beads and hides, goods laid out on hides, boards, stacked pots, a hide in a frame, two shelters, a hearth |
 | Stock pen | 18 × 18 m | wattle fence round a yard of 15 m, a hurdle gate, a thatched shelter, hay rack, trough |
-| Timber-lined well, Deep box well | 8 × 8 m | a box of oak planks with notched corners, a lifting frame, bark buckets; the deep well heavier, under a small roof |
-| Cemetery | 24 × 22 m | flat graves in rows (some with red ochre), marker posts, offerings, a timber shelter |
-| Ritual enclosure | circle of 20 m | two rings of connected long pits with their spoil banks, cut by a causeway; feasting fires, smashed pottery, bones, querns |
+| Timber-lined well, Deep box well | 8 × 8 m | a box of oak planks with notched corners, a lifting frame, bark buckets; the deep well heavier, under a roof raised on tall posts |
+| Cemetery | 24 × 22 m | flat graves cut in the grass in rows (dark fills edged with pale spoil, some red with ochre), tall marker posts with a bowl or a string of shells, a grave being dug with its spoil heap, a timber shelter |
+| Ritual enclosure | circle of 20 m | two rings of connected long pits (dark, elongated, their ends overlapping) with the low heap of each pit's spoil beside it, cut by a causeway; feasting fires, smashed pottery, bones, querns |
 | Ditch and palisade | 39, 26, 14 × 12 m | weathered split oak stakes 6.4 m high, touching, bound by withies; behind them a bank of the ditch's spoil 2.5 m high, where the turret points stand (template Z −1.4 and −2.5: negative Z is the bank's side); the V-ditch on the outer side (decal) and a low spoil heap on its lip; the ditch stops 1.6 m short of each end, so that joints are causeways |
 | Corner post | 12 × 12 m | a closed ring of stakes as tall as the wall round an earth platform, a post of 10.5 m with a hide in the owner's colour |
 | Screened gate | 39 × 12 m | the palisade turned outwards on both sides of a 12 m passage into wings 7 m long (crab-claw, with their own obstructions `WingLeft`/`WingRight`), the gate posts at their tips; two wattle hurdles, a prop at the `leaves` point that the gate's `gate_opening`/`gate_closing` animations swap (a variant's prop replaces the others at its point, so not at `root`, which holds the decal) |
-| Emmer field | 28 × 28 m | rows of emmer to a person's chest, strips of peas, lentils and blue-flowered flax on the decal, a low fence |
-| River landing | 22 × 22 m | a log jetty on posts towards the water (the front: the engine checks that a dock's front is in water), a dugout being hollowed by fire on the bank, another drawn up, paddles |
+| Emmer field | 28 × 28 m | rows of emmer to a person's chest, tufts of peas and lentils, a strip of blue-flowered flax: alpha-tested cards swaying in the wind, with their own texture and actor (`field_crop`, `neolithic_art/lbk_crop.py`); a low fence |
+| River landing | 22 × 22 m | a log jetty of 6 × 14 m on posts towards the water (the front: the engine checks that a dock's front is in water), a dugout moored to it, a pole with a painted hide, a dugout being hollowed by fire on the bank, a fish rack, a net drying, paddles |
 
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
 --mesh longhouse_stage3 --out shot.png` renders a mesh with Cycles on the CPU

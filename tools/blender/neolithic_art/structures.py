@@ -24,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import lbk_atlas
+from . import ao, lbk_atlas
 from .collada import write_dae
 from .geometry import MeshBuilder
 from .lbk_ground import scorched
@@ -78,6 +78,7 @@ class Actor:
     props: list[tuple[str, str]] = field(default_factory=list)  # (actor, attach point)
     destruction: str = "large"  # structures/destruction_<size>.xml
     garrison: bool = True
+    ao: bool = False  # set by `main` for buildings: an ambient-occlusion texture <mesh>_ao.png (ao.py)
     groups: list[list[tuple[str, int, list[tuple[str, str]]]]] = field(default_factory=list)  # (name, frequency, props)
 
 
@@ -87,6 +88,7 @@ class Structure:
     meshes: dict[str, Callable[[Atlas], MeshBuilder]]
     actors: list[Actor]
     grounds: list[Ground] = field(default_factory=list)
+    ambient_occlusion: bool = False  # bake an occlusion texture for each finished building (ao.py)
 
 
 def parse_args() -> argparse.Namespace:
@@ -109,6 +111,9 @@ def actor_xml(actor: Actor) -> str:
         f'        <texture file="structural/neolithic/{lbk_atlas.NAME}_norm.png" name="normTex"/>\n'
         '        <texture file="null_black.dds" name="specTex"/>\n'
     )
+    if actor.ao:
+        textures += f'        <texture file="structural/neolithic/{actor.mesh}_ao.png" name="aoTex"/>\n'
+    material = "player_trans_ao_norm_spec.xml" if actor.ao else "player_trans_norm_spec.xml"
     props = list(actor.props)
     if actor.ground:
         props.insert(0, (actor.ground.actor, "root"))
@@ -172,7 +177,7 @@ def actor_xml(actor: Actor) -> str:
         "    </variant>\n"
         "  </group>\n"
         f"{groups}"
-        "  <material>player_trans_norm_spec.xml</material>\n"
+        f"  <material>{material}</material>\n"
         "</actor>\n"
     )
 
@@ -209,6 +214,10 @@ def main(structure: Structure) -> None:
         print(f"[art] atlas: {', '.join(str(p) for p in written)}")
     only = set(args.only.split(",")) if args.only else None
     rubble = {a.mesh: a for a in structure.actors if a.kind == "rubble" and a.ground is None}
+    # Finished buildings get their baked ambient occlusion (foundations and ruins are short-lived).
+    baked = {a.mesh for a in structure.actors if a.kind == "building"} if structure.ambient_occlusion else set()
+    for a in structure.actors:
+        a.ao = a.mesh in baked
     grounds = list(structure.grounds)
     for stem, build in structure.meshes.items():
         if only and stem not in only:
@@ -227,6 +236,11 @@ def main(structure: Structure) -> None:
             grounds.append(ground)
         builder.rotate_z(math.pi)  # the engine adds pi to every entity's rotation
         obj = builder.to_blender(stem)
+        if stem in baked:
+            lo, hi = builder.bounds()
+            size = 1024 if max(hi[0] - lo[0], hi[1] - lo[1]) > 20 else 512
+            if ao.bake(obj, args.out / TEXTURE_DIR / f"{stem}_ao.png", size):
+                print(f"[art] {stem}: ambient occlusion baked ({size} px)")
         stats = write_dae(obj, args.out / MESH_DIR / f"{stem}.dae", props=builder.prop_points)
         print(f"[art] {stem}: {stats['vertices']} vertices, {stats['triangles']} triangles")
     for ground in grounds:

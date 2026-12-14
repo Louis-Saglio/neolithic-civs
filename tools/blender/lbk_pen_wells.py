@@ -70,7 +70,7 @@ def build_pen(atlas):
     # The hurdle that closes the gap, standing open against the fence.
     wattle_fence(b, atlas, [(GATE_HALF + 0.3, PEN_HALF + 0.4), (GATE_HALF + 3.6, PEN_HALF + 0.9)], height=2.3, seed=605)
     x, y, w, ln, a = PEN_SHELTER
-    shelter(b, atlas, Place(x, y, a), ln, w, eave=4.0, seed=606, walls=("x-",))
+    shelter(b, atlas, Place(x, y, a), ln, w, eave=5.0, pitch=42.0, seed=606, walls=("x-",))
     hay_heap(b, atlas, -2.6, -5.2, r=1.4, h=1.1, seed=607)
     # A rack for hay and a trough of a split trunk.
     rack(b, atlas, Place(-4.6, 1.0, math.pi / 2), width=3.0, height=2.4, levels=2, seed=608)
@@ -261,7 +261,8 @@ def build_well(deep: bool):
         jar(b, atlas, -inner / 2 - 1.3, 1.8, scale=0.8, seed=707)
         if deep:
             # The deep well, inside the enclosure: a small thatched roof over the shaft and a ladder.
-            shelter(b, atlas, Place(0.0, 0.0, 0.0), inner + 2.6, inner + 1.4, eave=top + 1.9, seed=708)
+            # Its roof stands on tall posts, high above the box and the lifting frame, which show under it.
+            shelter(b, atlas, Place(0.0, 0.0, 0.0), inner + 2.6, inner + 1.4, eave=top + 3.6, seed=708)
             log(b, atlas, (inner / 2 + 0.6, 1.4, 0.0), (inner / 2 + 0.1, 1.0, top + 0.6), 0.12, seed=709)
             block(b, atlas, -inner / 2 - 1.4, -1.6, radius=0.4, height=0.8, seed=710)
         return b
@@ -352,7 +353,7 @@ MESHES = {
     "well_rubble": build_well_ruin,
 }
 
-STRUCTURE = Structure("pen_wells", MESHES, ACTORS, list(GROUNDS.values()))
+STRUCTURE = Structure("pen_wells", MESHES, ACTORS, list(GROUNDS.values()), ambient_occlusion=True)
 
 if __name__ == "__main__":
     main(STRUCTURE)

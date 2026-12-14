@@ -34,7 +34,7 @@
   </Obstruction>
   <Footprint>
     <Square width="18" depth="18"/>
-    <Height>6.0</Height>
+    <Height>8.5</Height>
   </Footprint>
   <VisualActor>
     <Actor>structures/neolithic/toolmaker.xml</Actor>

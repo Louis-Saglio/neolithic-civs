@@ -23,6 +23,8 @@ from neolithic_art import lbk_ground as ground
 from neolithic_art.camps import Place, _blob
 from neolithic_art.geometry import MeshBuilder
 from neolithic_art.lbk_parts import (
+    basket,
+    bead_strings,
     bowl,
     dome,
     hanging_hide,
@@ -61,7 +63,7 @@ def graves() -> list[tuple[float, float, float]]:
 def build_cemetery(atlas):
     b = MeshBuilder()
     x, y, w, ln, a = CEM_SHELTER
-    shelter(b, atlas, Place(x, y, a), w, ln, eave=4.0, seed=802, walls=("x-", "y-"))
+    shelter(b, atlas, Place(x, y, a), w, ln, eave=5.0, pitch=42.0, seed=802, walls=("x-", "y-"))
     hanging_hide(
         b,
         atlas,
@@ -74,13 +76,20 @@ def build_cemetery(atlas):
     )
     rng = np.random.RandomState(804)
     for k, (gx, gy, ga) in enumerate(graves()):
-        if k % 3 == 0:  # a marker post at the head of some graves
-            stake(b, atlas, gx - 1.1 * math.cos(ga), gy - 1.1 * math.sin(ga), rng.uniform(2.6, 3.6), 0.16, seed=810 + k)
+        hx, hy = gx - 1.5 * math.cos(ga), gy - 1.5 * math.sin(ga)
+        if k % 2 == 0:  # a tall marker post at the head of a grave, a bowl or a string of shells on it
+            top = rng.uniform(4.2, 5.6)
+            stake(b, atlas, hx, hy, top, 0.22, seed=810 + k)
+            if k % 4 == 0:
+                bowl(b, atlas, hx, hy, scale=1.1, seed=830 + k, z=top)
+            else:
+                bead_strings(b, atlas, Place(hx, hy, ga), (0.0, 0.25, top - 0.3), count=1, drop=1.4, seed=840 + k)
         if k % 4 == 1:
-            bowl(b, atlas, gx + 0.9, gy + 0.5, scale=0.9, seed=850 + k)
-    # A grave being dug: the pit, its spoil, the antler pick and a basket.
-    dome(b, atlas, "earth", 7.4, 7.6, 1.4, 0.9, 0.8, seed=870)
-    log(b, atlas, (6.0, 8.6, 0.1), (5.0, 9.6, 1.2), 0.07, region="bone", seed=871)
+            bowl(b, atlas, gx + 1.2, gy + 0.7, scale=1.0, seed=850 + k)
+    # A grave being dug: its spoil heaped in a long mound beside the dark pit, the antler pick, a basket.
+    dome(b, atlas, "earth", 8.6, 7.4, 0.9, 2.0, 1.4, seed=870, lump=0.15)
+    log(b, atlas, (6.6, 9.0, 0.1), (5.6, 9.8, 1.6), 0.08, region="bone", seed=871)
+    basket(b, atlas, 6.0, 5.4, fill="earth", seed=872)
     # Elders' offerings under the shelter: jars and a quern; a hearth for the funeral meal.
     for k, (jx, jy) in enumerate([(-7.4, 2.6), (-6.6, 2.0), (-7.6, 5.8)]):
         jar(b, atlas, jx, jy, scale=0.9, seed=880 + k)
@@ -130,24 +139,37 @@ def build_cemetery_ruin(atlas):
 
 
 def paint_cemetery_ground(h, w):
-    c = ground.canvas(h, w, 27.0, 25.0, seed=800, half_x=12.0, half_y=11.0, sharp=3.0, opacity=0.8)
+    """Grass with the graves cut in it: dark fills edged with pale spoil, some red with ochre; only the paths and
+    the shelter's floor are trodden bare."""
+    c = ground.canvas(h, w, 27.0, 25.0, seed=800, half_x=12.0, half_y=11.0, sharp=3.0, opacity=0.35)
     fills = np.zeros_like(c.x)
+    rims = np.zeros_like(c.x)
     ochre = np.zeros_like(c.x)
     wob = c.noise(2.5, 9)
     for k, (gx, gy, ga) in enumerate(graves()):
         ca, sa = math.cos(ga), math.sin(ga)
         lx = (c.x - gx) * ca + (c.y - gy) * sa
         ly = -(c.x - gx) * sa + (c.y - gy) * ca
-        d = (lx / 1.15) ** 2 + (ly / 0.62) ** 2 + (wob - 0.5) * 0.4
-        g = ground.smoothstep(1.0, 0.7, d)
+        d = (lx / 1.6) ** 2 + (ly / 0.85) ** 2 + (wob - 0.5) * 0.3
+        g = ground.smoothstep(1.0, 0.8, d)
         fills = np.maximum(fills, g)
+        rims = np.maximum(rims, ground.smoothstep(1.0, 1.15, d) * ground.smoothstep(1.7, 1.25, d))
         if k % 3 == 1:
             ochre = np.maximum(ochre, g * ground.smoothstep(0.8, 0.2, d))
-    c.rgb = ground.mix(c.rgb, ground.hex_rgb("#5E4A35"), fills[..., None] * 0.75)
-    c.rgb = ground.mix(c.rgb, ground.hex_rgb("#9C3E22"), ochre[..., None] * 0.55)
-    c.height += fills * 1.5
-    c.alpha = np.maximum(c.alpha, fills * 0.95)
-    ground.pits(c, [(7.4, 6.8, 1.1, 0.7)], depth=6.0)  # the open grave
+    c.rgb = ground.mix(c.rgb, ground.hex_rgb("#B8A27A"), rims[..., None] * 0.85)
+    c.rgb = ground.mix(c.rgb, ground.hex_rgb("#3A2C1E"), fills[..., None] * 0.9)
+    c.rgb = ground.mix(c.rgb, ground.hex_rgb("#8E3420"), ochre[..., None] * 0.6)
+    c.height += fills * 1.5 + rims * 2.0
+    c.alpha = np.maximum(c.alpha, np.maximum(fills, rims * 0.9))
+    floor = ground.smoothstep(0.7, 0.3, np.hypot((c.x + 6.0) / 4.0, (c.y - 4.2) / 4.4))  # under the shelter
+    path = ground.smoothstep(1.2, 0.5, np.abs(c.x - 2.4)) * (np.abs(c.y) < 10.5)
+    c.alpha = np.maximum(c.alpha, np.maximum(floor, path * 0.7) * 0.85)
+    ground.pits(c, [(7.2, 7.0, 1.4, 0.8)], depth=6.0)  # the open grave
+    c.rgb = ground.mix(
+        c.rgb,
+        ground.hex_rgb("#1E1812"),
+        (ground.smoothstep(1.0, 0.5, np.hypot((c.x - 7.2) / 1.3, (c.y - 7.0) / 0.7)))[..., None],
+    )
     ground.ash(c, [(-6.2, -4.6, 1.0)])
     return c.done()
 
@@ -231,31 +253,21 @@ def bones(b: MeshBuilder, atlas, x: float, y: float, r: float, count: int, seed:
         )
 
 
-def bank_ring(b: MeshBuilder, atlas, radius: float, width: float, height: float, gap: float, seed: int = 0) -> None:
-    """An earth bank along a circle, cut by a causeway of half-angle `gap` (radians) round the +Y axis."""
-    from neolithic_art.geometry import smooth_noise
-
-    span = 2 * math.pi - 2 * gap
-    cells = 64
-
-    def surf(s: float, t: float) -> tuple[float, float, float]:
-        a = math.pi / 2 + gap + s * span
-        r = radius + (t - 0.5) * width
-        ends = min(1.0, min(s, 1 - s) * span * radius / 2.0)  # the bank slopes down at the causeway
-        hgt = height * math.sin(math.pi * t) ** 0.8 * ends * (0.8 + 0.25 * float(smooth_noise(a * 3, r, seed=seed)))
-        return r * math.cos(a), r * math.sin(a), max(0.02, hgt)
-
-    def uv(i: int, j: int) -> tuple[float, float, float, float]:
-        return atlas.uv("earth", (i % 4) / 4, j / 6, (i % 4 + 1) / 4, (j + 1) / 6)
-
-    b.grid(surf, cells, 6, uv, flip=True, smooth=("bank", seed))
-
-
 def build_enclosure(atlas):
     b = MeshBuilder()
-    # Continuous spoil banks inside each ring of pits, cut by the causeway at the front.
-    for k, r in enumerate(RINGS):
-        bank_ring(b, atlas, r - 2.6, 3.2, 2.0 - 0.3 * k, gap=0.16 * GAP * 17.0 / r, seed=951 + k)
+    # The rings of long pits are the monument (painted dark on the decal); beside some of them, inside, a low
+    # lumpy heap of spoil not yet thrown back.
+    for k, (px, py, pa, half) in enumerate(open_pits()):
+        if k % 2:
+            continue
+        r = math.hypot(px, py)
+        inward = (px / r, py / r)
+        cx, cy = px - inward[0] * 2.4, py - inward[1] * 2.4
+        along = (math.cos(pa), math.sin(pa))
+        rx = abs(along[0]) * half * 0.45 + abs(inward[0]) * 0.7
+        ry = abs(along[1]) * half * 0.45 + abs(inward[1]) * 0.7
+        dome(b, atlas, "earth", cx, cy, max(rx, 0.7), max(ry, 0.7), 0.55, seed=951 + k, lump=0.2, sides=10, stacks=3)
+
     # Feasting at the centre: four fires, heaps of smashed pottery and bones, grinding stones, racks.
     for k, (hx, hy) in enumerate([(0.0, 0.0), (-6.0, 3.0), (5.8, 3.4), (0.4, -6.6)]):
         hearth(b, atlas, hx, hy, radius=1.1 if k == 0 else 0.85, seed=960 + k)
@@ -315,13 +327,25 @@ def build_enclosure_ruin(atlas):
 
 def paint_enclosure_ground(h, w):
     size = 44.0
-    c = ground.canvas(h, w, size, size, seed=900, half_x=19.0, half_y=19.0, sharp=2.0, opacity=0.85)
-    ellipses = []
+    c = ground.canvas(h, w, size, size, seed=900, half_x=19.0, half_y=19.0, sharp=2.0, opacity=0.7)
+    # Each long pit an elongated dark cut along the ring, its ends overlapping the next pit's (connected pits),
+    # a pale rim of trodden spoil round it; dark, damp fill, water standing in places.
+    cut = np.zeros_like(c.x)
+    wob = c.noise(2.2, 31)
     for px, py, pa, half in open_pits():
-        for t in (-0.55, 0.0, 0.55):  # each long pit as three overlapping ellipses: lumpy, connected
-            ex, ey = px + t * half * math.cos(pa), py + t * half * math.sin(pa)
-            ellipses.append((ex, ey, 1.4, 1.4))
-    ground.pits(c, ellipses, depth=10.0)
+        ca, sa = math.cos(pa), math.sin(pa)
+        lx = (c.x - px) * ca + (c.y - py) * sa
+        ly = -(c.x - px) * sa + (c.y - py) * ca
+        d = (lx / (half * 1.1)) ** 2 + (ly / 1.6) ** 2 + (wob - 0.5) * 0.35
+        cut = np.maximum(cut, ground.smoothstep(1.0, 0.75, d))
+    rim = ground.smoothstep(0.0, 0.3, cut) * ground.smoothstep(0.7, 0.3, cut)
+    fill = ground.mix(ground.hex_rgb("#2B2118"), ground.hex_rgb("#4A3A2A"), c.noise(2.0, 32))
+    c.rgb = ground.mix(c.rgb, fill, cut[..., None])
+    c.rgb = ground.mix(c.rgb, ground.hex_rgb("#A08A66"), rim[..., None] * 0.5)
+    wet = cut * ground.smoothstep(0.6, 0.75, c.noise(3.0, 33))
+    c.rgb = ground.mix(c.rgb, ground.hex_rgb("#2D3233"), wet[..., None] * 0.6)
+    c.height = c.height - cut * 10.0 + rim * 2.0
+    c.alpha = np.maximum(c.alpha, cut)
     ground.ash(c, [(0.0, 0.0, 1.6), (-6.0, 3.0, 1.2), (5.8, 3.4, 1.2), (0.4, -6.6, 1.2)])
     ground.debris(c, [(0.0, 0.0, 10.0)], colour="#8C6E52", density=0.85)  # sherds trodden in
     ground.debris(c, [(0.0, 0.0, 9.0)], colour="#DCD3BE", density=0.9)  # bone splinters
@@ -389,7 +413,7 @@ MESHES = {
     "ritual_enclosure_rubble": build_enclosure_ruin,
 }
 
-STRUCTURE = Structure("sacred", MESHES, ACTORS, list(GROUNDS.values()))
+STRUCTURE = Structure("sacred", MESHES, ACTORS, list(GROUNDS.values()), ambient_occlusion=True)
 
 if __name__ == "__main__":
     main(STRUCTURE)

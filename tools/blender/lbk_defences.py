@@ -559,7 +559,7 @@ MESHES |= {
     "screened_gate_rubble": build_gate_ruin,
 }
 
-STRUCTURE = Structure("defences", MESHES, ACTORS, list(GROUNDS.values()))
+STRUCTURE = Structure("defences", MESHES, ACTORS, list(GROUNDS.values()), ambient_occlusion=True)
 
 if __name__ == "__main__":
     main(STRUCTURE)

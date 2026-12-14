@@ -5,7 +5,8 @@ engine's converter (FCollada, source/collada/PMDConvert.cpp) is picky:
 
 - exactly one geometry instance in the scene, with one `<triangles>` group
   (therefore one material, hence one texture atlas per model);
-- positions, normals and one UV set are required;
+- positions, normals and one UV set are required; a second UV set (the `ao` layer of
+  `ao.py`) is read as the ambient-occlusion texture's coordinates (`aoTex`);
 - vertices are re-indexed by the converter, so we write one flat index stream
   where position, normal and UV share the same index;
 - 16-bit indices: at most 65535 vertices;
@@ -27,11 +28,12 @@ import numpy as np
 MAX_VERTICES = 65535
 
 
-def mesh_to_arrays(obj) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def mesh_to_arrays(obj) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray | None]:
     """Triangulate a Blender object into welded game-space arrays.
 
-    Returns (positions[n,3], normals[n,3], uvs[n,2], triangles[m,3]) where
-    corners are welded when position, normal and UV all match.
+    Returns (positions[n,3], normals[n,3], uvs[n,2], triangles[m,3], ao_uvs[n,2] or None) where
+    corners are welded when position, normal and UVs all match. `uvs` come from the first UV layer,
+    `ao_uvs` from the layer named `ao` if there is one.
     """
     import bpy
 
@@ -39,9 +41,10 @@ def mesh_to_arrays(obj) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]
     mesh = obj.evaluated_get(depsgraph).to_mesh()
     try:
         mesh.calc_loop_triangles()
-        uv_layer = mesh.uv_layers.active
-        if uv_layer is None:
+        if not mesh.uv_layers:
             raise ValueError(f"{obj.name}: no UV layer")
+        uv_layer = mesh.uv_layers[0]
+        ao_layer = mesh.uv_layers.get("ao")
         matrix = np.array(obj.matrix_world)
         normal_matrix = np.linalg.inv(matrix[:3, :3]).T
         verts = np.empty(len(mesh.vertices) * 3)
@@ -53,22 +56,35 @@ def mesh_to_arrays(obj) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]
         uvs = np.empty(len(mesh.loops) * 2)
         uv_layer.data.foreach_get("uv", uvs)
         uvs = uvs.reshape(-1, 2)
+        ao_uvs = None
+        if ao_layer is not None:
+            ao_uvs = np.empty(len(mesh.loops) * 2)
+            ao_layer.data.foreach_get("uv", ao_uvs)
+            ao_uvs = ao_uvs.reshape(-1, 2)
 
         welded: dict[tuple, int] = {}
-        positions, normals, uv_out, triangles = [], [], [], []
+        positions, normals, uv_out, ao_out, triangles = [], [], [], [], []
         for tri in mesh.loop_triangles:
             corner_ids = []
             for loop, vertex in zip(tri.loops, tri.vertices, strict=True):
                 p, n, t = verts[vertex], corner_normals[loop], uvs[loop]
-                key = (*np.round(p, 5), *np.round(n, 3), *np.round(t, 5))
+                a = ao_uvs[loop] if ao_uvs is not None else (0.0, 0.0)
+                key = (*np.round(p, 5), *np.round(n, 3), *np.round(t, 5), *np.round(a, 5))
                 if key not in welded:
                     welded[key] = len(positions)
                     positions.append(p)
                     normals.append(n)
                     uv_out.append(t)
+                    ao_out.append(a)
                 corner_ids.append(welded[key])
             triangles.append(corner_ids)
-        return np.array(positions), np.array(normals), np.array(uv_out), np.array(triangles, dtype=np.int64)
+        return (
+            np.array(positions),
+            np.array(normals),
+            np.array(uv_out),
+            np.array(triangles, dtype=np.int64),
+            np.array(ao_out) if ao_uvs is not None else None,
+        )
     finally:
         obj.evaluated_get(depsgraph).to_mesh_clear()
 
@@ -93,7 +109,7 @@ def write_dae(obj, path: Path, material: str = "neolithic", props: dict | None =
     (source/collada/PMDConvert.cpp, AddStaticPropPoints) for actors' `<prop attachpoint>`.
     Returns statistics (vertex and triangle counts) for the build log.
     """
-    positions, normals, uvs, triangles = mesh_to_arrays(obj)
+    positions, normals, uvs, triangles, ao_uvs = mesh_to_arrays(obj)
     if len(positions) > MAX_VERTICES:
         raise ValueError(f"{obj.name}: {len(positions)} vertices exceed the engine's 16-bit index limit")
 
@@ -101,6 +117,8 @@ def write_dae(obj, path: Path, material: str = "neolithic", props: dict | None =
     to_yup = lambda a: np.stack([a[:, 0], a[:, 2], -a[:, 1]], axis=1)  # noqa: E731
     name = escape(obj.name)
     gid = f"{name}-mesh"
+    ao_input = f'<input semantic="TEXCOORD" source="#{gid}-uv1" offset="0" set="1"/>' if ao_uvs is not None else ""
+    ao_source = _float_source(gid + "-uv1", ao_uvs, "ST") + "\n" if ao_uvs is not None else ""
     indices = " ".join(map(str, triangles.reshape(-1)))
     prop_nodes = "".join(
         f'<node id="prop-{p}" name="prop-{p}"><translate>{x:.4f} {z:.4f} {-y:.4f}</translate>'
@@ -118,8 +136,8 @@ def write_dae(obj, path: Path, material: str = "neolithic", props: dict | None =
 {_float_source(gid + "-pos", to_yup(positions), "XYZ")}
 {_float_source(gid + "-nrm", to_yup(normals), "XYZ")}
 {_float_source(gid + "-uv", uvs, "ST")}
-<vertices id="{gid}-vtx"><input semantic="POSITION" source="#{gid}-pos"/></vertices>
-<triangles material="{material}" count="{len(triangles)}"><input semantic="VERTEX" source="#{gid}-vtx" offset="0"/><input semantic="NORMAL" source="#{gid}-nrm" offset="0"/><input semantic="TEXCOORD" source="#{gid}-uv" offset="0" set="0"/><p>{indices}</p></triangles>
+{ao_source}<vertices id="{gid}-vtx"><input semantic="POSITION" source="#{gid}-pos"/></vertices>
+<triangles material="{material}" count="{len(triangles)}"><input semantic="VERTEX" source="#{gid}-vtx" offset="0"/><input semantic="NORMAL" source="#{gid}-nrm" offset="0"/><input semantic="TEXCOORD" source="#{gid}-uv" offset="0" set="0"/>{ao_input}<p>{indices}</p></triangles>
 </mesh></geometry></library_geometries>
 <library_visual_scenes><visual_scene id="Scene"><node id="{name}" name="{name}"><instance_geometry url="#{gid}"><bind_material><technique_common><instance_material symbol="{material}" target="#{material}"/></technique_common></bind_material></instance_geometry>{prop_nodes}</node></visual_scene></library_visual_scenes>
 <scene><instance_visual_scene url="#Scene"/></scene>

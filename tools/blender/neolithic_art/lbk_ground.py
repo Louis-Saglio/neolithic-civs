@@ -55,15 +55,20 @@ def canvas(
     half_x = half_x or width * 0.43
     half_y = half_y or depth * 0.43
     wobble = fbm((h, w), beta=3.0, seed=seed)
-    d = (np.abs(x) / half_x) ** sharp + (np.abs(y) / half_y) ** sharp + (wobble - 0.5) * 0.55
-    alpha = smoothstep(1.0, 0.55, d) * opacity
+    ragged = fbm((h, w), beta=1.8, seed=seed + 7)
+    d = (np.abs(x) / half_x) ** sharp + (np.abs(y) / half_y) ** sharp + (wobble - 0.5) * 0.55 + (ragged - 0.5) * 0.35
+    alpha = smoothstep(1.0, 0.5, d) * opacity
     earth = materials.packed_earth(h, w, seed=seed + 1)
-    rgb = earth.rgb * (0.8 + 0.2 * fbm((h, w), beta=2.0, seed=seed + 2))[..., None]
+    # Trodden, damp loam: darker and cooler than the daub of the walls, so that buildings stand out from their
+    # own ground and from sand.
+    grey = earth.rgb.mean(axis=2, keepdims=True)
+    rgb = (earth.rgb * 0.7 + grey * 0.3) * np.array([0.7, 0.66, 0.6])
+    rgb = rgb * (0.8 + 0.25 * fbm((h, w), beta=2.0, seed=seed + 2))[..., None]
     # Paths worn darker towards the middle, grass creeping in at the edge.
     rgb = mix(
         rgb,
-        hex_rgb("#6C5A40"),
-        smoothstep(0.9, 0.2, d)[..., None] * 0.25 * fbm((h, w), beta=2.5, seed=seed + 3)[..., None],
+        hex_rgb("#45392A"),
+        smoothstep(0.9, 0.2, d)[..., None] * 0.3 * fbm((h, w), beta=2.5, seed=seed + 3)[..., None],
     )
     rgb = mix(
         rgb,

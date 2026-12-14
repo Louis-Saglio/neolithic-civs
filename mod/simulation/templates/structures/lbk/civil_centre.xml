@@ -25,7 +25,7 @@
   </Cost>
   <Footprint replace="">
     <Square width="27" depth="33"/>
-    <Height>11.0</Height>
+    <Height>14.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="25" depth="31"/>

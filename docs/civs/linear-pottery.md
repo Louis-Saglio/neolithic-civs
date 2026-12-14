@@ -434,7 +434,14 @@ Hair and skin: not documented, leave neutral. Tools: hafted adzes with the blade
 
 **Buildings** are modelled for the civilisation by the scripts of
 `tools/blender/` (models, scale and scripts: docs/DEVELOPER_GUIDE.md, section
-Art). **Reusable Woikos models** (`~/Projects/woikos/mod/art/actors/`): unit
+Art). Parts of the models are *hypotheses* that no find shows, chosen to make
+each building read from the game's camera: the painted gables and the paint on
+hides (motifs taken from the pottery, §6.2), the tall poles with hides and shell
+strings at the Founders' yard gate and the Exchange place, the racks of sheaves,
+planks and hafts in the yards, the fish rack and net of the River landing, the
+bank of ditch spoil behind the palisade, the wings of the Screened gate turned
+outwards, the porch of the Great longhouse.
+**Reusable Woikos models** (`~/Projects/woikos/mod/art/actors/`): unit
 actors `units/woikos/lbk/adze_male.xml`,
 `adze_female.xml`, `bow_male.xml`, `bow_female.xml`, `unarmed_male.xml`,
 `unarmed_female.xml`; props `adze.xml`, `bow.xml`, `quiver_back.xml`, `hoe.xml`,
