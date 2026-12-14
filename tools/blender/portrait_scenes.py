@@ -17,17 +17,12 @@ import actor_lib
 REPO = Path(__file__).resolve().parent.parent.parent
 TEMPLATES = REPO / "mod/simulation/templates"
 
-# Templates that keep their parent's (or a sibling's) portrait, and templates without one.
+# Templates without a portrait of their own: the ditch lengths show the medium one, the wall set and the
+# removed flint camp none. Any other template whose actor is its parent's keeps the parent's icon.
 SHARED = {
-    "units/lbk/infantry_adze_a",
-    "units/lbk/infantry_adze_e",
-    "units/lbk/infantry_bow_a",
-    "units/lbk/infantry_bow_e",
-    "units/lbk/support_female_citizen_house",
     "structures/lbk/ditch_short",
     "structures/lbk/ditch_long",
     "structures/lbk/wallset_ditch",
-    "structures/lbk/well_deep",
     "structures/lbk/flint_camp",
 }
 
@@ -47,6 +42,12 @@ def _read_template(assets, name):
     text = data.decode("utf-8")
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     return ET.fromstring(text)
+
+
+def template_parent(assets, name):
+    root = _read_template(assets, name)
+    parent = root.get("parent") if root is not None else None
+    return parent.split("|")[-1] if parent else None
 
 
 def template_actor(assets, name):
@@ -77,6 +78,9 @@ def portraits(assets):
             actor = template_actor(assets, name)
             if not actor:
                 continue
+            parent = template_parent(assets, name)
+            if parent and parent.startswith(f"{kind}/lbk/") and template_actor(assets, parent) == actor:
+                continue
             stem = re.sub(r"_b$", "", f.stem)
             if kind == "structures":
                 view = STRUCTURE_VIEW
@@ -89,6 +93,14 @@ def portraits(assets):
 
 
 def build(assets, actor, kind):
+    objects = _load(assets, actor, kind)
+    for obj in objects:
+        if obj.get("decal"):
+            obj["nofit"] = True
+    return objects
+
+
+def _load(assets, actor, kind):
     if kind == "units":
         return actor_lib.load_actor(
             assets, actor, prefer=("idle", "alive", "base", *ANIMAL_LOOKS), animation="idle", frame=0.0

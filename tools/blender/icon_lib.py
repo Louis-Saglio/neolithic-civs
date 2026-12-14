@@ -300,11 +300,9 @@ def palette():
             emission_strength=6.0,
             contrast=2.0,
         ),
-        "fire": material(
-            "fire", (255, 120, 30), kind="flat", rough=1.0, emission=(255, 96, 20), emission_strength=14.0
-        ),
+        "fire": material("fire", (255, 120, 30), kind="flat", rough=1.0, emission=(255, 80, 10), emission_strength=4.0),
         "fire_core": material(
-            "fire_core", (255, 220, 120), kind="flat", rough=1.0, emission=(255, 210, 110), emission_strength=22.0
+            "fire_core", (255, 220, 120), kind="flat", rough=1.0, emission=(255, 190, 80), emission_strength=6.0
         ),
         "water": material("water", (40, 66, 70), (26, 44, 50), scale=3, rough=0.05, bump=0.05, specular=0.8),
         "feather": material(

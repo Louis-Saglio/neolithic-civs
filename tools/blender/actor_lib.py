@@ -507,7 +507,10 @@ def load_actor(
         positions = [transform @ p for p in mesh.positions]
     if mesh.faces:
         material = make_material(assets, variant, player)
-        objects.append(_build_object(name_prefix + Path(actor_path).stem, mesh, positions, material))
+        obj = _build_object(name_prefix + Path(actor_path).stem, mesh, positions, material)
+        if variant.decal and not variant.mesh:
+            obj["decal"] = True
+        objects.append(obj)
     for point, prop_actor in variant.props.items():
         if point in skip_props:
             continue
