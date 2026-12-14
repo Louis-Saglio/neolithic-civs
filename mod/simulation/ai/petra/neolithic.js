@@ -6,6 +6,8 @@ import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
+import { ROLE_PACK_DOG, isSpecialist, manageMiners, managePackDogs, manageRiders,
+	manageShelterWagons } from "simulation/ai/petra/neolithicUnits.js";
 
 /**
  * Neolithic civilisations mod: what Petra needs to play the mod's
@@ -101,7 +103,10 @@ const ROLES = {
  *    research choice would leave out (neolithicHerders.js);
  *  - herd, wagons, wagonCamp, kurgans, earlyForge: herders without fields whose
  *    dropsites are wagons (neolithicHerders.js); a ditch may name the
- *    technology that unlocks it (ditch.tech).
+ *    technology that unlocks it (ditch.tech); wagons also serve a civilisation
+ *    with fields whose mobile dropsite is another vehicle (wagons.class);
+ *  - miners, packDogs, shelterWagons, riders: units with a mechanic of their
+ *    own, trained and led by neolithicUnits.js (how many by phase).
  */
 /** Petra role (unit metadata) of the Healers the NeolithicManager trains and leads. */
 const ROLE_HEALER = "neolithicHealer";
@@ -120,6 +125,8 @@ const CIVS = {
 		"houseSoldiersPerTrainer": 8,
 		"cattle": "units/lbk/cow",
 		"cattleTrainer": "Byre",
+		"miners": { "template": "units/lbk/support_flint_miner", "perPhase": [2, 4, 5], "minPop": 25 },
+		"packDogs": { "template": "units/lbk/pack_dog", "perPhase": [0, 4, 6] },
 		"herdTechs": [["lbk_dairying", 6], ["lbk_neighbourhood_herds", "full"]],
 		"well": { "template": "structures/lbk/well", "deep": "structures/lbk/well_deep" },
 		"ditch": {
@@ -284,11 +291,15 @@ export function houseSoldierVersion(gameState, type)
 	return CIVS[gameState.getPlayerCiv()]?.houseSoldiers?.[type];
 }
 
-/** Whether a template is a house version of a soldier (left out of Petra's choice of unit). */
+/**
+ * Whether a template is left out of Petra's choice of unit: the house version
+ * of a soldier, or a unit the NeolithicManager trains itself (neolithicUnits.js).
+ */
 export function isHouseSoldier(gameState, type)
 {
-	const houseSoldiers = CIVS[gameState.getPlayerCiv()]?.houseSoldiers;
-	return !!houseSoldiers && Object.values(houseSoldiers).indexOf(type) != -1;
+	const civ = CIVS[gameState.getPlayerCiv()];
+	const houseSoldiers = civ?.houseSoldiers;
+	return !!houseSoldiers && Object.values(houseSoldiers).indexOf(type) != -1 || isSpecialist(civ, type);
 }
 
 /**
@@ -297,17 +308,57 @@ export function isHouseSoldier(gameState, type)
  * same one. For the mod's civilisations, when two citizen soldiers fit the
  * request, the second is trained whenever the best one outnumbers it more
  * than twice, so that the roles the design gives each (Dart Throwers beside
- * Bowmen) appear in the army.
+ * Bowmen) appear in the army. The champions fitting a request are trained
+ * in turn, so that each champion of the design serves (Petra would train
+ * only the strongest for its cost); the turn is kept with the
+ * NeolithicManager's state.
  */
 export function variedSoldier(gameState, units)
 {
 	if (units.length < 2 || !isNeolithicCiv(gameState))
 		return units[0][0];
 	const [first, second] = units;
+	const count = name => gameState.countEntitiesByType(name, true);
+	if (first[1].hasClass("Champion"))
+	{
+		const champions = units.filter(unit => unit[1].hasClass("Champion"));
+		const state = gameState.ai.neolithic?.units;
+		if (!state)
+			return first[0];
+		state.championTurn = (state.championTurn || 0) + 1;
+		return champions[state.championTurn % champions.length][0];
+	}
 	if (!first[1].hasClass("CitizenSoldier") || !second[1].hasClass("CitizenSoldier"))
 		return first[0];
-	const count = name => gameState.countEntitiesByType(name, true);
 	return count(first[0]) > 2 * (count(second[0]) + 1) ? second[0] : first[0];
+}
+
+/**
+ * Petra chooses soldiers by strength for their cost, without counters: the
+ * guards (Spearmen, Staff herders: sturdy and cheap, their bonus against dogs
+ * and runners left out of that strength) would make most of the army. A
+ * guard is trained while the guards are fewer than three, plus one for each
+ * enemy dog or runner, plus a tenth of the citizen soldiers; otherwise the
+ * other soldiers fitting the request are chosen.
+ */
+export function guardsAsNeeded(gameState, units)
+{
+	if (!isNeolithicCiv(gameState))
+		return units;
+	const isGuard = template => {
+		const bonuses = template.get("Attack/Melee/Bonuses");
+		return !!bonuses && Object.values(bonuses).some(bonus =>
+			(bonus.Classes?._string || bonus.Classes || "").split(/\s+/).includes("Runner"));
+	};
+	const guards = units.filter(unit => isGuard(unit[1]));
+	if (!guards.length || guards.length == units.length)
+		return units;
+	const fast = gameState.getEnemyUnits().filter(filters.byClasses(["Dog", "Runner"])).length;
+	const soldiers = gameState.getOwnEntitiesByClass("CitizenSoldier", true).length;
+	const own = guards.reduce((sum, unit) => sum + gameState.countEntitiesByType(unit[0], true), 0);
+	if (own < 3 + fast + Math.floor(soldiers / 10))
+		return units;
+	return units.filter(unit => !isGuard(unit[1]));
 }
 
 function mainCentre(gameState)
@@ -344,6 +395,8 @@ export function NeolithicManager(Config)
 	this.ditchRetry = 0;
 	// Herders (neolithicHerders.js): parked wagons registered as dropsites, retry times.
 	this.herders = {};
+	// Specialist units (neolithicUnits.js): next raid time, scouting step.
+	this.units = {};
 }
 
 /**
@@ -425,6 +478,14 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		this.buildMonument(gameState, queues);
 	if (turn % 10 == 8 && civ.well)
 		this.buildWells(gameState, queues, civ);
+	if (turn % 3 == 1 && civ.miners)
+		manageMiners(gameState, queues, civ);
+	if (turn % 2 == 1 && civ.packDogs)
+		managePackDogs(gameState, queues, civ, this.units);
+	if (turn % 3 == 2 && civ.shelterWagons)
+		manageShelterWagons(gameState, queues, civ, this.units);
+	if (turn % 4 == 2 && civ.riders)
+		manageRiders(gameState, queues, civ, this.units);
 };
 
 /**
@@ -615,7 +676,8 @@ export function fullHerdCull(gameState, state)
  */
 NeolithicManager.prototype.manageDogs = function(gameState)
 {
-	const dogs = gameState.getOwnUnits().filter(filters.byClass("Dog"));
+	const dogs = gameState.getOwnUnits().filter(filters.byClass("Dog"))
+		.filter(ent => ent.getMetadata(PlayerID, "role") != ROLE_PACK_DOG);
 	const centre = mainCentre(gameState);
 	if (!dogs.hasEntities() || !centre)
 		return;
@@ -995,7 +1057,8 @@ NeolithicManager.prototype.Serialize = function()
 		"ditchRetry": this.ditchRetry,
 		"herders": this.herders,
 		"herdPhase": this.herdPhase,
-		"nextCull": this.nextCull
+		"nextCull": this.nextCull,
+		"units": this.units
 	};
 };
 

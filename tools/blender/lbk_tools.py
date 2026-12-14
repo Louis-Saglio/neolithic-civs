@@ -18,6 +18,12 @@ the actors of `art/actors/props/units/neolithic/` (tools/build_actors.py):
 | hammerstone    | quartzite cobble, for breaking rock                              | weapon_R      |
 | maul           | wooden beetle (mallet), for building                             | weapon_R      |
 | disc_mace      | drilled disc-shaped stone mace head on a haft                    | weapon_R      |
+| club           | root-knob club of oak (the Clubman)                              | weapon_R      |
+| spear          | hazel spear with a leaf-shaped flint point (the guards)          | weapon_R      |
+| crook          | herder's crook, a long staff hooked at the top                   | weapon_R      |
+| dagger         | tanged copper dagger with a midrib, bound wooden grip            | weapon_R      |
+| stone_mace     | pear-shaped stone mace head on a stout haft                      | weapon_R      |
+| flint_bag      | the flint miner's hide bag of nodules                            | back          |
 | staff          | hazel walking staff                                              | weapon_R      |
 | paddle         | oak paddle with a leaf-shaped blade                              | weapon_R      |
 | leister        | fish spear with three bone points                                | weapon_R      |
@@ -88,6 +94,7 @@ NAMES = [
     "tusk",
     "ochre_hide",
     "fur",
+    "copper",
 ]
 REGIONS = {name: (6 + (i % 5) * 101, 6 + (i // 5) * 101, 88, 88) for i, name in enumerate(NAMES)}
 
@@ -192,6 +199,16 @@ def bark(h: int, w: int, seed: int = 361) -> Painted:
     return Painted(np.clip(rgb, 0, 1), tone * 0.5 - marks)
 
 
+def copper(h: int, w: int, seed: int = 365) -> Painted:
+    """Cast arsenical copper: warm metal, brighter where it is worn, a dull green-brown patina in spots
+    (drawn light so that a small blade reads at the game's distance)."""
+    tone = fbm((h, w), beta=2.2, seed=seed)
+    patina = smoothstep(0.66, 0.82, fbm((h, w), beta=1.0, seed=seed + 1))
+    rgb = mix(hex_rgb("#8A4A26"), hex_rgb("#E0995E"), np.clip(tone * 1.25, 0, 1))
+    rgb = mix(rgb, hex_rgb("#5E6A4A"), patina * 0.45)
+    return Painted(np.clip(rgb, 0, 1), tone * 0.3)
+
+
 def paint(atlas: Atlas) -> None:
     for name, painted in [
         ("wood", materials.grain_wood(*atlas.size_of("wood"), seed=121)),
@@ -215,6 +232,7 @@ def paint(atlas: Atlas) -> None:
         ("tusk", tusk(*atlas.size_of("tusk"))),
         ("ochre_hide", ochre_hide(*atlas.size_of("ochre_hide"))),
         ("fur", fur(*atlas.size_of("fur"))),
+        ("copper", copper(*atlas.size_of("copper"))),
     ]:
         atlas.paint(name, painted, wrap_x=True, wrap_y=True)
 
@@ -721,6 +739,142 @@ def tools_belt(atlas: Atlas) -> MeshBuilder:
     return b
 
 
+def club(atlas: Atlas) -> MeshBuilder:
+    """A root-knob club (the Clubman, a hypothesis): a straight oak haft swelling into the knob of the
+    root it was cut with, drawn large so that it reads as a club, not a stick, at the game's distance."""
+    b = MeshBuilder()
+    path = [(0, 0, -0.08), (0, 0, 0.1), (0.004, 0, 0.3), (0.01, 0, 0.42), (0.016, 0, 0.5)]
+    haft(b, atlas, path, [0.017, 0.018, 0.022, 0.03, 0.036], seed=81, region="oak")
+    lump(b, atlas, "oak", (0.02, 0.0, 0.58), (0.2, 0.13, 0.12), seed=82, sides=9)
+    lump(b, atlas, "oak", (0.05, 0.0, 0.61), (0.08, 0.07, 0.07), seed=83, axis=(1, 0, 0.4))
+    lashing(b, atlas, (0, 0, 0.02), "z", 0.02, 3, 0.012, thickness=0.004)
+    return b
+
+
+def spear(atlas: Atlas) -> MeshBuilder:
+    """A thrusting spear (the guards): a hazel shaft held at the origin, a leaf-shaped flint point
+    bound on with cord and birch tar. 1.9 m, as 0 A.D.'s spear shafts (grip 0.87 m from the butt); the
+    point is drawn broad so that it shows."""
+    b = MeshBuilder()
+    haft(b, atlas, [(0, 0, -0.87), (0, 0, 0.0), (0, 0, 0.6), (0, 0, 1.0)], [0.016, 0.018, 0.017, 0.015], seed=84)
+    point = [(0, 0, 0.96), (0, 0, 1.02), (0, 0, 1.1), (0, 0, 1.18), (0, 0, 1.23)]
+    b.tube(
+        point,
+        [(0.012, 0.007), (0.034, 0.009), (0.036, 0.009), (0.022, 0.006), (0.002, 0.001)],
+        6,
+        atlas.uv("flint"),
+        up=(0, 1, 0),
+        cap=atlas.uv("flint", 0.2, 0.2, 0.8, 0.8),
+    )
+    lashing(b, atlas, (0, 0, 0.97), "z", 0.02, 3, 0.012, thickness=0.005)
+    return b
+
+
+def crook(atlas: Atlas) -> MeshBuilder:
+    """A herder's crook: a long staff, thicker than the walking staff, its top bent over into a hook
+    (the crooks of the stelae)."""
+    b = MeshBuilder()
+    path = [
+        (0, 0, -1.0),
+        (0.008, 0, -0.5),
+        (0.0, 0, 0.1),
+        (0.004, 0, 0.55),
+        (0.0, 0, 0.72),
+        (0.03, 0, 0.82),
+        (0.09, 0, 0.85),
+        (0.14, 0, 0.8),
+        (0.14, 0, 0.72),
+    ]
+    haft(b, atlas, path, [0.018, 0.019, 0.02, 0.02, 0.019, 0.018, 0.017, 0.016, 0.014], seed=85)
+    return b
+
+
+def dagger(atlas: Atlas) -> MeshBuilder:
+    """A tanged copper dagger: a leaf-shaped blade with a raised midrib, its tang in a wooden grip bound
+    with cord. About 22 cm, drawn twice as large so that the blade shows at the game's distance, the blade
+    towards +Z."""
+    b = MeshBuilder()
+    haft(b, atlas, [(0, 0, -0.08), (0, 0, 0.0), (0, 0, 0.09)], [0.017, 0.018, 0.019], seed=86)
+    lashing(b, atlas, (0, 0, 0.0), "z", 0.02, 3, 0.025, thickness=0.005)
+    blade = [(0, 0, 0.085), (0, 0, 0.13), (0, 0, 0.23), (0, 0, 0.34), (0, 0, 0.43)]
+    b.tube(
+        blade,
+        [(0.042, 0.008), (0.047, 0.008), (0.039, 0.007), (0.022, 0.005), (0.002, 0.001)],
+        8,
+        atlas.uv("copper"),
+        up=(0, 1, 0),
+        cap=atlas.uv("copper", 0.2, 0.2, 0.8, 0.8),
+    )
+    b.tube(  # the midrib, standing out on both faces
+        [(0, 0, 0.09), (0, 0, 0.28), (0, 0, 0.4)],
+        [(0.008, 0.012), (0.007, 0.011), (0.002, 0.004)],
+        6,
+        atlas.uv("copper", 0.4, 0.4, 0.6, 0.6),
+        up=(0, 1, 0),
+    )
+    return b
+
+
+def stone_mace(atlas: Atlas) -> MeshBuilder:
+    """A stone mace (Trypillia): a pear-shaped head of pale sandstone with a shaft hole, on a stout haft
+    that shows above it; a dark lashing under the head. Drawn large, as the disc mace."""
+    b = MeshBuilder()
+    haft(b, atlas, [(0, 0, -0.06), (0, 0, 0.2), (0, 0, 0.45), (0, 0, 0.6)], [0.02, 0.021, 0.022, 0.018], seed=87)
+    head = [(0, 0, 0.4), (0, 0, 0.43), (0, 0, 0.48), (0, 0, 0.54), (0, 0, 0.58)]
+    b.tube(
+        head,
+        [0.035, 0.07, 0.085, 0.07, 0.03],
+        12,
+        atlas.uv("cobble"),
+        up=(0, 1, 0),
+        cap=atlas.uv("cobble", 0.2, 0.2, 0.8, 0.8),
+        wobble=0.06,
+        seed=88,
+    )
+    lashing(b, atlas, (0, 0, 0.36), "z", 0.025, 3, 0.012, thickness=0.005)
+    return b
+
+
+def flint_bag(atlas: Atlas) -> MeshBuilder:
+    """The flint miner's load: a hide bag on the back, nodules of flint heaped in its open mouth (white
+    cortex, black where knocked), a cord across it."""
+    b = MeshBuilder()
+    # 'back' prop frame (x across the back, y up it, z away from it), metres.
+    bag = [np.array([0.0, y, 0.12]) for y in (-0.3, -0.22, -0.05, 0.1, 0.16)]
+    b.tube(
+        bag,
+        [(0.09, 0.06), (0.16, 0.11), (0.18, 0.12), (0.17, 0.12), (0.15, 0.11)],
+        10,
+        atlas.uv("hide"),
+        up=(0, 0, 1),
+        cap=atlas.uv("hide", 0.3, 0.3, 0.7, 0.7),
+        wobble=0.06,
+        seed=91,
+    )
+    rng = np.random.RandomState(92)
+    for k in range(6):
+        x = rng.uniform(-0.11, 0.11)
+        z = 0.12 + rng.uniform(-0.06, 0.06)
+        lump(
+            b,
+            atlas,
+            "nodule",
+            (x, 0.19 + 0.03 * (k % 2), z),
+            (0.11, 0.08, 0.08),
+            seed=93 + k,
+            axis=rng.uniform(-1, 1, 3),
+        )
+    b.tube(  # the cord over the shoulder
+        [(-0.16, 0.1, 0.03), (-0.05, 0.22, 0.0), (0.08, 0.3, -0.01)],
+        [0.008, 0.008, 0.008],
+        5,
+        atlas.uv("cord"),
+        seed=99,
+    )
+    b.swap_yz()
+    return b
+
+
 def placed(b: MeshBuilder, rotation: np.ndarray, offset) -> MeshBuilder:
     """Turn every face of a builder by a 3x3 rotation, then move it (to sling a tool in another frame)."""
     off = np.asarray(offset, dtype=np.float64)
@@ -996,6 +1150,12 @@ MODEL = PropSet(
         "hammerstone": hammerstone,
         "maul": maul,
         "disc_mace": disc_mace,
+        "club": club,
+        "spear": spear,
+        "crook": crook,
+        "dagger": dagger,
+        "stone_mace": stone_mace,
+        "flint_bag": flint_bag,
         "staff": staff,
         "paddle": paddle,
         "leister": leister,

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pack dog shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"): the hunting
+  and raiding dog beside the scouting Herd dog, the light raider of a mod without cavalry. 70 food,
+  1 population, Phase 2; health 90 (vanilla 110), bite 6 hack and 1.5 pierce (vanilla 7 and 2),
+  vanilla speed; 1.5x against dogs; at most 8 at a time (category PackDog of the player).
+  Class Runner: the guards' bonus reaches it (template_core_infantry_guard).
+-->
+<Entity parent="template_unit_dog">
+  <Attack>
+    <Melee>
+      <AttackName>Bite</AttackName>
+      <Damage>
+        <Hack>6</Hack>
+        <Pierce>1.5</Pierce>
+      </Damage>
+      <Bonuses>
+        <BonusDogs>
+          <Classes>Dog</Classes>
+          <Multiplier>1.5</Multiplier>
+        </BonusDogs>
+      </Bonuses>
+      <PreferredClasses datatype="tokens">Dog Support Archer</PreferredClasses>
+    </Melee>
+  </Attack>
+  <Cost>
+    <BuildTime>12</BuildTime>
+    <Population>1</Population>
+    <Resources>
+      <food>70</food>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>90</Max>
+  </Health>
+  <Identity>
+    <GenericName>Pack dog</GenericName>
+    <Tooltip>Fast raider and hunter. Counters: 1.5x vs Dogs. Cannot attack Structures; cannot capture. At most 8 at a time.</Tooltip>
+    <Classes datatype="tokens">Runner</Classes>
+    <Icon>units/brit/war_dog.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <TrainingRestrictions>
+    <Category>PackDog</Category>
+  </TrainingRestrictions>
+  <Vision>
+    <Range>40</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>fauna/neolithic/pack_dog.xml</Actor>
+  </VisualActor>
+</Entity>

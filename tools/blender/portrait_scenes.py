@@ -28,20 +28,31 @@ SHARED = {
     "structures/lbk/flint_camp",
 }
 
-# Templates of other civilisations given a portrait here: vehicles whose models are made in this repository.
-EXTRA = (
-    "units/yamn/support_wagon",
-    "units/yamn/support_wagon_tilt",
-    "units/yamn/support_trader",
-    "units/tryp/support_trader",
-)
+# Templates of other civilisations given a portrait here (models made in this repository), with how each is
+# framed: vehicles from behind, people as busts (BUSTS, keyed by "<civ>/<stem>" or by stem), animals and
+# riders whole.
+EXTRA = {
+    "units/yamn/support_wagon": "vehicle",
+    "units/yamn/support_wagon_tilt": "vehicle",
+    "units/yamn/support_trader": "vehicle",
+    "units/yamn/support_shelter_wagon": "vehicle",
+    "units/tryp/support_trader": "vehicle",
+    "units/tryp/support_sledge": "vehicle",
+    "units/tryp/infantry_spear_b": "bust",
+    "units/tryp/champion_stone_mace": "bust",
+    "units/tryp/support_flint_miner": "bust",
+    "units/yamn/infantry_staff_b": "bust",
+    "units/yamn/champion_dagger": "bust",
+    "units/yamn/pack_dog": "animal",
+    "units/yamn/cavalry_herder": "animal",
+}
 VEHICLE_VIEW = {"azimuth": -125, "elevation": 24, "lens": 70, "margin": 0.03}
 
 UNIT_VIEW = {"azimuth": -25, "elevation": 6, "lens": 90, "margin": 0.04}
 ANIMAL_VIEW = {"azimuth": -60, "elevation": 14, "lens": 80, "margin": 0.05}
 STRUCTURE_VIEW = {"azimuth": -38, "elevation": 30, "lens": 50, "margin": 0.04}
 
-ANIMALS = ("cow", "goat", "pig", "sheep", "herd_dog")
+ANIMALS = ("cow", "goat", "pig", "sheep", "herd_dog", "pack_dog")
 # Light linen clothes burn out under the technology icons' key light.
 LIGHTS = {"units": {"key": 0.7, "fill": 0.8}}
 
@@ -66,6 +77,15 @@ BUSTS = {
     "hero_raid_leader": ("idle", 0.0, 34, 10, 1.5, 1.2),
     "support_healer": ("idle", 0.0, -30, 8, 1.6, 1.2),
     "support_trader": ("walk", 0.3, 55, 10, 1.7, 1.2),
+    "support_flint_miner": ("idle", 0.0, -35, 10, 1.7, 1.3),
+    "infantry_club_b": ("attack_melee", 0.25, -30, 8, 1.6, 1.3),
+    "infantry_club_a": ("idle", 0.0, 32, 8, 1.55, 1.2),
+    "infantry_club_e": ("attack_melee", 0.15, -45, 10, 1.6, 1.3),
+    "tryp/support_flint_miner": ("gather_ore", 0.3, 40, 12, 1.7, 1.3),
+    "tryp/infantry_spear_b": ("idle", 0.0, -24, 8, 1.6, 1.4),
+    "tryp/champion_stone_mace": ("attack_melee", 0.3, -30, 8, 1.6, 1.3),
+    "yamn/infantry_staff_b": ("idle", 0.0, 28, 8, 1.6, 1.4),
+    "yamn/champion_dagger": ("attack_melee", 0.35, -35, 8, 1.55, 1.2),
 }
 # Variants of vanilla animals that look like Neolithic stock (no black-and-white dairy breeds).
 ANIMAL_LOOKS = ("beige", "cattle_horned")
@@ -130,10 +150,29 @@ def portraits(assets):
                 view = {**UNIT_VIEW, "azimuth": azimuth, "elevation": elevation}
                 pose = (anim, frame, depth, reach)
             out.append((f"{kind}/lbk/{stem}.png", actor, view, kind, pose))
-    for name in EXTRA:
+    for name, framing in EXTRA.items():
         actor = template_actor(assets, name)
-        if actor:
-            out.append((f"{name}.png", actor, VEHICLE_VIEW, "units", ("idle", 0.0)))
+        if not actor:
+            continue
+        civ, stem = name.split("/")[1:]
+        icon = f"units/{civ}/{re.sub(r'_b$', '', stem)}.png"
+        if framing == "vehicle":
+            out.append((icon, actor, VEHICLE_VIEW, "units", ("idle", 0.0)))
+        elif framing == "animal":
+            out.append((icon, actor, ANIMAL_VIEW, "units", ("idle", 0.0)))
+        else:
+            anim, frame, azimuth, elevation, depth, reach = BUSTS.get(
+                f"{civ}/{stem}", BUSTS.get(stem, ("idle", 0.0, -25, 8, 1.6, 1.1))
+            )
+            out.append(
+                (
+                    icon,
+                    actor,
+                    {**UNIT_VIEW, "azimuth": azimuth, "elevation": elevation},
+                    "units",
+                    (anim, frame, depth, reach),
+                )
+            )
     return out
 
 

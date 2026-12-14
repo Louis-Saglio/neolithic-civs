@@ -48,6 +48,12 @@ documented). Skins: tools/build_skins.py; props: tools/blender/lbk_tools.py.
 | hero_raid_leader | Raid leader | bare chest, ochre | owner's colour | headband | quiver and adze on the back, bow |
 | elder_male, elder_female | Elder | long tunic, dress | hide shawl | grey | necklace, staff |
 | carrier | Exchange carrier | linen tunic | - | long hair | pack frame, staff |
+| miner | Flint miner (both civilisations) | bare, chalk dust, apron | - | beard | bag of nodules, antler pick |
+| club_b | Clubman | goat-skin tunic, hair on | - | long hair | root-knob club |
+| club_a | Clubman, advanced | goat-skin tunic | hide wrap | long hair | necklace, club |
+| club_e | Clubman, elite | goat-skin tunic | hide wrap | ochre | necklace, buckle, club |
+| guard_male | (source: Trypillia Spearman, Yamnaya Staff herder) | linen tunic | hide wrap | long hair | spear |
+| dagger_male | (source of the Yamnaya Dagger bearer) | bare chest, ochre | - | tuft, ochre | copper dagger |
 
 The headband carries boar tusks and feathers; the necklace is *Spondylus*.
 
@@ -93,6 +99,12 @@ PROPS = [
     "hammerstone",
     "maul",
     "disc_mace",
+    "club",
+    "spear",
+    "crook",
+    "dagger",
+    "stone_mace",
+    "flint_bag",
     "staff",
     "paddle",
     "leister",
@@ -172,10 +184,17 @@ def variant(
     held: dict[str, str] | None,
     parent: str | None = None,
     keep_others: bool = False,
+    frequency: int | None = None,
 ) -> str:
     """A variant file. `held` sets what the hands hold; with `keep_others` only the points it names change,
-    otherwise every other hand point is emptied."""
-    head = f"<variant name={quoteattr(name)}" + (f" file={quoteattr(parent)}" if parent else "") + ">"
+    otherwise every other hand point is emptied. A base variant needs a `frequency`: the engine picks it when
+    no state names a variant of its group (with none, it picks any variant of the group, a carried load)."""
+    head = (
+        f"<variant name={quoteattr(name)}"
+        + (f' frequency="{frequency}"' if frequency is not None else "")
+        + (f" file={quoteattr(parent)}" if parent else "")
+        + ">"
+    )
     out = head
     if animations:
         out += "\n  <animations>\n    " + "\n    ".join(animations) + "\n  </animations>"
@@ -447,9 +466,46 @@ def write_variants() -> list[str]:
         animation(f"biped/infantry/swordsman/attack_melee_shieldarm_0{k}.dae", "attack_melee", 105, 0.5, f"attack{k}")
         for k in (1, 2, 3)
     ]
-    for weapon, anims in (("adze", swings), ("adze_flat", swings), ("adze_heavy", heavy), ("disc_mace", side_blows)):
+    # The spear: thrusts held low in both hands (vanilla's spearman without a shield, and its pikemen).
+    thrusts = [
+        animation("biped/infantry/spearman/attack_melee_01.dae", "attack_melee", 100, 0.5, "attack1"),
+        animation("biped/infantry/pikeman/attack_melee_01.dae", "attack_melee", 110, 0.5, "attack2"),
+        animation("biped/infantry/pikeman/attack_melee_02.dae", "attack_melee", 110, 0.5, "attack3"),
+    ]
+    # The copper dagger: the knife's stabs, quicker.
+    quick_stabs = [
+        animation(f"biped/infantry/knife/attack_melee_knife_{c}.dae", "attack_melee", 150, 0.5, f"attack{i + 1}")
+        for i, c in enumerate("abc")
+    ]
+    for weapon, anims in (
+        ("adze", swings),
+        ("adze_flat", swings),
+        ("adze_heavy", heavy),
+        ("disc_mace", side_blows),
+        ("club", heavy),
+        ("spear", thrusts),
+        ("dagger", quick_stabs),
+    ):
         put(f"attack_melee_{weapon}", variant("attack_melee", anims, {"weapon_R": TOOL.format(weapon)}))
     put("attack_melee_knife", variant("attack_melee", stabs, {"weapon_R": knife}))
+    # The thrusts and the side blows with whatever the body holds (derived actors, as attack_melee_held).
+    put("attack_melee_thrust_held", variant("attack_melee", thrusts, None))
+    put("attack_melee_side_held", variant("attack_melee", side_blows, None))
+    # A spear carried at rest, point up (vanilla's spearman relaxed, without its shield).
+    put(
+        "spear_relax",
+        variant(
+            "Base",
+            [
+                animation("biped/infantry/spearman/idle_relax.dae", "Idle", 80),
+                animation("biped/infantry/spearman/walk_relax.dae", "Walk", 30),
+                animation("biped/infantry/spearman/run_relax.dae", "Run", 8),
+                animation("biped/infantry/promotion.dae", "promotion", 80),
+            ],
+            None,
+            frequency=1,
+        ),
+    )
     # The same swings with whatever the body holds in the right hand: for the actors other civilisations
     # derive from these ones with a weapon of their own (tools/actor_derivation.py).
     put("attack_melee_held", variant("attack_melee", swings, None))
@@ -602,6 +658,7 @@ MOVEMENT = {
     "healer_male": "biped/base_healer_male.xml",
     "healer_female": "biped/base_healer_female.xml",
     "trader": "biped/base_trader.xml",
+    "spear": "neolithic/biped/spear_relax.xml",
 }
 
 QUIVER = {"back": "quiver_back"}
@@ -626,6 +683,8 @@ LEATHER = {"body": "m_tunic_short", "skin": "lbk_leather"}
 VEST = {"body": "m_pants", "skin": "lbk_vest"}
 OCHRE_VEST = {"body": "m_pants", "skin": "lbk_vest_ochre"}
 PAINTED = {"body": "m_pants", "skin": "lbk_raider"}
+PELT = {"body": "m_tunic_short", "skin": "lbk_pelt"}
+MINER = {"body": "m_pants", "skin": "lbk_miner"}
 LONG_TUNIC = {"body": "m_tunic_long", "skin": "lbk_tunic"}
 
 PEOPLE: dict[str, Person] = {
@@ -752,6 +811,45 @@ PEOPLE: dict[str, Person] = {
     "carrier": person(
         "male", "farmer_male", "trader", held={"weapon_R": "staff"}, worn={"back": "pack"}, melee=None, capture=False
     ),
+    # The Flint miner: chalk-dusted, his bag of nodules on the back, the antler pick always in hand.
+    "miner": worker(
+        "male",
+        "bearded_male",
+        "male",
+        held={"weapon_R": "pick"},
+        worn={"back": "flint_bag"},
+        melee=None,
+        capture=False,
+        **MINER,
+    ),
+    # Clubmen: goat skins with the hair on and a heavy root club; ranks as the Adze-men.
+    "club_b": worker("male", "farmer_male", "soldier", held={"weapon_R": "club"}, melee="club", **PELT),
+    "club_a": worker(
+        "male",
+        "farmer_male",
+        "soldier",
+        held={"weapon_R": "club"},
+        worn={"bevor": "necklace_m"},
+        melee="club",
+        mantle="wrap",
+        **PELT,
+    ),
+    "club_e": worker(
+        "male",
+        "ochre_male",
+        "soldier",
+        held={"weapon_R": "club"},
+        worn={"bevor": "necklace_m", "fauld": "buckle"},
+        melee="club",
+        mantle="wrap",
+        **PELT,
+    ),
+    # Sources of other civilisations' actors (tools/actor_derivation.py): the guard with a spear and
+    # a hide over the shoulders, the light dagger fighter bare-chested and painted.
+    "guard_male": worker(
+        "male", "farmer_male", "spear", held={"weapon_R": "spear"}, melee="spear", mantle="wrap", **TUNIC
+    ),
+    "dagger_male": person("male", "ochre_tuft_male", "soldier", held={"weapon_R": "dagger"}, melee="dagger", **PAINTED),
     # Generic farmers (first import), for any template that wants a plain one, and the other
     # civilisations' derived actors (tools/actor_derivation.py).
     "unarmed_male": worker("male", "farmer_male", "male", melee="knife"),

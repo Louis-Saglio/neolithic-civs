@@ -31,6 +31,8 @@ dossier's hypothesis, docs/research/linear-pottery.md section 4.2):
 | lbk_vest_NN | gaul/pants_basic_01 | m_pants | bare arms, a sleeveless hide vest, a dyed hip wrap |
 | lbk_vest_ochre_NN | the same | m_pants | the vest, ochre stripes on the arms |
 | lbk_raider_NN | the same | m_pants | bare torso painted with ochre stripes, a dyed hip wrap |
+| lbk_pelt_NN | germ/tunic_legwraps_01_0N | m_tunic_short | goat or sheep skin, hair on, grey-brown (Clubman) |
+| lbk_miner_NN | gaul/pants_basic_01 | m_pants | bare, pale with chalk dust, dark leather apron (Flint miner) |
 | lbk_dress_NN | germ/dress_female_01_01 | f_dress | linen dress, hide apron, belt and pouch |
 
 Every man wears hide leggings, bast or hide bindings, a plain twisted hide belt
@@ -305,6 +307,29 @@ def tunics() -> None:
         painted[..., :3] = chevrons(painted[..., :3], (96, 128))
         save(painted, OUT, f"lbk_tunic_ochre_0{n}")
         save(tunic_base(n, TUNIC_LEATHER[n - 1], contrast=0.6, leather=True), OUT, f"lbk_leather_0{n}")
+        save(pelt_tunic(n), OUT, f"lbk_pelt_0{n}")
+
+
+# Goat or sheep skins worn with the hair on (a hypothesis, as all clothing): grey-brown, between the pale
+# linen of the Adze-men and the brown leather of the champions in value.
+PELT = [
+    ((0.2, 0.17, 0.14), (0.56, 0.5, 0.42)),
+    ((0.17, 0.14, 0.11), (0.5, 0.43, 0.35)),
+    ((0.22, 0.2, 0.18), (0.6, 0.56, 0.5)),
+]
+
+
+def pelt_tunic(n: int) -> np.ndarray:
+    """The Clubman's tunic: the vanilla tunic's cloth turned into a skin with its hair on (streaks down the
+    body, darker patches), the hem band in the owner's colour as on the linen tunics."""
+    rgba = tunic_base(n, PELT[n - 1][1], contrast=0.4)
+    img = load_vanilla(f"skeletal/germ/tunic_legwraps_01_0{n}.png")
+    cloth = img[..., 3] < 0.5
+    hair = fur(cloth.shape, 140 + n, *PELT[n - 1])
+    hem = region(cloth.shape, *TUNIC_HEM)
+    mask = cloth & ~hem
+    rgba[mask, :3] = hair[mask] * (0.8 + 0.25 * luminance(rgba[..., :3])[mask])[:, None]
+    return rgba
 
 
 # --------------------------------------------------------------------------- bare-armed bodies (m_pants)
@@ -353,6 +378,33 @@ def bare_bodies() -> None:
         raider = pants_base(n, False, 80 + 10 * n)
         raider[..., :3] = ochre_stripes(raider[..., :3], torso | arms, 11, 90 + n, 0.75)
         save(raider, OUT, f"lbk_raider_0{n}")
+        save(miner(n, texels), OUT, f"lbk_miner_0{n}")
+
+
+MINER_APRON = [(0.24, 0.17, 0.11), (0.2, 0.14, 0.1), (0.28, 0.2, 0.13)]
+CHALK = np.array([0.8, 0.78, 0.73])
+
+
+def miner(n: int, texels: texture_maps.TexelMap) -> np.ndarray:
+    """The Flint miner: bare body and leggings whitened by the chalk and loam of the pits (thickest on the
+    legs and forearms), a dark leather apron over the front from the chest to the knees."""
+    rgba = pants_base(n, False, 150 + 10 * n)
+    x, y, z = texels.position[..., 0], texels.position[..., 1], texels.position[..., 2]
+    covered = texels.covered & (rgba[..., 3] > 0.5)
+    blotch = noise(covered.shape, 160 + n, cells=(12, 30, 70))
+    low = np.clip((1.9 - y) / 1.6, 0, 1)  # the legs, most dust at the feet
+    amount = np.clip(0.3 + 0.45 * low, 0, 0.75) * np.clip(blotch * 1.4 - 0.15, 0, 1)
+    amount[~covered] = 0
+    rgba[..., :3] = (
+        rgba[..., :3] * (1 - amount[..., None]) + CHALK * (0.85 + 0.2 * blotch[..., None]) * amount[..., None]
+    )
+    apron = texels.covered & (y > 1.25) & (y < 3.05) & (z < -0.03) & (np.abs(x) < 0.42)
+    hide = hide_grain(
+        np.zeros_like(rgba[..., :3]), np.ones(apron.shape, bool), MINER_APRON[n - 1], seed=170 + n, depth=0.25
+    )
+    rgba[apron, :3] = hide[apron]
+    rgba[apron, 3] = 1.0
+    return rgba
 
 
 # --------------------------------------------------------------------------- dresses

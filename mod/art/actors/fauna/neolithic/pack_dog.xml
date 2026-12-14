@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Dog">
+      <animations>
+        <animation file="neolithic/pack_dog/wolfhound_walk.dae" name="Walk" speed="12"/>
+        <animation file="neolithic/pack_dog/wolfhound_walk.dae" name="Run" speed="12"/>
+        <animation file="neolithic/pack_dog/wolfhound_attack.dae" name="attack_melee" speed="100"/>
+        <animation file="neolithic/pack_dog/wolfhound_idle1.dae" name="Idle" speed="100" id="idle1"/>
+        <animation file="neolithic/pack_dog/wolfhound_idle_long.dae" name="Idle" speed="100" id="idle2"/>
+        <animation file="neolithic/pack_dog/wolfhound_idle_sit.dae" name="Idle" speed="100" id="idle3"/>
+        <animation file="neolithic/pack_dog/wolfhound_idle_laydown.dae" name="Idle" speed="100" id="idle4"/>
+      </animations>
+      <mesh>skeletal/neolithic/pack_dog.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="wolf_grey">
+      <textures>
+        <texture file="skeletal/neolithic/pack_dog_wolf_grey.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="grizzled">
+      <textures>
+        <texture file="skeletal/neolithic/pack_dog_grizzled.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="sandy">
+      <textures>
+        <texture file="skeletal/neolithic/pack_dog_sandy.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="100" name="Idle"/>
+    <variant frequency="0" name="death">
+      <animations>
+        <animation file="neolithic/pack_dog/wolfhound_death.dae" name="Death" speed="100"/>
+      </animations>
+      <props>
+        <prop actor="props/units/blood_01.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

@@ -62,8 +62,8 @@ civic centre territory ×1.25) are kept.
 
 | Building | Role (vanilla parent) | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
-| **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Herd dog, Cow, from Phase 2 the Master carpenter and the Arm-ring bearer; phase techs, household techs | A full longhouse beside a yard (pits, woodstack, small pen) that shows its dropsite roles, 27 × 33 m (vanilla centre 32 × 32). Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health as parent (Timber builders: −10 %); pop bonus 20 as vanilla. Its byre is the only one in Phase 1 (class `Byre`); the two starting Cows stand in its yard. | §3.2 |
-| **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. Producer settlement aura (civ bonus): workers within 50 m +15 % flint and stone rate. The settlement chamber of up to forty sites in one valley; planted beside a distant flint source, the mining village. | §3.1, §1, §5.3 |
+| **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Clubman, Flint miner, Herd dog, Cow, from Phase 2 the Pack dog, the Master carpenter and the Arm-ring bearer; phase techs, household techs | A full longhouse beside a yard (pits, woodstack, small pen) that shows its dropsite roles, 27 × 33 m (vanilla centre 32 × 32). Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health as parent (Timber builders: −10 %); pop bonus 20 as vanilla. Its byre is the only one in Phase 1 (class `Byre`); the two starting Cows stand in its yard. | §3.2 |
+| **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman, Clubman, Flint miner | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. Producer settlement aura (civ bonus): workers within 50 m +15 % flint and stone rate. The settlement chamber of up to forty sites in one valley; planted beside a distant flint source, the mining village. | §3.1, §1, §5.3 |
 | **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | Adze-man and Bowman (slowly, every stage); Woman (after *Extended households*); from stage 2 (Phase 2) Cow; herd and house techs | See below: grows by sections; every stage trains soldiers slowly; the byre raises the cattle; the full house is also a food dropsite. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
 | **Storage pits** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming and gathering techs | A cluster of sealed beehive pits under a small shelter. As parent. | §3.3, §5.3 |
 | **Carpentry yard** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | wood, stone and flint techs | Timber stacks, split planks, adze work. As parent. | §3.4, §6.4 |
@@ -119,6 +119,9 @@ Rates and stats are relative to the parent; "as parent" means unchanged.
 | **Herd dog** | Scout (the herd dog of the cores, `template_core_herd_dog`, from `template_unit_dog`) | bite | 1 | Founders' longhouse | Fills cavalry's scouting role. Cost 40 food (vanilla dog 100); attack −60 %, health −30 %, vision +20 %, speed as vanilla; pop 1; cannot capture. | §5.2 (dogs domestic); herding/scouting use *hypothesis* |
 | **Adze-man** | Melee citizen-soldier (`template_unit_infantry_melee_axeman`) | hafted shoe-last adze | 1 | Founders' longhouse, Daughter hamlet; every Longhouse, slowly | Cost 50 food, 40 wood, 10 stone (parent: 10 flint; the adze blade is ground rock, not flint). +2 crush damage (heavy stone head, good against buildings); wood rate +15 %; meat rate +10 % (butchery tools in men's graves). | §6.1, §7.1, §4.4, §5.3 |
 | **Bowman** | Ranged citizen-soldier (the bowman of the cores, `template_core_infantry_bowman`, from `template_unit_infantry_ranged_archer`) | self bow, flint or bone arrowheads | 1 | Founders' longhouse, Daughter hamlet; every Longhouse, slowly | Cost 50 food, 40 wood, 10 flint (vanilla archer 50 food, 50 wood). As vanilla otherwise; arrowhead techs choose west or east. | §7.1 |
+| **Clubman** | Cheap melee breaker (`template_unit_infantry_melee_maceman`) | root-knob oak club | 1 | Founders' longhouse, Daughter hamlet | Cost 30 food, 40 wood (vanilla 50 food, 50 wood): paid mostly in wood. Hack 2, crush 10 (maceman 5 and 7), health 80, hack resistance 1 (−1). Breaks buildings cheaply; the Adze-men's line beats it, and the Adze-man stays the main melee soldier. | §7.3 ("weapons are adzes, clubs, and arrows"); no club is found: the wooden club is a *hypothesis* |
+| **Pack dog** | Hunting and raiding dog (the pack dog of the cores, `template_core_pack_dog`, from `template_unit_dog`) | bite | 2 | Founders' longhouse | Cost 70 food; health 90, bite 6 hack, 1.5 pierce, vanilla speed; ×1.5 against dogs; at most 8. Harasses workers, herds and lone Bowmen, kills game; the guards of other civilisations counter it. Beside the Herd dog, the scout. | §5.2 (dogs domestic); hunting and raiding use *hypothesis* |
+| **Flint miner** | Specialist worker (the flint miner of the cores, `template_core_support_flint_miner`, from `template_unit_support_civilian`) | antler pick, bag of nodules | 1 | Founders' longhouse, Daughter hamlet | Cost 60 food, 20 wood; flint 0.85 a second (Adze-man 0.5), stone 0.55, poor at food and wood; does not fight; builds the Carpentry yard only. A reason to hold a Daughter hamlet by a distant flint source, and a target for raids. | §5.3 (Rijckholt-type flint from mining sites 25–30 km from the villages that used it; producer and user settlements) |
 | **Elder** | Healer (the healer of the cores, `template_core_support_healer`, from `template_unit_support_healer`) | none | 2 | Cemetery | An older man or woman. Heal rate −10 %, cost 100 food, 20 stone (vanilla 30 flint); aura: soldiers within 15 m need −10 % experience to promote (status came with age). | §4.4, §12; healing *hypothesis* |
 | **Exchange carrier** | Trader (`template_unit_support_trader`) | none | 2 | Exchange place | On foot, a pack on the back, no animal. Walk speed −10 %, cost 100 food, 40 flint (parent 80 flint). | §5.3, §8 |
 | **Dugout canoe** | Fishing and small transport (`template_unit_ship_fishing`) | none | 2 | River landing | Fishing as parent; garrison 5 for crossing; health −30 %. | *hypothesis* (§8) |
@@ -131,7 +134,7 @@ Rates and stats are relative to the parent; "as parent" means unchanged.
 | **Cow** | Kept animal (the mod's core cow, `gaia/fauna_cattle_cow_trainable`) | — | 1 (vanilla 3) | Founders' longhouse, Longhouse with byre | Cost 150 food, 60 s, as parent. Born carrying 150 food, it grows to 300 in 10 minutes while alive and gives 2 food every 5 s (milk) wherever it stands, with no building. Its carcass keeps what it carried and rots while nobody butchers it (1 food every 2 s). One Cow per 5 population, at least 2 (section 7). | §5.2 |
 | **Pig** | Slaughter animal (the mod's core pig, `gaia/fauna_pig_trainable`) | — | 1 (vanilla 2) | Stock pen | Cost 60 food, 30 s, 150 meat at once (parent 75 food, 50 s). | §5.2; kept for slaughter *hypothesis* |
 
-Count: 13 trainable units and heroes plus 2 livestock. Sheep and goats are
+Count: 16 trainable units and heroes plus 2 livestock. Sheep and goats are
 kept by the culture (§5.2) but not trainable: they wait for a role of their
 own (section 15).
 
@@ -354,8 +357,8 @@ smashed fine pottery, grinding stones, animal bones and human remains.
 | Temple | Filled by the **Cemetery**. | — |
 | Dock and navy | Degraded: **River landing** with dugout canoe (*hypothesis*), from Phase 1 as the vanilla dock, fishing and small transport only; no warship. | On water maps the civilisation is weak by design; island maps need the canoe transport. |
 | Siege engines | None (mod-wide). | Adze-men with +2 crush, Veteran adze-bearers, Disc-mace bearers; capture. |
-| Cavalry (raid, hunt, scout) | None (mod-wide). | Herd dog scouts; Raider bowmen and *Raiding parties* for raids; Raid leader aura. |
-| Spear line, skirmisher | None (not attested). | Adze-men are both line and anti-building; Bowmen with arrowhead pair. |
+| Cavalry (raid, hunt, scout) | None (mod-wide). | Herd dog scouts; Pack dogs raid and hunt; Raider bowmen and *Raiding parties* for raids; Raid leader aura. |
+| Spear line, skirmisher | None (not attested). | Adze-men hold the line; Clubmen break buildings cheaply; Bowmen with arrowhead pair. |
 | Arsenal, embassy, theatre, library | None. | — |
 
 ## 11. Common core
@@ -423,6 +426,9 @@ rondels (*Kreisgrabenanlagen* are later, §9.2).
 | Great longhouse as elite building | The largest houses (over 45 m) were once read as "clubhouses" but their finds do not differ (§3.2). Its function here is gameplay. |
 | Daughter hamlet as producer settlement | Mining sites 25–30 km from user settlements and the producer/user distinction (§5.3) are a line of research; how access to the mines was organised is unknown. |
 | Herd dog as scout | Dogs are domestic (§5.2); herding and scouting use is not attested. |
+| Pack dog hunting and raiding | Dogs are domestic (§5.2); hunting with dogs and their use against people are not attested. |
+| Clubman's wooden club | The late culture's weapons are "adzes, clubs, and arrows" (§7.3), but no club is found; a root-knob club of wood is the plainest reading. |
+| Flint miner as a trained specialist | Mining sites and producer settlements are attested (§5.3); who dug the flint, and whether it was a trade of its own, is not. |
 | Elder as healer | Status came with age (§4.4); no evidence of healing practice. |
 | Hide wraps as protection | Leather and hide working attested (§4.2, §6.4); no armour of any kind is attested (§7.1). |
 | Bowmen at the door | No evidence; compensates the missing tower. |
@@ -487,6 +493,9 @@ exists; `fauna_cattle_bull` is not one.
 | Adze-man | Hafted shoe-last adze (D-section blade), leather wrap | `lbk/adze_male` |
 | Bowman | Plain bow, quiver; elongated triangular points (west) or trapezes (east) | `lbk/bow_male`, `bow_female` not used for soldiers unless decided (section 15) |
 | Herd dog | Medium dog | vanilla `fauna_dog_*`, smaller |
+| Pack dog | A larger hunting dog, wolf-grey, grizzled or sandy, a broad collar in the owner's colour | the wolfhound skeleton, scale 0.85 (`tools/build_fauna.py`) |
+| Clubman | Goat or sheep skin with the hair on, grey-brown; a heavy root-knob club | `lbk/club_b`, `club_a`, `club_e` |
+| Flint miner | Bare body and leggings pale with chalk dust, dark leather apron, bag of flint nodules on the back, antler pick | `lbk/miner` |
 | Elder | Older man or woman with ornaments, ochre | Woikos unarmed actors aged |
 | Exchange carrier | Pack frame or bark bag, flint blades, shells | new prop on `lbk/unarmed_male` |
 | Veteran adze-bearer | Older man, heavy U-section adze, many ornaments | `lbk/adze_male` with props |
@@ -560,3 +569,13 @@ shaped to suit the AI.
   and garrison Bowmen in the gates.
 - **Herd dog.** Petra scouts and hunts with cavalry; with no cavalry it must
   use the Herd dog for both.
+- **Flint miners.** Petra never chooses them as workers; the mod's Petra
+  keeps two from population 25, four in Phase 2 and five in Phase 3, and
+  sends each to the nearest flint that a dropsite serves, else stone, else
+  the nearest flint in its territory (`ai/petra/neolithicUnits.js`).
+- **Pack dogs.** Petra does not attack with dogs. The mod's Petra keeps four
+  in Phase 2 and six in Phase 3; three idle dogs raid together the nearest
+  enemy worker, herd animal or Bowman guarded by at most two soldiers, the
+  others hunt game around the village, and a hurt dog comes home.
+- **Clubman.** An ordinary citizen soldier: Petra's choice of unit picks it
+  by strength for its cost, beside the Adze-man.

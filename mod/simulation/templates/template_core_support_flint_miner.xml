@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Flint miner shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"): a worker
+  who mines flint much faster (0.85 a second; soldiers 0.5, women 0.35) and breaks stone a little
+  faster (0.55), carries 15 of either, and is poor at everything else; he does not fight (no attack,
+  no capture). 60 food, 20 wood, health 40. Each civilisation lists the dropsite he builds.
+-->
+<Entity parent="template_unit_support_civilian">
+  <Attack disable=""/>
+  <Builder>
+    <Rate>0.7</Rate>
+  </Builder>
+  <Cost>
+    <BuildTime>10</BuildTime>
+    <Resources>
+      <food>60</food>
+      <wood>20</wood>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>40</Max>
+  </Health>
+  <Identity>
+    <GenericName>Flint miner</GenericName>
+    <Phenotype datatype="tokens" replace="">male</Phenotype>
+    <Tooltip>Mines flint much faster and breaks stone a little faster than other workers; poor at food and wood. Does not fight.</Tooltip>
+  </Identity>
+  <Loot>
+    <metal>3</metal>
+  </Loot>
+  <ResourceGatherer>
+    <Rates replace="">
+      <food.fruit>0.4</food.fruit>
+      <food.grain>0.2</food.grain>
+      <food.meat>0.4</food.meat>
+      <wood.tree>0.35</wood.tree>
+      <wood.ruins>5</wood.ruins>
+      <stone.rock>0.55</stone.rock>
+      <stone.ruins>2</stone.ruins>
+      <metal.ore>0.85</metal.ore>
+      <metal.chert>0.85</metal.chert>
+      <metal.obsidian>0.85</metal.obsidian>
+      <metal.radiolarite>0.85</metal.radiolarite>
+      <metal.ruins>2</metal.ruins>
+    </Rates>
+    <Capacities>
+      <stone>15</stone>
+      <metal>15</metal>
+    </Capacities>
+  </ResourceGatherer>
+</Entity>

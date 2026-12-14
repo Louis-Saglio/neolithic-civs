@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="Base" frequency="1">
+  <animations>
+    <animation file="biped/infantry/spearman/idle_relax.dae" name="Idle" speed="80"/>
+    <animation file="biped/infantry/spearman/walk_relax.dae" name="Walk" speed="30"/>
+    <animation file="biped/infantry/spearman/run_relax.dae" name="Run" speed="8"/>
+    <animation file="biped/infantry/promotion.dae" name="promotion" speed="80"/>
+  </animations>
+</variant>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="attack_melee">
+  <animations>
+    <animation file="biped/infantry/spearman/attack_melee_01.dae" name="attack_melee" speed="100" event="0.5" id="attack1"/>
+    <animation file="biped/infantry/pikeman/attack_melee_01.dae" name="attack_melee" speed="110" event="0.5" id="attack2"/>
+    <animation file="biped/infantry/pikeman/attack_melee_02.dae" name="attack_melee" speed="110" event="0.5" id="attack3"/>
+  </animations>
+</variant>

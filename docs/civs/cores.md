@@ -91,9 +91,12 @@ changes only names, looks and what its design lists.
 |---|---|---|
 | Bowman | 50 food, 40 wood, 10 flint; vanilla archer stats | Linear Pottery (Bowman), Cucuteni–Trypillia (Bowman: attack −10 %, meat gather +15 %), Yamnaya (Archer) |
 | Axe-hammer warrior | 50 food, 30 wood, 20 stone; vanilla maceman stats, except hack 7 (vanilla 5) | Cucuteni–Trypillia (health +5 %), Yamnaya |
-| Dart thrower | 50 food, 40 wood, 15 flint; vanilla javelineer stats, health 45 (−10 %), walk speed +10 % | Cucuteni–Trypillia (Dart Thrower: vision +20 %), Yamnaya |
+| Dart thrower | 50 food, 40 wood, 15 flint; vanilla javelineer stats, health 45 (−10 %), walk speed +10 %; class `Runner` | Cucuteni–Trypillia (Dart Thrower: vision +20 %), Yamnaya |
 | Healer | 100 food, 20 stone; heal rate −10 %; one rank | Linear Pottery (Elder, with an aura), Cucuteni–Trypillia, Yamnaya (Ritual elder) |
 | Herd dog | 40 food, 1 population; attack −60 %, health −30 %, vision +20 %, no limit | Linear Pottery, Yamnaya |
+| Pack dog (`template_core_pack_dog`) | 70 food, 1 population, Phase 2; health 90, bite 6 hack and 1.5 pierce (vanilla war dog 110, 7 and 2), vanilla speed, vision 40; ×1.5 against dogs; at most 8 at a time (category `PackDog`); class `Runner` | Linear Pottery, Yamnaya |
+| Guard (`template_core_infantry_guard`) | 50 food, 40 wood, 10 flint; the spearman with attack 3 hack and 3 pierce (vanilla 4.5 and 4), ×3 against `Dog` and `Runner` in place of vanilla's ×2.5 against cavalry, health 110, resistance +1 hack and +1 pierce, walk speed −10 % | Cucuteni–Trypillia (Spearman), Yamnaya (Staff herder: 40 food, 30 wood, no flint; attack 2.5 hack, 1.5 pierce; health 90; walk speed +15 %) |
+| Flint miner (`template_core_support_flint_miner`) | 60 food, 20 wood, health 40; flint 0.85 a second (soldiers 0.5, women 0.35), stone 0.55, carries 15 of either; food 0.2 to 0.4, wood 0.35; no attack, no capture | Linear Pottery, Cucuteni–Trypillia |
 | Draught trader | 100 food, 80 wood; walk speed −20 %, trade gain +25 %, health 150 | Cucuteni–Trypillia (Ox Sledge), Yamnaya (Trade wagon) |
 | Kept animal (`template_core_cow`) | 150 food; born carrying 150 food, grows to 300 in 10 minutes, milk 2 food per 5 s (0.4 food/s: below a worker on a field, but without taking anyone's work); the carcass rots while nobody butchers it (1 food every 2 s); herd limited by population (developer guide, "Livestock") | Linear Pottery (Cow), Cucuteni–Trypillia (Cattle: cost and food ×0.8), Yamnaya (Cattle with milk 2.5 food per 5 s, the better milkers of a people without fields; Horse, a second kept animal) |
 | Slaughter animal (`template_core_pig`) | 60 food, 30 s, 150 meat at once | Linear Pottery, Cucuteni–Trypillia (Pig) |
@@ -109,6 +112,14 @@ breaker. The first dairy technology has one value so that milk per head
 differs between civilisations only by what their designs list.
 
 Damage to the ditch follows the wall parent (no immunity to a damage type).
+
+With no cavalry in the mod, the fast units carry the class `Runner` (Dart
+throwers, Pack dogs, the Yamnaya Dagger bearer and Mounted herder): the
+guard's bonus is against it and against `Dog`, so that the slow, sturdy guard
+counters the raiders, the line (axes, adzes, maces) beats the guard, and
+archers beat the line. The pack dog and the flint miner give two civilisations
+the same answer to the same role: a raider that hunts, and a reason to hold an
+outpost by a distant flint source.
 
 ## Single-member cores
 

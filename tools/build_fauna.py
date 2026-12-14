@@ -18,11 +18,13 @@ and dark, mapped onto a dark-to-light ramp of the new coat.
 | actor (fauna/neolithic/) | from | scale | look |
 |---|---|---|---|
 | herd_dog | wolfhound (0 A.D.'s dog) | 0.7 | medium dog (about 50 cm at the withers), ginger, black-and-tan or brown |
+| pack_dog | wolfhound | 0.85 | larger hunting dog, wolf-grey, grizzled or sandy, broad collar in the owner's colour |
 | cow | cattle_female_a (horned) | 0.92 | fawn, red-brown or near-black, no Holstein patches |
 | pig | pig | 1.0 | dark, bristly, boar-coloured, not pink, a dark crest along the back |
 
-The dog sits and lies down when idle (its own skeleton and animations) and has
-a thin player-coloured cord at the neck. Cows have darker legs and
+The dogs sit and lie down when idle (their own skeleton and animations); the
+herd dog has a thin player-coloured cord at the neck, the pack dog a broad
+collar, so that the two read apart beside their size and coats. Cows have darker legs and
 fore-quarters, a pale muzzle and back line, pale horns with dark tips.
 
 Coat markings are painted by where each texel lies on the body (tools/texture_maps.py:
@@ -306,21 +308,23 @@ CATTLE_COATS = [
     Coat("black", "skeletal/animal_cattle_beige.png", (0.03, 0.025, 0.022), (0.3, 0.22, 0.16), 1.3, 2),
 ]
 
+DOG = [
+    # 0 A.D.'s dog has one gait: its walk serves for running too (as in its own actor).
+    Anim(Q + "wolfhound_walk", "Walk", 10, movement=True),
+    Anim(Q + "wolfhound_walk", "Run", 10, movement=True),
+    Anim(Q + "wolfhound_attack", "attack_melee", 100),
+    Anim(Q + "wolfhound_idle1", "Idle", 100, "idle1"),
+    Anim(Q + "wolfhound_idle_long", "Idle", 100, "idle2"),
+    Anim(Q + "wolfhound_idle_sit", "Idle", 100, "idle3"),
+    Anim(Q + "wolfhound_idle_laydown", "Idle", 100, "idle4"),
+]
+
 SPECIES = [
     Species(
         "herd_dog",
         {"Dog": "skeletal/wolfhound"},
         0.7,
-        [
-            # 0 A.D.'s dog has one gait: its walk serves for running too (as in its own actor).
-            Anim(Q + "wolfhound_walk", "Walk", 10, movement=True),
-            Anim(Q + "wolfhound_walk", "Run", 10, movement=True),
-            Anim(Q + "wolfhound_attack", "attack_melee", 100),
-            Anim(Q + "wolfhound_idle1", "Idle", 100, "idle1"),
-            Anim(Q + "wolfhound_idle_long", "Idle", 100, "idle2"),
-            Anim(Q + "wolfhound_idle_sit", "Idle", 100, "idle3"),
-            Anim(Q + "wolfhound_idle_laydown", "Idle", 100, "idle4"),
-        ],
+        DOG,
         [
             Coat("ginger", "skeletal/brit/wolfhound.png", (0.2, 0.1, 0.04), (0.92, 0.72, 0.46), 0.8, 3),
             Coat("black_tan", "skeletal/brit/wolfhound.png", (0.03, 0.025, 0.022), (0.42, 0.28, 0.16), 1.8, 2),
@@ -330,6 +334,22 @@ SPECIES = [
         death=[Anim(Q + "wolfhound_death", "Death", 100)],
         keep_alpha=False,
         collar=0.03,
+        markings=dog_markings,
+    ),
+    Species(
+        "pack_dog",
+        {"Dog": "skeletal/wolfhound"},
+        0.85,
+        DOG,
+        [
+            Coat("wolf_grey", "skeletal/brit/wolfhound.png", (0.1, 0.09, 0.08), (0.7, 0.66, 0.6), 1.0, 3),
+            Coat("grizzled", "skeletal/brit/wolfhound.png", (0.04, 0.035, 0.03), (0.42, 0.38, 0.33), 1.3, 2),
+            Coat("sandy", "skeletal/brit/wolfhound.png", (0.2, 0.15, 0.09), (0.78, 0.68, 0.5), 0.9, 2),
+        ],
+        material="player_trans_norm_spec.xml",
+        death=[Anim(Q + "wolfhound_death", "Death", 100)],
+        keep_alpha=False,
+        collar=0.07,
         markings=dog_markings,
     ),
     Species(

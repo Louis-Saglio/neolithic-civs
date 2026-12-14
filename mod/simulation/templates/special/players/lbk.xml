@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   The Linear Pottery player: team bonus, Flint from afar (barter buy price of flint x0.85, bonus 3),
-  the Disc-mace bearer limit, the herd limit (one Cow per 5 population, at least 2) and the
+  the Disc-mace bearer limit, the Pack dog limit (8), the herd limit (one Cow per 5 population, at least 2) and the
   shared-vision technology (Boundary pots).
 -->
 <Entity parent="template_player">
@@ -15,6 +15,7 @@
     <Limits>
       <Cattle>2</Cattle>
       <DiscMace>10</DiscMace>
+      <PackDog>8</PackDog>
     </Limits>
   </EntityLimits>
   <HerdLimit>

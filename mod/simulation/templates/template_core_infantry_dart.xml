@@ -2,7 +2,8 @@
 <!--
   Dart thrower shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
   a skirmisher with flint-tipped darts; 50 food, 40 wood, 15 flint; health 10 % below the
-  parent's (45), walk speed +10 %. Flint subtypes gathered at the parent's flint rate.
+  parent's (45), walk speed +10 %.
+  Class Runner: the guards' bonus reaches it (template_core_infantry_guard). Flint subtypes gathered at the parent's flint rate.
 -->
 <Entity parent="template_unit_infantry_ranged_javelineer">
   <Attack>
@@ -23,6 +24,7 @@
   </Health>
   <Identity>
     <GenericName>Dart thrower</GenericName>
+    <Classes datatype="tokens">Runner</Classes>
     <Icon>units/germ/infantry_javelineer.png</Icon>
   </Identity>
   <Loot>

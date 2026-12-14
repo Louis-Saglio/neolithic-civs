@@ -1,7 +1,8 @@
 /**
  * Neolithic harness: every few game minutes, prints the state of each player
  * as one "[NEOLITHIC] {json}" line on stdout (phase, population, entities by
- * template, soldiers inside enemy territory, combat statistics); ends the
+ * template, what the non-soldier units do, soldiers inside enemy territory,
+ * combat statistics); ends the
  * game after the set number of minutes. With "validate", it first creates
  * one entity of every listed template for player 1 and loads every
  * technology and aura and researches the mod's technologies, so that schema,
@@ -16,6 +17,7 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
 	const cmpTerritoryManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TerritoryManager);
 	const counts = {};
+	const usage = {};
 	let soldiers = 0;
 	let soldiersInEnemyTerritory = 0;
 	// Live kept animals (Cows): how many, the food they carry, the milk they give per second.
@@ -37,6 +39,22 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		const name = template;
 		counts[name] = (counts[name] || 0) + 1;
 		const cmpIdentity = Engine.QueryInterface(entity, IID_Identity);
+		// What the units other than citizen soldiers and animals do (specialists, dogs, wagons, riders):
+		// their order states, the resource they last carried, the units inside a holder that moves.
+		const cmpUnitAI = Engine.QueryInterface(entity, IID_UnitAI);
+		if (cmpUnitAI && !cmpIdentity?.HasClass("CitizenSoldier") && !cmpIdentity?.HasClass("Animal"))
+		{
+			usage[name] ??= {};
+			const use = usage[name];
+			const state = (cmpUnitAI.GetCurrentState() || "").split(".")[1] || "NONE";
+			use[state] = (use[state] || 0) + 1;
+			const carried = Engine.QueryInterface(entity, IID_ResourceGatherer)?.GetLastCarriedType();
+			if (carried)
+				use["carried." + carried.generic] = (use["carried." + carried.generic] || 0) + 1;
+			const inside = Engine.QueryInterface(entity, IID_GarrisonHolder)?.GetEntities().length;
+			if (inside)
+				use.garrisoned = (use.garrisoned || 0) + inside;
+		}
 		if (cmpIdentity?.HasClass("Kept") && Engine.QueryInterface(entity, IID_Health))
 		{
 			++herd.head;
@@ -91,7 +109,8 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 			"milkPerSecond": Math.round(herd.milkPerSecond * 100) / 100,
 			"milk": Math.round(cmpPlayer.neolithicHarnessMilk || 0)
 		},
-		"counts": counts
+		"counts": counts,
+		"usage": usage
 	};
 };
 

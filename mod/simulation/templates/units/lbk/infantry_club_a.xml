@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="units/lbk/infantry_club_b">
+  <Identity>
+    <Rank>Advanced</Rank>
+    <Icon>units/lbk/infantry_club_a.png</Icon>
+  </Identity>
+  <Promotion>
+    <Entity>units/lbk/infantry_club_e</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/club_a.xml</Actor>
+  </VisualActor>
+</Entity>

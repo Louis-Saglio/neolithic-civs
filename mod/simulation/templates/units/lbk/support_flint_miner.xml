@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Flint miner (section 5): the flint miner of the cores (flint 0.85, stone 0.55, poor elsewhere, does
+  not fight; 60 food, 20 wood). Trained at the Founders' longhouse and the Daughter hamlets, the
+  producer settlements beside the mines; builds the Carpentry yard (the dropsite) only.
+-->
+<Entity parent="template_core_support_flint_miner">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/lbk/carpentry_yard
+    </Entities>
+  </Builder>
+  <Identity>
+    <Civ>lbk</Civ>
+    <SelectionGroupName>units/lbk/support_flint_miner</SelectionGroupName>
+    <History>Rijckholt-type flint was dug from the residual loams at sites 25 to 30 km from the villages that used it; who dug it is not known.</History>
+    <Icon>units/lbk/support_flint_miner.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/lbk/miner.xml</Actor>
+  </VisualActor>
+</Entity>

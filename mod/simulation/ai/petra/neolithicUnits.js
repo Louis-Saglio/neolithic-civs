@@ -1,0 +1,375 @@
+import * as filters from "simulation/ai/common-api/filters.js";
+import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
+import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
+import { Worker } from "simulation/ai/petra/worker.js";
+
+/**
+ * Neolithic civilisations mod: Petra's use of the units with a mechanic of
+ * their own (the "AI adaptations" of each design in docs/civs/): Flint
+ * miners, Pack dogs, Shelter wagons and Mounted herders. Each is trained
+ * here (Petra's own choice of unit never picks them: isSpecialist) and led
+ * by a role of its own, out of Petra's workers and armies. The Work sledge is
+ * a mobile dropsite parked like the Yamnaya Ox wagons (neolithicHerders.js,
+ * manageWagons).
+ *
+ * The civilisation's entry in CIVS (neolithic.js) names them:
+ *  - miners: { template, perPhase: [phase 1, phase 2, phase 3], minPop };
+ *  - packDogs: { template, perPhase };
+ *  - shelterWagons: { template, perPhase, archers };
+ *  - riders: { template, perPhase }.
+ */
+
+export const ROLE_MINER = "neolithicMiner";
+export const ROLE_PACK_DOG = "neolithicPackDog";
+export const ROLE_SHELTER = "neolithicShelter";
+export const ROLE_SHELTERED = "neolithicSheltered";
+export const ROLE_RIDER = "neolithicRider";
+
+const SPECIALISTS = ["miners", "packDogs", "shelterWagons", "riders"];
+
+// Petra's garrison manager takes charge of a holder that is attacked; units of
+// this garrison type stay inside it (the type of traders on ships), so that
+// it does not put the Shelter wagons' archers out.
+const GARRISON_KEEP = "trade";
+
+function mainCentre(gameState)
+{
+	return gameState.getOwnEntitiesByClass("CivCentre", true).filter(filters.isBuilt())
+		.toEntityArray().find(ent => ent.position());
+}
+
+function byRole(gameState, role)
+{
+	return gameState.getOwnUnits().filter(filters.byMetadata(PlayerID, "role", role));
+}
+
+function queuedCount(gameState, template)
+{
+	let count = 0;
+	for (const ent of gameState.getOwnTrainingFacilities().values())
+		for (const item of ent.trainingQueue() || [])
+			if (item.unitTemplate == template)
+				count += item.count;
+	return count;
+}
+
+/** Whether a unit template is one the NeolithicManager trains itself (left out of Petra's choice of unit). */
+export function isSpecialist(civ, type)
+{
+	return !!civ && SPECIALISTS.some(key => civ[key]?.template == type);
+}
+
+/**
+ * Plans one more unit of a specialist kind when fewer than its wanted number
+ * (by phase) are alive or queued, the template is available and a trainer
+ * stands. Returns the units alive with the role.
+ */
+function keepNumber(gameState, queue, config, role, extra = {})
+{
+	const units = byRole(gameState, role);
+	const wanted = config.perPhase[Math.min(gameState.currentPhase(), 3) - 1] || 0;
+	const template = config.template;
+	const planned = queue.plans.some(plan => plan.type == template);
+	if (units.length + queuedCount(gameState, template) < wanted && !planned && !gameState.ai.HQ.saveResources &&
+		gameState.isTemplateAvailable(template) && gameState.getTemplate(template).available(gameState) &&
+		gameState.findTrainers(template).hasEntities())
+		queue.addPlan(new TrainingPlan(gameState, template, { "role": role, "base": 0, ...extra }, 1, 1));
+	return units;
+}
+
+/**
+ * Flint miners: a few once the village has grown (Linear Pottery's producer
+ * settlements, Trypillia's mines). Each idle miner mines the nearest flint
+ * that an own flint dropsite serves (within 60 m), or else stone so served,
+ * or else the nearest flint or stone in own territory (he carries it to the
+ * nearest dropsite); with none, he waits at the centre. He stays a miner:
+ * Petra's workers do not take him.
+ */
+export function manageMiners(gameState, queues, civ)
+{
+	const config = civ.miners;
+	if (gameState.getPopulation() >= config.minPop)
+		keepNumber(gameState, queues.villager, config, ROLE_MINER);
+	const miners = byRole(gameState, ROLE_MINER).toEntityArray().filter(ent => ent.position() && ent.isIdle());
+	if (!miners.length)
+		return;
+	const territory = gameState.ai.HQ.territoryMap;
+	const served = [];
+	const own = [];
+	for (const type of ["metal", "stone"])
+	{
+		const dropsites = gameState.getOwnStructures().filter(filters.isDropsite(type)).filter(filters.isBuilt())
+			.toEntityArray().filter(ent => ent.position()).map(ent => ent.position());
+		const supplies = gameState.getResourceSupplies(type).toEntityArray().filter(supply => {
+			const pos = supply.position();
+			if (!pos || supply.resourceSupplyAmount() <= 0)
+				return false;
+			const owner = territory.getOwner(pos);
+			return owner == 0 || owner == PlayerID;
+		});
+		served.push([type, supplies.filter(supply =>
+			dropsites.some(dp => SquareVectorDistance(dp, supply.position()) < 60 * 60))]);
+		own.push([type, supplies.filter(supply => territory.getOwner(supply.position()) == PlayerID)]);
+	}
+	for (const [type, supplies] of [...served, ...own])
+	{
+		if (!supplies.length)
+			continue;
+		for (let i = miners.length - 1; i >= 0; --i)
+		{
+			const miner = miners[i];
+			let best;
+			let bestDistance = Infinity;
+			for (const supply of supplies)
+			{
+				const distance = SquareVectorDistance(miner.position(), supply.position());
+				if (distance < bestDistance)
+				{
+					bestDistance = distance;
+					best = supply;
+				}
+			}
+			miner.setMetadata(PlayerID, "gather-type", type);
+			miner.gather(best);
+			miners.splice(i, 1);
+		}
+	}
+	const centre = mainCentre(gameState);
+	for (const miner of miners)
+		if (centre && SquareVectorDistance(miner.position(), centre.position()) > 30 * 30)
+			miner.move(centre.position()[0] - 10, centre.position()[1] + 10);
+}
+
+/**
+ * Pack dogs (Phase 2 and later). When fewer than three are idle at home, an
+ * idle dog kills the nearest wild game around the village for the gatherers.
+ * From three idle dogs, the pack raids: the nearest enemy worker, herd animal
+ * or Archer away from his soldiers (at most two enemy soldiers within 30 m),
+ * by the shortest way from the village; it keeps biting whatever is near once
+ * the prey is dead, and a dog under a third of its health comes home.
+ */
+export function managePackDogs(gameState, queues, civ, state)
+{
+	const config = civ.packDogs;
+	const dogs = keepNumber(gameState, queues.citizenSoldier, config, ROLE_PACK_DOG).toEntityArray()
+		.filter(ent => ent.position() && ent.getMetadata(PlayerID, "plan") === undefined);
+	const centre = mainCentre(gameState);
+	if (!dogs.length || !centre)
+		return;
+	const home = centre.position();
+	const now = gameState.ai.elapsedTime;
+	for (const dog of dogs)
+		if (dog.healthLevel() < 0.33 && SquareVectorDistance(dog.position(), home) > 60 * 60 &&
+			dog.getMetadata(PlayerID, "raid"))
+		{
+			dog.setMetadata(PlayerID, "raid", undefined);
+			dog.move(home[0], home[1]);
+		}
+	const idle = dogs.filter(dog => dog.isIdle());
+	for (const dog of idle)
+		dog.setMetadata(PlayerID, "raid", undefined);
+
+	if (idle.length >= 3 && now >= (state.nextRaid || 0))
+	{
+		const prey = raidTarget(gameState, home);
+		if (prey)
+		{
+			state.nextRaid = now + 45;
+			for (const dog of idle)
+			{
+				dog.setMetadata(PlayerID, "raid", prey.id());
+				dog.attack(prey.id(), false);
+			}
+			state.raids = (state.raids || 0) + 1;
+			return;
+		}
+	}
+	// Hunting: wild game within 150 m of the centre.
+	for (const dog of idle)
+	{
+		let game;
+		let gameDistance = 150 * 150;
+		for (const animal of gameState.getHuntableSupplies().values())
+		{
+			if (animal.owner() != 0 || !animal.position() || !animal.hasClass("Animal"))
+				continue;
+			const distance = SquareVectorDistance(home, animal.position());
+			if (distance < gameDistance)
+			{
+				gameDistance = distance;
+				game = animal;
+			}
+		}
+		if (game)
+			dog.attack(game.id(), false);
+		else if (SquareVectorDistance(dog.position(), home) > 40 * 40)
+			dog.move(home[0] + 12, home[1] - 12);
+	}
+}
+
+function raidTarget(gameState, home)
+{
+	const enemies = gameState.getEnemyUnits().toEntityArray().filter(ent => ent.position());
+	const soldiers = enemies.filter(ent => ent.hasClass("Soldier") && !ent.hasClass("Archer"));
+	let best;
+	let bestDistance = 400 * 400;
+	for (const ent of enemies)
+	{
+		if (!ent.hasClasses(["Support", "Domestic", "Archer"]) || ent.hasClass("Wagon"))
+			continue;
+		const pos = ent.position();
+		const distance = SquareVectorDistance(home, pos);
+		if (distance >= bestDistance)
+			continue;
+		let guards = 0;
+		for (const soldier of soldiers)
+			if (SquareVectorDistance(soldier.position(), pos) < 30 * 30 && ++guards > 2)
+				break;
+		if (guards > 2)
+			continue;
+		bestDistance = distance;
+		best = ent;
+	}
+	return best;
+}
+
+/**
+ * Shelter wagons (Yamnaya, Phase 2 and later): each takes in a few Archers
+ * taken from the workers, then stands as a mobile defence point beside the
+ * largest herd away from the centre (its arrows cover the grazing animals),
+ * or follows the largest attack under way. Archers put out (the wagon broken)
+ * go back to the workers.
+ */
+export function manageShelterWagons(gameState, queues, civ, state)
+{
+	const config = civ.shelterWagons;
+	const wagons = keepNumber(gameState, queues.citizenSoldier, config, ROLE_SHELTER).toEntityArray()
+		.filter(ent => ent.position());
+
+	// Archers outside: on their way to a wagon, or back to work.
+	for (const archer of byRole(gameState, ROLE_SHELTERED).values())
+	{
+		if (!archer.position())
+			continue;
+		const wagon = gameState.getEntityById(archer.getMetadata(PlayerID, "shelter"));
+		if (wagon && wagon.position() && wagon.canGarrisonInside() && archer.isIdle())
+			archer.garrison(wagon);
+		else if (!wagon || !wagon.position() || archer.isIdle())
+		{
+			archer.setMetadata(PlayerID, "role", Worker.ROLE_WORKER);
+			archer.setMetadata(PlayerID, "shelter", undefined);
+			archer.setMetadata(PlayerID, "garrisonType", undefined);
+		}
+	}
+	if (!wagons.length)
+		return;
+
+	// Fill each wagon up to its number of Archers from the workers nearest to it.
+	const sheltered = byRole(gameState, ROLE_SHELTERED).toEntityArray();
+	for (const wagon of wagons)
+	{
+		const crew = sheltered.filter(ent => ent.getMetadata(PlayerID, "shelter") == wagon.id()).length;
+		if (crew >= config.archers)
+			continue;
+		const archers = gameState.getOwnUnits().filter(ent => ent.position() && ent.hasClass("Archer") &&
+			ent.hasClass("CitizenSoldier") && ent.getMetadata(PlayerID, "role") == Worker.ROLE_WORKER &&
+			ent.getMetadata(PlayerID, "plan") === undefined).toEntityArray()
+			.sort((a, b) => SquareVectorDistance(a.position(), wagon.position()) -
+				SquareVectorDistance(b.position(), wagon.position()));
+		for (const archer of archers.slice(0, config.archers - crew))
+		{
+			archer.setMetadata(PlayerID, "role", ROLE_SHELTERED);
+			archer.setMetadata(PlayerID, "shelter", wagon.id());
+			archer.setMetadata(PlayerID, "garrisonType", GARRISON_KEEP);
+			archer.garrison(wagon);
+		}
+	}
+
+	// Where they stand.
+	const centre = mainCentre(gameState);
+	if (!centre)
+		return;
+	let army;
+	for (const type in gameState.ai.HQ.attackManager.startedAttacks)
+		for (const attack of gameState.ai.HQ.attackManager.startedAttacks[type])
+			if (attack.unitCollection && (!army || attack.unitCollection.length > army.length))
+				army = attack.unitCollection;
+	const armyAt = army && centroid(army.toEntityArray().filter(ent => ent.position()).map(ent => ent.position()));
+	const herdAt = herdSpot(gameState, centre.position());
+	wagons.forEach((wagon, i) => {
+		const spot = i == 0 && armyAt ? armyAt : herdAt || [centre.position()[0] - 20, centre.position()[1] + 20];
+		if (SquareVectorDistance(wagon.position(), spot) > 25 * 25)
+			wagon.move(spot[0] + 6 * i, spot[1]);
+	});
+}
+
+function centroid(points)
+{
+	if (!points.length)
+		return undefined;
+	const sum = points.reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0]);
+	return [sum[0] / points.length, sum[1] / points.length];
+}
+
+/** The middle of the largest group of own herd animals grazing more than 30 m from the centre. */
+function herdSpot(gameState, home)
+{
+	const animals = gameState.getOwnUnits().filter(filters.byClass("Domestic")).toEntityArray()
+		.map(ent => ent.position()).filter(pos => pos && SquareVectorDistance(pos, home) > 30 * 30);
+	const cell = 40;
+	const bins = new Map();
+	for (const pos of animals)
+	{
+		const key = Math.floor(pos[0] / cell) + "," + Math.floor(pos[1] / cell);
+		const bin = bins.get(key) || [];
+		bin.push(pos);
+		bins.set(key, bin);
+	}
+	let best;
+	for (const bin of bins.values())
+		if (!best || bin.length > best.length)
+			best = bin;
+	return best && best.length >= 3 ? centroid(best) : undefined;
+}
+
+/**
+ * Mounted herders (Yamnaya, Phase 3): the first rides out to look at the
+ * enemy centres one after another, stopping short of them, and comes back
+ * when hurt; the others stay with the largest herd (their aura speeds it).
+ */
+export function manageRiders(gameState, queues, civ, state)
+{
+	const riders = keepNumber(gameState, queues.citizenSoldier, civ.riders, ROLE_RIDER).toEntityArray()
+		.filter(ent => ent.position());
+	const centre = mainCentre(gameState);
+	if (!riders.length || !centre)
+		return;
+	const home = centre.position();
+	const herdAt = herdSpot(gameState, home) || home;
+	riders.forEach((rider, i) => {
+		if (i > 0 || rider.healthLevel() < 0.5)
+		{
+			if (SquareVectorDistance(rider.position(), herdAt) > 20 * 20)
+				rider.move(herdAt[0] + 5, herdAt[1] + 5);
+			return;
+		}
+		if (!rider.isIdle())
+			return;
+		const targets = gameState.getEnemyStructures().filter(filters.byClass("CivCentre")).toEntityArray()
+			.filter(ent => ent.position());
+		state.scoutIndex = (state.scoutIndex || 0) + 1;
+		if (!targets.length || state.scoutIndex % 2 == 0)
+		{
+			rider.move(herdAt[0], herdAt[1]);
+			return;
+		}
+		const target = targets[Math.floor(state.scoutIndex / 2) % targets.length].position();
+		// Stop 70 m short of the enemy centre, on the way from home.
+		const dx = target[0] - home[0];
+		const dz = target[1] - home[1];
+		const length = Math.max(1, Math.sqrt(dx * dx + dz * dz));
+		const reach = Math.max(0, length - 70) / length;
+		rider.move(home[0] + dx * reach, home[1] + dz * reach);
+		state.scouted = (state.scouted || 0) + 1;
+	});
+}
