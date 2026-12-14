@@ -1,0 +1,3 @@
+HOUSES ARE DROPSITES
+There is no Farmstead. Every House holds 8 people, takes the food workers bring, and researches the farming technologies.
+Build Houses beside the fields: the walk home is short.

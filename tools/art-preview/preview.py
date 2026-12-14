@@ -196,6 +196,12 @@ def install_mods(
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(xml)
     (preview_mod / "simulation/data").mkdir(parents=True, exist_ok=True)
+    if extra and extra.get("hideTerritory"):  # no coloured territory borders on the screenshots
+        (preview_mod / "simulation/data/territorymanager.xml").write_text(
+            "<?xml version='1.0' encoding='utf-8'?>\n<TerritoryManager>\n  <ImpassableCost>4</ImpassableCost>\n"
+            "  <BorderThickness>0.75</BorderThickness>\n  <BorderSeparation>0.85</BorderSeparation>\n"
+            "  <VisibilityStatus>hidden</VisibilityStatus>\n</TerritoryManager>\n"
+        )
     (preview_mod / "simulation/data/neolithic_art_preview.json").write_text(
         json.dumps({"items": items, "shots": shots, "holdMs": hold_ms, "showGui": show_gui, **(extra or {})}, indent=1)
     )
@@ -231,6 +237,49 @@ def find_client(pid: int) -> dict | None:
     return next((c for c in json.loads(out) if c["pid"] in tree), None)
 
 
+def is_active(pid: int) -> bool:
+    """Whether the focused window is the game's."""
+    out = subprocess.run(["hyprctl", "activewindow", "-j"], capture_output=True, text=True, check=False).stdout
+    try:
+        return json.loads(out).get("pid") in process_tree(pid)
+    except json.JSONDecodeError:
+        return False
+
+
+def raise_window(pid: int) -> bool:
+    """Bring the game's window to the front and say whether it is the focused one: `grim` captures a screen
+    region, so a window of someone else in front (a browser) would end up in the screenshot."""
+    for _ in range(5):
+        client = find_client(pid)
+        if client is None:
+            return False
+        win = f'window = "address:{client["address"]}"'
+        for call in (f"hl.dsp.focus({{ {win} }})", "hl.dsp.window.bring_to_top()"):
+            subprocess.run(["hyprctl", "dispatch", call], capture_output=True, text=True, check=False)
+        time.sleep(0.4)
+        out = subprocess.run(["hyprctl", "activewindow", "-j"], capture_output=True, text=True, check=False).stdout
+        try:
+            if json.loads(out).get("address") == client["address"]:
+                return True
+        except json.JSONDecodeError:
+            pass
+    return False
+
+
+def away_from_cursor(width: int, height: int) -> tuple[int, int]:
+    """A position for the window that leaves the mouse cursor outside it: an entity under the cursor
+    is drawn highlighted (health bar, selection outline) in the screenshot."""
+    out = subprocess.run(["hyprctl", "cursorpos"], capture_output=True, text=True, check=False).stdout
+    try:
+        cx, cy = (float(v) for v in out.replace(",", " ").split()[:2])
+    except ValueError:
+        return 40, 60
+    for x, y in ((40, 60), (1240, 60), (40, 480), (1240, 480)):
+        if not (x - 20 <= cx <= x + width + 20 and y - 20 <= cy <= y + height + 20):
+            return x, y
+    return 40, 60
+
+
 def place_window(pid: int, width: int, height: int) -> tuple[int, int, int, int] | None:
     """Float the game's window in Hyprland at a fixed size and return its (x, y, w, h).
 
@@ -248,10 +297,18 @@ def place_window(pid: int, width: int, height: int) -> tuple[int, int, int, int]
         )
         return None
     win = f'window = "address:{client["address"]}"'
+    at = away_from_cursor(width, height)
+    if client.get("fullscreen"):  # a window that opened fullscreen cannot be resized
+        for call in (
+            f'hl.dsp.window.fullscreen({{ action = "unset", {win} }})',
+            f'hl.dsp.window.fullscreen({{ mode = 0, action = "set", {win} }})',
+        ):
+            subprocess.run(["hyprctl", "dispatch", call], capture_output=True, text=True, check=False)
+        time.sleep(0.5)
     for call in (
         f'hl.dsp.window.float({{ action = "set", {win} }})',
         f"hl.dsp.window.resize({{ x = {width}, y = {height}, {win} }})",
-        f"hl.dsp.window.move({{ x = 40, y = 60, {win} }})",
+        f"hl.dsp.window.move({{ x = {at[0]}, y = {at[1]}, {win} }})",
         f"hl.dsp.focus({{ {win} }})",
         "hl.dsp.window.bring_to_top()",
     ):
@@ -420,7 +477,7 @@ def main() -> int:
         scene = json.loads(args.scene_file.read_text())
         items, shots = scene["items"], scene["shots"]
         templates, players = scene.get("templates", {}), scene.get("players", 1)
-        gui_extra |= {k: scene[k] for k in ("terrain", "landHeight", "patches") if k in scene}
+        gui_extra |= {k: scene[k] for k in ("terrain", "landHeight", "patches", "hideTerritory") if k in scene}
         name = scene.get("name", args.scene_file.stem)
     home = SCRATCH / "home"
     install_mods(home, items, shots, args.mod, args.hold_ms, args.show_gui or bool(args.page), templates, gui_extra)
@@ -477,7 +534,22 @@ def main() -> int:
                     print("[preview] window not found", file=sys.stderr)
                     continue
                 x, y, w, h = geo
-                subprocess.run(["grim", "-g", f"{x},{y} {w}x{h}", str(target)], check=True)
+                # The screenshot is a screen region: take it only while the game's window is in front of
+                # everything, as it was when the capture started and when it ended.
+                for _ in range(3):
+                    in_front = raise_window(game.pid)
+                    if in_front:
+                        subprocess.run(["grim", "-g", f"{x},{y} {w}x{h}", str(target)], check=True)
+                        client = find_client(game.pid)
+                        in_front = bool(client) and (*client["at"], *client["size"]) == geo and is_active(game.pid)
+                    if in_front:
+                        break
+                else:
+                    target.unlink(missing_ok=True)
+                    print(
+                        f"[preview] the game's window is not in front: no screenshot of {m.group(1)}", file=sys.stderr
+                    )
+                    continue
                 if not args.full_size:
                     compress(target)
                 taken.append(target)

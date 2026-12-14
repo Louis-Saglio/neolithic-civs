@@ -1,0 +1,3 @@
+ROTTING MEAT
+A slaughtered animal that nobody butchers rots away, 1 food every 2 seconds.
+Kill only what your workers can butcher at once. Workers who finish a carcass leave the live herd alone.

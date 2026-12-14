@@ -1,0 +1,3 @@
+HERDS WITHOUT FIELDS
+The Yamnaya have no fields. Build Stock pens: they are the food dropsites, and they raise Sheep, Cattle and Horses.
+Sheep are slaughtered at once. Cattle are kept for their milk, 2.5 food every 5 seconds, and the herd may be twice as large: one head per 2.5 people.

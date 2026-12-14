@@ -4,6 +4,13 @@
 
 ### Added
 
+- The mod's own loading-screen tips (and "Tips and Tricks" page): 22 short
+  tips about flint, growing and rotting cattle, the absence of cavalry and
+  siege, ditches, healers, and the mechanics of each of the three
+  civilisations, each with an in-game screenshot. They replace 0 A.D.'s,
+  which spoke of rams, catapults, stone walls, cavalry and warships
+  (`gui/reference/tips/tipfiles.json`, `tools/make_tip_images.py`;
+  `tools/check_assets.py` checks them).
 - Cucuteni–Trypillia, the second playable civilisation: Settlement Hall that
   is also the market, Houses that are food dropsites and can become
   Two-storey Houses or be burnt into Burnt House Mounds, Neighbourhood Hall

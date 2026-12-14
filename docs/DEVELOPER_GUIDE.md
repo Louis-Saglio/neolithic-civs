@@ -36,6 +36,8 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
   art/                       actors, meshes, textures, variants (Woikos models and stand-ins)
   gui/common/resources/      Flint subtype icons
   gui/reference/structree/   structure tree fix: each technology of a wall set once
+  gui/reference/tips/        loading-screen and "Tips and Tricks" tips: tipfiles.json and texts/ (the mod's own tips)
+    (art/textures/ui/tips/   their images)
 tools/                       development tools (below)
   harness/mod/               test-only mod: reports and ends headless games
 docs/                        design, civilisation designs, research dossiers, guides
@@ -54,7 +56,7 @@ civilisation code (`lbk_`).
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
-| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death). |
+| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every loading-screen tip names only the mod's own text and image (512 x 512). |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/make_hide_skins.py` | Recolours the Linear Pottery clothing textures into the Yamnaya hide clothing. |
@@ -66,6 +68,7 @@ civilisation code (`lbk_`).
 | `tools/build_animations.py` | Makes new animations by editing the keyframes of 0 A.D.'s (reaping with the sickle). |
 | `tools/pyrogenesis_files.py` | Reads and writes the engine's `.pmd` meshes and `.psa` animations (used by the tools above). |
 | `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
+| `tools/make_tip_images.py [name...]` | Makes the loading-screen tip images: one in-game screenshot per tip, from scenes of the mod's own entities (section Loading-screen tips). |
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
 | `tools/make_portraits.py [name...]` | Renders the portraits (Linear Pottery technologies, units and structures; Trypillia and Yamnaya technologies and vehicles) with Blender (section Art, Portraits). |
 | `tools/make_trypillia_art.py` | Derives the Cucuteni–Trypillia unit actors from the Linear Pottery ones (other clothes and weapons, same animations), its axe props, rally flag, emblem and minimap frame. |
@@ -240,6 +243,52 @@ gathers (the engine plays the animation named after the subtype).
 removed: game setup and random civilisation choice skip them, and maps and
 replays that use them still load. Rerun `tools/hide_vanilla_civs.py` after a
 0 A.D. update.
+
+### Loading-screen tips (`gui/reference/tips/`, `art/textures/ui/tips/`)
+
+0 A.D. shows a tip on the loading screen and on the main menu's "Tips and
+Tricks" page. Both use `TipDisplay` (`gui/reference/tips/sections/`), which
+reads `gui/reference/tips/tipfiles.json`: categories with their weight on the
+loading screen (`loadingScreenOccurrence_SP`, `_MP`), each listing tips as a
+text file under `gui/reference/tips/texts/` and one or more images under
+`art/textures/ui/tips/`. The loading screen picks a category by weight, then a
+tip of it at random.
+
+The mod replaces `tipfiles.json` alone, by path: the loader stays 0 A.D.'s,
+so no JavaScript copy has to follow its releases, and the list names only the
+mod's own texts and images. 0 A.D.'s 78 tip texts and their images stay in
+`public.zip` (a mod cannot remove a file) and nothing reaches them. Overriding
+every vanilla text instead would leave those files in place all the same. Two
+sets of vanilla tips are left out on purpose: the interface tips (control
+groups, formations, barter...) because the mod shows only its own tips, and the
+multiplayer category (lobby etiquette), because the mod is not meant for the
+lobby. Both come back by listing the vanilla files in `tipfiles.json`.
+
+The categories are "The mod" (what every civilisation shares) and one per
+civilisation, so that a civilisation's mechanics are not shown more often than
+the common ones. Text files are `neolithic_<name>.txt` and images
+`neolithic_<name>.png`: the prefix keeps them apart from 0 A.D.'s. A text file
+is a title in capitals, then one line per bullet (two or three short lines, in
+the tone of 0 A.D.'s). Every number in a tip is checked against the templates,
+technologies and the civilisation's design.
+
+An image is 512 x 512 pixels, as 0 A.D.'s: the picture is the top 512 x 384
+(the frame is 4:3), the rest is transparent. They are screenshots of the game,
+made by `tools/make_tip_images.py`: its `SCENES` give, for each tip of the same
+name, the entities laid round a station of one map (people, buildings, animals,
+orders to gather, heal or fight) and the camera. It starts the art preview once
+per category, under the screen lock (`flock <lock> tools/make_tip_images.py`),
+and writes the PNGs. Scenes show the models of the day: run it again after a
+building or unit gets its real art (Cucuteni–Trypillia and Yamnaya buildings
+are still stand-ins), and look at every image before committing.
+
+To add a tip: write its text file, list it in `tipfiles.json` under a category,
+add a scene of the same name to `make_tip_images.py` and run it for that name.
+`tools/check_assets.py` fails on a tip that names a text or an image that is
+not the mod's, an image of another size or with a transparent picture, a title
+not in capitals, and a text that no tip lists. To see a tip in game, start any
+game (the loading screen) or run `tools/art-preview/preview.py ... --page
+page_tips.xml`.
 
 ## Art
 
@@ -446,6 +495,11 @@ A scene file is JSON: `items` (template, x, z, angle, player, optional `tag`),
 optionally `templates` (name → XML), `players`, `terrain`, `landHeight` and
 `patches`: rectangles of another terrain or ground height (below the water
 level, about 3 m under a `landHeight` of 3, they make a shore for docks).
+`hideTerritory: true` hides the coloured territory borders. The preview takes
+a screenshot only while the game's window is the focused one, as it was when the
+screenshot started and when it ended (the screenshot is a region of the screen,
+and a window of someone else in front would be in it), and keeps the mouse cursor
+outside the window; the director clears the hover highlight of entities.
 Tagged items come first in the list: the director finds them by their index,
 and some vanilla entities (walls) create others when placed. Walls in neutral
 territory decay to Gaia and throw off the men on them: put a civic centre in

@@ -24,6 +24,7 @@ var g_NeolithicArtPreview = {
 	"shot": -1,
 	"shotStart": 0,
 	"reported": false,
+	"reportedAt": 0,
 	"ordered": -1,
 	"ids": undefined,
 	"warmupMs": 4000,
@@ -56,6 +57,9 @@ var g_NeolithicArtPreview = {
 			this.shotStart = now;
 		}
 
+		// The engine believes the mouse is at the middle of the window: nothing is highlighted under it.
+		g_Selection.setHighlightList([]);
+
 		const shots = this.params.shots;
 		const shot = shots[this.shot];
 		if (this.ordered != this.shot)
@@ -68,8 +72,11 @@ var g_NeolithicArtPreview = {
 		{
 			print("[ARTPREVIEW] shot " + shot.name + "\n");
 			this.reported = true;
+			this.reportedAt = now;
 		}
-		if (this.reported && now - this.shotStart > this.settleMs + this.holdMs)
+		// The hold is counted from the report, so that a long settle (people at work) still leaves the
+		// screenshot its time before the next shot moves the camera.
+		if (this.reported && now - this.reportedAt > this.holdMs)
 		{
 			++this.shot;
 			this.reported = false;

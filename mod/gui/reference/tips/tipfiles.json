@@ -1,0 +1,162 @@
+[
+  {
+    "name": "The mod",
+    "loadingScreenOccurrence_SP": 0.4,
+    "loadingScreenOccurrence_MP": 0.4,
+    "files": [
+      {
+        "textFile": "neolithic_three_peoples.txt",
+        "imageFiles": [
+          "neolithic_three_peoples.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_flint.txt",
+        "imageFiles": [
+          "neolithic_flint.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_cattle.txt",
+        "imageFiles": [
+          "neolithic_cattle.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_rotting_meat.txt",
+        "imageFiles": [
+          "neolithic_rotting_meat.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_slaughter_animals.txt",
+        "imageFiles": [
+          "neolithic_slaughter_animals.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_no_cavalry.txt",
+        "imageFiles": [
+          "neolithic_no_cavalry.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_ditches.txt",
+        "imageFiles": [
+          "neolithic_ditches.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_healers.txt",
+        "imageFiles": [
+          "neolithic_healers.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_technology_steps.txt",
+        "imageFiles": [
+          "neolithic_technology_steps.png"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Linear Pottery",
+    "loadingScreenOccurrence_SP": 0.2,
+    "loadingScreenOccurrence_MP": 0.2,
+    "files": [
+      {
+        "textFile": "neolithic_longhouses_grow.txt",
+        "imageFiles": [
+          "neolithic_longhouses_grow.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_barracks_in_every_house.txt",
+        "imageFiles": [
+          "neolithic_barracks_in_every_house.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_daughter_hamlets.txt",
+        "imageFiles": [
+          "neolithic_daughter_hamlets.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_bowmen_on_the_bank.txt",
+        "imageFiles": [
+          "neolithic_bowmen_on_the_bank.png"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cucuteni–Trypillia",
+    "loadingScreenOccurrence_SP": 0.2,
+    "loadingScreenOccurrence_MP": 0.2,
+    "files": [
+      {
+        "textFile": "neolithic_houses_are_dropsites.txt",
+        "imageFiles": [
+          "neolithic_houses_are_dropsites.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_burn_the_house.txt",
+        "imageFiles": [
+          "neolithic_burn_the_house.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_two_storey_houses.txt",
+        "imageFiles": [
+          "neolithic_two_storey_houses.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_manured_fields.txt",
+        "imageFiles": [
+          "neolithic_manured_fields.png"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Yamnaya",
+    "loadingScreenOccurrence_SP": 0.2,
+    "loadingScreenOccurrence_MP": 0.2,
+    "files": [
+      {
+        "textFile": "neolithic_herds_without_fields.txt",
+        "imageFiles": [
+          "neolithic_herds_without_fields.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_ox_wagons.txt",
+        "imageFiles": [
+          "neolithic_ox_wagons.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_wagon_camps.txt",
+        "imageFiles": [
+          "neolithic_wagon_camps.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_kurgans.txt",
+        "imageFiles": [
+          "neolithic_kurgans.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_horses.txt",
+        "imageFiles": [
+          "neolithic_horses.png"
+        ]
+      }
+    ]
+  }
+]

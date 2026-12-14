@@ -1,0 +1,3 @@
+TWO-STOREY HOUSES
+After Upper Floors (Phase 2) a House can be upgraded to a Two-storey House: 12 people instead of 8.
+It shoots one arrow for every Bowman or Dart Thrower inside, up to four. A street of full houses is a wall.

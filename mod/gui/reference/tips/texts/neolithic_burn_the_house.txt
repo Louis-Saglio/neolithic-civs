@@ -1,0 +1,3 @@
+BURN THE HOUSE
+From Phase 2 a House can be burnt on purpose (100 wood). It loses its people and becomes a Burnt House Mound.
+Houses within 40 m of a mound hold one more person and resist capture, and workers there build faster. The Great Assembly House needs three mounds.

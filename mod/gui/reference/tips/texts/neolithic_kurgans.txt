@@ -1,0 +1,3 @@
+KURGANS
+A Kurgan is a burial mound. It keeps its territory when cut off, heals the units inside, trains Ritual elders, and cannot be captured, only destroyed.
+You may build two, plus one for every Valley camp and Wagon camp. Phase 3 needs two Kurgans and a Wagon camp.

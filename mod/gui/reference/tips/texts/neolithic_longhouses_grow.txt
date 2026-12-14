@@ -1,0 +1,3 @@
+LONGHOUSES GROW
+Build a Longhouse, then upgrade it in place: a byre section in Phase 2, a grain loft in Phase 3.
+Each section houses more people (5, then 8, then 10) for less wood than a new house. The finished loft is also a food dropsite.

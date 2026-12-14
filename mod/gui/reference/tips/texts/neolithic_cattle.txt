@@ -1,0 +1,4 @@
+GROWING CATTLE
+A Cow is born carrying 150 food and fattens to 300 in ten minutes. While it lives it gives milk, 2 food every 5 seconds, wherever it stands.
+Keep your Cows: slaughtering a young one wastes what it would have grown.
+The herd follows the people: one Cow per 5 population (Yamnaya: one per 2.5).

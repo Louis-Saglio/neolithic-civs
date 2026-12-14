@@ -21,6 +21,10 @@ Reports, against the installed public.zip plus mod/:
     meshes and that the mesh lacks (an engine error once the variant shows)
   - every piece of a mod wall set, its fort included, without a WallPiece
     (an error of the in-game wall placer)
+  - every loading-screen tip (mod/gui/reference/tips/tipfiles.json) that names a text or an image
+    that is not the mod's own (a tip of 0 A.D. shows content the mod does not have), whose image is
+    not 512 x 512 with the picture in its top 512 x 384 pixels, or whose title is not in capitals;
+    every tip text of the mod that no tip lists
   - every XML file of mod/ and of the harness with a double hyphen inside a comment
 A missing cursor crashes the game in SDL minutes in; a missing icon or actor
 only logs an error; an XML comment with a double hyphen makes the whole file
@@ -262,6 +266,41 @@ def check_wall_sets(files: Files, missing: list[str]) -> None:
                 missing.append(f"WallPiece in {piece}, the {role} of {name}")
 
 
+def check_tips(missing: list[str]) -> None:
+    """The loading-screen tips: only the mod's own texts and images, in the size 0 A.D.'s tip frame draws."""
+    from PIL import Image
+
+    tips_json = MOD / "gui/reference/tips/tipfiles.json"
+    texts = MOD / "gui/reference/tips/texts"
+    listed: set[str] = set()
+    for category in json.loads(tips_json.read_text()):
+        for key in ("name", "loadingScreenOccurrence_SP", "loadingScreenOccurrence_MP", "files"):
+            if key not in category:
+                missing.append(f"tip category without {key} ({tips_json.relative_to(REPO)})")
+        for tip in category.get("files", []):
+            text = tip["textFile"]
+            listed.add(text)
+            if not (texts / text).exists():
+                missing.append(f"tip text {text} is not the mod's own ({tips_json.relative_to(REPO)})")
+            else:
+                lines = (texts / text).read_text().splitlines()
+                if len(lines) < 2 or lines[0] != lines[0].upper():
+                    missing.append(f"tip {text}: a title in capitals, then one or more lines")
+            for image in tip["imageFiles"]:
+                path = MOD / "art/textures/ui/tips" / image
+                if not path.exists():
+                    missing.append(f"tip image {image} is not the mod's own ({text})")
+                    continue
+                picture = Image.open(path).convert("RGBA")
+                if picture.size != (512, 512):
+                    missing.append(f"tip image {image} is {picture.size}, not 512 x 512")
+                elif picture.getchannel("A").crop((0, 0, 512, 384)).getextrema()[0] < 255:
+                    missing.append(f"tip image {image}: the top 512 x 384 pixels must be opaque")
+    for path in sorted(texts.glob("*.txt")):
+        if path.name not in listed:
+            missing.append(f"tip text {path.name} is not listed in tipfiles.json")
+
+
 def main() -> int:
     files = Files()
     exists, read = files.exists, files.read
@@ -316,6 +355,7 @@ def main() -> int:
     check_units(files, missing)
     check_prop_points(missing)
     check_wall_sets(files, missing)
+    check_tips(missing)
 
     for f in sorted([*MOD.rglob("*.xml"), *(REPO / "tools/harness/mod").rglob("*.xml")]):
         for comment in re.findall(r"<!--(.*?)-->", f.read_text(), re.DOTALL):

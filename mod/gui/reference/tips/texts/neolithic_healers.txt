@@ -1,0 +1,4 @@
+ELDERS AND HEALERS
+Elders (Linear Pottery), Healers (Cucuteni–Trypillia) and Ritual elders (Yamnaya) heal wounded soldiers.
+Garrison the wounded in the Cemetery, the Neighbourhood Hall or a Kurgan to heal them faster.
+Soldiers within 15 m of an Elder need 10 % less experience to rank up.
