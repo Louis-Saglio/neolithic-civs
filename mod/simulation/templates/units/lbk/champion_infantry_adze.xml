@@ -23,7 +23,7 @@
     <GenericName>Veteran adze-bearer</GenericName>
     <History>The older men buried with heavy U-section adzes.</History>
     <Classes datatype="tokens">Veteran</Classes>
-    <Icon>units/germ/champion_infantry_axeman.png</Icon>
+    <Icon>units/lbk/champion_infantry_adze.png</Icon>
   </Identity>
   <UnitMotion>
     <WalkSpeed op="mul">0.95</WalkSpeed>

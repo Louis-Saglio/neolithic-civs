@@ -383,8 +383,10 @@ def disc_mace(atlas: Atlas) -> MeshBuilder:
     """Disc mace (Scheibenkeule, Schwanfeld): a flat drilled disc of green stone, the haft through its hole."""
     b = MeshBuilder()
     haft(b, atlas, [(0, 0, -0.08), (0, 0, 0.2), (0, 0, 0.5), (0, 0, 0.6)], [0.016, 0.016, 0.017, 0.015], seed=14)
-    ring = [(0.042 * math.cos(2 * math.pi * k / 16), 0.042 * math.sin(2 * math.pi * k / 16), 0.53) for k in range(16)]
-    b.tube(ring, [(0.018, 0.025)] * 16, 8, atlas.uv("serpentine"), up=(0, 0, 1), closed=True, seed=15)
+    # About 17 cm across and 3.5 cm thick, drawn large so that it reads at the game's distance as a flat
+    # disc, not a knob.
+    ring = [(0.05 * math.cos(2 * math.pi * k / 20), 0.05 * math.sin(2 * math.pi * k / 20), 0.53) for k in range(20)]
+    b.tube(ring, [(0.034, 0.017)] * 20, 8, atlas.uv("serpentine"), up=(0, 0, 1), closed=True, seed=15)
     lashing(b, atlas, (0, 0, 0.49), "z", 0.019, 2, 0.012, thickness=0.004)
     return b
 

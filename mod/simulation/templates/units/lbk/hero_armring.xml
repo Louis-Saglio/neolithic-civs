@@ -23,7 +23,7 @@
     <GenericName>Arm-ring bearer of Vedrovice</GenericName>
     <Tooltip>Hero. Trade gain +15 %, flint barter buy price -10 %. Workers within 30 m +10 % gather rate.</Tooltip>
     <History>The burial at Vedrovice that held a Spondylus arm ring, one of the earliest long-distance exchange goods.</History>
-    <Icon>units/germ/hero_lugius.png</Icon>
+    <Icon>units/lbk/hero_armring.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>

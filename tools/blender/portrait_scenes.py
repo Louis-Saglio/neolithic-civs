@@ -62,15 +62,17 @@ def template_parent(assets, name):
 
 
 def template_actor(assets, name):
-    """The actor a template shows, following its parents."""
+    """The actor a template shows, following its parents (`{phenotype}`: the template's first phenotype)."""
     seen = 0
+    phenotype = None
     while name and seen < 20:
         root = _read_template(assets, name)
         if root is None:
             return None
+        phenotype = phenotype or (root.findtext("Identity/Phenotype") or "").split()[:1]
         actor = root.findtext("VisualActor/Actor")
         if actor:
-            return actor.strip()
+            return actor.strip().replace("{phenotype}", (phenotype or ["male"])[0])
         name = root.get("parent")
         if name and "|" in name:
             name = name.split("|")[-1]

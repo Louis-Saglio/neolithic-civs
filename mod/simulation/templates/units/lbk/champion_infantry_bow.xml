@@ -10,7 +10,7 @@
     <Civ>lbk</Civ>
     <GenericName>Raider bowman</GenericName>
     <History>The western raiding bowmen of the late phase, elongated triangular points.</History>
-    <Icon>units/kush/champion_archer.png</Icon>
+    <Icon>units/lbk/champion_infantry_bow.png</Icon>
   </Identity>
   <UnitMotion>
     <WalkSpeed op="mul">1.1</WalkSpeed>

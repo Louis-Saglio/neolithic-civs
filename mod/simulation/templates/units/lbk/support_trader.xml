@@ -13,7 +13,7 @@
     <Civ>lbk</Civ>
     <GenericName>Exchange carrier</GenericName>
     <History>On foot, a pack on the back: flint blades, adze blanks, shell.</History>
-    <Icon>units/celt/support_trader.png</Icon>
+    <Icon>units/lbk/support_trader.png</Icon>
   </Identity>
   <UnitMotion>
     <WalkSpeed op="mul">0.9</WalkSpeed>

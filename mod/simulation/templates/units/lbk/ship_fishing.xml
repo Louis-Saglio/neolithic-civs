@@ -16,7 +16,7 @@
     <GenericName>Dugout canoe</GenericName>
     <Tooltip>Fish. Carries 5 units across water.</Tooltip>
     <History>An oak log hollowed by fire and adze; no LBK boat has been found (hypothesis).</History>
-    <Icon>units/celt/ship_fishing.png</Icon>
+    <Icon>units/lbk/ship_fishing.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/neolithic/dugout.xml</Actor>

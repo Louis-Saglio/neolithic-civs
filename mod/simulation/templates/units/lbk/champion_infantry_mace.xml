@@ -19,7 +19,7 @@
     <GenericName>Disc-mace bearer</GenericName>
     <Tooltip>Champion. At most 10 at a time.</Tooltip>
     <History>A drilled disc-shaped stone mace head was found at Schwanfeld; its use as a weapon of a few is a reading.</History>
-    <Icon>units/kush/infantry_maceman.png</Icon>
+    <Icon>units/lbk/champion_infantry_mace.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_city</Techs>
     </Requirements>

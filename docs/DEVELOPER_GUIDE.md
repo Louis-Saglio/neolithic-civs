@@ -370,8 +370,10 @@ tools/make_portraits.py --keep /tmp/renders               # also keep the transp
   portrait on the next run. `tools/blender/actor_lib.py` reads actors as the
   engine does (variants, props at their prop points, `.pmd` and COLLADA meshes,
   skinning by a frame of a `.psa`, player colour from the texture alpha).
-  Ranks, the house-trained Woman and the ditch lengths keep their parent's
-  icon.
+  A template that shows its parent's actor (the house-trained Woman) keeps
+  the parent's icon, so do the ditch lengths; the ranks have actors of their
+  own, hence portraits of their own. An actor named by `{phenotype}` is shown
+  in the template's first phenotype.
 - After rendering, every template and technology with a portrait gets its
   `Identity/Icon` or `icon` pointed at it (`--icons-only` does only that); the
   ditch lengths and the wall set show the medium ditch.
