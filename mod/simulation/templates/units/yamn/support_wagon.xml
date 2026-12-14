@@ -16,7 +16,7 @@
     <SpecificName>Ox wagon</SpecificName>
     <Tooltip>Mobile dropsite for all resources. With Painted mat tilts: +5 population.</Tooltip>
     <History>Four solid wheels of two or three planks doweled together, a box seat on struts, a pair of oxen on a pole (oxen are inferred).</History>
-    <Icon>units/germ/support_wagon.png</Icon>
+    <Icon>units/yamn/support_wagon.png</Icon>
   </Identity>
   <Promotion>
     <Entity>units/yamn/support_wagon_tilt</Entity>

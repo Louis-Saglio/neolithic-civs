@@ -26,6 +26,15 @@ SHARED = {
     "structures/lbk/flint_camp",
 }
 
+# Templates of other civilisations given a portrait here: vehicles whose models are made in this repository.
+EXTRA = (
+    "units/yamn/support_wagon",
+    "units/yamn/support_wagon_tilt",
+    "units/yamn/support_trader",
+    "units/tryp/support_trader",
+)
+VEHICLE_VIEW = {"azimuth": -125, "elevation": 24, "lens": 70, "margin": 0.03}
+
 UNIT_VIEW = {"azimuth": -25, "elevation": 6, "lens": 90, "crop_bottom": 0.3, "margin": 0.04}
 ANIMAL_VIEW = {"azimuth": -60, "elevation": 14, "lens": 80, "margin": 0.05}
 STRUCTURE_VIEW = {"azimuth": -38, "elevation": 30, "lens": 50, "margin": 0.04}
@@ -102,6 +111,10 @@ def portraits(assets):
                 view = HERO_VIEW if f.stem.startswith("hero") else UNIT_VIEW
             pose = next(((a, t) for p, a, t in POSES if kind == "units" and re.search(p, f.stem)), ("idle", 0.0))
             out.append((f"{kind}/lbk/{stem}.png", actor, view, kind, pose))
+    for name in EXTRA:
+        actor = template_actor(assets, name)
+        if actor:
+            out.append((f"{name}.png", actor, VEHICLE_VIEW, "units", ("idle", 0.0)))
     return out
 
 

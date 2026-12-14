@@ -19,7 +19,7 @@
     <GenericName>Trade wagon</GenericName>
     <SpecificName>Trade wagon</SpecificName>
     <History>Hides, metal and ornaments carried by wagon; trade by wagon is a hypothesis.</History>
-    <Icon>units/germ/support_wagon.png</Icon>
+    <Icon>units/yamn/support_trader.png</Icon>
   </Identity>
   <Trader>
     <GainMultiplier>0.9375</GainMultiplier>

@@ -182,11 +182,12 @@ def set_icons():
     """Point every Linear Pottery template and technology at its portrait, where one exists."""
     changed = []
     for kind in ("units", "structures"):
-        for png in sorted((PORTRAITS / kind / "lbk").glob("*.png")):
+        for png in sorted((PORTRAITS / kind).glob("*/*.png")):
+            civ = png.parent.name
             for stem in (png.stem + "_b", png.stem):
-                template = TEMPLATES / kind / "lbk" / f"{stem}.xml"
+                template = TEMPLATES / kind / civ / f"{stem}.xml"
                 if template.exists():
-                    if set_template_icon(template, f"{kind}/lbk/{png.name}"):
+                    if set_template_icon(template, f"{kind}/{civ}/{png.name}"):
                         changed.append(template)
                     break
     for template, icon in SHARED_ICONS.items():

@@ -416,6 +416,7 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 | Technologies | a small modelled scene per technology, `tools/blender/tech_icons.py` | `technologies/lbk/<name>.png`, 128 px; the technology's `icon` is `lbk/<name>.png` |
 | Units | the actor of `units/lbk/<template>`, posed by its idle animation, from the knees up | `units/lbk/<template>.png`, 256 px |
 | Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
+| Vehicles of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py` (the Yamnaya wagons, the Trypillia ox sledge), seen from behind the vehicle with its team beyond | `units/<civ>/<template>.png`, 256 px |
 
 ```sh
 tools/make_portraits.py                                  # everything (about two minutes)
