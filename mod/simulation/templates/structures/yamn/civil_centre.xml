@@ -40,7 +40,9 @@
       units/yamn/support_herder
       units/yamn/infantry_bow_b
       units/yamn/infantry_axe_hammer_b
+      units/yamn/infantry_staff_b
       units/yamn/support_wagon
+      units/yamn/support_shelter_wagon
     </Entities>
   </Trainer>
   <Researcher>

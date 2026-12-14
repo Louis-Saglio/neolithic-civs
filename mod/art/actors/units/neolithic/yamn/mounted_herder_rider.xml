@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yamnaya Mounted herder: the rider, a herder in hide with a crook (tools/make_yamnaya_art.py). -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/m_tunic_short.dae</mesh>
+      <props>
+        <prop actor="props/units/heads/neolithic/tied_male.xml" attachpoint="head"/>
+        <prop actor="props/units/neolithic/crook.xml" attachpoint="weapon_R"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="yamn_hide_tunic_01">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_hide_tunic_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="yamn_hide_tunic_02">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_hide_tunic_02.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="yamn_hide_tunic_03">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_hide_tunic_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="Herding" frequency="1">
+      <animations>
+        <animation file="biped/rider/cavalry/generic/idle_relax_01.dae" name="Idle" id="idle1"
+          frequency="10" speed="80"/>
+        <animation file="biped/rider/cavalry/generic/idle_relax_02.dae" name="Idle" id="idle2"
+          frequency="3" speed="80"/>
+        <animation file="biped/rider/cavalry/generic/idle_relax_03.dae" name="Idle" id="idle3"
+          frequency="3" speed="80"/>
+        <animation file="biped/rider/cavalry/generic/trot_relax.dae" name="Walk" speed="7"/>
+        <animation file="biped/rider/cavalry/generic/gallop_relax.dae" name="Run" speed="3"/>
+      </animations>
+    </variant>
+    <variant file="biped/rider/death.xml"/>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

@@ -36,6 +36,8 @@
       units/yamn/cattle
       units/yamn/horse
       units/yamn/herd_dog
+      units/yamn/pack_dog
+      units/yamn/cavalry_herder
     </Entities>
   </Trainer>
   <Researcher>

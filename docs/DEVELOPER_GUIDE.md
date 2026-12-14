@@ -85,8 +85,10 @@ the user's 0 A.D. settings are never touched. The harness mod
 (`tools/harness/mod`) adds a trigger script through the autostart arguments;
 it prints one `[NEOLITHIC] {json}` line per report (per player: phase,
 population, soldiers and soldiers in enemy territory, kills, losses, razed
-and captured buildings, gathered resources, a count of entities by template)
-and ends the game after `--minutes`. The run exits non-zero on any engine
+and captured buildings, gathered resources, a count of entities by template,
+and under `usage` what the units other than citizen soldiers and animals do:
+their order states, the resource they last carried, the units inside a
+holder that moves) and ends the game after `--minutes`. The run exits non-zero on any engine
 error or warning, or a crash.
 
 ```sh
@@ -472,7 +474,10 @@ to its new place, so the wheels turn about their own hubs. The oxen are the
 mod's cattle at two prop points (`ox_left`, `ox_right`) and play the wagon's
 walk, idle and death. The Trypillia ox sledge is a static mesh with the same
 oxen. Sizes are real sizes times 2.3: wheels 80 cm across, a gauge of 1.6 m,
-a bed of 1 × 2.4 m.
+a bed of 1 × 2.4 m. The Shelter wagon is the Ox wagon with hides on stakes;
+it shoots through `BuildingAI`, and the attack its `UnitAI` plays is the
+wagon at rest (`attack_ranged` on the idle animation). The Work sledge is the
+Ox sledge with another load.
 
 ### Previewing
 
@@ -485,6 +490,7 @@ The copy lets files change while the game runs.
 tools/art-preview/preview.py --row units/britons/citizen_female.xml units/neolithic/lbk/adze_male.xml
 tools/art-preview/preview.py --row "units/lbk/infantry_adze_b|" "units/lbk/cow|"   # templates, with a '|'
 tools/art-preview/preview.py --scene work_woman  # real units at work (tools/art-preview/scenes.py)
+tools/art-preview/preview.py --scene new_units   # the second army: fighting, mining (also new_vehicles)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
 tools/art-preview/preview.py --row "structures/lbk/storage_pits|" --show-gui --select 0   # selection panel
 tools/art-preview/preview.py --scene-file village.json   # a scene written by a script (below)
@@ -525,7 +531,7 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 | Technologies | a small modelled scene per technology, `tools/blender/tech_icons.py`; a scene of another civilisation is registered as `<civ>/<name>` (`yamn/plank_wheels`) | `technologies/<civ>/<name>.png`, 128 px; the technology (`<civ>_<name>.json` or `<name>_<civ>.json`) gets `icon` `<civ>/<name>.png` |
 | Units | the actor of `units/lbk/<template>`: people as busts, each at its own moment of an animation and angle (`BUSTS` in `tools/blender/portrait_scenes.py`), animals and the dugout whole | `units/lbk/<template>.png`, 256 px |
 | Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
-| Vehicles of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py` (the Yamnaya wagons, the Trypillia ox sledge), seen from behind the vehicle with its team beyond | `units/<civ>/<template>.png`, 256 px |
+| Units of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py`, framed as its entry says: vehicles (the Yamnaya wagons, the Trypillia sledges) from behind with the team beyond, people as busts (`BUSTS`, keyed by `<civ>/<template>` or by template), animals and riders whole | `units/<civ>/<template>.png` (without the rank suffix `_b`), 256 px |
 | Structures of other civilisations | a modelled scene registered with `structure(name, civ)` in `tools/blender/tech_icons.py` (the Yamnaya Carved stela, Great kurgan, Exchange ground, Smith's hearth), lit like the technology icons | `structures/<civ>/<template>.png`, 256 px |
 | Village phase | the scene `neolithic/phase_village` (a hearth lit in a clearing, badge I), shared by the mod's civilisations | `technologies/neolithic/phase_village.png`, set by hand in `phase_village.json` |
 | Resources | a scene registered with `resource_icon(name)` in `tools/blender/tech_icons.py`: Stone (fieldstones and a grinding slab), Flint (`metal`: a knapped core, a nodule in its cortex, blades), Population (a Linear Pottery man and woman, head and shoulders) | `../icons/resources/<name>.png` 64 px and `<name>_small.png` 16 px, transparent |
@@ -581,8 +587,10 @@ The mod ships a modified Petra under `mod/simulation/ai/petra/`, which replaces
 changed files are in the mod: `_petrabot.js`, `attackManager.js`,
 `headquarters.js`, `navalManager.js`, `queueplanTraining.js`, `worker.js`
 (0.28.0 copies, each change marked `NEOLITHIC`), `neolithic.js`, which holds the
-civilisation-specific code, and `neolithicHerders.js`, which it calls for a
-herding civilisation without fields:
+civilisation-specific code, `neolithicHerders.js`, which it calls for a
+herding civilisation without fields and for mobile dropsites, and
+`neolithicUnits.js`, which trains and leads the units with a mechanic of
+their own:
 
 - **Roles.** Petra asks for buildings by vanilla template name
   (`structures/{civ}/house`); `ROLES` maps them to each civilisation's own.
@@ -607,7 +615,11 @@ herding civilisation without fields:
   house as the house version, then to the trainers again. When
   two citizen soldiers fit a request, the second-best is trained whenever
   the best outnumbers it more than twice (`variedSoldier`), so that Dart
-  Throwers serve beside Bowmen.
+  Throwers serve beside Bowmen; the champions that fit a request are
+  trained in turn, so that every champion of a design serves. Petra values a soldier by strength for its
+  cost, without counters: a guard (a soldier with a bonus against `Runner`)
+  is chosen only while the guards are fewer than three, plus one per enemy
+  dog or runner, plus a tenth of the citizen soldiers (`guardsAsNeeded`).
 - **Transports.** A fishing boat that carries people and is trained as a
   transport (no worker role) counts as a transport ship
   (`navalManager.js`): the Dugout canoe, the only boat of the mod's
@@ -673,6 +685,26 @@ herding civilisation without fields:
   since it holds the wood and flint technologies and Petra's own rule waits
   for a Market (`earlyForge`); the technologies Petra does not value; the phase research gets the
   income first while it runs.
+- **Specialist units** (`neolithicUnits.js`, for a `CIVS` entry with
+  `miners`, `packDogs`, `shelterWagons`, `riders`): each kind is kept at a
+  number per phase, trained in Petra's queues with a role of its own, and
+  left out of Petra's choice of unit (`isHouseSoldier` also covers them),
+  so that Petra's workers and armies never take them. Flint miners mine
+  the nearest flint a dropsite serves (60 m), else stone so served, else
+  the nearest flint or stone in the territory. Three idle Pack dogs raid
+  the nearest enemy worker, herd animal or archer that at most two enemy
+  soldiers guard, at most one raid in 45 s; the others hunt wild game
+  within 150 m of the main centre; a dog under a third of its health comes
+  home. Shelter wagons each take Archers from the workers (role
+  `neolithicSheltered`; garrison type `trade`, which Petra's garrison
+  manager keeps inside when it takes charge of an attacked holder) and
+  stand by the largest group of own herd animals away from the centre;
+  the first follows the largest attack under way; Archers put out go back
+  to work. Mounted herders: the first rides toward each enemy centre in
+  turn and stops 70 m short, the others stay with the largest herd. A
+  `wagons` entry with a `class` (Cucuteni–Trypillia's Work sledge, class
+  `Sledge`) parks that vehicle as the Ox wagons are parked, once its
+  technology is researched.
 - **Strategy.** Secondary centres are planted by flint (`headquarters.js`),
   and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`); a
   `CIVS` entry's `phasePopulation` replaces the factors of the Phase 2

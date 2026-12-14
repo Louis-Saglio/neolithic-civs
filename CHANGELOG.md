@@ -4,6 +4,18 @@
 
 ### Added
 
+- A second army for each civilisation (twelve unit types). Linear Pottery:
+  Flint miner, Pack dog, Clubman. Cucuteni–Trypillia: Spearman, Stone-mace
+  Bearer (a second champion, paid in stone), Flint Miner, Work Sledge (a
+  mobile wood, stone and flint dropsite). Yamnaya: Staff herder, Pack dog,
+  Shelter wagon (garrisons 5 infantry and shoots an arrow per Archer
+  inside), Dagger bearer (in place of the Chief's bowman), Mounted herder
+  (unarmed, capped; riding is debated). Shared cores for the pack dog, the
+  guard (a bonus against dogs and the new class `Runner` of fast units) and
+  the flint miner. Models, portraits, and Petra support: miners sent to
+  flint, dog packs raiding and hunting, shelter wagons manned with archers
+  by the herds, sledges parked at far resources, riders scouting; guards
+  trained as the enemy's fast units call for.
 - The mod's own loading-screen tips (and "Tips and Tricks" page): 22 short
   tips about flint, growing and rotting cattle, the absence of cavalry and
   siege, ditches, healers, and the mechanics of each of the three

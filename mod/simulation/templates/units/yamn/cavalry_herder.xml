@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mounted herder (section 5): a herder on horseback, the scout and the herd's guardian; Phase 3 with
+  Horse keeping, at most 3 (category MountedHerder). Unarmed: no attack, no capture, no gathering.
+  Aura: own domestic animals within 30 m +30 % walk speed, so that a herd outruns a raid. 120 food,
+  40 wood, 1 population; health 120, the horse's speed, vision 90. Riding is debated (docs/civs/yamnaya.md).
+-->
+<Entity parent="template_unit_cavalry">
+  <Attack disable=""/>
+  <Auras datatype="tokens">
+    units/yamn_mounted_herder
+  </Auras>
+  <Cost>
+    <BuildTime>20</BuildTime>
+    <Population>1</Population>
+    <Resources>
+      <food>120</food>
+      <wood>40</wood>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>120</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Mounted herder</GenericName>
+    <Classes datatype="tokens">-CitizenSoldier Runner</Classes>
+    <VisibleClasses datatype="tokens">-Citizen -Soldier Scout</VisibleClasses>
+    <Tooltip>Scout and herd guardian on horseback; unarmed. Own animals within 30 m +30 % walk speed. At most 3 at a time.</Tooltip>
+    <History>Five individuals of 3021 to 2501 BC carry skeletal markers of horse riding (Trautmann); other studies dispute it, and even its defenders see little military use. Riding is debated: the mounted herder rides, but does not fight.</History>
+    <Icon>units/yamn/cavalry_herder.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city yamn_horse_keeping</Techs>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <xp>50</xp>
+  </Loot>
+  <Promotion disable=""/>
+  <ResourceGatherer disable=""/>
+  <TrainingRestrictions>
+    <Category>MountedHerder</Category>
+  </TrainingRestrictions>
+  <TreasureCollector disable=""/>
+  <Vision>
+    <Range>90</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/mounted_herder.xml</Actor>
+  </VisualActor>
+</Entity>

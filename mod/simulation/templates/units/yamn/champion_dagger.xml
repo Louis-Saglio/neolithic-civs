@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dagger bearer: champion (section 5), the fast hunter of archers. The champion swordsman's frame with
+  a short, quick weapon: 9 hack every 0.6 s, 2x against archers; health 150 and the infantry's light
+  resistance (hack 1, pierce 1); walk speed 12.5 (citizen infantry 9.5). Class Runner: the guards beat
+  it. 80 food, 60 wood, 40 stone, 40 flint, as the other champions.
+-->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <Attack>
+    <Melee>
+      <AttackName>Copper dagger</AttackName>
+      <Damage>
+        <Hack>9</Hack>
+      </Damage>
+      <PrepareTime>300</PrepareTime>
+      <RepeatTime>600</RepeatTime>
+      <Bonuses>
+        <BonusArchers>
+          <Classes>Archer</Classes>
+          <Multiplier>2</Multiplier>
+        </BonusArchers>
+      </Bonuses>
+      <PreferredClasses datatype="tokens" replace="">Archer Ranged Support Unit+!Ship</PreferredClasses>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Resources>
+      <food>80</food>
+      <wood>60</wood>
+      <stone>40</stone>
+      <metal>40</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>150</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Dagger bearer</GenericName>
+    <Classes datatype="tokens">Runner</Classes>
+    <Tooltip>Fast champion. Counters: 2x vs Archers. Lightly protected: guards and heavy champions beat it.</Tooltip>
+    <History>Tanged copper daggers and flint dagger-knives lie in the graves; fighting with the dagger as a main weapon is a hypothesis.</History>
+    <Icon>units/yamn/champion_dagger.png</Icon>
+  </Identity>
+  <Loot>
+    <stone>4</stone>
+    <metal>4</metal>
+  </Loot>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>1</Hack>
+        <Pierce>1</Pierce>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <UnitMotion>
+    <WalkSpeed>12.5</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/dagger_male.xml</Actor>
+  </VisualActor>
+</Entity>

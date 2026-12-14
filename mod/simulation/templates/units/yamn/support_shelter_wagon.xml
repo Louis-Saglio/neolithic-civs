@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Shelter wagon (section 5): an ox wagon screened with hides that takes up to 5 infantry in and shoots
+  one arrow per garrisoned Archer (BuildingAI and GarrisonHolder on a unit, as vanilla's siege tower),
+  a mobile defence point for the herds and the camps in place of a tower. Not a dropsite. 100 food,
+  100 wood, Phase 2; health 400, pierce resistance 20 (the hides), hack 3 and crush 2 (axes and maces
+  break it); walk speed 4.5, as the Ox wagon.
+-->
+<Entity parent="template_unit_support_wagon">
+  <Attack>
+    <Ranged>
+      <AttackName>Bow</AttackName>
+      <Damage>
+        <Pierce>10</Pierce>
+      </Damage>
+      <MaxRange>60</MaxRange>
+      <MinRange>0</MinRange>
+      <Origin>
+        <X>0</X>
+        <Y>3</Y>
+        <Z>0</Z>
+      </Origin>
+      <PrepareTime>1200</PrepareTime>
+      <RepeatTime>2000</RepeatTime>
+      <Projectile>
+        <Speed>100</Speed>
+        <Spread>1.5</Spread>
+        <Gravity>50</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="2"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+      <RangeOverlay>
+        <LineTexture>outline_border.png</LineTexture>
+        <LineTextureMask>outline_border_mask.png</LineTextureMask>
+        <LineThickness>0.175</LineThickness>
+      </RangeOverlay>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>0</DefaultArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <MaxArrowCount>5</MaxArrowCount>
+    <GarrisonArrowClasses>Archer</GarrisonArrowClasses>
+  </BuildingAI>
+  <Cost>
+    <BuildTime>25</BuildTime>
+    <Population>1</Population>
+    <Resources>
+      <food>100</food>
+      <wood>100</wood>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <Max>5</Max>
+    <EjectHealth>0.1</EjectHealth>
+    <EjectClassesOnDestroy datatype="tokens">Unit</EjectClassesOnDestroy>
+    <List datatype="tokens">Infantry</List>
+    <BuffHeal>0</BuffHeal>
+    <LoadingRange>3</LoadingRange>
+  </GarrisonHolder>
+  <Health>
+    <Max>400</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Shelter wagon</GenericName>
+    <SpecificName>Shelter wagon</SpecificName>
+    <Classes datatype="tokens">-DropsiteFood -DropsiteWood -DropsiteMetal -DropsiteStone ShelterWagon</Classes>
+    <VisibleClasses datatype="tokens">-Dropsite</VisibleClasses>
+    <Tooltip>Garrison up to 5 infantry; shoots one arrow per garrisoned Archer and carries them with it. Weak against axes and maces.</Tooltip>
+    <History>Heavy wagons on four solid wheels; the eastern Yamnaya spent much of their life in them. A wagon screened with hides as a shelter in a fight is a hypothesis (the later Wagenburg is only an analogy).</History>
+    <Icon>units/yamn/support_shelter_wagon.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceDropsite disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>3</Hack>
+        <Pierce>20</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Trainer disable=""/>
+  <UnitMotion>
+    <WalkSpeed>4.5</WalkSpeed>
+  </UnitMotion>
+  <Vision>
+    <Range>60</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/shelter_wagon.xml</Actor>
+  </VisualActor>
+</Entity>

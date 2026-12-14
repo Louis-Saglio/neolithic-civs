@@ -33,7 +33,7 @@
     <Entities datatype="tokens" replace="">
       units/yamn/champion_mace
       units/yamn/champion_copper_axe
-      units/yamn/champion_bow
+      units/yamn/champion_dagger
       units/yamn/hero_kutuluk
       units/yamn/hero_utyevka
       units/yamn/hero_pershin

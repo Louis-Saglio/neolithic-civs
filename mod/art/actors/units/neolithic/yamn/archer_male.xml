@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Yamnaya Archer and Chief's bowman (derived from lbk/bow_male.xml, see tools/actor_derivation.py). -->
+<!-- Yamnaya Archer (derived from lbk/bow_male.xml, see tools/actor_derivation.py). -->
 <actor version="1">
   <castshadow/>
   <group>

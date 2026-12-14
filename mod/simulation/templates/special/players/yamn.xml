@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   The Yamnaya player: the herd limit (Cattle, one head per 2.5 population, at least 4), the Horse
-  limit (6, +6 per Wagon camp), the Kurgan limit (2, +1 per Valley camp, +1 per Wagon camp) and the
-  Walled central place limit (1).
+  limit (6, +6 per Wagon camp), the Kurgan limit (2, +1 per Valley camp, +1 per Wagon camp) , the
+  Walled central place limit (1), the Pack dog limit (8) and the Mounted herder limit (3).
 -->
 <Entity parent="template_player">
   <EntityLimits>
@@ -11,6 +11,8 @@
       <CentralPlace>1</CentralPlace>
       <Horse>6</Horse>
       <Kurgan>2</Kurgan>
+      <MountedHerder>3</MountedHerder>
+      <PackDog>8</PackDog>
     </Limits>
     <LimitChangers>
       <Horse>

@@ -95,12 +95,12 @@ in timber:
 
 | Building | Role, vanilla parent | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
-| **Valley camp** | Centre; `template_structure_civic_civil_centre` | 1 | Herder, Archer, Axe-hammer warrior, Ox wagon; phases, wagon, foraging and ditch techs | Cost 250 wood, 150 stone, 100 flint (vanilla 300/300/250 flint as `metal`); HP −25 %; arrows as vanilla. Class `ValleyCamp`. A camp of tents and pit-houses round a hearth, on a river terrace | §3 (Mikhailovka, Repin, Generalka 2) |
-| **Wagon camp** | Secondary centre; `template_structure_civic_civil_centre_military_colony` | 2 | Herder, Archer, Ox wagon | Cost 100 food, 100 wood, 50 stone (vanilla 200/200/150 flint): half a Valley camp, which would otherwise be the better second centre (radius, health, arrows, every unit); HP −30 %. Built in own territory only (the parent also allows neutral), at least 120 m from any centre as the parent, so it extends an existing territory rather than founding one apart; territory radius 90 m (parent 75 m) to reach the summer pastures from the valley's edge, raised by the phase technologies as every centre's (112 m in phase 2, 141 m in phase 3); 20 population, as the parent. Class `WagonCamp`. Aura *Summer pasture* (60 m, not stacking): Cattle and Horses fatten 50 % faster. Each Wagon camp allows 6 more Horses. The summer camp on the plateau | §4 (winter/summer kurgan groups), §5 (plateau pastures 15–50 km from the valley, used in a "localized" cycle) |
+| **Valley camp** | Centre; `template_structure_civic_civil_centre` | 1 | Herder, Archer, Axe-hammer warrior, Staff herder, Ox wagon, Shelter wagon (phase 2); phases, wagon, foraging and ditch techs | Cost 250 wood, 150 stone, 100 flint (vanilla 300/300/250 flint as `metal`); HP −25 %; arrows as vanilla. Class `ValleyCamp`. A camp of tents and pit-houses round a hearth, on a river terrace | §3 (Mikhailovka, Repin, Generalka 2) |
+| **Wagon camp** | Secondary centre; `template_structure_civic_civil_centre_military_colony` | 2 | Herder, Archer, Staff herder, Ox wagon, Shelter wagon | Cost 100 food, 100 wood, 50 stone (vanilla 200/200/150 flint): half a Valley camp, which would otherwise be the better second centre (radius, health, arrows, every unit); HP −30 %. Built in own territory only (the parent also allows neutral), at least 120 m from any centre as the parent, so it extends an existing territory rather than founding one apart; territory radius 90 m (parent 75 m) to reach the summer pastures from the valley's edge, raised by the phase technologies as every centre's (112 m in phase 2, 141 m in phase 3); 20 population, as the parent. Class `WagonCamp`. Aura *Summer pasture* (60 m, not stacking): Cattle and Horses fatten 50 % faster. Each Wagon camp allows 6 more Horses. The summer camp on the plateau | §4 (winter/summer kurgan groups), §5 (plateau pastures 15–50 km from the valley, used in a "localized" cycle) |
 | **Mat tent** | Housing; `template_structure_civic_house` | 1 | — | Pop 5 (as parent); cost 40 wood, 25 food (hides) instead of 75 wood; build time −40 %; HP −50 % | §3 (portable houses, reed-mat lining: hypothesis on shape) |
 | **Pit-house** | Housing; `template_structure_civic_house_big` | 1 | — | Pop 10 (as parent); cost 120 wood; HP +10 % (sunken, earth-banked); at most 120 m from a Valley camp (it is a valley house, not a wagon camp one) | §3 (Mikhailovka II pit-houses) |
-| **Stock pen** | Livestock **and food dropsite**; `template_structure_resource_corral` + `DropsiteFood` | 1 | Sheep, Cattle, Horse (after *Horse keeping*), Herd dog; herd and dairy techs, *Hide sacks* | Cost 100 wood; HP −20 %; takes 6 animals in as shelter from a raid, which gives nothing (no corral trickle); no build limit. No pigs | §5 (herds, dairy), §11 (no pig in the dossier) |
-| **Feasting ground** | Military training; `template_structure_military_barracks` | 1 | Archer, Axe-hammer warrior, Dart thrower (phase 2); feasting and hunting techs | An open-air ground with hearths, spits and a heap of cattle bones; cost 150 wood, 100 food (vanilla 200 wood 100 stone); HP −40 %; garrison 5 | §2, §3 (feasting reading of the Mikhailovka bone deposit, Anthony); the structure is a hypothesis |
+| **Stock pen** | Livestock **and food dropsite**; `template_structure_resource_corral` + `DropsiteFood` | 1 | Sheep, Cattle, Horse (after *Horse keeping*), Herd dog, Pack dog (phase 2), Mounted herder (phase 3, *Horse keeping*); herd and dairy techs, *Hide sacks* | Cost 100 wood; HP −20 %; takes 6 animals in as shelter from a raid, which gives nothing (no corral trickle); no build limit. No pigs | §5 (herds, dairy), §11 (no pig in the dossier) |
+| **Feasting ground** | Military training; `template_structure_military_barracks` | 1 | Archer, Axe-hammer warrior, Staff herder, Dart thrower (phase 2); feasting and hunting techs | An open-air ground with hearths, spits and a heap of cattle bones; cost 150 wood, 100 food (vanilla 200 wood 100 stone); HP −40 %; garrison 5 | §2, §3 (feasting reading of the Mikhailovka bone deposit, Anthony); the structure is a hypothesis |
 | **Smith's hearth** | Craft; `template_structure_military_forge` | 1 | Weapon, hide and copper techs; wood, flint and stone gathering techs | Cost 150 wood, 50 stone; HP −25 %; class `Village` instead of the parent's `Town`. Knapping floor in phase 1; crucible, bivalve moulds, anvil stones from phase 2 | §5 (Kargaly), §6 (smiths' kits, moulds, flint inventory), §7 |
 | **Exchange ground** | Exchange; `template_structure_economic_market` | 2 | Trade wagon; barter; exchange techs | Cost 200 wood, 100 food; HP −30 %. A meeting place at a river crossing | §3 (crossings of the Dnieper and Don), §5 (Caucasus contacts, Usatovo silver); site form hypothesis |
 | **Kurgan** | Worship; `template_structure_civic_temple` | 1 | Ritual elder; burial and ancestor techs | Cost 150 food (funeral feast), 100 wood (grave roof), 100 stone (vanilla 300 stone); build time +20 % (earth moving). **Rooted territory** (`TerritoryInfluence/Root`); heals garrisoned units as a temple; vision +25 %. Cannot be captured, only destroyed. Class `Village` instead of `Town`, class `Kurgan`. Limit 2, +1 per Valley camp, +1 per Wagon camp | §9 (kurgans, ochre, cromlechs), §13 |
@@ -126,23 +126,31 @@ camps fill it), field, tower, dock (section 10).
 | **Archer** | Ranged citizen-soldier; the bowman of the cores (50 food, 40 wood, 10 flint, archer stats) | self bow, triangular concave-based flint arrowheads | 1 | Valley camp, Wagon camp, Feasting ground | The main soldier | §7 (97 arrowheads in North Pontic graves), §11 (bow present, bows not preserved) |
 | **Axe-hammer warrior** | Melee citizen-soldier; the axe-hammer warrior of the cores (maceman stats with hack 7, 50 food, 30 wood, 20 stone) | drilled stone axe-hammer or ground flint axe-adze | 1 | Valley camp, Feasting ground | The civilisation's building breaker | §6, §7 (axe-hammers read as weapons) |
 | **Dart thrower** | Skirmisher citizen-soldier; the dart thrower of the cores (`template_core_infantry_dart`, from `template_unit_infantry_ranged_javelineer`) | hand-thrown darts with large flint bifacial heads | 2 | Feasting ground | Cost 50 food, 40 wood, 15 flint; HP −10 %, speed +10 %; fills the fast harassment role | §7 (24 dart heads among the large bifaces); throwing by hand is a hypothesis |
+| **Staff herder** | Guard citizen-soldier; the guard of the cores (`template_core_infantry_guard`, from `template_unit_infantry_melee_spearman`) | herder's crook | 1 | Valley camp, Wagon camp, Feasting ground | Cost 40 food, 30 wood (no flint); attack 2.5 hack, 1.5 pierce, ×3 against dogs and runners; health 90; walk speed +15 % over the core's (about vanilla infantry). Cheap and quick: keeps raiders off the herds; Axe-hammer warriors and Archers beat it | §4 (shepherd's crooks on the stelae, whose attribution is not secure, §9); the crook as a weapon is a *hypothesis* |
 | **Herd dog** | Scout, raider, herd guard; the herd dog of the cores (`template_unit_dog`: 40 food, 1 pop, attack −60 %, HP −30 %, vision +20 %) | bite | 1 | Stock pen | | §5 (dog among grave sacrifices); herding use is a hypothesis |
+| **Pack dog** | Hunting and raiding dog; the pack dog of the cores (`template_core_pack_dog`, from `template_unit_dog`) | bite | 2 | Stock pen | Cost 70 food; health 90, bite 6 hack, 1.5 pierce, vanilla speed; ×1.5 against dogs; at most 8. Harasses workers, herds and lone archers, kills game | §5 (dogs among the sacrificed animals, 5 %); hunting and raiding use *hypothesis* |
+| **Shelter wagon** | Mobile defence point; `template_unit_support_wagon` with `BuildingAI` and `GarrisonHolder`, as vanilla's siege tower | arrows of its garrison | 2 | Valley camp, Wagon camp | Takes up to 5 infantry in and shoots one arrow per garrisoned Archer (none empty), range 60; cost 100 food, 100 wood, 1 population; health 400, pierce resistance 20 (the hides), hack 3, crush 2: axes and maces break it; walk speed 4.5, as the Ox wagon; not a dropsite. Stands by the herds and the camps in place of a tower | §6, §8 (heavy wagons on solid wheels), §3 (a life spent in wagons, after Anthony); a wagon as shelter in a fight is a *hypothesis* (the later *Wagenburg* is only an analogy) |
+| **Mounted herder** | Scout and herd guardian; `template_unit_cavalry` without attack | herder's crook | 3, *Horse keeping* | Stock pen | Unarmed: no attack, no capture, no gathering; aura: own domestic animals within 30 m +30 % walk speed, so that a herd outruns a raid; cost 120 food, 40 wood; health 120, the horse's speed, vision 90; at most 3 at a time; class `Runner` | §8, §11: riding is **debated** (skeletal markers of riding on five individuals of 3021–2501 BC, disputed by other studies; little military use even for its defenders); kept, horses drawn and eaten (§5, §8) |
 | **Ritual elder** | Healer; the healer of the cores (`template_unit_support_healer`: 100 food, 20 stone, heal rate −10 %) | — | 1 | Kurgan | Men and women; red ochre (the stone of the cost) | §9 (ritual, ochre); the healer role is a hypothesis |
 | **Mace-bearer** | Champion; `template_unit_champion_infantry_maceman` | copper club or porphyrite mace | 3 | Walled central place | Crush +20 %; cost 80 food, 60 wood, 40 stone, 40 flint | §7 (Kutuluk copper club, 48.7 cm; Kalmyk porphyrite maces) |
 | **Copper-axe warrior** | Champion; `template_unit_champion_infantry_axeman` | sleeved copper axe and tanged copper dagger | 3 | Walled central place | Hack +10 %, attack speed +10 %; cost as Mace-bearer | §6, §7 (sleeved axes, tanged daggers; Utyevka grave set) |
-| **Chief's bowman** | Champion; `template_unit_champion_infantry_archer` | bow, flint arrowheads | 3 | Walled central place | Range +10 %, HP −10 %; cost as Mace-bearer; no copper | §7 (arrowheads); an elite archer is a hypothesis |
+| **Dagger bearer** | Champion; `template_unit_champion_infantry_swordsman` | tanged copper dagger | 3 | Walled central place | Fast and lightly protected: hack 9 every 0.6 s, ×2 against archers; health 150, resistance hack 1 and pierce 1; walk speed 12.5 (citizen infantry 9.5); class `Runner`, so that guards beat it; cost as Mace-bearer. Hunts archers, the main soldiers of the Yamnaya and of Linear Pottery | §6, §7 (tanged copper daggers, 24 flint knife-daggers); fighting with the dagger as a main weapon is a *hypothesis* |
 | **Cattle** | Kept animal; the cow of the cores (`gaia/fauna_cattle_cow_trainable`) | — | **1** (vanilla: phase 3) | Stock pen | Cost 150 food, born carrying 150 food and fattening to 300 (2 food per 8 s, 10 min); milk 2.5 food per 5 s wherever it stands (the mod's core gives 2: without fields, the herders' cattle are the better milkers, and their herd is twice as large for the population, one head per 2.5); the carcass rots while nobody butchers it (1 food every 2 s); counts in the herd limit | §5 (cattle 60–66 % of bones at Mikhailovka; milk proteins) |
 | **Horse** | Kept animal; `gaia/fauna_horse_trainable` | — | 2 (tech) | Stock pen | Cost 100 food, 50 s; born carrying 100, fattening to 200 at the cattle's rate; walk speed 5.0 (cattle 2.5); no milk before *Mare's milk*. A limit of its own beside the cattle herd: 6, +6 per Wagon camp, so that horses add to the herd instead of taking the places of cows (which give milk from phase 1 and carry 300). The herd that keeps up with the wagons to the summer pastures and escapes a raid | §5, §8 (horses kept, eaten, milked) |
 | **Sheep** | Slaughter animal; `gaia/fauna_sheep_trainable` | — | 1 | Stock pen | Cost 50 food, 20 s, 150 meat at once; no fattening, no milk; sheep and goat looks of one animal. The staple of a people without fields: at three times its price a Herder keeps two thirds of what it butchers (0.83 food/s; the farmers' Pig returns 2.5 times its price as a side dish), and at 20 s a Stock pen makes 7.5 food/s gross and feeds six Herders |  §5 (sheep/goat 32 % of bones, 65 % of grave sacrifices) |
 | **Heroes** (4) | section 8 | | 3 | Walled central place | | §10 |
 
-10 trained human or working units, 3 animals, 4 heroes.
+14 trained human or working units, 3 animals, 4 heroes.
 
 **The herd.** Cattle are limited to one head per 2.5 population, at least 4
 (one head per 2 with *Great herds*); Horses to 6, plus 6 per Wagon camp. A limit that falls
 below the herd kills nothing; it only stops new animals. Herders slaughter a
 kept animal on an explicit order only: having butchered one, they do not walk
 on to the next live Cow or Horse (they do walk on from Sheep to Sheep).
+
+No elite archer: it would be a hypothesis too (§7) and repeat the Archer;
+three champions keep the list short, and the Dagger bearer gives the army a
+profile it has nowhere else.
 
 **Siege.** No siege engine. Axe-hammer warriors and Mace-bearers have the crush
 damage to break buildings; capture works as in vanilla.
@@ -295,10 +303,10 @@ the vanilla wonder population bonus, plus an aura for the player: Kurgans
 |---|---|---|
 | Wood, stone and flint dropsite as a building | The camp's stores were pits and wagons (§3, §8) | Ox wagons, the Valley camp and Wagon camps take every resource |
 | Field | Grain played a small role at most; Kaiser judges grain unlikely (§2, §5) | Herds: milk without workers, meat from Sheep and grown animals; berries and game |
-| Defence tower | No towers or watch posts in the dossier; fortification is ditches and, late, stone walls in the west (§3) | Archers are the strongest early ranged infantry; Valley camp and Walled central place shoot arrows; Kurgans heal and keep territory; Herd dogs give early warning |
+| Defence tower | No towers or watch posts in the dossier; fortification is ditches and, late, stone walls in the west (§3) | Archers are the strongest early ranged infantry; Valley camp and Walled central place shoot arrows; Shelter wagons shoot from their garrison by the herds; Kurgans heal and keep territory; Herd dogs give early warning |
 | Stone wall | Attested at five western sites only (§3) | The Walled central place carries its wall in its model; the Ditch and bank is the only wall set |
 | Dock, boats, fishing | No boats attested; fish only a minor food (§8, §5) | On water maps the civilisation stays inland (a known weakness) |
-| Cavalry | Riding disputed (§8) | Herd dogs (scouting, raiding, chasing), Dart throwers (fast skirmish), Ox wagons (mobile dropsites), Horses (a fast herd) |
+| Cavalry | Riding disputed (§8) | Herd dogs (scouting), Pack dogs (raiding, hunting), Dart throwers (fast skirmish), the Dagger bearer (a fast champion), the unarmed Mounted herder (scouting, herding), Ox wagons (mobile dropsites), Horses (a fast herd) |
 | Siege engines | None in the Neolithic | Crush damage of Axe-hammer warriors, Mace-bearers and the Kutuluk hero; capture |
 | Shielded heavy infantry | No shield or body armour in the dossier (§4, §7) | +10 % health bonus, two hide armour levels, healers and kurgan healing |
 
@@ -361,16 +369,16 @@ Every line of the dossier's §11 "Absent technologies", against this design:
 | Tin bronze | Not reported | **Absent.** No "bronze" in any name |
 | Iron | Anomaly (Utyevka pin) | **Absent**; the Utyevka hero's pin is not shown |
 | Gold, silver | Present, rare | Silver hair rings tech; hero ornaments (art) |
-| Bow and arrow | Present | Archer, Chief's bowman |
+| Bow and arrow | Present | Archer |
 | Sling | No evidence | **Absent.** No slinger |
-| Mace, axe, dagger | Present | Axe-hammer warrior, Mace-bearer, Copper-axe warrior, dagger techs |
+| Mace, axe, dagger | Present | Axe-hammer warrior, Mace-bearer, Copper-axe warrior, Dagger bearer, dagger techs |
 | Pottery | Present | Art only |
 | Loom weaving, wool cloth, felt | No evidence; felt asserted, not found | **Absent.** Clothing is hide and fur; no wool, felt or textile tech |
 | Cultivated crops | Minor or absent | **Absent**: no field |
 | Plough | No evidence | **Absent** |
 | Cattle, sheep/goat, dog | Present | Cattle, Sheep (with goat looks), Herd dog |
 | Domestic horse | Kept and milked | Kept animal, phase 2; Mare's milk |
-| Riding | Disputed | **Absent** |
+| Riding | Disputed | Mounted herder only: Phase 3, unarmed, at most 3 (debated is not absent) |
 | Draught animals | Inferred (oxen) | Ox wagon; marked hypothesis |
 | Chariot, spoked wheel | Absent | **Absent**; the wagons have solid plank wheels |
 | Pack animals | No evidence | **Absent**; no donkey; trade by wagon |
@@ -395,7 +403,7 @@ Each item is not attested; the game shows it without any label.
 | H5 | Ritual elder as healer | Ritual is attested, healers are not (§7, §9) |
 | H6 | Hide garments and layered hides as armour | Clothing is not preserved; hides are available (§4) |
 | H7 | Dart throwers throw by hand | Dart heads are attested, the delivery is not (§7) |
-| H8 | Chief's bowman as an elite archer | Arrows are the commonest weapon; an elite archer class is not attested (§7) |
+| H8 | Dagger bearer as a fast champion | Tanged daggers and flint knife-daggers are attested in graves (§6, §7); weapons are rare in the graves and war is not shown (§7) |
 | H9 | Trade by wagon, Wagon convoys | Exchange is attested, its means are not (§5, §8) |
 | H10 | Stelae as Yamnaya | Attributed to Yamnaya and Kemi-Oba; Anthony dates them 3300–2500 BC (§9) |
 | H11 | Ancestor cult aura | Anthony's hypothesis (§9) |
@@ -405,6 +413,9 @@ Each item is not attested; the game shows it without any label.
 | H15 | Herd size tied to the number of people | Herds of the dossier are known by bones, not by herd sizes per person; the ratio is a game value |
 | H16 | Animals fattening over ten minutes | A game value; the dossier reports no slaughter ages |
 | H17 | One animal with sheep and goat looks | Sheep and goat bones are reported together as "sheep/goat" (§5) |
+| H18 | Shelter wagon | Heavy wagons are attested (§6, §8); a wagon screened with hides as a fighting shelter is not; the *Wagenburg* is far later |
+| H19 | The crook as a weapon (Staff herder) | Crooks are carved on the stelae (§4); their use in a fight is not attested |
+| H20 | Pack dogs hunting and raiding | Dogs are attested among sacrificed animals (§5); their use is not |
 
 ## 14. Art notes
 
@@ -456,6 +467,17 @@ equivalents.
   mace head.
 - *Copper-axe warrior*: single-bladed sleeved copper axe, tanged copper dagger
   at the belt.
+- *Staff herder*: hide tunic and a hide over the shoulders, a long crook hooked
+  at the top, thrust like a spear.
+- *Dagger bearer*: bare chest painted with ochre, hide leggings, a tanged
+  copper dagger with a midrib, drawn larger than life to read at game zoom.
+- *Pack dog*: a larger dog than the Herd dog (scale 0.85 against 0.7),
+  wolf-grey, grizzled or sandy, with a broad collar in the owner's colour.
+- *Mounted herder*: 0 A.D.'s horse with a hide blanket and a rope rein, a
+  herder in hide with a crook in the rider's animations; no saddle cloth
+  of metal, no weapon.
+- *Shelter wagon*: the Ox wagon with hides stretched between tall stakes
+  along both sides, a painted mat across each end.
 - *Heroes*: the Chief of Utyevka with gold rings; the Elder woman of Peschany IV
   with a bone spiral hair ring.
 - *Ox wagon*: four solid wheels of two or three planks doweled together,
@@ -480,8 +502,10 @@ and animations, with hide clothing instead of linen and without LBK ornaments.
    limit per camp is the damping, to watch.
 3. **Window edges**: the Repin phase is Yamnaya for some authors, pre-Yamnaya
    for others (§12); the design uses only finds inside 3300–2600 BC.
-4. **Riding**: a mounted herder stays out while the dossier's verdict is
-   "disputed" and its defenders grant early riding little military use (§8).
+4. **Riding**: the owner chose to show the Mounted herder although the
+   dossier's verdict is "disputed" and its defenders grant early riding
+   little military use (§8): it rides but does not fight, and stays capped at
+   three. If the debate settles against riding, it goes.
 
 ### AI adaptations
 
@@ -513,3 +537,18 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
   with too few soldiers to hold them.
 - **No towers**: Petra's defence relies on the Valley camp, the Walled central
   place, archers and garrisoned kurgans.
+- **Shelter wagons**: Petra does not garrison units it moves. The mod's Petra
+  keeps one Shelter wagon in Phase 2 and two in Phase 3, fills each with four
+  Archers taken from its workers, and stands it by the largest herd away
+  from the centre; the first follows the largest attack under way
+  (`ai/petra/neolithicUnits.js`).
+- **Pack dogs**: four in Phase 2, six in Phase 3; three idle dogs raid the
+  nearest enemy worker, herd animal or archer guarded by at most two
+  soldiers; the others hunt game around the camp.
+- **Mounted herders**: two in Phase 3; the first rides out to look at the
+  enemy centres one after another, stopping 70 m short, the second stays
+  with the largest herd (its aura speeds the animals).
+- **Staff herders**: Petra chooses soldiers by strength for their cost and
+  would train mostly guards; the mod's Petra trains a guard only while the
+  guards are fewer than three, plus one per enemy dog or runner, plus a
+  tenth of its citizen soldiers.

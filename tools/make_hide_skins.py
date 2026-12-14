@@ -29,6 +29,10 @@ JOBS = {
     "lbk_dress_01": ("yamn_hide_dress_01", (170, 128, 86), (98, 68, 42), 4),
     "lbk_dress_02": ("yamn_hide_dress_02", (186, 150, 104), (112, 84, 54), 5),
     "lbk_dress_03": ("yamn_hide_dress_03", (140, 100, 66), (80, 54, 34), 6),
+    # Bare chest painted with ochre (Dagger bearer): hide leggings recoloured, the player-coloured hip wrap kept.
+    "lbk_raider_01": ("yamn_hide_raider_01", (176, 136, 92), (104, 72, 44), 7),
+    "lbk_raider_02": ("yamn_hide_raider_02", (150, 112, 74), (86, 60, 38), 8),
+    "lbk_raider_03": ("yamn_hide_raider_03", (190, 160, 118), (120, 92, 60), 9),
 }
 
 
@@ -44,13 +48,15 @@ def mottle(shape, seed):
     return noise / max(noise.max(), 1e-6)
 
 
-def recolour(source, light, dark, seed):
+def recolour(source, light, dark, seed, keep_player=False):
     rgba = np.asarray(source.convert("RGBA"), dtype=float)
     rgb = rgba[..., :3] / 255
     hsv = np.array([colorsys.rgb_to_hsv(*p) for p in rgb.reshape(-1, 3)]).reshape(rgb.shape)
     saturation, value = hsv[..., 1], hsv[..., 2]
     # Linen: pale and nearly grey. Skin is orange and saturated; belts and seams are dark.
     cloth = np.clip((0.42 - saturation) / 0.1, 0, 1) * np.clip((value - 0.35) / 0.1, 0, 1)
+    if keep_player:  # leave the owner's colour (alpha 0) as it is
+        cloth = cloth * (rgba[..., 3] > 127)
     shade = np.clip((value - 0.45) / 0.5, 0, 1)[..., None]
     grain = mottle(rgb.shape[:2], seed)[..., None]
     hide = np.array(dark) / 255 + (np.array(light) - np.array(dark)) / 255 * np.clip(0.35 * shade + 0.65 * grain, 0, 1)
@@ -65,7 +71,8 @@ def recolour(source, light, dark, seed):
 
 def main():
     for name, (out, light, dark, seed) in JOBS.items():
-        recolour(Image.open(SKINS / f"{name}.png"), light, dark, seed).save(SKINS / f"{out}.png")
+        source = Image.open(SKINS / f"{name}.png")
+        recolour(source, light, dark, seed, keep_player=name.startswith("lbk_raider")).save(SKINS / f"{out}.png")
         print(f"[skins] {out}.png from {name}.png")
 
 

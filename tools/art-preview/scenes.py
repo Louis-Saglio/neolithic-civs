@@ -280,7 +280,6 @@ SCENES = {
                 ("lbk", "hero_raid_leader"),
                 ("tryp", "infantry_bow_b"),
                 ("yamn", "infantry_bow_b"),
-                ("yamn", "champion_bow"),
             )
             for k, settle in enumerate((2600, 3200))
         ],
@@ -331,6 +330,43 @@ SCENES = {
                     "units/yamn/support_trader",
                     "units/tryp/support_trader",
                 )
+            )
+        ],
+        n,
+    ),
+    # The units added with the second army of each civilisation: fighting, mining, driving, riding.
+    "new_units": lambda n=None: build(
+        [
+            fight(U + "infantry_club_b", False),
+            fight(U + "infantry_club_e", False),
+            fight(U + "pack_dog", False),
+            Station(U + "support_flint_miner", "gather", FLINT, (2.5, 3.0), name="flint", late=16000, settle=5000),
+            Station(U + "support_flint_miner", "gather", ROCK, (2.5, 3.0), name="stone", late=16000, settle=5000),
+            Station("units/tryp/support_flint_miner", "gather", FLINT, (2.5, 3.0), name="flint", settle=5000),
+            fight("units/tryp/infantry_spear_b", False),
+            fight("units/tryp/champion_stone_mace", False),
+            fight("units/yamn/infantry_staff_b", False),
+            fight("units/yamn/champion_dagger", False),
+            fight("units/yamn/pack_dog", False),
+        ],
+        n,
+    ),
+    "new_vehicles": lambda n=None: build(
+        [
+            Station(
+                template,
+                "walk",
+                name="drive",
+                settle=2200,
+                late=7000,
+                zoom=26.0,
+                pitch=22.0,
+                yaw=0,
+                walk_to=(60.0 + 40.0 * i + 20.0, CENTRE),
+                look=(10.0, 0.0),
+            )
+            for i, template in enumerate(
+                ("units/tryp/support_sledge", "units/yamn/support_shelter_wagon", "units/yamn/cavalry_herder")
             )
         ],
         n,

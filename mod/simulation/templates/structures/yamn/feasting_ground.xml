@@ -40,6 +40,7 @@
     <Entities datatype="tokens" replace="">
       units/yamn/infantry_bow_b
       units/yamn/infantry_axe_hammer_b
+      units/yamn/infantry_staff_b
       units/yamn/infantry_dart_b
     </Entities>
   </Trainer>

@@ -46,7 +46,8 @@ Daughter hamlet beside it.
 
 The longhouse farmers: a village of timber longhouses, cattle from the first
 minute, the stone adze as tool and weapon, an army of Adze-men and Bowmen
-only, and in the last phase ditches and palisades.
+with Clubmen and Pack dogs beside them, and in the last phase ditches and
+palisades.
 
 **Start.** A Founders' longhouse (civic centre), 4 Women, 2 Adze-men,
 2 Bowmen, a Herd dog and, on random maps, 2 Cows instead of chickens.
@@ -79,7 +80,16 @@ meat each.
 
 **Spread.** Daughter hamlets (Phase 2) are cheap secondary centres with a
 small territory. Workers near one gather flint and stone faster; the hamlet is
-also their dropsite.
+also their dropsite. **Flint miners** (60 food, 20 wood) mine flint much
+faster than anyone else and stone a little faster, but are poor at the rest
+and do not fight: a hamlet by a distant flint source, full of miners, is
+worth defending and worth raiding.
+
+**Army.** Adze-men hold the line and Bowmen shoot. **Clubmen** (30 food,
+40 wood) are cheap building breakers that lose to Adze-men. The Herd dog
+scouts; from Phase 2 **Pack dogs** (70 food, at most 8) raid workers, herds
+and lone archers, hunt game and kill enemy dogs; spearmen and staff herders
+beat them.
 
 **Defend.** No towers and no Phase 1 wall. Ditch and palisade walls
 (Phase 2), with Screened gates that shoot one arrow plus one per Bowman
@@ -122,8 +132,21 @@ Workers build faster near it. The wonder needs three mounds.
 **Halls.** The Neighbourhood Hall is barracks and temple in one: it trains
 the soldiers and Healers, and heals those inside. Phase 2 needs 6 Houses and
 a Neighbourhood Hall, Phase 3 16 Houses and 3 Neighbourhood Halls. The Plaza
-Hall (Phase 3) trains the Copper-axe Bearers, 6 per Plaza Hall, and the
-heroes.
+Hall (Phase 3) trains the Copper-axe Bearers, 6 per Plaza Hall, the
+Stone-mace Bearers (paid in stone, not capped: the champion that breaks
+buildings and captures) and the heroes.
+
+**Army.** Axe-hammer Warriors and Bowmen make the army; Dart Throwers run.
+**Spearmen** (Settlement and Neighbourhood Halls) are slow and sturdy and
+deal triple damage to dogs and runners (dart throwers, dagger bearers,
+mounted herders): keep a few by the fields and the herds. Axe-hammer
+Warriors and Bowmen beat them.
+
+**Flint.** **Flint Miners** (Settlement Hall, and Work Camps at the
+outcrop) mine flint much faster than anyone else and stone a little faster,
+but do not fight. After *Ox Traction*, **Work Sledges** (80 food, 60 wood)
+are mobile dropsites for wood, stone and flint: park them by a far wood or
+quarry.
 
 **Cattle and trade.** Cattle cost 120 food and grow to 240 while alive,
 giving milk; after *Manuring*, Workers near a Cow gather grain faster, so let
@@ -158,7 +181,10 @@ live Cattle and Horses alone unless ordered to slaughter one. Berries and game
 complete the food. *Milking* and *Soured milk and cheese* raise the milk.
 
 **Wagons.** The Ox wagon is a dropsite for every resource that follows the
-gatherers: park it by the trees, the stone or the flint. *Painted mat tilts*
+gatherers: park it by the trees, the stone or the flint. The **Shelter
+wagon** (Phase 2, 100 food, 100 wood) is no dropsite: it takes 5 infantry
+in and shoots one arrow per Archer inside, a moving tower for the herds and
+the camps; axes and maces break it. *Painted mat tilts*
 turns every Ox wagon into a Tilt wagon that houses 5; after *Wagon
 households*, Tilt wagons train Herders.
 
@@ -169,11 +195,17 @@ inside, and are limited to 2, plus 1 per Valley camp and per Wagon camp.
 Phase 3 needs a Wagon camp and two Kurgans.
 
 **Defend.** No towers and no stone walls: the Ditch and bank with its Causeway
-(after *Fortification ditches*), the arrows of the camps, Archers, and units
-healing in the Kurgans.
+(after *Fortification ditches*), the arrows of the camps and of Shelter
+wagons, Archers, and units healing in the Kurgans. **Staff herders** (40
+food, 30 wood) are cheap, quick guards with triple damage against dogs and
+runners: they keep raiders off the herds. From Phase 2 the Stock pen trains
+**Pack dogs** (at most 8) that raid and hunt, and in Phase 3, after *Horse
+keeping*, up to 3 **Mounted herders**: unarmed riders that scout and make
+the animals near them walk faster.
 
 **Win.** The Walled central place (Phase 3, one only) trains the champions
-(Mace-bearer, Copper-axe warrior, Chief's bowman) and the four heroes. The
+(Mace-bearer, Copper-axe warrior, and the Dagger bearer: fast, lightly
+protected, double damage against archers) and the four heroes. The
 Great kurgan is the wonder. Axe-hammer warriors and Mace-bearers break
 buildings; there are no siege engines.
 

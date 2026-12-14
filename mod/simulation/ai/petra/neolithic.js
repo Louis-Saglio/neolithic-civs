@@ -147,6 +147,9 @@ const CIVS = {
 			"minPopForHerd": 20
 		},
 		"wagons": { "template": "units/yamn/support_wagon", "perGatherers": 6, "max": 6 },
+		"packDogs": { "template": "units/yamn/pack_dog", "perPhase": [0, 4, 6] },
+		"shelterWagons": { "template": "units/yamn/support_shelter_wagon", "perPhase": [0, 1, 2], "archers": 4 },
+		"riders": { "template": "units/yamn/cavalry_herder", "perPhase": [0, 0, 2] },
 		"wagonCamp": "structures/yamn/wagon_camp",
 		"kurgans": { "template": "structures/yamn/kurgan", "perPhase": [0, 2, 3] },
 		"earlyForge": 20,

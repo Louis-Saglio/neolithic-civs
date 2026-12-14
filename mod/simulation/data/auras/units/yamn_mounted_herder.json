@@ -1,0 +1,16 @@
+{
+	"type": "range",
+	"radius": 30,
+	"affects": [
+		"Domestic"
+	],
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.3
+		}
+	],
+	"auraName": "Herding on horseback",
+	"auraDescription": "Own animals within 30 m +30 % walk speed.",
+	"overlayIcon": "art/textures/ui/session/auras/speed_bonus.png"
+}
