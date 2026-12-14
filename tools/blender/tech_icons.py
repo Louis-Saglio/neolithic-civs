@@ -59,6 +59,18 @@ def scene(name, civ=None, **view):
     return register
 
 
+def resource_icon(name, **view):
+    """Register a resource icon of the top bar and the costs (`stone`, `metal` = Flint): rendered to
+    art/textures/ui/session/icons/resources/<name>.png (64 px) and <name>_small.png (16 px), on a
+    transparent ground like 0 A.D.'s own."""
+
+    def register(fn):
+        SCENES[f"icons/resources/{name}"] = (fn, view)
+        return fn
+
+    return register
+
+
 def structure(name, civ, **view):
     """Register a modelled structure portrait (for buildings shown with a 0 A.D. model, or whose model alone
     reads poorly at icon size): rendered to `structures/<civ>/<name>.png` at 256 px, with the technology
@@ -3683,3 +3695,70 @@ def _yamn_smiths_hearth_portrait(p):
     for k in range(4):
         ore = knapped_stone("ore", 0.04, malachite, seed=60 + k, cuts=5)
         place(ore, (-0.4 + 0.07 * k, 0.25 + 0.03 * (k % 2), 0.02))
+
+
+# ---------------------------------------------------------------- shared by the mod's civilisations
+
+
+@scene("phase_village", civ="neolithic", frame={"azimuth": -25, "elevation": 34}, badge="I")
+def _neolithic_phase_village(p):
+    # The first phase of every civilisation of the mod: a hearth lit in a clearing, a pot by it, firewood:
+    # a household settling (the vanilla gold "I" plaque was the 0 A.D. leftover).
+    g = blob("ground", 0.62, p["grass"], seed=3, squash=(1.0, 0.8, 0.05), rough=0.05)
+    nofit(g)
+    rng = random.Random(4)
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        s = knapped_stone("hearth_stone", 0.06, p["granite"], seed=70 + k, squash=(1.0, 0.8, 0.6), cuts=6)
+        place(s, (0.17 * math.cos(a), 0.17 * math.sin(a), 0.02), (0, 0, rng.uniform(0, 180)))
+    for part in flame(p, 0.3, seed=2):
+        place(part, (part.location.x, part.location.y, part.location.z + 0.02))
+    for k in range(3):
+        a = math.radians(30 + 120 * k)
+        tube(
+            "brand",
+            [(0.05 * math.cos(a), 0.05 * math.sin(a), 0.03), (0.2 * math.cos(a), 0.2 * math.sin(a), 0.01)],
+            0.02,
+            p["oak_dark"],
+            segments=8,
+        )
+    group(kumpf(p, 0.09), loc=(0.3, -0.12, 0))
+    for k in range(4):
+        log_obj = cylinder("firewood", 0.025, 0.32, p["oak"], loc=(-0.3, 0.1 + 0.055 * k, 0.025), rot=(0, 90, 0))
+        del log_obj
+
+
+# ---------------------------------------------------------------- resource icons
+
+
+@resource_icon("stone", frame={"azimuth": -30, "elevation": 46})
+def _resource_stone(p):
+    # Stone: a heap of rough fieldstones and a grinding slab, not dressed blocks (no masonry in the mod's
+    # civilisations).
+    rng = random.Random(2)
+    slab = blob("slab", 0.34, p["sandstone"], seed=1, squash=(1.0, 0.6, 0.22), rough=0.08)
+    place(slab, (0.05, 0.08, 0.05))
+    for k, (x, y, z, r) in enumerate(
+        [
+            (-0.22, -0.08, 0.12, 0.17),
+            (0.12, -0.14, 0.11, 0.15),
+            (-0.02, 0.06, 0.26, 0.14),
+            (0.3, 0.05, 0.1, 0.12),
+            (-0.36, 0.14, 0.08, 0.1),
+        ]
+    ):
+        s = knapped_stone("stone", r, p["granite"], seed=10 + k, squash=(1.0, 0.85, 0.75), cuts=7)
+        place(s, (x, y, z), (rng.uniform(0, 30), 0, rng.uniform(0, 180)))
+
+
+@resource_icon("metal", frame={"azimuth": -25, "elevation": 42})
+def _resource_flint(p):
+    # Flint (the engine's `metal`): a dark knapped core, a nodule still in its white chalky cortex behind it,
+    # and two long blades struck from the core.
+    cortex = material("cortex", (226, 220, 204), (178, 170, 152), scale=18, rough=0.95, bump=0.6)
+    nodule = blob("nodule", 0.15, cortex, seed=20, squash=(1.2, 0.9, 0.8), rough=0.3, freq=2.2)
+    place(nodule, (0.2, 0.2, 0.11))
+    core = knapped_stone("core", 0.24, p["flint"], seed=31, squash=(1.0, 0.8, 0.9), cuts=11)
+    place(core, (-0.1, 0.05, 0.18))
+    place(flint_blade(p, length=0.5, width=0.085, seed=4), (0.08, -0.22, 0.02), (0, 0, 18))
+    place(flint_blade(p, length=0.42, width=0.075, seed=5), (0.2, -0.08, 0.02), (0, 0, 32))

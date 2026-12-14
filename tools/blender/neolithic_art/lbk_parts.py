@@ -742,6 +742,9 @@ def quern(b: MeshBuilder, atlas: Atlas, x: float, y: float, angle: float = 0.0, 
     _blob(b, place((0.15, 0.05, 0.3)), 0.28, 0.16, atlas.uv("stones"), seed + 1, squash=0.6, sides=6, stacks=2)
 
 
+SUB = 4  # grid subdivision of a woven fence with relief
+
+
 def wattle_fence(
     b: MeshBuilder,
     atlas: Atlas,
@@ -749,8 +752,11 @@ def wattle_fence(
     height: float = 2.2,
     seed: int = 0,
     closed: bool = False,
+    weave: float = 0.0,
 ) -> None:
-    """A woven hazel fence on stakes along a polyline (both faces textured)."""
+    """A woven hazel fence on stakes along a polyline (both faces textured). `weave` (metres) bulges the
+    panel in and out between the stakes, course by course, as rods woven round them do (relief for tall
+    hurdles seen close)."""
     pts = list(points) + ([points[0]] if closed else [])
     for k in range(len(pts) - 1):
         (ax, ay), (bx, by) = pts[k], pts[k + 1]
@@ -761,16 +767,31 @@ def wattle_fence(
             stake(b, atlas, ax + (bx - ax) * t, ay + (by - ay) * t, height + 0.3, 0.1, seed=seed + 7 * k + j)
         tiles = max(1, round(length / 4.0))
 
-        def surf(s: float, t: float, ax=ax, ay=ay, bx=bx, by=by, length=length) -> tuple[float, float, float]:
+        def surf(s: float, t: float, ax=ax, ay=ay, bx=bx, by=by, length=length, n=n) -> tuple[float, float, float]:
             wob = 0.05 * float(smooth_noise(ax + s * 5, ay + t, seed=seed))
+            if weave:  # rods pass in front of one stake and behind the next, course after course
+                course = round(t * 2 * SUB)
+                wob += weave * math.sin(math.pi * s * n) * (1 if course % 2 else -1)
             nx, ny = -(by - ay) / max(length, 1e-6), (bx - ax) / max(length, 1e-6)
             return ax + (bx - ax) * s + nx * wob, ay + (by - ay) * s + ny * wob, 0.1 + t * (height - 0.1)
 
         def uv(i: int, j: int) -> tuple[float, float, float, float]:
             return atlas.uv("wattle", (i % 4) / 4, j / 2 * 0.9 + 0.05, (i % 4 + 1) / 4, (j + 1) / 2 * 0.9 + 0.05)
 
-        b.grid(surf, tiles * 4, 2, uv)
-        b.grid(surf, tiles * 4, 2, uv, flip=True)
+        sub = SUB if weave else 1
+
+        def uv_dense(i: int, j: int, sub=sub, uv=uv) -> tuple[float, float, float, float]:
+            u0, v0, u1, v1 = uv(i // sub, j // sub)
+            fi, fj = (i % sub) / sub, (j % sub) / sub
+            return (
+                u0 + (u1 - u0) * fi,
+                v0 + (v1 - v0) * fj,
+                u0 + (u1 - u0) * (fi + 1 / sub),
+                v0 + (v1 - v0) * (fj + 1 / sub),
+            )
+
+        b.grid(surf, tiles * 4 * sub, 2 * sub, uv_dense)
+        b.grid(surf, tiles * 4 * sub, 2 * sub, uv_dense, flip=True)
 
 
 def sheaf(

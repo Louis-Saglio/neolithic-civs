@@ -13,6 +13,10 @@ it at the game's size under mod/art/textures/ui/session/portraits/:
     structures/<civ>/<template>.png     256 x 256 (other civilisations: modelled scenes,
                                         `structure()` in tech_icons.py)
 
+and the resource icons (`resource_icon()` in tech_icons.py) under
+mod/art/textures/ui/session/icons/resources/: <name>.png 64 x 64 and
+<name>_small.png 16 x 16, transparent.
+
     tools/make_portraits.py [--blender /usr/sbin/blender] [--keep DIR] [NAME ...]
 
 NAME is a technology scene (`flint_sickles`, `yamn/plank_wheels`) or a portrait path
@@ -85,6 +89,19 @@ def compose(render, size, saturation=1.0):
     draw = ImageDraw.Draw(out)
     draw.rectangle((0, 0, size - 1, size - 1), outline=(10, 12, 14, 255))
     return out.convert("RGB")
+
+
+def write_resource_icon(render, target):
+    """A resource icon as 0 A.D.'s: the subject on a transparent ground with a thin dark outline, at 64 px,
+    and a 16 px copy `<name>_small.png`."""
+    render = render.convert("RGBA")
+    alpha = render.getchannel("A")
+    outline = Image.new("RGBA", render.size, (14, 12, 10, 0))
+    outline.putalpha(alpha.filter(ImageFilter.MaxFilter(5)).point(lambda a: min(255, int(a * 0.9))))
+    out = Image.alpha_composite(outline, render)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    out.resize((64, 64), Image.Resampling.LANCZOS).save(target)
+    out.resize((16, 16), Image.Resampling.LANCZOS).save(target.with_name(f"{target.stem}_small.png"))
 
 
 def draw_badge(image, numeral):
@@ -258,6 +275,9 @@ def main():
             sys.stderr.write(result.stderr[-4000:])
             sys.exit("blender failed")
         for path, size, *badge in done:
+            if path.startswith("icons/"):
+                write_resource_icon(Image.open(renders / path), REPO / "mod/art/textures/ui/session" / path)
+                continue
             icon = compose(Image.open(renders / path), int(size), 1.2 if path.startswith("technologies/") else 1.0)
             if badge:
                 draw_badge(icon, badge[0])

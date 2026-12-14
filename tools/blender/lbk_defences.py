@@ -243,20 +243,41 @@ def burnt_palisade(b: MeshBuilder, atlas, x0: float, x1: float, y: float = 0.0, 
         end = (x + ln * math.sin(a), y + ln * math.cos(a), 0.15)
         log(b, atlas, start, end, 0.22, region="charred", seed=seed + 100 + k, caps=False)
 
-    def streak(s: float, t: float) -> tuple[float, float, float]:
-        x = x0 + s * (x1 - x0)
-        yy = y - 1.0 + 2.0 * t
-        return x, yy, max(0.02, 0.35 * math.sin(math.pi * t) * (0.6 + 0.4 * float(smooth_noise(x, yy, seed=seed))))
+    # The charcoal lies in broken streaks with gaps between them (one straight streak read as a fallen rail).
+    pieces = max(2, round((x1 - x0) / 6.0))
+    edges = np.sort(rng.uniform(x0, x1, pieces - 1))
+    bounds = [x0, *edges, x1]
+    for k in range(pieces):
+        a, z = bounds[k] + rng.uniform(0.6, 1.4), bounds[k + 1] - rng.uniform(0.6, 1.4)
+        if z - a < 1.0:
+            continue
+        dy, width = rng.uniform(-0.5, 0.5), rng.uniform(1.2, 2.2)
 
-    b.grid(streak, max(2, round((x1 - x0) / 1.5)), 3, atlas.uv("charred", 0, 0, 1, 1), smooth=("streak", seed, x0))
+        def streak(s: float, t: float, a=a, z=z, dy=dy, width=width, k=k) -> tuple[float, float, float]:
+            x = a + s * (z - a)
+            yy = y + dy - width / 2 + width * t + 0.3 * math.sin(s * 5 + k)
+            noise = 0.6 + 0.4 * float(smooth_noise(x, yy, seed=seed))
+            return x, yy, max(0.02, 0.3 * math.sin(math.pi * t) * math.sin(math.pi * s) * noise)
+
+        b.grid(streak, max(2, round((z - a) / 1.5)), 3, atlas.uv("charred", 0, 0, 1, 1), smooth=("streak", seed, a))
 
 
 def build_piece_ruin(length: float):
     def build(atlas):
         b = MeshBuilder()
         burnt_palisade(b, atlas, -length / 2 + 0.3, length / 2 - 0.3, seed=int(length) + 70)
-        # Earth does not burn: the banks stay.
-        wall_banks(b, atlas, -length / 2, length / 2, int(length), (-length / 2 + 1.6, length / 2 - 1.6))
+        # Earth does not burn: the banks stay, but the defenders' bank, no longer held by the stakes, has
+        # slumped forward (its steep face, in shade, read as a long fallen rail).
+        bank(b, atlas, -length / 2, length / 2, (1.2, -1.2, -2.6, -5.4), 1.5, seed=int(length), ends=(False, False))
+        bank(
+            b,
+            atlas,
+            -length / 2 + 1.6,
+            length / 2 - 1.6,
+            (LIP[0], LIP[1], LIP[1] + 0.3, LIP[2]),
+            1.4,
+            seed=int(length) + 1,
+        )
         b.prop_point("smoke", (0.0, 0.0, 1.0))
         b.prop_point("embers", (length * 0.15, 0.0, 0.5))
         return b
@@ -395,11 +416,13 @@ def build_gate_leaves(closed: bool):
         b = MeshBuilder()
         g = WING_X - 0.5
         if closed:
-            wattle_fence(b, atlas, [(-g, 0.3), (0.0, 0.3)], height=5.0, seed=1030)
-            wattle_fence(b, atlas, [(0.0, 0.3), (g, 0.3)], height=5.0, seed=1031)
+            wattle_fence(b, atlas, [(-g, 0.3), (0.0, 0.3)], height=5.0, seed=1030, weave=0.09)
+            wattle_fence(b, atlas, [(0.0, 0.3), (g, 0.3)], height=5.0, seed=1031, weave=0.09)
         else:
             for side in (-1, 1):
-                wattle_fence(b, atlas, [(side * g, 0.6), (side * (g - 0.2), 6.4)], height=5.0, seed=1032 + side)
+                wattle_fence(
+                    b, atlas, [(side * g, 0.6), (side * (g - 0.2), 6.4)], height=5.0, seed=1032 + side, weave=0.09
+                )
         return b
 
     return build

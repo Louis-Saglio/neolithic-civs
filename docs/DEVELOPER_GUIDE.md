@@ -56,7 +56,7 @@ civilisation code (`lbk_`).
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death). |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
-| `tools/make_icons.py` | Draws the Flint resource icons, the civilisations' emblems and their backgrounds. |
+| `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/make_hide_skins.py` | Recolours the Linear Pottery clothing textures into the Yamnaya hide clothing. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
@@ -466,6 +466,8 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 | Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
 | Vehicles of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py` (the Yamnaya wagons, the Trypillia ox sledge), seen from behind the vehicle with its team beyond | `units/<civ>/<template>.png`, 256 px |
 | Structures of other civilisations | a modelled scene registered with `structure(name, civ)` in `tools/blender/tech_icons.py` (the Yamnaya Carved stela, Great kurgan, Exchange ground, Smith's hearth), lit like the technology icons | `structures/<civ>/<template>.png`, 256 px |
+| Village phase | the scene `neolithic/phase_village` (a hearth lit in a clearing, badge I), shared by the mod's civilisations | `technologies/neolithic/phase_village.png`, set by hand in `phase_village.json` |
+| Resources | a scene registered with `resource_icon(name)` in `tools/blender/tech_icons.py`: Stone (fieldstones and a grinding slab), Flint (`metal`: a knapped core, a nodule in its cortex, blades) | `../icons/resources/<name>.png` 64 px and `<name>_small.png` 16 px, transparent |
 
 ```sh
 tools/make_portraits.py                                  # everything (about two minutes)

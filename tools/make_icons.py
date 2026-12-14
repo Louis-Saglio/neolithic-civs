@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Make the mod's generated icons: flint, the civilisations' emblems and minimap frames.
+"""Make the mod's generated icons: the flint subtypes, the civilisations' emblems and minimap frames.
 
-0 A.D. ships its icons only as cached DDS in public.zip. This script reads the
-vanilla stone icon from there, recolours it as dark flint and writes it over
-the metal icon (the mod keeps the engine code `metal` and shows it as Flint),
-writes the GUI icon definitions of the flint subtypes, copies a plain minimap
+0 A.D. ships its icons only as cached DDS in public.zip. This script writes the
+GUI icon definitions of the flint subtypes (the mod keeps the engine code
+`metal` and shows it as Flint; the stone and flint icons themselves are
+rendered by tools/make_portraits.py), copies a plain minimap
 frame for each civilisation code and draws the emblems: Linear Pottery's
 (a round-bottomed bowl with incised curved bands, the pottery the culture is
 named after) and the Yamnaya's (a solid wheel of three doweled planks on red
@@ -20,20 +20,17 @@ import json
 import zipfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image, ImageDraw
 
 
 REPO = Path(__file__).resolve().parent.parent
 MOD = REPO / "mod"
-ICONS_IN_ZIP = "art/textures/ui/session/icons/resources/{}.png.cached.dds"
-ICONS_OUT = MOD / "art/textures/ui/session/icons/resources"
 GUI_OUT = MOD / "gui/common/resources"
 MINIMAP_BACKGROUND_IN_ZIP = "art/textures/ui/session/icons/bkg/background_circle_germ.png.cached.dds"
 MINIMAP_BACKGROUND_OUT = MOD / "art/textures/ui/session/icons/bkg/background_circle_{civ}.png"
 EMBLEM_OUT = MOD / "art/textures/ui/session/portraits/emblems/emblem_{civ}.png"
 CIVS = ("lbk", "yamn")
 
-FLINT = (95, 100, 112)
 
 GUI_ICON = """<?xml version="1.0" encoding="utf-8"?>
 
@@ -44,16 +41,6 @@ GUI_ICON = """<?xml version="1.0" encoding="utf-8"?>
 \t/>
 </setup>
 """
-
-
-def tint(image, colour, brightness):
-    """Recolour an RGBA icon: keep its luminance and alpha, apply a colour."""
-    image = image.convert("RGBA")
-    grey = image.convert("L")
-    coloured = Image.merge("RGB", [grey.point(lambda v, c=c: v * c // 255) for c in colour])
-    coloured = ImageEnhance.Brightness(coloured).enhance(brightness * 1.6)
-    coloured.putalpha(image.getchannel("A"))
-    return coloured
 
 
 def draw_emblem():
@@ -110,12 +97,9 @@ def main():
     parser.add_argument("--zip", default="/usr/share/0ad/data/mods/public/public.zip", type=Path)
     args = parser.parse_args()
 
-    for directory in (ICONS_OUT, GUI_OUT, MINIMAP_BACKGROUND_OUT.parent, EMBLEM_OUT.parent):
+    for directory in (GUI_OUT, MINIMAP_BACKGROUND_OUT.parent, EMBLEM_OUT.parent):
         directory.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.zip) as archive:
-        for suffix in ("", "_small"):
-            data = archive.read(ICONS_IN_ZIP.format("stone" + suffix))
-            tint(Image.open(io.BytesIO(data)), FLINT, 0.9).save(ICONS_OUT / f"metal{suffix}.png")
         for civ in CIVS:
             background = Image.open(io.BytesIO(archive.read(MINIMAP_BACKGROUND_IN_ZIP)))
             background.save(str(MINIMAP_BACKGROUND_OUT).format(civ=civ))
@@ -125,7 +109,7 @@ def main():
         (GUI_OUT / f"{name}.xml").write_text(GUI_ICON.format(name=name, icon="metal"))
     draw_emblem()
     draw_emblem_yamn()
-    print(f"icons written to {ICONS_OUT}, {GUI_OUT}, {EMBLEM_OUT.parent} and {MINIMAP_BACKGROUND_OUT.parent}")
+    print(f"icons written to {GUI_OUT}, {EMBLEM_OUT.parent} and {MINIMAP_BACKGROUND_OUT.parent}")
 
 
 if __name__ == "__main__":

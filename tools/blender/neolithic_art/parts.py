@@ -131,25 +131,26 @@ def gabled_roof(b: MeshBuilder, atlas: Atlas, roof: GabledRoof) -> None:
     def ridge(s: float, t: float) -> tuple[float, float, float]:
         y = -half - 0.12 + s * (2 * half + 0.24)
         theta = math.pi * t
-        sag = 0.05 * smooth_noise(y * 0.5, 0.0, seed=roof.seed + 2)[()]
+        sag = 0.09 * smooth_noise(y * 0.5, 0.0, seed=roof.seed + 2)[()]
+        # The roll swells and thins along the ridge (bundles laid by hand), so that 30-50 m of it are not
+        # one repeated tile.
+        swell = 1.0 + 0.14 * smooth_noise(y * 0.35, 1.0, seed=roof.seed + 3)[()]
         # The arch springs from the slopes' surface at x = ±w and rises 1.1 w above it.
-        return -w * math.cos(theta), y, roof.ridge_z - w * roof.slope - 0.1 + 1.3 * w * math.sin(theta) + sag
+        rise = 1.3 * w * math.sin(theta) * swell
+        return -w * math.cos(theta), y, roof.ridge_z - w * roof.slope - 0.1 + rise + sag
 
     ridge_tiles = max(1, roof.cells_y // 7)
-    b.grid(
-        ridge,
-        roof.cells_y,
-        arc_cells,
-        lambda i, j: atlas.uv(
-            "ridge",
-            (i % (roof.cells_y // ridge_tiles)) / (roof.cells_y // ridge_tiles),
-            1 - j / arc_cells,
-            (i % (roof.cells_y // ridge_tiles) + 1) / (roof.cells_y // ridge_tiles),
-            1 - (j + 1) / arc_cells,
-        ),
-        flip=True,
-        smooth="ridge",
-    )
+    per_tile = roof.cells_y // ridge_tiles
+
+    def ridge_uv(i: int, j: int) -> tuple[float, float, float, float]:
+        # Every other repeat of the tile is mirrored along the ridge: the bindings do not fall in step.
+        k = i % per_tile
+        if (i // per_tile) % 2:
+            k = per_tile - 1 - k
+            return atlas.uv("ridge", (k + 1) / per_tile, 1 - j / arc_cells, k / per_tile, 1 - (j + 1) / arc_cells)
+        return atlas.uv("ridge", k / per_tile, 1 - j / arc_cells, (k + 1) / per_tile, 1 - (j + 1) / arc_cells)
+
+    b.grid(ridge, roof.cells_y, arc_cells, ridge_uv, flip=True, smooth="ridge")
     for end in (-1, 1):
         y = end * (half + 0.12)
         pts = [ridge(0.5, k / arc_cells) for k in range(arc_cells + 1)]

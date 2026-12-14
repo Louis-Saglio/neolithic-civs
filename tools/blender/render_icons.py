@@ -43,6 +43,9 @@ def main():
         if name.startswith("structures/"):
             jobs.append((f"{name}.png", name, build, view, 256))
             continue
+        if name.startswith("icons/"):
+            jobs.append((f"{name}.png", name, build, view, 64))
+            continue
         path = f"technologies/{name}.png" if "/" in name else f"technologies/lbk/{name}.png"
         jobs.append((path, name, build, view, 128))
     for path, actor, view, kind, pose in portrait_scenes.portraits(assets):

@@ -60,6 +60,20 @@ from neolithic_art.lbk_parts import (
 from neolithic_art.structures import Actor, Ground, Structure, main
 
 
+def waste_flecks(b, atlas, cx, cy, rx, ry, h, count, seed):
+    """Flakes and broken cores of black flint lying on the surface of a heap of knapping waste."""
+    import numpy as np
+    from neolithic_art.camps import _blob
+
+    rng = np.random.RandomState(seed)
+    for k in range(count):
+        a, d = rng.uniform(0, 2 * math.pi), math.sqrt(rng.uniform(0, 0.9))
+        x, y = cx + rx * d * math.cos(a), cy + ry * d * math.sin(a)
+        z = h * math.sqrt(max(0.0, 1 - d * d))
+        s = rng.uniform(0.05, 0.11)
+        _blob(b, (x, y, z), s, s * 0.4, atlas.uv("dark"), seed + k, squash=rng.uniform(1.2, 2.0), sides=5, stacks=2)
+
+
 def shelter_posts(x: float, y: float, width: float, length: float, angle: float = 0.0) -> list[tuple[float, float]]:
     """The posts of a `shelter`, for its foundation and ruin."""
     c, s = math.cos(angle), math.sin(angle)
@@ -248,8 +262,9 @@ def build_toolmaker(atlas):
     del top
     # The hafts seasoning on a tall rack, and the white heap of knapping waste: the yard's signature.
     haft_rack(b, atlas, Place(-6.6, -3.0, math.pi / 2), width=4.4, height=6.4, seed=302)
-    dome(b, atlas, "bone", -6.2, 6.0, 2.4, 2.0, 1.4, seed=326, lump=0.12, uv=atlas.uv("bone", 0.1, 0.1, 0.4, 0.4))
-    stones(b, atlas, -6.2, 6.0, 2.0, 26, 0.28, "flint", seed=327, height=1.6)
+    # A low, spread heap (a tall white dome read as a boulder), flecked all over with dark flint.
+    dome(b, atlas, "bone", -6.2, 6.0, 3.0, 2.5, 0.4, seed=326, lump=0.14, uv=atlas.uv("bone", 0.1, 0.1, 0.4, 0.4))
+    waste_flecks(b, atlas, -6.2, 6.0, 3.0, 2.5, 0.4, count=140, seed=327)
     # The knapping floor: seats, cores and nodules.
     for k, (sx, sy) in enumerate([(-4.0, 1.2), (-1.4, 2.6), (-4.6, 4.0)]):
         block(b, atlas, sx, sy, radius=0.45, height=0.8, seed=320 + k)

@@ -20,5 +20,5 @@
 		"yamn": "Valley camp"
 	},
 	"autoResearch": true,
-	"icon": "village_phase.png"
+	"icon": "neolithic/phase_village.png"
 }
