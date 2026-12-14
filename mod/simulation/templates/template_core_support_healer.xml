@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Healer shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
+  100 food and 20 stone instead of 30 flint; heal rate 10 % below the parent's. One rank.
+-->
+<Entity parent="template_unit_support_healer">
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <stone>20</stone>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Heal>
+    <Health>4.5</Health>
+  </Heal>
+  <Promotion disable=""/>
+</Entity>

@@ -28,7 +28,7 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
     data/resources/metal.json  Flint: the `metal` resource renamed, with its subtypes
     data/technologies/       lbk_*.json, phase_*_lbk.json, civbonuses/
     data/auras/              structures/, units/, teambonuses/ (lbk_*)
-    templates/template_core_*.xml  parents shared by the civilisations (livestock)
+    templates/template_core_*.xml  parents shared by the civilisations (livestock, bowman, axe-hammer warrior, healer, herd dog)
     templates/structures/lbk/, units/lbk/, special/players/lbk.xml, special/rallypoints/lbk.xml
     components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals)
     ai/petra/                Petra's files that change, and neolithic.js
