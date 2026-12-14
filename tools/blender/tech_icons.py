@@ -577,7 +577,7 @@ def _blanks_source(p):
         place(flake, (-0.25 + k * 0.09, -0.08 + (k % 3) * 0.05, 0.005), (0, 0, k * 40))
 
 
-def fluted_core(p, mat):
+def fluted_core(mat):
     """A prismatic blade core: a cone fluted by the scars of the blades taken from it."""
     n = 14
     profile_r = [(0.0, 0.0), (0.03, 0.004), (0.055, 0.06), (0.06, 0.15), (0.058, 0.2), (0.0, 0.205)]
@@ -596,7 +596,7 @@ def fluted_core(p, mat):
 @scene("specialist_knappers", frame={"azimuth": -15, "elevation": 40})
 def _specialist_knappers(p):
     # A prismatic flint core, fluted by the blades taken from it, a fan of long regular blades, an antler punch.
-    place(fluted_core(p, p["flint"]), (-0.14, 0.06, 0.0))
+    place(fluted_core(p["flint"]), (-0.14, 0.06, 0.0))
     for k in range(6):
         a = -35 + k * 14
         b = flint_blade(p, 0.22, 0.03, seed=k)
@@ -678,7 +678,7 @@ def _obsidian_east(p):
     # Glassy black Carpathian obsidian: a fluted blade core and a fan of its blades, on a hide.
     hide = hide_sheet(p, 0.62, 0.46, seed=2, mat=p["hide"], sag=0.004)
     place(hide, (0.0, 0.0, -0.005))
-    core = fluted_core(p, p["obsidian"])
+    core = fluted_core(p["obsidian"])
     place(core, (-0.13, 0.06, 0.0), (0, 0, 0), 1.1)
     for k in range(5):
         a = -40 + k * 16
