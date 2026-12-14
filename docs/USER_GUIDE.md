@@ -92,9 +92,9 @@ and lone archers, hunt game and kill enemy dogs; spearmen and staff herders
 beat them.
 
 **Defend.** No towers and no Phase 1 wall. Ditch and palisade walls
-(Phase 2), with Screened gates that shoot one arrow plus one per Bowman
-inside; Bowmen (not Adze-men or Women) can also stand on the bank of the long
-and medium pieces and of the gates, and shoot from there. The Great longhouse
+(Phase 2), with Screened gates that shoot one arrow and hold no garrison;
+Bowmen (not Adze-men or Women) stand on the bank of the gates (6) and of the
+long and medium pieces, in sight, and shoot from there. The Great longhouse
 and the centres shoot as usual. *Bowmen at the door* (Phase 3) lets full
 Longhouses take Bowmen in and shoot up to 3 arrows.
 

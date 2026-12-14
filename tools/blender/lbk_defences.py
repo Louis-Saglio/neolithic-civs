@@ -22,13 +22,16 @@ import sys
 
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # tools/, for pyrogenesis_files
 
 import numpy as np
+import pyrogenesis_files as pf
+from neolithic_art import engine_mesh, lbk_atlas
 from neolithic_art import lbk_ground as ground
 from neolithic_art.camps import Place
 from neolithic_art.geometry import MeshBuilder, smooth_noise
 from neolithic_art.lbk_parts import hanging_hide, log, stake, woodstack
-from neolithic_art.structures import Actor, Ground, Structure, main
+from neolithic_art.structures import Actor, Ground, Structure, main, parse_args
 
 
 HEIGHT = 6.4  # palisade stakes above ground (a man is 3.8)
@@ -407,25 +410,126 @@ def build_gate(atlas):
     return b
 
 
-def build_gate_leaves(closed: bool):
-    """The two wattle hurdles of the passage: across it, in line with the palisade (closed), or swung out
-    against the wings (open)."""
+# The hurdles of the passage: two leaves of wattle on stakes, each hung from the post at the foot of a wing
+# and swinging out against it (crab-claw), skinned to one bone each and animated (no static swap: the
+# leaves swing). The engine plays the gate's `gate_opening` and `gate_closing` (Gate.js, SelectAnimation,
+# once, then held at the last frame) on the gate's props too, so the leaves are a prop of the gate at
+# `leaves` with those animations, closed at rest.
+LEAF_HEIGHT = 5.0
+HINGE_X, HINGE_Y = WING_X - 0.5, 0.3  # the hinges (authoring frame), the leaves meet at x = 0 when closed
+OPEN_ANGLE = 86.0  # degrees: swung out to lie along the wings
+SWING_FRAMES, FRAME_MS = 46, 1000.0 / 30.0  # a swing of 1.5 s
+LEAVES_MESH = "screened_gate_leaves"
+LEAVES_ANIMATIONS = {"closed": "Idle", "opening": "gate_opening", "closing": "gate_closing"}
+
+
+def gate_leaf(atlas, side: int) -> MeshBuilder:
+    """One hurdle, closed: from the middle of the passage to its hinge at `side` * HINGE_X."""
     from neolithic_art.lbk_parts import wattle_fence
 
-    def build(atlas):
-        b = MeshBuilder()
-        g = WING_X - 0.5
-        if closed:
-            wattle_fence(b, atlas, [(-g, 0.3), (0.0, 0.3)], height=5.0, seed=1030, weave=0.09)
-            wattle_fence(b, atlas, [(0.0, 0.3), (g, 0.3)], height=5.0, seed=1031, weave=0.09)
-        else:
-            for side in (-1, 1):
-                wattle_fence(
-                    b, atlas, [(side * g, 0.6), (side * (g - 0.2), 6.4)], height=5.0, seed=1032 + side, weave=0.09
-                )
-        return b
+    b = MeshBuilder()
+    wattle_fence(
+        b, atlas, [(side * 0.04, HINGE_Y), (side * HINGE_X, HINGE_Y)], height=LEAF_HEIGHT, seed=1030 + side, weave=0.09
+    )
+    return b
 
-    return build
+
+def leaf_turn(side: int, angle: float) -> np.ndarray:
+    """The turn of a leaf about its hinge (authoring frame), `angle` degrees open: its free end moves from the
+    middle of the passage (toward -side * X) to the ditch side (+Y)."""
+    a = math.radians(-side * angle)
+    return np.array([[math.cos(a), -math.sin(a), 0.0], [math.sin(a), math.cos(a), 0.0], [0.0, 0.0, 1.0]])
+
+
+def write_gate_leaves(out) -> None:
+    """The skinned hurdles (meshes/skeletal/neolithic/screened_gate_leaves.pmd), their animations
+    (animation/neolithic/gate/*.psa) and actor, written to the engine's formats (tools/pyrogenesis_files.py);
+    the authoring frame is the gate's, turned by half a turn as structures.main turns every mesh."""
+    atlas = lbk_atlas.new_atlas()  # UVs only: the atlas is painted by structures.main
+    turn = np.array([[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]])  # half a turn about the vertical
+    sides = (-1, 1)
+    arrays = []
+    for side in sides:
+        b = gate_leaf(atlas, side)
+        b.rotate_z(math.pi)
+        arrays.append(engine_mesh.bake(b))
+    hinges = [engine_mesh.to_engine(turn @ np.array([side * HINGE_X, HINGE_Y, 0.0])) for side in sides]
+    positions = np.concatenate([a[0] for a in arrays])
+    faces, offset, bones = [], 0, []
+    for bone, (p, _, _, t) in enumerate(arrays):
+        faces.append(t + offset)
+        offset += len(p)
+        bones += [bone] * len(p)
+    bones_of_vertex = np.full((offset, 4), 255, dtype=np.uint8)
+    bones_of_vertex[:, 0] = bones
+    weights = np.zeros((offset, 4))
+    weights[:, 0] = 1.0
+    identity = np.array([0.0, 0.0, 0.0, 1.0])
+    model = pf.Model(
+        4,
+        positions,
+        np.concatenate([a[1] for a in arrays]),
+        np.concatenate([a[2] for a in arrays])[:, None, :],
+        bones_of_vertex,
+        weights,
+        np.concatenate(faces),
+        np.array(hinges),
+        np.array([identity, identity]),
+        [pf.PropPoint("root", 255, np.zeros(3), identity)],
+    )
+    mesh_path = out / "meshes/skeletal/neolithic" / f"{LEAVES_MESH}.pmd"
+    mesh_path.parent.mkdir(parents=True, exist_ok=True)
+    mesh_path.write_bytes(pf.write_pmd(model))
+    print(f"[art] {LEAVES_MESH}: {len(positions)} vertices, 2 bones")
+
+    def ease(t: float) -> float:
+        return t * t * (3 - 2 * t)
+
+    angles = {
+        "closed": [0.0, 0.0],
+        "opening": [OPEN_ANGLE * ease(f / (SWING_FRAMES - 1)) for f in range(SWING_FRAMES)],
+        "closing": [OPEN_ANGLE * ease(1 - f / (SWING_FRAMES - 1)) for f in range(SWING_FRAMES)],
+    }
+    for name, frames in angles.items():
+        translations = np.array([hinges for _ in frames])
+        rotations = np.array(
+            [[pf.quaternion(engine_mesh.rotation_to_engine(leaf_turn(side, a))) for side in sides] for a in frames]
+        )
+        path = out / "animation/neolithic/gate" / f"screened_gate_{name}.psa"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pf.write_psa(pf.Animation(f"screened_gate_{name}", FRAME_MS, translations, rotations)))
+        print(f"[art] animation {path.name}: {len(frames)} frames")
+    animations = "".join(
+        f'        <animation file="neolithic/gate/screened_gate_{name}.dae" name="{state}" speed="100"/>\n'
+        for name, state in LEAVES_ANIMATIONS.items()
+    )
+    actor = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        "<!--\n"
+        "  Hurdles of the Screened gate: two wattle leaves that swing out against the wings as the gate opens\n"
+        "  (gate_opening) and back across the passage as it closes (gate_closing); closed at rest.\n"
+        "  Generated by tools/blender/lbk_defences.py: edit the script, not this file.\n"
+        "-->\n"
+        '<actor version="1">\n'
+        "  <castshadow/>\n"
+        "  <group>\n"
+        '    <variant frequency="1" name="base">\n'
+        f"      <mesh>skeletal/neolithic/{LEAVES_MESH}.dae</mesh>\n"
+        f"      <animations>\n{animations}      </animations>\n"
+        "      <textures>\n"
+        f'        <texture file="structural/neolithic/{lbk_atlas.NAME}.png" name="baseTex"/>\n'
+        f'        <texture file="structural/neolithic/{lbk_atlas.NAME}_norm.png" name="normTex"/>\n'
+        '        <texture file="null_black.dds" name="specTex"/>\n'
+        "      </textures>\n"
+        "    </variant>\n"
+        "  </group>\n"
+        "  <material>player_trans_norm_spec.xml</material>\n"
+        "</actor>\n"
+    )
+    path = out / "actors" / LEAVES
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(actor)
+    print(f"[art] actor {LEAVES}")
 
 
 def build_gate_foundation(atlas):
@@ -522,8 +626,7 @@ for name, length in PIECES.items():
         f"{name}_rubble": build_piece_ruin(length),
     }
 
-LEAVES_CLOSED = "structures/neolithic/screened_gate_closed.xml"
-LEAVES_OPEN = "structures/neolithic/screened_gate_open.xml"
+LEAVES = "structures/neolithic/screened_gate_leaves.xml"
 ACTORS += [
     Actor(
         "ditch_post",
@@ -546,16 +649,13 @@ ACTORS += [
         "screened_gate",
         ground=GROUNDS["screened_gate"],
         destruction="medium",
+        garrison=False,  # no garrison: Bowmen stand on its bank (turret points), seen
         comment=(
             "Screened gate: the palisade turned outwards on both sides of the passage (crab-claw), wattle hurdles"
-            " that close it."
+            " that swing open."
         ),
-        groups=[[("gate_closing", 1, [(LEAVES_CLOSED, "leaves")]), ("gate_opening", 0, [(LEAVES_OPEN, "leaves")])]],
+        props=[(LEAVES, "leaves")],
     ),
-    Actor(
-        "screened_gate_closed", "screened_gate_closed", kind="plain", comment="Hurdles of the Screened gate, closed."
-    ),
-    Actor("screened_gate_open", "screened_gate_open", kind="plain", comment="Hurdles of the Screened gate, open."),
     Actor(
         "fndn_screened_gate",
         "fndn_screened_gate",
@@ -576,8 +676,6 @@ MESHES |= {
     "fndn_ditch_post": build_corner_foundation,
     "ditch_post_rubble": build_corner_ruin,
     "screened_gate": build_gate,
-    "screened_gate_closed": build_gate_leaves(True),
-    "screened_gate_open": build_gate_leaves(False),
     "fndn_screened_gate": build_gate_foundation,
     "screened_gate_rubble": build_gate_ruin,
 }
@@ -586,3 +684,4 @@ STRUCTURE = Structure("defences", MESHES, ACTORS, list(GROUNDS.values()), ambien
 
 if __name__ == "__main__":
     main(STRUCTURE)
+    write_gate_leaves(parse_args().out)

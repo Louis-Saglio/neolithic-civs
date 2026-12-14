@@ -76,6 +76,11 @@
 
 ### Changed
 
+- The Screened gate holds no garrison: up to 6 Bowmen stand on its bank, in
+  sight, and shoot with their own bows (the gate keeps 1 arrow); *Baffled
+  gates* gives +2 arrows instead of ×1.5 garrison arrows. Petra mans the bank
+  of threatened gates. The wattle hurdles swing open and shut (a skinned
+  model with its animations) instead of appearing and vanishing.
 - 0 A.D.'s metal mines are flint mines: outcrops of bedded chalk or
   limestone (white, buff, ochre or grey with the biome) with bands of black
   flint nodules, a worked face, nodules heaped at its foot, spoil and

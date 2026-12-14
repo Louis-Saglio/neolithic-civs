@@ -24,6 +24,7 @@ export const ROLE_PACK_DOG = "neolithicPackDog";
 export const ROLE_SHELTER = "neolithicShelter";
 export const ROLE_SHELTERED = "neolithicSheltered";
 export const ROLE_RIDER = "neolithicRider";
+export const ROLE_GATE = "neolithicGate";
 
 const SPECIALISTS = ["miners", "packDogs", "shelterWagons", "riders"];
 
@@ -372,4 +373,102 @@ export function manageRiders(gameState, queues, civ, state)
 		rider.move(home[0] + dx * reach, home[1] + dz * reach);
 		state.scouted = (state.scouted || 0) + 1;
 	});
+}
+
+// A gate is threatened while enemy units are this close, and released this long after the last one.
+const GATE_ALERT = 60;
+const GATE_QUIET = 20;
+// Bowmen are called from this far to the bank of a threatened gate.
+const GATE_CALL = 100;
+
+/**
+ * Bowmen on the bank of threatened gates. A gate with turret points (the
+ * Screened gate) holds no garrison: ranged infantry stand on its bank and
+ * shoot with their own bows. While enemy units are near a gate, the nearest
+ * working Archers take its free points; some time after the last enemy has
+ * gone, or when the gate is lost, they leave the bank and go back to work.
+ */
+export function manGates(gameState, state)
+{
+	const now = gameState.ai.elapsedTime;
+	state.gateQuiet = state.gateQuiet || {};
+	const gates = gameState.getOwnStructures().filter(filters.byClass("Gate")).filter(filters.isBuilt())
+		.toEntityArray().filter(gate => gate.position() && gate.isTurretHolder());
+	const crews = new Map();
+	for (const archer of byRole(gameState, ROLE_GATE).values())
+	{
+		const gate = gameState.getEntityById(archer.getMetadata(PlayerID, "gate"));
+		if (!gate || !gate.position() || gate.owner() != PlayerID)
+		{
+			releaseFromGate(archer);
+			continue;
+		}
+		if (!crews.has(gate.id()))
+			crews.set(gate.id(), []);
+		crews.get(gate.id()).push(archer);
+	}
+	if (!gates.length)
+		return;
+	const enemies = gameState.getEnemyUnits().filter(ent => ent.position() && !ent.hasClass("Animal")).toEntityArray();
+	for (const gate of gates)
+	{
+		const pos = gate.position();
+		const threatened = enemies.some(ent => SquareVectorDistance(ent.position(), pos) < GATE_ALERT * GATE_ALERT);
+		if (threatened)
+			state.gateQuiet[gate.id()] = now;
+		const crew = crews.get(gate.id()) || [];
+		if (!threatened && now - (state.gateQuiet[gate.id()] || 0) > GATE_QUIET)
+		{
+			if (crew.length)
+				Engine.PostCommand(PlayerID, { "type": "leave-turret", "entities": crew.map(ent => ent.id()) });
+			crew.forEach(releaseFromGate);
+			delete state.gateQuiet[gate.id()];
+			continue;
+		}
+		if (!threatened)
+			continue;
+		// Crew that went astray (the order failed or was overridden): order again, a few times.
+		for (const archer of crew)
+		{
+			if (!archer.isIdle() || SquareVectorDistance(archer.position(), pos) < 20 * 20)
+				continue;
+			const tries = (archer.getMetadata(PlayerID, "gateTries") || 0) + 1;
+			if (tries > 3)
+			{
+				releaseFromGate(archer);
+				continue;
+			}
+			archer.setMetadata(PlayerID, "gateTries", tries);
+			archer["occupy-turret"](gate);
+		}
+		const points = Object.keys(gate.get("TurretHolder/TurretPoints") || {}).length;
+		if (crew.length >= points)
+			continue;
+		const archers = gameState.getOwnUnits().filter(ent => ent.position() && ent.hasClasses(["Ranged+Infantry"]) &&
+			ent.canOccupyTurret() && ent.getMetadata(PlayerID, "role") == Worker.ROLE_WORKER &&
+			(ent.getMetadata(PlayerID, "plan") === undefined || ent.getMetadata(PlayerID, "plan") == -1) &&
+			SquareVectorDistance(ent.position(), pos) < GATE_CALL * GATE_CALL).toEntityArray()
+			.sort((a, b) => SquareVectorDistance(a.position(), pos) - SquareVectorDistance(b.position(), pos));
+		for (const archer of archers.slice(0, points - crew.length))
+		{
+			// Taken from a defence army if it was in one: the bank is its post now.
+			const army = archer.getMetadata(PlayerID, "PartOfArmy");
+			if (army !== undefined)
+				gameState.ai.HQ.defenseManager.getArmy(army)?.removeOwn(gameState, archer.id());
+			archer.setMetadata(PlayerID, "role", ROLE_GATE);
+			archer.setMetadata(PlayerID, "gate", gate.id());
+			// Out of reach of Petra's defence armies and attacks while on the bank.
+			archer.setMetadata(PlayerID, "plan", -2);
+			archer["occupy-turret"](gate);
+		}
+	}
+}
+
+function releaseFromGate(archer)
+{
+	archer.setMetadata(PlayerID, "role", Worker.ROLE_WORKER);
+	// Out of any plan, as Petra's garrison manager leaves the units it puts out.
+	archer.setMetadata(PlayerID, "plan", -1);
+	archer.setMetadata(PlayerID, "gate", undefined);
+	archer.setMetadata(PlayerID, "gateTries", undefined);
 }

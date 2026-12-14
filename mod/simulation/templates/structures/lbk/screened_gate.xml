@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Screened gate (section 4). The wings are the palisade turned outwards along the passage (crab-claw);
-  the turret points stand on the defenders' bank behind the stakes (tools/blender/lbk_defences.py).
+  the turret points stand on the defenders' bank behind the stakes (tools/blender/lbk_defences.py),
+  where ranged infantry stand in sight and shoot with their own bows: the gate holds no garrison.
 -->
 <Entity parent="template_structure_defensive_wall_gate">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Screened gate</GenericName>
     <SpecificName>Screened gate</SpecificName>
-    <Tooltip>Gate of the Ditch and palisade. Garrison 5 infantry inside: 1 arrow, +1 per garrisoned Bowman. Bowmen can also stand on its bank.</Tooltip>
+    <Tooltip>Gate of the Ditch and palisade. Shoots 1 arrow. Up to 6 Bowmen stand on its bank and shoot with their bows (only ranged infantry can).</Tooltip>
     <History>A baffled or screened entrance through the ditch.</History>
     <Icon>structures/lbk/screened_gate.png</Icon>
   </Identity>
@@ -36,7 +37,7 @@
   </Attack>
   <BuildingAI>
     <DefaultArrowCount>1</DefaultArrowCount>
-    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowMultiplier>0</GarrisonArrowMultiplier>
     <GarrisonArrowClasses>Archer</GarrisonArrowClasses>
   </BuildingAI>
   <Cost>
@@ -46,14 +47,6 @@
       <stone>0</stone>
     </Resources>
   </Cost>
-  <GarrisonHolder>
-    <Max>5</Max>
-    <EjectHealth>0.1</EjectHealth>
-    <EjectClassesOnDestroy datatype="tokens">Unit</EjectClassesOnDestroy>
-    <List datatype="tokens">Infantry</List>
-    <BuffHeal>0</BuffHeal>
-    <LoadingRange>2</LoadingRange>
-  </GarrisonHolder>
   <Loot>
     <wood>8</wood>
     <stone>0</stone>
@@ -94,15 +87,25 @@
         <Z>-1.5</Z>
       </Two>
       <Three>
-        <X>13.5</X>
+        <X>12.6</X>
         <Y>2.5</Y>
         <Z>-1.5</Z>
       </Three>
       <Four>
-        <X>-13.5</X>
+        <X>-12.6</X>
         <Y>2.5</Y>
         <Z>-1.5</Z>
       </Four>
+      <Five>
+        <X>16.2</X>
+        <Y>2.5</Y>
+        <Z>-1.5</Z>
+      </Five>
+      <Six>
+        <X>-16.2</X>
+        <Y>2.5</Y>
+        <Z>-1.5</Z>
+      </Six>
     </TurretPoints>
   </TurretHolder>
   <VisualActor>

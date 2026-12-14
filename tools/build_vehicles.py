@@ -54,7 +54,7 @@ sys.path.insert(0, str(REPO / "tools/blender"))
 sys.path.insert(0, str(REPO / "tools"))
 
 import pyrogenesis_files as pf  # noqa: E402
-from neolithic_art import materials  # noqa: E402
+from neolithic_art import engine_mesh, materials  # noqa: E402
 from neolithic_art.geometry import MeshBuilder  # noqa: E402
 from neolithic_art.texture import Atlas, Painted, fbm, hex_rgb, mix, smoothstep  # noqa: E402
 
@@ -550,42 +550,8 @@ def bind_positions() -> dict[int, np.ndarray]:
 
 
 def bake(b: MeshBuilder) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Faces of a builder as welded engine-frame arrays (positions, normals, uvs, triangles).
-
-    Normals as MeshBuilder.to_blender makes them (area-weighted per smoothing key). The swap of y
-    and z is a mirror, which turns the builder's counter-clockwise faces into the clockwise ones
-    of the engine's files (as in every converted PMD)."""
-    faces = b._faces  # the builder's own data, read-only here
-
-    def pkey(p):
-        return (round(p[0] * 1e4), round(p[1] * 1e4), round(p[2] * 1e4))
-
-    accum: dict = {}
-    for f in faces:
-        if f.smooth is not None:
-            for p in f.points:
-                key = (pkey(p), f.smooth)
-                accum[key] = accum.get(key, np.zeros(3)) + f.normal * f.area
-    welded: dict = {}
-    pos, nrm, uvs, tris = [], [], [], []
-    for f in faces:
-        ids = []
-        for p, uv in zip(f.points, f.uvs, strict=True):
-            n = f.normal if f.smooth is None else accum[(pkey(p), f.smooth)]
-            n = n / (np.linalg.norm(n) or 1.0)
-            key = (*np.round(p, 5), *np.round(n, 3), *np.round(uv, 5))
-            if key not in welded:
-                welded[key] = len(pos)
-                pos.append(p)
-                nrm.append(n)
-                uvs.append(uv)
-            ids.append(welded[key])
-        for i in range(1, len(ids) - 1):
-            tris.append((ids[0], ids[i], ids[i + 1]))
-    pos, nrm = np.array(pos), np.array(nrm)
-    pos = np.stack([pos[:, 0], pos[:, 2], pos[:, 1] + SHIFT], axis=1)
-    nrm = np.stack([nrm[:, 0], nrm[:, 2], nrm[:, 1]], axis=1)
-    return pos, nrm, np.array(uvs), np.array(tris, dtype=np.int64)
+    """Faces of a builder as engine-frame arrays, the team centred (neolithic_art/engine_mesh.py)."""
+    return engine_mesh.bake(b, (0.0, 0.0, SHIFT))
 
 
 def model(parts: list[tuple[int, MeshBuilder]], bones: pf.Model | None, props: dict[str, tuple]) -> pf.Model:

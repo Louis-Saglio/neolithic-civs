@@ -422,7 +422,7 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
 | Ritual enclosure | circle of 20 m | two rings of connected long pits (dark, elongated, their ends overlapping) with the low heap of each pit's spoil beside it, cut by a causeway; feasting fires, smashed pottery, bones, querns |
 | Ditch and palisade | 39, 26, 14 × 12 m | weathered split oak stakes 6.4 m high, touching, bound by withies; behind them a bank of the ditch's spoil 2.5 m high, where the turret points stand (template Z −1.4 and −2.5: negative Z is the bank's side); the V-ditch on the outer side (decal) and a low spoil heap on its lip; the ditch stops 1.6 m short of each end, so that joints are causeways |
 | Corner post | 12 × 12 m | a closed ring of stakes as tall as the wall round an earth platform, a post of 10.5 m with a hide in the owner's colour |
-| Screened gate | 39 × 12 m | the palisade turned outwards on both sides of a 12 m passage into wings 7 m long (crab-claw, with their own obstructions `WingLeft`/`WingRight`), the gate posts at their tips; two wattle hurdles, a prop at the `leaves` point that the gate's `gate_opening`/`gate_closing` animations swap (a variant's prop replaces the others at its point, so not at `root`, which holds the decal) |
+| Screened gate | 39 × 12 m | the palisade turned outwards on both sides of a 12 m passage into wings 7 m long (crab-claw, with their own obstructions `WingLeft`/`WingRight`), the gate posts at their tips; two wattle hurdles, a skinned prop at the `leaves` point (section Art, Gate leaves) |
 | Emmer field | 28 × 28 m | rows of emmer to a person's chest, tufts of peas and lentils, a strip of blue-flowered flax: alpha-tested cards swaying in the wind, with their own texture and actor (`field_crop`, `neolithic_art/lbk_crop.py`), every card vertex with the normal straight up (both faces take the same light at any rotation) and the lower half of the emmer strip solid (no see-through at a distance); a low fence |
 | River landing | 22 × 22 m | a log jetty of 6 × 14 m on posts towards the water (the front: the engine checks that a dock's front is in water), a dugout moored to it, a pole with a painted hide, a dugout being hollowed by fire on the bank, a fish rack, a net drying, paddles |
 
@@ -519,6 +519,20 @@ a bed of 1 × 2.4 m. The Shelter wagon is the Ox wagon with hides on stakes;
 it shoots through `BuildingAI`, and the attack its `UnitAI` plays is the
 wagon at rest (`attack_ranged` on the idle animation). The Work sledge is the
 Ox sledge with another load.
+
+### Gate leaves
+
+The hurdles of the Screened gate are a skinned model that
+`tools/blender/lbk_defences.py` writes after its static meshes
+(`meshes/skeletal/neolithic/screened_gate_leaves.pmd`): two leaves of wattle,
+each bound to one bone at its hinge by a wing, and three `.psa` animations
+(`animation/neolithic/gate/`): `Idle` (closed), `gate_opening` and
+`gate_closing`, an eased swing of 86° in 1.5 s, out against the wings. The
+gate's `Gate` component plays `gate_opening` and `gate_closing` once
+(`SelectAnimation`) and the engine plays the animation of that name on every
+prop, so the leaves are a prop of the gate at its `leaves` point and hold the
+last frame. `neolithic_art/engine_mesh.py` turns `MeshBuilder` faces into the
+engine's arrays, for these leaves and for `tools/build_vehicles.py`.
 
 ### Previewing
 
@@ -764,8 +778,12 @@ their own:
   `keyTechs` lists the technologies Petra's research choice leaves out
   (meat, herd and house technologies, among others).
 
-Petra's own defence garrisons Bowmen in attacked Screened gates, since gates
-shoot arrows per garrisoned Archer.
+The Screened gate holds no garrison, so Petra's own defence (which garrisons
+ranged units in attacked buildings) leaves it alone. `manGates`
+(`neolithicUnits.js`) puts the nearest working ranged infantry (within 100 m)
+on the free turret points of a gate while enemy units are within 60 m of it
+(role `neolithicGate`, plan -2: out of Petra's armies), and sends them back to
+work 20 s after the last enemy has gone or when the gate is lost.
 
 To update Petra to a new 0 A.D. release: copy the new release's versions of
 the six files and reapply each `NEOLITHIC` block.

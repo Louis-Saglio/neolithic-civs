@@ -6,7 +6,7 @@ import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
-import { ROLE_PACK_DOG, isSpecialist, manageMiners, managePackDogs, manageRiders,
+import { ROLE_PACK_DOG, isSpecialist, manGates, manageMiners, managePackDogs, manageRiders,
 	manageShelterWagons } from "simulation/ai/petra/neolithicUnits.js";
 
 /**
@@ -388,8 +388,7 @@ export function isKeptCattle(gameState, supply)
  * Runs the civilisation-specific behaviours: grows the houses through their
  * stages, raises cattle up to the herd limit and pigs for slaughter, sends
  * the dogs to hunt and scout, closes the village behind a ditch in the late
- * phase. Petra's own defence already garrisons
- * Bowmen in attacked Screened gates (they shoot arrows per Archer inside).
+ * phase, and puts Bowmen on the bank of threatened gates (manGates).
  */
 export function NeolithicManager(Config)
 {
@@ -492,6 +491,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		manageShelterWagons(gameState, queues, civ, this.units);
 	if (turn % 4 == 2 && civ.riders)
 		manageRiders(gameState, queues, civ, this.units);
+	if (turn % 3 == 0 && civ.ditch)
+		manGates(gameState, this.units);
 };
 
 /**

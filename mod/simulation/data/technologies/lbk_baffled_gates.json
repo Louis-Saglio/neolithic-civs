@@ -18,11 +18,11 @@
 	"requirementsTooltip": "Unlocked in Agglomeration.",
 	"icon": "lbk/baffled_gates.png",
 	"researchTime": 80,
-	"tooltip": "Screened gates ×1.5 garrison arrows.",
+	"tooltip": "Screened gates +2 arrows.",
 	"modifications": [
 		{
-			"value": "BuildingAI/GarrisonArrowMultiplier",
-			"multiply": 1.5
+			"value": "BuildingAI/DefaultArrowCount",
+			"add": 2
 		}
 	],
 	"affects": [

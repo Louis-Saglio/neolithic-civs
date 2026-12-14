@@ -201,7 +201,11 @@ Trigger.prototype.NeolithicHarnessValidate = function(data)
  * by two Women, one slaughtered and left) and two Pigs (one slaughtered and
  * butchered by two Women, one slaughtered alone far from every butcher, which
  * rots), and prints what the engine computes for them (the herd after 50
- * seconds).
+ * seconds). It also places a Screened gate of player 1 with a Bowman on its
+ * bank (the gate must stay closed), and one of player 2 (an
+ * AI) with four Bowmen near it and two Adze-men of player 1 in sight (Petra
+ * must put its Bowmen on the bank, manGates, and let them go when the threat
+ * has gone).
  */
 Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 {
@@ -210,9 +214,9 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 		Engine.QueryInterface(entity, IID_Identity)?.HasClass("CivCentre"));
 	const own = Engine.QueryInterface(centreOf(1), IID_Position).GetPosition2D();
 	const enemy = Engine.QueryInterface(centreOf(2), IID_Position).GetPosition2D();
-	const spawn = (template, x, z) => {
+	const spawn = (template, x, z, owner = 1) => {
 		const entity = Engine.AddEntity(template);
-		Engine.QueryInterface(entity, IID_Ownership).SetOwner(1);
+		Engine.QueryInterface(entity, IID_Ownership).SetOwner(owner);
 		Engine.QueryInterface(entity, IID_Position).JumpTo(x, z);
 		return entity;
 	};
@@ -237,11 +241,31 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 	// More than 64 m from both groups, so that no butcher walks on to its carcass.
 	point = at(0, 100);
 	const lonePig = spawn("units/lbk/pig", point.x, point.y);
+	const lonePigAt = point;
 	// Slaughtered at birth: cows[0] for the butchers, cows[1] left alone; pigs[0] for the butchers; the lone pig rots.
 	for (const animal of [cows[0], cows[1], pigs[0], lonePig])
 		Engine.QueryInterface(animal, IID_Health).Kill();
-	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen, "lonePigAt": point };
+	// Screened gates: player 1's with a Bowman put on its bank; player 2's, 35 m out from its centre, with
+	// four of its Bowmen behind it and two Adze-men of player 1 45 m in front.
+	point = at(-30, -70);
+	const ownGate = spawn("structures/lbk/screened_gate", point.x, point.y);
+	const bankBowman = spawn("units/lbk/infantry_bow_b", point.x, point.y - 10);
+	Engine.QueryInterface(bankBowman, IID_Turretable).OccupyTurret(ownGate);
+	point = Vector2D.add(enemy, Vector2D.mult(toward, -70));
+	const enemyGate = spawn("structures/lbk/screened_gate", point.x, point.y, 2);
+	// Bowmen of Gaia given to player 2: Petra sees them change hands and makes them workers.
+	point = Vector2D.add(enemy, Vector2D.mult(toward, -60));
+	const gateBowmen = [0, 1, 2, 3].map(i => spawn("units/lbk/infantry_bow_b", point.x + 3 * i, point.y, 0));
+	// Passive, so that they stand in sight of the gate without starting a fight.
+	point = Vector2D.add(enemy, Vector2D.mult(toward, -115));
+	[0, 1].forEach(i => Engine.QueryInterface(spawn("units/lbk/infantry_adze_b", point.x + 3 * i, point.y), IID_UnitAI)
+		.SwitchToStance("passive"));
+	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen, lonePigAt,
+		ownGate, bankBowman, enemyGate, gateBowmen };
 	this.DoAfterDelay(1000, "NeolithicHarnessMechanicsButcher", {});
+	this.DoAfterDelay(1500, "NeolithicHarnessMechanicsGive", {});
+	for (let time = 10000; time <= 40000; time += 2000)
+		this.DoAfterDelay(time, "NeolithicHarnessMechanicsGateBank", {});
 	this.DoAfterDelay(5000, "NeolithicHarnessMechanicsEarly", {});
 	this.DoAfterDelay(50000, "NeolithicHarnessMechanicsReport", {});
 };
@@ -273,6 +297,20 @@ Trigger.prototype.NeolithicHarnessMechanicsButcher = function()
 		for (const woman of women)
 			Engine.QueryInterface(woman, IID_UnitAI).Gather(carcass, false);
 	}
+};
+
+Trigger.prototype.NeolithicHarnessMechanicsGive = function()
+{
+	for (const bowman of this.neolithicMechanics.gateBowmen)
+		Engine.QueryInterface(bowman, IID_Ownership).SetOwner(2);
+};
+
+/** The most Bowmen of player 2 seen on its gate's bank (Petra mans it while player 1's men are near). */
+Trigger.prototype.NeolithicHarnessMechanicsGateBank = function()
+{
+	const m = this.neolithicMechanics;
+	const count = Engine.QueryInterface(m.enemyGate, IID_TurretHolder)?.GetEntities().length || 0;
+	m.aiGateBankMax = Math.max(m.aiGateBankMax || 0, count);
 };
 
 /**
@@ -316,7 +354,13 @@ Trigger.prototype.NeolithicHarnessMechanicsReport = function()
 		"startingCows": Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).GetEntitiesByPlayer(1).filter(entity =>
 			Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager).GetCurrentTemplateName(entity) == "units/lbk/cow").length - [m.cows[2], m.cows[3]].filter(alive).length,
 		"structureHealthFactor": value("Health/Max", 1000, m.longhouse) / 1000,
-		"barterBuyFlint": QueryPlayerIDInterface(1).GetBarterMultiplier().buy.metal
+		"barterBuyFlint": QueryPlayerIDInterface(1).GetBarterMultiplier().buy.metal,
+		// The gate opens for the allies within its pass range, not for its Bowmen on the bank.
+		"gateOpen": Engine.QueryInterface(m.ownGate, IID_Gate).opened,
+		"gateAlliesOffBank": Engine.QueryInterface(m.ownGate, IID_Gate).allies.filter(ent => ent != m.bankBowman).length,
+		"gateBankBowman": Engine.QueryInterface(m.bankBowman, IID_Turretable).HolderID() == m.ownGate,
+		"aiGateBankMax": m.aiGateBankMax,
+		"aiGateBankAfter": Engine.QueryInterface(m.enemyGate, IID_TurretHolder)?.GetEntities().length
 	}) + "\n");
 };
 

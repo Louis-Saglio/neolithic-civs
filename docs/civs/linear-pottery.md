@@ -74,7 +74,7 @@ civic centre territory ×1.25) are kept.
 | **Exchange place** | Exchange (`template_structure_economic_market`) | 2 | Exchange carrier; exchange techs | Barter and trade as vanilla; open ground with racks, no stalls. | §5.3, §9.4 |
 | **Timber-lined well** | Unique economic (`template_structure_economic_farmstead` stripped of its dropsite) | 2 | upgrade to *Deep box well* | Non-stackable aura: Emmer fields within 30 m +10 % grain rate. Minimum 60 m between wells. Cost 150 wood, 50 stone. | §3.4, §5.1 |
 | **Ditch and palisade** (long, medium, short) | Defence (`template_structure_defensive_wall_long`, `_medium`, `_short`) | 2 | ditch techs | An interrupted V-ditch with an inner palisade. Stone cost replaced by the same amount of wood plus half of it in food (the labour of digging); health −30 % vs vanilla walls; the wall-tower joints are **Corner posts** (`template_structure_defensive_wall_tower`) with no arrows and no garrison, health −50 %, cost 12 food, 24 wood. Bowmen (any unit that can occupy a turret, the ranged infantry) stand on the bank of the long and medium pieces and shoot from it. No Phase 1 wall: 0 A.D.'s plain palisade is not built, the ditch is the civilisation's only wall. | §3.5 |
-| **Screened gate** | Gate (`template_structure_defensive_wall_gate`) | 2 | — | Baffled or screened entrance. Garrison 5 infantry, 1 default arrow + 1 per garrisoned Bowman (the only arrow-shooting defence besides the civic centres and the Great longhouse); Bowmen can also stand on its bank. | §3.5 |
+| **Screened gate** | Gate (`template_structure_defensive_wall_gate`) | 2 | — | Baffled or screened entrance. No garrison: up to 6 Bowmen stand on its bank, in sight, and shoot with their own bows; 1 default arrow (the only arrow-shooting defence besides the civic centres and the Great longhouse). Its wattle hurdles swing open against the wings. | §3.5 |
 | **Great longhouse** | Elite (`template_structure_military_fortress`) | 3 | Veteran adze-bearer, Disc-mace bearer, Raider bowman, heroes; raid techs | A longhouse of 45 m or more. Cost 700 wood, 150 stone, 150 flint (vanilla 300 wood, 600 stone); health −20 %. | §3.2 (largest houses), *hypothesis* (function) |
 | **River landing** | Water (`template_structure_military_dock`) | 1 | Dugout canoe | Only fishing and a small transport; no warship. | *hypothesis* (§8) |
 | **Ritual enclosure** | Wonder (`template_structure_wonder`) | 3 | — | Section 9. | §9.2, §7.2 |
@@ -243,7 +243,7 @@ takes its place in the building's panel (`supersedes`).
 | # | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|
 | 40 | **V-section ditch** | 3 | 300 F, 300 W | Ditch and palisade and gates +25 % health. | §3.5 (V and Y sections) |
-| 41 | **Baffled gates** | 3 | 300 W, 150 Fl | Screened gates garrison arrows ×1.5. | §3.5 (baffled, offset, crab-claw gates) |
+| 41 | **Baffled gates** | 3 | 300 W, 150 Fl | Screened gates +2 arrows. | §3.5 (baffled, offset, crab-claw gates) |
 
 ### Timber-lined well (upgrade)
 
@@ -566,7 +566,7 @@ shaped to suit the AI.
   producer settlement aura).
 - **Ditch and palisade.** Petra builds walls rarely; it must build the Phase 3
   ditches and Screened gates from a surplus, accounting for their food cost,
-  and garrison Bowmen in the gates.
+  and put Bowmen on the bank of threatened gates.
 - **Herd dog.** Petra scouts and hunts with cavalry; with no cavalry it must
   use the Herd dog for both.
 - **Flint miners.** Petra never chooses them as workers; the mod's Petra
