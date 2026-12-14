@@ -7,8 +7,9 @@
 
 A model script is a tools/blender/<name>.py that ends with `main(STRUCTURE)`
 (a building and its foundation, ruin, decals and actors, see
-tools/blender/neolithic_art/structures.py) or `main(MODEL)` (one mesh with
-its own atlas, neolithic_art/model.py). The driver runs
+tools/blender/neolithic_art/structures.py), `main(MODEL)` (one mesh with
+its own atlas, neolithic_art/model.py) or `main(GEOLOGY)` (the flint mines,
+tools/blender/flint_mines.py). The driver runs
 
     blender -b --factory-startup --python tools/blender/<name>.py -- --out mod/art
 
@@ -32,11 +33,11 @@ BLENDER_DIR = REPO / "tools" / "blender"
 
 def is_model(path: Path) -> bool:
     text = path.read_text()
-    return "main(MODEL)" in text or "main(STRUCTURE)" in text
+    return any(f"main({kind})" in text for kind in ("MODEL", "STRUCTURE", "GEOLOGY"))
 
 
 def models() -> list[str]:
-    """Names of the model scripts: every tools/blender/*.py that calls main(STRUCTURE) or main(MODEL)."""
+    """Names of the model scripts: every tools/blender/*.py that calls main(STRUCTURE), main(MODEL) or main(GEOLOGY)."""
     return sorted(p.stem for p in BLENDER_DIR.glob("*.py") if is_model(p))
 
 

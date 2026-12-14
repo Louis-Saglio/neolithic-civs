@@ -21,6 +21,7 @@ Reports, against the installed public.zip plus mod/:
     meshes and that the mesh lacks (an engine error once the variant shows)
   - every piece of a mod wall set, its fort included, without a WallPiece
     (an error of the in-game wall placer)
+  - every map entity holding flint (0 A.D.'s metal; ruins aside) whose actor is not the mod's flint mine
   - every loading-screen tip (mod/gui/reference/tips/tipfiles.json) that names a text or an image
     that is not the mod's own (a tip of 0 A.D. shows content the mod does not have), whose image is
     not 512 x 512 with the picture in its top 512 x 384 pixels, or whose title is not in capitals;
@@ -266,6 +267,25 @@ def check_wall_sets(files: Files, missing: list[str]) -> None:
                 missing.append(f"WallPiece in {piece}, the {role} of {name}")
 
 
+def check_flint_mines(files: Files, missing: list[str]) -> None:
+    """Every map entity that holds flint (the engine's `metal`, ruins aside) shows one of the mod's actors.
+
+    0 A.D.'s metal mines (gaia/ore/*) keep their templates; the mod redraws their actors by path as flint
+    mines (tools/blender/flint_mines.py). A metal template added by a 0 A.D. release would otherwise show
+    metal ore on the mod's maps."""
+    names = {
+        n.removeprefix("simulation/templates/").removesuffix(".xml")
+        for n in files.vanilla | files.mod
+        if re.fullmatch(r"simulation/templates/gaia/.+\.xml", n)
+    }
+    for name in sorted(names):
+        entity = template(files, name)
+        kind = entity.findtext("ResourceSupply/Type") or ""
+        actor = (entity.findtext("VisualActor/Actor") or "").strip()
+        if kind.startswith("metal.") and kind != "metal.ruins" and f"art/actors/{actor}" not in files.mod:
+            missing.append(f"flint mine actor {actor} for {name} (tools/blender/flint_mines.py)")
+
+
 def check_tips(missing: list[str]) -> None:
     """The loading-screen tips: only the mod's own texts and images, in the size 0 A.D.'s tip frame draws."""
     from PIL import Image
@@ -355,6 +375,7 @@ def main() -> int:
     check_units(files, missing)
     check_prop_points(missing)
     check_wall_sets(files, missing)
+    check_flint_mines(files, missing)
     check_tips(missing)
 
     for f in sorted([*MOD.rglob("*.xml"), *(REPO / "tools/harness/mod").rglob("*.xml")]):

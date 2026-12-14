@@ -233,7 +233,11 @@ A civilisation adds to its player template:
 ### Flint
 
 Flint is the engine resource `metal` with the display name "Flint", so the
-GUI, the barter, the AI and every vanilla mine work unchanged. Its subtypes
+GUI, the barter, the AI and every vanilla mine work unchanged. The vanilla
+metal mines that maps place (`gaia/ore/*`) keep their templates; their
+actors are replaced by path with flint mines (`art/actors/geology/`, section
+Art, Flint mines), `template_gaia_ore.xml` is a copy named "Flint Mine", and
+their portrait `gaia/geology_metal.png` is the mod's. Its subtypes
 (`ore` shown as Flint, `chert`, `obsidian`, `radiolarite`, `ruins`) each need
 a GUI icon (`gui/common/resources/metal_<subtype>.xml`), a gather cursor
 (`tools/build_cursors.py`: the Flint icon in the colour of the stone), and
@@ -428,6 +432,28 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
 building's real template (owned, so with the player colour; `--bare` shows
 the actor alone) next to vanilla women.
 
+### Flint mines
+
+`tools/blender/flint_mines.py` redraws 0 A.D.'s metal mines as flint mines:
+outcrops of bedded rock, each bed set back from the one below, black flint
+nodules standing out of the bed joints (in relief and painted in bands at
+the same heights), a worked face cut flat on one or two sides where the
+bands show fresh, nodules heaped at its foot, a heap of spoil, and a ground
+decal of spoil and knapping debris. Three small meshes (about 8 m across,
+3 to 4 m high, for `template_gaia_ore`) and two large ones (about 15 m
+across and 5 to 6 m high, for `template_gaia_ore_large`) share one atlas
+layout, painted in four host rocks: white chalk (temperate, alpine), buff
+limestone (Mediterranean, Aegean, desert, Sahara), ochre limestone
+(savanna, badlands, India, tropics) and grey limestone (polar, where white
+would vanish in the snow); `ROCK_OF_BIOME` maps 0 A.D.'s actor names to
+them. Every mesh has its baked ambient occlusion. The script writes the
+actor of every template of `gaia/ore/` in 0 A.D.'s `public.zip` (33 actors,
+the size of the template's parent, the rock of its biome) over 0 A.D.'s by
+path; `tools/check_assets.py` fails on a map entity holding flint whose
+actor is not one of them. The stone quarries stay 0 A.D.'s: grey rock
+beside white or buff beds with black bands. `tools/build_art.py flint_mines`
+rebuilds them (`main(GEOLOGY)`).
+
 ### People and animals
 
 People are 0 A.D.'s skeletal citizens re-dressed, so every vanilla animation
@@ -549,6 +575,7 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 | Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
 | Units of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py`, framed as its entry says: vehicles (the Yamnaya wagons, the Trypillia sledges) from behind with the team beyond, people as busts (`BUSTS`, keyed by `<civ>/<template>` or by template), animals and riders whole | `units/<civ>/<template>.png` (without the rank suffix `_b`), 256 px |
 | Structures of other civilisations | a modelled scene registered with `structure(name, civ)` in `tools/blender/tech_icons.py` (the Yamnaya Carved stela, Great kurgan, Exchange ground, Smith's hearth), lit like the technology icons | `structures/<civ>/<template>.png`, 256 px |
+| Map resources | a scene registered with `gaia_portrait(name)` in `tools/blender/tech_icons.py`: the flint mine (the actor of `gaia/ore/temperate_small`) | `gaia/<name>.png`, 256 px, over 0 A.D.'s portrait of the same path |
 | Village phase | the scene `neolithic/phase_village` (a hearth lit in a clearing, badge I), shared by the mod's civilisations | `technologies/neolithic/phase_village.png`, set by hand in `phase_village.json` |
 | Resources | a scene registered with `resource_icon(name)` in `tools/blender/tech_icons.py`: Stone (fieldstones and a grinding slab), Flint (`metal`: a knapped core, a nodule in its cortex, blades), Population (a Linear Pottery man and woman, head and shoulders) | `../icons/resources/<name>.png` 64 px and `<name>_small.png` 16 px, transparent |
 

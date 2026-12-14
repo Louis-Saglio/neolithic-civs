@@ -40,7 +40,7 @@ def main():
             "lights": {**TECH_LIGHTS, **view.get("lights", {})},
             "look": view.get("look", TECH_LOOK),
         }
-        if name.startswith("structures/"):
+        if name.startswith(("structures/", "gaia/")):
             jobs.append((f"{name}.png", name, build, view, 256))
             continue
         if name.startswith("icons/"):

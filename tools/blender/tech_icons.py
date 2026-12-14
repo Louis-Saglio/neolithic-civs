@@ -83,6 +83,18 @@ def structure(name, civ, **view):
     return register
 
 
+def gaia_portrait(name, **view):
+    """Register the portrait of a resource of the map that the mod redraws: rendered to
+    `gaia/<name>.png` at 256 px, which replaces 0 A.D.'s portrait of the same path (the Icon of its
+    templates), with the technology icons' lighting."""
+
+    def register(fn):
+        SCENES[f"gaia/{name}"] = (fn, view)
+        return fn
+
+    return register
+
+
 # ---------------------------------------------------------------- shared props
 
 
@@ -3753,6 +3765,17 @@ def _resource_flint(p):
     place(core, (-0.1, 0.05, 0.18))
     place(flint_blade(p, length=0.5, width=0.085, seed=4), (0.08, -0.22, 0.02), (0, 0, 18))
     place(flint_blade(p, length=0.42, width=0.075, seed=5), (0.2, -0.08, 0.02), (0, 0, 32))
+
+
+@gaia_portrait(
+    "geology_metal",
+    frame={"azimuth": -20, "elevation": 22, "margin": -0.12},
+    lights={"key": 0.55, "fill": 0.45, "rim": 0.7, "kicker": 0.3},
+)
+def _gaia_flint_mine(_p):
+    # The flint mine of the map (0 A.D.'s metal mine redrawn, tools/blender/flint_mines.py): the chalk outcrop
+    # with its bands of flint nodules, its worked face and the heap of nodules at its foot.
+    actor("geology/metal_temperate_small.xml")
 
 
 @resource_icon("population", frame={"azimuth": -8, "elevation": 6, "lens": 90, "crop_bottom": 0.76, "margin": 0.0})

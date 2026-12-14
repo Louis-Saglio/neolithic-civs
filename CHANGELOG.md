@@ -76,6 +76,13 @@
 
 ### Changed
 
+- 0 A.D.'s metal mines are flint mines: outcrops of bedded chalk or
+  limestone (white, buff, ochre or grey with the biome) with bands of black
+  flint nodules, a worked face, nodules heaped at its foot, spoil and
+  knapping debris, at the size of the mines they replace; named "Flint
+  Mine", with their own portrait. Every metal mine template of 0 A.D.'s
+  maps is covered (`tools/blender/flint_mines.py`); the loading tips that
+  show flint are new screenshots.
 - Stone and Flint cursors show the mod's own resource icons in 0 A.D.'s
   cursor style: gathering rock and returning stone show the Stone icon (they
   were 0 A.D.'s cut blocks), Flint mines and returning flint the Flint icon

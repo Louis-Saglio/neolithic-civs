@@ -92,8 +92,10 @@ Civilisations are more specialised than in 0 A.D., where they differ too little.
 - **No cavalry.** Nobody rode in the Neolithic. An exception may be argued for
   the Yamnaya (ox-drawn wagons; their riding is disputed) and for other
   cultures that used animals to move.
-- **No metal resource.** Flint takes its place. Copper is debated: at most for
-  the cultures that had it.
+- **No metal resource.** Flint takes its place, and 0 A.D.'s metal mines on
+  the maps are flint mines: outcrops of chalk or limestone with bands of
+  flint nodules, a worked face and knapping debris. Copper is debated: at
+  most for the cultures that had it.
 
 ## Art
 
