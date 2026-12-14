@@ -325,9 +325,9 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
 | Timber-lined well, Deep box well | 8 × 8 m | a box of oak planks with notched corners, a lifting frame, bark buckets; the deep well heavier, under a small roof |
 | Cemetery | 24 × 22 m | flat graves in rows (some with red ochre), marker posts, offerings, a timber shelter |
 | Ritual enclosure | circle of 20 m | two rings of connected long pits with their spoil banks, cut by a causeway; feasting fires, smashed pottery, bones, querns |
-| Ditch and palisade | 39, 26, 14 × 12 m | split oak stakes bound by withies, the V-ditch on the outer side (decal) with its spoil bank; the ditch stops 1.6 m short of each end, so that joints are causeways |
-| Corner post | 12 × 12 m | a ring of stakes round a tall post |
-| Screened gate | 39 × 12 m | the palisade turned outwards on both sides of a 12 m passage (crab-claw); two wattle hurdles, a prop at the `leaves` point that the gate's `gate_opening`/`gate_closing` animations swap (a variant's prop replaces the others at its point, so not at `root`, which holds the decal) |
+| Ditch and palisade | 39, 26, 14 × 12 m | weathered split oak stakes 6.4 m high, touching, bound by withies; behind them a bank of the ditch's spoil 2.5 m high, where the turret points stand (template Z −1.4 and −2.5: negative Z is the bank's side); the V-ditch on the outer side (decal) and a low spoil heap on its lip; the ditch stops 1.6 m short of each end, so that joints are causeways |
+| Corner post | 12 × 12 m | a closed ring of stakes as tall as the wall round an earth platform, a post of 10.5 m with a hide in the owner's colour |
+| Screened gate | 39 × 12 m | the palisade turned outwards on both sides of a 12 m passage into wings 7 m long (crab-claw, with their own obstructions `WingLeft`/`WingRight`), the gate posts at their tips; two wattle hurdles, a prop at the `leaves` point that the gate's `gate_opening`/`gate_closing` animations swap (a variant's prop replaces the others at its point, so not at `root`, which holds the decal) |
 | Emmer field | 28 × 28 m | rows of emmer to a person's chest, strips of peas, lentils and blue-flowered flax on the decal, a low fence |
 | River landing | 22 × 22 m | a log jetty on posts towards the water (the front: the engine checks that a dock's front is in water), a dugout being hollowed by fire on the bank, another drawn up, paddles |
 
@@ -397,7 +397,18 @@ tools/art-preview/preview.py --row "units/lbk/infantry_adze_b|" "units/lbk/cow|"
 tools/art-preview/preview.py --scene work_woman  # real units at work (tools/art-preview/scenes.py)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
 tools/art-preview/preview.py --row "structures/lbk/storage_pits|" --show-gui --select 0   # selection panel
+tools/art-preview/preview.py --scene-file village.json   # a scene written by a script (below)
 ```
+
+A scene file is JSON: `items` (template, x, z, angle, player, optional `tag`),
+`shots` (camera, `settle` time, `orders` given to tagged items), and
+optionally `templates` (name → XML), `players`, `terrain`, `landHeight` and
+`patches`: rectangles of another terrain or ground height (below the water
+level, about 3 m under a `landHeight` of 3, they make a shore for docks).
+Tagged items come first in the list: the director finds them by their index,
+and some vanilla entities (walls) create others when placed. Walls in neutral
+territory decay to Gaia and throw off the men on them: put a civic centre in
+scenes that man walls.
 
 The first run after a texture change can show placeholder textures (the engine
 converts PNGs in the background): run it twice. The camera pivot stays on the

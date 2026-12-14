@@ -13,8 +13,10 @@ Player colour (alpha 0 in the colour texture): the painted ochre zigzag of
 
 from __future__ import annotations
 
+import numpy as np
+
 from . import materials
-from .texture import Atlas
+from .texture import Atlas, Painted
 
 
 SIZE = 2048
@@ -81,9 +83,26 @@ def paint(atlas: Atlas) -> None:
         ("grain", materials.emmer, True),
         ("hay", materials.hay, True),
         ("charred", materials.charred, True),
-        ("split", lambda h, w: materials.split_oak(h, w, stakes=5), True),
+        ("split", split, True),
     ]:
         atlas.paint(name, painter(*atlas.size_of(name)), wrap_x=wrap_x)
+
+
+def split(h: int, w: int) -> Painted:
+    """Fresh split oak (boards, split faces, wedges), its first 27 % weathered: the palisade's stakes after a few
+    winters, grey-brown, darker at the foot (u 0-0.27 of the region, `lbk_defences.WEATHERED`)."""
+    fresh = materials.split_oak(h, w, stakes=5)
+    cut = round(w * 0.27)
+    old = materials.split_oak(h, cut, seed=117, stakes=2)
+    grey = old.rgb.mean(axis=2, keepdims=True)
+    rgb = (0.45 * old.rgb + 0.55 * grey) * np.array([0.62, 0.58, 0.54])
+    foot = np.linspace(0, 1, h)[:, None, None]  # 1 at the foot (v = 0 is the image's last row)
+    rgb *= 1 - 0.35 * np.clip((foot - 0.7) / 0.3, 0, 1)
+    out = fresh.rgb.copy()
+    out[:, :cut] = rgb
+    height = fresh.height.copy()
+    height[:, :cut] = old.height
+    return Painted(np.clip(out, 0, 1), height)
 
 
 def new_atlas() -> Atlas:

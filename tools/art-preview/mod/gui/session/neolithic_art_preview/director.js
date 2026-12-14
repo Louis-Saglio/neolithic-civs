@@ -113,7 +113,7 @@ var g_NeolithicArtPreview = {
 			{
 				// Lays a foundation of `template` (paid by player 1) and sends the unit to build it.
 				Object.assign(cmd, {
-					"template": order.template, "x": order.x, "z": order.z, "angle": 0, "actorSeed": 1,
+					"template": order.template, "x": order.x, "z": order.z, "angle": order.angle ?? 0, "actorSeed": 1,
 					"autorepair": true, "autocontinue": false
 				});
 			}

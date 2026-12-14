@@ -1022,13 +1022,19 @@ def ruin(
             return atlas.uv(region, (i % 4) / 4, (j % 4) / 4, (i % 4 + 1) / 4, (j % 4 + 1) / 4)
 
         b.grid(heap, nx, ny, uv, smooth=("heap", k))
-        # Fallen rafters across the heap, and lumps of daub fired red by the blaze.
-        for j in range(max(3, round(hy / 1.5))):
-            y = cy - hy + 2 * hy * rng.uniform(0.05, 0.95)
+        # Fallen rafters across the heap (across its short side, as a roof falls), and lumps of daub fired red
+        # by the blaze. A rafter is at most 12 m long: the long side of a wall's heap would throw 40 m poles.
+        across, along = (hx, hy) if hx <= hy else (hy, hx)
+        for j in range(max(3, round(along / 1.5))):
+            t = -along + 2 * along * rng.uniform(0.05, 0.95)
             a = rng.uniform(-0.6, 0.6)
-            ln = hx * rng.uniform(0.9, 1.6)
-            sx, sy = cx - ln * math.cos(a), y - ln * math.sin(a)
-            ex, ey = cx + ln * math.cos(a), y + ln * math.sin(a)
+            ln = min(across * rng.uniform(0.9, 1.6), 6.0)
+            if hx <= hy:
+                sx, sy = cx - ln * math.cos(a), cy + t - ln * math.sin(a)
+                ex, ey = cx + ln * math.cos(a), cy + t + ln * math.sin(a)
+            else:
+                sx, sy = cx + t - ln * math.sin(a), cy - ln * math.cos(a)
+                ex, ey = cx + t + ln * math.sin(a), cy + ln * math.cos(a)
             log(
                 b,
                 atlas,

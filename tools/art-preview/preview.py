@@ -6,6 +6,7 @@
     tools/art-preview/preview.py --actor structures/neolithic/pen.xml --shots overview
     tools/art-preview/preview.py --row units/neolithic/lbk/adze_male.xml "units/lbk/cow|"   # a row
     tools/art-preview/preview.py --scene work             # real units at work (scenes.py)
+    tools/art-preview/preview.py --scene-file village.json  # a scene written by another script
 
 Visual runs share the screen: wrap the command in the screen lock if other
 agents or people use it (`flock <lock file> tools/art-preview/preview.py ...`).
@@ -282,6 +283,12 @@ def main() -> int:
         choices=sorted(scenes.SCENES),
         help="real units at work, in a fight or walking (scenes.py), instead of a static model",
     )
+    ap.add_argument(
+        "--scene-file",
+        type=Path,
+        help="a scene as JSON: items, shots, and optionally templates, players, terrain, landHeight, patches "
+        "(rectangles of another terrain or height, e.g. water: mod/maps/random/neolithic_art_preview.js)",
+    )
     ap.add_argument("--stations", type=int, help="only the first N stations of a --scene")
     ap.add_argument(
         "--row",
@@ -330,6 +337,7 @@ def main() -> int:
     )
     ap.add_argument("--bare", action="store_true", help="show the preset's actor, not its building template")
     ap.add_argument("--full-size", action="store_true", help="keep screenshots at the window's size, uncompressed")
+    ap.add_argument("--timeout", type=int, default=300, help="seconds before the run is given up")
     ap.add_argument("--keep-open", action="store_true", help="do not exit after the last shot (kill the game yourself)")
     args = ap.parse_args()
     # Stopped from outside (`timeout`, `kill`): still stop the game (the `finally` below).
@@ -340,8 +348,8 @@ def main() -> int:
         preset = {"actor": args.row[0], "units": [], "shots": ["row", "row_close"], "scale": 1.0}
         args.angle = math.pi  # facing the camera, which looks along +Z
     actor = args.actor or preset["actor"]
-    if not actor and not args.scene:
-        ap.error("give a preset name, --actor, --row or --scene")
+    if not actor and not args.scene and not args.scene_file:
+        ap.error("give a preset name, --actor, --row, --scene or --scene-file")
     name = args.model or (Path(actor).stem if actor else "scene")
     shot_names = args.shots.split(",") if args.shots else preset.get("shots", [])
     unit_spots = preset.get("units", [])[: args.units] if args.units is not None else preset.get("units", [])
@@ -407,8 +415,14 @@ def main() -> int:
     if args.scene:
         items, shots, templates, players = scenes.SCENES[args.scene](args.stations)
         name = args.scene
-    home = SCRATCH / "home"
     gui_extra = {k: v for k, v in (("select", args.select), ("page", args.page)) if v is not None}
+    if args.scene_file:
+        scene = json.loads(args.scene_file.read_text())
+        items, shots = scene["items"], scene["shots"]
+        templates, players = scene.get("templates", {}), scene.get("players", 1)
+        gui_extra |= {k: scene[k] for k in ("terrain", "landHeight", "patches") if k in scene}
+        name = scene.get("name", args.scene_file.stem)
+    home = SCRATCH / "home"
     install_mods(home, items, shots, args.mod, args.hold_ms, args.show_gui or bool(args.page), templates, gui_extra)
     log_dir = home / ".local/state/0ad/log"
     shutil.rmtree(log_dir, ignore_errors=True)
@@ -446,7 +460,7 @@ def main() -> int:
     game = subprocess.Popen(cmd, env=isolated_env(home), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     taken = []
     geometry = None
-    deadline = time.monotonic() + 300
+    deadline = time.monotonic() + args.timeout
     try:
         for line in game.stdout:
             if "ARTPREVIEW" in line or "ERROR" in line:

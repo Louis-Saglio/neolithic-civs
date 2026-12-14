@@ -165,6 +165,12 @@
   Herders instead of two. The mod's Petra builds a Stock pen per four food
   gatherers (at most three per phase) and trains Sheep in batches of up to
   five.
+- Linear Pottery walls: men posted on the Ditch and palisade and the Screened
+  gate stand on an earth bank behind the stakes instead of floating 9.5 m up;
+  burnt wall pieces no longer throw 40 m poles and keep their ditch. The
+  palisade is 6.4 m high (a man is 3.8 m), its stakes touch; the Corner post
+  is a closed bastion with a hide in the owner's colour; the gate's palisade
+  turns out into wings 7 m long.
 - The mod's Petra no longer orders its kept animals trained in a captured
   building of another civilisation (an engine error).
 

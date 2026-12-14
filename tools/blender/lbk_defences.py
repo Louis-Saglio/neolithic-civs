@@ -8,10 +8,12 @@ palisade line, sometimes with baffled or screened gates (offset, crab-claw); the
 2.5-3.5 m wide. Each piece of wall ends its ditch before its ends, so that the joints (under the Corner
 posts) are causeways: the ditch is interrupted as the excavated ones are. The palisade is of split oak
 stakes bound by withies; the gate is a gap with the palisade turned outwards on both sides (crab-claw)
-closed by wattle hurdles (their form is a hypothesis).
+closed by wattle hurdles (their form is a hypothesis). The spoil of the ditch is heaped behind the
+palisade as a low bank the defenders stand on, and a little of it on the outer lip (both hypotheses).
 
 Wall pieces run along X (0 A.D.'s convention), centred; the palisade stands on the line, the ditch is
-on the +Y side (in game: the side the entity faces).
+on the +Y side (in game: the side the entity faces), the bank on the -Y side. The templates' turret
+points stand on the bank, `BANK_TOP` metres up, 1.4 and 2.5 m behind the stakes (template Z -1.4 and -2.5).
 """
 
 import math
@@ -25,85 +27,122 @@ import numpy as np
 from neolithic_art import lbk_ground as ground
 from neolithic_art.camps import Place
 from neolithic_art.geometry import MeshBuilder, smooth_noise
-from neolithic_art.lbk_parts import log, ruin, stake, wattle_fence, woodstack
+from neolithic_art.lbk_parts import hanging_hide, log, stake, woodstack
 from neolithic_art.structures import Actor, Ground, Structure, main
 
 
-HEIGHT = 4.6  # palisade stakes above ground
+HEIGHT = 6.4  # palisade stakes above ground (a man is 3.8)
+STAKE_RADIUS, STAKE_STEP = 0.32, 0.56  # stakes touch: no gaps
+BANK_TOP = 2.5  # the defenders' bank behind the stakes: height of its top (the turret points' Y)
+BANK = (-0.45, -0.8, -2.9, -5.4)  # its profile across Y: foot at the stakes, top from -0.8 to -2.9, foot
 DITCH_Y, DITCH_HALF = 3.4, 2.1  # axis and half-width of the ditch
+LIP = (5.6, 6.4, 7.6)  # the outer lip's spoil: foot, crest, foot
 DEPTH = 12.0  # decal depth (the footprint's)
 PIECES = {"ditch_long": 36.0, "ditch_medium": 24.0, "ditch_short": 12.0}
 GATE_LENGTH, GATE_GAP = 36.0, 6.0  # the passage runs from -GATE_GAP to +GATE_GAP (the template's Door)
+WING_X, WING_Y = 6.7, 7.0  # the crab-claw wings: x of the turned palisade, how far out it runs
+WEATHERED = (0.0, 0.0, 0.27, 1.0)  # the weathered stakes of the `split` region (lbk_atlas)
 
 
 def palisade(b: MeshBuilder, atlas, points: list[tuple[float, float]], height: float = HEIGHT, seed: int = 0) -> None:
-    """Split oak stakes side by side along a polyline, sharpened, bound by two withies."""
+    """Weathered split oak stakes touching each other along a polyline, sharpened, bound by two withies."""
     rng = np.random.RandomState(seed)
+    side_uv = atlas.uv("split", *WEATHERED)
+    tip_uv = atlas.uv("split", 0.02, 0.9, 0.2, 1.0)
     for k in range(len(points) - 1):
         (ax, ay), (bx, by) = points[k], points[k + 1]
         length = math.hypot(bx - ax, by - ay)
-        n = max(1, round(length / 0.5))
+        n = max(1, round(length / STAKE_STEP))
         for j in range(n):
             t = (j + 0.5) / n
             x, y = ax + (bx - ax) * t, ay + (by - ay) * t
-            h = height * rng.uniform(0.9, 1.06)
-            b.post(
-                (x, y, 0.0),
-                h,
-                0.27,
-                5,
-                atlas.uv("split", 0, 0, 0.2, 1),
-                top_radius=0.04,
-                cap=atlas.uv("split", 0.1, 0.9, 0.2, 1.0),
-                wobble=0.25,
-                seed=seed + 31 * k + j,
-            )
-        for z in (1.3, height - 1.4):
-            nx, ny = -(by - ay) / max(length, 1e-6), (bx - ax) / max(length, 1e-6)
+            h = height * rng.uniform(0.92, 1.05)
+            r = STAKE_RADIUS * rng.uniform(0.9, 1.1)
+            b.post((x, y, 0.0), h - 0.9, r, 5, side_uv, wobble=0.22, seed=seed + 31 * k + j)
+            # The sharpened tip.
+            b.post((x, y, h - 0.9), 0.9, r * 0.98, 5, tip_uv, top_radius=0.03, wobble=0.22, seed=seed + 31 * k + j)
+        nx, ny = -(by - ay) / max(length, 1e-6), (bx - ax) / max(length, 1e-6)
+        for z in (1.5, height - 1.6):
             for side in (-1, 1):
+                off = side * (STAKE_RADIUS + 0.05)
                 log(
                     b,
                     atlas,
-                    (ax + side * nx * 0.3, ay + side * ny * 0.3, z),
-                    (bx + side * nx * 0.3, by + side * ny * 0.3, z),
-                    0.07,
+                    (ax + nx * off, ay + ny * off, z),
+                    (bx + nx * off, by + ny * off, z),
+                    0.08,
                     region="cord",
                     seed=seed + k,
                     caps=False,
                 )
 
 
-def spoil(b: MeshBuilder, atlas, x0: float, x1: float, seed: int = 0) -> None:
-    """Spoil of the ditch thrown up on its outer lip: a low bank, lumpy, sloping down at its ends."""
+def bank(
+    b: MeshBuilder,
+    atlas,
+    x0: float,
+    x1: float,
+    profile: tuple[float, float, float, float],
+    height: float,
+    seed: int = 0,
+    ends: tuple[bool, bool] = (True, True),
+) -> None:
+    """A bank of dug earth along X: `profile` gives its foot, the two edges of its top and its other foot
+    across Y; lumpy, its top a little uneven. `ends` slopes it down at x0 and x1 (else it is cut square,
+    to meet the next piece)."""
     x0, x1 = min(x0, x1), max(x0, x1)
-    width, height, y0 = 1.8, 1.1, DITCH_Y + DITCH_HALF + 0.1
-    cells = max(2, round((x1 - x0) / 1.5))
+    ya, yb, yc, yd = profile
+    cells = max(2, round((x1 - x0) / 1.2))
+    slope = 2.2
 
     def surf(s: float, t: float) -> tuple[float, float, float]:
         x = x0 + s * (x1 - x0)
-        ends = min(1.0, min(x - x0, x1 - x) / 1.5)
-        lump = 0.6 + 0.6 * float(smooth_noise(x * 0.9, t * 2, seed=seed))
-        return x, y0 + t * width, max(0.02, height * math.sin(math.pi * t) * ends * lump)
+        # t: 0-1/3 the outer slope, 1/3-2/3 the top, 2/3-1 the inner slope.
+        if t <= 1 / 3:
+            u = t * 3
+            y, z = ya + (yb - ya) * u, height * (0.5 - 0.5 * math.cos(u * math.pi)) ** 0.7
+        elif t <= 2 / 3:
+            u = (t - 1 / 3) * 3
+            y, z = yb + (yc - yb) * u, height * (1 - 0.04 * math.sin(u * math.pi))
+        else:
+            u = (t - 2 / 3) * 3
+            y, z = yc + (yd - yc) * u, height * (0.5 + 0.5 * math.cos(u * math.pi))
+        f = 1.0
+        if ends[0]:
+            f = min(f, (x - x0) / slope)
+        if ends[1]:
+            f = min(f, (x1 - x) / slope)
+        f = max(0.0, min(1.0, f))
+        lump = 0.12 * float(smooth_noise(x * 0.7, y * 0.7, seed=seed))
+        return x, y, max(0.02, (z + lump * min(z, 1.0)) * (0.35 + 0.65 * f) if f > 0 else 0.02)
 
     def uv(i: int, j: int) -> tuple[float, float, float, float]:
-        return atlas.uv("earth", (i % 4) / 4, j / 4, (i % 4 + 1) / 4, (j + 1) / 4)
+        return atlas.uv("earth", (i % 4) / 4, (j % 3) / 3, (i % 4 + 1) / 4, (j % 3 + 1) / 3)
 
-    b.grid(surf, cells, 4, uv, smooth=("spoil", seed))
+    b.grid(surf, cells, 9, uv, smooth=("bank", seed, x0))
+
+
+def wall_banks(b: MeshBuilder, atlas, x0: float, x1: float, seed: int, lip: tuple[float, float] | None) -> None:
+    """The defenders' bank behind the stakes (square ends: it runs on under the Corner posts) and the
+    spoil on the outer lip of the ditch between `lip` (x0, x1), sloping at the causeways."""
+    bank(b, atlas, x0, x1, BANK, BANK_TOP, seed=seed, ends=(False, False))
+    if lip:
+        bank(b, atlas, lip[0], lip[1], (LIP[0], LIP[1], LIP[1] + 0.3, LIP[2]), 1.4, seed=seed + 1)
 
 
 def build_piece(length: float):
     def build(atlas):
         b = MeshBuilder()
         palisade(b, atlas, [(-length / 2, 0.0), (length / 2, 0.0)], seed=int(length) * 10)
-        spoil(b, atlas, -length / 2 + 1.6, length / 2 - 1.6, seed=int(length))
+        wall_banks(b, atlas, -length / 2, length / 2, int(length), (-length / 2 + 1.6, length / 2 - 1.6))
         return b
 
     return build
 
 
-def paint_ditch(length: float, gap: float = 0.0):
+def paint_ditch(length: float, gap: float = 0.0, scorch: bool = False):
     """Trampled strip along the palisade and the V-ditch, its ends rounded short of the piece's ends
-    (and of the gate's causeway when `gap` is given)."""
+    (and of the gate's causeway when `gap` is given); `scorch` blackens the line of the burnt palisade."""
 
     def paint(h, w):
         c = ground.canvas(
@@ -126,10 +165,20 @@ def paint_ditch(length: float, gap: float = 0.0):
         d = np.sqrt(((c.y - DITCH_Y) / DITCH_HALF) ** 2 + past**2)
         ditch = ground.smoothstep(1.0, 0.85, d + (c.noise(2.0, 1) - 0.5) * 0.15)
         v = np.clip(1 - d, 0, 1)  # 1 on the bottom line
-        colour = ground.mix(ground.hex_rgb("#7A6243"), ground.hex_rgb("#2E271F"), (v**1.5)[..., None])
+        colour = ground.mix(ground.hex_rgb("#5E4A33"), ground.hex_rgb("#1E1913"), (v**1.2)[..., None])
         c.rgb = ground.mix(c.rgb, colour, ditch[..., None])
+        # Water standing in the bottom after rain, here and there.
+        wet = ditch * ground.smoothstep(0.75, 0.9, v) * ground.smoothstep(0.55, 0.7, c.noise(2.5, 3))
+        c.rgb = ground.mix(c.rgb, ground.hex_rgb("#2C3030"), wet[..., None] * 0.6)
         c.height = c.height - ditch * v * 14.0
         c.alpha = np.maximum(c.alpha, ditch)
+        if scorch:
+            burn = ground.smoothstep(2.6, 0.6, np.abs(c.y) + (c.noise(2.2, 21) - 0.5) * 2.0)
+            burn *= ground.smoothstep(length / 2 + 0.5, length / 2 - 1.5, np.abs(c.x))
+            c.rgb = ground.mix(c.rgb, ground.hex_rgb("#231D17"), burn[..., None] * 0.85)
+            ashy = burn * ground.smoothstep(0.55, 0.8, c.noise(1.4, 22))
+            c.rgb = ground.mix(c.rgb, ground.hex_rgb("#8A847A"), ashy[..., None] * 0.5)
+            c.alpha = np.maximum(c.alpha, burn * 0.9)
         return c.done()
 
     return paint
@@ -145,19 +194,21 @@ def build_piece_foundation(length: float):
                 atlas,
                 -length / 2 + length * k / n,
                 0.0,
-                1.8 if k % 2 else 3.4,
-                0.16,
+                2.4 if k % 2 else 4.6,
+                0.2,
                 seed=int(length) + k,
                 region="split",
             )
-        b.tube([(-length / 2, 0.0, 1.5), (length / 2, 0.0, 1.5)], [0.035, 0.035], 4, atlas.uv("cord"))
+        b.tube([(-length / 2, 0.0, 1.8), (length / 2, 0.0, 1.8)], [0.04, 0.04], 4, atlas.uv("cord"))
+        # The bank begun: a low heap of spoil behind the line.
+        bank(b, atlas, -length / 2 + 1.0, length / 2 - 1.0, BANK, 0.9, seed=int(length) + 40)
         woodstack(
             b,
             atlas,
-            Place(0.0, -2.2, math.pi / 2),
-            length=min(4.0, length / 3),
+            Place(0.0, -5.4, math.pi / 2),
+            length=min(5.0, length / 3),
             rows=3,
-            radius=0.24,
+            radius=0.3,
             seed=int(length) + 50,
         )
         return b
@@ -165,13 +216,49 @@ def build_piece_foundation(length: float):
     return build
 
 
+def burnt_palisade(b: MeshBuilder, atlas, x0: float, x1: float, y: float = 0.0, seed: int = 0) -> None:
+    """What a fire leaves of a stretch of palisade along X: charred stumps of every height, a few stakes
+    still standing, short burnt stakes fallen across the line, a low streak of charcoal."""
+    rng = np.random.RandomState(seed)
+    n = max(2, round((x1 - x0) / 0.9))
+    for k in range(n):
+        x = x0 + (x1 - x0) * (k + rng.uniform(0.2, 0.8)) / n
+        h = rng.uniform(3.2, 5.6) if rng.uniform() < 0.12 else rng.uniform(0.3, 2.2)
+        b.post(
+            (x, y + rng.uniform(-0.15, 0.15), 0.0),
+            h,
+            STAKE_RADIUS * rng.uniform(0.7, 1.0),
+            5,
+            atlas.uv("charred"),
+            top_radius=0.1,
+            cap=atlas.uv("charred", 0.3, 0.3, 0.6, 0.6),
+            wobble=0.25,
+            seed=seed + k,
+        )
+    for k in range(max(1, round((x1 - x0) / 2.4))):
+        x = x0 + (x1 - x0) * rng.uniform(0.05, 0.95)
+        a = rng.uniform(-0.8, 0.8) + (math.pi if rng.uniform() < 0.5 else 0.0)  # fallen out or in
+        ln = rng.uniform(2.5, 5.0)
+        start = (x, y, 0.3)
+        end = (x + ln * math.sin(a), y + ln * math.cos(a), 0.15)
+        log(b, atlas, start, end, 0.22, region="charred", seed=seed + 100 + k, caps=False)
+
+    def streak(s: float, t: float) -> tuple[float, float, float]:
+        x = x0 + s * (x1 - x0)
+        yy = y - 1.0 + 2.0 * t
+        return x, yy, max(0.02, 0.35 * math.sin(math.pi * t) * (0.6 + 0.4 * float(smooth_noise(x, yy, seed=seed))))
+
+    b.grid(streak, max(2, round((x1 - x0) / 1.5)), 3, atlas.uv("charred", 0, 0, 1, 1), smooth=("streak", seed, x0))
+
+
 def build_piece_ruin(length: float):
     def build(atlas):
         b = MeshBuilder()
-        posts = [(-length / 2 + length * (k + 0.5) / round(length / 1.4), 0.0) for k in range(round(length / 1.4))]
-        ruin(
-            b, atlas, [(-length / 2 + 0.5, -1.0, length / 2 - 0.5, 1.0)], posts, seed=int(length) + 70, heap_height=0.5
-        )
+        burnt_palisade(b, atlas, -length / 2 + 0.3, length / 2 - 0.3, seed=int(length) + 70)
+        # Earth does not burn: the banks stay.
+        wall_banks(b, atlas, -length / 2, length / 2, int(length), (-length / 2 + 1.6, length / 2 - 1.6))
+        b.prop_point("smoke", (0.0, 0.0, 1.0))
+        b.prop_point("embers", (length * 0.15, 0.0, 0.5))
         return b
 
     return build
@@ -179,44 +266,74 @@ def build_piece_ruin(length: float):
 
 # ------------------------------------------------------------------ Corner post
 
+CORNER_R = 3.2  # radius of the ring of stakes
+
 
 def build_corner(atlas):
-    """The joint of the wall: a ring of heavy split stakes round a tall post, on a causeway."""
+    """The joint of the wall, a small bastion: a closed ring of stakes as tall as the wall round an earth
+    platform, a tall post at its centre with a hide in the owner's colour (the only colour on the wall)."""
     b = MeshBuilder()
-    pts = [(2.6 * math.cos(2 * math.pi * k / 10), 2.6 * math.sin(2 * math.pi * k / 10)) for k in range(11)]
-    palisade(b, atlas, pts, height=HEIGHT + 0.4, seed=900)
+    n = round(2 * math.pi * CORNER_R / STAKE_STEP)
+    pts = [(CORNER_R * math.cos(2 * math.pi * k / n), CORNER_R * math.sin(2 * math.pi * k / n)) for k in range(n + 1)]
+    palisade(b, atlas, pts, height=HEIGHT + 0.5, seed=900)
+    # The platform inside, at the height of the banks it joins.
+    from neolithic_art.lbk_parts import dome
+
+    dome(b, atlas, "earth", 0.0, 0.0, CORNER_R - 0.2, CORNER_R - 0.2, BANK_TOP, seed=905, sides=16, stacks=4, lump=0.04)
+    top = 10.5
     b.post(
         (0.0, 0.0, 0.0),
-        HEIGHT + 2.2,
-        0.42,
+        top,
+        0.48,
         9,
         atlas.uv("post"),
-        top_radius=0.34,
+        top_radius=0.36,
         cap=atlas.uv("log_ends"),
         wobble=0.1,
         seed=901,
     )
+    log(b, atlas, (-1.6, 0.0, top - 0.7), (1.6, 0.0, top - 0.7), 0.12, seed=902)
+    hanging_hide(b, atlas, Place(0.0, 0.0, 0.0), (0.0, 0.0, top - 0.7), width=2.6, drop=3.0, region="hide", seed=903)
     return b
 
 
 def build_corner_foundation(atlas):
     b = MeshBuilder()
-    for k in range(5):
-        a = 2 * math.pi * k / 5
-        stake(b, atlas, 2.6 * math.cos(a), 2.6 * math.sin(a), 2.2, 0.18, seed=910 + k, region="split")
-    b.post((0.0, 0.0, 0.0), 3.0, 0.42, 9, atlas.uv("post"), top_radius=0.36, cap=atlas.uv("log_ends"), seed=915)
+    for k in range(6):
+        a = 2 * math.pi * k / 6
+        stake(b, atlas, CORNER_R * math.cos(a), CORNER_R * math.sin(a), 3.0, 0.22, seed=910 + k, region="split")
+    b.post((0.0, 0.0, 0.0), 4.0, 0.48, 9, atlas.uv("post"), top_radius=0.4, cap=atlas.uv("log_ends"), seed=915)
     return b
 
 
 def build_corner_ruin(atlas):
     b = MeshBuilder()
-    pts = [(2.6 * math.cos(2 * math.pi * k / 8), 2.6 * math.sin(2 * math.pi * k / 8)) for k in range(8)]
-    ruin(b, atlas, [(-1.6, -1.6, 1.6, 1.6)], [*pts, (0.0, 0.0)], seed=920, heap_height=0.6)
+    from neolithic_art.lbk_parts import dome
+
+    dome(b, atlas, "earth", 0.0, 0.0, CORNER_R - 0.2, CORNER_R - 0.2, BANK_TOP, seed=905, sides=16, stacks=4, lump=0.04)
+    rng = np.random.RandomState(920)
+    n = 18
+    for k in range(n):
+        a = 2 * math.pi * (k + rng.uniform(0.2, 0.8)) / n
+        b.post(
+            (CORNER_R * math.cos(a), CORNER_R * math.sin(a), 0.0),
+            rng.uniform(0.5, 3.0),
+            STAKE_RADIUS * 0.85,
+            5,
+            atlas.uv("charred"),
+            top_radius=0.1,
+            wobble=0.25,
+            seed=921 + k,
+        )
+    b.post((0.0, 0.0, 0.0), 5.5, 0.46, 8, atlas.uv("charred"), top_radius=0.15, wobble=0.2, seed=940)
+    log(b, atlas, (0.4, 0.3, 2.6), (4.6, 3.2, 0.3), 0.4, region="charred", seed=941, caps=False)
+    b.prop_point("smoke", (0.0, 0.0, 3.0))
+    b.prop_point("embers", (0.8, 0.5, 2.6))
     return b
 
 
 def paint_corner(h, w):
-    c = ground.canvas(h, w, 10.0, 10.0, seed=930, half_x=4.4, half_y=4.4, sharp=2.0, opacity=0.8)
+    c = ground.canvas(h, w, 12.0, 12.0, seed=930, half_x=5.0, half_y=5.0, sharp=2.0, opacity=0.8)
     return c.done()
 
 
@@ -225,44 +342,64 @@ def paint_corner(h, w):
 
 def build_gate(atlas):
     b = MeshBuilder()
-    g = GATE_GAP
-    # The palisade on both sides, its ends turned outwards (crab-claw) towards the causeway.
     for side in (-1, 1):
+        # The palisade on both sides, its ends turned outwards along the causeway (crab-claw): wings at full
+        # height, the tall gate posts at their tips.
         palisade(
             b,
             atlas,
-            [(side * GATE_LENGTH / 2, 0.0), (side * (g + 0.6), 0.0), (side * (g + 0.2), 3.6)],
-            height=HEIGHT + 0.3,
+            [(side * GATE_LENGTH / 2, 0.0), (side * WING_X, 0.0), (side * WING_X, WING_Y)],
             seed=1000 + side,
         )
         b.post(
-            (side * (g + 0.3), 0.0, 0.0),
-            HEIGHT + 1.8,
-            0.4,
+            (side * WING_X, WING_Y + 0.3, 0.0),
+            HEIGHT + 3.0,
+            0.48,
             9,
             atlas.uv("post"),
-            top_radius=0.32,
+            top_radius=0.38,
             cap=atlas.uv("log_ends"),
             wobble=0.1,
             seed=1003 + side,
         )
-        spoil(b, atlas, side * (g + 2.6), side * (GATE_LENGTH / 2 - 1.6), seed=1010 + side)
+        bank(
+            b,
+            atlas,
+            side * (WING_X + 0.6),
+            side * GATE_LENGTH / 2,
+            BANK,
+            BANK_TOP,
+            seed=1010 + side,
+            ends=(side > 0, side < 0),
+        )
+        bank(
+            b,
+            atlas,
+            side * (GATE_GAP + 2.6),
+            side * (GATE_LENGTH / 2 - 1.6),
+            (LIP[0], LIP[1], LIP[1] + 0.3, LIP[2]),
+            1.4,
+            seed=1012 + side,
+        )
     b.prop_point("leaves", (0.0, 0.0, 0.0))  # not `root`: a variant's prop replaces the others at its point
+    b.prop_point("garrisoned", (WING_X + 1.2, WING_Y + 0.5, 0.0))
     return b
 
 
 def build_gate_leaves(closed: bool):
-    """The two wattle hurdles of the passage: across it (closed) or swung back along the claws (open)."""
+    """The two wattle hurdles of the passage: across it, in line with the palisade (closed), or swung out
+    against the wings (open)."""
+    from neolithic_art.lbk_parts import wattle_fence
 
     def build(atlas):
         b = MeshBuilder()
-        g = GATE_GAP
+        g = WING_X - 0.5
         if closed:
-            wattle_fence(b, atlas, [(-g, 0.3), (0.0, 0.3)], height=3.6, seed=1030)
-            wattle_fence(b, atlas, [(0.0, 0.3), (g, 0.3)], height=3.6, seed=1031)
+            wattle_fence(b, atlas, [(-g, 0.3), (0.0, 0.3)], height=5.0, seed=1030)
+            wattle_fence(b, atlas, [(0.0, 0.3), (g, 0.3)], height=5.0, seed=1031)
         else:
             for side in (-1, 1):
-                wattle_fence(b, atlas, [(side * (g - 0.5), 0.6), (side * (g - 0.7), 6.4)], height=3.6, seed=1032 + side)
+                wattle_fence(b, atlas, [(side * g, 0.6), (side * (g - 0.2), 6.4)], height=5.0, seed=1032 + side)
         return b
 
     return build
@@ -272,26 +409,42 @@ def build_gate_foundation(atlas):
     b = MeshBuilder()
     for side in (-1, 1):
         for k in range(5):
-            x = side * (GATE_GAP + (GATE_LENGTH / 2 - GATE_GAP) * k / 4)
-            stake(b, atlas, x, 0.0, 3.4 if k % 2 == 0 else 1.8, 0.16, seed=1040 + 10 * side + k, region="split")
-        b.tube([(side * GATE_GAP, 0.0, 1.5), (side * GATE_LENGTH / 2, 0.0, 1.5)], [0.035, 0.035], 4, atlas.uv("cord"))
-    woodstack(b, atlas, Place(0.0, -3.0, 0.0), length=3.6, rows=3, radius=0.26, seed=1050)
+            x = side * (WING_X + (GATE_LENGTH / 2 - WING_X) * k / 4)
+            stake(b, atlas, x, 0.0, 4.6 if k % 2 == 0 else 2.4, 0.2, seed=1040 + 10 * side + k, region="split")
+        stake(b, atlas, side * WING_X, WING_Y, 4.6, 0.2, seed=1048 + side, region="split")
+        b.tube([(side * WING_X, 0.0, 1.8), (side * GATE_LENGTH / 2, 0.0, 1.8)], [0.04, 0.04], 4, atlas.uv("cord"))
+        b.tube([(side * WING_X, 0.0, 1.8), (side * WING_X, WING_Y, 1.8)], [0.04, 0.04], 4, atlas.uv("cord"))
+    woodstack(b, atlas, Place(0.0, -4.0, 0.0), length=4.4, rows=3, radius=0.3, seed=1050)
     return b
 
 
 def build_gate_ruin(atlas):
     b = MeshBuilder()
-    posts = [(side * (GATE_GAP + 1.4 * k), 0.0) for side in (-1, 1) for k in range(10)]
-    rects = [
-        (
-            side * GATE_GAP if side > 0 else -GATE_LENGTH / 2 + 0.5,
-            -1.0,
-            GATE_LENGTH / 2 - 0.5 if side > 0 else -GATE_GAP,
-            1.0,
+    for side in (-1, 1):
+        lo, hi = sorted((side * (WING_X + 0.3), side * (GATE_LENGTH / 2 - 0.3)))
+        burnt_palisade(b, atlas, lo, hi, seed=1060 + side)
+        bank(
+            b,
+            atlas,
+            side * (WING_X + 0.6),
+            side * GATE_LENGTH / 2,
+            BANK,
+            BANK_TOP,
+            seed=1010 + side,
+            ends=(side > 0, side < 0),
         )
-        for side in (-1, 1)
-    ]
-    ruin(b, atlas, rects, posts, seed=1060, heap_height=0.5)
+        b.post(
+            (side * WING_X, WING_Y + 0.3, 0.0),
+            3.4,
+            0.46,
+            8,
+            atlas.uv("charred"),
+            top_radius=0.15,
+            wobble=0.2,
+            seed=1070 + side,
+        )
+    b.prop_point("smoke", (WING_X + 4.0, 0.0, 1.0))
+    b.prop_point("embers", (-WING_X - 6.0, 0.0, 0.5))
     return b
 
 
@@ -301,9 +454,16 @@ GROUNDS = {
     name: Ground(f"{name}_ground", length + 2.0, DEPTH, paint_ditch(length), pixels_per_metre=18.0)
     for name, length in PIECES.items()
 }
-GROUNDS["corner_post"] = Ground("corner_post_ground", 10.0, 10.0, paint_corner, pixels_per_metre=24.0)
+GROUNDS |= {
+    f"{name}_rubble": Ground(f"{name}_rubble_ground", length + 2.0, DEPTH, paint_ditch(length, scorch=True), 12.0)
+    for name, length in PIECES.items()
+}
+GROUNDS["corner_post"] = Ground("corner_post_ground", 12.0, 12.0, paint_corner, pixels_per_metre=24.0)
 GROUNDS["screened_gate"] = Ground(
     "screened_gate_ground", GATE_LENGTH + 2.0, DEPTH, paint_ditch(GATE_LENGTH, GATE_GAP), pixels_per_metre=18.0
+)
+GROUNDS["screened_gate_rubble"] = Ground(
+    "screened_gate_rubble_ground", GATE_LENGTH + 2.0, DEPTH, paint_ditch(GATE_LENGTH, GATE_GAP, scorch=True), 12.0
 )
 
 ACTORS = []
@@ -316,7 +476,7 @@ for name, length in PIECES.items():
             ground=GROUNDS[name],
             destruction="medium",
             garrison=False,
-            comment=f"Ditch and palisade, a piece of {length:.0f} m: oak stakes and the V-ditch, cut at the joints.",
+            comment=f"Ditch and palisade, a piece of {length:.0f} m: oak stakes, the defenders' bank, the V-ditch.",
         ),
         Actor(
             f"fndn_{name}",
@@ -326,7 +486,11 @@ for name, length in PIECES.items():
             comment="Foundation of a piece of Ditch and palisade.",
         ),
         Actor(
-            f"{name}_rubble", f"{name}_rubble", kind="rubble", comment="Burnt ruin of a piece of Ditch and palisade."
+            f"{name}_rubble",
+            f"{name}_rubble",
+            kind="rubble",
+            ground=GROUNDS[f"{name}_rubble"],
+            comment="Burnt ruin of a piece of Ditch and palisade: charred stakes, the banks and the ditch left.",
         ),
     ]
     MESHES |= {
@@ -344,7 +508,7 @@ ACTORS += [
         ground=GROUNDS["corner_post"],
         destruction="small",
         garrison=False,
-        comment="Corner post of the Ditch and palisade: a ring of stakes round a tall post, on a causeway.",
+        comment="Corner post of the Ditch and palisade: a ring of stakes round an earth platform and a tall post.",
     ),
     Actor(
         "fndn_ditch_post",
@@ -376,7 +540,13 @@ ACTORS += [
         ground=GROUNDS["screened_gate"],
         comment="Foundation of the Screened gate.",
     ),
-    Actor("screened_gate_rubble", "screened_gate_rubble", kind="rubble", comment="Burnt ruin of the Screened gate."),
+    Actor(
+        "screened_gate_rubble",
+        "screened_gate_rubble",
+        kind="rubble",
+        ground=GROUNDS["screened_gate_rubble"],
+        comment="Burnt ruin of the Screened gate.",
+    ),
 ]
 MESHES |= {
     "ditch_post": build_corner,

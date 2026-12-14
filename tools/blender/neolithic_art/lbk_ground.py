@@ -148,6 +148,10 @@ def scorched(width: float, depth: float, seed: int):
 
     def paint(h: int, w: int) -> tuple[Painted, np.ndarray]:
         c = canvas(h, w, width, depth, seed=seed, half_x=width * 0.4, half_y=depth * 0.4, sharp=2.2, opacity=0.95)
+        # A ragged outline: tongues of scorch and unburnt bays, not a rounded rectangle.
+        d = (np.abs(c.x) / (width * 0.42)) ** 2 + (np.abs(c.y) / (depth * 0.42)) ** 2
+        ragged = d + (c.noise(1.6, 23) - 0.5) * 1.3 + (c.noise(2.6, 24) - 0.5) * 0.5
+        c.alpha = smoothstep(1.0, 0.6, ragged) * 0.95
         burn = c.noise(2.2, 21)
         c.rgb = mix(c.rgb, hex_rgb("#2A231C"), (0.45 + 0.45 * burn)[..., None] * (c.alpha[..., None] > 0.05))
         ashy = smoothstep(0.55, 0.8, c.noise(1.4, 22))

@@ -28,13 +28,13 @@
   </Loot>
   <Footprint>
     <Square width="12.0" depth="12.0"/>
-    <Height>8.0</Height>
+    <Height>10.5</Height>
   </Footprint>
   <Obstruction>
     <Static width="8.0" depth="8.0"/>
   </Obstruction>
   <StatusBars>
-    <HeightOffset>21</HeightOffset>
+    <HeightOffset>12.5</HeightOffset>
   </StatusBars>
   <WallPiece>
     <Length>9.0</Length>

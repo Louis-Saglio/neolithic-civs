@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Ditch and palisade, short piece (section 4): the parent's stone cost paid in wood plus half of it in food;
-  health 30 % below the parent's. Footprint and turret points of the Germanic wooden wall.
+  health 30 % below the parent's. Footprint of the Germanic wooden wall.
 -->
 <Entity parent="template_structure_defensive_wall_short">
   <Identity>
@@ -36,13 +36,13 @@
   </Researcher>
   <Footprint>
     <Square width="14.0" depth="12.0"/>
-    <Height>9.0</Height>
+    <Height>7.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="12.0" depth="8.0"/>
   </Obstruction>
   <StatusBars>
-    <HeightOffset>11.3</HeightOffset>
+    <HeightOffset>8.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/neolithic/ditch_short.xml</Actor>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Screened gate (section 4).
+  Screened gate (section 4). The wings are the palisade turned outwards along the passage (crab-claw);
+  the turret points stand on the defenders' bank behind the stakes (tools/blender/lbk_defences.py).
 -->
 <Entity parent="template_structure_defensive_wall_gate">
   <Identity>
@@ -66,39 +67,41 @@
   </Researcher>
   <Footprint>
     <Square width="39.0" depth="12.0"/>
-    <Height>9.0</Height>
+    <Height>9.5</Height>
   </Footprint>
   <Obstruction>
     <Obstructions>
       <Right width="12" depth="6.5" x="12.0" z="0"/>
       <Left width="12" depth="6.5" x="-12.0" z="0"/>
       <Door width="12" depth="6.5" x="0" z="0"/>
+      <WingLeft width="1.5" depth="7.4" x="-6.75" z="3.7"/>
+      <WingRight width="1.5" depth="7.4" x="6.75" z="3.7"/>
     </Obstructions>
   </Obstruction>
   <StatusBars>
-    <HeightOffset>19.0</HeightOffset>
+    <HeightOffset>11.0</HeightOffset>
   </StatusBars>
   <TurretHolder>
     <TurretPoints>
       <One>
-        <X>3</X>
-        <Y>9.5</Y>
-        <Z>2</Z>
+        <X>9.0</X>
+        <Y>2.5</Y>
+        <Z>-1.5</Z>
       </One>
       <Two>
-        <X>-3</X>
-        <Y>9.5</Y>
-        <Z>2</Z>
+        <X>-9.0</X>
+        <Y>2.5</Y>
+        <Z>-1.5</Z>
       </Two>
       <Three>
-        <X>8</X>
-        <Y>9.5</Y>
-        <Z>0</Z>
+        <X>13.5</X>
+        <Y>2.5</Y>
+        <Z>-1.5</Z>
       </Three>
       <Four>
-        <X>-8</X>
-        <Y>9.5</Y>
-        <Z>0</Z>
+        <X>-13.5</X>
+        <Y>2.5</Y>
+        <Z>-1.5</Z>
       </Four>
     </TurretPoints>
   </TurretHolder>
