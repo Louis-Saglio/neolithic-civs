@@ -561,7 +561,8 @@ def storage_pit(
     """A beehive-shaped storage pit, seen from above ground.
 
     sealed: a low dome of clay over the mouth with a rim of trodden loam; open: the dark mouth with its
-    clay cap broken beside it and a jar ready; covered: a hide stretched over the mouth, held by stones."""
+    clay cap broken beside it and a jar ready; covered: a hide (player colour) stretched over the mouth,
+    held by stones."""
     dome(b, atlas, "earth", x, y, radius * 1.35, radius * 1.35, 0.25, seed=seed, sides=14, stacks=3)
     if state == "sealed":
         dome(
@@ -590,7 +591,7 @@ def storage_pit(
                 seed + k,
             )
     else:
-        u0, v0, u1, v1 = atlas.uv("hide_plain", 0.05, 0.05, 0.95, 0.95)
+        u0, v0, u1, v1 = atlas.uv("hide", 0.05, 0.05, 0.95, 0.95)  # the owner's colour
 
         def cover(s: float, t: float) -> tuple[float, float, float]:
             xx, yy = (s - 0.5) * 2 * radius * 1.1, (t - 0.5) * 2 * radius * 1.1
@@ -852,8 +853,8 @@ def shelter(
     place: Place,
     width: float,
     length: float,
-    eave: float = 3.6,
-    pitch: float = 45.0,
+    eave: float = 4.2,
+    pitch: float = 38.0,
     seed: int = 0,
     walls: Sequence[str] = (),
 ) -> None:
@@ -1068,3 +1069,223 @@ def house_posts(house: Longhouse, x_shift: float = 0.0, y_shift: float = 0.0) ->
             for x in (-house.wall_x * 0.45, 0.0, house.wall_x * 0.45):
                 posts.append((x + x_shift, y + y_shift))
     return posts
+
+
+# ------------------------------------------------------------------ crafts and goods
+
+
+def half_log(
+    b: MeshBuilder, atlas: Atlas, start: Sequence[float], end: Sequence[float], radius: float, seed: int = 0
+) -> None:
+    """Half of a split oak trunk lying on its bark, the split face up; `start` and `end` are on the split
+    face, `radius` above the ground."""
+    s, e = np.asarray(start, float), np.asarray(end, float)
+    d = (e - s) / float(np.linalg.norm(e - s))
+    side = np.array([-d[1], d[0], 0.0])
+    up = np.array([0.0, 0.0, 1.0])
+    n = 8
+    bark = atlas.uv("post")
+    for k in range(n):
+        a0, a1 = math.pi * k / n, math.pi * (k + 1) / n
+        p0 = side * math.cos(a0) * radius - up * math.sin(a0) * radius
+        p1 = side * math.cos(a1) * radius - up * math.sin(a1) * radius
+        u0, u1 = bark[0] + (bark[2] - bark[0]) * k / n, bark[0] + (bark[2] - bark[0]) * (k + 1) / n
+        b.polygon(
+            [s + p0, s + p1, e + p1, e + p0],
+            [(u0, bark[1]), (u1, bark[1]), (u1, bark[3]), (u0, bark[3])],
+            smooth=("half", seed),
+            outward_from=(s + e) / 2 + up * radius * 0.5,
+        )
+    face = [s + side * radius, e + side * radius, e - side * radius, s - side * radius]
+    b.quad(*face, uv=atlas.uv("split", 0.1, 0.0, 0.5, 1.0), outward_from=(s + e) / 2 - up * radius)
+    lu = atlas.uv("log_ends")
+    for end_c, other in ((s, e), (e, s)):
+        pts = [
+            end_c + side * math.cos(math.pi * k / n) * radius - up * math.sin(math.pi * k / n) * radius
+            for k in range(n + 1)
+        ]
+        uvs = [
+            (
+                lu[0] + (lu[2] - lu[0]) * (0.5 + 0.5 * math.cos(math.pi * k / n)),
+                lu[1] + (lu[3] - lu[1]) * (0.5 - 0.5 * math.sin(math.pi * k / n)),
+            )
+            for k in range(n + 1)
+        ]
+        b.polygon(pts, uvs, outward_from=other)
+
+
+def block(
+    b: MeshBuilder, atlas: Atlas, x: float, y: float, radius: float = 0.5, height: float = 1.0, seed: int = 0
+) -> None:
+    """A chopping block or seat: a short upright log."""
+    b.post(
+        (x, y, 0.0),
+        height,
+        radius,
+        9,
+        atlas.uv("post"),
+        top_radius=radius * 0.97,
+        cap=atlas.uv("log_ends"),
+        wobble=0.06,
+        seed=seed,
+    )
+
+
+def maul(b: MeshBuilder, atlas: Atlas, x: float, y: float, z: float, angle: float = 0.0, seed: int = 0) -> None:
+    """A wooden maul lying down: a heavy club of root wood on a handle."""
+    c, s = math.cos(angle), math.sin(angle)
+    log(b, atlas, (x, y, z + 0.1), (x + 1.4 * c, y + 1.4 * s, z + 0.1), 0.07, seed=seed, caps=False)
+    log(b, atlas, (x + 1.3 * c, y + 1.3 * s, z + 0.2), (x + 2.0 * c, y + 2.0 * s, z + 0.2), 0.22, seed=seed + 1)
+
+
+def wedge(b: MeshBuilder, atlas: Atlas, x: float, y: float, z: float, seed: int = 0) -> None:
+    """A wooden wedge driven into a split."""
+    b.tube(
+        [(x, y, z - 0.25), (x, y, z + 0.35)],
+        [(0.03, 0.14), (0.12, 0.16)],
+        4,
+        atlas.uv("split"),
+        cap=atlas.uv("log_ends"),
+        seed=seed,
+    )
+
+
+def board(
+    b: MeshBuilder,
+    atlas: Atlas,
+    x: float,
+    y: float,
+    length: float,
+    width: float,
+    height: float = 0.9,
+    angle: float = 0.0,
+    seed: int = 0,
+) -> float:
+    """A plank laid on two blocks, a table for goods. Returns the height of its top."""
+    c, s = math.cos(angle), math.sin(angle)
+    for k in (-1, 1):
+        block(b, atlas, x + k * length * 0.35 * c, y + k * length * 0.35 * s, 0.3, height - 0.12, seed=seed + k)
+    hl, hw = length / 2, width / 2
+    corners = [(-hl, -hw), (hl, -hw), (hl, hw), (-hl, hw)]
+    pts = [(x + cx * c - cy * s, y + cx * s + cy * c) for cx, cy in corners]
+    top = [(px, py, height) for px, py in pts]
+    bot = [(px, py, height - 0.12) for px, py in pts]
+    b.quad(*top, uv=atlas.uv("split", 0, 0, 1, 0.5), outward_from=(x, y, 0))
+    for k in range(4):
+        b.quad(
+            bot[k],
+            bot[(k + 1) % 4],
+            top[(k + 1) % 4],
+            top[k],
+            uv=atlas.uv("planks", 0, 0, 0.12, 0.1),
+            outward_from=(x, y, height - 0.06),
+        )
+    return height
+
+
+def basket(
+    b: MeshBuilder,
+    atlas: Atlas,
+    x: float,
+    y: float,
+    radius: float = 0.45,
+    height: float = 0.7,
+    fill: str | None = "grain",
+    seed: int = 0,
+) -> None:
+    """A bark basket (bark bags are known from the Altscherbitz well), filled to the brim."""
+    b.post(
+        (x, y, 0.0),
+        height,
+        radius * 0.85,
+        10,
+        atlas.uv("bark", 0, 0, 1, 0.5),
+        top_radius=radius,
+        wobble=0.05,
+        seed=seed,
+    )
+    if fill:
+        dome(
+            b, atlas, fill, x, y, radius * 0.95, radius * 0.95, 0.2, z=height - 0.06, seed=seed + 1, sides=10, stacks=2
+        )
+
+
+def pack_frame(b: MeshBuilder, atlas: Atlas, place: Place, seed: int = 0) -> None:
+    """An exchange carrier's pack: a bundle tied to a frame of two poles, leaning on a block."""
+    for sx in (-0.4, 0.4):
+        log(b, atlas, place((sx, -0.3, 0.0)), place((sx, 0.5, 2.6)), 0.06, seed=seed)
+    from .camps import bundle
+
+    bundle(
+        b,
+        atlas,
+        Place(place.x, place.y, place.angle + math.pi / 2),
+        length=1.4,
+        radius=0.42,
+        seed=seed,
+        region="hide_plain",
+    )
+
+
+def bead_strings(
+    b: MeshBuilder,
+    atlas: Atlas,
+    place: Place,
+    at: tuple[float, float, float],
+    count: int = 4,
+    drop: float = 1.1,
+    seed: int = 0,
+) -> None:
+    """Strings of *Spondylus* beads hanging from a pole."""
+    ax, ay, az = at
+    for k in range(count):
+        x = ax + (k - (count - 1) / 2) * 0.3
+        pts = [place((x + 0.05 * math.sin(j + k), ay, az - drop * j / 5)) for j in range(6)]
+        b.tube(pts, [0.06] * 6, 5, atlas.uv("shell"), seed=seed + k)
+
+
+def grinding_slab(b: MeshBuilder, atlas: Atlas, x: float, y: float, angle: float = 0.0, seed: int = 0) -> None:
+    """A sandstone slab for grinding adze blades, with a bowl of water beside it."""
+    _blob(b, (x, y, 0.0), 1.1, 0.45, atlas.uv("stones", 0.2, 0.2, 0.8, 0.8), seed, squash=0.55, sides=9, stacks=2)
+    c, s = math.cos(angle), math.sin(angle)
+    stones(b, atlas, x + 0.2 * c, y + 0.2 * s, 0.4, 3, 0.16, "amphibolite", seed=seed + 1, height=0.0)
+    bowl(b, atlas, x + 1.5 * c - 0.6 * s, y + 1.5 * s + 0.6 * c, seed=seed + 2)
+
+
+def goods_hide(
+    b: MeshBuilder, atlas: Atlas, place: Place, width: float, depth: float, goods: str, seed: int = 0
+) -> None:
+    """A hide spread on the ground with goods laid out on it: `flint` blades and cores, `adze` blanks of
+    amphibolite, `shell` beads and arm rings, `pots`."""
+    u = atlas.uv("hide_plain", 0.05, 0.05, 0.95, 0.95)
+
+    def surf(s: float, t: float) -> tuple[float, float, float]:
+        return place(((s - 0.5) * width, (t - 0.5) * depth, 0.06 + 0.04 * float(smooth_noise(s * 3, t * 3, seed=seed))))
+
+    b.grid(surf, 4, 4, u, smooth=("goods", seed))
+    rng = np.random.RandomState(seed)
+    n = 9 if goods != "pots" else 4
+    for k in range(n):
+        lx, ly = (rng.uniform(-0.38, 0.38) * width, rng.uniform(-0.38, 0.38) * depth)
+        x, y, _ = place((lx, ly, 0.0))
+        if goods == "flint":
+            a = rng.uniform(0, math.pi)
+            b.tube(
+                [
+                    (x - 0.35 * math.cos(a), y - 0.35 * math.sin(a), 0.14),
+                    (x + 0.35 * math.cos(a), y + 0.35 * math.sin(a), 0.14),
+                ],
+                [(0.1, 0.03), (0.06, 0.02)],
+                4,
+                atlas.uv("flint", 0.6, 0.6, 0.9, 0.9),
+                seed=seed + k,
+            )
+        elif goods == "adze":
+            _blob(b, (x, y, 0.08), 0.32, 0.18, atlas.uv("amphibolite"), seed + k, squash=0.4, sides=6, stacks=2)
+        elif goods == "shell":
+            if k % 3 == 0:
+                b.tube(ring(x, y, 0.3, 8, 0.16), [0.07] * 8, 5, atlas.uv("shell"), closed=True, seed=seed + k)
+            else:
+                _blob(b, (x, y, 0.08), 0.2, 0.12, atlas.uv("shell"), seed + k, sides=6, stacks=2)
+        else:
+            bowl(b, atlas, x, y, scale=0.9, seed=seed + k, z=0.05)

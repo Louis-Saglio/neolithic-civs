@@ -26,6 +26,10 @@
   longhouse is a full longhouse beside its yard (storage pits, oven,
   woodstack, flint, a small pen), 27 × 33 m instead of 14 × 46 m; the
   Daughter hamlet has a palisaded yard (20 × 22 m).
+- New models replace the stand-ins of the Storage pits, Carpentry yard,
+  Toolmaker's yard, Exchange place, Cattle pen, Timber-lined well, Deep box
+  well, Cemetery and Ritual enclosure, each with its foundation and burnt
+  ruin; footprints brought close to the vanilla buildings of the same role.
 - Livestock, shared by the civilisations: a Cow is born carrying 150 food,
   grows to 300 in 10 minutes and gives milk (1 food every 5 s) while alive,
   wherever it stands; the herd is limited to one Cow per 5 population (at

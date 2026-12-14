@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpentry yard: the burnt ruin left by a destroyed Linear Pottery building (art from tools/blender). -->
+<Entity parent="template_rubble">
+  <VisualActor>
+    <Actor>structures/neolithic/carpentry_yard_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Carpentry yard: wood, stone and flint dropsite (section 4). Model: the Woikos work camp.
+  Carpentry yard: wood, stone and flint dropsite (section 4).
 -->
 <Entity parent="template_structure_economic_storehouse">
   <Identity>
@@ -9,12 +9,15 @@
     <SpecificName>Carpentry yard</SpecificName>
     <History>Timber stacks, split planks and adze work: the yard where the longhouse posts were dressed.</History>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_carpentry_yard</SpawnEntityOnDeath>
+  </Health>
   <Footprint replace="">
-    <Square width="9" depth="9"/>
-    <Height>5.0</Height>
+    <Square width="15" depth="15"/>
+    <Height>6.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="7" depth="7"/>
+    <Static width="13" depth="13"/>
   </Obstruction>
   <Researcher>
     <Technologies datatype="tokens" replace="">
@@ -30,7 +33,7 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/neolithic/work_camp.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <Actor>structures/neolithic/carpentry_yard.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_carpentry_yard.xml</FoundationActor>
   </VisualActor>
 </Entity>

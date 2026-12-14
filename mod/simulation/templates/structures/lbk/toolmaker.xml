@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Toolmaker's yard: craft (section 4). Stand-in model: the Germanic forge.
+  Toolmaker's yard: craft (section 4).
 -->
 <Entity parent="template_structure_military_forge">
   <Identity>
@@ -9,6 +9,9 @@
     <SpecificName>Toolmaker's yard</SpecificName>
     <History>A knapping floor with long blades and cores, grinding slabs for adzes, blanks of dark green amphibolite.</History>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_toolmaker</SpawnEntityOnDeath>
+  </Health>
   <Cost>
     <Resources>
       <wood>150</wood>
@@ -28,10 +31,14 @@
     </Technologies>
   </Researcher>
   <Obstruction>
-    <Static width="20.0" depth="20.0"/>
+    <Static width="16" depth="16"/>
   </Obstruction>
+  <Footprint>
+    <Square width="18" depth="18"/>
+    <Height>6.0</Height>
+  </Footprint>
   <VisualActor>
-    <Actor>structures/germans/forge.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <Actor>structures/neolithic/toolmaker.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_toolmaker.xml</FoundationActor>
   </VisualActor>
 </Entity>

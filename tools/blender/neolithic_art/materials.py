@@ -467,7 +467,7 @@ def loess(h: int, w: int, seed: int = 281) -> Painted:
     """Freshly dug loess and loam (spoil heaps, pit caps, ditch banks): pale yellow-brown, crumbly clods."""
     big = fbm((h, w), beta=3.0, seed=seed)
     clods = fbm((h, w), beta=1.0, seed=seed + 1)
-    rgb = mix(hex_rgb("#9C7F54"), hex_rgb("#C8AC7A"), np.clip(big * 1.1, 0, 1))
+    rgb = mix(hex_rgb("#86693F"), hex_rgb("#AE9164"), np.clip(big * 1.1, 0, 1))
     rgb = mix(rgb, hex_rgb("#6E5638"), smoothstep(0.62, 0.8, clods) * 0.5)
     rgb *= (0.88 + 0.22 * clods)[..., None]
     return Painted(np.clip(rgb, 0, 1), big * 3.0 + clods * 2.0)

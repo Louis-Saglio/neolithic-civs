@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exchange place: the burnt ruin left by a destroyed Linear Pottery building (art from tools/blender). -->
+<Entity parent="template_rubble">
+  <VisualActor>
+    <Actor>structures/neolithic/exchange_place_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

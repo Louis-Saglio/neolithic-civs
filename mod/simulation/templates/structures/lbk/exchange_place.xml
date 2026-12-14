@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Exchange place: barter and trade (section 4). Stand-in model: the Germanic market.
+  Exchange place: barter and trade (section 4).
 -->
 <Entity parent="template_structure_economic_market">
   <Identity>
@@ -9,6 +9,9 @@
     <SpecificName>Exchange place</SpecificName>
     <History>Open ground with racks of flint blades, adze blanks, shell and pots.</History>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_exchange_place</SpawnEntityOnDeath>
+  </Health>
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/lbk/support_trader
@@ -22,14 +25,14 @@
     </Technologies>
   </Researcher>
   <Footprint>
-    <Square width="30.0" depth="30.0"/>
-    <Height>8.0</Height>
+    <Square width="24" depth="24"/>
+    <Height>6.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="30.0" depth="30.0"/>
+    <Static width="22" depth="22"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/germans/market.xml</Actor>
-    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+    <Actor>structures/neolithic/exchange_place.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_exchange_place.xml</FoundationActor>
   </VisualActor>
 </Entity>

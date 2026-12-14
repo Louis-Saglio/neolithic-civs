@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Cemetery: worship (section 4), health 30 % below the parent's. Stand-in model: the Germanic temple.
+  Cemetery: worship (section 4), health 30 % below the parent's.
 -->
 <Entity parent="template_structure_civic_temple">
   <Identity>
@@ -17,6 +17,7 @@
     </Resources>
   </Cost>
   <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_cemetery</SpawnEntityOnDeath>
     <Max>1400</Max>
   </Health>
   <Loot>
@@ -37,13 +38,13 @@
     </Technologies>
   </Researcher>
   <Footprint>
-    <Square width="30.0" depth="24.0"/>
+    <Square width="24" depth="22"/>
   </Footprint>
   <Obstruction>
-    <Static width="28.0" depth="22.0"/>
+    <Static width="22" depth="20"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/germans/temple.xml</Actor>
-    <FoundationActor>structures/fndn_7x5.xml</FoundationActor>
+    <Actor>structures/neolithic/cemetery.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_cemetery.xml</FoundationActor>
   </VisualActor>
 </Entity>

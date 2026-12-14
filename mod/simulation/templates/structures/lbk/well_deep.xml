@@ -15,4 +15,7 @@
       structures/lbk_deep_well_capture
     </Auras>
   <Upgrade disable=""/>
+  <VisualActor>
+    <Actor>structures/neolithic/well_deep.xml</Actor>
+  </VisualActor>
 </Entity>

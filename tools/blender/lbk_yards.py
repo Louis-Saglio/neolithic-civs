@@ -1,0 +1,421 @@
+"""The work yards of Linear Pottery: Storage pits, Carpentry yard, Toolmaker's yard and Exchange place,
+each with its foundation, its ruin and its ground decal.
+
+    blender -b --factory-startup --python tools/blender/lbk_yards.py -- --out mod/art
+
+Archaeology (docs/research/linear-pottery.md): beehive-shaped storage pits sealed for years (3.3, 5.3);
+oak felled with adzes, split with wooden wedges and mauls, cut with adze work and burning charcoal, split
+again to boards (3.4, 6.4); flint from residual loams, long blades from cores, adze blanks of dark
+green amphibolite ground on site (5.3, 6.1); long-distance exchange of flint, adze rock, *Spondylus*
+shell and pottery (5.3, 9.4). No building is attested for these trades: the shelters are hypotheses
+(docs/civs/linear-pottery.md, section 14).
+"""
+
+import math
+import os
+import sys
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from neolithic_art import lbk_ground as ground
+from neolithic_art.camps import Place, bundle
+from neolithic_art.geometry import MeshBuilder
+from neolithic_art.lbk_parts import (
+    basket,
+    bead_strings,
+    block,
+    board,
+    bowl,
+    goods_hide,
+    grinding_slab,
+    half_log,
+    hanging_hide,
+    hearth,
+    jar,
+    log,
+    maul,
+    pack_frame,
+    plank_stack,
+    quern,
+    rack,
+    ruin,
+    sheaf,
+    shelter,
+    site,
+    stake,
+    stones,
+    storage_pit,
+    trunk,
+    wedge,
+    woodstack,
+)
+from neolithic_art.structures import Actor, Ground, Structure, main
+
+
+def shelter_posts(x: float, y: float, width: float, length: float, angle: float = 0.0) -> list[tuple[float, float]]:
+    """The posts of a `shelter`, for its foundation and ruin."""
+    c, s = math.cos(angle), math.sin(angle)
+    ny = max(2, round(length / 3.0) + 1)
+    pts = [(sx * width / 2, -length / 2 + length * j / (ny - 1)) for sx in (-1, 1) for j in range(ny)]
+    return [(x + px * c - py * s, y + px * s + py * c) for px, py in pts]
+
+
+def rect_of(x: float, y: float, width: float, length: float, angle: float = 0.0) -> tuple[float, float, float, float]:
+    if abs(math.sin(angle)) > 0.7:
+        width, length = length, width
+    return (x - width / 2, y - length / 2, x + width / 2, y + length / 2)
+
+
+# ------------------------------------------------------------------ Storage pits (16 x 16 m)
+
+PIT_SHELTER = (-3.6, 0.8, 5.4, 8.0, 0.0)  # x, y, width, length, angle
+PITS = [
+    (3.0, 4.2, 1.4, "sealed"),
+    (4.4, -0.8, 1.3, "sealed"),
+    (0.6, -4.6, 1.35, "open"),
+    (4.6, -5.2, 1.2, "covered"),
+    (-4.4, -5.6, 1.2, "sealed"),
+]
+
+
+def build_pits(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = PIT_SHELTER
+    shelter(b, atlas, Place(x, y, a), w, ln, eave=3.3, seed=101, walls=("x-",))
+    for k, (px, py, r, state) in enumerate(PITS):
+        storage_pit(b, atlas, px, py, r, seed=110 + k, state=state)
+    # The open pit: a notched log to climb down, a basket waiting.
+    log(b, atlas, (0.6, -4.6, -0.5), (1.6, -3.4, 2.8), 0.12, seed=120)
+    basket(b, atlas, 2.2, -3.2, seed=121)
+    # Under the shelter: jars, sacks, sheaves, a quern.
+    for k, (jx, jy) in enumerate([(-4.6, 3.6), (-3.8, 4.3), (-4.8, 2.4), (-2.6, 3.9)]):
+        jar(b, atlas, jx, jy, scale=1.0 if k % 2 else 0.85, seed=130 + k)
+    bundle(b, atlas, Place(-4.2, -0.6, 0.3), length=1.6, radius=0.45, seed=134)
+    bundle(b, atlas, Place(-4.4, 0.6, -0.2), length=1.5, radius=0.42, seed=135)
+    quern(b, atlas, -2.4, -1.6, angle=1.2, seed=136)
+    for k, (sx, sy) in enumerate([(5.6, 5.4), (6.2, 4.6), (5.0, 6.2), (6.4, 6.0), (5.8, 3.8)]):
+        sheaf(b, atlas, sx, sy, lean=0.3, seed=140 + k)
+    bowl(b, atlas, 1.8, 5.8, seed=146)
+    return b
+
+
+def build_pits_foundation(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = PIT_SHELTER
+    site(b, atlas, rect_of(x, y, w, ln, a), shelter_posts(x, y, w, ln, a), seed=150, height=3.0)
+    for k, (px, py, r, _) in enumerate(PITS[:3]):
+        storage_pit(b, atlas, px, py, r, seed=151 + k, state="open")
+    woodstack(b, atlas, Place(4.5, 5.0, 0.0), length=3.0, rows=3, radius=0.25, seed=155)
+    return b
+
+
+def build_pits_ruin(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = PIT_SHELTER
+    ruin(b, atlas, [rect_of(x, y, w + 1.0, ln + 1.0, a)], shelter_posts(x, y, w, ln, a), seed=156, heap_height=0.9)
+    for k, (px, py, r, _) in enumerate(PITS):
+        storage_pit(b, atlas, px, py, r, seed=157 + k, state="open")
+    return b
+
+
+def paint_pits_ground(h, w):
+    c = ground.canvas(h, w, 20.0, 20.0, seed=400, half_x=8.8, half_y=8.8, sharp=3.0)
+    ground.stain(c, [(2.0, 0.0, 6.0)], "#C2A878", 0.35)  # threshing floor, beaten and pale
+    ground.debris(c, [(2.5, 1.0, 6.0)], colour="#D8C58E", density=0.82)  # chaff
+    ground.pits(c, [(px, py, r * 1.55, r * 1.55) for px, py, r, _ in PITS], depth=3.0)
+    return c.done()
+
+
+# ------------------------------------------------------------------ Carpentry yard (15 x 15 m)
+
+CARP_SHELTER = (-0.5, -4.6, 7.0, 3.6, math.pi / 2)
+
+
+def build_carpentry(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = CARP_SHELTER
+    shelter(b, atlas, Place(x, y, a), ln, w, eave=3.2, seed=201, walls=("x-",))
+    # An oak trunk on bearers, split open with wedges; the two halves of another beside it.
+    for k, by in enumerate((-2.0, 3.2)):
+        log(b, atlas, (-5.8, by, 0.22), (-1.2, by + 0.2, 0.22), 0.2, seed=210 + k)
+    trunk(b, atlas, (-4.6, -2.6, 0.95), (-3.9, 4.2, 0.95), 0.62, seed=212, charred_end=True)
+    for k in range(3):
+        wedge(b, atlas, -4.42 + k * 0.03, -1.4 + k * 2.0, 1.45, seed=213 + k)
+    half_log(b, atlas, (-2.2, -2.2, 0.5), (-1.7, 4.0, 0.5), 0.5, seed=216)
+    half_log(b, atlas, (-0.9, -2.0, 0.48), (-0.5, 3.8, 0.48), 0.48, seed=217)
+    maul(b, atlas, -3.0, -3.4, 0.0, angle=0.4, seed=218)
+    bundle(b, atlas, Place(1.2, -5.6, 0.0), length=2.0, radius=0.5, seed=228, region="hide")  # tools wrapped in a hide
+    block(b, atlas, 1.6, 0.4, radius=0.55, height=1.1, seed=219)
+    maul(b, atlas, 1.2, 0.2, 1.1, angle=-0.6, seed=220)
+    plank_stack(b, atlas, Place(4.2, 2.4, 0.0), length=4.6, width=0.6, layers=5, seed=221)
+    woodstack(b, atlas, Place(4.8, -2.8, math.pi / 2), length=2.6, rows=4, radius=0.26, seed=222)
+    hearth(b, atlas, 1.6, 4.8, radius=0.8, seed=223)
+    trunk(b, atlas, (2.6, 5.6, 0.4), (-0.4, 6.0, 0.36), 0.4, seed=224, charred_end=True)
+    # Stone and flint are brought here too.
+    stones(b, atlas, 5.4, 5.8, 1.0, 12, 0.3, "flint", seed=225)
+    stones(b, atlas, -5.2, 6.0, 0.9, 9, 0.32, "amphibolite", seed=226)
+    basket(b, atlas, 4.0, 6.2, fill="flint", seed=227)
+    return b
+
+
+def build_carpentry_foundation(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = CARP_SHELTER
+    site(b, atlas, rect_of(x, y, w, ln, a), shelter_posts(x, y, ln, w, a), seed=230, height=2.8)
+    trunk(b, atlas, (-4.6, -2.6, 0.6), (-3.9, 4.2, 0.6), 0.6, seed=231)
+    woodstack(b, atlas, Place(3.5, 1.5, 0.0), length=3.0, rows=3, radius=0.26, seed=232)
+    return b
+
+
+def build_carpentry_ruin(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = CARP_SHELTER
+    ruin(b, atlas, [rect_of(x, y, w + 1.0, ln + 1.0, a)], shelter_posts(x, y, ln, w, a), seed=233, heap_height=0.9)
+    log(b, atlas, (-4.6, -2.6, 0.5), (-3.9, 4.2, 0.5), 0.55, region="charred", seed=234)
+    stones(b, atlas, 5.4, 5.8, 1.0, 10, 0.3, "flint", seed=225)
+    return b
+
+
+def paint_carpentry_ground(h, w):
+    c = ground.canvas(h, w, 19.0, 19.0, seed=410, half_x=8.2, half_y=8.2, sharp=3.0)
+    ground.debris(c, [(-2.5, 1.0, 5.5), (1.6, 0.4, 2.5)], colour="#C9A86E", density=0.8)  # chips
+    ground.ash(c, [(1.6, 4.8, 1.2)])
+    ground.debris(c, [(5.0, 5.6, 2.0)], colour="#E0D8C6", density=0.86)
+    return c.done()
+
+
+# ------------------------------------------------------------------ Toolmaker's yard (18 x 18 m)
+
+TOOL_SHELTER = (0.0, -5.4, 9.0, 4.4, math.pi / 2)
+
+
+def build_toolmaker(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = TOOL_SHELTER
+    shelter(b, atlas, Place(x, y, a), ln, w, eave=3.3, seed=301, walls=("x-",))
+    # Under the shelter: hafts drying on a rack, blanks of adze rock on a board.
+    spots = rack(b, atlas, Place(-2.2, -6.4, 0.0), width=3.4, height=2.6, levels=2, seed=302)
+    for k, (sx, sy, sz) in enumerate(spots[::2]):
+        log(b, atlas, (sx, sy, sz), (sx + 0.25, sy + 0.6, sz - 1.5), 0.06, region="split", seed=303 + k)
+    top = board(b, atlas, 2.4, -5.6, 3.6, 1.0, seed=310)
+    for k in range(6):
+        stones(b, atlas, 1.0 + k * 0.55, -5.6, 0.05, 1, 0.16, "amphibolite", seed=311 + k, height=0.0)
+        del k
+    del top
+    # The knapping floor: seats, cores and nodules.
+    for k, (sx, sy) in enumerate([(-4.0, 1.2), (-1.4, 2.6), (-4.6, 4.0)]):
+        block(b, atlas, sx, sy, radius=0.45, height=0.8, seed=320 + k)
+    stones(b, atlas, -2.6, 0.4, 1.2, 16, 0.3, "flint", seed=323)
+    stones(b, atlas, -6.4, 6.0, 1.4, 20, 0.34, "flint", seed=324)
+    basket(b, atlas, -2.8, 4.6, fill="flint", seed=325)
+    # Grinding the adzes: sandstone slabs with water, a heap of amphibolite.
+    grinding_slab(b, atlas, 3.2, 1.4, angle=0.3, seed=330)
+    grinding_slab(b, atlas, 5.8, 3.6, angle=2.0, seed=333)
+    stones(b, atlas, 6.2, -0.8, 1.0, 12, 0.32, "amphibolite", seed=336)
+    hearth(b, atlas, 1.0, 5.6, radius=0.75, seed=337)
+    goods_hide(b, atlas, Place(-0.6, 3.2, 0.4), 2.4, 1.8, "flint", seed=345)
+    goods_hide(b, atlas, Place(3.6, -2.0, -0.3), 2.2, 1.6, "adze", seed=346)
+    basket(b, atlas, 6.6, 1.6, fill="flint", seed=347)
+    hide_place = Place(5.4, 6.8, 0.0)
+    rack(b, atlas, hide_place, width=2.8, height=2.8, levels=1, seed=338)
+    hanging_hide(b, atlas, hide_place, (0.0, 0.0, 2.6), width=2.2, drop=1.8, region="hide", seed=339)
+    return b
+
+
+def build_toolmaker_foundation(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = TOOL_SHELTER
+    site(b, atlas, rect_of(x, y, w, ln, a), shelter_posts(x, y, ln, w, a), seed=340, height=2.8)
+    stones(b, atlas, -2.6, 1.0, 1.2, 14, 0.3, "flint", seed=341)
+    woodstack(b, atlas, Place(4.0, 2.5, 0.0), length=3.0, rows=3, radius=0.25, seed=342)
+    return b
+
+
+def build_toolmaker_ruin(atlas):
+    b = MeshBuilder()
+    x, y, w, ln, a = TOOL_SHELTER
+    ruin(b, atlas, [rect_of(x, y, w + 1.0, ln + 1.0, a)], shelter_posts(x, y, ln, w, a), seed=343, heap_height=0.9)
+    stones(b, atlas, -2.6, 0.4, 1.2, 12, 0.3, "flint", seed=323)
+    grinding_slab(b, atlas, 3.2, 1.4, angle=0.3, seed=330)
+    return b
+
+
+def paint_toolmaker_ground(h, w):
+    c = ground.canvas(h, w, 23.0, 23.0, seed=420, half_x=10.2, half_y=10.2, sharp=3.0)
+    ground.debris(c, [(-3.0, 2.0, 4.5), (-6.0, 6.0, 2.5)], colour="#E4DCCA", density=0.78)  # knapping debris
+    ground.debris(c, [(-3.0, 2.0, 4.0)], colour="#4A4038", density=0.86)  # dark flint flakes
+    ground.stain(c, [(3.2, 1.4, 2.2), (5.8, 3.6, 2.2)], "#5E5A4E", 0.45)  # grinding mud
+    ground.ash(c, [(1.0, 5.6, 1.0)])
+    return c.done()
+
+
+# ------------------------------------------------------------------ Exchange place (24 x 24 m)
+
+EX_SHELTERS = [(-6.2, -5.8, 5.6, 4.6, 0.0), (6.4, -5.4, 5.2, 4.6, 0.0)]
+EX_GOODS = [
+    (-3.6, 4.2, 0.3, "flint"),
+    (3.8, 4.6, -0.4, "adze"),
+    (-6.6, 0.6, 1.4, "shell"),
+    (6.8, 0.8, 1.7, "pots"),
+    (0.4, 7.4, 0.1, "shell"),
+    (-1.8, -4.8, 0.2, "flint"),
+]
+
+
+def build_exchange(atlas):
+    b = MeshBuilder()
+    for k, (x, y, w, ln, a) in enumerate(EX_SHELTERS):
+        shelter(b, atlas, Place(x, y, a), w, ln, eave=3.2, seed=401 + k)
+    # Racks of goods: shell beads, hides, flint blades bundled.
+    for k, (rx, ry, ra) in enumerate([(-8.4, 3.6, 0.3), (8.6, 3.0, -0.3), (0.0, -9.6, 0.0)]):
+        place = Place(rx, ry, ra)
+        spots = rack(b, atlas, place, width=3.8, height=3.4, levels=1, seed=410 + k)
+        if k == 0:
+            bead_strings(b, atlas, place, (-0.8, 0.0, 3.2), count=4, seed=420)
+            hanging_hide(b, atlas, place, (0.9, 0.0, 3.2), width=1.6, drop=2.0, region="hide", seed=421)
+        elif k == 1:
+            hanging_hide(b, atlas, place, (-0.8, 0.0, 3.2), width=1.6, drop=2.0, region="hide_plain", seed=422)
+            bead_strings(b, atlas, place, (0.9, 0.0, 3.2), count=3, seed=423)
+        else:
+            hanging_hide(b, atlas, place, (0.0, 0.0, 3.2), width=3.0, drop=2.2, region="hide", seed=424)
+        del spots
+    # Boards with flint blades, adze blanks and pots.
+    top = board(b, atlas, -4.2, 6.6, 3.4, 1.0, angle=0.2, seed=430)
+    stones(b, atlas, -4.2, 6.6, 1.2, 8, 0.14, "flint", seed=431, height=0.0)
+    top = board(b, atlas, 4.4, 6.8, 3.4, 1.0, angle=-0.2, seed=432)
+    for k in range(4):
+        stones(b, atlas, 3.2 + k * 0.8, 6.8 - k * 0.15, 0.05, 1, 0.18, "amphibolite", seed=433 + k, height=0.0)
+    del top
+    for k, (jx, jy) in enumerate(
+        [(-6.6, -2.2), (-5.8, -1.6), (-6.4, -1.0), (6.4, -1.4), (7.2, -2.0), (0.8, 9.4), (-0.4, 9.8)]
+    ):
+        jar(b, atlas, jx, jy, scale=0.8 + 0.2 * (k % 2), seed=440 + k)
+    for k, (bx, by) in enumerate([(-1.0, 8.6), (1.8, 8.4)]):
+        bowl(b, atlas, bx, by, seed=450 + k)
+    for k, (gx, gy, ga, goods) in enumerate(EX_GOODS):
+        goods_hide(b, atlas, Place(gx, gy, ga), 2.6, 1.9, goods, seed=500 + 10 * k)
+    stones(b, atlas, -9.0, -1.4, 1.0, 12, 0.3, "flint", seed=470)
+    basket(b, atlas, -8.4, -3.0, fill="flint", seed=471)
+    basket(b, atlas, 9.0, -2.6, fill="grain", seed=472)
+    # Bundles and packs of the carriers, a hearth to sit at.
+    bundle(b, atlas, Place(-7.0, -6.4, 0.4), length=1.6, radius=0.45, seed=460, region="hide_plain")
+    bundle(b, atlas, Place(6.4, -6.0, -0.3), length=1.5, radius=0.42, seed=461)
+    pack_frame(b, atlas, Place(-2.8, -3.6, 0.6), seed=462)
+    pack_frame(b, atlas, Place(3.0, -3.2, -0.5), seed=463)
+    hearth(b, atlas, 0.0, 0.6, radius=1.0, seed=464)
+    for k, a in enumerate((0.3, 2.4, 4.4)):
+        log(
+            b,
+            atlas,
+            (2.8 * math.cos(a) - 0.9 * math.sin(a), 0.6 + 2.8 * math.sin(a) + 0.9 * math.cos(a), 0.35),
+            (2.8 * math.cos(a) + 0.9 * math.sin(a), 0.6 + 2.8 * math.sin(a) - 0.9 * math.cos(a), 0.35),
+            0.32,
+            seed=465 + k,
+        )
+    # Boundary posts at the corners of the place.
+    for k, (sx, sy) in enumerate([(-10.4, -10.4), (10.4, -10.4), (10.4, 10.4), (-10.4, 10.4)]):
+        stake(b, atlas, sx, sy, 4.4, 0.26, seed=480 + k)
+    b.prop_point("hearth", (0.0, 0.6, 0.2))
+    return b
+
+
+def build_exchange_foundation(atlas):
+    b = MeshBuilder()
+    for k, (x, y, w, ln, a) in enumerate(EX_SHELTERS):
+        site(b, atlas, rect_of(x, y, w, ln, a), shelter_posts(x, y, w, ln, a), seed=480 + k, height=2.6)
+    for k, (sx, sy) in enumerate([(-10.4, -10.4), (10.4, -10.4), (10.4, 10.4), (-10.4, 10.4)]):
+        stake(b, atlas, sx, sy, 2.2, 0.22, seed=482 + k)
+    woodstack(b, atlas, Place(0.0, 4.0, 0.0), length=3.0, rows=3, radius=0.25, seed=486)
+    return b
+
+
+def build_exchange_ruin(atlas):
+    b = MeshBuilder()
+    rects = [rect_of(x, y, w + 1.0, ln + 1.0, a) for x, y, w, ln, a in EX_SHELTERS]
+    posts = [p for x, y, w, ln, a in EX_SHELTERS for p in shelter_posts(x, y, w, ln, a)]
+    ruin(b, atlas, rects, posts, seed=487, heap_height=0.8)
+    for k, (jx, jy) in enumerate([(-4.0, 6.0), (4.0, 6.6), (0.6, 9.0)]):
+        bowl(b, atlas, jx, jy, seed=490 + k)
+    return b
+
+
+def paint_exchange_ground(h, w):
+    c = ground.canvas(h, w, 28.0, 28.0, seed=430, half_x=12.4, half_y=12.4, sharp=2.6)
+    ground.ash(c, [(0.0, 0.6, 1.4)])
+    ground.debris(c, [(-4.2, 6.6, 3.0), (0.0, 0.0, 9.0)], colour="#E4DCCA", density=0.88)
+    ground.debris(c, [(-8.4, 3.6, 2.5)], colour="#D07A52", density=0.9)  # broken shell beads
+    return c.done()
+
+
+# ------------------------------------------------------------------ the structure
+
+GROUNDS = {
+    "storage_pits_ground": Ground("storage_pits_ground", 20.0, 20.0, paint_pits_ground, pixels_per_metre=26.0),
+    "carpentry_yard_ground": Ground("carpentry_yard_ground", 19.0, 19.0, paint_carpentry_ground, pixels_per_metre=26.0),
+    "toolmaker_ground": Ground("toolmaker_ground", 23.0, 23.0, paint_toolmaker_ground, pixels_per_metre=22.0),
+    "exchange_place_ground": Ground("exchange_place_ground", 28.0, 28.0, paint_exchange_ground, pixels_per_metre=18.0),
+}
+
+ACTORS = []
+for name, ground_name, what, size, extra in [
+    (
+        "storage_pits",
+        "storage_pits_ground",
+        "Storage pits: sealed beehive pits and a thatched shelter with jars, sacks and sheaves.",
+        "medium",
+        [],
+    ),
+    (
+        "carpentry_yard",
+        "carpentry_yard_ground",
+        "Carpentry yard: oak trunks split with wedges, planks, a charring fire, flint and adze rock.",
+        "medium",
+        [],
+    ),
+    (
+        "toolmaker",
+        "toolmaker_ground",
+        "Toolmaker's yard: knapping floor, grinding slabs for adzes, hafts drying under a shelter.",
+        "medium",
+        [],
+    ),
+    (
+        "exchange_place",
+        "exchange_place_ground",
+        "Exchange place: open ground with racks of shell beads and hides, boards of blades and adze blanks, pots.",
+        "large",
+        [("particle/smoke_light.xml", "hearth")],
+    ),
+]:
+    ACTORS += [
+        Actor(name, name, ground=GROUNDS[ground_name], props=extra, destruction=size, comment=what),
+        Actor(
+            f"fndn_{name}",
+            f"fndn_{name}",
+            kind="foundation",
+            ground=GROUNDS[ground_name],
+            comment=f"Foundation of the {what.split(':')[0]}.",
+        ),
+        Actor(f"{name}_rubble", f"{name}_rubble", kind="rubble", comment=f"Burnt ruin of the {what.split(':')[0]}."),
+    ]
+
+MESHES = {
+    "storage_pits": build_pits,
+    "fndn_storage_pits": build_pits_foundation,
+    "storage_pits_rubble": build_pits_ruin,
+    "carpentry_yard": build_carpentry,
+    "fndn_carpentry_yard": build_carpentry_foundation,
+    "carpentry_yard_rubble": build_carpentry_ruin,
+    "toolmaker": build_toolmaker,
+    "fndn_toolmaker": build_toolmaker_foundation,
+    "toolmaker_rubble": build_toolmaker_ruin,
+    "exchange_place": build_exchange,
+    "fndn_exchange_place": build_exchange_foundation,
+    "exchange_place_rubble": build_exchange_ruin,
+}
+
+STRUCTURE = Structure("yards", MESHES, ACTORS, list(GROUNDS.values()))
+
+if __name__ == "__main__":
+    main(STRUCTURE)

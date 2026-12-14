@@ -155,6 +155,17 @@ PRESETS |= {
     "longhouse_great": _preset(
         "longhouse_great", 1.6, [(3.0, -27.0), (-8.0, 0.0)], None, "structures/lbk/great_longhouse"
     ),
+    "storage_pits": _preset("storage_pits", 0.55, [(1.0, -8.5), (-7.5, 2.0)], None, "structures/lbk/storage_pits"),
+    "carpentry_yard": _preset("carpentry_yard", 0.55, [(1.0, -8.0), (7.5, 2.0)], None, "structures/lbk/carpentry_yard"),
+    "toolmaker": _preset("toolmaker", 0.6, [(1.0, -9.5), (-9.5, 2.0)], None, "structures/lbk/toolmaker"),
+    "cattle_pen": _preset("cattle_pen", 0.6, [(1.0, -10.5), (0.0, 0.0)], None, "structures/lbk/cattle_pen"),
+    "well": _preset("well", 0.45, [(1.0, -5.0), (-4.5, 1.0)], None, "structures/lbk/well"),
+    "well_deep": _preset("well_deep", 0.45, [(1.0, -5.0), (-4.5, 1.0)], None, "structures/lbk/well_deep"),
+    "cemetery": _preset("cemetery", 0.8, [(1.0, -12.0), (-2.0, 0.0)], None, "structures/lbk/cemetery"),
+    "ritual_enclosure": _preset(
+        "ritual_enclosure", 1.3, [(1.0, -21.0), (0.0, 2.5)], None, "structures/lbk/ritual_enclosure"
+    ),
+    "exchange_place": _preset("exchange_place", 0.8, [(1.0, -12.5), (0.0, 3.0)], None, "structures/lbk/exchange_place"),
 }
 
 

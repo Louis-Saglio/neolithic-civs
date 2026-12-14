@@ -237,7 +237,9 @@ builds (the building, its foundation, its ruin), the ground decals it paints
 and the actors that assemble them, all generated. The parts shared by the
 buildings are in `neolithic_art/lbk_parts.py` (the longhouse in sections,
 storage pits, woodstacks, fences, shelters, foundations, ruins) and
-`neolithic_art/lbk_ground.py` (decals).
+`neolithic_art/lbk_ground.py` (decals). Scripts: `lbk_longhouses.py`,
+`lbk_yards.py` (Storage pits, Carpentry yard, Toolmaker's yard, Exchange
+place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure).
 
 - **Scale.** 0 A.D.'s people are about 3.8 m tall in mesh units, 2.2 times a
   real person. Heights of buildings are 1.5 to 2 times the real ones,
@@ -268,6 +270,14 @@ storage pits, woodstacks, fences, shelters, foundations, ruins) and
 | Founders' longhouse | 27 × 33 m | a full longhouse (29 m) beside its yard: storage pits, oven, woodstack and trunks, flint and adze rock, a small pen |
 | Daughter hamlet | 20 × 22 m | a longhouse of two sections (18 m) beside a palisaded yard with flint |
 | Great longhouse | 16 × 54 m | 48 m of walls, ridge 12 m, a hearth before the door |
+| Storage pits | 16 × 16 m | beehive pits (sealed, open, covered), a thatched shelter with jars, sacks and a quern, sheaves |
+| Carpentry yard | 15 × 15 m | an oak trunk split with wedges on bearers, half-trunks, planks, a charring fire, flint and adze rock, a shelter |
+| Toolmaker's yard | 18 × 18 m | knapping floor, grinding slabs, amphibolite blanks, hafts drying under a shelter |
+| Exchange place | 24 × 24 m | open ground: racks of shell beads and hides, goods laid out on hides, boards, pots, two shelters, a hearth |
+| Cattle pen | 18 × 18 m | wattle fence round a yard of 15 m, a hurdle gate, a thatched shelter, hay rack, trough |
+| Timber-lined well, Deep box well | 8 × 8 m | a box of oak planks with notched corners, a lifting frame, bark buckets; the deep well heavier, under a small roof |
+| Cemetery | 24 × 22 m | flat graves in rows (some with red ochre), marker posts, offerings, a timber shelter |
+| Ritual enclosure | circle of 20 m | two rings of connected long pits with their spoil banks, cut by a causeway; feasting fires, smashed pottery, bones, querns |
 
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
 --mesh longhouse_stage3 --out shot.png` renders a mesh with Cycles on the CPU

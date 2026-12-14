@@ -2,7 +2,6 @@
 <!--
   Timber-lined well (section 4): a farmstead without dropsite, with a grain aura.
   The aura applies to the workers within 30 m, who are the gatherers of the fields there.
-  Stand-in model: a vanilla well.
 -->
 <Entity parent="template_structure_economic_farmstead">
   <Identity>
@@ -18,6 +17,9 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_well</SpawnEntityOnDeath>
+  </Health>
   <Cost>
     <BuildTime>45</BuildTime>
     <Resources>
@@ -35,11 +37,11 @@
     </Distance>
   </BuildRestrictions>
   <Footprint replace="">
-    <Square width="7" depth="7"/>
-    <Height>3.0</Height>
+    <Square width="8" depth="8"/>
+    <Height>6.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="5" depth="5"/>
+    <Static width="6" depth="6"/>
   </Obstruction>
   <Loot>
     <wood>20</wood>
@@ -62,7 +64,7 @@
     </Deep>
   </Upgrade>
   <VisualActor>
-    <Actor>props/special/eyecandy/well_1_a.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <Actor>structures/neolithic/well.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_well.xml</FoundationActor>
   </VisualActor>
 </Entity>
