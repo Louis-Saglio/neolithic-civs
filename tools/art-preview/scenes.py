@@ -284,7 +284,188 @@ def hafted(unit: str, building: bool = True, fell: bool = False) -> list[Station
 
 HUT = "structures/lbk/storage_pits"
 
+# --------------------------------------------------------------------------- line-ups at game zoom
+
+# The people of each civilisation by class, as the player meets them (the base rank, a stand-in phenotype
+# drawn at random by the engine): the rows of `variety_<civ>` and the blocks of `classes`.
+CLASSES = {
+    "lbk": [
+        "support_female_citizen",
+        "infantry_adze_b",
+        "infantry_bow_b",
+        "infantry_club_b",
+        "support_flint_miner",
+        "support_healer",
+        "support_trader",
+        "champion_infantry_adze",
+        "champion_infantry_mace",
+        "champion_infantry_bow",
+        "hero_carpenter",
+        "hero_armring",
+        "hero_raid_leader",
+    ],
+    "tryp": [
+        "support_worker",
+        "infantry_axe_hammer_b",
+        "infantry_bow_b",
+        "infantry_dart_b",
+        "infantry_spear_b",
+        "support_flint_miner",
+        "support_healer",
+        "champion_copper_axe",
+        "champion_stone_mace",
+        "hero_speaker",
+        "hero_axe_bearer",
+        "hero_keeper",
+    ],
+    "yamn": [
+        "support_herder",
+        "infantry_axe_hammer_b",
+        "infantry_bow_b",
+        "infantry_dart_b",
+        "infantry_staff_b",
+        "support_healer",
+        "champion_mace",
+        "champion_copper_axe",
+        "champion_dagger",
+        "hero_kutuluk",
+        "hero_utyevka",
+        "hero_pershin",
+        "hero_peschany",
+    ],
+}
+# Citizen soldiers with three ranks.
+RANKED = {
+    "lbk": ["infantry_adze", "infantry_bow", "infantry_club"],
+    "tryp": ["infantry_axe_hammer", "infantry_bow", "infantry_dart", "infantry_spear"],
+    "yamn": ["infantry_axe_hammer", "infantry_bow", "infantry_dart", "infantry_staff"],
+}
+TERRAIN = {"lbk": "temperate_grass_04", "tryp": "temperate_grass_04", "yamn": "steppe_grass_02"}
+# 0 A.D. units for scale, in each block.
+VANILLA = ["units/brit/support_female_citizen", "units/brit/infantry_spearman_b", "units/gaul/infantry_slinger_b"]
+STILL = """<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="{parent}">
+  <UnitAI><DefaultStance>passive</DefaultStance></UnitAI>
+</Entity>
+"""
+GAME_PITCH = 35.0  # the game's camera
+
+
+def game_shot(name: str, x: float, z: float, zoom: float, settle: int = 2500, yaw: float = 0.0) -> dict:
+    """A shot as the game's camera sees the ground point (x, z) from `zoom` metres (50 closest, 120 default)."""
+    return {
+        "name": name,
+        "x": x,
+        "z": z,
+        "height": 0.0,
+        "yaw": yaw,
+        "pitch": GAME_PITCH,
+        "zoom": zoom,
+        "settle": settle,
+    }
+
+
+def lineup(
+    rows: list[tuple[str, list[str]]], spacing: float = 2.4, gap: float = 9.0, close: float = 42.0, seed: int = 1
+):
+    """Rows of people standing still, one row per (name, templates), each facing the camera within a quarter
+    turn either way (the engine picks each one's looks at random, so a row shows a unit's variety), and a
+    shot of every row at a close game zoom, then the whole at the default zoom."""
+    import random
+
+    rng = random.Random(seed)
+    items, shots, templates = [], [], {}
+    z0 = CENTRE - (len(rows) - 1) * gap / 2
+    for r, (name, row) in enumerate(rows):
+        z = z0 + r * gap
+        for i, template in enumerate(row):
+            still = template
+            if not template.startswith("actor|"):
+                still = f"art_preview/still_{template.replace('/', '_')}"
+                templates[still] = STILL.format(parent=template)
+            x = CENTRE + (i - (len(row) - 1) / 2) * spacing
+            angle = math.pi + rng.uniform(-0.8, 0.8) + (math.pi if rng.random() < 0.2 else 0.0)
+            items.append({"template": still, "x": x, "z": z, "angle": angle, "player": 1})
+        shots.append(game_shot(name, CENTRE, z + 1.0, close))
+    shots.insert(0, {**game_shot("_warmup", CENTRE, CENTRE, 160.0), "settle": 9000})
+    shots.insert(1, game_shot("_warmup2", CENTRE, z0, close))
+    for k in range(0, len(rows), 4):
+        shots.append(game_shot(f"default_{k // 4}", CENTRE, z0 + (k + 1.5) * gap + 6.0, 120.0))
+    return items, shots, templates, 1
+
+
+def variety(civ: str, count: int = 12):
+    """A row of `count` of every class of a civilisation, then each ranked soldier in its three ranks."""
+    rows = [(f"{civ}_{t}", [f"units/{civ}/{t}"] * count) for t in CLASSES[civ]]
+    rows += [
+        (f"{civ}_{t}_ranks", [f"units/{civ}/{t}_{rank}" for rank in "bae" for _ in range(count // 3)])
+        for t in RANKED[civ]
+    ]
+    items, shots, templates, players = lineup(rows)
+    return items, shots, templates, players, {"terrain": TERRAIN[civ]}
+
+
+def classes():
+    """Every class of each civilisation side by side (two of each, the ranks of the soldiers), 0 A.D.'s units
+    beside them, on temperate grass (the line-ups of `variety_yamn` stand on the steppe)."""
+    rows = []
+    for civ in ("lbk", "tryp", "yamn"):
+        row = [v for v in VANILLA[:2]]
+        for t in CLASSES[civ]:
+            row += [f"units/{civ}/{t}"] * 2
+        rows.append((f"classes_{civ}", row))
+        ranks = [VANILLA[2]]
+        for t in RANKED[civ]:
+            ranks += [f"units/{civ}/{t}_{rank}" for rank in "bae"]
+        rows.append((f"ranks_{civ}", ranks))
+    items, shots, templates, players = lineup(rows, spacing=2.6, gap=10.0, close=60.0)
+    for k, (name, _row) in enumerate(rows):  # each row's left and right halves, closer
+        z = CENTRE - (len(rows) - 1) * 10.0 / 2 + k * 10.0 + 1.0
+        shots += [game_shot(f"{name}_left", CENTRE - 22.0, z, 45.0), game_shot(f"{name}_right", CENTRE + 22.0, z, 45.0)]
+    return items, shots, templates, players, {"terrain": "temperate_grass_04"}
+
+
+TOUGH = """<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="{parent}">
+  <Health><Max>1000000</Max></Health>
+</Entity>
+"""
+
+
+def battle(first: str, second: str, terrain: str):
+    """Two armies of every soldier class (ranks mixed, champions and a hero behind) of two civilisations
+    closing in: the fight as the player sees it, then a closer look at its middle."""
+    rng_ranks = "bbbaae"
+    items, templates = [], {}
+    for player, civ in ((1, first), (2, second)):
+        army = [f"units/{civ}/{t}_{rng_ranks[k % 6]}" for t in RANKED[civ] for k in range(6)]
+        army += [f"units/{civ}/{t}" for t in CLASSES[civ] if t.startswith("champion")] * 2
+        army.append(next(f"units/{civ}/{t}" for t in CLASSES[civ] if t.startswith("hero")))
+        side = -1 if player == 1 else 1
+        for i, template in enumerate(army):
+            tough = f"art_preview/tough_{template.replace('/', '_')}"
+            templates[tough] = TOUGH.format(parent=template)
+            x = CENTRE + ((i % 10) - 4.5) * 2.6
+            z = CENTRE + side * (9.0 + (i // 10) * 3.0)
+            items.append(
+                {"template": tough, "x": x, "z": z, "angle": 0.0 if player == 1 else math.pi, "player": player}
+            )
+    shots = [
+        {**game_shot("_warmup", CENTRE, CENTRE, 160.0), "settle": 9000},
+        game_shot("battle_default", CENTRE, CENTRE, 120.0, settle=9000),
+        game_shot("battle_close", CENTRE, CENTRE, 60.0, settle=3000),
+        game_shot("battle_side", CENTRE, CENTRE, 55.0, settle=3000, yaw=90.0),
+    ]
+    return items, shots, templates, 2, {"terrain": terrain}
+
+
 SCENES = {
+    "variety_lbk": lambda _n=None: variety("lbk"),
+    "variety_tryp": lambda _n=None: variety("tryp"),
+    "variety_yamn": lambda _n=None: variety("yamn"),
+    "classes": lambda _n=None: classes(),
+    "battle_lbk_yamn": lambda _n=None: battle("lbk", "yamn", "temperate_grass_04"),
+    "battle_tryp_yamn": lambda _n=None: battle("tryp", "yamn", "steppe_grass_02"),
     "work_woman": lambda n=None: build(work(U + "support_female_citizen"), n),
     "work_adze": lambda n=None: build(work(U + "infantry_adze_b"), n),
     "work_bow": lambda n=None: build(work(U + "infantry_bow_b"), n),

@@ -113,8 +113,12 @@ def _variant_file_name(assets, file):
     return ET.fromstring(data).get("name") if data is not None else None
 
 
-def resolve_actor(assets, actor_path, prefer=()):
-    """The merged variant of an actor (art/actors/<actor_path>)."""
+def resolve_actor(assets, actor_path, prefer=(), rng=None, chosen=None):
+    """The merged variant of an actor (art/actors/<actor_path>).
+
+    With `rng` (a random.Random), a group none of whose variants is preferred picks one at random,
+    weighted by frequency, as the engine does for each entity (CObjectBase::CalculateRandomRemainingSelections);
+    the names picked are added to `chosen` (a list), which the engine passes on to the props as selections."""
     data, _ = assets.find(f"art/actors/{actor_path}")
     if data is None:
         raise FileNotFoundError(actor_path)
@@ -126,8 +130,11 @@ def resolve_actor(assets, actor_path, prefer=()):
         if not variants:
             continue
 
+        def name_of(v):
+            return (v.get("name") or _variant_file_name(assets, v.get("file")) or "").lower()
+
         def score(v):
-            name = (v.get("name") or _variant_file_name(assets, v.get("file")) or "").lower()
+            name = name_of(v)
             if name in prefer:
                 return (1, -prefer.index(name))  # the earlier in `prefer`, the better
             return (0, float(v.get("frequency", "0")))
@@ -136,6 +143,20 @@ def resolve_actor(assets, actor_path, prefer=()):
         for v in variants:
             if score(v) > score(best):
                 best = v
+        if rng is not None and len(variants) > 1 and score(best)[0] == 0:
+
+            def frequency(v):
+                if v.get("frequency") is None and v.get("file"):  # the variant file's own frequency
+                    vdata, _ = assets.find(f"art/variants/{v.get('file')}")
+                    return int(ET.fromstring(vdata).get("frequency", "0")) if vdata is not None else 0
+                return int(v.get("frequency", "0"))
+
+            weights = [frequency(v) for v in variants]
+            if not any(weights):
+                weights = [1] * len(variants)
+            best = rng.choices(variants, weights)[0]
+            if chosen is not None and name_of(best):
+                chosen.append(name_of(best))
         if best.get("file"):
             vdata, _ = assets.find(f"art/variants/{best.get('file')}")
             if vdata is not None:
@@ -490,11 +511,16 @@ def load_actor(
     skip_props=("projectile",),
     objects=None,
     name_prefix="",
+    rng=None,
 ):
-    """Build an actor's meshes in the scene; returns the list of objects created."""
+    """Build an actor's meshes in the scene; returns the list of objects created. With `rng`, each group
+    without a preferred variant picks one at random (as for a new entity in the game), and the props
+    prefer the names picked."""
     objects = [] if objects is None else objects
     transform = transform or Matrix.Identity(4)
-    variant = resolve_actor(assets, actor_path, (animation, *prefer) if animation else prefer)
+    chosen = []
+    variant = resolve_actor(assets, actor_path, (animation, *prefer) if animation else prefer, rng, chosen)
+    prefer = (*prefer, *chosen)
     if variant.decal and not variant.mesh:
         mesh = _decal_mesh(variant.decal)
     elif not variant.mesh:
@@ -536,5 +562,7 @@ def load_actor(
         if point not in mesh.props and point != "root":
             continue
         prop_matrix = transform @ pose[bone] @ local if bone is not None and pose is not None else transform @ local
-        load_actor(assets, prop_actor, prop_matrix, prefer, animation, frame, player, skip_props, objects, name_prefix)
+        load_actor(
+            assets, prop_actor, prop_matrix, prefer, animation, frame, player, skip_props, objects, name_prefix, rng
+        )
     return objects

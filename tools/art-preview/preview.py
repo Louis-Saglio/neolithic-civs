@@ -470,10 +470,13 @@ def main() -> int:
 
     templates: dict[str, str] = {}
     players = 1
+    extra: list[dict] = []
     if args.scene:
-        items, shots, templates, players = scenes.SCENES[args.scene](args.stations)
+        items, shots, templates, players, *extra = scenes.SCENES[args.scene](args.stations)
         name = args.scene
     gui_extra = {k: v for k, v in (("select", args.select), ("page", args.page)) if v is not None}
+    for scene_extra in extra:  # a scene's terrain and patches (scenes.lineup)
+        gui_extra |= scene_extra
     if args.scene_file:
         scene = json.loads(args.scene_file.read_text())
         items, shots = scene["items"], scene["shots"]
