@@ -50,6 +50,21 @@ function queuedCount(gameState, template)
 }
 
 /**
+ * While Petra researches a phase, its research queue gets the income first:
+ * without fields the food comes slowly, and the soldiers' queue would
+ * otherwise take it all.
+ */
+export function prioritisePhase(gameState, state)
+{
+	const manager = gameState.ai.queueManager;
+	const phasing = !!gameState.ai.HQ.phasing;
+	if (phasing == !!state.phasePriority)
+		return;
+	state.phasePriority = phasing;
+	manager.changePriority("majorTech", phasing ? 1200 : gameState.ai.Config.priorities.majorTech);
+}
+
+/**
  * The herd: Stock pens in proportion to the food gatherers (pens are the food
  * dropsites); slaughter animals trained at the pens for the gatherers to
  * butcher; kept animals (milk while alive) up to the herd limit once the

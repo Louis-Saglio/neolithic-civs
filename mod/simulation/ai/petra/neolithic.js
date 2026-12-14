@@ -1,7 +1,7 @@
 import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
-import { buildKurgans, buildWagonCamp, manageHerd, manageWagons, researchKeyTechs } from
+import { buildKurgans, buildWagonCamp, manageHerd, manageWagons, prioritisePhase, researchKeyTechs } from
 	"simulation/ai/petra/neolithicHerders.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
@@ -67,6 +67,7 @@ const ROLES = {
  *  - flintCamp (optional): the dropsite built beside flint in a secondary
  *    centre's territory;
  *  - ditch: the wall set of the late-phase enclosure and the length of its pieces.
+ *  - phasePopulation (optional): factors of Petra's phase-up populations;
  *  - herd, wagons, wagonCamp, kurgans, keyTechs: herders without fields whose
  *    dropsites are wagons (neolithicHerders.js); a ditch may name the
  *    technology that unlocks it (ditch.tech).
@@ -100,6 +101,7 @@ const CIVS = {
 		},
 		"wagons": { "template": "units/yamn/support_wagon", "perGatherers": 6, "max": 6 },
 		"wagonCamp": "structures/yamn/wagon_camp",
+		"phasePopulation": [0.25, 0.25],
 		"kurgans": { "template": "structures/yamn/kurgan", "perPhase": [0, 2, 3] },
 		"keyTechs": [
 			["yamn_milking", 1, 20],
@@ -221,19 +223,24 @@ export function NeolithicManager(Config)
 
 /**
  * Strategy settings for the mod's civilisations, at the start of a game.
- * Petra waits for a population of popPhase2 before researching Phase 2;
- * Linear Pottery starts without chickens and its stage-3 Longhouses and
- * secondary trainers come with Phase 2, so it phases up at 70 % of that
- * population.
+ * Petra waits for a population of popPhase2 before researching Phase 2, and
+ * for workPhase3 workers before Phase 3. Linear Pottery starts without
+ * chickens and its stage-3 Longhouses and secondary trainers come with
+ * Phase 2, so it phases up at 70 % of that population; a civilisation's
+ * phasePopulation factors (herders without fields grow slowly before their
+ * horses, wagon housing and milk technologies of Phase 2) replace these.
  */
 NeolithicManager.prototype.adjustConfig = function(gameState)
 {
-	if (!CIVS[gameState.getPlayerCiv()])
+	const civ = CIVS[gameState.getPlayerCiv()];
+	if (!civ)
 		return;
-	this.Config.Economy.popPhase2 = Math.round(this.Config.Economy.popPhase2 * 0.7);
+	const [phase2, phase3] = civ.phasePopulation || [0.7, 1];
+	this.Config.Economy.popPhase2 = Math.round(this.Config.Economy.popPhase2 * phase2);
+	this.Config.Economy.workPhase3 = Math.round(this.Config.Economy.workPhase3 * phase3);
 	// Without fields, the herd queue (pens' animals) feeds the village: give it
 	// the field queue's weight.
-	if (CIVS[gameState.getPlayerCiv()].herd)
+	if (civ.herd)
 	{
 		this.Config.priorities.corral = this.Config.priorities.field;
 		gameState.ai.queueManager.changePriority("corral", this.Config.priorities.corral);
@@ -258,6 +265,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		this.buildFlintCamps(gameState, queues, civ);
 	if (turn % 4 == 3 && civ.herd)
 		manageHerd(gameState, queues, civ, this.herders);
+	if (civ.herd)
+		prioritisePhase(gameState, this.herders);
 	if (turn % 5 == 2 && civ.wagons)
 		manageWagons(gameState, queues, civ, this.herders);
 	if (turn % 10 == 5 && civ.wagonCamp)
