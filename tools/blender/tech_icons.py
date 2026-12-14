@@ -334,20 +334,22 @@ def posts_row(p, points, height, radius, mat=None, seed=0):
 # -------------------------------------------------------------------- scenes
 
 
-@scene("flint_sickles", frame={"azimuth": 0, "elevation": 62})
+@scene("flint_sickles", frame={"azimuth": 0, "elevation": 55})
 def _flint_sickles(p):
-    # A wooden sickle: a curved haft with a row of flint blades set in its groove, their edges standing out as a
-    # serrated cutting edge; ears of emmer behind it.
-    haft = [(-0.3, -0.06, 0), (-0.15, -0.02, 0), (0.0, 0.0, 0), (0.12, 0.03, 0), (0.22, 0.08, 0), (0.28, 0.15, 0)]
-    tube("haft", haft, [0.03, 0.03, 0.028, 0.025, 0.021, 0.016], p["oak"], segments=14)
-    for k, (x, y, rot) in enumerate([(-0.06, -0.03, 6), (0.04, -0.012, 12), (0.13, 0.012, 22), (0.21, 0.05, 38)]):
-        b = flint_blade(p, 0.1, 0.05, seed=k, mat=p["flint_honey"])
-        place(b, (x + 0.01 * math.sin(math.radians(rot)), y - 0.035, 0.0), (0, 0, rot + 14))
-    tube("grip", [(-0.3, -0.06, 0), (-0.18, -0.035, 0)], 0.034, p["hide_dark"], segments=12)
+    # A wooden sickle: a slightly curved haft with flint blade segments set obliquely in its groove, their
+    # edges a serrated row; ears of emmer behind it.
+    haft = [(-0.32, 0.0, 0), (-0.15, 0.01, 0), (0.0, 0.015, 0), (0.12, 0.025, 0), (0.22, 0.05, 0), (0.3, 0.1, 0)]
+    tube("haft", haft, [0.03, 0.03, 0.028, 0.026, 0.022, 0.016], p["oak"], segments=14)
+    tube("grip", [(-0.32, 0.0, 0), (-0.2, 0.006, 0)], 0.034, p["hide_dark"], segments=12)
+    segment = [(-0.032, -0.012), (0.032, -0.016), (0.03, 0.012), (-0.03, 0.012)]
+    for k, x in enumerate((-0.1, -0.035, 0.03, 0.095, 0.16)):
+        y = 0.015 + 0.0004 * (x * 100) ** 2 / 10 - 0.032
+        b = lens("segment", segment, 0.009, p["flint"], rings=2, ridge=(0.8, 0.2), seed=k)
+        place(b, (x, y, 0.004), (0, 0, -14))
     for k in range(3):
         parts = ear(p, length=0.1, seed=k, stem=0.12)
         nofit(*[o for o in parts if o.name.startswith("stem")])
-        group(parts, loc=(0.06 + k * 0.05, 0.12 + k * 0.01, -0.05), rot=(90, 0, 160 + k * 12), scale=1.2)
+        group(parts, loc=(0.0 + k * 0.06, 0.13 + k * 0.01, -0.05), rot=(90, 0, 160 + k * 12), scale=1.2)
 
 
 @scene("hafted_adzes", frame={"azimuth": 90, "elevation": 8})
@@ -1042,15 +1044,15 @@ def _timber_builders(p):
 # ----------------------------------------------------------- walls and houses
 
 
-@scene("baffled_gates", frame={"azimuth": -20, "elevation": 45})
+@scene("baffled_gates", frame={"azimuth": -10, "elevation": 58})
 def _baffled_gates(p):
     # Two palisade ends overlapping with a passage between them: an enemy must turn to come in.
     w = 0.07
     ground_block("ground", (1.0, 0.8, 0.06), p["grass"])
     left = [(-0.45 + k * w, -0.1) for k in range(10)] + [(0.2, -0.1 + w * k) for k in range(1, 3)]
     right = [(0.45 - k * w, 0.1) for k in range(10)] + [(-0.2, 0.1 - w * k) for k in range(1, 3)]
-    posts_row(p, left, 0.32, 0.03, seed=1)
-    posts_row(p, right, 0.32, 0.03, seed=2)
+    posts_row(p, left, 0.34, 0.036, seed=1)
+    posts_row(p, right, 0.34, 0.036, seed=2)
     pts = [(0.42, -0.38, 0.003), (0.31, -0.05, 0.003), (0.0, 0.0, 0.003), (-0.31, 0.05, 0.003), (-0.42, 0.38, 0.003)]
     path = tube("path", pts, 0.06, material("path", (150, 120, 84), (120, 92, 64), scale=10), segments=8)
     path.scale = (1, 1, 0.05)
@@ -1058,31 +1060,30 @@ def _baffled_gates(p):
 
 @scene("bowmen_door", frame={"azimuth": -20, "elevation": 12})
 def _bowmen_door(p):
-    # The doorway of a longhouse, a bow and quiver of arrows standing ready beside it.
-    wall = box("wall", (0.9, 0.08, 0.6), p["daub"], loc=(0, 0, 0.3))
-    door = box("door", (0.22, 0.2, 0.44), p["dark"], loc=(-0.05, 0, 0.22))
+    # The doorway of a longhouse, a bow and a quiver of arrows standing ready beside it.
+    wall = box("wall", (0.9, 0.08, 0.6), p["daub"], loc=(0.05, 0, 0.3))
+    door = box("door", (0.22, 0.2, 0.44), p["dark"], loc=(0.05, 0, 0.22))
     boolean(wall, door)
-    box("void", (0.22, 0.01, 0.44), p["dark"], loc=(-0.05, 0.03, 0.22))
-    for x in (-0.18, 0.08):
+    box("void", (0.22, 0.01, 0.44), p["dark"], loc=(0.05, 0.03, 0.22))
+    for x in (-0.08, 0.18):
         cylinder("jamb", 0.03, 0.62, p["oak"], loc=(x, -0.03, 0))
-    tube("lintel", [(-0.25, -0.04, 0.46), (0.15, -0.04, 0.46)], 0.028, p["oak"], segments=10)
-    roof = box("eaves", (1.0, 0.25, 0.04), p["thatch"], loc=(0, -0.08, 0.66), rot=(-25, 0, 0))
-    del roof
-    bow = [(0.24 + 0.05 * math.sin(math.pi * t), -0.1, 0.02 + 0.6 * t) for t in [i / 16 for i in range(17)]]
-    tube("bow", bow, [0.008 + 0.006 * math.sin(math.pi * i / 16) for i in range(17)], p["oak_fresh"], segments=8)
-    tube("string", [bow[0], bow[-1]], 0.0015, p["cord"], segments=4)
-    quiver = vessel("quiver", [(0.0, 0.0), (0.04, 0.0), (0.045, 0.3)], p["hide_dark"], wall=0.004)
-    place(quiver, (0.34, -0.12, 0.0), (0, 8, 0))
+    tube("lintel", [(-0.15, -0.04, 0.46), (0.25, -0.04, 0.46)], 0.028, p["oak"], segments=10)
+    box("eaves", (1.0, 0.25, 0.04), p["thatch"], loc=(0.05, -0.08, 0.66), rot=(-25, 0, 0))
+    bow = [(-0.3 + 0.07 * math.sin(math.pi * t), -0.14, 0.0 + 0.66 * t) for t in [i / 16 for i in range(17)]]
+    tube("bow", bow, [0.01 + 0.007 * math.sin(math.pi * i / 16) for i in range(17)], p["oak_dark"], segments=8)
+    tube("string", [bow[0], bow[-1]], 0.0025, p["cord"], segments=4)
+    quiver = vessel("quiver", [(0.0, 0.0), (0.045, 0.0), (0.05, 0.32)], p["hide_dark"], wall=0.004)
+    place(quiver, (-0.2, -0.16, 0.0), (0, -8, 0))
     for k in range(4):
         tube(
             "arrow",
-            [(0.34 + 0.01 * (k - 1.5), -0.12, 0.2), (0.38 + 0.012 * (k - 1.5), -0.12, 0.48)],
-            0.004,
+            [(-0.2 + 0.012 * (k - 1.5), -0.16, 0.2), (-0.24 + 0.014 * (k - 1.5), -0.16, 0.5)],
+            0.0045,
             p["oak_fresh"],
             segments=6,
         )
-        vane = prism("vane", [(0, 0), (0.08, 0), (0.07, 0.015), (0.01, 0.018)], 0.001, p["feather"])
-        place(vane, (0.38 + 0.012 * (k - 1.5), -0.12, 0.4), (0, -80, 30 * k))
+        vane = prism("vane", [(0, 0), (0.08, 0), (0.07, 0.016), (0.01, 0.02)], 0.001, p["feather"])
+        place(vane, (-0.24 + 0.014 * (k - 1.5), -0.16, 0.42), (0, -80, 30 * k))
 
 
 @scene("extended_households", frame={"azimuth": -30, "elevation": 30})
@@ -1161,37 +1162,49 @@ def skull(p, scale=1.0):
     return [cranium, jaw, nose]
 
 
-@scene("burial_houses", frame={"azimuth": -25, "elevation": 40})
+@scene("burial_houses", frame={"azimuth": -20, "elevation": 50})
 def _burial_houses(p):
-    # A grave dug beside the wall of a longhouse: a crouched burial with a bowl.
-    ground_block("ground", (1.2, 0.9, 0.08), p["grass"])
-    grave = blob("grave", 0.35, p["fill"], seed=1, squash=(1.0, 0.6, 0.06), rough=0.02)
-    place(grave, (-0.1, -0.12, 0.001))
-    group(skull(p, 0.8), loc=(-0.3, -0.1, 0.04), rot=(-70, 0, -60))
+    # A grave dug beside the wall of a longhouse: a crouched burial lying on its side, a bowl at the head.
+    ground_block("ground", (1.0, 0.8, 0.06), p["grass"])
+    grave = blob("grave", 0.36, p["fill"], seed=1, squash=(1.0, 0.62, 0.05), rough=0.02)
+    place(grave, (0.0, -0.08, 0.001))
+    group(skull(p, 0.75), loc=(-0.22, -0.02, 0.05), rot=(-80, 0, -70))
+    spine = [(-0.16, -0.04, 0.02), (-0.06, -0.07, 0.02), (0.04, -0.06, 0.02)]
+    tube("spine", spine, 0.014, p["bone"], segments=8)
     for k in range(4):
-        bone = tube("long_bone", [(0, 0, 0), (0.18, 0, 0)], 0.012, p["bone"], segments=8)
-        place(bone, (-0.15 + 0.06 * k, -0.18 + 0.03 * (k % 2), 0.025), (0, 0, 20 + 30 * k))
-    group(kumpf(p, 0.06), loc=(0.12, -0.05, 0.005))
-    group(longhouse(p, 1.0, 0.3), loc=(0.0, 0.32, 0))
+        rib = tube(
+            "rib",
+            arc_points(0.04, 200, 340, 6, z=0.02, centre=(-0.12 + 0.035 * k, -0.065)),
+            0.006,
+            p["bone"],
+            segments=6,
+        )
+        del rib
+    tube("thigh", [(0.04, -0.06, 0.02), (0.0, -0.2, 0.02)], 0.014, p["bone"], segments=8)
+    tube("shin", [(0.0, -0.2, 0.02), (0.13, -0.24, 0.02)], 0.012, p["bone"], segments=8)
+    tube("arm", [(-0.12, -0.08, 0.025), (-0.08, -0.17, 0.025), (-0.02, -0.18, 0.025)], 0.01, p["bone"], segments=8)
+    group(kumpf(p, 0.055), loc=(-0.28, -0.17, 0.005))
+    house = longhouse(p, 1.2, 0.34)
+    group(house, loc=(0.0, 0.42, 0))
+    nofit(*house)
 
 
-@scene("grave_goods", frame={"azimuth": -15, "elevation": 55})
+@scene("grave_goods", frame={"azimuth": -15, "elevation": 50})
 def _grave_goods(p):
-    # Goods laid in an old man's grave: an adze, a bowl, Spondylus ornaments, red ochre.
-    ground_block("ground", (1.0, 0.75, 0.08), p["loess_flat"])
-    grave = blob("grave", 0.36, p["fill"], seed=1, squash=(1.0, 0.65, 0.06), rough=0.02)
-    place(grave, (0, 0, 0.001))
-    blade = adze_blade(p, 0.2, 0.06, 0.045, seed=3)
-    place(blade, (-0.12, 0.05, 0.02), (0, 0, 15))
-    group(kumpf(p, 0.08), loc=(0.15, 0.06, 0.005))
+    # Goods laid in an old man's grave: a heavy adze, a bowl, Spondylus beads and buckle, red ochre.
+    grave = blob("grave", 0.3, p["fill"], seed=1, squash=(1.0, 0.7, 0.05), rough=0.02)
+    place(grave, (0, 0, 0.0))
+    blade = adze_blade(p, 0.2, 0.065, 0.05, seed=3)
+    place(blade, (-0.09, 0.07, 0.02), (0, 0, 15))
+    group(kumpf(p, 0.075), loc=(0.15, 0.07, 0.005))
     for k in range(9):
-        bead = cylinder("bead", 0.012, 0.01, p["spondylus_white"], segments=12)
+        bead = cylinder("bead", 0.013, 0.011, p["spondylus_white"], segments=12)
         a = math.radians(200 + k * 17)
         place(bead, (0.0 + 0.12 * math.cos(a), -0.02 + 0.08 * math.sin(a), 0.025), (0, 90, math.degrees(a)))
-    buckle = tube("buckle", arc_points(0.035, 0, 360, 24), 0.01, p["spondylus_white"], segments=8, caps=False)
-    place(buckle, (0.2, -0.13, 0.02), (0, 0, 0), (1.3, 1, 0.8))
-    ochre = blob("ochre", 0.12, p["ochre"], seed=2, squash=(1, 0.8, 0.05), rough=0.4)
-    place(ochre, (-0.18, -0.12, 0.012))
+    buckle = tube("buckle", arc_points(0.035, 0, 360, 24), 0.011, p["spondylus_white"], segments=8, caps=False)
+    place(buckle, (0.17, -0.1, 0.02), (0, 0, 0), (1.3, 1, 0.8))
+    ochre = blob("ochre", 0.09, p["ochre"], seed=2, squash=(1, 0.8, 0.06), rough=0.4)
+    place(ochre, (-0.17, -0.1, 0.012))
 
 
 @scene("status_by_age", frame={"azimuth": -20, "elevation": 25})
