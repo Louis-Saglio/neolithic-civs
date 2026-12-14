@@ -19,6 +19,7 @@
   </GarrisonHolder>
   <Health>
     <Max>1200</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_feasting_ground</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -26,7 +27,7 @@
     <SpecificName>Feasting ground</SpecificName>
     <Tooltip>Trains Archers, Axe-hammer warriors and Dart throwers; feasting and hunting technologies.</Tooltip>
     <History>Hearths, spits and a heap of cattle bones: Anthony reads the Mikhailovka bone deposit as feasts. The structure is a hypothesis.</History>
-    <Icon>structures/barracks.png</Icon>
+    <Icon>structures/yamn/feasting_ground.png</Icon>
   </Identity>
   <Loot>
     <food>20</food>
@@ -60,7 +61,7 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/germans/barracks.xml</Actor>
-    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn/feasting_ground.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_feasting_ground.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -21,6 +21,7 @@
   </Footprint>
   <Health>
     <Max>1320</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_pit_house</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -28,7 +29,7 @@
     <SpecificName>Pit-house</SpecificName>
     <Tooltip>+10 population. Build within 120 m of a Valley camp.</Tooltip>
     <History>A sunken floor behind a low earth bank under a timber and reed roof, as at Mikhailovka II.</History>
-    <Icon>structures/house.png</Icon>
+    <Icon>structures/yamn/pit_house.png</Icon>
     <Classes datatype="tokens">PitHouse</Classes>
   </Identity>
   <Loot>
@@ -42,7 +43,7 @@
   </Researcher>
   <Trainer disable=""/>
   <VisualActor>
-    <Actor>structures/germans/house.xml</Actor>
-    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn/pit_house.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_pit_house.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -3,12 +3,12 @@
   <castshadow/>
   <group>
     <variant>
-      <mesh>skeletal/new/m_tunic_short.dae</mesh>
+      <mesh>skeletal/new/m_pants.dae</mesh>
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/grey_bearded_male.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/tooth_necklace.xml"/>
-        <prop attachpoint="sheath_R" actor="props/units/neolithic/pouch.xml"/>
-        <prop attachpoint="weapon_R" actor="props/units/neolithic/stone_mace.xml"/>
+        <prop attachpoint="sheath_L" actor="props/units/neolithic/mould_belt.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/neolithic/smith_hammer.xml"/>
         <prop attachpoint="root" actor="units/neolithic/yamn/capes/hero_pershin.xml"/>
       </props>
       <textures>
@@ -18,9 +18,9 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="yamn_smith">
+    <variant frequency="1" name="yamn_pershin">
       <textures>
-        <texture file="skeletal/neolithic/yamn_smith.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_pershin.png" name="baseTex"/>
       </textures>
     </variant>
   </group>
@@ -30,7 +30,7 @@
   <group>
     <variant frequency="1" name="Idle"/>
     <variant file="biped/attack_capture.xml"/>
-    <variant file="neolithic/biped/attack_melee_side_held.xml"/>
+    <variant file="neolithic/biped/attack_melee_held.xml"/>
     <variant file="neolithic/biped/collecting_treasure.xml"/>
     <variant file="neolithic/biped/death.xml"/>
   </group>

@@ -16,6 +16,7 @@
   </Footprint>
   <Health>
     <Max>400</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_mat_tent</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -23,7 +24,7 @@
     <SpecificName>Mat tent</SpecificName>
     <Tooltip>+5 population.</Tooltip>
     <History>A light frame covered with reed mats and hides; its shape is a hypothesis.</History>
-    <Icon>structures/house.png</Icon>
+    <Icon>structures/yamn/mat_tent.png</Icon>
   </Identity>
   <Loot>
     <food>5</food>
@@ -37,7 +38,7 @@
   </Researcher>
   <Trainer disable=""/>
   <VisualActor>
-    <Actor>structures/tent_kush.xml</Actor>
-    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn/mat_tent.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_mat_tent.xml</FoundationActor>
   </VisualActor>
 </Entity>

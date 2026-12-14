@@ -27,6 +27,17 @@
   one once 12 soldiers of its type serve, and its queued plans follow the
   new rank. Run reports list the rank technologies and the soldiers trained
   at a higher rank.
+- Yamnaya: every building modelled (they were 0 A.D. stand-ins): Valley
+  camp, Wagon camp, Mat tent, Pit-house, Feasting ground, Smith's hearth,
+  Exchange ground, Walled central place and Carved stela, each with its
+  foundation, burnt ruin, ground decal and portrait, in a steppe palette of
+  their own (painted reed mats, hides and fleeces, reed thatch, steppe sod,
+  limestone, ochre, copper). The Kurgan and Great kurgan move to that
+  palette and get ruins of their own (the mound cut open).
+- Yamnaya heroes told apart by their graves: the Mace-bearer of Kutuluk in
+  ochre-red hide with the copper club, the Chief of Utyevka in a pale fleece
+  coat with gold hair rings and a copper axe, the Smith of Pershin
+  bare-armed and sooty in a leather apron, with a stone hammer and a mould.
 - Linear Pottery: the Stone yard, a Phase 1 dropsite for stone and flint
   (100 wood, the vanilla storehouse's size): heaps of flint nodules and adze
   rock, querns being shaped, a lifting tripod; it holds the flint and stone

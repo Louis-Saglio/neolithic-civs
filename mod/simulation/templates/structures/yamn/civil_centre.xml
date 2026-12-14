@@ -17,6 +17,7 @@
   </Footprint>
   <Health>
     <Max>2250</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_valley_camp</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -24,7 +25,7 @@
     <SpecificName>Valley camp</SpecificName>
     <Tooltip>Build in own or neutral territory. Territory root. Trains Herders, Archers, Axe-hammer warriors and Ox wagons; researches the phases, the wagon and the ditch technologies.</Tooltip>
     <History>A camp of mat tents and pit-houses round a hearth, on a river terrace: Mikhailovka, Repin.</History>
-    <Icon>structures/military_settlement.png</Icon>
+    <Icon>structures/yamn/civil_centre.png</Icon>
     <Classes datatype="tokens">ValleyCamp</Classes>
   </Identity>
   <Loot>
@@ -58,7 +59,7 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/germans/encampment.xml</Actor>
-    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn/valley_camp.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_valley_camp.xml</FoundationActor>
   </VisualActor>
 </Entity>

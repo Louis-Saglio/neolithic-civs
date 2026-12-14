@@ -442,6 +442,36 @@ Exchange place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure
 | Emmer field | 28 × 28 m | one of five looks drawn at random for each field (the actor's first group, by the entity's actor seed; the placement preview shows the one the field gets): emmer with strips of peas, lentils and blue-flowered flax and a low fence; einkorn in rows across with a strip of peas and a fallow corner of weeds; peas and lentils on dark manured soil among stumps, with an emmer strip and brushwood; flax beside einkorn behind a wattle fence; emmer half reaped, the stubble set with stooks. Crops are alpha-tested cards swaying in the wind, with their own texture and actors (`field_crop*`, `neolithic_art/lbk_crop.py`), every card vertex with the normal straight up (both faces take the same light at any rotation) and the lower half of the cereal strips solid (no see-through at a distance); each look has its own decal (soil tone, furrows along or across) |
 | River landing | 22 × 22 m | a log jetty of 6 × 14 m on posts towards the water (the front: the engine checks that a dock's front is in water), a dugout moored to it, a pole with a painted hide, a dugout being hollowed by fire on the bank, a fish rack, a net drying, paddles |
 
+The Yamnaya buildings follow the same pipeline with an atlas of their own
+(`Structure(..., atlas=yamn_atlas)`; `yamn_structures.png`,
+`neolithic_art/yamn_atlas.py`): the steppe palette of golden reed mats painted
+in red, white and black bands (the wagon tilts' mat, painted by
+`tools/build_vehicles.py`), dark hides and fleeces, grey-olive reed thatch,
+steppe sod, black earth, pale limestone dry-stone and stelae, red ochre, copper
+and malachite. The player colour is on the plain band of the painted mats and
+on the painted hides (door curtains, standards). Their parts (the mat tent, the
+pit-house, earth banks, standards with ox skulls, mat screens and awnings, the
+wagon at rest from the vehicle's own model, dry-stone walls, heaps) are in
+`neolithic_art/yamn_parts.py`; their decals are trodden black earth with tufts
+and wagon ruts. Scripts: `yamn_dwellings.py` (Mat tent, Pit-house),
+`yamn_camps.py` (Valley camp, Wagon camp), `yamn_grounds.py` (Feasting ground,
+Smith's hearth, Exchange ground), `yamn_monuments.py` (Carved stela, Walled
+central place), `yamn_kurgans.py` (Kurgan, Great kurgan). Their actors are
+under `actors/structures/neolithic/yamn/`, their ruins `rubble/rubble_yamn_<name>`.
+
+| Yamnaya building | Footprint (template) | Model |
+|---|---|---|
+| Valley camp | circle, radius 16 m | four mat tents (the largest 10.8 m across and 9.2 m high) and two small pit-houses round a hearth, a painted mat screen, a standard of 14 m with two ox skulls and a painted hide, an unyoked ox wagon, a woodpile, a heap of flint, a hide rack, a short wattle fence |
+| Wagon camp | circle, radius 20 m | five wagons in a ring (four with mat tilts, one loaded), two tents behind them and one inside, a hearth, a standard, a painted mat screen, a hide rack, fodder; ruts at the way in |
+| Mat tent | circle, radius 5 m | a round tent 8.4 m across and 6.4 m high: a wall of plain mats, a broad band of painted mat, hides over the crown, poles out of the smoke hole, cords to pegs, a door with a painted hide rolled up over it |
+| Pit-house | 12 × 14 m | a turf bank round a sunken floor of 9 × 10 m, a reed roof from the bank to a ridge of 7.6 m with sods on its lower courses, a plank front gable with a painted door hide and steps down |
+| Feasting ground | 22 × 22 m | two hearths with spits and joints of beef, mats round them, a heap of cattle bones and skulls, an awning of painted mats over the guests' seats, two standards with skulls, a rack, a woodpile, pots |
+| Smith's hearth | 16 × 16 m | a clay pit furnace with a crucible, an anvil stone with hammerstones and an axe, open two-piece moulds and finished axes on a mat, a heap of malachite and an ore mortar, charcoal, a hide awning and a painted windbreak, a small store tent |
+| Exchange ground | 33 × 29 m | three wagons along a wet ford with ruts, three awnings over goods laid on mats (hides, fleeces, pots, copper axes, flint, ore), stacked loads, two tents, two standards, hide racks |
+| Walled central place | 30 × 30 m | an earth platform (the hill shelf) ringed by a dry-stone wall 4.2 m high with a gate under ox skulls, two houses on dry-stone footings under reed roofs, a hearth, a standard |
+| Carved stela | circle, radius 2.5 m | a limestone slab 5.6 m high carved in relief (face, necklace, arms, belt, an axe and a mace), ochre in the carving, in a cairn with an offering pot |
+| Kurgan, Great kurgan | circles, radius 13.5 and 25 m | mounds of sods ringed by fieldstones and a ditch, the great one with smaller mounds at its foot; the ruin is the mound cut open by a trench, the grave's roof burnt |
+
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
 --mesh longhouse_stage3 --out shot.png` renders a mesh with Cycles on the CPU
 (no game, no screen); several meshes separated by commas are drawn together
@@ -641,7 +671,7 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 | Units | the actor of `units/lbk/<template>`: people as busts, each at its own moment of an animation and angle (`BUSTS` in `tools/blender/portrait_scenes.py`), animals and the dugout whole | `units/lbk/<template>.png`, 256 px |
 | Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
 | Units of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py`, framed as its entry says: vehicles (the Yamnaya wagons, the Trypillia sledges) from behind with the team beyond, people as busts (`BUSTS`, keyed by `<civ>/<template>` or by template), animals and riders whole | `units/<civ>/<template>.png` (without the rank suffix `_b`), 256 px |
-| Structures of other civilisations | a modelled scene registered with `structure(name, civ)` in `tools/blender/tech_icons.py` (the Yamnaya Carved stela, Great kurgan, Exchange ground, Smith's hearth), lit like the technology icons | `structures/<civ>/<template>.png`, 256 px |
+| Structures of other civilisations | the actor of each template of `EXTRA_STRUCTURES` in `tools/blender/portrait_scenes.py`, in the view of the Linear Pottery structures; or a modelled scene registered with `structure(name, civ)` in `tools/blender/tech_icons.py` (the Yamnaya Great kurgan and Exchange ground), lit like the technology icons | `structures/<civ>/<template>.png`, 256 px |
 | Map resources | a scene registered with `gaia_portrait(name)` in `tools/blender/tech_icons.py`: the flint mine (the actor of `gaia/ore/temperate_small`) | `gaia/<name>.png`, 256 px, over 0 A.D.'s portrait of the same path |
 | Village phase | the scene `neolithic/phase_village` (a hearth lit in a clearing, badge I), shared by the mod's civilisations | `technologies/neolithic/phase_village.png`, set by hand in `phase_village.json` |
 | Resources | a scene registered with `resource_icon(name)` in `tools/blender/tech_icons.py`: Stone (fieldstones and a grinding slab), Flint (`metal`: a knapped core, a nodule in its cortex, blades), Population (a Linear Pottery man and woman, head and shoulders) | `../icons/resources/<name>.png` 64 px and `<name>_small.png` 16 px, transparent |

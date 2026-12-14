@@ -27,6 +27,7 @@
   </Footprint>
   <Health>
     <Max>1400</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_wagon_camp</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -34,7 +35,7 @@
     <SpecificName>Wagon camp</SpecificName>
     <Tooltip>Build in own territory, away from other centres. Territory root. Trains Herders, Archers and Ox wagons. Summer pasture: Cattle and Horses within 60 m fatten 50 % faster. Each Wagon camp allows 6 more Horses.</Tooltip>
     <History>The summer camp on the plateau pastures, 15 to 50 km from the valley: wagons in a ring, tents between them.</History>
-    <Icon>units/germ/support_wagon_covered.png</Icon>
+    <Icon>structures/yamn/wagon_camp.png</Icon>
     <Classes datatype="tokens">WagonCamp</Classes>
   </Identity>
   <Loot>
@@ -62,7 +63,7 @@
     <Technologies datatype="tokens" replace=""/>
   </Researcher>
   <VisualActor>
-    <Actor>structures/germans/encampment.xml</Actor>
-    <FoundationActor>structures/fndn_9x9.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn/wagon_camp.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_wagon_camp.xml</FoundationActor>
   </VisualActor>
 </Entity>

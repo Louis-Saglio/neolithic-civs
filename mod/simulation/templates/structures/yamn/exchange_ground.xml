@@ -11,6 +11,7 @@
   </Cost>
   <Health>
     <Max>1050</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_exchange_ground</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -33,6 +34,7 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/germans/market.xml</Actor>
+    <Actor>structures/neolithic/yamn/exchange_ground.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_exchange_ground.xml</FoundationActor>
   </VisualActor>
 </Entity>

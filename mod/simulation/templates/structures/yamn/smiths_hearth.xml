@@ -17,6 +17,7 @@
   </Footprint>
   <Health>
     <Max>1500</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_smiths_hearth</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -59,7 +60,7 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/germans/blacksmith.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn/smiths_hearth.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_smiths_hearth.xml</FoundationActor>
   </VisualActor>
 </Entity>

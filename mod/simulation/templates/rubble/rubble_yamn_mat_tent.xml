@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mat tent: the ruin left by a destroyed Yamnaya building (art from tools/blender). -->
+<Entity parent="template_rubble">
+  <VisualActor>
+    <Actor>structures/neolithic/yamn/mat_tent_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

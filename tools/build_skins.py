@@ -596,6 +596,25 @@ def miner(n: int, texels: texture_maps.TexelMap, dust: float = 1.0) -> np.ndarra
     return rgba
 
 
+def smith(texels: texture_maps.TexelMap) -> np.ndarray:
+    """The Smith of Pershin: bare arms and chest, the forearms and hands blackened with soot and charcoal, a long
+    apron of dark, scorched leather from the chest to the knees, dark hide leggings (the apron: a hypothesis)."""
+    rgba = bare(2, legs=(0.18, 0.13, 0.09), skin=0.85, seed=70)
+    x, y, z = texels.position[..., 0], texels.position[..., 1], texels.position[..., 2]
+    covered = texels.covered & (rgba[..., 3] > 0.5)
+    arms = np.isin(texels.bone, ARM_BONES) & covered
+    blotch = noise(covered.shape, 171, cells=(10, 26, 60))
+    soot = arms * np.clip((2.9 - y) / 1.2, 0, 1) * np.clip(blotch * 1.5 - 0.2, 0, 0.8)
+    rgba[..., :3] = rgba[..., :3] * (1 - soot[..., None]) + np.array(SOOT) * 0.6 * soot[..., None]
+    apron = texels.covered & (y > 1.2) & (y < 3.1) & (z < -0.03) & (np.abs(x) < 0.44)
+    hide = hide_grain(np.zeros_like(rgba[..., :3]), np.ones(apron.shape, bool), (0.16, 0.11, 0.07), seed=172, depth=0.3)
+    scorch = noise(apron.shape, 173, cells=(6, 14)) > 0.62
+    hide[scorch] *= 0.55
+    rgba[apron, :3] = hide[apron]
+    rgba[apron, 3] = 1.0
+    return rgba
+
+
 # --------------------------------------------------------------------------- dresses (f_dress)
 
 
@@ -946,16 +965,27 @@ YAMN = {
     "yamn_runner_01": lambda: bare(1, legs=YAMN_TAN, arms_ochre=True, seed=63),
     "yamn_runner_02": lambda: bare(2, legs=YAMN_DARK, skin=0.9, seed=64),
     "yamn_runner_03": lambda: bare(3, legs=BUFF, arms_ochre=True, skin=1.05, seed=65),
-    # Heroes: the Chief of Utyevka in a dark coat with a broad fur hem and an ochre band; the Smith of Pershin
-    # in hide blackened by the hearth.
-    "yamn_chief": lambda: tunic(
-        (0.2, 0.14, 0.1),
-        2,
+    # Heroes, each from his grave (docs/civs/yamnaya.md, section 14): the Mace-bearer of Kutuluk in a hide coat
+    # reddened with ochre, a dark fur hem; the Chief of Utyevka, the richest grave, in a pale fleece coat with an
+    # ochre band; the Smith of Pershin bare-armed, sooty, in a leather apron.
+    "yamn_kutuluk": lambda: tunic(
+        (0.52, 0.2, 0.11),
+        1,
         leather=True,
-        hem_fur=(1.75, (0.05, 0.05, 0.05), (0.32, 0.3, 0.28)),
-        spans=[(2.45, 2.6, OCHRED)],
+        hem_fur=(1.62, (0.05, 0.04, 0.04), (0.3, 0.26, 0.22)),
+        legs=YAMN_DARK,
+        seed=5,
     ),
-    "yamn_smith": lambda: tunic((0.26, 0.21, 0.17), 3, leather=True, spans=[(2.0, 2.4, (0.12, 0.1, 0.09))], skin=0.85),
+    "yamn_utyevka": lambda: tunic(
+        (0.82, 0.77, 0.66),
+        2,
+        0.4,
+        pelt=((0.6, 0.55, 0.46), (0.93, 0.9, 0.82)),
+        hem_fur=(1.62, (0.08, 0.06, 0.05), (0.36, 0.3, 0.24)),
+        spans=[(2.5, 2.62, OCHRED)],
+        legs=YAMN_DARK,
+        seed=6,
+    ),
 }
 YAMN_MANTLES = {
     "yamn_cape_wrap_01": ("cape_hd_cav", fur_mantle(*SHEEP, 0.12, 280)),
@@ -970,6 +1000,14 @@ YAMN_MANTLES = {
     ),
     "yamn_cape_elder": ("cape_hd_medium", hide_mantle(OCHRED, 0.08, 292)),
     "yamn_cape_elder_f": ("f_cape_medium", hide_mantle((0.44, 0.27, 0.18), 0.08, 293)),
+    "yamn_cape_hero_long": (
+        "cape_hd_long",
+        hero_mantle((0.5, 0.3, 0.2), ((0.6, 0.55, 0.46), (0.93, 0.9, 0.82)), False, 295),
+    ),
+    "yamn_cape_hero_short": (
+        "cape_hd_cav",
+        hero_mantle((0.3, 0.22, 0.15), ((0.05, 0.05, 0.05), (0.3, 0.28, 0.26)), False, 296),
+    ),
     "yamn_cape_hero_f": (
         "f_cape_medium",
         hero_mantle((0.5, 0.3, 0.2), ((0.05, 0.05, 0.05), (0.3, 0.28, 0.26)), False, 294),
@@ -986,6 +1024,8 @@ def skins(names: set[str] | None = None) -> None:
     for n in (1, 2, 3):
         if not names or f"lbk_miner_0{n}" in names:
             save(miner(n, texels, (1.0, 0.75, 1.25)[n - 1]), OUT, f"lbk_miner_0{n}")
+    if not names or "yamn_pershin" in names:
+        save(smith(texels), OUT, "yamn_pershin")
 
 
 def mantles(names: set[str] | None = None) -> None:

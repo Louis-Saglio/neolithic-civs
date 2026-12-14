@@ -19,6 +19,9 @@
     <Circle radius="25.0"/>
     <Height>14.0</Height>
   </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_great_kurgan</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>yamn</Civ>
     <GenericName>Great kurgan</GenericName>
@@ -30,7 +33,7 @@
     <Static width="42.0" depth="42.0"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/yamn_great_kurgan.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_yamn_great_kurgan.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn/great_kurgan.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_great_kurgan.xml</FoundationActor>
   </VisualActor>
 </Entity>

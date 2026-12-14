@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feasting ground: the ruin left by a destroyed Yamnaya building (art from tools/blender). -->
+<Entity parent="template_rubble">
+  <VisualActor>
+    <Actor>structures/neolithic/yamn/feasting_ground_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

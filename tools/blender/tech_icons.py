@@ -3613,16 +3613,9 @@ def _tryp_joint_decisions(p):
 
 
 # ---------------------------------------------------------------- Yamnaya structure portraits
-
-
-@structure("stela", "yamn", frame={"azimuth": -24, "elevation": 14})
-def _yamn_stela_portrait(p):
-    # The Carved stela: the anthropomorphic stone of the technology icon, with an offering pot and red ochre
-    # at its foot (a marble bust was the 0 A.D. leftover).
-    _yamn_carved_stelae(p)
-    group(yamn_pot(p, 0.16), loc=(0.3, -0.16, 0))
-    ochre = blob("ochre", 0.12, p["ochre"], seed=7, squash=(1.3, 0.8, 0.05), rough=0.2)
-    place(ochre, (-0.12, -0.2, 0.0))
+# The Great kurgan and the Exchange ground keep a modelled scene (the small mounds at the great one's foot, the
+# goods of the exchange read better than the models from afar); the other Yamnaya structures show their actors
+# (`EXTRA_STRUCTURES` in portrait_scenes.py).
 
 
 @structure("great_kurgan", "yamn", frame={"azimuth": -30, "elevation": 26})
@@ -3664,40 +3657,6 @@ def _yamn_exchange_ground_portrait(p):
         place(ring, (0.22 + 0.1 * k, -0.12, 0.01))
     wheel = plank_wheel(p, radius=0.26, thickness=0.05, seed=4)
     group(wheel if isinstance(wheel, list) else [wheel], loc=(0.62, 0.38, 0.26), rot=(0, 0, -30))
-
-
-@structure("smiths_hearth", "yamn", frame={"azimuth": -22, "elevation": 30})
-def _yamn_smiths_hearth_portrait(p):
-    # The Smith's hearth: a stone-lined pit of glowing charcoal with a crucible in it, the open stone mould of
-    # an axe beside it, a blowpipe of reed, a copper awl and ore.
-    rng = random.Random(3)
-    for k in range(10):
-        a = 2 * math.pi * k / 10
-        s = knapped_stone("hearth_stone", 0.07, p["granite"], seed=40 + k, squash=(1.0, 0.8, 0.6), cuts=6)
-        place(s, (0.26 * math.cos(a), 0.26 * math.sin(a), 0.02), (0, 0, rng.uniform(0, 180)))
-    charcoal = blob("charcoal", 0.23, p["fill"], seed=2, squash=(1.0, 1.0, 0.12), rough=0.3, freq=5)
-    place(charcoal, (0, 0, 0.0))
-    for k in range(7):
-        a = 2 * math.pi * k / 7 + rng.uniform(-0.3, 0.3)
-        ember = blob("ember", 0.04, p["ember"], seed=50 + k, squash=(1.0, 0.8, 0.5), rough=0.3)
-        place(ember, (0.14 * math.cos(a), 0.14 * math.sin(a), 0.02))
-    crucible = vessel("crucible", [(0.0, 0.0), (0.05, 0.0), (0.075, 0.04), (0.08, 0.08)], p["clay_dark"], wall=0.01)
-    place(crucible, (0.0, 0.0, 0.03))
-    melt = cylinder("melt", 0.068, 0.004, p["ember"], loc=(0.0, 0.0, 0.098), segments=32)
-    del melt
-    for part in flame(p, 0.18, seed=5):
-        place(part, (part.location.x - 0.1, part.location.y + 0.08, part.location.z + 0.02))
-    mould = box("mould", (0.2, 0.28, 0.06), p["sandstone"], loc=(0.42, -0.12, 0.03), bevel=0.01)
-    hollow = prism("hollow", [(-0.035, -0.1), (0.035, -0.1), (0.055, 0.09), (-0.055, 0.09)], 0.04, p["dark"])
-    place(hollow, (0.42, -0.12, 0.065))
-    boolean(mould, hollow)
-    axe = prism("axe", [(-0.03, -0.09), (0.03, -0.09), (0.05, 0.08), (-0.05, 0.08)], 0.02, copper_mat())
-    place(axe, (0.15, -0.36, 0.0), (0, 0, 30))
-    tube("blowpipe", [(-0.5, -0.3, 0.02), (-0.2, -0.12, 0.06)], 0.012, p["hazel"], segments=8)
-    malachite = material("malachite", (54, 150, 100), (20, 80, 56), scale=20, rough=0.4, bump=0.5)
-    for k in range(4):
-        ore = knapped_stone("ore", 0.04, malachite, seed=60 + k, cuts=5)
-        place(ore, (-0.4 + 0.07 * k, 0.25 + 0.03 * (k % 2), 0.02))
 
 
 # ---------------------------------------------------------------- shared by the mod's civilisations

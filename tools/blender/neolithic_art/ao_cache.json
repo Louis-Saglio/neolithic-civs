@@ -36,5 +36,16 @@
  "storage_pits_ao": "a3f837db49bd3164120cf740:f69440e50cb2",
  "toolmaker_ao": "b86f9c8dbcaa3e542e394e01:1ee72e5640d3",
  "well_ao": "d56d209628231fe0d2218b39:f37c32d1ae6f",
- "well_deep_ao": "ec873622082810e7791573ba:8436a01aaeb6"
+ "well_deep_ao": "ec873622082810e7791573ba:8436a01aaeb6",
+ "yamn_central_place_ao": "0abcbeab58bb87936efdf86a:a428e4693a7b",
+ "yamn_exchange_ground_ao": "779d1facfe32d2b8dcd78ff8:a405b61104d9",
+ "yamn_feasting_ground_ao": "5b66bf95a9da0e34e37a6267:ba7c80ad2fa5",
+ "yamn_great_kurgan_ao": "c745c715b7f6e1f2ee708685:d080066659ed",
+ "yamn_kurgan_ao": "6cdcf022e8b556cecc99e860:9c1b831c5de8",
+ "yamn_mat_tent_ao": "38d05fb5e3ef9323d5297c31:79f9a2acd98d",
+ "yamn_pit_house_ao": "76e8e4a8194c2b19f703b504:ce67e9b96d8e",
+ "yamn_smiths_hearth_ao": "6bcebd533586eef99b9fde33:9a51189fd901",
+ "yamn_stela_ao": "8164014203523fb9a7061671:b51df462ca74",
+ "yamn_valley_camp_ao": "25117d7e9edf8f292dbd8f88:bf9c2bcdd429",
+ "yamn_wagon_camp_ao": "04c62c30ca01259fa92923c3:d208a2f480d3"
 }

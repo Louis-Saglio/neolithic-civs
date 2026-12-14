@@ -16,6 +16,7 @@
   </Cost>
   <Health>
     <Max>4420</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_central_place</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -23,7 +24,7 @@
     <SpecificName>Walled central place</SpecificName>
     <Tooltip>At most one. Territory root. Trains champions and heroes.</Tooltip>
     <History>Stone-founded buildings inside a dry-stone wall on a hill shelf: Mikhailovka III.</History>
-    <Icon>structures/fortress.png</Icon>
+    <Icon>structures/yamn/central_place.png</Icon>
     <Classes datatype="tokens">CentralPlace</Classes>
   </Identity>
   <TerritoryInfluence>
@@ -47,7 +48,8 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/germans/fortress.xml</Actor>
+    <Actor>structures/neolithic/yamn/central_place.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_central_place.xml</FoundationActor>
   </VisualActor>
   <!-- The fort of the wall set: random maps that wall the players in place it as a piece of the ring (as the vanilla fortress of the same footprint); the in-game wall placer needs every piece of a set to have a WallPiece. -->
   <WallPiece>

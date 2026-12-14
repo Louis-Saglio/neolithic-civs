@@ -72,7 +72,9 @@ civilisations.
 | yamn/mace | Mace bearer | long coat, wolf skin | bearded | mace; hair ring |
 | yamn/copper_axe | Copper-axe bearer | hide tunic, ochre hide | steppe | copper axe, arm rings, hair ring |
 | yamn/dagger | Dagger bearer | bare chest, ochre | tuft, ochre | dagger held ready (vanilla swordsman idle) |
-| yamn/hero_{kutuluk,utyevka,pershin} | Heroes | dark coats, smith's hide, mantle | beard, steppe, grey | maces, axe |
+| yamn/hero_kutuluk | Kutuluk | ochre-red hide coat, fur hem, mantle | one beard | copper club, arm rings |
+| yamn/hero_utyevka | Utyevka | pale fleece coat, ochre band, long mantle | steppe | copper axe, gold hair rings |
+| yamn/hero_pershin | Pershin | bare sooty arms, leather apron, short mantle | grey, bearded | stone hammer, mould |
 | yamn/hero_peschany | Elder woman of Peschany | hide dress, mantle | grey, female | bone hair ring, staff |
 | yamn/elder_{male,female} | Healer | long coat or dress, ochre hide | ochre, grey | staff |
 
@@ -161,6 +163,10 @@ PROPS = [
     "copper_armring_R",
     "hair_ring",
     "hair_ring_bone",
+    "copper_club",
+    "smith_hammer",
+    "mould_belt",
+    "gold_rings",
 ]
 
 # Mantles: a vanilla skinned cape mesh and a texture of tools/build_skins.py. A person given several mantles
@@ -181,6 +187,8 @@ MANTLES = {
     "hero": (CAPE.format("cape_hd_ragged"), "lbk_cape_hero"),
     "tryp_hero": (CAPE.format("cape_hd_ragged"), "tryp_cape_hero"),
     "yamn_hero": (CAPE.format("cape_hd_ragged"), "yamn_cape_hero"),
+    "yamn_hero_long": (CAPE.format("cape_hd_long"), "yamn_cape_hero_long"),
+    "yamn_hero_short": (CAPE.format("cape_hd_cav"), "yamn_cape_hero_short"),
     "elder": (CAPE.format("cape_hd_medium"), "lbk_cape_elder"),
     "elder_2": (CAPE.format("cape_hd_medium"), "lbk_cape_elder_02"),
     "elder_f": (CAPE.format("f_cape_medium"), "lbk_cape_elder_f"),
@@ -1379,34 +1387,34 @@ PEOPLE |= {
         "male",
         "bearded_one_male",
         "soldier",
-        held={"weapon_R": MACE},
-        worn={**TOOTH, **HAIR_RING},
+        held={"weapon_R": "copper_club"},
+        worn={**TOOTH, **COPPER_RINGS},
         melee="held",
         mantle=("yamn_hero",),
         body="m_tunic_long",
-        skins=("yamn_coat_04",),
+        skins=("yamn_kutuluk",),
     ),
     "yamn/hero_utyevka": person(
         "male",
         "steppe_male",
         "soldier",
         held={"weapon_R": COPPER_AXE},
-        worn={**TOOTH, **COPPER_RINGS, **HAIR_RING},
+        worn={"bevor": "copper_necklace", **COPPER_RINGS, "helmet": "gold_rings"},
         melee="held",
-        mantle=("yamn_hero",),
+        mantle=("yamn_hero_long",),
         body="m_tunic_long",
-        skins=("yamn_chief",),
+        skins=("yamn_utyevka",),
     ),
     "yamn/hero_pershin": person(
         "male",
         "grey_bearded_male",
         "soldier",
-        held={"weapon_R": "stone_mace"},
-        worn={**TOOTH, "sheath_R": "pouch"},
-        melee="side_held",
-        mantle=("yamn_hero",),
-        body="m_tunic_short",
-        skins=("yamn_smith",),
+        held={"weapon_R": "smith_hammer"},
+        worn={**TOOTH, "sheath_L": "mould_belt"},
+        melee="held",
+        mantle=("yamn_hero_short",),
+        body="m_pants",
+        skins=("yamn_pershin",),
     ),
     "yamn/hero_peschany": person(
         "female",

@@ -440,31 +440,35 @@ equivalents.
 - *Valley camp*: no great building. A ring of four mat tents and two
   pit-houses round a hearth, about 32 m across, with what shows its roles: a
   woodpile, a heap of flint nodules, a drying rack, a short pen fence, an
-  unyoked wagon, an ochre-red painted mat hung as a screen; on a terrace above
-  a river.
-- *Wagon camp*: three or four wagons in a ring with mat tilts, tents between,
-  a hearth; on open grass. Base: vanilla `structures/germans/encampment.xml`
-  and `props/structures/germans/wagon_unyoked_*`.
-- *Mat tent*: about 8 m across and 5 m high; low tent of reed mats and hides on
-  a light frame (H3). Mats painted with red, white and black stripes and curves
-  (§6).
-- *Pit-house*: footprint 14 × 12 m, roof ridge about 5 m; sunken floor, low
-  earth bank, timber and reed roof (§3).
+  unyoked wagon, a painted mat hung as a screen, and a tall pole with ox
+  skulls and a painted hide that marks the camp from afar (*hypothesis*).
+- *Wagon camp*: five wagons in a ring with mat tilts (the ring:
+  *hypothesis*), tents between them and inside, a hearth; the wagons are the
+  mod's own (§6).
+- *Mat tent*: about 8 m across and 6 m high; a round tent of bent poles under
+  reed mats and hides (H2): plain mats at the foot, a band of painted mat (red,
+  white and black stripes, §6) where the owner's colour shows, hides over the
+  crown.
+- *Pit-house*: footprint 14 × 12 m, ridge 7.6 m (1.5 times real); sunken floor
+  behind a turf bank, a reed roof weighed with sods (§3; plan and roof
+  reconstructed).
 - *Stock pen*: wattle and post fence: the Woikos pen.
 - *Feasting ground*: hearths, spits, a heap of cattle skulls and bones, mats on
   the ground (§3).
 - *Smith's hearth*: stone anvil, heavy stone hammers, a round clay crucible,
   two-piece moulds, ore mortars (§5, §6; Lebedi I kit for the look of the
   tools).
-- *Exchange ground*: wagons and bundled hides at a ford.
+- *Exchange ground*: wagons and bundled hides at a ford; awnings over goods
+  laid on mats (hides, fleeces, pots, copper axes, flint, ore).
 - *Kurgan*: round turf mound 24 m across and 4 to 5 m high, with a ditch and
   stone circle (§9). The *Great kurgan* is 50 m across and 9 m high, with
   small mounds at its foot.
 - *Carved stela*: stone slab 1–2.4 m with a face, belt, necklace, hair down the
   back, a bow, a mace and axes in relief (§9; Kernosovka type).
 - *Ditch and bank*: an earth bank behind a ditch, no palisade.
-- *Walled central place*: grey dry-stone walls to 2.5 m on a hill shelf,
-  stone-founded houses inside (§3).
+- *Walled central place*: grey dry-stone walls to 2.5 m (4.2 m at the scale of
+  buildings) on a hill shelf, stone-founded houses inside under reed roofs
+  (§3; house plans reconstructed), a gate.
 
 **Units.**
 - *Everyone*: hide and fur tunics, leggings, leather (§4 hypothesis); no woven
@@ -501,11 +505,15 @@ equivalents.
   of metal, no weapon.
 - *Shelter wagon*: the Ox wagon with whole hides tied by their legs and wattle
   hurdles between tall stakes along both sides, a painted mat across each end.
-- *Heroes*: each a mantle in the owner's colour. Kutuluk in a dark coat with a
-  mace; the Chief of Utyevka in a dark coat with a broad fur hem and an ochre
-  band, a copper axe, copper arm rings and a hair ring (the gold rings are
-  not modelled); the Smith of Pershin, grey-bearded, in hide blackened by the
-  hearth; the Elder woman of Peschany IV with a bone spiral hair ring.
+- *Heroes*: each a mantle in the owner's colour, each told by his grave (§7,
+  §4, §6). The Mace-bearer of Kutuluk in a hide coat reddened with ochre, a
+  dark fur hem, the solid copper club of kurgan 4 (drawn 0.7 m), copper arm
+  rings; the Chief of Utyevka in a pale fleece coat with an ochre band and a
+  long mantle, the two gold hair rings at his temples, a copper axe, a
+  copper necklace and arm rings; the Smith of Pershin, grey-bearded, bare
+  arms blackened with soot, a scorched leather apron (*hypothesis*), a heavy
+  stone hammer and a two-piece mould at his hip; the Elder woman of
+  Peschany IV with a bone spiral hair ring.
 - *Ox wagon*: four solid wheels of two or three planks doweled together,
   50–80 cm; bed 1 m × 2–2.5 m; driver's box seat on vertical struts; tilt of
   painted reed mats; a pair of oxen on a pole (§6, §8). The model is the

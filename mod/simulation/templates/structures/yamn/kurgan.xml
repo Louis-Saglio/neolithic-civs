@@ -24,13 +24,16 @@
     <Circle radius="13.5"/>
     <Height>8.0</Height>
   </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_kurgan</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>yamn</Civ>
     <GenericName>Kurgan</GenericName>
     <SpecificName>Kurgan</SpecificName>
     <Tooltip>Territory root: keeps its territory when cut off. Heals garrisoned units. Trains Ritual elders. At most 2, plus 1 per Valley camp and per Wagon camp.</Tooltip>
     <History>A burial mound of turf over a timber-roofed pit, the dead strewn with red ochre; later ringed by a ditch and a circle of stones.</History>
-    <Icon>structures/temple.png</Icon>
+    <Icon>structures/yamn/kurgan.png</Icon>
     <Classes datatype="tokens">Kurgan</Classes>
     <VisibleClasses datatype="tokens">-Town Village</VisibleClasses>
     <Requirements>
@@ -68,7 +71,7 @@
     <Range>50</Range>
   </Vision>
   <VisualActor>
-    <Actor>structures/neolithic/yamn_kurgan.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_yamn_kurgan.xml</FoundationActor>
+    <Actor>structures/neolithic/yamn/kurgan.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_kurgan.xml</FoundationActor>
   </VisualActor>
 </Entity>

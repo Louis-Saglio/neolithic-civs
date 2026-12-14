@@ -37,6 +37,10 @@ the actors of `art/actors/props/units/neolithic/` (tools/build_actors.py):
 | necklace_m/_f  | *Spondylus* bead necklace with a pendant (fitted to each body)   | bevor         |
 | armring        | *Spondylus* arm ring on the left upper arm                       | armpad_L      |
 | buckle         | oval *Spondylus* belt buckle                                     | fauld         |
+| copper_club    | the Kutuluk hero's solid copper club, diamond in section         | weapon_R      |
+| smith_hammer   | the Pershin hero's heavy stone hammer on a short haft            | weapon_R      |
+| mould_belt     | a two-piece stone mould for a sleeved axe, bound, at the hip     | sheath_L      |
+| gold_rings     | two gold hair rings at the temples (the Chief of Utyevka)        | helmet        |
 
 Sources: docs/civs/linear-pottery.md section 14 and its dossier (section 4.3
 for the ornaments of the Vedrovice graves, 6.1 for adzes and the disc mace):
@@ -102,6 +106,7 @@ NAMES = [
     "fur",
     "copper",
     "fleece",
+    "gold",
 ]
 REGIONS = {name: (6 + (i % 5) * 101, 6 + (i // 5) * 101, 88, 88) for i, name in enumerate(NAMES)}
 
@@ -223,6 +228,15 @@ def copper(h: int, w: int, seed: int = 365) -> Painted:
     return Painted(np.clip(rgb, 0, 1), tone * 0.3)
 
 
+def gold(h: int, w: int, seed: int = 367) -> Painted:
+    """Gold, bright and warm, with the granules of the Utyevka rings as darker dots."""
+    tone = fbm((h, w), beta=2.0, seed=seed)
+    grains = smoothstep(0.78, 0.9, fbm((h, w), beta=0.6, seed=seed + 1))
+    rgb = mix(hex_rgb("#A8781E"), hex_rgb("#F6D867"), np.clip(tone * 1.3, 0, 1))
+    rgb = mix(rgb, hex_rgb("#7A5412"), grains * 0.6)
+    return Painted(np.clip(rgb, 0, 1), tone * 0.3 + grains)
+
+
 def paint(atlas: Atlas) -> None:
     for name, painted in [
         ("wood", materials.grain_wood(*atlas.size_of("wood"), seed=121)),
@@ -248,6 +262,7 @@ def paint(atlas: Atlas) -> None:
         ("fur", fur(*atlas.size_of("fur"))),
         ("fleece", fleece(*atlas.size_of("fleece"))),
         ("copper", copper(*atlas.size_of("copper"))),
+        ("gold", gold(*atlas.size_of("gold"))),
     ]:
         atlas.paint(name, painted, wrap_x=True, wrap_y=True)
 
@@ -1266,6 +1281,72 @@ def headband(atlas: Atlas) -> MeshBuilder:
     return b
 
 
+def copper_club(atlas: Atlas) -> MeshBuilder:
+    """The copper club of Kutuluk I, kurgan 4 (docs/research/yamnaya.md, section 7): a solid bar of copper
+    48.7 cm long, over 1 cm thick, diamond in section, laid on the dead man's left arm. Drawn half as large again
+    (0.7 m) so that the copper shows at the game's distance; a cord grip at the origin, the bar swelling a little
+    to its striking end."""
+    b = MeshBuilder()
+    path = [(0, 0, -0.09), (0, 0, 0.0), (0, 0, 0.2), (0, 0, 0.45), (0, 0, 0.58), (0, 0, 0.64)]
+    b.tube(
+        path,
+        [(0.016, 0.012), (0.017, 0.013), (0.022, 0.016), (0.03, 0.021), (0.034, 0.024), (0.012, 0.009)],
+        4,
+        atlas.uv("copper"),
+        up=(0, 1, 0),
+        cap=atlas.uv("copper", 0.3, 0.3, 0.7, 0.7),
+    )
+    lashing(b, atlas, (0, 0, -0.04), "z", 0.02, 4, 0.016, thickness=0.005)
+    return b
+
+
+def smith_hammer(atlas: Atlas) -> MeshBuilder:
+    """A smith's heavy stone hammer (Lebedi I, research section 6): an egg-shaped cobble, grooved and lashed
+    across a short haft, drawn large."""
+    b = MeshBuilder()
+    haft(b, atlas, [(0, 0, -0.08), (0, 0, 0.12), (0, 0, 0.32)], [0.018, 0.019, 0.02], seed=14, region="oak")
+    lump(b, atlas, "cobble", (0.03, 0.0, 0.34), (0.26, 0.15, 0.13), seed=15, axis=(1, 0, 0), sides=9)
+    lashing(b, atlas, (0.0, 0.0, 0.34), "z", 0.075, 2, 0.04, thickness=0.006)
+    return b
+
+
+def mould_belt(atlas: Atlas) -> MeshBuilder:
+    """At the smith's left hip (sheath_L): the two halves of a stone mould for a sleeved axe, tied together
+    with cord (Pershin, research section 6), hanging from the belt."""
+    b = MeshBuilder()
+    for k, dy in enumerate((-0.022, 0.022)):
+        b.box((0.03, -0.06 + dy - 0.02, -0.27), (0.13, -0.06 + dy + 0.02, -0.06), atlas.uv("serpentine_pale"))
+        del k
+    for z in (-0.12, -0.21):
+        ring = [
+            (0.08 + 0.058 * math.cos(a), -0.06 + 0.05 * math.sin(a), z)
+            for a in np.linspace(0, 2 * math.pi, 10, endpoint=False)
+        ]
+        b.tube(ring, [0.004] * 10, 4, atlas.uv("cord"), closed=True)
+    b.tube([(0.08, -0.06, -0.06), (0.06, -0.04, 0.02)], [0.004, 0.004], 4, atlas.uv("cord"))
+    return b
+
+
+def gold_rings(atlas: Atlas) -> MeshBuilder:
+    """Two gold rings at the temples, wound one and a half times (the Chief of Utyevka: two gold rings with
+    granulated decoration, research section 4), drawn about 6 cm across."""
+    path, up = head_loop(0.02)
+    n = len(path)
+    centre = path.mean(axis=0)
+    b = MeshBuilder()
+    for k, at in enumerate((n // 4, 3 * n // 4)):
+        temple = path[at]
+        out = temple - centre
+        out /= np.linalg.norm(out)
+        side = np.cross(up, out)
+        coil = [
+            temple - up * 0.045 + up * 0.03 * math.cos(a) + side * 0.03 * math.sin(a) + out * (0.003 * a)
+            for a in np.linspace(0, 3 * math.pi, 24)
+        ]
+        b.tube(coil, [0.006] * len(coil), 6, atlas.uv("gold"), seed=99 + k)
+    return b
+
+
 MODEL = PropSet(
     name="lbk_tools",
     atlas_size=512,
@@ -1325,6 +1406,10 @@ MODEL = PropSet(
         "copper_armring_R": armring("R", "copper"),
         "hair_ring": hair_ring("copper"),
         "hair_ring_bone": hair_ring("antler"),
+        "copper_club": copper_club,
+        "smith_hammer": leading(smith_hammer),
+        "mould_belt": mould_belt,
+        "gold_rings": gold_rings,
     },
     scale=UNITS_PER_METRE,
 )

@@ -87,6 +87,24 @@ VEHICLE_VIEW = {"azimuth": -125, "elevation": 24, "lens": 70, "margin": 0.03}
 
 UNIT_VIEW = {"azimuth": -25, "elevation": 6, "lens": 90, "margin": 0.04}
 ANIMAL_VIEW = {"azimuth": -60, "elevation": 14, "lens": 80, "margin": 0.05}
+# Structures of other civilisations given a portrait of their own actor (models made in this repository), in the
+# view of the Linear Pottery structures. The Yamnaya Great kurgan and Exchange ground keep a modelled scene
+# (`structure()` in tech_icons.py).
+EXTRA_STRUCTURES = tuple(
+    f"structures/yamn/{stem}"
+    for stem in (
+        "civil_centre",
+        "wagon_camp",
+        "mat_tent",
+        "pit_house",
+        "feasting_ground",
+        "smiths_hearth",
+        "central_place",
+        "stela",
+        "kurgan",
+    )
+)
+
 STRUCTURE_VIEW = {"azimuth": -38, "elevation": 30, "lens": 50, "margin": 0.04}
 
 ANIMALS = ("cow", "goat", "pig", "sheep", "herd_dog", "pack_dog")
@@ -187,6 +205,10 @@ def portraits(assets):
                 view = {**UNIT_VIEW, "azimuth": azimuth, "elevation": elevation}
                 pose = (anim, frame, depth, reach)
             out.append((f"{kind}/lbk/{stem}.png", actor, view, kind, pose))
+    for name in EXTRA_STRUCTURES:
+        actor = template_actor(assets, name)
+        if actor:
+            out.append((f"{name}.png", actor, STRUCTURE_VIEW, "structures", ("idle", 0.0)))
     for name, framing in EXTRA.items():
         actor = template_actor(assets, name)
         if not actor:

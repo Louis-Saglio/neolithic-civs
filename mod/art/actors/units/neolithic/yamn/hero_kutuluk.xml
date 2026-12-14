@@ -7,8 +7,9 @@
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/bearded_one_male.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/tooth_necklace.xml"/>
-        <prop attachpoint="helmet" actor="props/units/neolithic/hair_ring.xml"/>
-        <prop attachpoint="weapon_R" actor="props/units/weapons/kush_nubian_mace.xml"/>
+        <prop attachpoint="armpad_L" actor="props/units/neolithic/copper_armring.xml"/>
+        <prop attachpoint="armpad_R" actor="props/units/neolithic/copper_armring_R.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/neolithic/copper_club.xml"/>
         <prop attachpoint="root" actor="units/neolithic/yamn/capes/hero_kutuluk.xml"/>
       </props>
       <textures>
@@ -18,9 +19,9 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="yamn_coat_04">
+    <variant frequency="1" name="yamn_kutuluk">
       <textures>
-        <texture file="skeletal/neolithic/yamn_coat_04.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_kutuluk.png" name="baseTex"/>
       </textures>
     </variant>
   </group>
