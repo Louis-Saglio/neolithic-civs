@@ -51,6 +51,6 @@
   </Researcher>
   <VisualActor>
     <Actor>structures/neolithic/longhouse_founders.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
+    <FoundationActor>structures/neolithic/fndn_longhouse_founders.xml</FoundationActor>
   </VisualActor>
 </Entity>

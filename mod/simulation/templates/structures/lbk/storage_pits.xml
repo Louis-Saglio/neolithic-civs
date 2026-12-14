@@ -28,5 +28,6 @@
   </Researcher>
   <VisualActor>
     <Actor>structures/neolithic/granary.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
   </VisualActor>
 </Entity>

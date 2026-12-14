@@ -10,9 +10,13 @@ variants, meshes, textures) from WOIKOS_REPO/mod/art into mod/art, renaming
 every `woikos` path component to `neolithic` so that both mods can be
 installed side by side. The axe prop of the wood-cutting variants becomes the
 adze (felling was done with adzes, docs/civs/linear-pottery.md). Variants of resources the mod does not have (Woikos'
-timber, clay and clay pits) are dropped from the unit actors. Rerun after the
-Woikos art changes; then run tools/build_meshes.py, which derives the scaled
-longhouses and the palisade walls from the copied meshes.
+timber, clay and clay pits) are dropped from the unit actors. Woikos has one
+mining animation, for stone (`rock`); the engine asks for `gather_<subtype>`
+and `approach_<subtype>`, so the rock variants are copied for every other
+subtype the units mine here (Flint's subtypes and `ruins`), else miners of
+those stand still. Rerun after the Woikos art changes; then run
+tools/build_meshes.py, which derives the scaled longhouses and the palisade
+walls from the copied meshes.
 """
 
 import argparse
@@ -55,6 +59,29 @@ REFERENCES = [
 ]
 
 
+MINED_SUBTYPES = ["ore", "chert", "obsidian", "radiolarite", "ruins"]
+
+
+def add_mining_variants() -> None:
+    """Copy the rock mining variants for the other mined subtypes and list them in the unit actors."""
+    variants = OUT / "variants/neolithic/biped"
+    for kind in ("approach", "gather"):
+        rock = (variants / f"{kind}_rock.xml").read_text()
+        for subtype in MINED_SUBTYPES:
+            (variants / f"{kind}_{subtype}.xml").write_text(rock.replace(f"{kind}_rock", f"{kind}_{subtype}"))
+    for actor in (OUT / "actors/units/neolithic/lbk").glob("*.xml"):
+        text = actor.read_text()
+        for kind in ("approach", "gather"):
+            line = re.search(rf'( *)<variant file="neolithic/biped/{kind}_rock.xml"/>\n', text)
+            if line:
+                extra = "".join(
+                    f'{line.group(1)}<variant file="neolithic/biped/{kind}_{subtype}.xml"/>\n'
+                    for subtype in MINED_SUBTYPES
+                )
+                text = text.replace(line.group(0), line.group(0) + extra)
+        actor.write_text(text)
+
+
 def renamed(path: str) -> str:
     return re.sub(r"\bwoikos\b", "neolithic", path)
 
@@ -88,6 +115,7 @@ def main() -> int:
         for pattern, reference_kind in REFERENCES:
             pending += [(reference_kind, ref) for ref in pattern.findall(text)]
         target.write_text(renamed(text))
+    add_mining_variants()
     print(f"import: {len(done)} references followed, art written to {OUT}")
     return 0
 

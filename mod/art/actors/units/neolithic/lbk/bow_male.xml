@@ -42,6 +42,11 @@
     <variant file="neolithic/biped/approach_tree.xml"/>
     <variant file="neolithic/biped/approach_grain.xml"/>
     <variant file="neolithic/biped/approach_rock.xml"/>
+    <variant file="neolithic/biped/approach_ore.xml"/>
+    <variant file="neolithic/biped/approach_chert.xml"/>
+    <variant file="neolithic/biped/approach_obsidian.xml"/>
+    <variant file="neolithic/biped/approach_radiolarite.xml"/>
+    <variant file="neolithic/biped/approach_ruins.xml"/>
     <variant file="neolithic/biped/approach_meat.xml"/>
     <variant file="biped/approach_fruit.xml"/>
     <variant file="biped/approach_praise.xml"/>
@@ -55,6 +60,11 @@
     <variant file="neolithic/biped/gather_tree.xml"/>
     <variant file="neolithic/biped/gather_grain.xml"/>
     <variant file="neolithic/biped/gather_rock.xml"/>
+    <variant file="neolithic/biped/gather_ore.xml"/>
+    <variant file="neolithic/biped/gather_chert.xml"/>
+    <variant file="neolithic/biped/gather_obsidian.xml"/>
+    <variant file="neolithic/biped/gather_radiolarite.xml"/>
+    <variant file="neolithic/biped/gather_ruins.xml"/>
     <variant file="neolithic/biped/gather_meat.xml"/>
     <variant file="biped/gather_fruit.xml"/>
     <variant file="biped/gather_praise.xml"/>

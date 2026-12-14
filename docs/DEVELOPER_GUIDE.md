@@ -34,6 +34,7 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
   maps/random/rmgen-common/player_neolithic.js   starting animals per civilisation
   art/                       actors, meshes, textures, variants (Woikos models and stand-ins)
   gui/common/resources/      Flint subtype icons
+  gui/reference/structree/   structure tree fix: each technology of a wall set once
 tools/                       development tools (below)
   harness/mod/               test-only mod: reports and ends headless games
 docs/                        design, civilisation designs, research dossiers, guides
@@ -51,11 +52,11 @@ civilisation code (`lbk_`).
 | `tools/play.sh [--quick]` | Starts 0 A.D. with the mod (`--quick`: autostart against Petra). |
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
-| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod. |
+| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every gathering unit actor has the animations of every resource subtype. |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
 | `tools/make_icons.py` | Draws the Flint resource icons, the emblem and its background. |
-| `tools/import_woikos_art.py` | Copies the Woikos models (longhouse, granary, palisade, pen, work camp, LBK people) with their props, meshes and textures. |
-| `tools/build_meshes.py` | Scales the longhouse into its stages and buildings; repeats the palisade into the ditch pieces. |
+| `tools/import_woikos_art.py` | Copies the Woikos models (longhouse, granary, palisade, pen, work camp, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
+| `tools/build_meshes.py` | Scales the longhouse and its foundation frame into its stages and buildings; repeats the palisade into the ditch pieces. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
 
 `npm install` once provides ESLint and 0 A.D.'s plugins; ruff and shellcheck
@@ -130,7 +131,9 @@ entities that leave. The Ritual enclosure uses it.
 Flint is the engine resource `metal` with the display name "Flint", so the
 GUI, the barter, the AI and every vanilla mine work unchanged. Its subtypes
 (`ore` shown as Flint, `chert`, `obsidian`, `radiolarite`, `ruins`) each need
-a GUI icon (`gui/common/resources/metal_<subtype>.xml`) and a gather cursor.
+a GUI icon (`gui/common/resources/metal_<subtype>.xml`), a gather cursor, and
+`gather_<subtype>` and `approach_<subtype>` variants in every unit actor that
+gathers (the engine plays the animation named after the subtype).
 
 ### Hidden civilisations
 

@@ -63,5 +63,6 @@
   </Upgrade>
   <VisualActor>
     <Actor>props/special/eyecandy/well_1_a.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
   </VisualActor>
 </Entity>

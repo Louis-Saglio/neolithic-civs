@@ -21,3 +21,15 @@
 
 - 0 A.D.'s own civilisations are hidden from game setup and from random
   civilisation choice; scenario maps that use them still load.
+
+### Fixed
+
+- Rally points of Linear Pottery: the flag model was missing (an error on
+  every rally point).
+- Women, Bowmen and Adze-men mining Flint, chert, obsidian, radiolarite or
+  ruins now play the mining animation.
+- The structure tree lists the Ditch and palisade technologies once, not
+  once per wall piece.
+- Foundations match their building: each longhouse gets a frame of its own
+  length, and Storage pits, Carpentry yard and Timber-lined well a small
+  foundation instead of 0 A.D.'s farmstead or storehouse one.

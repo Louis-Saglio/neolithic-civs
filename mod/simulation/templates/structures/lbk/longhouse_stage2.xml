@@ -74,6 +74,6 @@
   </Upgrade>
   <VisualActor>
     <Actor>structures/neolithic/longhouse_stage2.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
+    <FoundationActor>structures/neolithic/fndn_longhouse_stage2.xml</FoundationActor>
   </VisualActor>
 </Entity>

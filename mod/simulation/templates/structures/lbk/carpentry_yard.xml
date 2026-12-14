@@ -31,5 +31,6 @@
   </Researcher>
   <VisualActor>
     <Actor>structures/neolithic/work_camp.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
   </VisualActor>
 </Entity>
