@@ -19,6 +19,7 @@
   </Cost>
   <GarrisonHolder disable=""/>
   <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ditch_post</SpawnEntityOnDeath>
     <Max>2000</Max>
   </Health>
   <Loot>
@@ -27,7 +28,7 @@
   </Loot>
   <Footprint>
     <Square width="12.0" depth="12.0"/>
-    <Height>20.0</Height>
+    <Height>8.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="8.0" depth="8.0"/>
@@ -40,5 +41,6 @@
   </WallPiece>
   <VisualActor>
     <Actor>structures/neolithic/ditch_post.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_ditch_post.xml</FoundationActor>
   </VisualActor>
 </Entity>

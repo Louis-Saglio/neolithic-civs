@@ -10,7 +10,11 @@
     <History>Emmer and einkorn with plots of lentil, pea and flax.</History>
     <Icon>structures/lbk/field.png</Icon>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_field</SpawnEntityOnDeath>
+  </Health>
   <VisualActor>
-    <Actor>structures/plot_field_temp.xml</Actor>
+    <Actor>structures/neolithic/field.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_field.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -431,9 +431,10 @@ beads, pendants and oval buckles, bone ornaments, red ochre in graves (§4.3).
 Hair and skin: not documented, leave neutral. Tools: hafted adzes with the blade
 **transverse** to the handle (§3.4), never axes; flint blades; bows plain.
 
-**Reusable Woikos models** (`~/Projects/woikos/mod/art/actors/`): structures
-`woikos/longhouse.xml` (+ `fndn_longhouse.xml`), `granary.xml`, `palisade.xml`,
-`pen.xml`, `work_camp.xml`; unit actors `units/woikos/lbk/adze_male.xml`,
+**Buildings** are modelled for the civilisation by the scripts of
+`tools/blender/` (models, scale and scripts: docs/DEVELOPER_GUIDE.md, section
+Art). **Reusable Woikos models** (`~/Projects/woikos/mod/art/actors/`): unit
+actors `units/woikos/lbk/adze_male.xml`,
 `adze_female.xml`, `bow_male.xml`, `bow_female.xml`, `unarmed_male.xml`,
 `unarmed_female.xml`; props `adze.xml`, `bow.xml`, `quiver_back.xml`, `hoe.xml`,
 `knife.xml`. The `axe_*` actors and `axe.xml` prop do **not** fit the LBK (no stone
@@ -442,23 +443,23 @@ axe blades, §11). Vanilla fauna: `fauna_cattle_cow`, `fauna_sheep`, `fauna_goat
 `fauna_wolf`, `fauna_bear_brown`, `fauna_horse` (wild only). No aurochs model
 exists; `fauna_cattle_bull` is not one.
 
-| Item | Look | Reuse |
+| Item | Look | Model |
 |---|---|---|
-| Founders' longhouse | A full three-section longhouse (about 28 m), gabled thatch, wattle-and-daub walls with the line of clay pits along both sides, NW–SE axis, entrance at the SE gable; beside it a yard with storage pits, oven, woodstack, flint and a small pen that show its dropsite roles | new model |
-| Great longhouse | Over 45 m, three full sections | Woikos longhouse stretched |
-| Longhouse stages | Stage 1: 10–15 m living section; stage 2: + NW section with full wall trench (byre); stage 3: + SE section with heavy double posts (raised loft); 20–35 m long, 5.5–8 m wide (§3.2) | Woikos longhouse, cut into three modules |
-| Daughter hamlet | A small longhouse of two sections with palisaded yard | Woikos longhouse |
-| Storage pits | Round sealed pits (beehive shape below ground), clay caps, a low shelter, coarse jars | new; Woikos `granary.xml` only as stand-in |
-| Carpentry yard | Oak trunks, split planks, wedges, mauls, charred ends | Woikos `work_camp.xml` |
-| Emmer field | Emmer/einkorn with strips of peas, lentils, blue-flowered flax | vanilla field, retextured |
-| Stock pen | Wattle fence, hurdle gate, thatched shelter, trough; pigs | new model |
-| Toolmaker's yard | Knapping floor with long blades and cores, grinding slabs for adzes, blanks of dark green amphibolite | new |
-| Cemetery | Flat graves (no mounds), a few marker posts, a timber shelter | new |
-| Exchange place | Open ground with racks of flint blades, adze blanks, shell, pots | new |
-| Timber-lined well | Square box of oak planks with notched corners, rising above a clay ring, a pole and a bark bucket (§3.4) | new |
-| Palisade / Ditch and palisade | Posts; V-ditch with interrupted causeways and an inner palisade; Screened gate with an offset or crab-claw entrance (§3.5) | Woikos `palisade.xml`; ditch new |
-| River landing | Bank with a log jetty, dugout under construction | new (*hypothesis*) |
-| Ritual enclosure | Two rings of connected long pits, feasting hearths, heaps of smashed decorated pottery, grinding stones, animal bones, skull caps (§9.2) | new |
+| Founders' longhouse | A full three-section longhouse (about 28 m), gabled thatch, wattle-and-daub walls with the line of clay pits along both sides, NW–SE axis, entrance at the SE gable; beside it a yard with storage pits, oven, woodstack, flint and a small pen that show its dropsite roles | `lbk_longhouses.py` |
+| Great longhouse | Over 45 m, three full sections | `lbk_longhouses.py` |
+| Longhouse stages | Stage 1: 10–15 m living section; stage 2: + NW section with full wall trench (byre); stage 3: + SE section with heavy double posts (raised loft); 20–35 m long, 5.5–8 m wide (§3.2) | `lbk_longhouses.py` |
+| Daughter hamlet | A small longhouse of two sections with palisaded yard | `lbk_longhouses.py` |
+| Storage pits | Round sealed pits (beehive shape below ground), clay caps, a low shelter, coarse jars | `lbk_yards.py` |
+| Carpentry yard | Oak trunks, split planks, wedges, mauls, charred ends | `lbk_yards.py` |
+| Emmer field | Emmer/einkorn with strips of peas, lentils, blue-flowered flax | `lbk_field_landing.py` |
+| Stock pen | Wattle fence, hurdle gate, thatched shelter, trough; pigs | `lbk_pen_wells.py` |
+| Toolmaker's yard | Knapping floor with long blades and cores, grinding slabs for adzes, blanks of dark green amphibolite | `lbk_yards.py` |
+| Cemetery | Flat graves (no mounds), a few marker posts, a timber shelter | `lbk_sacred.py` |
+| Exchange place | Open ground with racks of flint blades, adze blanks, shell, pots | `lbk_yards.py` |
+| Timber-lined well | Square box of oak planks with notched corners, rising above a clay ring, a pole and a bark bucket (§3.4) | `lbk_pen_wells.py` |
+| Palisade / Ditch and palisade | Posts; V-ditch with interrupted causeways and an inner palisade; Screened gate with an offset or crab-claw entrance (§3.5) | `lbk_defences.py` |
+| River landing | Bank with a log jetty, dugout under construction (*hypothesis*) | `lbk_field_landing.py` |
+| Ritual enclosure | Two rings of connected long pits, feasting hearths, heaps of smashed decorated pottery, grinding stones, animal bones, skull caps (§9.2) | `lbk_sacred.py` |
 | Pottery everywhere | Round-bottomed three-quarter-spherical bowls (*Kümpfe*) with incised bands of curved lines, spirals, meanders and later stroke ornament; plain coarse jars (§6.2). Surface colour not documented: earthy brown-grey (*hypothesis*) | props |
 | Woman | Wrap or tunic, *Spondylus* beads; quern, sickle, hide scraper | `lbk/unarmed_female`, `adze_female` (light flat adze, §4.4) |
 | Adze-man | Hafted shoe-last adze (D-section blade), leather wrap | `lbk/adze_male` |

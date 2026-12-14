@@ -77,7 +77,7 @@ class Actor:
     props: list[tuple[str, str]] = field(default_factory=list)  # (actor, attach point)
     destruction: str = "large"  # structures/destruction_<size>.xml
     garrison: bool = True
-    variants: list[tuple[str, list[tuple[str, str]]]] = field(default_factory=list)  # extra group: (name, props)
+    groups: list[list[tuple[str, int, list[tuple[str, str]]]]] = field(default_factory=list)  # (name, frequency, props)
 
 
 @dataclass
@@ -131,14 +131,15 @@ def actor_xml(actor: Actor) -> str:
                 "    </variant>\n"
                 "  </group>\n"
             )
-        for name, extra in actor.variants:
-            groups += (
-                "  <group>\n"
-                f'    <variant name="{name}">\n'
-                f"      <props>\n{_props_xml(extra, '        ')}      </props>\n"
-                "    </variant>\n"
-                "  </group>\n"
-            )
+        for group in actor.groups:
+            groups += "  <group>\n"
+            for name, frequency, extra in group:
+                freq = f' frequency="{frequency}"' if frequency else ""
+                groups += f'    <variant name="{name}"{freq}>\n'
+                if extra:
+                    groups += f"      <props>\n{_props_xml(extra, '        ')}      </props>\n"
+                groups += "    </variant>\n"
+            groups += "  </group>\n"
         groups += (
             "  <group>\n"
             '    <variant name="alive" frequency="1"/>\n'

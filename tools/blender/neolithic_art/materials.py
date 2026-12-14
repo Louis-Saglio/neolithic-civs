@@ -464,13 +464,35 @@ def flint_nodules(h: int, w: int, seed: int = 271) -> Painted:
 
 
 def loess(h: int, w: int, seed: int = 281) -> Painted:
-    """Freshly dug loess and loam (spoil heaps, pit caps, ditch banks): pale yellow-brown, crumbly clods."""
+    """Freshly dug loess and loam (spoil heaps, pit caps, ditch banks): pale yellow-brown crumbly clods of
+    every size, rounded, lit from above, soft dark crumbs between them, a few pebbles."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    # Warp the plane so that the clods are irregular lumps, not cells with straight edges.
+    xx = xx + (fbm((h, w), beta=2.2, seed=seed + 5) - 0.5) * 18.0
+    yy = yy + (fbm((h, w), beta=2.2, seed=seed + 6) - 0.5) * 18.0
+    rng = np.random.RandomState(seed)
+    n = 260
+    sx, sy = rng.uniform(0, w, n), rng.uniform(0, h, n)
+    sx = np.concatenate([sx, sx - w, sx + w])  # tile horizontally
+    sy = np.concatenate([sy, sy, sy])
+    size = np.concatenate([rng.uniform(0.6, 1.6, n)] * 3)  # weighted: clods of different sizes
+    dx, dy = xx[..., None] - sx[None, None, :], yy[..., None] - sy[None, None, :]
+    d = np.hypot(dx, dy) / size[None, None, :]
+    order = np.argsort(d, axis=-1)
+    d0 = np.take_along_axis(d, order[..., :1], axis=-1)[..., 0]
+    d1 = np.take_along_axis(d, order[..., 1:2], axis=-1)[..., 0]
+    up = -np.take_along_axis(dy, order[..., :1], axis=-1)[..., 0] / np.maximum(d0, 1e-3)
+    rim = np.clip((d1 - d0) / 6.0, 0, 1)  # 0 at the gap between two clods, 1 at a clod's middle
+    dome = np.sqrt(rim)
     big = fbm((h, w), beta=3.0, seed=seed)
-    clods = fbm((h, w), beta=1.0, seed=seed + 1)
-    rgb = mix(hex_rgb("#86693F"), hex_rgb("#AE9164"), np.clip(big * 1.1, 0, 1))
-    rgb = mix(rgb, hex_rgb("#6E5638"), smoothstep(0.62, 0.8, clods) * 0.5)
-    rgb *= (0.88 + 0.22 * clods)[..., None]
-    return Painted(np.clip(rgb, 0, 1), big * 3.0 + clods * 2.0)
+    rgb = mix(hex_rgb("#8A6D43"), hex_rgb("#B99C6B"), np.clip(big * 1.1, 0, 1))
+    rgb = mix(rgb, hex_rgb("#6A5435"), smoothstep(0.62, 0.82, fbm((h, w), beta=2.6, seed=seed + 2)) * 0.45)
+    light = 0.72 + 0.3 * dome + 0.06 * np.clip(up, -1, 1) * (1 - dome)
+    rgb = rgb * light[..., None]
+    rgb = mix(rgb, hex_rgb("#4E3D29"), smoothstep(0.25, 0.0, rim)[..., None] * 0.35)
+    pebble = smoothstep(0.93, 0.975, fbm((h, w), beta=0.5, seed=seed + 3))
+    rgb = mix(rgb, hex_rgb("#C9C2B2"), pebble[..., None] * 0.7)
+    return Painted(np.clip(rgb, 0, 1), big * 2.0 + dome * 3.0 + pebble * 1.5)
 
 
 def hay(h: int, w: int, seed: int = 291) -> Painted:

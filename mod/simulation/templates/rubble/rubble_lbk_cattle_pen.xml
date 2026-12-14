@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cattle pen: the burnt ruin left by a destroyed Linear Pottery building (art from tools/blender). -->
+<!-- Stock pen: the burnt ruin left by a destroyed Linear Pottery building (art from tools/blender). -->
 <Entity parent="template_rubble">
   <VisualActor>
     <Actor>structures/neolithic/cattle_pen_rubble.xml</Actor>

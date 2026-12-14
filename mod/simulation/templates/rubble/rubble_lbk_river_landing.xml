@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- River landing: the burnt ruin left by a destroyed Linear Pottery building (art from tools/blender). -->
+<Entity parent="template_rubble">
+  <VisualActor>
+    <Actor>structures/neolithic/river_landing_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

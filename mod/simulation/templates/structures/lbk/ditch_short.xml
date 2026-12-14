@@ -20,6 +20,7 @@
     </Resources>
   </Cost>
   <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ditch_short</SpawnEntityOnDeath>
     <Max>700</Max>
   </Health>
   <Loot>
@@ -45,5 +46,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/neolithic/ditch_short.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_ditch_short.xml</FoundationActor>
   </VisualActor>
 </Entity>

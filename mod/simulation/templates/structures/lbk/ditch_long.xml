@@ -20,6 +20,7 @@
     </Resources>
   </Cost>
   <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ditch_long</SpawnEntityOnDeath>
     <Max>2100</Max>
   </Health>
   <Loot>
@@ -134,5 +135,6 @@
   </TurretHolder>
   <VisualActor>
     <Actor>structures/neolithic/ditch_long.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_ditch_long.xml</FoundationActor>
   </VisualActor>
 </Entity>

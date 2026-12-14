@@ -74,24 +74,11 @@ SHOTS = {
 
 # Per-model presets: actor, where the scale units stand (x, z relative to the model) and default shots.
 PRESETS = {
-    "palisade": {
-        "actor": "structures/neolithic/palisade.xml",
-        "copies": [(0.0, 4.0), (0.0, -4.0)],  # the same actor again, to show the segments tile
-        "units": [(-2.5, 0.0), (2.5, 1.0)],
-        "shots": ["overview", "front", "corner", "side"],
-        "scale": 0.3,
-    },
     "pen": {
         "actor": "structures/neolithic/pen.xml",
         "units": [(0.5, -7.0), (-1.0, 1.0)],  # one outside the gate, one inside
         "shots": ["overview", "front", "corner", "top"],
         "scale": 0.45,
-    },
-    "granary": {
-        "actor": "structures/neolithic/granary.xml",
-        "units": [(0.0, -4.5), (-3.2, -1.0)],
-        "shots": ["overview", "front", "corner", "back"],
-        "scale": 0.3,  # camera distances relative to the longhouse's
     },
     "forager_camp": {
         "actor": "structures/neolithic/forager_camp.xml",
@@ -162,6 +149,11 @@ PRESETS |= {
     "storage_pits": _preset("storage_pits", 0.55, [(1.0, -8.5), (-7.5, 2.0)], None, "structures/lbk/storage_pits"),
     "carpentry_yard": _preset("carpentry_yard", 0.55, [(1.0, -8.0), (7.5, 2.0)], None, "structures/lbk/carpentry_yard"),
     "toolmaker": _preset("toolmaker", 0.6, [(1.0, -9.5), (-9.5, 2.0)], None, "structures/lbk/toolmaker"),
+    "ditch_long": _preset("ditch_long", 0.9, [(0.0, -4.0), (6.0, 6.0)], None, "structures/lbk/ditch_long"),
+    "ditch_post": _preset("ditch_post", 0.35, [(0.0, -5.0), (4.5, 1.0)], None, "structures/lbk/corner_post"),
+    "screened_gate": _preset("screened_gate", 0.9, [(0.0, -5.0), (0.0, 6.0)], None, "structures/lbk/screened_gate"),
+    "field": _preset("field", 0.75, [(0.5, -14.0), (-6.0, 0.0), (6.0, -6.0)], None, "structures/lbk/field"),
+    "river_landing": _preset("river_landing", 0.6, [(0.0, -11.0), (0.0, 5.0)], None, "structures/lbk/river_landing"),
     "cattle_pen": _preset("cattle_pen", 0.6, [(1.0, -10.5), (0.0, 0.0)], None, "structures/lbk/cattle_pen"),
     "well": _preset("well", 0.45, [(1.0, -5.0), (-4.5, 1.0)], None, "structures/lbk/well"),
     "well_deep": _preset("well_deep", 0.45, [(1.0, -5.0), (-4.5, 1.0)], None, "structures/lbk/well_deep"),

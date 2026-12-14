@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  River landing: water (section 4, a hypothesis). Stand-in model: the Germanic dock.
+  River landing: water (section 4, a hypothesis).
 -->
 <Entity parent="template_structure_military_dock">
   <Identity>
@@ -11,6 +11,9 @@
     <History>A bank with a log jetty and a dugout under construction.</History>
     <Icon>structures/lbk/river_landing.png</Icon>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_river_landing</SpawnEntityOnDeath>
+  </Health>
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/lbk/ship_fishing
@@ -29,7 +32,7 @@
     <Static width="20.0" depth="20.0"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/germans/dock.xml</Actor>
-    <FoundationActor>structures/fndn_4x4_dock.xml</FoundationActor>
+    <Actor>structures/neolithic/river_landing.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_river_landing.xml</FoundationActor>
   </VisualActor>
 </Entity>

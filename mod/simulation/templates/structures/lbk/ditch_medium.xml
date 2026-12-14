@@ -20,6 +20,7 @@
     </Resources>
   </Cost>
   <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ditch_medium</SpawnEntityOnDeath>
     <Max>1400</Max>
   </Health>
   <Loot>
@@ -89,5 +90,6 @@
   </TurretHolder>
   <VisualActor>
     <Actor>structures/neolithic/ditch_medium.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_ditch_medium.xml</FoundationActor>
   </VisualActor>
 </Entity>

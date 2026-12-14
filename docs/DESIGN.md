@@ -93,8 +93,11 @@ Civilisations are more specialised than in 0 A.D., where they differ too little.
 
 ## Art
 
-Models made for [Woikos](https://github.com/Louis-Saglio/woikos) (longhouse,
-granary, palisade, pen, Blender pipeline) are reused.
+The [Woikos](https://github.com/Louis-Saglio/woikos) Blender pipeline and some
+of its models (people, pen, work camp) are reused. Buildings are modelled for
+their civilisation from its archaeology and at the scale of the units: taller
+than life like the units, footprints near the vanilla building of the same
+role, house lengths kept (numbers: docs/DEVELOPER_GUIDE.md, section Art).
 
 ## AI
 

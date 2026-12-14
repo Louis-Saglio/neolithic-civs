@@ -1,4 +1,4 @@
-"""Cattle pen, Timber-lined well and Deep box well of Linear Pottery, with foundations, ruins and decals.
+"""Stock pen, Timber-lined well and Deep box well of Linear Pottery, with foundations, ruins and decals.
 
     blender -b --factory-startup --python tools/blender/lbk_pen_wells.py -- --out mod/art
 
@@ -40,7 +40,7 @@ from neolithic_art.lbk_parts import (
 from neolithic_art.structures import Actor, Ground, Structure, main
 
 
-# ------------------------------------------------------------------ Cattle pen (18 x 18 m)
+# ------------------------------------------------------------------ Stock pen (18 x 18 m)
 
 PEN_HALF = 7.4  # the fence runs round a square of 14.8 m with rounded corners
 GATE_HALF = 2.2
@@ -306,16 +306,16 @@ ACTORS = [
         "cattle_pen",
         ground=GROUNDS["cattle_pen_ground"],
         destruction="medium",
-        comment="Cattle pen: a wattle-fenced yard with a thatched shelter, hay rack, trough and an open hurdle.",
+        comment="Stock pen: a wattle-fenced yard with a thatched shelter, hay rack, trough and an open hurdle.",
     ),
     Actor(
         "fndn_cattle_pen",
         "fndn_cattle_pen",
         kind="foundation",
         ground=GROUNDS["cattle_pen_ground"],
-        comment="Foundation of the Cattle pen.",
+        comment="Foundation of the Stock pen.",
     ),
-    Actor("cattle_pen_rubble", "cattle_pen_rubble", kind="rubble", comment="Burnt ruin of the Cattle pen."),
+    Actor("cattle_pen_rubble", "cattle_pen_rubble", kind="rubble", comment="Burnt ruin of the Stock pen."),
     Actor(
         "well",
         "well",

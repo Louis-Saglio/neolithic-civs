@@ -56,8 +56,7 @@ civilisation code (`lbk_`).
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every Linear Pottery unit's actor has an animation for each action its template allows (gather and approach per resource subtype, attack per type, build, heal, walk, run, death). |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
 | `tools/make_icons.py` | Draws the Flint resource icons, the emblem and its background. |
-| `tools/import_woikos_art.py` | Copies the Woikos models (granary, palisade, pen, work camp, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
-| `tools/build_meshes.py` | Repeats the Woikos palisade into the ditch pieces. |
+| `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
 | `tools/build_skins.py` | Re-dyes 0 A.D.'s citizen textures into the Linear Pottery clothes (linen, hide) and faces (ochre). |
 | `tools/build_actors.py` | Writes the actors and variants of the Linear Pottery people: one actor per unit and rank, an animation and a tool for every action; the dugout and its crew. |
@@ -244,7 +243,9 @@ buildings are in `neolithic_art/lbk_parts.py` (the longhouse in sections,
 storage pits, woodstacks, fences, shelters, foundations, ruins) and
 `neolithic_art/lbk_ground.py` (decals). Scripts: `lbk_longhouses.py`,
 `lbk_yards.py` (Storage pits, Carpentry yard, Toolmaker's yard, Exchange
-place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure).
+place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
+`lbk_defences.py` (Ditch and palisade, Corner post, Screened gate),
+`lbk_field_landing.py` (Emmer field, River landing).
 
 - **Scale.** 0 A.D.'s people are about 3.8 m tall in mesh units, 2.2 times a
   real person. Heights of buildings are 1.5 to 2 times the real ones,
@@ -281,10 +282,15 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure).
 | Carpentry yard | 15 × 15 m | an oak trunk split with wedges on bearers, half-trunks, planks, a charring fire, flint and adze rock, a shelter |
 | Toolmaker's yard | 18 × 18 m | knapping floor, grinding slabs, amphibolite blanks, hafts drying under a shelter |
 | Exchange place | 24 × 24 m | open ground: racks of shell beads and hides, goods laid out on hides, boards, pots, two shelters, a hearth |
-| Cattle pen | 18 × 18 m | wattle fence round a yard of 15 m, a hurdle gate, a thatched shelter, hay rack, trough |
+| Stock pen | 18 × 18 m | wattle fence round a yard of 15 m, a hurdle gate, a thatched shelter, hay rack, trough |
 | Timber-lined well, Deep box well | 8 × 8 m | a box of oak planks with notched corners, a lifting frame, bark buckets; the deep well heavier, under a small roof |
 | Cemetery | 24 × 22 m | flat graves in rows (some with red ochre), marker posts, offerings, a timber shelter |
 | Ritual enclosure | circle of 20 m | two rings of connected long pits with their spoil banks, cut by a causeway; feasting fires, smashed pottery, bones, querns |
+| Ditch and palisade | 39, 26, 14 × 12 m | split oak stakes bound by withies, the V-ditch on the outer side (decal) with its spoil bank; the ditch stops 1.6 m short of each end, so that joints are causeways |
+| Corner post | 12 × 12 m | a ring of stakes round a tall post |
+| Screened gate | 39 × 12 m | the palisade turned outwards on both sides of a 12 m passage (crab-claw); two wattle hurdles, a prop at the `leaves` point that the gate's `gate_opening`/`gate_closing` animations swap (a variant's prop replaces the others at its point, so not at `root`, which holds the decal) |
+| Emmer field | 28 × 28 m | rows of emmer to a person's chest, strips of peas, lentils and blue-flowered flax on the decal, a low fence |
+| River landing | 22 × 22 m | a log jetty on posts towards the water (the front: the engine checks that a dock's front is in water), a dugout being hollowed by fire on the bank, another drawn up, paddles |
 
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
 --mesh longhouse_stage3 --out shot.png` renders a mesh with Cycles on the CPU

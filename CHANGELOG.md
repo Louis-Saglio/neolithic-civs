@@ -27,9 +27,14 @@
   woodstack, flint, a small pen), 27 × 33 m instead of 14 × 46 m; the
   Daughter hamlet has a palisaded yard (20 × 22 m).
 - New models replace the stand-ins of the Storage pits, Carpentry yard,
-  Toolmaker's yard, Exchange place, Cattle pen, Timber-lined well, Deep box
+  Toolmaker's yard, Exchange place, Stock pen, Timber-lined well, Deep box
   well, Cemetery and Ritual enclosure, each with its foundation and burnt
   ruin; footprints brought close to the vanilla buildings of the same role.
+- New models for the Ditch and palisade (the V-ditch stops short of each
+  joint, a causeway), the Corner post, the Screened gate (crab-claw ends,
+  wattle hurdles that open and close), the Emmer field (rows of emmer,
+  strips of pulses and flax) and the River landing (log jetty, dugouts).
+  Every Linear Pottery building now has its own model.
 - Livestock, shared by the civilisations: a Cow is born carrying 150 food,
   grows to 300 in 10 minutes and gives milk (1 food every 5 s) while alive,
   wherever it stands; the herd is limited to one Cow per 5 population (at
