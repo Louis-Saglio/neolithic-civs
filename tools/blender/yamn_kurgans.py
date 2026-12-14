@@ -17,9 +17,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import numpy as np
 from neolithic_art import lbk_ground as ground
+from neolithic_art.camps import Place, _blob
 from neolithic_art.geometry import MeshBuilder
 from neolithic_art.lbk_parts import dome, log, stake, stones, woodstack
-from neolithic_art.camps import Place, _blob
 from neolithic_art.structures import Actor, Ground, Structure, main
 
 
