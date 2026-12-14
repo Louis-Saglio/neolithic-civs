@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Speaker of the Assembly: hero (section 8), attack 25 % below the parent's.
+-->
+<Entity parent="template_unit_hero_infantry_maceman">
+  <Attack>
+    <Melee>
+      <AttackName>Stone mace</AttackName>
+      <Damage>
+        <Crush>21</Crush>
+      </Damage>
+    </Melee>
+  </Attack>
+  <Auras datatype="tokens" replace="">
+    units/tryp_speaker_consensus
+    units/tryp_speaker_capture
+  </Auras>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Speaker of the Assembly</GenericName>
+    <Tooltip>Hero. Technologies -15 % research time; own structures within 50 m +50 % capture regeneration.</Tooltip>
+    <History>An archetype: the assembly houses were places of joint decision-making; no leader is known.</History>
+    <Icon>units/gaul/hero_viridomarus.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/worker_male.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,14 @@
+{
+	"type": "global",
+	"affects": [
+		"Structure"
+	],
+	"modifications": [
+		{
+			"value": "Researcher/TechCostMultiplier/time",
+			"multiply": 0.85
+		}
+	],
+	"auraName": "Consensus",
+	"auraDescription": "Technologies −15 % research time."
+}

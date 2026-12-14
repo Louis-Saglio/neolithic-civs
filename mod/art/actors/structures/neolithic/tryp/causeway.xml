@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Causeway of the Cucuteni-Trypillia Enclosure Ditch. Stand-in: the earth bank of the Roman siege wall.
+-->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="causeway">
+      <mesh>structural/siege_gate_turf.dae</mesh>
+      <textures>
+        <texture file="props/rome_sb_turf.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>no_trans_norm_spec.xml</material>
+</actor>

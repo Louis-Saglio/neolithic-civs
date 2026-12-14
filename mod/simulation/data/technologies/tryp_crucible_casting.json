@@ -1,0 +1,23 @@
+{
+	"genericName": "Crucible Casting",
+	"description": "A smelting and casting pit with forty crucible fragments at Kamianets-Podilskyi; a casting mould at Tashlyk.",
+	"cost": {
+		"wood": 300,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site.",
+	"icon": "forging.png",
+	"researchTime": 80,
+	"tooltip": "Trains Copper-axe Bearers at the Plaza Hall.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

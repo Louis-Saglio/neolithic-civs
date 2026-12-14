@@ -1,0 +1,46 @@
+{
+	"genericName": "Cast Copper Axe-heads",
+	"description": "Copper hammer-axes and flat axes.",
+	"cost": {
+		"food": 300,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_sandstone_axes"
+			},
+			{
+				"tech": "tryp_crucible_casting"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site Requires Crucible Casting, Sandstone Shaft-hole Axes.",
+	"icon": "battle_axe_02.png",
+	"researchTime": 80,
+	"tooltip": "Melee infantry +15 % attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Infantry Melee"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

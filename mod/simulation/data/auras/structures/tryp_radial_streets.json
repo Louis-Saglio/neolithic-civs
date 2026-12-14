@@ -1,0 +1,23 @@
+{
+	"type": "range",
+	"radius": 60,
+	"affects": [
+		"Unit"
+	],
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.1
+		}
+	],
+	"auraName": "Radial Streets",
+	"auraDescription": "Own units within 60 m +10 % walk speed.",
+	"requiredTechnology": "tryp_radial_streets",
+	"overlayIcon": "art/textures/ui/session/auras/speed_bonus.png",
+	"rangeOverlay": {
+		"lineTexture": "outline_border.png",
+		"lineTextureMask": "outline_border_mask.png",
+		"lineThickness": 0.075
+	},
+	"stackable": false
+}

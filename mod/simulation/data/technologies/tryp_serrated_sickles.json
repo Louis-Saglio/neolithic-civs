@@ -1,0 +1,35 @@
+{
+	"genericName": "Long Serrated Sickle Blades",
+	"description": "Later sickles carried a single serrated blade up to 20 cm long.",
+	"cost": {
+		"food": 200,
+		"metal": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "tryp_flint_sickles"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement Requires Flint Sickle Inserts.",
+	"icon": "grain_harvesting.png",
+	"researchTime": 60,
+	"tooltip": "Workers +20 % grain gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

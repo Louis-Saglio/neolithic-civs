@@ -1,0 +1,32 @@
+{
+	"genericName": "Herbal Remedies",
+	"description": "No healing practice is attested (hypothesis).",
+	"cost": {
+		"food": 200,
+		"metal": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "healing_rate_01.png",
+	"researchTime": 60,
+	"tooltip": "Healers −20 % heal time.",
+	"modifications": [
+		{
+			"value": "Heal/Interval",
+			"multiply": 0.8
+		}
+	],
+	"affects": [
+		"Healer"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

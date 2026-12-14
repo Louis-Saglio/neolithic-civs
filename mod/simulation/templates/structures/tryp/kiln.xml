@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Potters' Kiln: craft (section 4), the Forge role. Stand-in model: the British blacksmith.
+-->
+<Entity parent="template_structure_military_forge">
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Potters' Kiln</GenericName>
+    <SpecificName>Potters' Kiln</SpecificName>
+    <History>The communal three-channel kiln of Maidanetske; dozens to a hundred kilns stood through the neighbourhoods of a mega-site.</History>
+  </Identity>
+  <Cost>
+    <Resources>
+      <wood>180</wood>
+    </Resources>
+  </Cost>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      tryp_multichannel_kiln
+      tryp_storage_jars
+      tryp_polychrome_ware
+      tryp_ritual_vessels
+      tryp_sandstone_axes
+      tryp_cast_copper_axes
+      tryp_flint_arrowheads
+      tryp_retouched_points
+      tryp_hide_garments
+      tryp_woven_cloth
+      tryp_crucible_casting
+      tryp_forged_copper
+    </Technologies>
+  </Researcher>
+  <Footprint>
+    <Square width="20" depth="20"/>
+    <Height>10.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="18" depth="18"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/britons/blacksmith.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

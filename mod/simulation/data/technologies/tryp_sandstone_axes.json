@@ -1,0 +1,40 @@
+{
+	"genericName": "Sandstone Shaft-hole Axes",
+	"description": "Shaft-hole axes and axe-hammers ground from sandstone.",
+	"cost": {
+		"food": 200,
+		"stone": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "battle_axe.png",
+	"researchTime": 60,
+	"tooltip": "Melee infantry +15 % attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Infantry Melee"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

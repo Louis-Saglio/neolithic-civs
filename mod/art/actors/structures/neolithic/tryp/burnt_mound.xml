@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Burnt House Mound of Cucuteni-Trypillia: a low smouldering heap. Stand-in: 0 A.D.'s stone rubble
+  with smoke and no flames.
+-->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="burnt mound">
+      <mesh>props/rubble_stone_4x2.dae</mesh>
+      <props>
+        <prop actor="particle/smoke.xml" attachpoint="flame1"/>
+        <prop actor="props/structures/decals/destruct_4x2.xml" attachpoint="root"/>
+      </props>
+      <textures>
+        <texture file="props/rubble_stone.png" name="baseTex"/>
+        <texture file="props/ao/rubble_stone_4x2_AO.png" name="aoTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>no_trans_ao_norm_spec.xml</material>
+</actor>

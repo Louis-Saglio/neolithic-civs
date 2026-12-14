@@ -1,0 +1,30 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Infantry Melee"
+	],
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15
+		}
+	],
+	"auraName": "Axe-bearer",
+	"auraDescription": "Melee infantry within 40 m +15 % attack.",
+	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png",
+	"rangeOverlay": {
+		"lineTexture": "outline_border.png",
+		"lineTextureMask": "outline_border_mask.png",
+		"lineThickness": 0.075
+	},
+	"stackable": false
+}

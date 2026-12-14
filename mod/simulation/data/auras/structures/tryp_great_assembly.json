@@ -1,0 +1,19 @@
+{
+	"type": "global",
+	"affects": [
+		"Structure"
+	],
+	"modifications": [
+		{
+			"value": "Population/Bonus",
+			"add": 2,
+			"affects": "House"
+		},
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.2
+		}
+	],
+	"auraName": "Great Assembly",
+	"auraDescription": "Houses +2 population; structures +20 % capture points."
+}

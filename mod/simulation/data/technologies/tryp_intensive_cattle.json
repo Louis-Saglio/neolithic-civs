@@ -1,0 +1,32 @@
+{
+	"genericName": "Intensive Cattle Keeping",
+	"description": "Cattle kept intensively in restricted pastures inside Maidanetske.",
+	"cost": {
+		"food": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Village.",
+	"icon": "breeding_herd.png",
+	"researchTime": 40,
+	"tooltip": "Cattle and Pigs −25 % training time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.75
+		}
+	],
+	"affects": [
+		"Cattle",
+		"Pig"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

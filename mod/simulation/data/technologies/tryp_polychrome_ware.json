@@ -1,0 +1,46 @@
+{
+	"genericName": "Polychrome Painted Ware",
+	"description": "Painted pottery moved from west to east, some of it as ritual gifts.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "metal_pot.png",
+	"researchTime": 60,
+	"tooltip": "Ox Sledges +10 % trade gain; barter sell prices +10 %.",
+	"modifications": [
+		{
+			"value": "Trader/GainMultiplier",
+			"multiply": 1.1,
+			"affects": "Trader"
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/food",
+			"multiply": 1.1
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/wood",
+			"multiply": 1.1
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/stone",
+			"multiply": 1.1
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/metal",
+			"multiply": 1.1
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

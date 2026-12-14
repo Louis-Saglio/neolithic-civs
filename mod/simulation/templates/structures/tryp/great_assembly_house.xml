@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Great Assembly House: the wonder (section 9). Requires phase 3 and three Burnt House Mounds.
+  Global aura: Houses +2 population, structures +20 % capture points. Stand-in model: the British wonder.
+-->
+<Entity parent="template_structure_wonder">
+  <Auras datatype="tokens">
+    structures/tryp_great_assembly
+  </Auras>
+  <Cost>
+    <Resources>
+      <wood>1800</wood>
+      <food>800</food>
+      <stone>200</stone>
+      <metal>700</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Great Assembly House</GenericName>
+    <SpecificName>Great Assembly House</SpecificName>
+    <Tooltip>Houses +2 population; structures +20 % capture points. Requires three Burnt House Mounds.</Tooltip>
+    <History>The Nebelivka mega-structure, 60 by 22 m, at one of the main entrances: podium, platforms and a bin like a house, miniature vessels, clay tokens and a gold hair ornament.</History>
+    <Requirements replace="">
+      <All>
+        <Techs datatype="tokens">phase_city</Techs>
+        <Entities>
+          <BurntHouse>
+            <Count>3</Count>
+          </BurntHouse>
+        </Entities>
+      </All>
+      <Tooltip>Requires the Mega-site phase and three Burnt House Mounds.</Tooltip>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <food>80</food>
+    <wood>180</wood>
+    <stone>20</stone>
+    <metal>70</metal>
+  </Loot>
+  <Footprint replace="">
+    <Square width="22" depth="60"/>
+    <Height>16.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="20" depth="58"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/britons/wonder.xml</Actor>
+    <FoundationActor>structures/fndn_9x15.xml</FoundationActor>
+  </VisualActor>
+</Entity>

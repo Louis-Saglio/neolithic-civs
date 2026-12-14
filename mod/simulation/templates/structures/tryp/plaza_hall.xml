@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plaza Hall: elite building (section 4). Health 30 % below the parent's, no default arrow; each Plaza
+  Hall raises the Copper-axe Bearer limit by 6 (special/players/tryp.xml). Stand-in model: the Germanic
+  great hall.
+-->
+<Entity parent="template_structure_military_fortress">
+  <BuildingAI>
+    <DefaultArrowCount>0</DefaultArrowCount>
+  </BuildingAI>
+  <Cost>
+    <Resources>
+      <wood>600</wood>
+      <stone>150</stone>
+      <metal>150</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>3640</Max>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Plaza Hall</GenericName>
+    <SpecificName>Plaza Hall</SpecificName>
+    <Tooltip>Trains Copper-axe Bearers (6 per Plaza Hall) and heroes. Garrison soldiers for arrows.</Tooltip>
+    <History>A hall of some 500 m2 on the main plaza; such central buildings grew from about 3800 BC as decisions centralised.</History>
+    <Classes datatype="tokens">Hall PlazaHall</Classes>
+  </Identity>
+  <Loot>
+    <wood>60</wood>
+    <stone>15</stone>
+    <metal>15</metal>
+  </Loot>
+  <Footprint replace="">
+    <Square width="16" depth="34"/>
+    <Height>10.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="14" depth="32"/>
+  </Obstruction>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/tryp/champion_copper_axe
+      units/tryp/hero_speaker
+      units/tryp/hero_axe_bearer
+      units/tryp/hero_keeper
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      pair_tryp_assembly
+      tryp_copper_hoards
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/germans/great_hall.xml</Actor>
+    <FoundationActor>structures/fndn_4x8.xml</FoundationActor>
+  </VisualActor>
+</Entity>

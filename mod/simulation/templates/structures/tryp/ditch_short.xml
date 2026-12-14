@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Enclosure Ditch, short piece (section 4): a plain ditch and bank, 8 food and 2 wood (the labour of
+  digging), not capturable, no garrison and no turret points; Palisaded Bank doubles its health.
+-->
+<Entity parent="template_structure_defensive_wall_short">
+  <Capturable disable=""/>
+  <Cost>
+    <Resources>
+      <food>8</food>
+      <wood>2</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>350</Max>
+    <SpawnEntityOnDeath disable=""/>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Enclosure Ditch</GenericName>
+    <SpecificName>Enclosure Ditch</SpecificName>
+    <Tooltip>A ditch and bank. Costs food and wood (the labour of digging).</Tooltip>
+    <History>A perimeter ditch and bank, as at Nebelivka; Maidanetske was ringed by segmented pits with causeways between them.</History>
+    <Classes datatype="tokens">Ditch</Classes>
+    <Icon>structures/palisade_wall.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <food>0</food>
+    <wood>0</wood>
+    <stone>0</stone>
+  </Loot>
+  <Footprint>
+    <Square width="15.0" depth="10.0"/>
+    <Height>2.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="12.0" depth="6.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>5</HeightOffset>
+  </StatusBars>
+  <TurretHolder disable=""/>
+  <Upgrade disable=""/>
+  <VisualActor>
+    <Actor>structures/neolithic/tryp/ditch_short.xml</Actor>
+    <FoundationActor>structures/fndn_9x3_wall.xml</FoundationActor>
+  </VisualActor>
+</Entity>

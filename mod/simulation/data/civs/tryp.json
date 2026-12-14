@@ -1,0 +1,116 @@
+{
+	"Code": "tryp",
+	"Culture": "tryp",
+	"Music": [
+		{
+			"File": "Highland_Mist.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Mountain_Idyll.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "As_Seasons_Change.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Celtica.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Whistler.ogg",
+			"Type": "peace"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "House-held stores",
+			"History": "Grain was kept in jars and bins inside the houses; no granary is known.",
+			"Description": "Houses are food dropsites from the start; there is no Farmstead."
+		},
+		{
+			"Name": "Burning the house",
+			"History": "Houses were burnt on purpose at the end of their life; some left mounds that stayed landmarks.",
+			"Description": "Houses can be burnt into Burnt House Mounds (phase 2): Houses within 40 m +1 population, Houses, Halls and Pens resist capture, Workers build faster. The wonder needs three mounds."
+		},
+		{
+			"Name": "Cattle at the door",
+			"History": "Small cattle were kept inside the settlement; their manure fed the fields.",
+			"Description": "Cattle cost 120 food and grow from 120 to 240; with Manuring each one makes Workers within 25 m gather grain 15 % faster. One head per 5 population."
+		}
+	],
+	"WallSets": [
+		"structures/tryp/wallset_ditch"
+	],
+	"StartEntities": [
+		{
+			"Template": "structures/tryp/settlement_hall"
+		},
+		{
+			"Template": "units/tryp/support_worker",
+			"Count": 4
+		},
+		{
+			"Template": "units/tryp/infantry_axe_hammer_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/tryp/infantry_bow_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/tryp/infantry_dart_b"
+		}
+	],
+	"StartingAnimal": {
+		"Template": "units/tryp/cattle",
+		"Count": 2
+	},
+	"AINames": [
+		"Nebelivka",
+		"Maidanetske",
+		"Taljanky",
+		"Dobrovody",
+		"Kosenivka",
+		"Talne",
+		"House of the Horned Gable",
+		"People of the Painted Pot"
+	],
+	"SkirmishReplacements": {
+		"skirmish/units/default_infantry_melee_b": "units/tryp/infantry_axe_hammer_b",
+		"skirmish/units/default_infantry_ranged_b": "units/tryp/infantry_bow_b",
+		"skirmish/units/default_cavalry": "units/tryp/infantry_dart_b",
+		"skirmish/units/default_support_female_citizen": "units/tryp/support_worker",
+		"skirmish/units/default_support_civilian": "units/tryp/support_worker",
+		"skirmish/units/special_starting_unit": "",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/structures/default_house_5": "structures/tryp/house",
+		"skirmish/structures/default_house_10": "structures/tryp/house_two_storey",
+		"skirmish/structures/default_farmstead": "structures/tryp/house",
+		"skirmish/structures/default_storehouse": "structures/tryp/work_camp",
+		"skirmish/structures/default_field": "structures/tryp/field",
+		"skirmish/structures/default_corral": "structures/tryp/cattle_pen",
+		"skirmish/structures/default_dock": "structures/tryp/river_landing",
+		"skirmish/structures/default_forge": "structures/tryp/kiln",
+		"skirmish/structures/default_market": "",
+		"skirmish/structures/default_temple": "structures/tryp/neighbourhood_hall",
+		"skirmish/structures/default_fortress": "structures/tryp/plaza_hall",
+		"skirmish/structures/default_wonder": "structures/tryp/great_assembly_house",
+		"skirmish/structures/default_barracks": "structures/tryp/neighbourhood_hall",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_stable": "",
+		"skirmish/structures/default_arsenal": "",
+		"skirmish/structures/default_defense_tower": "",
+		"skirmish/structures/default_sentry_tower": "",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/structures/default_wall_tower": "structures/tryp/ditch_end",
+		"skirmish/structures/default_wall_gate": "structures/tryp/causeway",
+		"skirmish/structures/default_wall_long": "structures/tryp/ditch_long",
+		"skirmish/structures/default_wall_medium": "structures/tryp/ditch_medium",
+		"skirmish/structures/default_wall_short": "structures/tryp/ditch_short"
+	},
+	"SelectableInGameSetup": true
+}

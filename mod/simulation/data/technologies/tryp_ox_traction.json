@@ -1,0 +1,32 @@
+{
+	"genericName": "Ox Traction",
+	"description": "Traction wear on cattle bones and clay sledge models with ox heads: oxen hauled sledges.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "husbandry.png",
+	"researchTime": 60,
+	"tooltip": "Trains Ox Sledges at the Settlement Hall. Houses −10 % build time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.9
+		}
+	],
+	"affects": [
+		"House"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

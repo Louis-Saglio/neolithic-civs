@@ -1,0 +1,41 @@
+{
+	"pair": "pair_tryp_assembly",
+	"genericName": "Central Assembly",
+	"description": "Decisions centralised in the late main-plaza mega-structures, with growing inequality before the large sites broke up (Hofmann's reading).",
+	"cost": {
+		"food": 400,
+		"metal": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site.",
+	"icon": "laurel_wreath.png",
+	"researchTime": 80,
+	"tooltip": "Plaza Halls −25 % train time; Workers +5 % gather rates; Houses −15 % capture points.",
+	"modifications": [
+		{
+			"value": "Trainer/TrainCostMultiplier/time",
+			"multiply": 0.75,
+			"affects": "PlazaHall"
+		},
+		{
+			"value": "ResourceGatherer/BaseSpeed",
+			"multiply": 1.05,
+			"affects": "Worker"
+		},
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 0.85,
+			"affects": "House"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

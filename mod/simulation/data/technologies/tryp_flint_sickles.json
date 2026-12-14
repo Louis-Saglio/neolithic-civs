@@ -1,0 +1,32 @@
+{
+	"genericName": "Flint Sickle Inserts",
+	"description": "Sickles set with several small flint inserts, glossy from the stems.",
+	"cost": {
+		"food": 150,
+		"metal": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Village.",
+	"icon": "sickle_2.png",
+	"researchTime": 40,
+	"tooltip": "Workers +20 % grain gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

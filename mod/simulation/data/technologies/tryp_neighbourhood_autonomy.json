@@ -1,0 +1,37 @@
+{
+	"pair": "pair_tryp_assembly",
+	"genericName": "Neighbourhood Autonomy",
+	"description": "A plan grown from the bottom up, each neighbourhood with its assembly house (Chapman's reading).",
+	"cost": {
+		"food": 400,
+		"wood": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site.",
+	"icon": "friendship.png",
+	"researchTime": 80,
+	"tooltip": "Neighbourhood Halls −25 % train and research time; Neighbourhood aura: Houses +25 % capture regeneration.",
+	"modifications": [
+		{
+			"value": "Trainer/TrainCostMultiplier/time",
+			"multiply": 0.75
+		},
+		{
+			"value": "Researcher/TechCostMultiplier/time",
+			"multiply": 0.75
+		}
+	],
+	"affects": [
+		"NeighbourhoodHall"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

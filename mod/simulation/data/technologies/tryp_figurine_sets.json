@@ -1,0 +1,36 @@
+{
+	"genericName": "Figurine Sets",
+	"description": "Complete sets of clay figurines kept in the assembly houses.",
+	"cost": {
+		"food": 150,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "sacrifice.png",
+	"researchTime": 60,
+	"tooltip": "Neighbourhood aura range +50 % (75 m).",
+	"modifications": [
+		{
+			"value": "Auras/structures/tryp_neighbourhood/Range",
+			"multiply": 1.5
+		},
+		{
+			"value": "Auras/structures/tryp_neighbourhood_autonomy/Range",
+			"multiply": 1.5
+		}
+	],
+	"affects": [
+		"NeighbourhoodHall"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

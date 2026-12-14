@@ -1,0 +1,46 @@
+{
+	"genericName": "Shell and Copper Exchange",
+	"description": "Spondylus shell and copper: the hoard of Kamianets-Podilskyi held over two thousand copper objects.",
+	"cost": {
+		"food": 300,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site.",
+	"icon": "trade_routes.png",
+	"researchTime": 80,
+	"tooltip": "Traders +15 % trade gain; barter buy prices −10 %.",
+	"modifications": [
+		{
+			"value": "Trader/GainMultiplier",
+			"multiply": 1.15,
+			"affects": "Trader"
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/food",
+			"multiply": 0.9
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/wood",
+			"multiply": 0.9
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/stone",
+			"multiply": 0.9
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/metal",
+			"multiply": 0.9
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

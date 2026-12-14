@@ -1,0 +1,44 @@
+{
+	"genericName": "Ritual Vessels",
+	"description": "Binocular vessels, pear-shaped vessels with horned lids, miniature vessels in the mega-structure.",
+	"cost": {
+		"food": 200,
+		"metal": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site.",
+	"icon": "special_treasure.png",
+	"researchTime": 80,
+	"tooltip": "Remembered House aura range +50 % (60 m).",
+	"modifications": [
+		{
+			"value": "Auras/structures/tryp_remembered_house/Range",
+			"multiply": 1.5
+		},
+		{
+			"value": "Auras/structures/tryp_remembered_house_halls/Range",
+			"multiply": 1.5
+		},
+		{
+			"value": "Auras/structures/tryp_remembered_house_workers/Range",
+			"multiply": 1.5
+		},
+		{
+			"value": "Auras/structures/tryp_rites_at_ruin/Range",
+			"multiply": 1.5
+		}
+	],
+	"affects": [
+		"BurntHouse"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

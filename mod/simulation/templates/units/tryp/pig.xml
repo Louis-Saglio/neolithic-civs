@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pig (section 5): the slaughter animal of the mod's core (template_core_pig), raised in the Cattle Pen.
+-->
+<Entity parent="template_core_pig">
+  <Identity>
+    <Classes datatype="tokens">Pig</Classes>
+    <History>Pigs fed on household waste.</History>
+  </Identity>
+</Entity>

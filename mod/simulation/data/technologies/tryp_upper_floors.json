@@ -1,0 +1,23 @@
+{
+	"genericName": "Upper Floors",
+	"description": "Painted clay models of two-storey houses; whether full storeys stood is disputed.",
+	"cost": {
+		"wood": 200,
+		"stone": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "tenement.png",
+	"researchTime": 60,
+	"tooltip": "Houses can be upgraded to Two-storey Houses.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

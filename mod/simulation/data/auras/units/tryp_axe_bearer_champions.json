@@ -1,0 +1,22 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Champion"
+	],
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		}
+	],
+	"auraName": "Axe-bearer",
+	"auraDescription": "Champions within 40 m +1 hack resistance.",
+	"overlayIcon": "art/textures/ui/session/auras/health_bonus.png",
+	"rangeOverlay": {
+		"lineTexture": "outline_border.png",
+		"lineTextureMask": "outline_border_mask.png",
+		"lineThickness": 0.075
+	},
+	"stackable": false
+}

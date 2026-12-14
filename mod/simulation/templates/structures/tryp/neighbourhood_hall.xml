@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Neighbourhood Hall (section 4): military training and worship in one hall (class Temple, the
+  temple's garrison healing); keeps the barracks' experience trickle. Aura Neighbourhood (50 m, not
+  stacking): Houses +25 % capture points; Radial Streets and Neighbourhood Autonomy add their auras.
+  Stand-in model: the Germanic great hall.
+-->
+<Entity parent="template_structure_military_barracks">
+  <Auras datatype="tokens">
+    structures/tryp_neighbourhood
+    structures/tryp_neighbourhood_autonomy
+    structures/tryp_radial_streets
+  </Auras>
+  <Cost>
+    <Resources>
+      <wood>300</wood>
+      <stone>100</stone>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <BuffHeal>3</BuffHeal>
+    <List datatype="tokens" replace="">Support Infantry</List>
+  </GarrisonHolder>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Neighbourhood Hall</GenericName>
+    <SpecificName>Neighbourhood Hall</SpecificName>
+    <Tooltip>Trains Axe-hammer Warriors, Bowmen, Dart Throwers and Healers. Garrisoned units heal. Houses within 50 m +25 % capture points.</Tooltip>
+    <History>An assembly house of a neighbourhood, 120 to 475 m2: joint decisions, feasts and rites; the Ukrainian school calls them temples.</History>
+    <Classes datatype="tokens">Hall NeighbourhoodHall</Classes>
+    <VisibleClasses datatype="tokens">Temple</VisibleClasses>
+  </Identity>
+  <Loot>
+    <wood>30</wood>
+    <stone>10</stone>
+  </Loot>
+  <Footprint replace="">
+    <Square width="12" depth="26"/>
+    <Height>10.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="10" depth="24"/>
+  </Obstruction>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/tryp/infantry_axe_hammer_b
+      units/tryp/infantry_bow_b
+      units/tryp/infantry_dart_b
+      units/tryp/support_healer
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      tryp_joint_decisions
+      tryp_figurine_sets
+      tryp_hearth_care
+      tryp_herbal_remedies
+      tryp_deposition_rites
+      tryp_rites_at_ruin
+      tryp_neighbourhood_muster
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/germans/great_hall.xml</Actor>
+    <FoundationActor>structures/fndn_3x7.xml</FoundationActor>
+  </VisualActor>
+</Entity>

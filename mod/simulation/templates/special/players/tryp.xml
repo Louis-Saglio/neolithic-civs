@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Cucuteni-Trypillia player: team bonus (Painted gifts), barter sell price 0.7 until Ringed
+  Settlement (x1.43 there), the herd limit (one head of Cattle per 5 population, at least 2), and the
+  Copper-axe Bearer limit: 6 per Plaza Hall, +4 while the Axe-bearer lives.
+-->
+<Entity parent="template_player">
+  <Auras datatype="tokens">
+    teambonuses/tryp_player_teambonus
+  </Auras>
+  <EntityLimits>
+    <Limits>
+      <Cattle>2</Cattle>
+      <CopperAxe>0</CopperAxe>
+      <FlintCamp>3</FlintCamp>
+    </Limits>
+    <LimitChangers>
+      <CopperAxe>
+        <PlazaHall>6</PlazaHall>
+        <AxeBearer>4</AxeBearer>
+      </CopperAxe>
+    </LimitChangers>
+  </EntityLimits>
+  <HerdLimit>
+    <Category>Cattle</Category>
+    <PopulationPerHead>5</PopulationPerHead>
+    <Min>2</Min>
+    <Interval>2000</Interval>
+  </HerdLimit>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Cucuteni-Trypillia</GenericName>
+    <History>Farmers of the forest-steppe between the Carpathians and the Dnieper, 4000 to 3600 BC: house-builders whose settlements grew into rings of thousands of painted clay houses around assembly halls, the largest settlements of their time in Europe. Houses were burnt on purpose at the end of their life; small cattle manured the fields; copper was cast but scarce.</History>
+    <Icon>emblems/emblem_tryp.png</Icon>
+  </Identity>
+  <Player>
+    <BarterMultiplier>
+      <Sell>
+        <food>0.7</food>
+        <wood>0.7</wood>
+        <stone>0.7</stone>
+        <metal>0.7</metal>
+      </Sell>
+    </BarterMultiplier>
+  </Player>
+</Entity>

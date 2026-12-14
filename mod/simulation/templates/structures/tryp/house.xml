@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  House (section 4): 8 population, food dropsite, trains Pigs (Household Pigs) and Household Workers
+  (Household Workers); the farming technologies are researched here. Footprint 19 x 8 m at every form.
+  Upgrades: Two-storey House (Upper Floors), or burnt into a Burnt House Mound (phase 2).
+-->
+<Entity parent="template_structure_civic_house">
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>House</GenericName>
+    <SpecificName>House</SpecificName>
+    <Tooltip>Housing and food dropsite. Researches the farming technologies. Can be upgraded to a Two-storey House or burnt into a mound.</Tooltip>
+    <History>A rectangular house on a clay platform, its walls painted white and red; grain kept in jars on the ledges, an oven by the door.</History>
+    <Classes datatype="tokens">DropsiteFood TrypHouse</Classes>
+  </Identity>
+  <Cost>
+    <BuildTime>40</BuildTime>
+    <Resources>
+      <wood>120</wood>
+    </Resources>
+  </Cost>
+  <Capturable>
+    <CapturePoints>625</CapturePoints>
+  </Capturable>
+  <GarrisonHolder>
+    <Max>3</Max>
+  </GarrisonHolder>
+  <Health>
+    <Max>1000</Max>
+  </Health>
+  <Loot>
+    <wood>24</wood>
+  </Loot>
+  <Population>
+    <Bonus>8</Bonus>
+  </Population>
+  <ResourceDropsite>
+    <Types>food</Types>
+    <Sharable>true</Sharable>
+  </ResourceDropsite>
+  <Footprint replace="">
+    <Square width="8" depth="19"/>
+    <Height>7.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="6" depth="17"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      tryp_clay_platforms
+      tryp_household_pigs
+      tryp_fruit_nuts
+      tryp_flint_sickles
+      tryp_serrated_sickles
+      tryp_stubble_burning
+      tryp_ox_ard
+      tryp_household_workers
+      tryp_repainted_floors
+      tryp_horned_facades
+      tryp_upper_floors
+    </Technologies>
+  </Researcher>
+  <Trainer>
+    <BatchTimeModifier>1.0</BatchTimeModifier>
+    <Entities datatype="tokens" replace="">
+      units/tryp/support_worker_house
+      units/tryp/pig_house
+    </Entities>
+  </Trainer>
+  <Upgrade>
+    <TwoStorey>
+      <Entity>structures/tryp/house_two_storey</Entity>
+      <Tooltip>Add an upper floor: 12 population, garrison 8, shoots arrows with Bowmen and Dart Throwers inside.</Tooltip>
+      <Cost>
+        <wood>80</wood>
+      </Cost>
+      <Time>40</Time>
+      <Requirements>
+        <Techs datatype="tokens">tryp_upper_floors</Techs>
+      </Requirements>
+    </TwoStorey>
+    <Burn>
+      <Entity>structures/tryp/burnt_mound</Entity>
+      <Tooltip>Burn the House: it leaves a mound whose aura gives Houses within 40 m +1 population, Houses, Halls and Pens +20 % capture points and +50 % capture regeneration, and Workers +15 % build rate. The house's population and dropsite are lost.</Tooltip>
+      <Cost>
+        <wood>100</wood>
+      </Cost>
+      <Time>20</Time>
+      <Requirements>
+        <Techs datatype="tokens">phase_town</Techs>
+      </Requirements>
+    </Burn>
+  </Upgrade>
+  <VisualActor>
+    <Actor>structures/celts/longhouse.xml</Actor>
+    <FoundationActor>structures/fndn_2x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

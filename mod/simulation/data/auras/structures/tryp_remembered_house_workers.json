@@ -1,0 +1,21 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Worker"
+	],
+	"modifications": [
+		{
+			"value": "Builder/Rate",
+			"multiply": 1.15
+		}
+	],
+	"auraName": "Remembered House",
+	"auraDescription": "Workers within 40 m +15 % build rate.",
+	"rangeOverlay": {
+		"lineTexture": "outline_border.png",
+		"lineTextureMask": "outline_border_mask.png",
+		"lineThickness": 0.075
+	},
+	"stackable": false
+}

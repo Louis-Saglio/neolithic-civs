@@ -1,0 +1,32 @@
+{
+	"genericName": "Polished Stone Axes",
+	"description": "Polished stone axes and adzes.",
+	"cost": {
+		"food": 150,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Village.",
+	"icon": "wood_axe_01.png",
+	"researchTime": 40,
+	"tooltip": "Workers +15 % wood gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Household Worker (section 5): the support worker, female and male, as the parent.
+-->
+<Entity parent="template_unit_support_female_citizen">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/tryp/settlement_hall
+      structures/tryp/house
+      structures/tryp/field
+      structures/tryp/cattle_pen
+      structures/tryp/work_camp
+      structures/tryp/flint_camp
+      structures/tryp/kiln
+      structures/tryp/neighbourhood_hall
+      structures/tryp/river_landing
+      structures/tryp/plaza_hall
+      structures/tryp/great_assembly_house
+      structures/tryp/wallset_ditch
+    </Entities>
+  </Builder>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Household Worker</GenericName>
+    <SelectionGroupName>units/tryp/support_worker</SelectionGroupName>
+    <History>Households built, plastered and farmed together: five people raised a house in four weeks in the Talianky experiment.</History>
+    <Phenotype datatype="tokens" replace="">female male</Phenotype>
+    <Icon>units/celt/support_female_citizen.png</Icon>
+  </Identity>
+  <ResourceGatherer>
+    <Rates>
+      <metal.chert>0.35</metal.chert>
+      <metal.obsidian>0.35</metal.obsidian>
+      <metal.radiolarite>0.35</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/worker_{phenotype}.xml</Actor>
+  </VisualActor>
+</Entity>

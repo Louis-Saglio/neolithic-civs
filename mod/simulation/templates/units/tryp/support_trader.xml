@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ox Sledge: the trader (section 5). 100 food, 80 wood; walk speed -20 %, trade gain +25 %, health +60 %.
+  Requires Ox Traction. Stand-in model: a vanilla bull.
+-->
+<Entity parent="template_unit_support_trader">
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <wood>80</wood>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>160</Max>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Ox Sledge</GenericName>
+    <History>A wooden runner sledge drawn by two small oxen, after the clay sledge models with ox heads; the wheel was known as a model, not used.</History>
+    <Icon>units/celt/support_trader.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">tryp_ox_traction</Techs>
+    </Requirements>
+  </Identity>
+  <Trader>
+    <GainMultiplier op="mul">1.25</GainMultiplier>
+  </Trader>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.8</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>fauna/bull.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,44 @@
+{
+	"genericName": "Prepared Long-blade Cores",
+	"description": "Cores grew from 5–8 cm to 20 cm; long blades from Bodaky.",
+	"cost": {
+		"food": 250,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "mining_metal_02.png",
+	"researchTime": 60,
+	"tooltip": "Workers +20 % flint gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 1.2
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.chert",
+			"multiply": 1.2
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.obsidian",
+			"multiply": 1.2
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.radiolarite",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

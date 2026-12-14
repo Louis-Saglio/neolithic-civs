@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Enclosure Ditch wall set (section 4), phase 1.
+-->
+<Entity parent="template_wallset">
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Enclosure Ditch</GenericName>
+    <SpecificName>Enclosure Ditch</SpecificName>
+    <Tooltip>Ring the settlement with a ditch and bank, with Causeways as gates. Costs food and wood (the labour of digging).</Tooltip>
+    <Icon>structures/palisade_wall.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+  <WallSet>
+    <Templates>
+      <Tower>structures/tryp/ditch_end</Tower>
+      <Gate>structures/tryp/causeway</Gate>
+      <WallLong>structures/tryp/ditch_long</WallLong>
+      <WallMedium>structures/tryp/ditch_medium</WallMedium>
+      <WallShort>structures/tryp/ditch_short</WallShort>
+      <Fort>structures/tryp/plaza_hall</Fort>
+    </Templates>
+    <MaxTowerOverlap>0.80</MaxTowerOverlap>
+    <MinTowerOverlap>0.05</MinTowerOverlap>
+  </WallSet>
+</Entity>

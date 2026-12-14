@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Burnt House Mound (section 4): what is left of a House burnt on purpose. An ordinary structure:
+  health 1500, capturable, decays with its territory. No population, garrison or dropsite.
+  Aura Remembered House (40 m, not stacking, its range widened by Ritual Vessels and the Keeper
+  of the House Fire). Three mounds are the requirement of the Great Assembly House.
+-->
+<Entity parent="template_structure">
+  <Auras datatype="tokens">
+    structures/tryp_remembered_house
+    structures/tryp_remembered_house_halls
+    structures/tryp_remembered_house_workers
+    structures/tryp_rites_at_ruin
+  </Auras>
+  <BuildRestrictions>
+    <Category>BurntHouse</Category>
+  </BuildRestrictions>
+  <Cost>
+    <BuildTime>20</BuildTime>
+    <Resources>
+      <wood>100</wood>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>1500</Max>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Burnt House Mound</GenericName>
+    <SpecificName>Burnt House Mound</SpecificName>
+    <Tooltip>Houses within 40 m +1 population; Houses, Halls and Pens +20 % capture points and +50 % capture regeneration; Workers +15 % build rate.</Tooltip>
+    <History>Houses were burnt on purpose at the end of their life, with far more timber than they took to build; about one burning in eleven left a low mound of vitrified daub that stayed a landmark.</History>
+    <Classes datatype="tokens">BurntHouse</Classes>
+    <VisibleClasses datatype="tokens">Village</VisibleClasses>
+    <Icon>structures/hall.png</Icon>
+  </Identity>
+  <Footprint replace="">
+    <Square width="8" depth="19"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="6" depth="17"/>
+  </Obstruction>
+  <Sound>
+    <SoundGroups>
+      <select>interface/select/building/sel_house.xml</select>
+      <constructed>interface/complete/building/complete_house.xml</constructed>
+      <death>attack/destruction/building_collapse_large.xml</death>
+    </SoundGroups>
+  </Sound>
+  <TerritoryInfluence>
+    <Root>false</Root>
+    <Radius>20</Radius>
+    <Weight>40000</Weight>
+  </TerritoryInfluence>
+  <VisualActor>
+    <Actor>structures/neolithic/tryp/burnt_mound.xml</Actor>
+    <FoundationActor>structures/fndn_2x5.xml</FoundationActor>
+  </VisualActor>
+  <Vision>
+    <Range>20</Range>
+  </Vision>
+</Entity>

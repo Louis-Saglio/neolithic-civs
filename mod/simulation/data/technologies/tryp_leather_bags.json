@@ -1,0 +1,44 @@
+{
+	"genericName": "Leather Carrying Bags",
+	"description": "Tanning is attested; the bags are a hypothesis.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "gather_basket_empty.png",
+	"researchTime": 60,
+	"tooltip": "Workers +5 capacity for every resource.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Capacities/food",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/wood",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/stone",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/metal",
+			"add": 5
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

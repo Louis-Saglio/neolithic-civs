@@ -1,0 +1,36 @@
+{
+	"genericName": "Copper Ornament Hoards",
+	"description": "The copper hoard of Kamianets-Podilskyi: 2,050 objects.",
+	"cost": {
+		"food": 300,
+		"metal": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site.",
+	"icon": "special_treasure.png",
+	"researchTime": 80,
+	"tooltip": "Copper-axe Bearers −20 % training time and −10 flint.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.8
+		},
+		{
+			"value": "Cost/Resources/metal",
+			"add": -10
+		}
+	],
+	"affects": [
+		"CopperAxe"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

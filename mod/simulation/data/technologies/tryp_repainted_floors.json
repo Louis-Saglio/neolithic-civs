@@ -1,0 +1,33 @@
+{
+	"genericName": "Repainted Floors",
+	"description": "Red floor plaster repainted from time to time; ovens with three to five coats.",
+	"cost": {
+		"food": 100,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "architecture.png",
+	"researchTime": 60,
+	"tooltip": "Houses and Halls +1 health regeneration rate.",
+	"modifications": [
+		{
+			"value": "Health/RegenRate",
+			"add": 1
+		}
+	],
+	"affects": [
+		"House",
+		"Hall"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

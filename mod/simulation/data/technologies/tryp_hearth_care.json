@@ -1,0 +1,32 @@
+{
+	"genericName": "Hearth Care",
+	"description": "Nine dwellings in ten had an oven or a hearth (healing is a hypothesis).",
+	"cost": {
+		"food": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "healing_range.png",
+	"researchTime": 60,
+	"tooltip": "Units garrisoned in Houses and Halls heal +1 health per second.",
+	"modifications": [
+		{
+			"value": "GarrisonHolder/BuffHeal",
+			"add": 1
+		}
+	],
+	"affects": [
+		"House",
+		"Hall"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

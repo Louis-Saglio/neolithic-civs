@@ -1,0 +1,31 @@
+{
+	"genericName": "Stubble Burning",
+	"description": "Burnt straw and chaff after the harvest.",
+	"cost": {
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "crop_rotation.png",
+	"researchTime": 60,
+	"tooltip": "Fields −30 % build time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.7
+		}
+	],
+	"affects": [
+		"Field"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

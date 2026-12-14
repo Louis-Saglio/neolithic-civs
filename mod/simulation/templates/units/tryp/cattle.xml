@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cattle (section 5): the kept animal of the mod's core (template_core_cow), small-bodied: 120 food,
+  born carrying 120, grows to 240 in 8 minutes, milk as the core. With Manuring it carries the
+  manure aura (Workers within 25 m +15 % grain gather rate).
+-->
+<Entity parent="template_core_cow">
+  <Auras datatype="tokens" replace="">
+    units/tryp_manure
+  </Auras>
+  <Cost>
+    <Resources>
+      <food>120</food>
+    </Resources>
+  </Cost>
+  <Identity>
+    <GenericName>Cattle</GenericName>
+    <Tooltip>Kept for milk and manure: gives food while alive and grows from 120 to 240 food in 8 minutes. After Manuring, Workers within 25 m +15 % grain gather rate. Slaughtering it early wastes it.</Tooltip>
+    <History>Small cattle, the most abundant animal of the mega-sites, kept intensively inside the settlement for milk, traction and above all manure.</History>
+  </Identity>
+  <ResourceSupply>
+    <Max>240</Max>
+    <Initial>120</Initial>
+  </ResourceSupply>
+</Entity>

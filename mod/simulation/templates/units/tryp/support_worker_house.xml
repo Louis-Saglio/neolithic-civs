@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Household Worker trained in a House, after Household Workers.
+-->
+<Entity parent="units/tryp/support_worker">
+  <Identity>
+    <Requirements>
+      <Techs datatype="tokens" replace="">tryp_household_workers</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

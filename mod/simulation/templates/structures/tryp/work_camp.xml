@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Work Camp (section 4): wood, stone and flint dropsite, as the parent. Model: the Woikos work camp.
+-->
+<Entity parent="template_structure_economic_storehouse">
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Work Camp</GenericName>
+    <SpecificName>Work Camp</SpecificName>
+    <History>Timber stacks, split logs and a ground-stone working floor; no storehouse building is known (hypothesis).</History>
+  </Identity>
+  <Footprint replace="">
+    <Square width="9" depth="9"/>
+    <Height>5.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="7" depth="7"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      tryp_polished_axes
+      tryp_wedge_split
+      tryp_copper_axes
+      tryp_ground_stone
+      tryp_leather_bags
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/neolithic/work_camp.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,32 @@
+{
+	"genericName": "Milking",
+	"description": "Small cattle were kept for milk as well as meat and traction.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "husbandry.png",
+	"researchTime": 60,
+	"tooltip": "Cattle +0.5 food per milk trickle (1 → 1.5 every 5 s).",
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/food",
+			"add": 0.5
+		}
+	],
+	"affects": [
+		"Cattle"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

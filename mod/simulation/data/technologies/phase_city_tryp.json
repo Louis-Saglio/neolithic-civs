@@ -1,0 +1,54 @@
+{
+	"genericName": "Mega-site",
+	"specificName": {
+		"tryp": "Mega-site"
+	},
+	"description": "Rings of thousands of houses over hundreds of hectares, the largest settlements of their time in Europe.",
+	"cost": {
+		"food": 400,
+		"wood": 750,
+		"metal": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"entity": {
+					"class": "NeighbourhoodHall",
+					"number": 3
+				}
+			},
+			{
+				"entity": {
+					"class": "House",
+					"number": 16
+				}
+			}
+		]
+	},
+	"requirementsTooltip": "Requires 3 Neighbourhood Halls and 16 Houses.",
+	"supersedes": "phase_town_tryp",
+	"replaces": [
+		"phase_city"
+	],
+	"icon": "city_phase.png",
+	"researchTime": 60,
+	"tooltip": "Advance to City Phase, which unlocks more entities and technologies. Civic Centers +25% territory influence radius. Structures +20% damage and +1 capture points regeneration rate for garrisoned units.",
+	"modifications": [
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"add": 1,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25,
+			"affects": "CivCentre"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_phase.xml"
+}

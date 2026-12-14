@@ -1,0 +1,31 @@
+{
+	"genericName": "Neighbourhood Muster",
+	"description": "Neighbourhoods of three to twenty-five houses; mustering by neighbourhood is a hypothesis.",
+	"cost": {
+		"food": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site.",
+	"icon": "fist_spear_fire.png",
+	"researchTime": 80,
+	"tooltip": "Neighbourhood Halls: batch training time −10 %.",
+	"modifications": [
+		{
+			"value": "Trainer/BatchTimeModifier",
+			"add": -0.1
+		}
+	],
+	"affects": [
+		"NeighbourhoodHall"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

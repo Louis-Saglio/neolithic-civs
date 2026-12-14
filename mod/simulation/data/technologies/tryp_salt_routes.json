@@ -1,0 +1,32 @@
+{
+	"genericName": "Salt Routes",
+	"description": "Salt from the Carpathian piedmont or the Black Sea limans.",
+	"cost": {
+		"food": 200,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "amphore.png",
+	"researchTime": 60,
+	"tooltip": "Traders +15 % trade gain.",
+	"modifications": [
+		{
+			"value": "Trader/GainMultiplier",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Trader"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

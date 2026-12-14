@@ -15,7 +15,8 @@
 		"rome": "Vicus",
 		"sele": "Kōmē",
 		"spart": "Kōmā",
-		"lbk": "Pioneer hamlet"
+		"lbk": "Pioneer hamlet",
+		"tryp": "Village"
 	},
 	"autoResearch": true,
 	"icon": "village_phase.png"

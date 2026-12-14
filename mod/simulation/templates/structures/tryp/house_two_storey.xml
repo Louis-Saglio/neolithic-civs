@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Two-storey House (section 4): 12 population, garrison 8; no default arrow, one per garrisoned
+  ranged infantry, at most 4. Same footprint as the House; still a food dropsite.
+-->
+<Entity parent="structures/tryp/house">
+  <Attack>
+    <Ranged>
+      <AttackName>Bow</AttackName>
+      <Damage>
+        <Pierce>8</Pierce>
+      </Damage>
+      <MaxRange>50</MaxRange>
+      <PrepareTime>400</PrepareTime>
+      <RepeatTime>4000</RepeatTime>
+      <Projectile>
+        <Speed>100</Speed>
+        <Spread>2</Spread>
+        <Gravity>50</Gravity>
+        <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="6"/>
+      </Projectile>
+      <PreferredClasses datatype="tokens">Human</PreferredClasses>
+    </Ranged>
+  </Attack>
+  <BuildingAI>
+    <DefaultArrowCount>0</DefaultArrowCount>
+    <MaxArrowCount>4</MaxArrowCount>
+    <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
+    <GarrisonArrowClasses>Ranged+Infantry</GarrisonArrowClasses>
+  </BuildingAI>
+  <Cost>
+    <BuildTime>80</BuildTime>
+    <Resources>
+      <wood>200</wood>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <Max>8</Max>
+  </GarrisonHolder>
+  <Health>
+    <Max>1300</Max>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Two-storey House</GenericName>
+    <SpecificName>Two-storey House</SpecificName>
+    <Tooltip>Housing and food dropsite. Garrison ranged infantry to shoot arrows (at most 4).</Tooltip>
+    <History>A timber-framed lower cabin under a daub upper floor, as on the painted clay house models; whether full storeys stood is disputed.</History>
+  </Identity>
+  <Loot>
+    <wood>40</wood>
+  </Loot>
+  <Population>
+    <Bonus>12</Bonus>
+  </Population>
+  <Upgrade replace="">
+    <Burn>
+      <Entity>structures/tryp/burnt_mound</Entity>
+      <Tooltip>Burn the House: it leaves a mound whose aura gives Houses within 40 m +1 population, Houses, Halls and Pens +20 % capture points and +50 % capture regeneration, and Workers +15 % build rate. The house's population and dropsite are lost.</Tooltip>
+      <Cost>
+        <wood>150</wood>
+      </Cost>
+      <Time>30</Time>
+      <Requirements>
+        <Techs datatype="tokens">phase_town</Techs>
+      </Requirements>
+    </Burn>
+  </Upgrade>
+  <VisualActor>
+    <Actor>structures/germans/house.xml</Actor>
+    <FoundationActor>structures/fndn_2x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

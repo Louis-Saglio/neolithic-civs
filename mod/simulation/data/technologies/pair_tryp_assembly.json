@@ -1,0 +1,8 @@
+{
+	"genericName": "Assembly",
+	"top": "tryp_neighbourhood_autonomy",
+	"bottom": "tryp_central_assembly",
+	"requirements": {
+		"civ": "tryp"
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"genericName": "Horned Façades",
+	"description": "House models show façades crowned with wooden cattle horns.",
+	"cost": {
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "statue_face_stone.png",
+	"researchTime": 60,
+	"tooltip": "Houses +25 % capture points.",
+	"modifications": [
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"House"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

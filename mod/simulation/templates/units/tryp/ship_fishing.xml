@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dugout Canoe (section 5, a hypothesis): fishing and a small transport of 5, health 30 % below the
+  parent's (as Linear Pottery's canoe). Stand-in model: the Celtic fishing boat.
+-->
+<Entity parent="template_unit_ship_fishing">
+  <GarrisonHolder>
+    <Max>5</Max>
+    <List datatype="tokens" replace="">Support Infantry Healer</List>
+  </GarrisonHolder>
+  <Health>
+    <Max>154</Max>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Dugout Canoe</GenericName>
+    <Tooltip>Fish. Carries 5 units across water.</Tooltip>
+    <History>A log boat for river fishing; no boat is attested (hypothesis).</History>
+    <Icon>units/celt/ship_fishing.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>structures/celts/fishing_boat.xml</Actor>
+  </VisualActor>
+</Entity>

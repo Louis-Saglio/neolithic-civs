@@ -1,0 +1,26 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Hall",
+		"Corral"
+	],
+	"modifications": [
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.2
+		},
+		{
+			"value": "Capturable/RegenRate",
+			"multiply": 1.5
+		}
+	],
+	"auraName": "Remembered House",
+	"auraDescription": "Halls and Pens within 40 m +20 % capture points and +50 % capture regeneration.",
+	"rangeOverlay": {
+		"lineTexture": "outline_border.png",
+		"lineTextureMask": "outline_border_mask.png",
+		"lineThickness": 0.075
+	},
+	"stackable": false
+}

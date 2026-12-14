@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cattle Pen (section 4): trains Cattle and Pigs; shelters up to 8 animals from a raid and gives nothing
+  for it (no garrison trickle: the animals carry no corral aura). Model: the Woikos pen.
+-->
+<Entity parent="template_structure_resource_corral">
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Cattle Pen</GenericName>
+    <SpecificName>Cattle Pen</SpecificName>
+    <Tooltip>Raise Cattle and Pigs. Shelters animals from raids.</Tooltip>
+    <History>A wattle fence among the houses: cattle were kept intensively in restricted pastures inside the settlement.</History>
+  </Identity>
+  <Footprint replace="">
+    <Square width="13" depth="13"/>
+    <Height>4.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="11" depth="11"/>
+  </Obstruction>
+  <ResourceTrickle disable=""/>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/tryp/cattle
+      units/tryp/pig
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      tryp_intensive_cattle
+      tryp_manuring
+      tryp_milking
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/neolithic/pen.xml</Actor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

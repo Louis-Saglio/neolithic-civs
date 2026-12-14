@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dart Thrower (section 5): skirmisher and scout; walk speed +10 %, vision +20 %, health 10 % below
+  the parent's. Phase 2.
+-->
+<Entity parent="template_unit_infantry_ranged_javelineer">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/tryp/settlement_hall
+      structures/tryp/house
+      structures/tryp/field
+      structures/tryp/cattle_pen
+      structures/tryp/work_camp
+      structures/tryp/flint_camp
+      structures/tryp/kiln
+      structures/tryp/neighbourhood_hall
+      structures/tryp/river_landing
+      structures/tryp/plaza_hall
+      structures/tryp/great_assembly_house
+      structures/tryp/wallset_ditch
+    </Entities>
+  </Builder>
+  <Health>
+    <Max>45</Max>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Dart Thrower</GenericName>
+    <SelectionGroupName>units/tryp/infantry_dart_b</SelectionGroupName>
+    <History>Flint-tipped darts, after the dart tips Videiko lists; the fast runner who scouts is a game reading.</History>
+    <Icon>units/germ/infantry_javelineer.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceGatherer>
+    <Rates>
+      <metal.chert>0.5</metal.chert>
+      <metal.obsidian>0.5</metal.obsidian>
+      <metal.radiolarite>0.5</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <UnitMotion>
+    <WalkSpeed op="mul">1.1</WalkSpeed>
+  </UnitMotion>
+  <Vision>
+    <Range>96</Range>
+  </Vision>
+  <Promotion>
+    <Entity>units/tryp/infantry_dart_a</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/dart_male.xml</Actor>
+  </VisualActor>
+</Entity>

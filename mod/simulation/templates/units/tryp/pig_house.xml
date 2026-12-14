@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pig raised in a House, after Household Pigs.
+-->
+<Entity parent="units/tryp/pig">
+  <Identity>
+    <Requirements>
+      <Techs datatype="tokens" replace="">tryp_household_pigs</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

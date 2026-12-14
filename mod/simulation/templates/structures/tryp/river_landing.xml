@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  River Landing (section 4, a hypothesis): trains Dugout Canoes. Stand-in model: the Celtic dock.
+-->
+<Entity parent="template_structure_military_dock">
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>River Landing</GenericName>
+    <SpecificName>River Landing</SpecificName>
+    <Tooltip>Build on the shore. Trains Dugout Canoes.</Tooltip>
+    <History>A few posts on a river bank with log boats pulled up; rivers were fished, no boat is attested (hypothesis).</History>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Cost>
+    <Resources>
+      <wood>100</wood>
+    </Resources>
+  </Cost>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/tryp/ship_fishing
+    </Entities>
+  </Trainer>
+  <Researcher disable=""/>
+  <Footprint>
+    <Square width="22" depth="22"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <VisualActor>
+    <Actor>structures/celts/dock.xml</Actor>
+    <FoundationActor>structures/fndn_4x4_dock.xml</FoundationActor>
+  </VisualActor>
+</Entity>

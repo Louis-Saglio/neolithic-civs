@@ -1,0 +1,32 @@
+{
+	"genericName": "Storage Jars",
+	"description": "Grain kept in large clay vessels on the house ledges.",
+	"cost": {
+		"food": 50,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Village.",
+	"icon": "grain_bag.png",
+	"researchTime": 40,
+	"tooltip": "Workers +5 food capacity.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Capacities/food",
+			"add": 5
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

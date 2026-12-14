@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Axe-bearer: hero (section 8). While alive, the Copper-axe Bearer limit is 4 higher (class AxeBearer).
+-->
+<Entity parent="template_unit_hero_infantry_axeman">
+  <Auras datatype="tokens" replace="">
+    units/tryp_axe_bearer
+    units/tryp_axe_bearer_champions
+  </Auras>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Axe-bearer</GenericName>
+    <Tooltip>Hero. Melee infantry within 40 m +15 % attack; champions within 40 m +1 hack resistance. Copper-axe Bearer limit +4 while alive.</Tooltip>
+    <History>An archetype: copper and stone axe-hammers read as symbols of power.</History>
+    <Classes datatype="tokens">AxeBearer</Classes>
+    <Icon>units/germ/hero_boiorix.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/copper_axe_male.xml</Actor>
+  </VisualActor>
+</Entity>

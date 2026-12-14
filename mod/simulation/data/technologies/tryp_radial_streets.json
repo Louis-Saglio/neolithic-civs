@@ -1,0 +1,22 @@
+{
+	"genericName": "Radial Streets",
+	"description": "Some fifty radial streets crossed the house rings of Nebelivka.",
+	"cost": {
+		"wood": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "walk.png",
+	"researchTime": 60,
+	"tooltip": "Settlement and Neighbourhood Halls: own units within 60 m +10 % walk speed.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,23 @@
+{
+	"genericName": "Household Workers",
+	"description": "The house was the institution of the culture.",
+	"cost": {
+		"food": 200,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "wives_festival.png",
+	"researchTime": 60,
+	"tooltip": "Houses train Household Workers.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

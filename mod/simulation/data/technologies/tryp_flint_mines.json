@@ -1,0 +1,44 @@
+{
+	"genericName": "Flint Mines",
+	"description": "The flint mines of Bila Hora.",
+	"cost": {
+		"food": 300,
+		"wood": 250
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site.",
+	"icon": "mining_metal_03.png",
+	"researchTime": 80,
+	"tooltip": "Workers +25 % flint gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 1.25
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.chert",
+			"multiply": 1.25
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.obsidian",
+			"multiply": 1.25
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.radiolarite",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

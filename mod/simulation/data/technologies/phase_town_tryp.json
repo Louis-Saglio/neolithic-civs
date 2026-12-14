@@ -1,0 +1,69 @@
+{
+	"genericName": "Ringed Settlement",
+	"specificName": {
+		"tryp": "Ringed Settlement"
+	},
+	"description": "Concentric circuits of houses around an empty centre, crossed by radial streets.",
+	"cost": {
+		"food": 500,
+		"wood": 500
+	},
+	"requirements": {
+		"all": [
+			{
+				"entity": {
+					"class": "House",
+					"number": 6
+				}
+			},
+			{
+				"entity": {
+					"class": "NeighbourhoodHall",
+					"number": 1
+				}
+			}
+		]
+	},
+	"requirementsTooltip": "Requires 6 Houses and a Neighbourhood Hall.",
+	"supersedes": "phase_village",
+	"replaces": [
+		"phase_town"
+	],
+	"icon": "town_phase.png",
+	"researchTime": 30,
+	"tooltip": "Advance to Town Phase, which unlocks more entities and technologies. Civic Centers +25% territory influence radius. Structures +20% damage and +0.5 capture points regeneration rate for garrisoned units. Barter sell prices back to normal (×1.43).",
+	"modifications": [
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"add": 0.5,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25,
+			"affects": "CivCentre"
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/food",
+			"multiply": 1.43
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/wood",
+			"multiply": 1.43
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/stone",
+			"multiply": 1.43
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/metal",
+			"multiply": 1.43
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_phase.xml"
+}

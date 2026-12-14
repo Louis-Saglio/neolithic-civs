@@ -1,0 +1,41 @@
+{
+	"type": "global",
+	"affects": [
+		"House",
+		"BurntHouse"
+	],
+	"modifications": [
+		{
+			"value": "Upgrade/Cost/wood",
+			"multiply": 0.5,
+			"affects": "House"
+		},
+		{
+			"value": "Upgrade/Time",
+			"multiply": 0.5,
+			"affects": "House"
+		},
+		{
+			"value": "Auras/structures/tryp_remembered_house/Range",
+			"multiply": 1.25,
+			"affects": "BurntHouse"
+		},
+		{
+			"value": "Auras/structures/tryp_remembered_house_halls/Range",
+			"multiply": 1.25,
+			"affects": "BurntHouse"
+		},
+		{
+			"value": "Auras/structures/tryp_remembered_house_workers/Range",
+			"multiply": 1.25,
+			"affects": "BurntHouse"
+		},
+		{
+			"value": "Auras/structures/tryp_rites_at_ruin/Range",
+			"multiply": 1.25,
+			"affects": "BurntHouse"
+		}
+	],
+	"auraName": "Keeper of the House Fire",
+	"auraDescription": "House upgrades (burning and the upper floor) −50 % wood and time; Remembered House aura range +25 %."
+}

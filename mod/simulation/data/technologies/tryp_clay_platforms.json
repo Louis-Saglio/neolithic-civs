@@ -1,0 +1,35 @@
+{
+	"genericName": "Clay Platforms",
+	"description": "The ploshchadka: a clay floor up to 25 cm thick laid on logs.",
+	"cost": {
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Village.",
+	"icon": "masonry_rubble.png",
+	"researchTime": 40,
+	"tooltip": "Houses +25 % health, +1 garrison.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25
+		},
+		{
+			"value": "GarrisonHolder/Max",
+			"add": 1
+		}
+	],
+	"affects": [
+		"House"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

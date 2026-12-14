@@ -1,0 +1,32 @@
+{
+	"genericName": "Joint Decision-making",
+	"description": "Assembly houses as places where the neighbourhood decided together.",
+	"cost": {
+		"food": 200,
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "political_face.png",
+	"researchTime": 60,
+	"tooltip": "Settlement, Neighbourhood and Plaza Halls −20 % research time.",
+	"modifications": [
+		{
+			"value": "Researcher/TechCostMultiplier/time",
+			"multiply": 0.8
+		}
+	],
+	"affects": [
+		"Hall"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

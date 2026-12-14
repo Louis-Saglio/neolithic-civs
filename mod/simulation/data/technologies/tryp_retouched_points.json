@@ -1,0 +1,43 @@
+{
+	"genericName": "Retouched Projectile Points",
+	"description": "Retouched blades and points.",
+	"cost": {
+		"food": 300,
+		"metal": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_flint_arrowheads"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site Requires Flint Arrowheads.",
+	"icon": "arrow_02.png",
+	"researchTime": 80,
+	"tooltip": "Ranged infantry +10 % attack.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Infantry Ranged"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

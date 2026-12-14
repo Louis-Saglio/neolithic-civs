@@ -1,0 +1,21 @@
+{
+	"type": "range",
+	"radius": 50,
+	"affects": [
+		"House"
+	],
+	"modifications": [
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.25
+		}
+	],
+	"auraName": "Neighbourhood",
+	"auraDescription": "Houses within 50 m +25 % capture points.",
+	"rangeOverlay": {
+		"lineTexture": "outline_border.png",
+		"lineTextureMask": "outline_border_mask.png",
+		"lineThickness": 0.075
+	},
+	"stackable": false
+}

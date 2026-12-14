@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Causeway (section 4): the gate of the Enclosure Ditch, an undug strip with a timber barrier that
+  closes to enemies; 12 food, no garrison, no arrows.
+-->
+<Entity parent="template_structure_defensive_wall_gate">
+  <Auras disable=""/>
+  <Capturable disable=""/>
+  <Cost>
+    <Resources>
+      <food>12</food>
+      <wood>0</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <GarrisonHolder disable=""/>
+  <Health>
+    <Max>1050</Max>
+    <SpawnEntityOnDeath disable=""/>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Causeway</GenericName>
+    <SpecificName>Causeway</SpecificName>
+    <Tooltip>The gate of the Enclosure Ditch: lets own and allied units through; can be locked.</Tooltip>
+    <History>An undug strip between two ditch segments, the way into the enclosure.</History>
+    <Classes datatype="tokens">Ditch</Classes>
+    <Icon>structures/wooden_gate.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <food>0</food>
+    <wood>0</wood>
+    <stone>0</stone>
+  </Loot>
+  <Footprint>
+    <Square width="39.0" depth="10.0"/>
+    <Height>2.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Obstructions>
+      <Right width="12" depth="6" x="12.5" z="0"/>
+      <Left width="12" depth="6" x="-12.5" z="0"/>
+      <Door width="13" depth="6" x="0" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>5</HeightOffset>
+  </StatusBars>
+  <TurretHolder disable=""/>
+  <VisualActor>
+    <Actor>structures/neolithic/tryp/causeway.xml</Actor>
+    <FoundationActor>structures/fndn_9x3_wall.xml</FoundationActor>
+  </VisualActor>
+</Entity>

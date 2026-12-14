@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bowman (section 5): 50 food, 40 wood, 10 flint (the shared Bowman's cost); attack 10 % below the
+  parent's; meat gather rate +15 %.
+-->
+<Entity parent="template_unit_infantry_ranged_archer">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/tryp/settlement_hall
+      structures/tryp/house
+      structures/tryp/field
+      structures/tryp/cattle_pen
+      structures/tryp/work_camp
+      structures/tryp/flint_camp
+      structures/tryp/kiln
+      structures/tryp/neighbourhood_hall
+      structures/tryp/river_landing
+      structures/tryp/plaza_hall
+      structures/tryp/great_assembly_house
+      structures/tryp/wallset_ditch
+    </Entities>
+  </Builder>
+  <Attack>
+    <Ranged>
+      <Damage>
+        <Pierce>6.48</Pierce>
+      </Damage>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>50</food>
+      <wood>40</wood>
+      <metal>10</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Bowman</GenericName>
+    <SelectionGroupName>units/tryp/infantry_bow_b</SelectionGroupName>
+    <History>A plain self bow with flint arrowheads; arrowheads are few on Trypillia sites.</History>
+    <Icon>units/cart/infantry_archer.png</Icon>
+  </Identity>
+  <Loot>
+    <wood>4</wood>
+    <metal>1</metal>
+  </Loot>
+  <ResourceGatherer>
+    <Rates>
+      <food.meat>1.15</food.meat>
+      <metal.chert>0.5</metal.chert>
+      <metal.obsidian>0.5</metal.obsidian>
+      <metal.radiolarite>0.5</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <Promotion>
+    <Entity>units/tryp/infantry_bow_a</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/bow_male.xml</Actor>
+  </VisualActor>
+</Entity>

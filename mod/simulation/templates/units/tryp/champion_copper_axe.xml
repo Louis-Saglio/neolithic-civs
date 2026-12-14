@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copper-axe Bearer: champion (section 5). Hack +10 %; 100 food, 50 wood, 60 flint; capped by the
+  category CopperAxe: 6 per Plaza Hall, +4 while the Axe-bearer lives (special/players/tryp.xml).
+-->
+<Entity parent="template_unit_champion_infantry_axeman">
+  <Attack>
+    <Melee>
+      <AttackName>Copper hammer-axe</AttackName>
+      <Damage>
+        <Hack>19.8</Hack>
+      </Damage>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <wood>50</wood>
+      <metal>60</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Copper-axe Bearer</GenericName>
+    <History>A cast copper hammer-axe, near-pure copper, among the few metal objects of the culture: a symbol of power as much as a weapon.</History>
+    <Classes datatype="tokens">CopperAxe</Classes>
+    <Icon>units/germ/champion_infantry_axeman.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">tryp_crucible_casting</Techs>
+    </Requirements>
+  </Identity>
+  <TrainingRestrictions>
+    <Category>CopperAxe</Category>
+  </TrainingRestrictions>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/copper_axe_male.xml</Actor>
+  </VisualActor>
+</Entity>

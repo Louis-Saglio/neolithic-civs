@@ -1,0 +1,32 @@
+{
+	"genericName": "Deposition Rites",
+	"description": "Objects were set in the house before it was burnt.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "cauldron.png",
+	"researchTime": 60,
+	"tooltip": "House upgrades −30 % wood: burning a House (and adding an upper floor).",
+	"modifications": [
+		{
+			"value": "Upgrade/Cost/wood",
+			"multiply": 0.7
+		}
+	],
+	"affects": [
+		"House"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,31 @@
+{
+	"genericName": "Palisaded Bank",
+	"description": "A palisade on the bank of the ditch, as Videiko reads Maidanetske and Nebelivka; contested.",
+	"cost": {
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "wooden_walls.png",
+	"researchTime": 60,
+	"tooltip": "Enclosure Ditch pieces +100 % health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 2
+		}
+	],
+	"affects": [
+		"Ditch"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}
