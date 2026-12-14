@@ -7,18 +7,21 @@ Writes into mod/art (the output is committed; a rebuild leaves `git status` clea
 
 | file | what |
 |---|---|
-| meshes/skeletal/neolithic/yamn_{ox,tilt,trade}_wagon.pmd | the three wagons, skinned to an 8-bone skeleton |
+| meshes/skeletal/neolithic/yamn_{ox,tilt,trade,shelter}_wagon.pmd | the four wagons, skinned to an 8-bone skeleton |
 | animation/neolithic/wagon/yamn_wagon_{walk,idle,death}.psa | the wheels turning, the wagon at rest, breaking down |
-| meshes/structural/neolithic/tryp_ox_sledge.pmd | the sledge (static) |
+| meshes/structural/neolithic/tryp_{ox,work}_sledge.pmd | the two sledges (static) |
 | textures/skins/structural/neolithic/vehicles{,_norm}.png | the shared texture |
-| actors/units/neolithic/yamn/{ox,tilt,trade}_wagon.xml, actors/units/neolithic/tryp/ox_sledge.xml | actors |
+| actors/units/neolithic/{yamn/*_wagon,tryp/*_sledge}.xml | actors |
 
 The Yamnaya wagon follows docs/civs/yamnaya.md, section 14 (research dossier,
 section 6): four solid wheels of three planks doweled together (no spokes),
 a bed 1 m wide and 2.4 m long, a fixed axle under each end, a driver's box
 seat on vertical struts, a pole to a yoke over a pair of oxen. The Tilt wagon
 adds a tilt of painted reed mats on bent hoops (red, white and black stripes,
-one band in the owner's colour); the Trade wagon carries bundled hides. Sizes
+one band in the owner's colour); the Trade wagon carries bundled hides; the
+Shelter wagon (a hypothesis) is screened on both sides by hides stretched on
+tall stakes, a painted mat across each end, so that archers inside are
+covered. Sizes
 are real sizes times 2.3, the scale of the units (wheels 80 cm across, gauge
 1.6 m). The oxen are the mod's cattle (fauna/neolithic/cow.xml) at two prop
 points, so they walk, idle and fall with the wagon.
@@ -33,7 +36,8 @@ positions, so the wheels turn about their own hubs.
 The Trypillia ox sledge follows docs/civs/cucuteni-trypillia.md (Ox Sledge,
 sledge models with ox heads): two runners curved up at the front, a slatted
 deck carrying painted pots and sacks, the same pole, yoke and oxen. A sledge
-has no moving part: its mesh is static and only the oxen are animated.
+has no moving part: its mesh is static and only the oxen are animated. The
+Work sledge is the same sledge loaded with split logs and blocks of stone.
 """
 
 from __future__ import annotations
@@ -77,6 +81,7 @@ REGIONS = {
     "sack": (314, 390, 64, 116),
     "yamn_pot": (390, 262, 116, 100),
     "tryp_pot": (390, 374, 116, 100),
+    "stone": (390, 486, 116, 20),
 }
 
 RED = hex_rgb("#9A3A22")
@@ -175,6 +180,15 @@ def paint_pot(h: int, w: int, yamnaya: bool) -> Painted:
     return Painted(np.clip(rgb, 0, 1), n * 0.6)
 
 
+def paint_stone(h: int, w: int) -> Painted:
+    """Quarried sandstone blocks: pale grey-brown, pitted."""
+    n = fbm((h, w), beta=2.4, seed=455)
+    pits = smoothstep(0.72, 0.88, fbm((h, w), beta=0.8, seed=456))
+    rgb = mix(hex_rgb("#7E766A"), hex_rgb("#B8AE9A"), np.clip(n * 1.2, 0, 1))
+    rgb *= (1 - 0.3 * pits)[..., None]
+    return Painted(np.clip(rgb, 0, 1), n - pits)
+
+
 def paint_atlas(atlas: Atlas) -> None:
     atlas.paint("wheel", paint_wheel(*atlas.size_of("wheel")), wrap_x=False)
     atlas.paint("mat", paint_mat(*atlas.size_of("mat")))
@@ -187,6 +201,7 @@ def paint_atlas(atlas: Atlas) -> None:
     atlas.paint("sack", materials.sack(*atlas.size_of("sack"), seed=491))
     atlas.paint("yamn_pot", paint_pot(*atlas.size_of("yamn_pot"), yamnaya=True))
     atlas.paint("tryp_pot", paint_pot(*atlas.size_of("tryp_pot"), yamnaya=False))
+    atlas.paint("stone", paint_stone(*atlas.size_of("stone")))
 
 
 # --------------------------------------------------------------------------- shapes
@@ -418,7 +433,45 @@ def wagon_body(atlas: Atlas, load: str) -> MeshBuilder:
         rolled_mat(b, atlas, (-0.2, -1.6, FLOOR + 1.6), (-0.2, 2.4, FLOOR + 1.6), 0.26)
     elif load == "tilt":
         tilt(b, atlas)
+    elif load == "shelter":
+        shelter(b, atlas)
     return b
+
+
+def shelter(b: MeshBuilder, atlas: Atlas) -> None:
+    """The Shelter wagon (a hypothesis): tall stakes along both sides of the bed with hides stretched
+    between them to above a man's head, a painted mat across the back and one behind the driver's seat,
+    the tops of the hides lashed to a rail; a rolled hide and a pot on the floor inside."""
+    top = 3.75
+    oak, hide, mat = atlas.uv("oak"), atlas.uv("hide"), atlas.uv("mat")
+    ys = np.linspace(BED_Y0 + 0.95, BED_Y1 - 0.05, 5)
+    for x in (-BED_X - 0.06, BED_X + 0.06):
+        for y in ys:  # the stakes, lashed to the side boards
+            b.beam((x, y, FLOOR - 0.1), (x * 1.04, y, top + 0.2), 0.065, 6, oak, cap=atlas.uv("end_grain"))
+        b.beam((x * 1.04, ys[0], top - 0.05), (x * 1.04, ys[-1], top - 0.05), 0.05, 5, oak)  # the rail
+        for k in range(len(ys) - 1):  # a hide between each pair of stakes, sagging a little
+            y0, y1 = ys[k] + 0.07, ys[k + 1] - 0.07
+            sign = 1 if x > 0 else -1
+
+            def panel(s, t, y0=y0, y1=y1, x=x, sign=sign):
+                y = y0 + (y1 - y0) * s
+                z = SIDE_TOP - 0.25 + (top - 0.1 - SIDE_TOP + 0.25) * t
+                sag = 0.06 * math.sin(math.pi * s) * math.sin(math.pi * t)
+                return (x * 1.02 - sign * sag, y, z)
+
+            b.grid(panel, 3, 3, hide, smooth=("shelter", k, sign), flip=x < 0)
+            for t in (0.25, 0.75):  # lashings of the hide to the stakes
+                z = SIDE_TOP + (top - SIDE_TOP) * t
+                for y in (y0, y1):
+                    b.beam((x * 1.0, y, z - 0.04), (x * 1.06, y, z + 0.04), 0.025, 4, atlas.uv("cord"))
+    for y, flip in ((ys[-1] + 0.02, False), (ys[0] - 0.02, True)):  # painted mats across the back and the front
+
+        def end(s, t, y=y):
+            return ((-BED_X - 0.06) + 2 * (BED_X + 0.06) * s, y, SIDE_TOP - 0.2 + (top - 0.15 - SIDE_TOP + 0.2) * t)
+
+        b.grid(end, 4, 2, mat, smooth=("shelter_end", y), flip=flip)
+    rolled_mat(b, atlas, (-0.5, -0.8, FLOOR + 0.25), (-0.5, 1.6, FLOOR + 0.25), 0.25)
+    pot(b, atlas, (0.55, 1.9, FLOOR + 0.06), 0.8, 0.34, "yamn_pot", egg=True)
 
 
 def tilt(b: MeshBuilder, atlas: Atlas) -> None:
@@ -611,7 +664,7 @@ WAGON_ACTOR = """<?xml version="1.0" encoding="utf-8"?>
         <animation file="neolithic/wagon/yamn_wagon_idle.dae" name="Idle" speed="120"/>
         <animation file="neolithic/wagon/yamn_wagon_idle.dae" name="collecting_treasure" speed="120"/>
         <animation file="neolithic/wagon/yamn_wagon_idle.dae" name="promotion" speed="120"/>
-        <animation file="neolithic/wagon/yamn_wagon_death.dae" name="Death" speed="100"/>
+        <animation file="neolithic/wagon/yamn_wagon_death.dae" name="Death" speed="100"/>{extra}
       </animations>
       <textures>
         <texture file="structural/neolithic/{texture}.png" name="baseTex"/>
@@ -626,14 +679,14 @@ WAGON_ACTOR = """<?xml version="1.0" encoding="utf-8"?>
 
 SLEDGE_ACTOR = """<?xml version="1.0" encoding="utf-8"?>
 <!--
-  Ox Sledge of Cucuteni-Trypillia: runners, a deck of painted pots and sacks, a pair of oxen on a pole
+  {comment}, a pair of oxen on a pole
   (tools/build_vehicles.py). The sledge is static; the oxen walk and idle.
 -->
 <actor version="1">
   <castshadow/>
   <group>
-    <variant frequency="1" name="Ox sledge">
-      <mesh>structural/neolithic/tryp_ox_sledge.dae</mesh>
+    <variant frequency="1" name="{name}">
+      <mesh>structural/neolithic/{mesh}.dae</mesh>
       <props>
         <prop actor="{ox}" attachpoint="ox_left"/>
         <prop actor="{ox}" attachpoint="ox_right"/>
@@ -655,7 +708,7 @@ SLEDGE_ACTOR = """<?xml version="1.0" encoding="utf-8"?>
 SLEDGE_Y0, SLEDGE_Y1, SLEDGE_X = -2.6, 3.4, 1.15
 
 
-def sledge(atlas: Atlas) -> MeshBuilder:
+def sledge(atlas: Atlas, load: str = "pots") -> MeshBuilder:
     b = MeshBuilder()
     oak = atlas.uv("oak")
     for x in (-SLEDGE_X, SLEDGE_X):  # runners, their fronts curved up
@@ -673,23 +726,62 @@ def sledge(atlas: Atlas) -> MeshBuilder:
     for k in range(9):  # the deck, slats laid lengthwise
         x = -SLEDGE_X + 0.13 + (2 * SLEDGE_X - 0.26) * k / 8
         plank(b, atlas, (x - 0.12, SLEDGE_Y0 + 0.2, 0.69), (x + 0.12, SLEDGE_Y1, 0.77))
-    # The load: painted pots packed in straw, sacks (of salt, after Chapman's suggestion).
     deck = 0.77
-    for x, y, h, r in [
-        (-0.5, -1.4, 1.1, 0.45),
-        (0.45, -1.2, 0.95, 0.4),
-        (-0.45, -0.1, 1.0, 0.42),
-        (0.5, 0.05, 1.15, 0.46),
-    ]:
-        pot(b, atlas, (x, y, deck), h, r, "tryp_pot", egg=False)
-    for k, (x, y) in enumerate([(-0.45, 1.4), (0.45, 1.5), (0.0, 2.6)]):
-        bundle(b, atlas, (x, y, deck + 0.35), (0.45, 0.55, 0.38), seed=601 + k, region="sack")
-    bundle(b, atlas, (0.0, 2.0, deck + 0.95), (0.4, 0.5, 0.3), seed=611, region="hide")
+    if load == "work":
+        work_load(b, atlas, deck)
+    else:
+        # The load: painted pots packed in straw, sacks (of salt, after Chapman's suggestion).
+        for x, y, h, r in [
+            (-0.5, -1.4, 1.1, 0.45),
+            (0.45, -1.2, 0.95, 0.4),
+            (-0.45, -0.1, 1.0, 0.42),
+            (0.5, 0.05, 1.15, 0.46),
+        ]:
+            pot(b, atlas, (x, y, deck), h, r, "tryp_pot", egg=False)
+        for k, (x, y) in enumerate([(-0.45, 1.4), (0.45, 1.5), (0.0, 2.6)]):
+            bundle(b, atlas, (x, y, deck + 0.35), (0.45, 0.55, 0.38), seed=601 + k, region="sack")
+        bundle(b, atlas, (0.0, 2.0, deck + 0.95), (0.4, 0.5, 0.3), seed=611, region="hide")
     # Pole and yoke: the pole fixed to the runners' front cross-bar.
     yoke_and_pole(b, atlas, (0.0, SLEDGE_Y0 + 0.4, 0.62), YOKE_Y + 0.4, YOKE_Z, OX_X * 2.2)
     for x in (-0.6, 0.6):
         b.beam((x, SLEDGE_Y0 + 0.4, 0.62), (0.0, SLEDGE_Y0 - 1.0, 1.0), 0.07, 6, oak)
     return b
+
+
+def work_load(b: MeshBuilder, atlas: Atlas, deck: float) -> None:
+    """The Work sledge's load: split oak logs stacked lengthwise and held by two stakes and a cord, and
+    rough blocks of stone at the back."""
+    oak, end = atlas.uv("oak"), atlas.uv("end_grain")
+    logs = [(-0.55, 0.3), (0.0, 0.3), (0.55, 0.3), (-0.28, 0.78), (0.28, 0.78)]
+    for k, (x, z) in enumerate(logs):
+        r = 0.27 - 0.02 * (k % 2)
+        b.beam((x, SLEDGE_Y0 + 0.3, deck + z), (x, 1.2 + 0.15 * (k % 3), deck + z), r, 8, oak, cap=end)
+    for x in (-SLEDGE_X + 0.05, SLEDGE_X - 0.05):  # stakes that hold the stack
+        for y in (-1.6, 0.6):
+            b.beam((x, y, deck - 0.05), (x, y, deck + 1.35), 0.06, 5, oak, cap=end)
+    for y in (-1.6, 0.6):
+        b.tube(
+            [(-SLEDGE_X + 0.05, y, deck + 1.2), (0.0, y, deck + 1.12), (SLEDGE_X - 0.05, y, deck + 1.2)],
+            [0.035] * 3,
+            5,
+            atlas.uv("cord"),
+            up=(0.0, 1.0, 0.0),
+        )
+    stone = atlas.uv("stone")
+    rng = np.random.RandomState(621)
+    for k, (x, y) in enumerate([(-0.5, 1.75), (0.45, 1.8), (-0.05, 2.65), (0.5, 2.85), (-0.55, 2.8)]):
+        sx, sy, sz = rng.uniform(0.32, 0.45), rng.uniform(0.3, 0.42), rng.uniform(0.25, 0.4)
+        b.box(
+            (x - sx, y - sy, deck),
+            (x + sx, y + sy, deck + 2 * sz),
+            {f: stone for f in ("x+", "x-", "y+", "y-", "z+", "z-")},
+        )
+        if k == 2:
+            b.box(
+                (x - 0.28, y - 0.25, deck + 2 * sz),
+                (x + 0.3, y + 0.28, deck + 2 * sz + 0.45),
+                {f: stone for f in ("x+", "x-", "y+", "y-", "z+", "z-")},
+            )
 
 
 SLEDGE_OXEN = {"ox_left": (-OX_X, OX_Y + 0.4, 0.0), "ox_right": (OX_X, OX_Y + 0.4, 0.0)}
@@ -710,7 +802,12 @@ def main() -> None:
         wheel(wb, atlas, (x, y, WHEEL_R), WHEEL_R, outer)
         wheels.append((bone, wb))
     meshes = ART / "meshes/skeletal/neolithic"
-    for load, mesh in (("ox", "yamn_ox_wagon"), ("tilt", "yamn_tilt_wagon"), ("trade", "yamn_trade_wagon")):
+    for load, mesh in (
+        ("ox", "yamn_ox_wagon"),
+        ("tilt", "yamn_tilt_wagon"),
+        ("trade", "yamn_trade_wagon"),
+        ("shelter", "yamn_shelter_wagon"),
+    ):
         pmd = model([(BODY, wagon_body(atlas, load)), (POLE, pole), *wheels], vanilla, OXEN)
         (meshes / f"{mesh}.pmd").write_bytes(pf.write_pmd(pmd))
         print(f"{mesh}: {len(pmd.positions)} vertices, {len(pmd.faces)} triangles")
@@ -718,19 +815,47 @@ def main() -> None:
     anim_dir.mkdir(parents=True, exist_ok=True)
     for name, anim in animations(vanilla).items():
         (anim_dir / f"yamn_wagon_{name}.psa").write_bytes(pf.write_psa(anim))
-    sledge_pmd = model([(255, sledge(atlas))], None, SLEDGE_OXEN)
-    (ART / "meshes/structural/neolithic/tryp_ox_sledge.pmd").write_bytes(pf.write_pmd(sledge_pmd))
-    print(f"tryp_ox_sledge: {len(sledge_pmd.positions)} vertices, {len(sledge_pmd.faces)} triangles")
+    for load, mesh in (("pots", "tryp_ox_sledge"), ("work", "tryp_work_sledge")):
+        sledge_pmd = model([(255, sledge(atlas, load))], None, SLEDGE_OXEN)
+        (ART / f"meshes/structural/neolithic/{mesh}.pmd").write_bytes(pf.write_pmd(sledge_pmd))
+        print(f"{mesh}: {len(sledge_pmd.positions)} vertices, {len(sledge_pmd.faces)} triangles")
 
     actors = ART / "actors/units/neolithic"
     for file, name, mesh, comment in (
         ("ox_wagon", "Ox wagon", "yamn_ox_wagon", "Ox wagon of the Yamnaya, loaded with rolled mats, hides and pots."),
         ("tilt_wagon", "Tilt wagon", "yamn_tilt_wagon", "Tilt wagon of the Yamnaya: a tilt of painted reed mats."),
         ("trade_wagon", "Trade wagon", "yamn_trade_wagon", "Trade wagon of the Yamnaya, piled with bundled hides."),
+        (
+            "shelter_wagon",
+            "Shelter wagon",
+            "yamn_shelter_wagon",
+            "Shelter wagon of the Yamnaya: hides on tall stakes screen the archers inside.\n"
+            "  It shoots from its garrison (BuildingAI): its attack plays the wagon at rest.",
+        ),
     ):
-        text = WAGON_ACTOR.format(comment=comment, name=name, mesh=mesh, ox=OX, texture=TEXTURE)
+        extra = (
+            '\n        <animation file="neolithic/wagon/yamn_wagon_idle.dae" name="attack_ranged" speed="120"/>'
+            if file == "shelter_wagon"
+            else ""
+        )
+        text = WAGON_ACTOR.format(comment=comment, name=name, mesh=mesh, ox=OX, texture=TEXTURE, extra=extra)
         (actors / f"yamn/{file}.xml").write_text(text)
-    (actors / "tryp/ox_sledge.xml").write_text(SLEDGE_ACTOR.format(ox=OX, texture=TEXTURE))
+    for file, name, mesh, comment in (
+        (
+            "ox_sledge",
+            "Ox sledge",
+            "tryp_ox_sledge",
+            "Ox Sledge of Cucuteni-Trypillia: runners, a deck of painted pots and sacks",
+        ),
+        (
+            "work_sledge",
+            "Work sledge",
+            "tryp_work_sledge",
+            "Work Sledge of Cucuteni-Trypillia: runners, a deck of split logs and stone blocks",
+        ),
+    ):
+        text = SLEDGE_ACTOR.format(ox=OX, texture=TEXTURE, name=name, mesh=mesh, comment=comment)
+        (actors / f"tryp/{file}.xml").write_text(text)
     print("written:", ", ".join(str(p.relative_to(REPO)) for p in written))
 
 

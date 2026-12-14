@@ -15,6 +15,12 @@ subtype, building, fighting) carries over:
     which it keeps in hand when it fights;
   - Copper-axe Bearer: the same axe with a copper-tinted texture;
   - Dart Thrower: the unarmed actor with 0 A.D.'s javelin and javelin throw;
+  - Spearman: the guard source actor (a flint-tipped spear, a hide over the
+    shoulders) in the flax tunic;
+  - Stone-mace Bearer: the Disc-mace bearer's body (painted tunic, brown fur)
+    with a pear-shaped stone mace, swung with the disc mace's side blows;
+  - Flint Miner: the Linear Pottery Flint miner as he is (chalk-dusted, bag of
+    nodules, antler pick): the shared miner of the cores;
   - Healer and Keeper of the House Fire: the elders (staff, heal animation);
   - workers and bowmen: the Linear Pottery actors with the new clothes.
 
@@ -98,7 +104,8 @@ def gradient(image, dark, light):
 
 def textures():
     # The plain tunic and dress only: the Linear Pottery ranks' vests, leather and painted skins are theirs.
-    for source in sorted([*SKINS.glob("lbk_tunic_0*.png"), *SKINS.glob("lbk_dress_0*.png")]):
+    sources = [*SKINS.glob("lbk_tunic_0*.png"), *SKINS.glob("lbk_tunic_ochre_0*.png"), *SKINS.glob("lbk_dress_0*.png")]
+    for source in sorted(sources):
         gradient(Image.open(source), FLAX_DARK, FLAX_LIGHT).save(SKINS / source.name.replace("lbk_", "tryp_"))
     gradient(Image.open(PROPS / "tools.png"), COPPER_DARK, COPPER_LIGHT).save(PROPS / "tools_copper.png")
 
@@ -144,6 +151,16 @@ def actors():
         weapon="props/units/weapons/jav.xml",
         attack="biped/attack_ranged_javelinist.xml",
     )
+    derive("guard_male.xml", "spear_male.xml", "Spearman")
+    derive(
+        "champion_mace.xml",
+        "stone_mace_male.xml",
+        "Stone-mace Bearer",
+        weapon="props/units/neolithic/stone_mace.xml",
+        attack="neolithic/biped/attack_melee_side_held.xml",
+        drop=("bevor", "fauld"),
+    )
+    actor_derivation.derive("miner.xml", OUT_ACTORS / "miner_male.xml", "Flint Miner", lambda stem: stem)
     (ART / "actors/props/special/common/tryp_waypoint_flag.xml").write_text(FLAG)
 
 

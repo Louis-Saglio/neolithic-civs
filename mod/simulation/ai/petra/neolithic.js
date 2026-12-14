@@ -178,11 +178,14 @@ const CIVS = {
 		"keyTechs": [
 			["tryp_intensive_cattle", 1, 25],
 			["tryp_upper_floors", 2, 0],
+			["tryp_ox_traction", 2, 40],
 			["tryp_crucible_casting", 3, 0]
 		],
 		"soldierTrainers": ["Barracks", "CivCentre", "Fortress"],
 		"cattle": "units/tryp/cattle",
 		"cattleTrainer": "Corral",
+		"miners": { "template": "units/tryp/support_flint_miner", "perPhase": [2, 4, 5], "minPop": 25 },
+		"wagons": { "template": "units/tryp/support_sledge", "class": "Sledge", "perGatherers": 10, "max": 3 },
 		"herdTechs": [["tryp_manuring", 4], ["tryp_milking", 6]],
 		"grazeByFields": true,
 		"houseDropsites": true,

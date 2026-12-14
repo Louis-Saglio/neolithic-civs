@@ -84,18 +84,18 @@ Eleven buildable structures plus two forms a House can take by upgrade.
 
 | Building | Role (vanilla parent) | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
-| **Settlement Hall** | Centre + Exchange (`template_structure_civic_civil_centre`, adds classes `Market`, `Barter`, `Trade` and a land `Market` component) | 1 | Household Worker, Axe-hammer Warrior, Bowman; Ox Sledge (P2, *Ox Traction*). Phases, *Ox Traction*, *Salt Routes*, *Shell and Copper Exchange*, *Radial Streets*, *Palisaded Bank* | Cost 500 wood, 100 stone, 250 flint (vanilla 300/300/250); health −10 % (timber and daub, not stone); the market of the civilisation: barter from the start, at a sell price of 0.7 until phase 2, and trade routes to other Settlement Halls and to allied markets; no separate Market building. Footprint about 32 × 28 m: a hall of one and a half house lengths in a yard that shows its roles (storage jars and grinding troughs, a timber stack and a flint heap, a small pen, racks of painted pots) | integrative building with surplus storage, food preparation and decision-making (§3.3, Maidanetske mega-structure 3) |
+| **Settlement Hall** | Centre + Exchange (`template_structure_civic_civil_centre`, adds classes `Market`, `Barter`, `Trade` and a land `Market` component) | 1 | Household Worker, Axe-hammer Warrior, Bowman, Spearman, Flint Miner; Ox Sledge and Work Sledge (P2, *Ox Traction*). Phases, *Ox Traction*, *Salt Routes*, *Shell and Copper Exchange*, *Radial Streets*, *Palisaded Bank* | Cost 500 wood, 100 stone, 250 flint (vanilla 300/300/250); health −10 % (timber and daub, not stone); the market of the civilisation: barter from the start, at a sell price of 0.7 until phase 2, and trade routes to other Settlement Halls and to allied markets; no separate Market building. Footprint about 32 × 28 m: a hall of one and a half house lengths in a yard that shows its roles (storage jars and grinding troughs, a timber stack and a flint heap, a small pen, racks of painted pots) | integrative building with surplus storage, food preparation and decision-making (§3.3, Maidanetske mega-structure 3) |
 | **House** | Housing + Food dropsite (`template_structure_civic_house`, adds `ResourceDropsite` food and class `DropsiteFood`) | 1 | Household Worker (P2, *Household Workers*), Pig (*Household Pigs*). House and farming techs | Population 8 (parent 5); cost 120 wood (parent 75); build time 40 s; health 1000; capture points +25 %; garrison 3; footprint 19 × 8 m (the 12.7 × 4.8 m house at ×1.5, beside 3.8 m tall people). No Farmstead exists | rectangular clay-platform house, 61 m² standard; grain kept in vessels on ledges and in bins; no granaries known (§3.2, §5.2) |
 | ↳ **Two-storey House** | upgrade of the House (`Upgrade` component, as `structures/cart/house` → `apartment`) | 2, *Upper Floors* | as the House | Upgrade 80 wood, 40 s; population 12; health 1300; garrison 8, infantry as well as support units; shoots arrows: 0 by default, +1 per garrisoned ranged infantry, at most 4, at the sentry tower's range and rate (60 m, every 3.5 s), so that Bowmen inside are not outranged by Bowmen outside; same footprint; still a food dropsite | painted clay models of two-storey houses; full storeys disputed (§3.2, §12) — *hypothesis* for the arrows |
 | ↳ **Burnt House Mound** | upgrade result of either House form (`template_structure`) | 2 | — | "Burn the House": 100 wood and 20 s (Two-storey: 150 wood, 30 s); the house's population, garrison and dropsite are lost. Health 1500, capturable, subject to territory decay like any structure; class `BurntHouse`. Aura *Remembered House* (40 m, not stacking): own Houses +1 population; own Houses, Halls and Pens +20 % capture points and +50 % capture-point regeneration; Workers +15 % build rate. Three mounds are the wonder's requirement | deliberate burning at the end of a house's life over ~70 generations; burning took up to ten times the timber of building; ~9 % of burnings left a mound that became a landmark; rituals at the ruin (§3.1, §9.1) |
 | **Field** | Crops (`template_structure_resource_field`) | 1 | — | Crops shown: emmer, einkorn, barley, pea. Manured by the Cattle (*Manuring*) | §5.1 |
 | **Cattle Pen** | Livestock (`template_structure_resource_corral`) | 1 | Cattle, Pig. Animal techs | 100 wood; takes up to 8 animals in as shelter from a raid and gives nothing for it (no garrison trickle) | intensive household cattle keeping in restricted pastures inside the settlement (§5.2) |
-| **Work Camp** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | Wood, stone, flint and capacity techs | 100 wood; receives wood, stone and flint, like every storehouse; a knapping floor beside the timber stack | no storehouse building is known; work was done in houses and pits — *hypothesis* (a dropsite is needed by the mechanics); flint extraction at Bodaky and the Bila Hora mines (§5.3) |
+| **Work Camp** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | Flint Miner; wood, stone, flint and capacity techs | 100 wood; receives wood, stone and flint, like every storehouse; trains Flint Miners at the outcrop; a knapping floor beside the timber stack | no storehouse building is known; work was done in houses and pits — *hypothesis* (a dropsite is needed by the mechanics); flint extraction at Bodaky and the Bila Hora mines (§5.3) |
 | **Potters' Kiln** | Craft (`template_structure_military_forge`) | 1 | Pottery, weapon, clothing and copper techs | Cost 180 wood (parent 200 wood) | a communal multi-channel kiln at Maidanetske; dozens to 100+ kilns per mega-site, scattered through neighbourhoods; ceramic crucibles and a casting mould (§3.1, §6, §5.3) |
-| **Neighbourhood Hall** | Military training + Worship (`template_structure_military_barracks`, adds class `Temple` and the temple's garrison healing) | 1 (Healer and Dart Thrower P2) | Axe-hammer Warrior, Bowman, Dart Thrower, Healer. Social, healing and ritual techs | Cost 300 wood, 100 stone; footprint about 26 × 12 m. Aura *Neighbourhood* (50 m, not stacking): own Houses +25 % capture points. Keeps the barracks' experience trickle for garrisoned infantry. No separate Temple or Barracks exists | assembly houses, 0–3 per quarter, 120–475 m², integrative buildings for joint decisions, ritual and non-ritual activities; "temple" is a Ukrainian-school label for them (§3.3, §11) |
+| **Neighbourhood Hall** | Military training + Worship (`template_structure_military_barracks`, adds class `Temple` and the temple's garrison healing) | 1 (Healer and Dart Thrower P2) | Axe-hammer Warrior, Bowman, Spearman, Dart Thrower, Healer. Social, healing and ritual techs | Cost 300 wood, 100 stone; footprint about 26 × 12 m. Aura *Neighbourhood* (50 m, not stacking): own Houses +25 % capture points. Keeps the barracks' experience trickle for garrisoned infantry. No separate Temple or Barracks exists | assembly houses, 0–3 per quarter, 120–475 m², integrative buildings for joint decisions, ritual and non-ritual activities; "temple" is a Ukrainian-school label for them (§3.3, §11) |
 | **Enclosure Ditch** | Defence (`template_structure_defensive_wall_*`, wall set as `structures/wallset_palisade`) | 1 | — | A ditch and bank. Long piece 24 food, 6 wood, health 1050 (medium and short pieces in proportion); a **Causeway** gate piece, 12 food, no garrison, no arrows; plain ditch ends where other walls have towers. Not capturable; damage as any wall. *Palisaded Bank* (phase 2) doubles the health of every piece (long piece 2100) | perimeter ditch at Nebelivka, causewayed enclosure of segmented pits at Maidanetske; palisades per Videiko (contested) (§3.4) |
 | **River Landing** | Water (`template_structure_military_dock`) | 2 | Dugout Canoe | Cost 100 wood (parent 200); trains fishing canoes only: no warship | rivers fished (§5.2, §8); boats not attested — *hypothesis* |
-| **Plaza Hall** | Elite (`template_structure_military_fortress`) | 3 | Copper-axe Bearer, heroes. *Copper Ornament Hoards*, the autonomy/centralisation pair | Cost 600 wood, 150 stone, 150 flint (parent 300 wood, 600 stone); health −30 %; no default arrows (garrison arrows only); each Plaza Hall raises the Copper-axe Bearer limit by 6; footprint about 34 × 16 m | central main-plaza mega-structures, average c. 500 m² in region A, growing from c. 3800 BC as decision-making centralised (§3.3) |
+| **Plaza Hall** | Elite (`template_structure_military_fortress`) | 3 | Copper-axe Bearer, Stone-mace Bearer, heroes. *Copper Ornament Hoards*, the autonomy/centralisation pair | Cost 600 wood, 150 stone, 150 flint (parent 300 wood, 600 stone); health −30 %; no default arrows (garrison arrows only); each Plaza Hall raises the Copper-axe Bearer limit by 6; footprint about 34 × 16 m | central main-plaza mega-structures, average c. 500 m² in region A, growing from c. 3800 BC as decision-making centralised (§3.3) |
 | **Great Assembly House** | Monument (`template_structure_wonder`) | 3 | *Gathering of the Many* | See section 9 | the Nebelivka mega-structure, 60 × 22 m (§3.3) |
 
 **Roles merged.** Market into the Settlement Hall; Barracks and Temple into
@@ -124,9 +124,13 @@ resistance and building speed nearby, and the wonder's requirement.
 | **Axe-hammer Warrior** | Citizen melee (the axe-hammer warrior of the cores, `template_core_infantry_axe_hammer`, from `template_unit_infantry_melee_maceman`) | stone shaft-hole axe-hammer | 1 | Settlement Hall, Neighbourhood Hall | Cost 50 food, 30 wood, 20 stone (vanilla 50 food, 50 wood); the maceman's attack with hack 7 (vanilla 5), whose crush damages structures ([cores.md](cores.md#shared-items)); health +5 % | sandstone shaft-hole axes, axe-hammers, mace heads; lethal blows to the head with stone or copper tools at Verteba (§6, §7) |
 | **Bowman** | Citizen ranged (the bowman of the cores, `template_core_infantry_bowman`, from `template_unit_infantry_ranged_archer`) | bow, flint arrowheads | 1 | Settlement Hall, Neighbourhood Hall | Cost 50 food, 40 wood, 10 flint; attack −10 %; meat gather rate +15 %; only two ranged upgrades exist (section 6) | few arrowheads at Nebelivka and Kamianets-Podilskyi; bow inferred from them (§6, §7, §11) |
 | **Dart Thrower** | Citizen ranged skirmisher (the dart thrower of the cores, `template_core_infantry_dart`, from `template_unit_infantry_ranged_javelineer`) | flint-tipped darts | 2 | Neighbourhood Hall | Cost 50 food, 40 wood, 15 flint (the flint of the dart tips); walk speed +10 %, health −10 % (the core's); vision +20 %; fills cavalry's scouting and raiding roles | dart tips per Videiko (§7) — role and runner speed are *hypothesis* |
+| **Spearman** | Guard citizen-soldier (the guard of the cores, `template_core_infantry_guard`, from `template_unit_infantry_melee_spearman`) | flint-tipped thrusting spear | 1 | Settlement Hall, Neighbourhood Hall | Cost 50 food, 40 wood, 10 flint; attack 3 hack, 3 pierce, ×3 against dogs and runners (dart throwers, dagger bearers, mounted herders) instead of vanilla's bonus against cavalry; health 110, resistance +1 hack and +1 pierce, walk speed −10 %. Keeps raiders off the fields and herds; Axe-hammer Warriors and Bowmen beat it | flint spear points in Videiko's list (§7, §11), *interpretive*: the basis of the Dart Thrower |
 | **Copper-axe Bearer** | Champion melee (`template_unit_champion_infantry_axeman`) | cast copper hammer-axe or axe-adze | 3, *Crucible Casting* | Plaza Hall | Cost 100 food, 50 wood, 60 flint (parent 80 food, 60 wood, 80 metal); hack +10 %; capped: 6 per Plaza Hall, +4 while the Axe-bearer hero lives (`EntityLimits/LimitChangers`, as vanilla Kennels raise the War Dog limit) | 85+ copper hammer-axes, flat axes and axe-adzes, near-pure copper; axes as "symbols of power"; copper present but scarce (§2, §6, §7) |
+| **Stone-mace Bearer** | Second champion melee (`template_unit_champion_infantry_maceman`) | pear-shaped stone mace head on a stout haft | 3 | Plaza Hall | Cost 80 food, 40 wood, 100 stone (parent 80 food, 60 wood, 80 metal): stone, not copper, so it is not capped like the Copper-axe Bearer; crush +15 % (16.1), ×1.5 against structures, capture 7.5 (+50 %). The breaker of the elite; Bowmen and the Spearmen in contact wear it down | mace heads and battle axes, several hundred after Videiko (§6); axe-hammers as symbols of power (§7); their reading as weapons *interpretive* |
 | **Healer** | Healer (the healer of the cores, `template_core_support_healer`, from `template_unit_support_healer`) | — | 2 | Neighbourhood Hall | Cost 100 food, 20 stone (parent 100 food, 30 metal); heal rate −10 % | no healing practice attested; inflammatory lesions at Kosenivka (§4) — *hypothesis* |
 | **Ox Sledge** | Trader (the draught trader of the cores, `template_core_trader_draught`, from `template_unit_support_trader`) | — | 2, *Ox Traction* | Settlement Hall | Pulled by two oxen; cost 100 food, 80 wood (vanilla 100 food, 80 metal); walk speed −20 %, trade gain +25 % (the income of a vanilla trader), health 150 (+50 %). Trade pays between two Settlement Halls at least 200 m apart or with an ally's market (the gain grows with the square of the distance) | traction pathologies on cattle bones, sledge models with ox heads; cattle-drawn sledges proposed for salt (§8); wheel absent as practice (§11) |
+| **Flint Miner** | Specialist worker (the flint miner of the cores, `template_core_support_flint_miner`, from `template_unit_support_civilian`) | antler pick, bag of nodules | 1 | Settlement Hall, Work Camp | Cost 60 food, 20 wood; flint 0.85 a second (soldiers 0.5), stone 0.55, poor at food and wood; does not fight; builds the Work Camp only, which trains him at the outcrop | Bodaky, a site given over to flint extraction, and the mines of Bila Hora (§5.3) |
+| **Work Sledge** | Mobile dropsite (`template_unit_support_wagon`) | — | 2, *Ox Traction* | Settlement Hall | Wood, stone and flint (not food: every House takes food); cost 80 food, 60 wood, 1 population; walk speed 4.0 (Yamnaya Ox wagon 4.5); the Ox Sledge loaded with split logs and stone blocks | draught cattle and sledge models with ox heads (§8); hauling timber and stone by sledge *hypothesis* |
 | **Dugout Canoe** | Fishing boat (`template_unit_ship_fishing`) | — | 2 | River Landing | Health −30 %; carries 5 people; Linear Pottery's canoe and model (a log boat, no sail) | river fishing (§5.2); boat type not attested — *hypothesis* |
 | **Cattle** | Kept animal (`template_core_cow`) | — | 1 | Cattle Pen | Small-bodied: cost 120 food; born carrying 120 food, grows by 2 food every 8 s to 240 (8 minutes); alive, gives 2 food per 5 s wherever it stands (milk); its carcass rots while nobody butchers it (1 food every 2 s); with *Manuring*, carries the manure aura; the herd is limited to one head per 5 population, at least 2 | cattle the most abundant species, small, for milk, meat, traction; manure "much more important than meat" (§5.2) |
 | **Pig** | Slaughter animal (`template_core_pig`) | — | 1 | Cattle Pen; Houses (*Household Pigs*) | Cost 60 food, 30 s; carries 150 meat at once; does not grow | pigs fed on household waste (§5.2) |
@@ -134,10 +138,10 @@ resistance and building speed nearby, and the wonder's requirement.
 | **Axe-bearer** | Hero (`template_unit_hero_infantry_axeman`) | copper hammer-axe | 3 | Plaza Hall | see section 8 | archetype |
 | **Keeper of the House Fire** | Hero healer (`template_unit_hero_healer`) | — | 3 | Plaza Hall | see section 8 | archetype |
 
-Thirteen trainable entities (eight human or vehicle types, two animals, three
-heroes). No spearman (flint spear tips are an interpretive reading, §7, §11,
-and a spearman's only advantage in 0 A.D. is against cavalry, which the mod
-does not have), no slinger (not attested, §11), no cavalry (DESIGN rule), no
+Seventeen trainable entities (twelve human or vehicle types, two animals,
+three heroes). The Spearman rests on the reading of flint spear tips (§7,
+§11, *interpretive*) that the Dart Thrower rests on; with no cavalry in the
+mod its bonus is against dogs and runners. No slinger (not attested, §11), no cavalry (DESIGN rule), no
 siege engine (README rule), no dog (not covered by the dossier, §5.2), no
 warship. Sheep and goats are kept (§5.2) but not trainable: beside the Pig
 they have no role of their own until a textile resource exists
@@ -335,12 +339,12 @@ ornament (§3.3).
 | Separate Barracks, Temple | **Merged** into the Neighbourhood Hall (§3.3, §11: temples not attested) | built from phase 1, so a 0 A.D. player finds military training at once |
 | Market | **Merged** into the Settlement Hall (§3.3) | barter from phase 1 (at a reduced sell price), trade routes between Settlement Halls and with allied markets |
 | Farmstead | **Merged** into the House (§5.2) | civilisation bonus 1 |
-| Cavalry (raid, hunt, scout) | **Absent** (DESIGN rule; riding not attested, §11) | Dart Thrower (fast, far-seeing), Bowman (+15 % meat gather), a starting Dart Thrower as scout |
+| Cavalry (raid, hunt, scout) | **Absent** (DESIGN rule; riding not attested, §11) | Dart Thrower (fast, far-seeing), Bowman (+15 % meat gather), a starting Dart Thrower as scout; the Spearman answers the raiders of the other civilisations |
 | Siege | **Absent** (README rule) | Axe-hammer Warriors deal crush damage (the maceman's), which hurts structures; capture |
-| Spearman, slinger | **Absent** (spear tips interpretive, sling not attested, §7, §11) | Axe-hammer Warriors, Bowmen and Dart Throwers |
+| Slinger | **Absent** (sling not attested, §11) | Bowmen and Dart Throwers |
 | Warships | **Absent** (boats not attested, §8) | Dugout Canoe for fishing and short crossings; on water maps the civilisation is weak by design |
 | Dogs | **Absent** (dogs not covered by the sources read, §5.2) | — |
-| Second champion | only one champion type | Copper-axe Bearer is strong but capped; the melee line is otherwise the best upgraded of the core (copper casting) |
+| Second champion | filled by the **Stone-mace Bearer** (stone, not capped) | — |
 
 ## 11. Common core
 
@@ -384,13 +388,13 @@ Every row of the dossier's §11, checked against this design.
 | Silver, gold | silver not attested; one gold ornament | no silver; gold only as an art detail of the wonder ✔ |
 | Wheel (functional) | absent as practice | none: Ox *Sledge*, no cart, no wheelbarrow tech ✔ |
 | Wheeled vehicles, chariots | absent | none ✔ |
-| Sledge | present as model, use inferred | Ox Sledge ✔ (inference flagged, section 13) |
+| Sledge | present as model, use inferred | Ox Sledge, Work Sledge ✔ (inference flagged, section 13) |
 | Plough/ard | disputed | Ox-drawn Ard as a weaker, phase 3 *hypothesis* tech ✔ |
 | Draught animals | present (cattle) | Ox Traction, Ox Sledge ✔ |
 | Domestic horse, riding, cavalry | not demonstrated | no horse, no cavalry ✔ |
 | Bow and arrow | arrowheads (few); bow inferred | Bowman, weakened, two ranged upgrades ✔ |
 | Sling | not attested | none ✔ |
-| Spear/dart | interpretive | Dart Thrower, flagged; no spearman ✔ |
+| Spear/dart | interpretive | Dart Thrower and Spearman, flagged ✔ |
 | Shield, armour, helmet, siege engines | not attested | no shield, no armour object: protection only from hide and cloth garments, flagged; no siege ✔ |
 | Boats, sail | not attested | Dugout Canoe, flagged *hypothesis*; no sail ✔ |
 | Writing, numerals, seals | absent | none; clay tokens and signs not used as a mechanic ✔ |
@@ -438,6 +442,15 @@ Elements of the design not directly attested, with the reasoning.
   first to remove if the dispute is settled against it.
 - **Ox Sledge as trader.** Sledge models and traction pathologies are attested;
   sledges carrying trade goods are Chapman's suggestion for salt (§8).
+- **Spearman.** Flint spear points are Videiko's interpretive reading (§7);
+  the guard against dogs and runners is a game role.
+- **Stone-mace Bearer as a champion.** Mace heads and battle axes are
+  attested in numbers (§6); their use as weapons, and an elite who carried
+  them, are interpretive (§7).
+- **Work Sledge.** Sledges and draught oxen are attested (§8); hauling timber
+  and stone by sledge is not.
+- **Flint Miner as a trained specialist.** Flint extraction sites are attested
+  (§5.3); who worked them is not.
 - **Dugout Canoe and River Landing.** Rivers were fished (§5.2); no boat is
   attested (§8).
 - **Leather Carrying Bags.** Tanning is attested, bags are not.
@@ -492,6 +505,10 @@ at ×1.5.
 | Axe-hammer Warrior | as the worker, with a sandstone shaft-hole axe-hammer | |
 | Dart Thrower | bundle of flint-tipped darts | |
 | Bowman | simple self bow, flint-tipped arrows | |
+| Spearman | the flax tunic, a hide over the shoulders, a hazel spear with a broad leaf-shaped flint point | `tryp/spear_male` |
+| Stone-mace Bearer | the champion's painted tunic and brown fur, a pear-shaped pale stone mace | `tryp/stone_mace_male` |
+| Flint Miner | Linear Pottery's Flint miner (chalk dust, leather apron, bag of nodules, antler pick): the shared miner | `tryp/miner_male` |
+| Work Sledge | the Ox Sledge's runners and oxen, loaded with split logs and stone blocks | `tryp/work_sledge` |
 | Copper-axe Bearer | green-brown copper hammer-axe, copper bracelets and beads, a gold or copper hair ornament on some | |
 | Healer | older figure carrying a painted vessel | |
 | Ox Sledge | wooden runner sledge with a load of pots, flint and salt, drawn by two small oxen | |
@@ -555,3 +572,14 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
   handling.
 - **River Landing.** On water maps its canoes fish and carry 5 people; there
   is no warship, so Petra must not wait for a naval army.
+- **Flint Miners.** Petra never chooses them as workers; the mod's Petra
+  keeps two from population 25, four in Phase 2 and five in Phase 3, each
+  at the nearest flint a dropsite serves (`ai/petra/neolithicUnits.js`).
+- **Work Sledges.** Petra researches *Ox Traction* in Phase 2 and parks
+  Work Sledges at the richest wood, stone or flint cluster that no dropsite
+  serves, as the Yamnaya park their Ox wagons (one per ten such gatherers,
+  at most three).
+- **Spearmen.** Petra chooses soldiers by strength for their cost, without
+  counters, and would train mostly guards: the mod's Petra trains a guard
+  only while the guards are fewer than three, plus one per enemy dog or
+  runner, plus a tenth of its citizen soldiers.

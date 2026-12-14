@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Work Sledge (section 5): a mobile dropsite for wood, stone and flint (not food: every House takes
+  food), pulled by two oxen. 80 food, 60 wood, 1 population; walk speed 4.0 (the Yamnaya Ox wagon
+  4.5); Phase 2 with Ox Traction, like the Ox Sledge.
+-->
+<Entity parent="template_unit_support_wagon">
+  <Cost>
+    <Population>1</Population>
+    <Resources>
+      <food>80</food>
+      <wood>60</wood>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Work Sledge</GenericName>
+    <SpecificName>Work Sledge</SpecificName>
+    <Classes datatype="tokens">-DropsiteFood Sledge</Classes>
+    <VisibleClasses datatype="tokens">-Wagon</VisibleClasses>
+    <Tooltip>Mobile dropsite for wood, stone and flint.</Tooltip>
+    <History>Oxen hauled sledges: traction wear on cattle bones, clay sledge models with ox heads. Hauling timber and stone by sledge is a hypothesis.</History>
+    <Icon>units/tryp/support_sledge.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">tryp_ox_traction</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceDropsite>
+    <Types>wood stone metal</Types>
+  </ResourceDropsite>
+  <Trainer disable=""/>
+  <UnitMotion>
+    <WalkSpeed>4.0</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/work_sledge.xml</Actor>
+  </VisualActor>
+</Entity>

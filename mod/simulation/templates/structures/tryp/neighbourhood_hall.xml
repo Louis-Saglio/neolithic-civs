@@ -45,6 +45,7 @@
     <Entities datatype="tokens" replace="">
       units/tryp/infantry_axe_hammer_b
       units/tryp/infantry_bow_b
+      units/tryp/infantry_spear_b
       units/tryp/infantry_dart_b
       units/tryp/support_healer
     </Entities>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spearman (section 5): the guard of the cores (50 food, 40 wood, 10 flint; 3x against dogs and
+  runners instead of vanilla's bonus against cavalry; health 110, slow and sturdy).
+-->
+<Entity parent="template_core_infantry_guard">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/tryp/settlement_hall
+      structures/tryp/house
+      structures/tryp/field
+      structures/tryp/cattle_pen
+      structures/tryp/work_camp
+      structures/tryp/kiln
+      structures/tryp/neighbourhood_hall
+      structures/tryp/river_landing
+      structures/tryp/plaza_hall
+      structures/tryp/great_assembly_house
+      structures/tryp/wallset_ditch
+    </Entities>
+  </Builder>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Spearman</GenericName>
+    <SelectionGroupName>units/tryp/infantry_spear_b</SelectionGroupName>
+    <History>Flint spear points are on Videiko's list beside the arrow and dart tips (an interpretive reading); a guard who keeps runners off the herds and the fields is a game role.</History>
+    <Icon>units/tryp/infantry_spear.png</Icon>
+  </Identity>
+  <Promotion>
+    <Entity>units/tryp/infantry_spear_a</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/spear_male.xml</Actor>
+  </VisualActor>
+</Entity>

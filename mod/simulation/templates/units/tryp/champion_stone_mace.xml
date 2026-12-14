@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stone-mace Bearer: second champion (section 5). The champion maceman with crush +15 % (16.1),
+  1.5x against structures and capture +50 % (7.5); paid in stone, not flint (80 food, 40 wood,
+  100 stone), so it is not capped like the Copper-axe Bearer.
+-->
+<Entity parent="template_unit_champion_infantry_maceman">
+  <Attack>
+    <Capture>
+      <Capture>7.5</Capture>
+    </Capture>
+    <Melee>
+      <AttackName>Stone mace</AttackName>
+      <Damage>
+        <Crush>16.1</Crush>
+      </Damage>
+      <Bonuses>
+        <BonusStructures>
+          <Classes>Structure</Classes>
+          <Multiplier>1.5</Multiplier>
+        </BonusStructures>
+      </Bonuses>
+    </Melee>
+  </Attack>
+  <Auras disable=""/>
+  <Cost>
+    <Resources>
+      <food>80</food>
+      <wood>40</wood>
+      <stone>100</stone>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Stone-mace Bearer</GenericName>
+    <Tooltip>Champion breaker. Counters: 1.5x vs Structures; strong capture.</Tooltip>
+    <History>Mace heads and battle axes of stone, several hundred according to Videiko; read as weapons and as symbols of power (an interpretive reading).</History>
+    <Icon>units/tryp/champion_stone_mace.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <stone>10</stone>
+    <metal>0</metal>
+  </Loot>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/stone_mace_male.xml</Actor>
+  </VisualActor>
+</Entity>

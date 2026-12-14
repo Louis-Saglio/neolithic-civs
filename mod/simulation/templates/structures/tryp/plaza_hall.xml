@@ -41,6 +41,7 @@
   <Trainer>
     <Entities datatype="tokens" replace="">
       units/tryp/champion_copper_axe
+      units/tryp/champion_stone_mace
       units/tryp/hero_speaker
       units/tryp/hero_axe_bearer
       units/tryp/hero_keeper

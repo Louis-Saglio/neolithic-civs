@@ -182,7 +182,8 @@ export function manageHerd(gameState, queues, civ, state)
 
 /**
  * Wagons as dropsites. Petra builds a storehouse where gatherers walk too
- * far; this civilisation parks an Ox wagon there instead. Ox wagons are
+ * far; the Yamnaya park an Ox wagon there instead, Cucuteni-Trypillia a Work
+ * sledge (wagons.class names the class of the vehicle). They are
  * trained for the wood, stone and flint gatherers; each one is parked at the
  * richest cluster of a resource that no dropsite serves yet, and registered
  * with its base as a dropsite so that Petra's gatherers use the supplies
@@ -194,8 +195,8 @@ export function manageWagons(gameState, queues, civ, state)
 	const config = civ.wagons;
 	const HQ = gameState.ai.HQ;
 	state.registered ??= {};
-	const wagons = gameState.getOwnUnits().filter(ent => ent.hasClass("Wagon") && !!ent.resourceDropsiteTypes())
-		.toEntityArray();
+	const wagons = gameState.getOwnUnits().filter(ent => ent.hasClass(config.class || "Wagon") &&
+		!!ent.resourceDropsiteTypes()).toEntityArray();
 
 	// Forget wagons that are gone (killed, or renamed by their promotion to Tilt wagons).
 	for (const id in state.registered)
@@ -211,7 +212,7 @@ export function manageWagons(gameState, queues, civ, state)
 	const wanted = Math.min(config.max, 1 + Math.floor(gatherers / config.perGatherers));
 	const resources = gameState.getResources();
 	if (wagons.length + queuedCount(gameState, config.template) < wanted && !queues.dropsites.hasQueuedUnits() &&
-		resources.food >= 150 && resources.wood >= 120)
+		resources.food >= 150 && resources.wood >= 120 && gameState.getTemplate(config.template)?.available(gameState))
 	{
 		const centre = mainCentre(gameState);
 		if (centre)

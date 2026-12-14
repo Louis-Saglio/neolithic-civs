@@ -45,7 +45,10 @@
       units/tryp/support_worker
       units/tryp/infantry_axe_hammer_b
       units/tryp/infantry_bow_b
+      units/tryp/infantry_spear_b
+      units/tryp/support_flint_miner
       units/tryp/support_trader
+      units/tryp/support_sledge
     </Entities>
   </Trainer>
   <Researcher>

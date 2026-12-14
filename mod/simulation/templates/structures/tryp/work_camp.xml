@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Work Camp (section 4): wood, stone and flint dropsite, as the parent; the wood, stone and flint
-  technologies. Model: the Woikos work camp.
+  technologies; trains Flint Miners at the outcrop. Model: the Woikos work camp.
 -->
 <Entity parent="template_structure_economic_storehouse">
   <Identity>
@@ -17,6 +17,7 @@
   <Obstruction>
     <Static width="7" depth="7"/>
   </Obstruction>
+  <RallyPoint/>
   <Researcher>
     <Technologies datatype="tokens" replace="">
       tryp_polished_axes
@@ -29,6 +30,12 @@
       tryp_flint_mines
     </Technologies>
   </Researcher>
+  <Trainer>
+    <BatchTimeModifier>0.8</BatchTimeModifier>
+    <Entities datatype="tokens">
+      units/tryp/support_flint_miner
+    </Entities>
+  </Trainer>
   <VisualActor>
     <Actor>structures/neolithic/work_camp.xml</Actor>
     <FoundationActor>structures/fndn_2x2.xml</FoundationActor>

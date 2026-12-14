@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Flint Miner (section 5): the flint miner of the cores (flint 0.85, stone 0.55, poor elsewhere, does
+  not fight; 60 food, 20 wood). Trained at the Settlement Hall and at the Work Camps, which stand by
+  the outcrops; builds the Work Camp only.
+-->
+<Entity parent="template_core_support_flint_miner">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/tryp/work_camp
+    </Entities>
+  </Builder>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Flint Miner</GenericName>
+    <SelectionGroupName>units/tryp/support_flint_miner</SelectionGroupName>
+    <History>Bodaky in Volhynia was a site given over to flint extraction, and flint was mined at Bila Hora.</History>
+    <Icon>units/tryp/support_flint_miner.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/miner_male.xml</Actor>
+  </VisualActor>
+</Entity>

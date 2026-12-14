@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Work Sledge of Cucuteni-Trypillia: runners, a deck of split logs and stone blocks, a pair of oxen on a pole
+  (tools/build_vehicles.py). The sledge is static; the oxen walk and idle.
+-->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Work sledge">
+      <mesh>structural/neolithic/tryp_work_sledge.dae</mesh>
+      <props>
+        <prop actor="fauna/neolithic/cow.xml" attachpoint="ox_left"/>
+        <prop actor="fauna/neolithic/cow.xml" attachpoint="ox_right"/>
+      </props>
+      <textures>
+        <texture file="structural/neolithic/vehicles.png" name="baseTex"/>
+        <texture file="structural/neolithic/vehicles_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>
