@@ -78,12 +78,17 @@ carcass do not walk on to the live Cows. A carcass nobody butchers rots away.
 **Pigs**, from the Stock pen, are for slaughter: cheap, fast to raise, 150
 meat each.
 
+**Two yards.** The Carpentry yard takes wood and holds the wood
+technologies; the **Stone yard** takes stone and flint and holds the flint
+and stone technologies. Build each by its resource.
+
 **Spread.** Daughter hamlets (Phase 2) are cheap secondary centres with a
 small territory. Workers near one gather flint and stone faster; the hamlet is
 also their dropsite. **Flint miners** (60 food, 20 wood) mine flint much
 faster than anyone else and stone a little faster, but are poor at the rest
-and do not fight: a hamlet by a distant flint source, full of miners, is
-worth defending and worth raiding.
+and do not fight; they build only the Stone yard. A Stone yard by a flint
+source in your territory is the cheap dropsite; a hamlet by a distant flint
+source, full of miners, is worth defending and worth raiding.
 
 **Army.** Adze-men hold the line and Bowmen shoot. **Clubmen** (30 food,
 40 wood) are cheap building breakers that lose to Adze-men. The Herd dog

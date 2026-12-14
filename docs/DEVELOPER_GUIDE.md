@@ -88,7 +88,9 @@ population, soldiers and soldiers in enemy territory, kills, losses, razed
 and captured buildings, gathered resources, a count of entities by template,
 and under `usage` what the units other than citizen soldiers and animals do:
 their order states, the resource they last carried, the units inside a
-holder that moves) and ends the game after `--minutes`. The run exits non-zero on any engine
+holder that moves; under `dropsites` the resource supplies within 40 m of
+each dropsite other than a centre, and under `drops` the dropsite nearest to
+each unit gathering that takes what it carries) and ends the game after `--minutes`. The run exits non-zero on any engine
 error or warning, or a crash.
 
 ```sh
@@ -355,8 +357,8 @@ and the actors that assemble them, all generated. The parts shared by the
 buildings are in `neolithic_art/lbk_parts.py` (the longhouse in sections,
 storage pits, woodstacks, fences, shelters, foundations, ruins) and
 `neolithic_art/lbk_ground.py` (decals). Scripts: `lbk_longhouses.py`,
-`lbk_yards.py` (Storage pits, Carpentry yard, Toolmaker's yard, Exchange
-place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
+`lbk_yards.py` (Storage pits, Carpentry yard, Stone yard, Toolmaker's yard,
+Exchange place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
 `lbk_defences.py` (Ditch and palisade, Corner post, Screened gate),
 `lbk_field_landing.py` (Emmer field, River landing).
 
@@ -366,7 +368,7 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
   are kept; things people handle (doors, pots, fences, logs, querns) are
   scaled like the people, by about 2.2. Work yards rise to 8–10 m (a
   shelter and one tall feature each: the sheaf rack, the split trunk and
-  the plank rack, the haft rack, the goods poles), the Founders' longhouse
+  the plank rack, the lifting tripod, the haft rack, the goods poles), the Founders' longhouse
   to 14 m with poles of 15–16 m at its yard gate.
 - **One atlas for every building** (`lbk_structures.png`,
   `neolithic_art/lbk_atlas.py`, 2048 px): thatch, daub, planks, posts,
@@ -413,7 +415,8 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
 | Daughter hamlet | 20 × 22 m | a longhouse of two sections (18 m) beside a palisaded yard with flint |
 | Great longhouse | 16 × 54 m | 48 m of walls, ridge 13 m, a porch on doubled posts before the door, painted hides either side of it, a large hearth |
 | Storage pits | 16 × 16 m | beehive pits (sealed under clay domes, open, covered with a hide), a tall rack of sheaves drying, stooks, big jars, a thatched shelter with jars, sacks and a quern |
-| Carpentry yard | 15 × 15 m | an oak trunk of 11.6 m on cribs, split open along its top with wedges, half-trunks, planks stood on end against a frame, a smoking charring fire, flint and adze rock, a shelter |
+| Carpentry yard | 15 × 15 m | an oak trunk of 11.6 m on cribs, split open along its top with wedges, half-trunks, planks stood on end against a frame, a smoking charring fire, split billets and bark, a shelter: wood only |
+| Stone yard | 15 × 15 m | a tripod of poles 9 m high lifting a sandstone quern block on a cord, a heap of flint nodules 2.5 m high (black broken nodules and pale cortex over loam), a stacked heap of dark green adze-rock blocks, buff quern blanks and finished querns, a seat with hammerstones, the carriers' pack frame and baskets, a shelter; loam, black spalls and grey pecking grit on the decal; the ruin keeps the stone heaps under the charred poles |
 | Toolmaker's yard | 18 × 18 m | knapping floor and a pale heap of knapping waste, grinding slabs, large amphibolite blanks, hafts seasoning on a tall rack, a hide in a frame, a shelter |
 | Exchange place | 24 × 24 m | open ground: two tall poles hung with shell strings and painted hides, racks of beads and hides, goods laid out on hides, boards, stacked pots, a hide in a frame, two shelters, a hearth |
 | Stock pen | 18 × 18 m | wattle fence round a yard of 15 m, a hurdle gate, a thatched shelter, hay rack, trough |
@@ -748,7 +751,13 @@ their own:
   left out of Petra's choice of unit (`isHouseSoldier` also covers them),
   so that Petra's workers and armies never take them. Flint miners mine
   the nearest flint a dropsite serves (60 m), else stone so served, else
-  the nearest flint or stone in the territory. Three idle Pack dogs raid
+  the nearest flint or stone in the territory. Petra plans a dropsite where
+  its own workers walk too far and does not count the miners, so while no
+  flint is served a flint dropsite is planned, at most every 30 s, at the
+  place and with the building Petra itself would choose for flint
+  (`findBestDropsiteAndLocation`: the Linear Pottery Stone yard, the
+  Trypillia Work camp), when that place scores at least what Petra accepts
+  in its own fallback (25). Three idle Pack dogs raid
   the nearest enemy worker, herd animal or archer that at most two enemy
   soldiers guard, at most one raid in 45 s; the others hunt wild game
   within 150 m of the main centre; a dog under a third of its health comes

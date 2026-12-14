@@ -151,6 +151,7 @@ PRESETS |= {
     ),
     "storage_pits": _preset("storage_pits", 0.55, [(1.0, -8.5), (-7.5, 2.0)], None, "structures/lbk/storage_pits"),
     "carpentry_yard": _preset("carpentry_yard", 0.55, [(1.0, -8.0), (7.5, 2.0)], None, "structures/lbk/carpentry_yard"),
+    "stone_yard": _preset("stone_yard", 0.55, [(1.0, -8.0), (7.5, 2.0)], None, "structures/lbk/stone_yard"),
     "toolmaker": _preset("toolmaker", 0.6, [(1.0, -9.5), (-9.5, 2.0)], None, "structures/lbk/toolmaker"),
     "ditch_long": _preset("ditch_long", 0.9, [(0.0, -4.0), (6.0, 6.0)], None, "structures/lbk/ditch_long"),
     "ditch_post": _preset("ditch_post", 0.35, [(0.0, -5.0), (4.5, 1.0)], None, "structures/lbk/corner_post"),

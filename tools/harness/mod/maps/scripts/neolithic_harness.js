@@ -2,7 +2,8 @@
  * Neolithic harness: every few game minutes, prints the state of each player
  * as one "[NEOLITHIC] {json}" line on stdout (phase, population, entities by
  * template, what the non-soldier units do, soldiers inside enemy territory,
- * combat statistics); ends the
+ * combat statistics, what lies around each dropsite and where gatherers
+ * drop); ends the
  * game after the set number of minutes. With "validate", it first creates
  * one entity of every listed template for player 1 and loads every
  * technology and aura and researches the mod's technologies, so that schema,
@@ -22,6 +23,9 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 	let soldiersInEnemyTerritory = 0;
 	// Live kept animals (Cows): how many, the food they carry, the milk they give per second.
 	const herd = { "head": 0, "onHoof": 0, "milkPerSecond": 0 };
+	// Built dropsites and units gathering, for the dropsite summary below.
+	const dropsites = [];
+	const gatherers = [];
 	for (const entity of cmpRangeManager.GetEntitiesByPlayer(player))
 	{
 		const template = cmpTemplateManager.GetCurrentTemplateName(entity);
@@ -39,6 +43,14 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		const name = template;
 		counts[name] = (counts[name] || 0) + 1;
 		const cmpIdentity = Engine.QueryInterface(entity, IID_Identity);
+		const cmpPlace = Engine.QueryInterface(entity, IID_Position);
+		const cmpDropsite = Engine.QueryInterface(entity, IID_ResourceDropsite);
+		if (cmpDropsite && cmpPlace?.IsInWorld())
+			dropsites.push({ "name": name, "dropsite": cmpDropsite, "at": cmpPlace.GetPosition2D() });
+		const gathering = Engine.QueryInterface(entity, IID_UnitAI)?.GetCurrentState()?.startsWith("INDIVIDUAL.GATHER");
+		const lastCarried = gathering && Engine.QueryInterface(entity, IID_ResourceGatherer)?.GetLastCarriedType();
+		if (lastCarried && cmpPlace?.IsInWorld())
+			gatherers.push({ "name": name, "type": lastCarried.generic, "at": cmpPlace.GetPosition2D() });
 		// What the units other than citizen soldiers and animals do (specialists, dogs, wagons, riders):
 		// their order states, the resource they last carried, the units inside a holder that moves.
 		const cmpUnitAI = Engine.QueryInterface(entity, IID_UnitAI);
@@ -73,6 +85,43 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		const owner = cmpTerritoryManager.GetOwner(position.x, position.y);
 		if (owner > 0 && owner != player && QueryPlayerIDInterface(player, IID_Diplomacy).IsEnemy(owner))
 			++soldiersInEnemyTerritory;
+	}
+	// Each dropsite other than a centre with the resource supplies within 40 m of
+	// it (by generic type), and for each gathering unit the nearest dropsite that
+	// takes what it carries (where it drops).
+	const around = {};
+	for (const site of dropsites)
+	{
+		if (Engine.QueryInterface(site.dropsite.entity, IID_Identity)?.HasClass("CivCentre"))
+			continue;
+		const near = {};
+		for (const supply of cmpRangeManager.ExecuteQuery(site.dropsite.entity, 0, 40, [0], IID_ResourceSupply, false))
+		{
+			const type = Engine.QueryInterface(supply, IID_ResourceSupply).GetType().generic;
+			near[type] = (near[type] || 0) + 1;
+		}
+		(around[site.name] ??= []).push(near);
+	}
+	const drops = {};
+	for (const unit of gatherers)
+	{
+		let best;
+		let bestDistance = Infinity;
+		for (const site of dropsites)
+		{
+			if (!site.dropsite.AcceptsType(unit.type))
+				continue;
+			const distance = unit.at.distanceToSquared(site.at);
+			if (distance < bestDistance)
+			{
+				bestDistance = distance;
+				best = site.name;
+			}
+		}
+		if (!best)
+			continue;
+		drops[unit.name] ??= {};
+		drops[unit.name][unit.type + ">" + best] = (drops[unit.name][unit.type + ">" + best] || 0) + 1;
 	}
 	const statistics = QueryPlayerIDInterface(player, IID_StatisticsTracker).GetStatistics();
 	let phase = "village";
@@ -110,7 +159,9 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 			"milk": Math.round(cmpPlayer.neolithicHarnessMilk || 0)
 		},
 		"counts": counts,
-		"usage": usage
+		"usage": usage,
+		"dropsites": around,
+		"drops": drops
 	};
 };
 

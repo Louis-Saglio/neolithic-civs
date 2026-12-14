@@ -66,7 +66,8 @@ civic centre territory ×1.25) are kept.
 | **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman, Clubman, Flint miner | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. Producer settlement aura (civ bonus): workers within 50 m +15 % flint and stone rate. The settlement chamber of up to forty sites in one valley; planted beside a distant flint source, the mining village. | §3.1, §1, §5.3 |
 | **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | Adze-man and Bowman (slowly, every stage); Woman (after *Extended households*); from stage 2 (Phase 2) Cow; herd and house techs | See below: grows by sections; every stage trains soldiers slowly; the byre raises the cattle; the full house is also a food dropsite. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
 | **Storage pits** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming and gathering techs | A cluster of sealed beehive pits under a small shelter. As parent. | §3.3, §5.3 |
-| **Carpentry yard** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | wood, stone and flint techs | Timber stacks, split planks, adze work. As parent. | §3.4, §6.4 |
+| **Carpentry yard** | Wood dropsite (`template_structure_economic_storehouse`) | 1 | wood techs, *Bark bags and cord*, *Tusk-tenon joinery* | Timber stacks, split planks, adze work. Takes wood only; otherwise as parent. | §3.4, §6.4 |
+| **Stone yard** | Stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | flint and stone techs | Heaps of flint nodules and adze-rock blocks brought from the sources, querns being pecked into shape, a shelter. Takes stone and flint only; cost 100 wood, 15 × 15 m, health 800, as parent; no build limit. | §5.3, §5.1, §6.1, §6.4 |
 | **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. As parent. | §5.1 |
 | **Stock pen** | Livestock (`template_structure_resource_corral`) | 1 | Pig; *Mixed herds*, *Hide scraping* | Raises Pigs for slaughter. No garrison and no trickle: the Cows live in the open and come from the byres (section 7). | §5.2 |
 | **Toolmaker's yard** | Craft (`template_structure_military_forge`) | 2 | weapon and armour techs | Knapping floor and adze grinding stones; cost 150 wood, 50 stone (vanilla 200 wood). | §6.1, §6.4 |
@@ -106,6 +107,34 @@ Phase 1, the byre in Phase 2, the loft in Phase 3. The three-part reading is the
 phosphate study found no functional difference between sections (§3.2); this
 is noted in section 13.
 
+**Two yards for raw materials.** Wood and stone came from different places:
+oak was felled around the village (§3.4), while the flint and the adze rock
+came from sources 25–30 km and more away, the flint dug from residual loams
+and the adze blanks roughed out at the quarry (§5.3, §6.4), and querns are
+everywhere (§5.1). So the vanilla storehouse role is split in two Phase 1
+yards of the vanilla storehouse's size and price: the **Carpentry yard**
+takes wood and holds the wood chain, *Bark bags and cord* (bark is a forest
+product, and the first yard every village builds is the timber one) and
+*Tusk-tenon joinery*; the **Stone yard** takes stone and flint and holds the
+flint chain (*Residual-loam pits*, *Producer settlements*) and the stone chain
+(*Adze-rock quarries*, *Blanks at the source*). A yard of its own for this
+trade is not attested (*hypothesis*, section 13). Each building keeps one
+role that no other fills:
+
+- the **Stone yard** is the cheap dropsite inside the territory (100 wood,
+  Phase 1, no territory of its own) and the place of the flint and stone
+  technologies;
+- the **Daughter hamlet** is the dropsite beyond it: Phase 2, 350 wood and
+  100 flint, it roots territory, trains workers and soldiers and gives
+  workers within 50 m +15 % flint and stone rate; beside a mine already in
+  the territory, the Stone yard is the economical choice, and a mine outside
+  it needs a hamlet;
+- the **Toolmaker's yard** takes no resource: it is the Phase 2 workshop
+  where specialists turn the raw stone into weapons and armour (its
+  technologies). The Stone yard shows the raw material coming in (nodules
+  in their cortex, adze-rock blocks, quern blanks), the Toolmaker's yard the
+  finished work (blades, ground adzes, hafts).
+
 Health in this section and in section 5 is the template value; the Timber
 builders bonus (section 7) takes 10 % off every structure on top of it.
 
@@ -121,7 +150,7 @@ Rates and stats are relative to the parent; "as parent" means unchanged.
 | **Bowman** | Ranged citizen-soldier (the bowman of the cores, `template_core_infantry_bowman`, from `template_unit_infantry_ranged_archer`) | self bow, flint or bone arrowheads | 1 | Founders' longhouse, Daughter hamlet; every Longhouse, slowly | Cost 50 food, 40 wood, 10 flint (vanilla archer 50 food, 50 wood). As vanilla otherwise; arrowhead techs choose west or east. | §7.1 |
 | **Clubman** | Cheap melee breaker (`template_unit_infantry_melee_maceman`) | root-knob oak club | 1 | Founders' longhouse, Daughter hamlet | Cost 30 food, 40 wood (vanilla 50 food, 50 wood): paid mostly in wood. Hack 2, crush 10 (maceman 5 and 7), health 80, hack resistance 1 (−1). Breaks buildings cheaply; the Adze-men's line beats it, and the Adze-man stays the main melee soldier. | §7.3 ("weapons are adzes, clubs, and arrows"); no club is found: the wooden club is a *hypothesis* |
 | **Pack dog** | Hunting and raiding dog (the pack dog of the cores, `template_core_pack_dog`, from `template_unit_dog`) | bite | 2 | Founders' longhouse | Cost 70 food; health 90, bite 6 hack, 1.5 pierce, vanilla speed; ×1.5 against dogs; at most 8. Harasses workers, herds and lone Bowmen, kills game; the guards of other civilisations counter it. Beside the Herd dog, the scout. | §5.2 (dogs domestic); hunting and raiding use *hypothesis* |
-| **Flint miner** | Specialist worker (the flint miner of the cores, `template_core_support_flint_miner`, from `template_unit_support_civilian`) | antler pick, bag of nodules | 1 | Founders' longhouse, Daughter hamlet | Cost 60 food, 20 wood; flint 0.85 a second (Adze-man 0.5), stone 0.55, poor at food and wood; does not fight; builds the Carpentry yard only. A reason to hold a Daughter hamlet by a distant flint source, and a target for raids. | §5.3 (Rijckholt-type flint from mining sites 25–30 km from the villages that used it; producer and user settlements) |
+| **Flint miner** | Specialist worker (the flint miner of the cores, `template_core_support_flint_miner`, from `template_unit_support_civilian`) | antler pick, bag of nodules | 1 | Founders' longhouse, Daughter hamlet | Cost 60 food, 20 wood; flint 0.85 a second (Adze-man 0.5), stone 0.55, poor at food and wood; does not fight; builds the Stone yard only. A reason to hold a Daughter hamlet by a distant flint source, and a target for raids. | §5.3 (Rijckholt-type flint from mining sites 25–30 km from the villages that used it; producer and user settlements) |
 | **Elder** | Healer (the healer of the cores, `template_core_support_healer`, from `template_unit_support_healer`) | none | 2 | Cemetery | An older man or woman. Heal rate −10 %, cost 100 food, 20 stone (vanilla 30 flint); aura: soldiers within 15 m need −10 % experience to promote (status came with age). | §4.4, §12; healing *hypothesis* |
 | **Exchange carrier** | Trader (`template_unit_support_trader`) | none | 2 | Exchange place | On foot, a pack on the back, no animal. Walk speed −10 %, cost 100 food, 40 flint (parent 80 flint). | §5.3, §8 |
 | **Dugout canoe** | Fishing and small transport (`template_unit_ship_fishing`) | none | 2 | River landing | Fishing as parent; garrison 5 for crossing; health −30 %. | *hypothesis* (§8) |
@@ -194,6 +223,11 @@ Vanilla analogues are named so that templates can be copied.
 | 19 | **Wedges and mauls** | 2 | 300 W, 100 S | Wood rate ×1.25. | §3.4 |
 | 20 | **Split planks** | 3 | 500 W, 150 S | Wood rate ×1.25. | §3.4, §6.4 |
 | 21 | **Tusk-tenon joinery** | 3 | 400 W, 200 Fl | Structures +15 % health. | §3.4, §6.4 |
+
+### Stone yard
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
 | 22 | **Residual-loam pits** | 1 | 200 F, 100 W | Flint rate ×1.25. | §5.3 (Rijckholt-type flint from loams) |
 | 23 | **Producer settlements** | 2 | 400 F, 150 W | Flint rate ×1.25. | §5.3 |
 | 24 | **Adze-rock quarries** | 1 | 200 F, 100 W | Stone rate ×1.25. | §5.3 (amphibolite, Jistebsko) |
@@ -428,6 +462,7 @@ rondels (*Kreisgrabenanlagen* are later, §9.2).
 | Herd dog as scout | Dogs are domestic (§5.2); herding and scouting use is not attested. |
 | Pack dog hunting and raiding | Dogs are domestic (§5.2); hunting with dogs and their use against people are not attested. |
 | Clubman's wooden club | The late culture's weapons are "adzes, clubs, and arrows" (§7.3), but no club is found; a root-knob club of wood is the plainest reading. |
+| Stone yard | Flint was knapped near each house (§6.4) and raw flint and adze rock came from distant sources (§5.3); no place set apart for storing and roughing them out is attested. The yard is the storehouse role filled with that trade; its lifting tripod is a reconstruction (cord and timber attested, §3.4). |
 | Flint miner as a trained specialist | Mining sites and producer settlements are attested (§5.3); who dug the flint, and whether it was a trade of its own, is not. |
 | Elder as healer | Status came with age (§4.4); no evidence of healing practice. |
 | Hide wraps as protection | Leather and hide working attested (§4.2, §6.4); no armour of any kind is attested (§7.1). |
@@ -478,7 +513,8 @@ exists; `fauna_cattle_bull` is not one.
 | Longhouse stages | Stage 1: 10–15 m living section; stage 2: + NW section with full wall trench (byre); stage 3: + SE section with heavy double posts (raised loft); 20–35 m long, 5.5–8 m wide (§3.2) | `lbk_longhouses.py` |
 | Daughter hamlet | A small longhouse of two sections with palisaded yard | `lbk_longhouses.py` |
 | Storage pits | Round sealed pits (beehive shape below ground), clay caps, a low shelter, coarse jars | `lbk_yards.py` |
-| Carpentry yard | Oak trunks, split planks, wedges, mauls, charred ends | `lbk_yards.py` |
+| Carpentry yard | Oak trunks, split planks, wedges, mauls, charred ends; wood only, no stone | `lbk_yards.py` |
+| Stone yard | A heap of black flint nodules in their pale cortex, a heap of dark green adze-rock blocks and blanks, querns of sandstone being pecked into shape and finished ones, a tall tripod of poles lifting a quern block on a cord (*hypothesis*), pack frames and baskets of the carriers, a shelter; trampled loam with spalls | `lbk_yards.py` |
 | Emmer field | Emmer/einkorn with strips of peas, lentils, blue-flowered flax | `lbk_field_landing.py` |
 | Stock pen | Wattle fence, hurdle gate, thatched shelter, trough; pigs | `lbk_pen_wells.py` |
 | Toolmaker's yard | Knapping floor with long blades and cores, grinding slabs for adzes, blanks of dark green amphibolite | `lbk_yards.py` |
@@ -564,6 +600,14 @@ shaped to suit the AI.
   animal.
 - **Flint.** Petra must plant Daughter hamlets beside distant flint (the
   producer settlement aura).
+- **Two yards.** Petra builds a dropsite where its gatherers of one resource
+  walk too far, choosing among the buildings that take that resource, so the
+  Carpentry yard goes by the woods and the Stone yard by the stone and flint
+  (`baseManager.js`, `findBestDropsiteLocation`: the resource counts twice,
+  every other resource the building takes once). Petra counts only its own
+  workers there, not the Flint miners: when the miners find no flint served by
+  a dropsite, the mod's Petra plans a Stone yard by the flint of its
+  territory.
 - **Ditch and palisade.** Petra builds walls rarely; it must build the Phase 3
   ditches and Screened gates from a surplus, accounting for their food cost,
   and put Bowmen on the bank of threatened gates.

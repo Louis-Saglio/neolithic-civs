@@ -1,5 +1,6 @@
 import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
+import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
@@ -84,9 +85,12 @@ function keepNumber(gameState, queue, config, role, extra = {})
  * that an own flint dropsite serves (within 60 m), or else stone so served,
  * or else the nearest flint or stone in own territory (he carries it to the
  * nearest dropsite); with none, he waits at the centre. He stays a miner:
- * Petra's workers do not take him.
+ * Petra's workers do not take him. Petra builds a dropsite where its own
+ * workers walk too far, and does not count the miners: while they find no
+ * flint that a dropsite serves, a flint dropsite is planned by the flint of
+ * the territory (minerDropsite).
  */
-export function manageMiners(gameState, queues, civ)
+export function manageMiners(gameState, queues, civ, state)
 {
 	const config = civ.miners;
 	if (gameState.getPopulation() >= config.minPop)
@@ -112,6 +116,8 @@ export function manageMiners(gameState, queues, civ)
 			dropsites.some(dp => SquareVectorDistance(dp, supply.position()) < 60 * 60))]);
 		own.push([type, supplies.filter(supply => territory.getOwner(supply.position()) == PlayerID)]);
 	}
+	if (!served[0][1].length && own[0][1].length)
+		minerDropsite(gameState, queues, state);
 	for (const [type, supplies] of [...served, ...own])
 	{
 		if (!supplies.length)
@@ -139,6 +145,35 @@ export function manageMiners(gameState, queues, civ)
 	for (const miner of miners)
 		if (centre && SquareVectorDistance(miner.position(), centre.position()) > 30 * 30)
 			miner.move(centre.position()[0] - 10, centre.position()[1] + 10);
+}
+
+/**
+ * A flint dropsite for the miners, at most one plan every 30 s and none while
+ * Petra already plans or builds a dropsite (foundations do not show what they
+ * will take, hence the class): the best place of any base for a building that
+ * takes flint, as Petra chooses it (findBestDropsiteAndLocation: the Linear
+ * Pottery Stone yard, the Trypillia Work camp), if it is worth at least the
+ * quality Petra itself accepts when no better place exists (25).
+ */
+function minerDropsite(gameState, queues, state)
+{
+	const now = gameState.ai.elapsedTime;
+	if (now < (state.minerDropsite || 0) || queues.dropsites.hasQueuedUnits() ||
+		gameState.getOwnFoundations().filter(filters.byClass("Storehouse")).hasEntities())
+		return;
+	state.minerDropsite = now + 30;
+	let best;
+	for (const base of gameState.ai.HQ.baseManagers())
+	{
+		if (!base.anchor)
+			continue;
+		const dp = base.findBestDropsiteAndLocation(gameState, "metal");
+		if (dp.templateName && dp.quality > 25 && (!best || dp.quality > best.dp.quality))
+			best = { base, dp };
+	}
+	if (best && gameState.ai.HQ.canBuild(gameState, best.dp.templateName))
+		queues.dropsites.addPlan(new ConstructionPlan(gameState, best.dp.templateName,
+			{ "base": best.base.ID, "type": "metal" }, best.dp.pos));
 }
 
 /**

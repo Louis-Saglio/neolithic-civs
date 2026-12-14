@@ -4,6 +4,14 @@
 
 ### Added
 
+- Linear Pottery: the Stone yard, a Phase 1 dropsite for stone and flint
+  (100 wood, the vanilla storehouse's size): heaps of flint nodules and adze
+  rock, querns being shaped, a lifting tripod; it holds the flint and stone
+  gathering technologies, which leave the Carpentry yard. Model, foundation,
+  burnt ruin and portrait. Petra builds the Carpentry yard by the woods and
+  the Stone yard by stone and flint, and plans a Stone yard by the flint of
+  its territory for its Flint miners. Run reports list what lies around
+  each dropsite and where the gatherers carry their loads.
 - A second army for each civilisation (twelve unit types). Linear Pottery:
   Flint miner, Pack dog, Clubman. Cucuteni–Trypillia: Spearman, Stone-mace
   Bearer (a second champion, paid in stone), Flint Miner, Work Sledge (a
@@ -76,6 +84,10 @@
 
 ### Changed
 
+- Linear Pottery: the Carpentry yard takes wood only and keeps the wood
+  technologies, *Bark bags and cord* and *Tusk-tenon joinery*; its model
+  lost its heaps of flint and adze rock. The Flint miner builds the Stone
+  yard instead.
 - The Screened gate holds no garrison: up to 6 Bowmen stand on its bank, in
   sight, and shoot with their own bows (the gate keeps 1 arrow); *Baffled
   gates* gives +2 arrows instead of ×1.5 garrison arrows. Petra mans the bank

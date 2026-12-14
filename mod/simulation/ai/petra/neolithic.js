@@ -484,7 +484,7 @@ NeolithicManager.prototype.update = function(gameState, queues)
 	if (turn % 10 == 8 && civ.well)
 		this.buildWells(gameState, queues, civ);
 	if (turn % 3 == 1 && civ.miners)
-		manageMiners(gameState, queues, civ);
+		manageMiners(gameState, queues, civ, this.units);
 	if (turn % 2 == 1 && civ.packDogs)
 		managePackDogs(gameState, queues, civ, this.units);
 	if (turn % 3 == 2 && civ.shelterWagons)

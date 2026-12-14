@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stone yard: stone and flint dropsite (section 4).
+-->
+<Entity parent="template_structure_economic_storehouse">
+  <Identity>
+    <Civ>lbk</Civ>
+    <GenericName>Stone yard</GenericName>
+    <SpecificName>Stone yard</SpecificName>
+    <History>Flint dug from the loams and adze rock roughed out at quarries far away were carried to the villages in nodules and blanks; every house knapped its own flint and every household had its saddle querns.</History>
+    <Icon>structures/lbk/stone_yard.png</Icon>
+    <Tooltip>Stone and flint dropsite. Research stone and flint gathering technologies.</Tooltip>
+    <Classes datatype="tokens">-DropsiteWood</Classes>
+  </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_stone_yard</SpawnEntityOnDeath>
+  </Health>
+  <Footprint replace="">
+    <Square width="15" depth="15"/>
+    <Height>9</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="13" depth="13"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      lbk_residual_loam
+      lbk_producer_settlements
+      lbk_adze_rock
+      lbk_blanks_source
+    </Technologies>
+  </Researcher>
+  <ResourceDropsite>
+    <Types>stone metal</Types>
+  </ResourceDropsite>
+  <VisualActor>
+    <Actor>structures/neolithic/stone_yard.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_stone_yard.xml</FoundationActor>
+  </VisualActor>
+</Entity>

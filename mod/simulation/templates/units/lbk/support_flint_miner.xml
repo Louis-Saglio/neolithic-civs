@@ -2,12 +2,12 @@
 <!--
   Flint miner (section 5): the flint miner of the cores (flint 0.85, stone 0.55, poor elsewhere, does
   not fight; 60 food, 20 wood). Trained at the Founders' longhouse and the Daughter hamlets, the
-  producer settlements beside the mines; builds the Carpentry yard (the dropsite) only.
+  producer settlements beside the mines; builds the Stone yard (the dropsite) only.
 -->
 <Entity parent="template_core_support_flint_miner">
   <Builder>
     <Entities datatype="tokens" replace="">
-      structures/lbk/carpentry_yard
+      structures/lbk/stone_yard
     </Entities>
   </Builder>
   <Identity>
