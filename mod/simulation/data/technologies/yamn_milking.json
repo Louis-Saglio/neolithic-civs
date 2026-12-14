@@ -2,8 +2,8 @@
 	"genericName": "Milking",
 	"description": "Milk proteins of cattle, sheep and goats in the dental calculus of 15 of 16 individuals.",
 	"cost": {
-		"food": 150,
-		"wood": 50
+		"food": 200,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
@@ -17,11 +17,11 @@
 	},
 	"icon": "husbandry.png",
 	"researchTime": 40,
-	"tooltip": "Cattle +25 % milk (1 → 1.25 food per 5 s).",
+	"tooltip": "Cattle +0.5 milk (1 → 1.5 food per 5 s).",
 	"modifications": [
 		{
 			"value": "ResourceTrickle/Rates/food",
-			"multiply": 1.25
+			"add": 0.5
 		}
 	],
 	"affects": [

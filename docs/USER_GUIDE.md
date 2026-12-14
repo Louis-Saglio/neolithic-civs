@@ -124,9 +124,8 @@ heroes.
 giving milk; after *Manuring*, Workers near a Cow gather grain faster, so let
 the herd graze by the fields. One head per 5 population. The Settlement Hall
 barters from the start (at a poorer price until Phase 2), and Ox Sledges
-trade between Settlement Halls and Flint-working Camps. A Flint-working Camp
-built at the edge of the territory pushes the border out toward a flint
-outcrop (at most 3).
+trade between Settlement Halls far apart or with an ally's market. The Work
+Camp takes wood, stone and flint and holds their technologies.
 
 **Defend.** No towers and no stone walls: the Enclosure Ditch (food and wood)
 with Causeways, *Palisaded Bank* to double its strength, Two-storey Houses
@@ -148,7 +147,8 @@ instead of chickens.
 **Cattle** (from Phase 1) and **Horses** (after *Horse keeping*, Phase 2) are
 kept: a Cow grows from 150 to 300 food in 10 minutes and gives milk wherever
 it stands; Horses walk twice as fast and give milk after *Mare's milk*. Cattle
-and Horses together are limited to one head per 2.5 population. Herders leave
+are limited to one head per 2.5 population, Horses to 6 plus 6 per Wagon camp.
+A Stock pen raises a Sheep every 20 s, enough for four Herders. Herders leave
 live Cattle and Horses alone unless ordered to slaughter one. Berries and game
 complete the food. *Milking* and *Soured milk and cheese* raise the milk.
 

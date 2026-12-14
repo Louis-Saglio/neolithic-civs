@@ -2,7 +2,7 @@
 	"genericName": "Stubble Burning",
 	"description": "Burnt straw and chaff after the harvest.",
 	"cost": {
-		"wood": 200
+		"wood": 75
 	},
 	"requirements": {
 		"all": [

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Horse: a second kept animal (section 5). From the cow of the cores: 100 food, 50 s, born carrying 100 food
-  and fattening to 200 at the cow's rate; walk speed 5.0; counts in the herd limit (category Cattle);
-  no milk before Mare's milk (its milk rate starts at 0). Class Horse instead of Cattle.
+  and fattening to 200 at the cow's rate; walk speed 5.0; no milk before Mare's milk (its milk rate starts
+  at 0). Class Horse instead of Cattle; a limit of its own (category Horse: 6, +6 per Wagon camp,
+  special/players/yamn.xml), so that horses add to the cattle herd instead of taking its places.
 -->
 <Entity parent="template_core_cow">
   <Cost>
@@ -23,7 +24,7 @@
     <GenericName>Horse</GenericName>
     <SpecificName>Equus caballus</SpecificName>
     <Classes datatype="tokens">-Cattle Horse</Classes>
-    <Tooltip>Kept animal: grows from 100 to 200 food in 400 s; walks twice as fast as cattle. Gives milk after Mare's milk. Slaughtering it early wastes it.</Tooltip>
+    <Tooltip>Kept animal: grows from 100 to 200 food in 400 s; walks twice as fast as cattle. Gives milk after Mare's milk. Limit: 6, +6 per Wagon camp, beside the cattle herd. Slaughtering it early wastes it.</Tooltip>
     <History>Horses were kept, eaten and milked: horse milk proteins at Krivyanskiy 9. Riding is disputed.</History>
     <Icon>gaia/fauna_horse.png</Icon>
     <Requirements>
@@ -50,6 +51,9 @@
   <StatusBars>
     <HeightOffset>5.0</HeightOffset>
   </StatusBars>
+  <TrainingRestrictions>
+    <Category>Horse</Category>
+  </TrainingRestrictions>
   <UnitMotion>
     <WalkSpeed>5.0</WalkSpeed>
     <Acceleration>12.0</Acceleration>

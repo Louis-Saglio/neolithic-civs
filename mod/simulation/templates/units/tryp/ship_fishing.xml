@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Dugout Canoe (section 5, a hypothesis): fishing and a small transport of 5, health 30 % below the
-  parent's (as Linear Pottery's canoe). Stand-in model: the Celtic fishing boat.
+  parent's (as Linear Pottery's canoe). Model: the mod's dugout, shared with Linear Pottery (no sail).
 -->
 <Entity parent="template_unit_ship_fishing">
   <GarrisonHolder>
@@ -19,6 +19,6 @@
     <Icon>units/celt/ship_fishing.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>structures/celts/fishing_boat.xml</Actor>
+    <Actor>structures/neolithic/dugout.xml</Actor>
   </VisualActor>
 </Entity>

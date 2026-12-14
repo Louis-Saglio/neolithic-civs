@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dart thrower shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
+  a skirmisher with flint-tipped darts; 50 food, 40 wood, 15 flint; health 10 % below the
+  parent's (45), walk speed +10 %. Flint subtypes gathered at the parent's flint rate.
+-->
+<Entity parent="template_unit_infantry_ranged_javelineer">
+  <Attack>
+    <Ranged>
+      <AttackName>Darts</AttackName>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>50</food>
+      <wood>40</wood>
+      <metal>15</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>45</Max>
+  </Health>
+  <Identity>
+    <GenericName>Dart thrower</GenericName>
+    <Icon>units/germ/infantry_javelineer.png</Icon>
+  </Identity>
+  <Loot>
+    <wood>4</wood>
+    <metal>1</metal>
+  </Loot>
+  <ResourceGatherer>
+    <Rates>
+      <metal.chert>0.5</metal.chert>
+      <metal.obsidian>0.5</metal.obsidian>
+      <metal.radiolarite>0.5</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <UnitMotion>
+    <WalkSpeed op="mul">1.1</WalkSpeed>
+  </UnitMotion>
+</Entity>

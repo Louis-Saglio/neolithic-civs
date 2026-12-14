@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Seasonal round.",
 	"icon": "javelin_thong.png",
 	"researchTime": 60,
-	"tooltip": "Dart throwers +20 % pierce attack; Herders +1 hack attack.",
+	"tooltip": "Dart throwers +20 % pierce attack; Herders +1 hack attack and +20 % meat gather rate.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
@@ -28,6 +28,11 @@
 		{
 			"value": "Attack/Melee/Damage/Hack",
 			"add": 1,
+			"affects": "Civilian"
+		},
+		{
+			"value": "ResourceGatherer/Rates/food.meat",
+			"multiply": 1.2,
 			"affects": "Civilian"
 		}
 	],

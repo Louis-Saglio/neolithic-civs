@@ -6,8 +6,8 @@
 	"description": "Late Yamnaya: a stone-walled hill camp, rich chiefs' graves, mare's milk, arsenical copper, great kurgans.",
 	"cost": {
 		"food": 300,
-		"stone": 600,
-		"metal": 600
+		"stone": 400,
+		"metal": 400
 	},
 	"requirements": {
 		"all": [

@@ -198,7 +198,10 @@ changed only where its design says so.
   overwritten) and have no `LimitChangers`. A lower limit refuses new
   animals and kills none. A technology changes
   `HerdLimit/PopulationPerHead` with a modification without `affects`.
-  The training button shows the count and the limit.
+  The training button shows the count and the limit. A second kept animal
+  can have a limit of its own instead: another training category with an
+  ordinary `EntityLimits` limit and `LimitChangers` (the Yamnaya Horse: 6,
+  +6 per Wagon camp).
 - **UnitAI_KeptAnimals**: a gatherer who finishes a carcass looks for the
   next one of the same template within 64 m (`UnitAI.FindNearbyResource`),
   which would be the next live Cow. Live entities of class `Kept` are never
@@ -475,9 +478,7 @@ herding civilisation without fields:
 - **Per-civilisation facts** (`CIVS`): house upgrades with their cost, phase
   and technology, the technologies researched as soon as the phase allows,
   the classes of soldier trainers, the kept animal and the class of its
-  trainers, the herd technologies, the flint camp and where it goes (beside a
-  secondary centre, or at the border toward flint), houses burnt into
-  mounds, the ditch pieces and their lengths; flags for a civic centre that is
+  trainers, the herd technologies, houses burnt into mounds, the ditch pieces and their lengths; flags for a civic centre that is
   the market and for houses that are food dropsites.
 - **Phases from the roles.** Petra reads the list of phases from the template
   `structures/{civ}/civil_centre` at init; `installNeolithicRoles` reads it
@@ -504,13 +505,13 @@ herding civilisation without fields:
   400 more than an animal's price trains one directly; live `Kept` animals
   are not slaughtered, since `worker.js` hunters skip them, except that a
   full herd has one grown animal at a time marked for slaughter every 40 s
-  so that a young one takes its place; the herd technologies once the herd
+  so that a young one takes its place (Cattle only: a Horse has a limit
+  of its own); the herd technologies once the herd
   is large enough; a pen at population 20, after which Petra's own corral
   logic trains Pigs that its gatherers slaughter, and for Cattle trained in
   pens a second and third pen while the pens are busy and the herd far
   under its limit), the dog (hunts near the base, else scouts a widening
-  circle), flint camps beside secondary centres for civilisations that have
-  them, and the Phase 3 ditch, from a surplus (a straight ditch with a
+  circle), and the Phase 3 ditch, from a surplus (a straight ditch with a
   Screened gate toward the nearest enemy centre, on free ground from
   Petra's obstruction map; its foundations are given to the main base so
   that Petra's builders finish them). For every civilisation also: Healers
@@ -525,9 +526,7 @@ herding civilisation without fields:
   manure aura), a first field from population 15 (every House is a food
   dropsite, so Petra's own trigger for fields comes late), no field cap
   (the Settlement Hall is the market), *Upper Floors* and *Crucible Casting*
-  researched as soon as possible, a flint camp at the border toward a flint
-  outcrop (population 30, then one per 3 minutes from Phase 2), and in
-  Phase 3 three Houses burnt into mounds, each the House with the most
+  researched as soon as possible, and in Phase 3 three Houses burnt into mounds, each the House with the most
   neighbours. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
@@ -538,7 +537,8 @@ herding civilisation without fields:
   least two per pen: Petra sends gatherers to food only where there is food
   to gather, so a flock sized on the gatherers alone shrinks with them),
   kept animals through the herd queue as
-  above (a Horse for two head of Cattle once horses are kept), young ones
+  above (Cattle up to the herd limit, then Horses up to their own limit;
+  each animal's limit is the entity limit of its training category), young ones
   driven to the Wagon camp; Petra's cut of support workers for
   civilisations without fields does not apply (Herders gather meat better
   than soldiers); Ox wagons trained for the wood, stone and flint gatherers,

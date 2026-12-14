@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Work Camp (section 4): wood, stone and flint dropsite, as the parent. Model: the Woikos work camp.
+  Work Camp (section 4): wood, stone and flint dropsite, as the parent; the wood, stone and flint
+  technologies. Model: the Woikos work camp.
 -->
 <Entity parent="template_structure_economic_storehouse">
   <Identity>
@@ -23,6 +24,9 @@
       tryp_copper_axes
       tryp_ground_stone
       tryp_leather_bags
+      tryp_volhynian_flint
+      tryp_long_blade_cores
+      tryp_flint_mines
     </Technologies>
   </Researcher>
   <VisualActor>

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Dart thrower: skirmisher (section 5). 50 food, 40 wood, 15 flint; health 10 % below and walk speed 5 % above the parent's.
+  Dart thrower: skirmisher (section 5), the dart thrower of the cores (50 food, 40 wood, 15 flint,
+  health 45, walk speed +10 %).
 -->
-<Entity parent="template_unit_infantry_ranged_javelineer">
+<Entity parent="template_core_infantry_dart">
   <Builder>
     <Entities datatype="tokens" replace="">
       structures/yamn/civil_centre
@@ -22,43 +23,12 @@
   </Builder>
   <Identity>
     <Civ>yamn</Civ>
-    <GenericName>Dart thrower</GenericName>
     <History>Hand-thrown darts with large leaf-shaped flint heads; throwing by hand is a hypothesis.</History>
-    <Icon>units/germ/infantry_javelineer.png</Icon>
     <SelectionGroupName>units/yamn/infantry_dart_b</SelectionGroupName>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
-  <Attack>
-    <Ranged>
-      <AttackName>Darts</AttackName>
-    </Ranged>
-  </Attack>
-  <Cost>
-    <Resources>
-      <food>50</food>
-      <wood>40</wood>
-      <metal>15</metal>
-    </Resources>
-  </Cost>
-  <Health>
-    <Max>45</Max>
-  </Health>
-  <Loot>
-    <wood>4</wood>
-    <metal>1</metal>
-  </Loot>
-  <ResourceGatherer>
-    <Rates>
-      <metal.chert>0.5</metal.chert>
-      <metal.obsidian>0.5</metal.obsidian>
-      <metal.radiolarite>0.5</metal.radiolarite>
-    </Rates>
-  </ResourceGatherer>
-  <UnitMotion>
-    <WalkSpeed op="mul">1.05</WalkSpeed>
-  </UnitMotion>
   <Promotion>
     <Entity>units/yamn/infantry_dart_a</Entity>
   </Promotion>

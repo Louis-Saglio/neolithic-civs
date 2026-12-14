@@ -2,19 +2,20 @@
 	"genericName": "Household Pigs",
 	"description": "Pigs fed on household waste.",
 	"cost": {
-		"food": 100
+		"food": 200,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_village"
+				"tech": "phase_town"
 			},
 			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Village.",
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
 	"icon": "breeding_herd.png",
 	"researchTime": 40,
 	"tooltip": "Houses train Pigs.",

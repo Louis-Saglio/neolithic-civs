@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Wagon camp: secondary centre (section 4). Own territory only, at least 120 m from any centre (parent);
-  territory radius 90 m; health 30 % below the parent's; aura Summer pasture (Cattle and Horses fatten 50 % faster).
+  territory radius 90 m; health 30 % below the parent's; aura Summer pasture (Cattle and Horses fatten 50 % faster);
+  each one raises the Horse limit by 6. Cost 100 food, 100 wood, 50 stone: half a Valley camp, which a second
+  Valley camp would otherwise beat on radius, health, arrows and roster.
 -->
 <Entity parent="template_structure_civic_civil_centre_military_colony">
   <Auras datatype="tokens">
@@ -13,10 +15,10 @@
   <Cost>
     <BuildTime>200</BuildTime>
     <Resources>
-      <food>150</food>
-      <wood>150</wood>
-      <stone>100</stone>
-      <metal>50</metal>
+      <food>100</food>
+      <wood>100</wood>
+      <stone>50</stone>
+      <metal>0</metal>
     </Resources>
   </Cost>
   <Footprint replace="">
@@ -30,16 +32,16 @@
     <Civ>yamn</Civ>
     <GenericName>Wagon camp</GenericName>
     <SpecificName>Wagon camp</SpecificName>
-    <Tooltip>Build in own territory, away from other centres. Territory root. Trains Herders, Archers and Ox wagons. Summer pasture: Cattle and Horses within 60 m fatten 50 % faster.</Tooltip>
+    <Tooltip>Build in own territory, away from other centres. Territory root. Trains Herders, Archers and Ox wagons. Summer pasture: Cattle and Horses within 60 m fatten 50 % faster. Each Wagon camp allows 6 more Horses.</Tooltip>
     <History>The summer camp on the plateau pastures, 15 to 50 km from the valley: wagons in a ring, tents between them.</History>
     <Icon>units/germ/support_wagon_covered.png</Icon>
     <Classes datatype="tokens">WagonCamp</Classes>
   </Identity>
   <Loot>
-    <food>20</food>
-    <wood>25</wood>
-    <stone>15</stone>
-    <metal>5</metal>
+    <food>10</food>
+    <wood>10</wood>
+    <stone>5</stone>
+    <metal>0</metal>
   </Loot>
   <Obstruction>
     <Static width="30.0" depth="30.0"/>

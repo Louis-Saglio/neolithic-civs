@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Draught trader shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
+  a load pulled by oxen; 100 food, 80 wood (no flint); walk speed 20 % below the parent's,
+  trade gain +25 % (the income of a vanilla trader per second), health 150.
+-->
+<Entity parent="template_unit_support_trader">
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <wood>80</wood>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>150</Max>
+  </Health>
+  <Trader>
+    <GainMultiplier op="mul">1.25</GainMultiplier>
+  </Trader>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.8</WalkSpeed>
+  </UnitMotion>
+</Entity>

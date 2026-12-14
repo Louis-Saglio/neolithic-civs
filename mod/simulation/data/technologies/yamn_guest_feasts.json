@@ -2,8 +2,7 @@
 	"genericName": "Feasts for outside guests",
 	"description": "The bone deposit of Mikhailovka read as feasts for guests (Anthony).",
 	"cost": {
-		"food": 600,
-		"wood": 200
+		"food": 300
 	},
 	"requirements": {
 		"all": [

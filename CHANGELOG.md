@@ -7,8 +7,8 @@
 - Cucuteni–Trypillia, the second playable civilisation: Settlement Hall that
   is also the market, Houses that are food dropsites and can become
   Two-storey Houses or be burnt into Burnt House Mounds, Neighbourhood Hall
-  (barracks and temple), Plaza Hall, Potters' Kiln, Flint-working Camp at the
-  border, Enclosure Ditch with Causeways, Great Assembly House as wonder;
+  (barracks and temple), Plaza Hall, Potters' Kiln, Work Camp, Enclosure
+  Ditch with Causeways, Great Assembly House as wonder;
   Household Workers, Axe-hammer Warriors, Bowmen, Dart Throwers, Healers, Ox
   Sledges, Dugout Canoe, small Cattle that manure the fields, Pigs, the
   capped Copper-axe Bearer and three heroes; 52 technologies, its bonuses and
@@ -36,8 +36,9 @@
   clothing on the Linear Pottery bodies; the buildings use 0 A.D. models as
   stand-ins. Three Sheep replace the starting chickens on random maps.
 - Shared parents for the items common to several civilisations
-  (`template_core_*`): bowman, axe-hammer warrior, healer, herd dog, the plain
-  ditch with its end and causeway.
+  (`template_core_*`): bowman, axe-hammer warrior, dart thrower, draught
+  trader, healer, herd dog, the plain ditch with its end and causeway; the
+  Linear Pottery Bowman, Elder and Herd dog derive from them too.
 - Petra plays the Yamnaya: food from Sheep and the herd, Ox wagons parked at
   the resources as dropsites, the Wagon camp placed in its own territory,
   Kurgans for Phase 3, the herding technologies, and phase-up populations
@@ -114,9 +115,37 @@
   with the food gatherers.
 - 0 A.D.'s own civilisations are hidden from game setup and from random
   civilisation choice; scenario maps that use them still load.
+- Balance between the three civilisations, after a review of the built
+  civilisations and a cross-civilisation matrix of Petra games: the
+  Axe-hammer warrior of Cucuteni–Trypillia and the Yamnaya hits for 7 hack
+  instead of 5 (7.1 damage/s against a melee soldier, the Adze-man 8.3);
+  the first dairy technology of every civilisation gives +0.5 milk for
+  200 food and 100 wood (Linear Pottery's *Dairying* gave +1, the Yamnaya
+  *Milking* +25 %); Yamnaya wood technologies +25 % instead of +15 %, Phase 2
+  500 food and 350 wood (650 food), Phase 3 400 stone and 400 flint (600
+  each), *Large flint bifaces* also +20 % meat for Herders, *Goosefoot and
+  amaranth* +30 % fruit.
+- Dominated elements reworked: the Yamnaya Horse has a limit of its own (6,
+  +6 per Wagon camp) instead of taking the places of Cattle; the Wagon camp
+  costs 100 food, 100 wood, 50 stone (450 before, against 500 for a second
+  Valley camp that beats it); *Household Pigs* (every House a pig trainer
+  and dropsite, ahead of fields) comes in Phase 2 for 200 food and 100 wood;
+  *Copper Ornament Hoards* costs 300 instead of 600 and saves 20 flint per
+  Copper-axe Bearer; *Stubble Burning* 75 wood instead of 200; *Feasts for
+  outside guests* 300 food instead of 800 resources.
+- One dart thrower and one draught trader for Cucuteni–Trypillia and the
+  Yamnaya: the Dart Thrower of Trypillia costs 50 food, 40 wood, 15 flint
+  (50 food, 50 wood), the Yamnaya one walks 10 % faster than 0 A.D.'s (5 %),
+  the Ox Sledge has 150 health (160).
+- The Cucuteni–Trypillia Dugout Canoe uses the mod's dugout model (the
+  stand-in carried a sail).
 
 ### Removed
 
+- Cucuteni–Trypillia: the Flint-working Camp, dominated by the Work Camp
+  (dearer, fewer resources) and a trade endpoint that paid almost nothing
+  inside the territory; the Work Camp now holds the three flint
+  technologies.
 - Linear Pottery: the Flint-mining camp (the Carpentry yard and the Daughter
   hamlet already do its work), trainable Sheep and Goats (no role of their
   own yet), and nine technologies worth less than their price (*Sealed

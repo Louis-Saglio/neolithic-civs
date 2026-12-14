@@ -68,11 +68,14 @@ Phase costs (vanilla `phase_town` 500 food 500 wood; `phase_city` 750 stone
 750 flint), shifted toward food because the culture is rich in herds and poor
 in timber:
 
-- **Seasonal round**: 650 food, 350 wood; requires five Village structures as
+- **Seasonal round**: 500 food, 350 wood; requires five Village structures as
   in vanilla (tents, pit-houses, pens, the Feasting ground, the Smith's hearth
-  and kurgans count; wagons do not).
-- **Central place**: 300 food, 600 stone, 600 flint; requires one Wagon camp
-  and two Kurgans.
+  and kurgans count; wagons do not). Food stays at vanilla's 500 because every
+  Herder and every Sheep is already paid in food.
+- **Central place**: 300 food, 400 stone, 400 flint; requires one Wagon camp
+  and two Kurgans. With the Wagon camp (250) and the two Kurgans (700) the bill
+  is 2,050 resources, about Linear Pottery's phase 3 (research and mandatory
+  buildings), instead of 2,650.
 
 ## 3. Start
 
@@ -93,7 +96,7 @@ in timber:
 | Building | Role, vanilla parent | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
 | **Valley camp** | Centre; `template_structure_civic_civil_centre` | 1 | Herder, Archer, Axe-hammer warrior, Ox wagon; phases, wagon, foraging and ditch techs | Cost 250 wood, 150 stone, 100 flint (vanilla 300/300/250 flint as `metal`); HP −25 %; arrows as vanilla. Class `ValleyCamp`. A camp of tents and pit-houses round a hearth, on a river terrace | §3 (Mikhailovka, Repin, Generalka 2) |
-| **Wagon camp** | Secondary centre; `template_structure_civic_civil_centre_military_colony` | 2 | Herder, Archer, Ox wagon | Cost 150 wood, 100 stone, 50 flint, 150 food (vanilla 200/200/150 flint); HP −30 %. Built in own territory only (the parent also allows neutral), at least 120 m from any centre as the parent, so it extends an existing territory rather than founding one apart; territory radius 90 m (parent 75 m) to reach the summer pastures from the valley's edge. Class `WagonCamp`. Aura *Summer pasture* (60 m, not stacking): Cattle and Horses fatten 50 % faster. The summer camp on the plateau | §4 (winter/summer kurgan groups), §5 (plateau pastures 15–50 km from the valley, used in a "localized" cycle) |
+| **Wagon camp** | Secondary centre; `template_structure_civic_civil_centre_military_colony` | 2 | Herder, Archer, Ox wagon | Cost 100 food, 100 wood, 50 stone (vanilla 200/200/150 flint): half a Valley camp, which would otherwise be the better second centre (radius, health, arrows, every unit); HP −30 %. Built in own territory only (the parent also allows neutral), at least 120 m from any centre as the parent, so it extends an existing territory rather than founding one apart; territory radius 90 m (parent 75 m) to reach the summer pastures from the valley's edge, raised by the phase technologies as every centre's (112 m in phase 2, 141 m in phase 3); 20 population, as the parent. Class `WagonCamp`. Aura *Summer pasture* (60 m, not stacking): Cattle and Horses fatten 50 % faster. Each Wagon camp allows 6 more Horses. The summer camp on the plateau | §4 (winter/summer kurgan groups), §5 (plateau pastures 15–50 km from the valley, used in a "localized" cycle) |
 | **Mat tent** | Housing; `template_structure_civic_house` | 1 | — | Pop 5 (as parent); cost 40 wood, 25 food (hides) instead of 75 wood; build time −40 %; HP −50 % | §3 (portable houses, reed-mat lining: hypothesis on shape) |
 | **Pit-house** | Housing; `template_structure_civic_house_big` | 1 | — | Pop 10 (as parent); cost 120 wood; HP +10 % (sunken, earth-banked); at most 120 m from a Valley camp (it is a valley house, not a wagon camp one) | §3 (Mikhailovka II pit-houses) |
 | **Stock pen** | Livestock **and food dropsite**; `template_structure_resource_corral` + `DropsiteFood` | 1 | Sheep, Cattle, Horse (after *Horse keeping*), Herd dog; herd and dairy techs, *Hide sacks* | Cost 100 wood; HP −20 %; takes 6 animals in as shelter from a raid, which gives nothing (no corral trickle); no build limit. No pigs | §5 (herds, dairy), §11 (no pig in the dossier) |
@@ -119,24 +122,24 @@ camps fill it), field, tower, dock (section 10).
 |---|---|---|---|---|---|---|
 | **Herder** | Support worker; `template_unit_support_civilian` (men and women) | flint knife | 1 | Valley camp, Wagon camp, Ox wagon (after *Wagon households*) | Meat gather ×1.25; other rates as parent. +10 % health (civ bonus) | §5; §12 (division of labour unknown, so both sexes do the same work) |
 | **Ox wagon** | Mobile dropsite; `template_unit_support_wagon` | — | 1 | Valley camp, Wagon camp | Four solid plank wheels; cost 75 food (the ox team), 60 wood (vanilla Germans 25 food 50 wood); 1 pop; walk speed 4.5 (parent 5.0, already the slowest unit); HP as parent. Dropsite for every resource. *Painted mat tilts* turns every Ox wagon into a Tilt wagon: +5 pop | §6, §8 (wagons; oxen are a hypothesis) |
-| **Trade wagon** | Trader; `template_unit_support_trader` | — | 2 | Exchange ground | Cost 100 food, 80 wood (the parent's flint paid in wagon wood); speed −20 %, gain per trip +25 %, HP +50 %. Carries hides, metal and ornaments | §5 (exchange), §8; trade by wagon is a hypothesis |
+| **Trade wagon** | Trader; the draught trader of the cores (`template_core_trader_draught`, from `template_unit_support_trader`) | — | 2 | Exchange ground | Cost 100 food, 80 wood (vanilla's flint paid in wagon wood); speed −20 %, gain per trip +25 %, HP 150 (+50 %). Carries hides, metal and ornaments | §5 (exchange), §8; trade by wagon is a hypothesis |
 | **Archer** | Ranged citizen-soldier; the bowman of the cores (50 food, 40 wood, 10 flint, archer stats) | self bow, triangular concave-based flint arrowheads | 1 | Valley camp, Wagon camp, Feasting ground | The main soldier | §7 (97 arrowheads in North Pontic graves), §11 (bow present, bows not preserved) |
-| **Axe-hammer warrior** | Melee citizen-soldier; the axe-hammer warrior of the cores (maceman stats, 50 food, 30 wood, 20 stone) | drilled stone axe-hammer or ground flint axe-adze | 1 | Valley camp, Feasting ground | The civilisation's building breaker | §6, §7 (axe-hammers read as weapons) |
-| **Dart thrower** | Skirmisher citizen-soldier; `template_unit_infantry_ranged_javelineer` | hand-thrown darts with large flint bifacial heads | 2 | Feasting ground | Cost 50 food, 40 wood, 15 flint; HP −10 %, speed +5 %; fills the fast harassment role | §7 (24 dart heads among the large bifaces); throwing by hand is a hypothesis |
+| **Axe-hammer warrior** | Melee citizen-soldier; the axe-hammer warrior of the cores (maceman stats with hack 7, 50 food, 30 wood, 20 stone) | drilled stone axe-hammer or ground flint axe-adze | 1 | Valley camp, Feasting ground | The civilisation's building breaker | §6, §7 (axe-hammers read as weapons) |
+| **Dart thrower** | Skirmisher citizen-soldier; the dart thrower of the cores (`template_core_infantry_dart`, from `template_unit_infantry_ranged_javelineer`) | hand-thrown darts with large flint bifacial heads | 2 | Feasting ground | Cost 50 food, 40 wood, 15 flint; HP −10 %, speed +10 %; fills the fast harassment role | §7 (24 dart heads among the large bifaces); throwing by hand is a hypothesis |
 | **Herd dog** | Scout, raider, herd guard; the herd dog of the cores (`template_unit_dog`: 40 food, 1 pop, attack −60 %, HP −30 %, vision +20 %) | bite | 1 | Stock pen | | §5 (dog among grave sacrifices); herding use is a hypothesis |
 | **Ritual elder** | Healer; the healer of the cores (`template_unit_support_healer`: 100 food, 20 stone, heal rate −10 %) | — | 1 | Kurgan | Men and women; red ochre (the stone of the cost) | §9 (ritual, ochre); the healer role is a hypothesis |
 | **Mace-bearer** | Champion; `template_unit_champion_infantry_maceman` | copper club or porphyrite mace | 3 | Walled central place | Crush +20 %; cost 80 food, 60 wood, 40 stone, 40 flint | §7 (Kutuluk copper club, 48.7 cm; Kalmyk porphyrite maces) |
 | **Copper-axe warrior** | Champion; `template_unit_champion_infantry_axeman` | sleeved copper axe and tanged copper dagger | 3 | Walled central place | Hack +10 %, attack speed +10 %; cost as Mace-bearer | §6, §7 (sleeved axes, tanged daggers; Utyevka grave set) |
 | **Chief's bowman** | Champion; `template_unit_champion_infantry_archer` | bow, flint arrowheads | 3 | Walled central place | Range +10 %, HP −10 %; cost as Mace-bearer; no copper | §7 (arrowheads); an elite archer is a hypothesis |
 | **Cattle** | Kept animal; the cow of the cores (`gaia/fauna_cattle_cow_trainable`) | — | **1** (vanilla: phase 3) | Stock pen | Cost 150 food, born carrying 150 food and fattening to 300 (2 food per 8 s, 10 min); milk 1 food per 5 s wherever it stands; counts in the herd limit | §5 (cattle 60–66 % of bones at Mikhailovka; milk proteins) |
-| **Horse** | Kept animal; `gaia/fauna_horse_trainable` | — | 2 (tech) | Stock pen | Cost 100 food, 50 s; born carrying 100, fattening to 200 at the cattle's rate; walk speed 5.0 (cattle 2.5); counts in the herd limit; no milk before *Mare's milk*. The herd that keeps up with the wagons and escapes a raid | §5, §8 (horses kept, eaten, milked) |
+| **Horse** | Kept animal; `gaia/fauna_horse_trainable` | — | 2 (tech) | Stock pen | Cost 100 food, 50 s; born carrying 100, fattening to 200 at the cattle's rate; walk speed 5.0 (cattle 2.5); no milk before *Mare's milk*. A limit of its own beside the cattle herd: 6, +6 per Wagon camp, so that horses add to the herd instead of taking the places of cows (which give milk from phase 1 and carry 300). The herd that keeps up with the wagons to the summer pastures and escapes a raid | §5, §8 (horses kept, eaten, milked) |
 | **Sheep** | Slaughter animal; `gaia/fauna_sheep_trainable` | — | 1 | Stock pen | Cost 50 food, 20 s, 100 meat at once; no fattening, no milk; sheep and goat looks of one animal. At 20 s a Stock pen makes 5 food/s gross (2.5 net) and feeds four Herders, about what a pig pen of the farmers feeds |  §5 (sheep/goat 32 % of bones, 65 % of grave sacrifices) |
 | **Heroes** (4) | section 8 | | 3 | Walled central place | | §10 |
 
 10 trained human or working units, 3 animals, 4 heroes.
 
-**The herd.** Cattle and Horses together are limited to one head per 2.5
-population, at least 4 (one head per 2 with *Great herds*). A limit that falls
+**The herd.** Cattle are limited to one head per 2.5 population, at least 4
+(one head per 2 with *Great herds*); Horses to 6, plus 6 per Wagon camp. A limit that falls
 below the herd kills nothing; it only stops new animals. Herders slaughter a
 kept animal on an explicit order only: having butchered one, they do not walk
 on to the next live Cow or Horse (they do walk on from Sheep to Sheep).
@@ -155,7 +158,7 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 |---|---|---|---|
 | Seasonal round | 1→2 | Phase 2 (vanilla phase effects) | §5 |
 | Central place | 2→3 | Phase 3 (vanilla phase effects) | §3 |
-| Goosefoot and amaranth | 1 | Fruit gather +20 % for Herders | §5 (Anthony proposes wild goosefoot and amaranth were eaten) |
+| Goosefoot and amaranth | 1 | Fruit gather +30 % for Herders (as Cucuteni–Trypillia's fruit technology) | §5 (Anthony proposes wild goosefoot and amaranth were eaten) |
 | Doweled plank wheels | 1 | Ox wagons −25 % train time, +20 % HP | §6 (two- or three-plank doweled wheels) |
 | Painted mat tilts | 1 | Ox wagons become Tilt wagons, +5 pop (pattern: vanilla `wagon_trains`) | §6 (painted reed mats as wagon tilts), §8 |
 | Ox teams | 2 | Ox wagons and Trade wagons +15 % speed | §8 (oxen inferred, hypothesis) |
@@ -166,12 +169,12 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 
 | Technology | Ph | Effect | Basis |
 |---|---|---|---|
-| Milking | 1 | Cattle milk +25 % (1.25 food per 5 s) | §5 (milk proteins in 15 of 16 EBA individuals) |
+| Milking | 1 | Cattle milk +0.5 (1.5 food per 5 s): the first dairy technology of every civilisation of the mod, here in phase 1 | §5 (milk proteins in 15 of 16 EBA individuals) |
 | Stockbreeding | 1 | Animals −25 % training time (vanilla `gather_animals_stockbreeding`) | §5 |
 | Herding dogs | 1 | Domestic animals within 20 m of a Herd dog +25 % walk speed; Herd dogs +2 hack resistance | §5 (dogs); herding use hypothesis |
 | Hide sacks | 1 | Workers +5 capacity for every resource (pattern: `gather_wicker_baskets`) | §4 (hides from the herds); sacks hypothesis |
 | Horse keeping | 2 | Horses trainable at the pen | §5, §8 |
-| Soured milk and cheese | 2 | Cattle milk +20 % (1.5 food per 5 s with *Milking*) | §5 (processed products likely because lactase persistence was rare) |
+| Soured milk and cheese | 2 | Cattle milk +20 % (1.8 food per 5 s with *Milking*), which keeps the herders ahead in milk per head | §5 (processed products likely because lactase persistence was rare) |
 | Mare's milk | 3 | Horses give milk, 1.5 food per 5 s | §5 (horse milk proteins, Krivyanskiy 9) |
 | Great herds | 3 | Herd limit one head per 2 population (from 2.5) | §3 (≥1627 cattle at Mikhailovka) |
 
@@ -187,16 +190,16 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 
 | Technology | Ph | Effect | Basis |
 |---|---|---|---|
-| Ground flint axe-adzes | 1 | Wood gather +15 % | §6 (ground flint axe-adzes) |
+| Ground flint axe-adzes | 1 | Wood gather +25 % | §6 (ground flint axe-adzes) |
 | Bifacial knapping | 1 | Flint gather +15 % | §6, §7 (large bifaces) |
 | Concave-based arrowheads | 1 | Archers and Chief's bowmen +15 % pierce | §6, §7 |
 | Drilled axe-hammers | 1 | Melee citizen-soldiers +15 % attack | §6, §7 |
 | Hide garments | 1 | Citizen-soldiers +1 hack, +1 pierce resistance | §4 (hides; clothing not preserved, hypothesis) |
-| Drawknives and spokeshaves | 2 | Wood gather +15 % | §6 (drawknives, spokeshaves) |
+| Drawknives and spokeshaves | 2 | Wood gather +25 % | §6 (drawknives, spokeshaves) |
 | Hammerstones and drills | 2 | Flint gather +15 % | §6 (hammerstones, drills, piercers) |
 | Kargaly ore | 2 | Stone gather +20 % | §5 (Kargaly, a Yamnaya mining pit with Yamnaya-era dates; ore mortars and crushing hammers) |
 | Tanged arrowheads | 2 | Archers and Chief's bowmen +15 % pierce | §7 (tanged variants) |
-| Large flint bifaces | 2 | Dart throwers +20 % pierce; Herders +1 hack (knife-daggers) | §7 (knife-daggers and dart heads) |
+| Large flint bifaces | 2 | Dart throwers +20 % pierce; Herders +1 hack and +20 % meat gather rate (knife-daggers): the one technology that raises the Herder's staple | §7 (knife-daggers and dart heads) |
 | Porphyrite maces | 2 | Axe-hammer warriors and Mace-bearers +15 % crush (requires *Caucasian exchange*) | §5, §7 (Caucasian porphyrite, Kalmykia) |
 | Layered hides and furs | 2 | Citizen-soldiers +1 hack, +1 pierce resistance. **No third level** (vanilla has three) | §4 (hypothesis) |
 | Smelting and bivalve moulds | 2 | Required by every copper technology; Smith's hearth −15 % research time | §6 (moulds, crucible, slag), §5 (Kargaly) |
@@ -242,18 +245,20 @@ towers, stone walls.
 
 | Bonus | Effect | Trait | Damping |
 |---|---|---|---|
-| **Herders, not farmers** | No field; Cattle from phase 1; a herd limit of one head per 2.5 population, cattle and horses together; Sheep as the slaughter animal; Stock pens are food dropsites | §5, §13 trait 3 | Animals cost food and time and repay slowly (a Cow's milk repays it in 750 s); the herd stands in the open and dies or is taken in a raid; the limit follows the population, so a lost battle stops the herd's growth |
+| **Herders, not farmers** | No field; Cattle from phase 1; a herd limit of one head of cattle per 2.5 population, horses beside it (6, +6 per Wagon camp); Sheep as the slaughter animal; Stock pens are food dropsites | §5, §13 trait 3 | Animals cost food and time and repay slowly (a Cow's milk repays it in 750 s); the herd stands in the open and dies or is taken in a raid; the limit follows the population, so a lost battle stops the herd's growth |
 | **Wagon dwellers** | The Ox wagon is the only dropsite outside the camps and the Stock pen; with *Painted mat tilts* each one houses 5 | §8, §13 trait 1 | Wagons are slow, soft to crush damage, cost food and wood per 5 pop at twice the price of a tent; a lost wagon removes its pop room |
 | **Tall and robust** | Herders and citizen-soldiers +10 % health | §4 (Volga Yamnaya "very tall and robust"; stature figure unverified) | Offsets the lack of shields and of the third armour level |
 | **Ancestors' mounds** | Kurgans root their own territory (they keep it when cut off from a camp) and heal garrisoned units | §9, §13 trait 2 | Kurgans are limited by camps, can only be built in own territory, and can be destroyed |
 
 **Expected economy, per food worker** (nominal, before walking; to measure in
 self-play): a vanilla or Linear Pottery farmer without technology makes 0.50
-food/s; a Herder on Sheep (50 food → 100 meat, meat ×1.25) 0.63; a Herder on a
-grown Cow (150 → 300) 0.63 from meat plus 120 food of milk given while it grew;
-milk itself takes no worker, 0.2 food/s per Cow (0.3 with both dairy
-technologies). At 100 population the limit is 40 head: 8 food/s of milk (12
-with technologies) for 6,000 food of animals on the map, 12,000 once grown.
+food/s; a Herder on Sheep (50 food → 100 meat, meat ×1.25) 0.63, 0.75 after
+*Large flint bifaces*; a Stock pen makes a Sheep every 20 s (5 food/s gross)
+and feeds four Herders; a Herder on a grown Cow (150 → 300) 0.63 from meat
+plus 120 food of milk given while it grew; milk itself takes no worker, 0.2
+food/s per Cow (0.36 with both dairy technologies). At 100 population the
+limit is 40 head: 8 food/s of milk (14.4 with technologies) for 6,000 food of
+animals on the map, 12,000 once grown.
 Targets: food income per food worker at minute 10 within 15 % of Linear
 Pottery's, and no more than half of the food from milk at minute 20.
 
@@ -306,8 +311,9 @@ and from the thin core of every culture.
 
 **Taken from the shared items of [cores.md](cores.md)**, as the same templates
 and numbers as the farming civilisations: the livestock rule (the Cow, the
-herd limit by population, the pen as trainer and shelter, butchers who leave
-kept animals alone), the bowman, the axe-hammer warrior (shared with
+herd limit by population, the first dairy technology's +0.5 milk, the pen as
+trainer and shelter, butchers who leave kept animals alone), the bowman, the
+axe-hammer warrior, the dart thrower and the draught trader (shared with
 Cucuteni–Trypillia), the healer, the herd dog and the plain ditch with its
 causeway. Each item is present in the Yamnaya dossier and in the sibling
 dossiers:
@@ -484,8 +490,9 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
 - **Food without fields**: Petra's economy expects fields. It feeds itself
   from Sheep trained at the Stock pens for slaughter (a pen per four food
   gatherers, Sheep in batches of up to five), berries and game, keeps
-  a herd of Cattle (and Horses) up to the herd limit for milk, and slaughters
-  grown animals above the herd it keeps.
+  a herd of Cattle up to the herd limit for milk, then Horses up to theirs,
+  and slaughters grown Cattle of a full herd so that young ones replace
+  them.
 - **Wagons as dropsites and dwellings**: Petra trains Ox wagons for its wood,
   stone and flint gatherers (vanilla Petra already moves mobile dropsites to
   its gatherers), and counts Tilt wagons as housing.

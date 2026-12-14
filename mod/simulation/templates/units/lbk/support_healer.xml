@@ -1,21 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Elder: healer (section 5), heal rate 10 % below the parent's. One rank only.
+  Elder: the healer of the cores (section 5: 100 food, 20 stone, heal rate 10 % below vanilla's,
+  one rank only), with its aura.
 -->
-<Entity parent="template_unit_support_healer">
+<Entity parent="template_core_support_healer">
   <Auras datatype="tokens">
       units/lbk_elder
     </Auras>
-  <Cost>
-    <Resources>
-      <food>100</food>
-      <stone>20</stone>
-      <metal>0</metal>
-    </Resources>
-  </Cost>
-  <Heal>
-    <Health>4.5</Health>
-  </Heal>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Elder</GenericName>
@@ -24,7 +15,6 @@
     <Icon>units/lbk/support_healer.png</Icon>
     <Phenotype datatype="tokens">female male</Phenotype>
   </Identity>
-  <Promotion disable=""/>
   <VisualActor>
     <Actor>units/neolithic/lbk/elder_{phenotype}.xml</Actor>
   </VisualActor>

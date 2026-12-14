@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Axe-hammer warrior shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
-  a drilled stone axe-hammer; vanilla maceman stats; 50 food, 30 wood, 20 stone.
+  a drilled stone axe-hammer; vanilla maceman stats except hack 7 (vanilla 5); 50 food, 30 wood, 20 stone.
+  Hack 7 with the maceman's 7 crush gives 7.1 damage/s against a melee citizen-soldier (hack 2, crush 15
+  resistance), close to the Linear Pottery adze-man's 8.3 (the maceman's 5 hack gave 5.5), and keeps the
+  better building breaker.
 -->
 <Entity parent="template_unit_infantry_melee_maceman">
+  <Attack>
+    <Melee>
+      <Damage>
+        <Hack>7</Hack>
+      </Damage>
+    </Melee>
+  </Attack>
   <Cost>
     <Resources>
       <food>50</food>

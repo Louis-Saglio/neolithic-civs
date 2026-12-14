@@ -1,38 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Herd dog (section 5): fills the scouting role of cavalry. Attack 60 % and health 30 % below the parent's,
-  vision +20 %, 1 population, no kennel limit.
+  Herd dog (section 5): the herd dog of the cores, which fills the scouting role of cavalry
+  (40 food, 1 population, attack 60 % and health 30 % below vanilla's dog, vision +20 %, no kennel limit).
 -->
-<Entity parent="template_unit_dog">
-  <Attack>
-    <Melee>
-      <Damage>
-        <Hack>2.8</Hack>
-        <Pierce>0.8</Pierce>
-      </Damage>
-    </Melee>
-  </Attack>
-  <Cost>
-    <Population>1</Population>
-    <Resources>
-      <food>40</food>
-    </Resources>
-  </Cost>
-  <Health>
-    <Max>77</Max>
-  </Health>
+<Entity parent="template_core_herd_dog">
   <Identity>
     <Civ>lbk</Civ>
-    <GenericName>Herd dog</GenericName>
-    <Tooltip>Scout. Cannot attack Structures, Ships, or Siege Engines; cannot capture.</Tooltip>
     <History>Dogs were domestic; their use for herding and scouting is a hypothesis.</History>
-    <VisibleClasses datatype="tokens">Scout</VisibleClasses>
     <Icon>units/lbk/herd_dog.png</Icon>
   </Identity>
-  <TrainingRestrictions disable=""/>
-  <Vision>
-    <Range>36</Range>
-  </Vision>
   <VisualActor>
     <Actor>fauna/neolithic/herd_dog.xml</Actor>
   </VisualActor>

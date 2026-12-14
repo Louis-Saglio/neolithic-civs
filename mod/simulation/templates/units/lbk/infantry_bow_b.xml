@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Bowman (section 5): costs 10 flint for the arrowheads and 10 wood less than the parent.
+  Bowman (section 5): the bowman of the cores (50 food, 40 wood, 10 flint, vanilla archer stats).
 -->
-<Entity parent="template_unit_infantry_ranged_archer">
+<Entity parent="template_core_infantry_bowman">
   <Builder>
     <Entities datatype="tokens" replace="">
       structures/lbk/civil_centre
@@ -23,13 +23,6 @@
       structures/lbk/wallset_ditch
     </Entities>
   </Builder>
-  <Cost>
-    <Resources>
-      <food>50</food>
-      <wood>40</wood>
-      <metal>10</metal>
-    </Resources>
-  </Cost>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Bowman</GenericName>
@@ -37,17 +30,6 @@
     <History>A plain self bow and flint or bone arrowheads.</History>
     <Icon>units/lbk/infantry_bow.png</Icon>
   </Identity>
-  <Loot>
-    <wood>4</wood>
-    <metal>1</metal>
-  </Loot>
-  <ResourceGatherer>
-    <Rates>
-      <metal.chert>0.5</metal.chert>
-      <metal.obsidian>0.5</metal.obsidian>
-      <metal.radiolarite>0.5</metal.radiolarite>
-    </Rates>
-  </ResourceGatherer>
   <Promotion>
     <Entity>units/lbk/infantry_bow_a</Entity>
   </Promotion>

@@ -120,17 +120,17 @@ export function manageHerd(gameState, queues, civ, state)
 		missing -= batch;
 	}
 
-	// Kept animals up to the herd limit, once the village feeds itself,
-	// through the herd queue (neolithic.js): horses beside the cattle once
-	// they are kept, one horse for two head of cattle.
+	// Kept animals up to their limits, once the village feeds itself,
+	// through the herd queue (neolithic.js): cattle up to the herd limit,
+	// then horses (a limit of their own) once they are kept.
 	const now = gameState.ai.elapsedTime;
 	if (gameState.getPopulation() >= herd.minPopForHerd)
 	{
-		const horses = gameState.getOwnUnits().filter(filters.byClass("Horse")).length;
-		const count = gameState.getEntityCounts().Cattle || 0;
+		const limits = gameState.getEntityLimits();
+		const counts = gameState.getEntityCounts();
 		const horse = herd.kept[1];
-		const template = horse && gameState.isResearched(herd.horseTech) && horses * 2 < count - horses ?
-			horse : herd.kept[0];
+		const cattleFull = (counts.Cattle || 0) >= (limits.Cattle ?? Infinity);
+		const template = horse && cattleFull && gameState.isResearched(herd.horseTech) ? horse : herd.kept[0];
 		planKeptAnimal(gameState, queues, template, "Corral");
 	}
 

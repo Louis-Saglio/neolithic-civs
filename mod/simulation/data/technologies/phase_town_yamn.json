@@ -5,7 +5,7 @@
 	},
 	"description": "Herders move between valley and plateau pastures: wagon camps, horses, copper smelting, exchange with the Caucasus.",
 	"cost": {
-		"food": 650,
+		"food": 500,
 		"wood": 350
 	},
 	"requirements": {

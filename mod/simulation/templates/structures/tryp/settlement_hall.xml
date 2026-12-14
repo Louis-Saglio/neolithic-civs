@@ -2,7 +2,7 @@
 <!--
   Settlement Hall: the civic centre and the market of Cucuteni-Trypillia (docs/civs/cucuteni-trypillia.md,
   section 4): barter from the start (sell price 0.7 until phase 2, special/players/tryp.xml), trade routes
-  to other Settlement Halls and to Flint-working Camps. Health 10 % below the parent's.
+  to other Settlement Halls and to allied markets. Health 10 % below the parent's.
 -->
 <Entity parent="template_structure_civic_civil_centre">
   <Identity>

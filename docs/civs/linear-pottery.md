@@ -111,10 +111,10 @@ Rates and stats are relative to the parent; "as parent" means unchanged.
 | Unit | Role (vanilla parent) | Weapon | Phase | Trained at | What sets it apart | Basis |
 |---|---|---|---|---|---|---|
 | **Woman** | Support worker (`template_unit_support_female_citizen`) | none | 1 | Founders' longhouse, Daughter hamlet, full Longhouse (tech) | Grain rate +10 % (saddle querns); otherwise as parent. Hide and linen clothing techs. | §4.4, §5.1, §6.4 |
-| **Herd dog** | Scout (`template_unit_dog`) | bite | 1 | Founders' longhouse | Fills cavalry's scouting role. Cost 40 food (parent 100); attack −60 %, health −30 %, vision +20 %, speed as parent; pop 1; cannot capture. | §5.2 (dogs domestic); herding/scouting use *hypothesis* |
+| **Herd dog** | Scout (the herd dog of the cores, `template_core_herd_dog`, from `template_unit_dog`) | bite | 1 | Founders' longhouse | Fills cavalry's scouting role. Cost 40 food (vanilla dog 100); attack −60 %, health −30 %, vision +20 %, speed as vanilla; pop 1; cannot capture. | §5.2 (dogs domestic); herding/scouting use *hypothesis* |
 | **Adze-man** | Melee citizen-soldier (`template_unit_infantry_melee_axeman`) | hafted shoe-last adze | 1 | Founders' longhouse, Daughter hamlet, full Longhouse | Cost 50 food, 40 wood, 10 stone (parent: 10 flint; the adze blade is ground rock, not flint). +2 crush damage (heavy stone head, good against buildings); wood rate +15 %; meat rate +10 % (butchery tools in men's graves). | §6.1, §7.1, §4.4, §5.3 |
-| **Bowman** | Ranged citizen-soldier (`template_unit_infantry_ranged_archer`) | self bow, flint or bone arrowheads | 1 | Founders' longhouse, Daughter hamlet, full Longhouse | Cost 50 food, 40 wood, 10 flint (parent 50 food, 50 wood). As parent otherwise; arrowhead techs choose west or east. | §7.1 |
-| **Elder** | Healer (`template_unit_support_healer`) | none | 2 | Cemetery | An older man or woman. Heal rate −10 %, cost 100 food, 20 stone (parent 30 flint); aura: soldiers within 15 m need −10 % experience to promote (status came with age). | §4.4, §12; healing *hypothesis* |
+| **Bowman** | Ranged citizen-soldier (the bowman of the cores, `template_core_infantry_bowman`, from `template_unit_infantry_ranged_archer`) | self bow, flint or bone arrowheads | 1 | Founders' longhouse, Daughter hamlet, full Longhouse | Cost 50 food, 40 wood, 10 flint (vanilla archer 50 food, 50 wood). As vanilla otherwise; arrowhead techs choose west or east. | §7.1 |
+| **Elder** | Healer (the healer of the cores, `template_core_support_healer`, from `template_unit_support_healer`) | none | 2 | Cemetery | An older man or woman. Heal rate −10 %, cost 100 food, 20 stone (vanilla 30 flint); aura: soldiers within 15 m need −10 % experience to promote (status came with age). | §4.4, §12; healing *hypothesis* |
 | **Exchange carrier** | Trader (`template_unit_support_trader`) | none | 2 | Exchange place | On foot, a pack on the back, no animal. Walk speed −10 %, cost 100 food, 40 flint (parent 80 flint). | §5.3, §8 |
 | **Dugout canoe** | Fishing and small transport (`template_unit_ship_fishing`) | none | 2 | River landing | Fishing as parent; garrison 5 for crossing; health −30 %. | *hypothesis* (§8) |
 | **Veteran adze-bearer** | Champion melee (`template_unit_champion_infantry_axeman`) | heavy U-section shoe-last adze | 3 | Great longhouse | Cost: parent's flint cost moved to stone and flint half each. +3 crush; walk speed −5 %. The older men buried with heavy adzes. | §4.4, §6.1, §7.1 |
@@ -155,7 +155,7 @@ Vanilla analogues are named so that templates can be copied.
 |---|---|---|---|---|---|
 | 6 | **Wattle and daub** | 1 | 150 W | Longhouses and Founders' longhouse +20 % health. | §3.2 (clay pits for daub) |
 | 7 | **Bowmen at the door** | 2 | 200 W, 100 Fl | Full Longhouses take Infantry in their garrison and shoot 1 arrow per garrisoned Bowman, at most 3 (`BuildingAI`, no default arrow). | *hypothesis* (compensates the missing tower) |
-| 8 | **Dairying** | 2 | 300 F, 150 W | Cows +1 milk (2 food every 5 s). | §5.2 (milk fats in pots), §6.2 |
+| 8 | **Dairying** | 2 | 200 F, 100 W | Cows +0.5 milk (1.5 food every 5 s): the value and price of the first dairy technology of every civilisation of the mod ([cores.md](cores.md#shared-items)). | §5.2 (milk fats in pots), §6.2 |
 | 9 | **Neighbourhood herds** | 3 | 400 F, 200 W | Herd limit one Cow per 4 population instead of 5. | §5.2 (Vráble neighbourhoods specialised in sheep, pigs, cattle) |
 
 (The byre and grain-loft upgrades are listed in section 4 and not counted here.)
@@ -264,13 +264,14 @@ towers, siege, ships beyond fishing, cavalry,
    in the byres of the Longhouses; the civilisation starts with two. The rules
    are the mod's livestock core: a Cow is born carrying 150 food and grows to
    300 in 10 minutes while alive, and gives 1 food every 5 s (milk) wherever it
-   stands, with no building and no garrison; *Dairying* doubles the milk. The
+   stands, with no building and no garrison; *Dairying* adds half (the first
+   dairy technology of every civilisation of the mod gives +0.5). The
    herd is limited to one Cow per 5 population, at least 2 (one per 4 with
    *Neighbourhood herds*). Slaughtering a Cow early wastes it: killed at birth
    it returns its price for the work of butchering it, and milk repays it in
-   750 s (375 s with *Dairying*), so a Cow is kept. Damping: the limit follows
+   750 s (500 s with *Dairying*), so a Cow is kept. Damping: the limit follows
    the population, so the herd grows with the village and never alone (at 200
-   population, 40 Cows give 8 food/s, 16 with *Dairying*, about a tenth of
+   population, 40 Cows give 8 food/s, 12 with *Dairying*, about a tenth of
    the population's work on fields); a Cow costs no population but a Phase 1
    Woman on a field repays in 155 s, so Cows are a poor early boom; the herd
    grazes in the open, 300 food a head for a raider to kill and butcher. A

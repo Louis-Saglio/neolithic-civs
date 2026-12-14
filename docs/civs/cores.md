@@ -89,11 +89,24 @@ changes only names, looks and what its design lists.
 
 | Item | Values | Used by |
 |---|---|---|
-| Bowman | 50 food, 40 wood, 10 flint; vanilla archer stats | Yamnaya (Archer) |
-| Axe-hammer warrior | 50 food, 30 wood, 20 stone; vanilla maceman stats | Yamnaya |
-| Healer | 100 food, 20 stone; heal rate −10 % | Yamnaya (Ritual elder) |
-| Herd dog | 40 food, 1 population; attack −60 %, health −30 %, vision +20 %, no limit | Yamnaya |
-| Plain ditch | long piece 24 food, 6 wood, health 1050, not capturable, no garrison, no arrows; medium and short pieces in proportion; **Causeway** (its gate) 12 food, no garrison, no arrows; plain ends, no tower | Yamnaya (Ditch and bank) |
+| Bowman | 50 food, 40 wood, 10 flint; vanilla archer stats | Linear Pottery (Bowman), Cucuteni–Trypillia (Bowman: attack −10 %, meat gather +15 %), Yamnaya (Archer) |
+| Axe-hammer warrior | 50 food, 30 wood, 20 stone; vanilla maceman stats, except hack 7 (vanilla 5) | Cucuteni–Trypillia (health +5 %), Yamnaya |
+| Dart thrower | 50 food, 40 wood, 15 flint; vanilla javelineer stats, health 45 (−10 %), walk speed +10 % | Cucuteni–Trypillia (Dart Thrower: vision +20 %), Yamnaya |
+| Healer | 100 food, 20 stone; heal rate −10 %; one rank | Linear Pottery (Elder, with an aura), Cucuteni–Trypillia, Yamnaya (Ritual elder) |
+| Herd dog | 40 food, 1 population; attack −60 %, health −30 %, vision +20 %, no limit | Linear Pottery, Yamnaya |
+| Draught trader | 100 food, 80 wood; walk speed −20 %, trade gain +25 %, health 150 | Cucuteni–Trypillia (Ox Sledge), Yamnaya (Trade wagon) |
+| Kept animal (`template_core_cow`) | 150 food; born carrying 150 food, grows to 300 in 10 minutes, milk 1 food per 5 s; herd limited by population (developer guide, "Livestock") | Linear Pottery (Cow), Cucuteni–Trypillia (Cattle: cost and food ×0.8), Yamnaya (Cattle; Horse, a second kept animal) |
+| Slaughter animal (`template_core_pig`) | 60 food, 30 s, 150 meat at once | Linear Pottery, Cucuteni–Trypillia (Pig) |
+| First dairy technology | milk +0.5 (1 → 1.5 food per 5 s), 200 food, 100 wood; the phase is the design's | Linear Pottery (*Dairying*, Phase 2), Cucuteni–Trypillia (*Milking*, Phase 2), Yamnaya (*Milking*, Phase 1; *Soured milk and cheese* adds 20 % in Phase 2) |
+| Plain ditch | long piece 24 food, 6 wood, health 1050, not capturable, no garrison, no arrows; medium and short pieces in proportion; **Causeway** (its gate) 12 food, no garrison, no arrows; plain ends, no tower | Cucuteni–Trypillia (Enclosure Ditch), Yamnaya (Ditch and bank) |
+
+The axe-hammer warrior's hack is raised above the maceman's so that the melee
+citizen-soldier of Cucuteni–Trypillia and the Yamnaya does 7.1 damage/s
+against a melee citizen-soldier (hack 2, crush 15 resistance), close to the
+Linear Pottery Adze-man's 8.3; with the maceman's 5 hack it did 5.5 for the
+same price. It keeps the maceman's crush and stays the better building
+breaker. The first dairy technology has one value so that milk per head
+differs between civilisations only by what their designs list.
 
 Damage to the ditch follows the wall parent (no immunity to a damage type).
 

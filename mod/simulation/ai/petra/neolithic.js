@@ -88,9 +88,6 @@ const ROLES = {
  *    fields (where a manure aura works);
  *  - houseDropsites: true when every House is a food dropsite (first field);
  *  - marketCentre: true when the civic centre is the market (field cap);
- *  - flintCamp (optional): the flint dropsite; flintCampAt says where: beside
- *    a secondary centre ("colony", the default) or at the border nearest to
- *    flint outside the territory ("border");
  *  - burn (optional): houses upgraded into mounds (the templates, the mound,
  *    how many);
  *  - ditch: the wall set of the enclosure and the length of its pieces;
@@ -145,6 +142,7 @@ const CIVS = {
 			["yamn_milking", 1, 25],
 			["yamn_mat_tilts", 1, 35],
 			["yamn_hide_sacks", 1, 45],
+			["yamn_large_bifaces", 2, 0],
 			["yamn_horse_keeping", 2, 0],
 			["yamn_fortification_ditches", 2, 60],
 			["yamn_soured_milk", 2, 70],
@@ -178,8 +176,6 @@ const CIVS = {
 		// Its housing (Two-storey Houses) and the burning rite come with
 		// Phase 2, whose requirement is buildings, not population.
 		"phasePopulation": [0.55, 1],
-		"flintCamp": "structures/tryp/flint_camp",
-		"flintCampAt": "border",
 		"burn": {
 			"houses": ["structures/tryp/house", "structures/tryp/house_two_storey"],
 			"mound": "structures/tryp/burnt_mound",
@@ -306,9 +302,8 @@ export function isKeptCattle(gameState, supply)
 /**
  * Runs the civilisation-specific behaviours: grows the houses through their
  * stages, raises cattle up to the herd limit and pigs for slaughter, sends
- * the dogs to hunt and scout, builds flint camps beside the secondary
- * centres (civilisations that have them), closes the village behind a ditch
- * in the late phase. Petra's own defence already garrisons
+ * the dogs to hunt and scout, closes the village behind a ditch in the late
+ * phase. Petra's own defence already garrisons
  * Bowmen in attacked Screened gates (they shoot arrows per Archer inside).
  */
 export function NeolithicManager(Config)
@@ -319,12 +314,8 @@ export function NeolithicManager(Config)
 	this.scoutStep = 0;
 	this.ditchOrdered = false;
 	this.ditchRetry = 0;
-	// Secondary centre ID -> true once a flint camp was planned for it.
-	this.flintCampFor = {};
 	// Herders (neolithicHerders.js): parked wagons registered as dropsites, retry times.
 	this.herders = {};
-	// Elapsed time of the last border flint camp planned.
-	this.flintCampTime = 0;
 }
 
 /**
@@ -383,8 +374,6 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		this.manageDogs(gameState);
 	if (turn % 10 == 7 && civ.ditch)
 		this.buildDitch(gameState, civ);
-	if (turn % 10 == 3 && civ.flintCamp)
-		this.buildFlintCamps(gameState, queues, civ);
 	if (turn % 4 == 3 && civ.herd)
 		manageHerd(gameState, queues, civ, this.herders);
 	prioritisePhase(gameState, this.herders);
@@ -490,7 +479,8 @@ NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
 
 /**
  * One kept animal at a time is planned in the herd queue (corral), while the
- * herd is under its limit; one animal per plan, so that each starts as soon
+ * herd is under its limit (the entity limit of the animal's training
+ * category); one animal per plan, so that each starts as soon
  * as its price is saved. The queue's weight follows the phase
  * (herdPriority); the phase research, whose queue weighs more, is paid
  * first. Food that piles up in the stores (more than 400 beyond the
@@ -499,8 +489,9 @@ NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
  */
 export function planKeptAnimal(gameState, queues, template, cls)
 {
-	const limit = gameState.getEntityLimits().Cattle;
-	const count = gameState.getEntityCounts().Cattle || 0;
+	const category = gameState.getTemplate(template)?.trainingCategory() || "Cattle";
+	const limit = gameState.getEntityLimits()[category];
+	const count = gameState.getEntityCounts()[category] || 0;
 	if (limit === undefined || count >= limit)
 		return;
 	const trainers = keptTrainers(gameState, template, cls);
@@ -571,8 +562,10 @@ export function fullHerdCull(gameState, state)
 		.filter(ent => ent.getMetadata(PlayerID, "slaughter"));
 	if (marked.length && count <= limit)
 		return;
+	// Cattle only: a Horse has a limit of its own, its slaughter frees no place.
 	const grown = gameState.getOwnUnits().filter(filters.byClass("Kept")).toEntityArray()
-		.find(ent => !ent.getMetadata(PlayerID, "slaughter") && ent.resourceSupplyAmount() >= ent.resourceSupplyMax());
+		.find(ent => ent.hasClass("Cattle") && !ent.getMetadata(PlayerID, "slaughter") &&
+			ent.resourceSupplyAmount() >= ent.resourceSupplyMax());
 	if (!grown)
 		return;
 	grown.setMetadata(PlayerID, "slaughter", true);
@@ -728,123 +721,6 @@ NeolithicManager.prototype.buildDitch = function(gameState, civ)
 		"queued": false
 	});
 	this.ditchOrdered = true;
-};
-
-/**
- * Flint camps, one plan at a time. "colony" (Phase 2 and later): Petra
- * plants its secondary centres beside distant flint (headquarters.js), and
- * each of them gets a flint camp next to the nearest flint in its territory.
- * "border": a camp whose territory reaches out is placed at the edge of the
- * territory nearest to a flint outcrop outside it.
- */
-NeolithicManager.prototype.buildFlintCamps = function(gameState, queues, civ)
-{
-	if (civ.flintCampAt == "border")
-	{
-		this.buildBorderFlintCamp(gameState, queues, civ);
-		return;
-	}
-	if (!civ.flintCamp || gameState.currentPhase() < 2 || queues.dropsites.hasQueuedUnits() ||
-		!gameState.ai.HQ.canBuild(gameState, civ.flintCamp))
-		return;
-	const camps = gameState.getOwnStructures().filter(ent => ent.templateName() == civ.flintCamp).toEntityArray();
-	const supplies = gameState.getResourceSupplies("metal");
-	for (const centre of gameState.getOwnEntitiesByClass("CivCentre", true).filter(filters.isBuilt()).values())
-	{
-		const origin = centre.position();
-		if (!origin || centre.hasClass("CivilCentre") && !centre.hasClass("Colony"))
-			continue;
-		if (this.flintCampFor[centre.id()] ||
-			camps.some(camp => camp.position() && SquareVectorDistance(origin, camp.position()) < 90 * 90))
-			continue;
-		let flint;
-		let flintDistance = 70 * 70;
-		for (const supply of supplies.values())
-		{
-			const distance = supply.position() ? SquareVectorDistance(origin, supply.position()) : Infinity;
-			if (distance < flintDistance)
-			{
-				flintDistance = distance;
-				flint = supply;
-			}
-		}
-		if (!flint)
-			continue;
-		// Halfway between the centre and the flint, so that the camp stays in the territory.
-		const position = [(origin[0] + flint.position()[0]) / 2, (origin[1] + flint.position()[1]) / 2];
-		queues.dropsites.addPlan(new ConstructionPlan(gameState, civ.flintCamp,
-			{ "base": centre.getMetadata(PlayerID, "base"), "type": "metal" }, position));
-		this.flintCampFor[centre.id()] = true;
-		return;
-	}
-};
-
-/**
- * Border flint camp (from a population of 30; one in Phase 1, then one more
- * every 3 minutes): the flint supply outside the
- * territory nearest to one of our civic centres, without a flint dropsite
- * near it, gets a camp on the last own ground on the way from the supply
- * to the centre, close enough for the camp's territory to take it in.
- */
-NeolithicManager.prototype.buildBorderFlintCamp = function(gameState, queues, civ)
-{
-	if (gameState.getPopulation() < 30 || queues.dropsites.hasQueuedUnits() ||
-		gameState.ai.HQ.saveResources || !gameState.ai.HQ.canBuild(gameState, civ.flintCamp))
-		return;
-	const built = gameState.getOwnStructures().filter(ent => ent.templateName() == civ.flintCamp).length;
-	if (built >= 1 && gameState.currentPhase() < 2 || gameState.ai.elapsedTime < this.flintCampTime + 180)
-		return;
-	const territory = gameState.ai.HQ.territoryMap;
-	const centres = gameState.getOwnEntitiesByClass("CivCentre", true).filter(filters.isBuilt()).toEntityArray()
-		.filter(ent => ent.position());
-	const dropsites = gameState.getOwnStructures().filter(filters.byClass("DropsiteMetal")).toEntityArray()
-		.filter(ent => ent.position());
-	let best;
-	let bestDistance = 200 * 200;
-	for (const supply of gameState.getResourceSupplies("metal").values())
-	{
-		const position = supply.position();
-		if (!position || territory.getOwner(position) == PlayerID || this.flintCampFor[supply.id()])
-			continue;
-		if (dropsites.some(ent => SquareVectorDistance(ent.position(), position) < 45 * 45))
-			continue;
-		for (const centre of centres)
-		{
-			const distance = SquareVectorDistance(centre.position(), position);
-			if (distance < bestDistance)
-			{
-				bestDistance = distance;
-				best = [supply, centre];
-			}
-		}
-	}
-	if (!best)
-		return;
-	const [supply, centre] = best;
-	const from = supply.position();
-	const to = centre.position();
-	const length = Math.sqrt(bestDistance);
-	// Walk from the supply towards the centre, 4 m at a time, to the first own
-	// ground at least 12 m from the supply; it must stay within 35 m of the
-	// supply for the camp's 40 m territory to take the outcrop in.
-	let site;
-	for (let along = 12; along <= Math.min(35, length); along += 4)
-	{
-		const point = [from[0] + (to[0] - from[0]) * along / length, from[1] + (to[1] - from[1]) * along / length];
-		if (territory.getOwner(point) == PlayerID)
-		{
-			site = point;
-			break;
-		}
-	}
-	// Remembered either way: an outcrop too far from the border is retried by
-	// no one, and the next call looks at the next one.
-	this.flintCampFor[supply.id()] = true;
-	if (!site)
-		return;
-	queues.dropsites.addPlan(new ConstructionPlan(gameState, civ.flintCamp,
-		{ "base": centre.getMetadata(PlayerID, "base"), "type": "metal" }, site));
-	this.flintCampTime = gameState.ai.elapsedTime;
 };
 
 /**
@@ -1081,9 +957,7 @@ NeolithicManager.prototype.Serialize = function()
 		"scoutStep": this.scoutStep,
 		"ditchOrdered": this.ditchOrdered,
 		"ditchRetry": this.ditchRetry,
-		"flintCampFor": this.flintCampFor,
 		"herders": this.herders,
-		"flintCampTime": this.flintCampTime,
 		"herdPhase": this.herdPhase,
 		"nextCull": this.nextCull
 	};
