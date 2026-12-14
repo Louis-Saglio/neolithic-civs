@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Repaint 0 A.D.'s skeletal clothing and face textures for the Linear Pottery people.
 
-    tools/build_skins.py      # writes mod/art/textures/skins/skeletal/neolithic/*.png, props/head/neolithic/*.png
+    tools/build_skins.py              # writes mod/art/textures/skins/skeletal/neolithic/*.png, props/...
+    tools/build_skins.py lbk_tunic_01  # only these textures
 
 The people's bodies are vanilla skeletal meshes (the animations only fit those),
 so a person's clothing is nothing but a 256x256 texture laid out on the vanilla
@@ -54,6 +55,7 @@ living it is a hypothesis (docs/civs/linear-pottery.md, section 14).
 """
 
 import io
+import sys
 import zipfile
 from pathlib import Path
 
@@ -243,18 +245,6 @@ def chevrons(rgb: np.ndarray, rows: tuple[int, int], colour=OCHRE, period: int =
     return out
 
 
-def dress_map() -> texture_maps.TexelMap:
-    """Where the dress layout's texels lie on the woman's body (f_dress)."""
-    model = pf.read_pmd(pf.vanilla("art/meshes/skeletal/new/f_dress.dae"))
-    return texture_maps.position_map(model, (256, 256))
-
-
-def body_map() -> texture_maps.TexelMap:
-    """Where the male layout's texels lie on the body (m_pants: the bare body, every texel skin or cloth)."""
-    model = pf.read_pmd(pf.vanilla("art/meshes/skeletal/new/m_pants.dae"))
-    return texture_maps.position_map(model, (256, 256))
-
-
 def ochre_stripes(rgb: np.ndarray, mask: np.ndarray, period: float, seed: int, strength: float = 0.7) -> np.ndarray:
     """Bands of ochre painted across the body by hand: wavy, broken, of uneven strength."""
     h, w = mask.shape
@@ -267,12 +257,153 @@ def ochre_stripes(rgb: np.ndarray, mask: np.ndarray, period: float, seed: int, s
     return rgb * (1 - paint[..., None]) + (OCHRE * (0.85 + 0.3 * luminance(rgb)[..., None])) * paint[..., None]
 
 
-# --------------------------------------------------------------------------- tunics
+# --------------------------------------------------------------------------- where texels lie on the body
+
+_MAPS: dict[str, texture_maps.TexelMap] = {}
+ARM_BONES = (4, 5, 6, 19, 20, 21)
+TORSO_BONES = (0, 1, 3)
 
 
-def tunic_base(n: int, cloth_colour, contrast: float = 0.5, leather: bool = False) -> np.ndarray:
+def body_texels(mesh: str) -> texture_maps.TexelMap:
+    """The position map of a vanilla body (cached): every texel's bind-pose point and bone."""
+    if mesh not in _MAPS:
+        _MAPS[mesh] = texture_maps.position_map(
+            pf.read_pmd(pf.vanilla(f"art/meshes/skeletal/new/{mesh}.dae")), (256, 256)
+        )
+    return _MAPS[mesh]
+
+
+def dress_map() -> texture_maps.TexelMap:
+    """Where the dress layout's texels lie on the woman's body (f_dress)."""
+    return body_texels("f_dress")
+
+
+def body_map() -> texture_maps.TexelMap:
+    """Where the male layout's texels lie on the body (m_pants: the bare body, every texel skin or cloth)."""
+    return body_texels("m_pants")
+
+
+def skin_mask(rgba: np.ndarray) -> np.ndarray:
+    """Bare skin of a vanilla texture: opaque, orange, saturated and light."""
+    hue, sat, val = hsv(rgba[..., :3])
+    return (rgba[..., 3] > 0.5) & (hue > 8) & (hue < 45) & (sat > 0.2) & (val > 0.4)
+
+
+def skin_tone(rgba: np.ndarray, mask: np.ndarray, tone: float) -> None:
+    """Lighter (above 1) or darker, more tanned (below 1) skin on the masked texels."""
+    if tone == 1.0:
+        return
+    warm = np.array([1.0, 0.96, 0.9]) if tone < 1 else np.array([1.0, 1.0, 1.0])
+    rgba[mask, :3] = np.clip(rgba[mask, :3] * tone * warm, 0, 1)
+
+
+def bands(rgb: np.ndarray, mask: np.ndarray, texels: texture_maps.TexelMap, spans, contrast: float = 0.4) -> np.ndarray:
+    """Woven or painted bands round the body: `spans` of (low, high, colour) in body height (mesh units,
+    3.85 tall), on the masked cloth of the torso and the hips only (the arms lie at chest height in the
+    bind pose)."""
+    y = texels.position[..., 1]
+    torso = texels.covered & ~np.isin(texels.bone, ARM_BONES)
+    for low, high, colour in spans:
+        rgb = tinted(rgb, mask & torso & (y >= low) & (y < high), colour, contrast=contrast, smooth=1)
+    return rgb
+
+
+def around(texels: texture_maps.TexelMap) -> np.ndarray:
+    """The angle of each texel round the body's vertical axis, 0 at the front (-Z), in [-pi, pi]."""
+    p = texels.position
+    return np.arctan2(p[..., 0], -p[..., 2])
+
+
+def spirals(rgb: np.ndarray, mask: np.ndarray, texels: texture_maps.TexelMap, low: float, high: float) -> np.ndarray:
+    """A band of running spirals as on the painted pottery (dark brown-black and red on the cloth): a red
+    ground between two dark lines, dark S-curves linking round eyes. Body height `low` to `high`."""
+    y = texels.position[..., 1]
+    theta = around(texels)
+    torso = mask & texels.covered & ~np.isin(texels.bone, ARM_BONES) & (y >= low) & (y < high)
+    v = (y - low) / (high - low)  # 0..1 up the band
+    u = (theta / (2 * np.pi) + 0.5) * 9  # nine spirals round the body
+    du, dv = (u % 1) - 0.5, (v - 0.5) * (high - low) / 0.42
+    r = np.hypot(du, dv)
+    phase = np.arctan2(dv, du) / (2 * np.pi)
+    coil = np.abs(((r * 3.2 - phase) % 1) - 0.5) < 0.17  # an Archimedean spiral
+    eye = r < 0.08
+    link = np.abs(dv + 0.32 * np.sin((u % 1) * 2 * np.pi)) < 0.06
+    dark = np.array([0.13, 0.08, 0.06])
+    red = np.array([0.56, 0.17, 0.1])
+    out = rgb.copy()
+    ground = torso & (r < 0.5)
+    out[ground] = out[ground] * 0.35 + red * 0.65
+    for m in (coil & (r < 0.45), eye, link, (v < 0.06) | (v > 0.94)):
+        sel = torso & m
+        out[sel] = dark * (0.9 + 0.2 * luminance(rgb[sel])[:, None])
+    return out
+
+
+def copper_plates(rgb: np.ndarray, mask: np.ndarray, texels: texture_maps.TexelMap, rows_at, seed: int) -> np.ndarray:
+    """Small copper plates sewn on in rows (Cucuteni-Trypillia): bright squares on the masked cloth at the
+    body heights `rows_at`."""
+    y = texels.position[..., 1]
+    theta = around(texels)
+    torso = mask & texels.covered & ~np.isin(texels.bone, ARM_BONES)
+    out = rgb.copy()
+    rng = np.random.default_rng(seed)
+    for level in rows_at:
+        for a in np.linspace(-np.pi, np.pi, 22, endpoint=False) + rng.uniform(0, 0.1):
+            plate = torso & (np.abs(y - level) < 0.035) & (np.abs(((theta - a + np.pi) % (2 * np.pi)) - np.pi) < 0.07)
+            out[plate] = np.array([0.78, 0.48, 0.26]) * (0.8 + 0.3 * rng.random())
+    return out
+
+
+def body_lines(rgb: np.ndarray, mask: np.ndarray, texels: texture_maps.TexelMap, colour, seed: int) -> np.ndarray:
+    """Thick painted lines round the legs and the body, as on the Cucuteni-Trypillia figurines (from above
+    the ankles up to the torso), on the masked skin and cloth."""
+    y = texels.position[..., 1]
+    wobble = (noise(y.shape, seed, cells=(3, 7)) - 0.5) * 0.05
+    line = np.abs(((y + wobble) / 0.19) % 1 - 0.5) < 0.12
+    paint = mask & texels.covered & line & (y > 0.35) & (y < 3.0)
+    out = rgb.copy()
+    out[paint] = out[paint] * 0.25 + np.array(colour) * 0.75
+    return out
+
+
+def fur_hem(rgb: np.ndarray, mask: np.ndarray, texels: texture_maps.TexelMap, below: float, dark, light, seed: int):
+    """A strip of fur, hair on, along the hem of a hide garment (everything of `mask` below `below`)."""
+    y = texels.position[..., 1]
+    strip = mask & texels.covered & (y < below)
+    out = rgb.copy()
+    pelt = fur(mask.shape, seed, dark, light)
+    out[strip] = pelt[strip]
+    return out
+
+
+def spotted(rgb: np.ndarray, mask: np.ndarray, seed: int, colour=(0.82, 0.74, 0.6)) -> np.ndarray:
+    """Pale spots on a hide (a roe deer's or a calf's coat)."""
+    spots = noise(mask.shape, seed, cells=(20, 34)) > 0.72
+    spots = blur(spots.astype(np.float64), 1) > 0.5
+    out = rgb.copy()
+    sel = mask & spots
+    out[sel] = out[sel] * 0.35 + np.array(colour) * 0.65
+    return out
+
+
+def piebald(rgb: np.ndarray, mask: np.ndarray, seed: int, colour) -> np.ndarray:
+    """Large patches of another colour on a pelt (a white goat with brown patches)."""
+    patches = noise(mask.shape, seed, cells=(3, 5, 9)) > 0.55
+    out = rgb.copy()
+    sel = mask & patches
+    out[sel] = out[sel] * 0.3 + np.array(colour) * 0.7 * (0.8 + 0.4 * luminance(rgb[sel]))[:, None]
+    return out
+
+
+# --------------------------------------------------------------------------- tunics (m_tunic_short, m_tunic_long)
+
+
+def tunic_base(
+    n: int, cloth_colour, contrast: float = 0.5, leather: bool = False, legs=None, hem: bool = True
+) -> np.ndarray:
     """The man's tunic: the vanilla cloth (a grey, player-coloured area) becomes linen or leather."""
     img = load_vanilla(f"skeletal/germ/tunic_legwraps_01_0{n}.png")
+    legs = legs or LEATHER[n - 1]
     cloth = img[..., 3] < 0.5
     body, sleeves = cloth.copy(), cloth.copy()
     body[:64] = False
@@ -284,108 +415,166 @@ def tunic_base(n: int, cloth_colour, contrast: float = 0.5, leather: bool = Fals
     # The diagonal strap: plain hide (its stitching blurred out).
     _, _sat, val = hsv(img[..., :3])
     strap = (~cloth) & region(cloth.shape, slice(64, 166)) & (val < 0.5)
-    rgb = tinted(rgb, strap, tuple(np.array(LEATHER[n - 1]) * 0.8), contrast=0.4, smooth=1)
+    rgb = tinted(rgb, strap, tuple(np.array(legs) * 0.8), contrast=0.4, smooth=1)
     # Top strip: hide leggings, bast or hide bindings round the shins, soft hide shoes.
-    rgb = hide_grain(rgb, region(cloth.shape, *LEGGINGS), LEATHER[n - 1], seed=10 + n)
-    rgb = bindings(rgb, tuple(np.array(LEATHER[n - 1]) * 1.25), seed=20 + n)
-    rgb = hide_grain(rgb, region(cloth.shape, *SHOES), tuple(np.array(LEATHER[n - 1]) * 0.7), seed=30 + n)
-    rgb = cord_belt(rgb, BELT_ROWS, img[..., 3], tuple(np.array(LEATHER[n - 1]) * 0.85))
+    rgb = hide_grain(rgb, region(cloth.shape, *LEGGINGS), legs, seed=10 + n)
+    rgb = bindings(rgb, tuple(np.array(legs) * 1.25), seed=20 + n)
+    rgb = hide_grain(rgb, region(cloth.shape, *SHOES), tuple(np.array(legs) * 0.7), seed=30 + n)
+    rgb = cord_belt(rgb, BELT_ROWS, img[..., 3], tuple(np.array(legs) * 0.85))
     rgba = np.concatenate([rgb, np.ones_like(img[..., :1])], axis=-1)
-    hem_band(rgba, TUNIC_HEM)
-    if leather:
-        # The champions' leather tunic: a broad dyed hem and a sash, colour mass for the battle.
-        dyed(rgba, region(cloth.shape, LEATHER_HEM_ROWS), 60 + n)
-        dyed(rgba, region(cloth.shape, SASH_ROWS), 64 + n)
+    if hem:
+        hem_band(rgba, TUNIC_HEM)
     return rgba
 
 
-def tunics() -> None:
-    for n in (1, 2, 3):
-        linen = tunic_base(n, LINEN[n - 1])
-        save(linen, OUT, f"lbk_tunic_0{n}")
-        painted = linen.copy()
-        painted[..., :3] = chevrons(painted[..., :3], (96, 128))
-        save(painted, OUT, f"lbk_tunic_ochre_0{n}")
-        save(tunic_base(n, TUNIC_LEATHER[n - 1], contrast=0.6, leather=True), OUT, f"lbk_leather_0{n}")
-        save(pelt_tunic(n), OUT, f"lbk_pelt_0{n}")
-
-
-# Goat or sheep skins worn with the hair on (a hypothesis, as all clothing): grey-brown, between the pale
-# linen of the Adze-men and the brown leather of the champions in value.
-PELT = [
-    ((0.2, 0.17, 0.14), (0.56, 0.5, 0.42)),
-    ((0.17, 0.14, 0.11), (0.5, 0.43, 0.35)),
-    ((0.22, 0.2, 0.18), (0.6, 0.56, 0.5)),
-]
-
-
-def pelt_tunic(n: int) -> np.ndarray:
-    """The Clubman's tunic: the vanilla tunic's cloth turned into a skin with its hair on (streaks down the
-    body, darker patches), the hem band in the owner's colour as on the linen tunics."""
-    rgba = tunic_base(n, PELT[n - 1][1], contrast=0.4)
+def tunic(
+    cloth_colour,
+    n: int = 1,
+    contrast: float = 0.5,
+    leather: bool = False,
+    legs=None,
+    skin: float = 1.0,
+    spans=(),
+    pelt=None,
+    patches=None,
+    chevron: bool = False,
+    spiral: tuple[float, float] | None = None,
+    copper=(),
+    lines=None,
+    hem_fur=None,
+    dyed_hem: bool = False,
+    seed: int = 0,
+) -> np.ndarray:
+    """A tunic of any of the three civilisations, on the layout of m_tunic_short (and m_tunic_long):
+    the cloth or hide (`leather`), or a skin with its hair on (`pelt` = dark, light colours, with
+    `patches` of another colour), woven or painted `spans` round the body, ochre `chevron`s, a band of
+    pottery `spiral`s, sewn `copper` plates at body heights, painted body `lines`, a fur strip at the hem
+    (`hem_fur` = height, dark, light), the leggings' colour and the skin's tone. The hem band is the owner's
+    colour (`dyed_hem`: a broad dyed hem and a sash, the champions' colour mass)."""
     img = load_vanilla(f"skeletal/germ/tunic_legwraps_01_0{n}.png")
     cloth = img[..., 3] < 0.5
-    hair = fur(cloth.shape, 140 + n, *PELT[n - 1])
-    hem = region(cloth.shape, *TUNIC_HEM)
-    mask = cloth & ~hem
-    rgba[mask, :3] = hair[mask] * (0.8 + 0.25 * luminance(rgba[..., :3])[mask])[:, None]
+    rgba = tunic_base(n, cloth_colour, contrast, leather, legs)
+    texels = body_texels("m_tunic_short")
+    body = cloth & ~region(cloth.shape, *TUNIC_HEM)
+    rgb = rgba[..., :3]
+    if pelt is not None:
+        hair = fur(cloth.shape, 140 + n + seed, *pelt)
+        rgb[body] = hair[body] * (0.8 + 0.25 * luminance(rgb)[body])[:, None]
+        if patches is not None:
+            rgb = piebald(rgb, body, 150 + seed, patches)
+    rgb = bands(rgb, body, texels, spans)
+    if chevron:
+        rgb = chevrons(rgb, (96, 128))
+    if spiral:
+        rgb = spirals(rgb, body, texels, *spiral)
+    if copper:
+        rgb = copper_plates(rgb, body, texels, copper, 160 + seed)
+    if hem_fur:
+        rgb = fur_hem(rgb, body, texels, *hem_fur, seed=170 + seed)
+    rgba[..., :3] = rgb
+    if lines is not None:
+        rgba[..., :3] = body_lines(rgba[..., :3], skin_mask(img), body_texels("m_tunic_short"), lines, 180 + seed)
+    skin_tone(rgba, skin_mask(img), skin)
+    if dyed_hem:
+        dyed(rgba, region(cloth.shape, LEATHER_HEM_ROWS), 60 + n + seed)
+        dyed(rgba, region(cloth.shape, SASH_ROWS), 64 + n + seed)
     return rgba
 
 
 # --------------------------------------------------------------------------- bare-armed bodies (m_pants)
 
 
-def pants_base(n: int, vest: bool, seed: int) -> np.ndarray:
+def pants_base(
+    n: int,
+    vest: bool,
+    seed: int,
+    vest_colour=None,
+    legs=None,
+    wrap: bool = True,
+    edge: float = 0.6,
+) -> np.ndarray:
     """Bare skin above the waist (vanilla's Gaul), hide leggings and loincloth below, a sash in the
     owner's colour where the Gaul wears a cord belt. With `vest`, a sleeveless hide vest on the torso,
-    cut like the tunic (its neck opening and armholes)."""
+    cut like the tunic (its neck opening and armholes), of `vest_colour` (default: the leather's)."""
     img = load_vanilla("skeletal/gaul/pants_basic_01.png")
     rgb = img[..., :3].copy()
     shape = rgb.shape[:2]
-    leather = LEATHER[n - 1]
+    leather = legs or LEATHER[n - 1]
     rgb = hide_grain(rgb, region(shape, *PANTS_LEGS), leather, seed=seed)
     rgb = hide_grain(rgb, region(shape, *PANTS_FEET), tuple(np.array(leather) * 0.7), seed=seed + 1)
     rgb = hide_grain(rgb, region(shape, slice(176, 256)), tuple(np.array(leather) * 0.85), seed=seed + 2)
     if vest:
-        tunic = load_vanilla("skeletal/germ/tunic_legwraps_01_01.png")
-        hue, sat, val = hsv(tunic[..., :3])
-        skin = (tunic[..., 3] > 0.5) & (hue > 8) & (hue < 45) & (sat > 0.2) & (val > 0.45)
-        strap = (tunic[..., 3] > 0.5) & (val < 0.5)
-        cut = ~skin & region(shape, slice(64, 162))
-        rgb = hide_grain(rgb, cut, tuple(np.array(leather) * 1.15), seed=seed + 3, depth=0.25)
+        cut, strap = vest_cut(shape)
+        rgb = hide_grain(rgb, cut, vest_colour or tuple(np.array(leather) * 1.15), seed=seed + 3, depth=0.25)
         rgb[strap & cut] *= 0.62  # the quiver strap across the chest
         # A darker, rolled edge round the neck and armholes.
-        edge = texture_maps.grow(~cut, 2) & cut & region(shape, slice(64, 140))
-        rgb[edge] *= 0.6
+        rim = texture_maps.grow(~cut, 2) & cut & region(shape, slice(64, 140))
+        rgb[rim] *= edge
     rgba = np.concatenate([rgb, np.ones_like(img[..., :1])], axis=-1)
-    # A broad hip wrap in the owner's colour, from the waist to mid-thigh: a sash alone is too thin to tell
-    # the sides apart in a battle.
-    dyed(rgba, region(shape, HIP_WRAP_ROWS), seed + 4)
+    if wrap:
+        # A broad hip wrap in the owner's colour, from the waist to mid-thigh: a sash alone is too thin to tell
+        # the sides apart in a battle.
+        dyed(rgba, region(shape, HIP_WRAP_ROWS), seed + 4)
     return rgba
 
 
-def bare_bodies() -> None:
+def vest_cut(shape) -> tuple[np.ndarray, np.ndarray]:
+    """The vest's cloth (the tunic's torso without its skin) and the strap across the chest."""
+    tunic_img = load_vanilla("skeletal/germ/tunic_legwraps_01_01.png")
+    hue, sat, val = hsv(tunic_img[..., :3])
+    skin = (tunic_img[..., 3] > 0.5) & (hue > 8) & (hue < 45) & (sat > 0.2) & (val > 0.45)
+    strap = (tunic_img[..., 3] > 0.5) & (val < 0.5)
+    return ~skin & region(shape, slice(64, 162)), strap
+
+
+def bare(
+    n: int = 1,
+    vest=None,
+    legs=None,
+    skin: float = 1.0,
+    seed: int = 0,
+    spots=None,
+    vest_fur=None,
+    arms_ochre: bool = False,
+    torso_ochre: bool = False,
+    ochre_strength: float = 0.75,
+    lines=None,
+) -> np.ndarray:
+    """A bare-armed man on m_pants: a sleeveless hide `vest` of that colour (None: a bare chest), `spots`
+    on it (a pale colour), a fur rim (`vest_fur` = dark, light) round its edges, ochre on the arms or the
+    torso and arms, painted body `lines`, the leggings' colour, the skin's tone."""
     texels = body_map()
     pos, bone = texels.position, texels.bone
-    arms = np.isin(bone, (4, 5, 6, 19, 20, 21)) & region(bone.shape, *ARMS)
-    torso = np.isin(bone, (1, 2, 3)) & region(bone.shape, slice(64, 158)) & (pos[..., 1] > 2.45)
-    for n in (1, 2, 3):
-        vest = pants_base(n, True, 50 + 10 * n)
-        save(vest, OUT, f"lbk_vest_0{n}")
-        painted = vest.copy()
-        painted[..., :3] = ochre_stripes(painted[..., :3], arms, 9, 70 + n, 0.65)
-        save(painted, OUT, f"lbk_vest_ochre_0{n}")
-        raider = pants_base(n, False, 80 + 10 * n)
-        raider[..., :3] = ochre_stripes(raider[..., :3], torso | arms, 11, 90 + n, 0.75)
-        save(raider, OUT, f"lbk_raider_0{n}")
-        save(miner(n, texels), OUT, f"lbk_miner_0{n}")
+    shape = bone.shape
+    rgba = pants_base(n, vest is not None, 50 + 10 * n + seed, vest, legs)
+    img = load_vanilla("skeletal/gaul/pants_basic_01.png")
+    skin_texels = skin_mask(img) & ~region(shape, HIP_WRAP_ROWS)
+    if vest is not None:
+        cut, _strap = vest_cut(shape)
+        skin_texels &= ~cut
+        if spots:
+            rgba[..., :3] = spotted(rgba[..., :3], cut, 190 + seed, spots)
+        if vest_fur:
+            rim = texture_maps.grow(~cut, 4) & cut & region(shape, slice(64, 162))
+            pelt = fur(shape, 200 + seed, *vest_fur)
+            rgba[rim, :3] = pelt[rim]
+    arms = np.isin(bone, ARM_BONES) & region(shape, *ARMS)
+    torso = np.isin(bone, (1, 2, 3)) & region(shape, slice(64, 158)) & (pos[..., 1] > 2.45)
+    if arms_ochre:
+        rgba[..., :3] = ochre_stripes(rgba[..., :3], arms, 9, 70 + n + seed, 0.65)
+    if torso_ochre:
+        rgba[..., :3] = ochre_stripes(rgba[..., :3], torso | arms, 11, 90 + n + seed, ochre_strength)
+    if lines is not None:
+        rgba[..., :3] = body_lines(rgba[..., :3], skin_texels | region(shape, *PANTS_LEGS), texels, lines, 210 + seed)
+    skin_tone(rgba, skin_texels, skin)
+    return rgba
 
 
 MINER_APRON = [(0.24, 0.17, 0.11), (0.2, 0.14, 0.1), (0.28, 0.2, 0.13)]
 CHALK = np.array([0.8, 0.78, 0.73])
 
 
-def miner(n: int, texels: texture_maps.TexelMap) -> np.ndarray:
+def miner(n: int, texels: texture_maps.TexelMap, dust: float = 1.0) -> np.ndarray:
     """The Flint miner: bare body and leggings whitened by the chalk and loam of the pits (thickest on the
     legs and forearms), a dark leather apron over the front from the chest to the knees."""
     rgba = pants_base(n, False, 150 + 10 * n)
@@ -393,7 +582,7 @@ def miner(n: int, texels: texture_maps.TexelMap) -> np.ndarray:
     covered = texels.covered & (rgba[..., 3] > 0.5)
     blotch = noise(covered.shape, 160 + n, cells=(12, 30, 70))
     low = np.clip((1.9 - y) / 1.6, 0, 1)  # the legs, most dust at the feet
-    amount = np.clip(0.3 + 0.45 * low, 0, 0.75) * np.clip(blotch * 1.4 - 0.15, 0, 1)
+    amount = np.clip((0.3 + 0.45 * low) * dust, 0, 0.85) * np.clip(blotch * 1.4 - 0.15, 0, 1)
     amount[~covered] = 0
     rgba[..., :3] = (
         rgba[..., :3] * (1 - amount[..., None]) + CHALK * (0.85 + 0.2 * blotch[..., None]) * amount[..., None]
@@ -407,12 +596,24 @@ def miner(n: int, texels: texture_maps.TexelMap) -> np.ndarray:
     return rgba
 
 
-# --------------------------------------------------------------------------- dresses
+# --------------------------------------------------------------------------- dresses (f_dress)
 
 
-def dress(n: int) -> None:
-    """Woman's dress: the vanilla dress is dyed ochre; it becomes undyed linen, the belt and pouch stay hide.
-    The vanilla weave is coarse speckle, which reads as noise from afar: it is smoothed."""
+def dress(
+    cloth_colour,
+    apron=None,
+    spans=(),
+    skin: float = 1.0,
+    leather: bool = False,
+    spiral: tuple[float, float] | None = None,
+    copper=(),
+    hem_fur=None,
+    seed: int = 0,
+) -> np.ndarray:
+    """A woman's dress (the vanilla dress, dyed ochre, as undyed cloth or hide): an `apron` of hide of that
+    colour tied over the front of the skirt (None: no apron), `spans` of woven or painted bands, a band of
+    `spiral`s, `copper` plates, a fur strip at the hem, the skin's tone. The vanilla weave is coarse speckle,
+    which reads as noise from afar: it is smoothed."""
     img = load_vanilla("skeletal/germ/dress_female_01_01.png")  # the other two are dyed differently
     hue, sat, val = hsv(img[..., :3])
     # The belt and pouch are dark and brown, the neckline skin is pale pink.
@@ -422,24 +623,35 @@ def dress(n: int) -> None:
     body, strip = cloth.copy(), cloth.copy()
     body[:64] = False
     strip[64:] = False
-    rgb = tinted(img[..., :3], body, LINEN[n - 1], contrast=0.45, smooth=2)
-    rgb = tinted(rgb, strip, LINEN[n - 1], contrast=0.35, smooth=2)  # the top strip holds sleeves and the lower skirt
-    folds = noise(body.shape, 100 + n, cells=(3, 6), stretch=(1, 4))
+    rgb = tinted(img[..., :3], body, cloth_colour, contrast=0.45, smooth=2)
+    rgb = tinted(rgb, strip, cloth_colour, contrast=0.35, smooth=2)  # the top strip holds sleeves and the lower skirt
+    folds = noise(body.shape, 100 + seed, cells=(3, 6), stretch=(1, 4))
     rgb[cloth] *= (0.9 + 0.2 * folds[cloth])[:, None]
+    if leather:
+        rgb = hide_grain(rgb, cloth, cloth_colour, seed=105 + seed, depth=0.2)
     # Painted on the body (f_dress: front at -Z, 3.86 high): the vanilla's hard shadow under the breasts is
-    # softened, and a darker apron of hide is tied over the front of the skirt, so that the palest figure of
-    # the set gets a second value.
+    # softened, and an apron of hide may be tied over the front of the skirt, a second value.
     texels = dress_map()
     y, z, x = texels.position[..., 1], texels.position[..., 2], texels.position[..., 0]
     chest = texels.covered & (y > 2.35) & (y < 2.95) & (z < 0.0) & cloth
-    rgb[chest] = 0.45 * rgb[chest] + 0.55 * np.array(LINEN[n - 1]) * (0.85 + 0.15 * folds[chest])[:, None]
-    apron = texels.covered & (y > 1.05) & (y < 2.3) & (z < -0.02) & (np.abs(x) < 0.5) & cloth
-    hide = hide_grain(np.zeros_like(rgb), np.ones(apron.shape, bool), APRON[n - 1], seed=110 + n, depth=0.22)
-    rgb[apron] = hide[apron] * (0.85 + 0.25 * folds[apron])[:, None]
+    rgb[chest] = 0.45 * rgb[chest] + 0.55 * np.array(cloth_colour) * (0.85 + 0.15 * folds[chest])[:, None]
+    hem = region(cloth.shape, *DRESS_HEM)
+    rgb = bands(rgb, cloth & ~hem, texels, spans)
+    if spiral:
+        rgb = spirals(rgb, cloth & ~hem, texels, *spiral)
+    if copper:
+        rgb = copper_plates(rgb, cloth & ~hem, texels, copper, 220 + seed)
+    if hem_fur:
+        rgb = fur_hem(rgb, cloth & ~hem, texels, *hem_fur, seed=230 + seed)
+    if apron is not None:
+        front = texels.covered & (y > 1.05) & (y < 2.3) & (z < -0.02) & (np.abs(x) < 0.5) & cloth
+        hide = hide_grain(np.zeros_like(rgb), np.ones(front.shape, bool), apron, seed=110 + seed, depth=0.22)
+        rgb[front] = hide[front] * (0.85 + 0.25 * folds[front])[:, None]
     rgba = np.concatenate([rgb, img[..., 3:]], axis=-1)
     rgba[..., 3] = 1.0
     hem_band(rgba, DRESS_HEM)
-    save(rgba, OUT, f"lbk_dress_0{n}")
+    skin_tone(rgba, skin_mask(img) & ~cloth, skin)
+    return rgba
 
 
 # --------------------------------------------------------------------------- mantles
@@ -476,53 +688,311 @@ def with_edge(rgb, height, alpha_edge: float, seed: int = 300) -> np.ndarray:
     return rgba
 
 
-def mantles() -> None:
-    def wrap(height, covered):  # noqa: ARG001 (one signature for every painter)
-        hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), (0.46, 0.33, 0.21), 201, 0.3)
+def hide_mantle(colour, edge: float = 0.12, seed: int = 201, depth: float = 0.3):
+    """A painter: a tanned hide, darker at the hem, its edge (below `edge` of the height) in the owner's colour."""
+
+    def paint(height, covered):  # noqa: ARG001 (one signature for every painter)
+        hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), colour, seed, depth)
         hide *= (0.75 + 0.25 * np.clip(height * 3, 0, 1))[..., None]  # the hem darker
-        return with_edge(hide, height, 0.12, seed=301)  # a dyed edge: the ranks' colour seen from behind
+        return with_edge(hide, height, edge, seed=seed + 100)
 
-    def wolf(height, covered):  # noqa: ARG001 (one signature for every painter)
-        rgb = fur(height.shape, 210, (0.16, 0.15, 0.14), (0.62, 0.58, 0.52))
-        return with_edge(rgb, height, 0.24, seed=302)  # a wide lining: the champions' colour mass
+    return paint
 
-    def brown(height, covered):  # noqa: ARG001 (one signature for every painter)
-        rgb = fur(height.shape, 220, (0.13, 0.08, 0.05), (0.52, 0.36, 0.22), spots=0.35)
-        return with_edge(rgb, height, 0.24, seed=303)
 
-    def hero(height, covered):
-        # A hide painted in the owner's colour (alpha 0), with a collar of dark fur and a hide edge.
-        # The lower part dyed (with folds, not a flat fill), the upper part the hide's own colour.
-        hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), (0.52, 0.4, 0.28), 230, 0.25)
+def fur_mantle(dark, light, edge: float = 0.24, seed: int = 210, spots: float = 0.0, collar=None):
+    """A painter: a pelt with a lining in the owner's colour below `edge` of the height; with `collar` (dark,
+    light), a collar of another fur over the shoulders, the part of a mantle seen from the front."""
+
+    def paint(height, covered):  # noqa: ARG001 (one signature for every painter)
+        rgba = with_edge(fur(height.shape, seed, dark, light, spots), height, edge, seed=seed + 92)
+        if collar:
+            top = height > 0.8
+            rgba[top, :3] = fur(height.shape, seed + 5, *collar)[top]
+            rgba[top, 3] = 1.0
+        return rgba
+
+    return paint
+
+
+def painted_mantle(colour, seed: int = 260):
+    """A painter (Cucuteni-Trypillia): a hide painted red-brown, a broad border of running spirals in dark
+    paint above an edge in the owner's colour."""
+
+    def paint(height, covered):
+        hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), colour, seed, 0.25)
+        rgba = with_edge(hide, height, 0.1, seed=seed + 1)
+        top = height > 0.8
+        rgba[top, :3] = fur(height.shape, seed + 5, *PALE_FUR)[top]
+        h, w = height.shape
+        xx = np.mgrid[0:h, 0:w][1].astype(np.float64)
+        for level in (0.17, 0.3):
+            wave = level + 0.03 * np.sin(xx / w * 2 * np.pi * 7)
+            band = covered & (np.abs(height - wave) < 0.018) & (rgba[..., 3] > 0.5)
+            rgba[band, :3] = np.array((0.11, 0.07, 0.05))
+        return rgba
+
+    return paint
+
+
+def hero_mantle(colour=(0.52, 0.4, 0.28), collar=((0.08, 0.06, 0.05), (0.36, 0.28, 0.2)), paint_bands=True, seed=230):
+    """A painter: a hide whose lower half is dyed in the owner's colour (with folds, not a flat fill), a
+    collar of dark fur and a hide edge; with `paint_bands`, a band of ochre and soot chevrons above the hem
+    (the pottery's bands, a hypothesis)."""
+
+    def paint(height, covered):
+        hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), colour, seed, 0.25)
         rgba = np.concatenate([hide, np.ones((*height.shape, 1))], axis=-1)
-        dyed(rgba, height < 0.5, 304)
-        collar = height > 0.86
-        pelt = fur(height.shape, 231, (0.08, 0.06, 0.05), (0.36, 0.28, 0.2))
-        rgba[collar, :3] = pelt[collar]
-        rgba[collar, 3] = 1
+        dyed(rgba, height < 0.5, seed + 74)
+        top = height > 0.86
+        pelt = fur(height.shape, seed + 1, *collar)
+        rgba[top, :3] = pelt[top]
+        rgba[top, 3] = 1
         hem = height < 0.04
         rgba[hem, :3] = np.array((0.3, 0.21, 0.14))
         rgba[hem, 3] = 1
-        # A band of chevrons painted in ochre and soot above the hem (the pottery's bands, a hypothesis).
-        h, w = height.shape
-        xx = np.mgrid[0:h, 0:w][1].astype(np.float64)
-        for lo, colour in ((0.1, (0.42, 0.12, 0.07)), (0.17, (0.12, 0.09, 0.07))):
-            zig = lo + 0.025 * (2 * np.abs((xx / 18) % 1 - 0.5) * 2 - 1)
-            band = covered & (np.abs(height - zig) < 0.012)
-            rgba[band, :3] = np.array(colour)
-            rgba[band, 3] = 1
+        if paint_bands:
+            h, w = height.shape
+            xx = np.mgrid[0:h, 0:w][1].astype(np.float64)
+            for lo, c in ((0.1, (0.42, 0.12, 0.07)), (0.17, (0.12, 0.09, 0.07))):
+                zig = lo + 0.025 * (2 * np.abs((xx / 18) % 1 - 0.5) * 2 - 1)
+                band = covered & (np.abs(height - zig) < 0.012)
+                rgba[band, :3] = np.array(c)
+                rgba[band, 3] = 1
         return rgba
 
-    def elder(height, covered):  # noqa: ARG001 (one signature for every painter)
-        hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), (0.42, 0.37, 0.3), 240, 0.3)
-        return with_edge(hide, height, 0.08, seed=305)
+    return paint
 
-    cape("lbk_cape_wrap", "cape_hd_cav", wrap)
-    cape("lbk_cape_wolf", "cape_hd_medium", wolf)
-    cape("lbk_cape_fur", "cape_hd_medium", brown)
-    cape("lbk_cape_hero", "cape_hd_ragged", hero)
-    cape("lbk_cape_elder", "cape_hd_medium", elder)
-    cape("lbk_cape_elder_f", "f_cape_medium", elder)
+
+# --------------------------------------------------------------------------- the looks of each civilisation
+#
+# Each table maps a texture name to the garment that paints it. Values (dark to light) and hues differ inside
+# a class so that a row of one unit shows individuals at the game's distance; the class keeps its garment type
+# and its range of values (pale linen tunics, mid hide vests on bare arms, hair-on pelts...). Clothing is a
+# hypothesis for all three (docs/civs/*.md, section 14).
+
+LINEN_CREAM, LINEN_GREY, BAST = (0.8, 0.75, 0.61), (0.56, 0.55, 0.5), (0.48, 0.37, 0.25)
+OATMEAL, NETTLE, LINEN_PALE = (0.68, 0.61, 0.47), (0.39, 0.37, 0.3), (0.84, 0.81, 0.72)
+DARK_HIDE, TAN_HIDE, RED_HIDE = (0.21, 0.15, 0.1), (0.55, 0.4, 0.25), (0.52, 0.22, 0.12)
+OCHRE_RED = tuple(OCHRE)
+SOOT = (0.16, 0.12, 0.09)
+
+LBK = {
+    # Adze-men, carriers, elders (long tunic): linen and bast, undyed, in six shades and bands.
+    "lbk_tunic_01": lambda: tunic(LINEN_CREAM, 1),
+    "lbk_tunic_02": lambda: tunic(LINEN_GREY, 2, skin=0.9),
+    "lbk_tunic_03": lambda: tunic(BAST, 3, skin=1.05, legs=DARK_HIDE),
+    "lbk_tunic_04": lambda: tunic(OATMEAL, 1, spans=[(2.55, 2.8, DARK_HIDE)], skin=0.85),
+    "lbk_tunic_05": lambda: tunic(LINEN_PALE, 2, spans=[(1.68, 1.8, OCHRE_RED), (2.95, 3.12, OCHRE_RED)], skin=1.05),
+    "lbk_tunic_06": lambda: tunic(NETTLE, 3, legs=TAN_HIDE),
+    # The Disc-mace bearers: chevrons of ochre on the tunic.
+    "lbk_tunic_ochre_01": lambda: tunic(LINEN_CREAM, 1, chevron=True, spans=[(1.6, 2.3, OCHRE_RED)]),
+    "lbk_tunic_ochre_02": lambda: tunic(OATMEAL, 2, chevron=True, spans=[(1.6, 2.3, OCHRE_RED)], skin=0.9),
+    "lbk_tunic_ochre_03": lambda: tunic(LINEN_PALE, 3, chevron=True, spans=[(1.6, 2.3, OCHRE_RED)], legs=DARK_HIDE),
+    # The champions' and heroes' leather.
+    "lbk_leather_01": lambda: tunic((0.42, 0.29, 0.18), 1, contrast=0.6, leather=True, dyed_hem=True),
+    "lbk_leather_02": lambda: tunic((0.34, 0.24, 0.16), 2, contrast=0.6, leather=True, dyed_hem=True),
+    "lbk_leather_03": lambda: tunic((0.46, 0.34, 0.22), 3, contrast=0.6, leather=True, dyed_hem=True),
+    # Clubmen: goat and sheep skins with the hair on.
+    "lbk_pelt_01": lambda: tunic((0.56, 0.5, 0.42), 1, 0.4, pelt=((0.2, 0.19, 0.18), (0.6, 0.58, 0.55))),
+    "lbk_pelt_02": lambda: tunic((0.5, 0.43, 0.35), 2, 0.4, pelt=((0.12, 0.09, 0.07), (0.44, 0.33, 0.24))),
+    "lbk_pelt_03": lambda: tunic((0.4, 0.4, 0.4), 3, 0.4, pelt=((0.05, 0.05, 0.05), (0.27, 0.25, 0.24)), seed=1),
+    "lbk_pelt_04": lambda: tunic(
+        (0.7, 0.7, 0.7), 1, 0.4, pelt=((0.42, 0.4, 0.37), (0.86, 0.83, 0.77)), patches=(0.36, 0.24, 0.15), seed=2
+    ),
+    "lbk_pelt_05": lambda: tunic((0.6, 0.5, 0.4), 2, 0.4, pelt=((0.28, 0.21, 0.14), (0.72, 0.6, 0.44)), seed=3),
+    # Bowmen: sleeveless hide vests on bare arms, quiver strap across.
+    "lbk_vest_01": lambda: bare(1, TAN_HIDE),
+    "lbk_vest_02": lambda: bare(2, DARK_HIDE, skin=1.05),
+    "lbk_vest_03": lambda: bare(3, RED_HIDE, skin=0.88, seed=1),
+    "lbk_vest_04": lambda: bare(1, (0.6, 0.42, 0.25), spots=(0.9, 0.84, 0.72), seed=2, skin=0.95),
+    "lbk_vest_05": lambda: bare(2, (0.42, 0.4, 0.36), vest_fur=((0.06, 0.05, 0.04), (0.3, 0.24, 0.18)), seed=3),
+    "lbk_vest_06": lambda: bare(3, (0.76, 0.66, 0.5), legs=DARK_HIDE, skin=0.92, seed=4),
+    "lbk_vest_ochre_01": lambda: bare(1, TAN_HIDE, arms_ochre=True),
+    "lbk_vest_ochre_02": lambda: bare(2, DARK_HIDE, arms_ochre=True, skin=1.05),
+    "lbk_vest_ochre_03": lambda: bare(3, (0.56, 0.4, 0.25), spots=(0.84, 0.76, 0.62), arms_ochre=True, seed=2),
+    # Raider bowmen and the Raid leader: bare, painted.
+    "lbk_raider_01": lambda: bare(1, torso_ochre=True, seed=30),
+    "lbk_raider_02": lambda: bare(2, torso_ochre=True, skin=0.88, seed=40),
+    "lbk_raider_03": lambda: bare(3, torso_ochre=True, skin=1.05, seed=50),
+    # Women: linen, bast and nettle dresses, with or without a hide apron, some banded.
+    "lbk_dress_01": lambda: dress(LINEN_CREAM, apron=(0.36, 0.25, 0.16), seed=1),
+    "lbk_dress_02": lambda: dress(LINEN_GREY, apron=(0.3, 0.22, 0.15), seed=2, skin=0.92),
+    "lbk_dress_03": lambda: dress(BAST, apron=(0.62, 0.52, 0.38), seed=3),
+    "lbk_dress_04": lambda: dress(OATMEAL, spans=[(2.3, 2.5, OCHRE_RED)], seed=4, skin=1.05),
+    "lbk_dress_05": lambda: dress(NETTLE, apron=(0.66, 0.6, 0.5), seed=5, skin=0.88),
+    "lbk_dress_06": lambda: dress(LINEN_PALE, apron=(0.4, 0.29, 0.19), spans=[(1.15, 1.3, SOOT)], seed=6),
+}
+# The elite rank's collar of pale fleece, seen from the front and from above.
+PALE_FUR = ((0.55, 0.52, 0.47), (0.95, 0.93, 0.88))
+LBK_MANTLES = {
+    # Advanced rank: a hide over the shoulders; elite: a long mantle of dark fur, a broad lining in the owner's colour.
+    "lbk_cape_wrap_01": ("cape_hd_cav", hide_mantle((0.5, 0.36, 0.23))),
+    "lbk_cape_wrap_02": ("cape_hd_cav", hide_mantle((0.3, 0.21, 0.14), seed=202)),
+    "lbk_cape_wrap_03": ("cape_hd_cav", hide_mantle((0.42, 0.37, 0.3), seed=203)),
+    "lbk_cape_long_01": ("cape_hd_long", fur_mantle((0.07, 0.05, 0.04), (0.36, 0.26, 0.18), 0.3, 240, collar=PALE_FUR)),
+    "lbk_cape_long_02": ("cape_hd_long", fur_mantle((0.05, 0.05, 0.05), (0.33, 0.31, 0.29), 0.3, 245, collar=PALE_FUR)),
+    "lbk_cape_wolf": ("cape_hd_medium", fur_mantle((0.16, 0.15, 0.14), (0.62, 0.58, 0.52), 0.24, 210)),
+    "lbk_cape_fur": ("cape_hd_medium", fur_mantle((0.13, 0.08, 0.05), (0.52, 0.36, 0.22), 0.24, 220, 0.35)),
+    "lbk_cape_fur_02": ("cape_hd_medium", fur_mantle((0.14, 0.06, 0.03), (0.62, 0.34, 0.16), 0.24, 225)),
+    "lbk_cape_hero": ("cape_hd_ragged", hero_mantle()),
+    "lbk_cape_elder": ("cape_hd_medium", hide_mantle((0.42, 0.37, 0.3), 0.08, 240)),
+    "lbk_cape_elder_02": ("cape_hd_medium", hide_mantle((0.36, 0.27, 0.19), 0.08, 241)),
+    "lbk_cape_elder_f": ("f_cape_medium", hide_mantle((0.42, 0.37, 0.3), 0.08, 240)),
+    "lbk_cape_elder_f_02": ("f_cape_medium", hide_mantle((0.5, 0.42, 0.32), 0.08, 242)),
+}
+
+# Cucuteni-Trypillia: undyed flax (paler and warmer than the Linear Pottery linen), red-brown dyed or painted
+# cloth for the warriors (the red of the painted pottery and of the figurines' body lines, a hypothesis),
+# copper plates sewn on, pottery spirals for champions and heroes.
+FLAX, FLAX_OAT, FLAX_GREY = (0.82, 0.77, 0.65), (0.72, 0.64, 0.5), (0.66, 0.63, 0.56)
+MADDER, MADDER_DARK, RED_BROWN = (0.54, 0.22, 0.13), (0.36, 0.15, 0.1), (0.46, 0.3, 0.2)
+TRYP_RED = (0.6, 0.18, 0.1)
+
+TRYP = {
+    # Household Workers: flax, one in five with a red band, some with copper plates.
+    "tryp_tunic_01": lambda: tunic(FLAX, 1, legs=(0.42, 0.3, 0.2)),
+    "tryp_tunic_02": lambda: tunic(FLAX_OAT, 2, skin=0.9),
+    "tryp_tunic_03": lambda: tunic(FLAX_GREY, 3, skin=1.05),
+    "tryp_tunic_04": lambda: tunic(FLAX, 2, spans=[(1.66, 1.82, TRYP_RED), (2.98, 3.14, TRYP_RED)], skin=0.95),
+    "tryp_tunic_05": lambda: tunic(FLAX_OAT, 3, copper=(2.75, 2.95), legs=(0.3, 0.21, 0.14)),
+    "tryp_dress_01": lambda: dress(FLAX, apron=(0.5, 0.24, 0.15), seed=11),
+    "tryp_dress_02": lambda: dress(FLAX_OAT, seed=12, spans=[(1.1, 1.26, TRYP_RED)], skin=0.92),
+    "tryp_dress_03": lambda: dress(FLAX_GREY, apron=(0.34, 0.22, 0.15), seed=13),
+    "tryp_dress_04": lambda: dress(FLAX, spans=[(2.3, 2.48, TRYP_RED)], copper=(2.9,), seed=14, skin=1.05),
+    "tryp_dress_05": lambda: dress(RED_BROWN, apron=(0.76, 0.7, 0.58), seed=15, skin=0.9),
+    # Axe-hammer Warriors: red-brown cloth, or flax under broad red bands.
+    "tryp_warrior_01": lambda: tunic(MADDER, 1, contrast=0.55),
+    "tryp_warrior_02": lambda: tunic(MADDER_DARK, 2, contrast=0.55, skin=1.05),
+    "tryp_warrior_03": lambda: tunic(FLAX, 3, spans=[(2.4, 2.95, TRYP_RED), (1.62, 1.86, TRYP_RED)], skin=0.9),
+    "tryp_warrior_04": lambda: tunic(RED_BROWN, 1, spans=[(2.2, 2.4, MADDER_DARK)], legs=(0.3, 0.21, 0.14)),
+    # Elite Axe-hammer Warriors and Stone-mace Bearers: running spirals painted across the chest.
+    "tryp_painted_01": lambda: tunic(FLAX, 1, spiral=(2.45, 2.9)),
+    "tryp_painted_02": lambda: tunic(FLAX_OAT, 2, spiral=(2.45, 2.9), skin=0.9),
+    "tryp_painted_03": lambda: tunic(MADDER, 3, spiral=(2.45, 2.9), legs=(0.3, 0.21, 0.14)),
+    # Bowmen: bare arms lined with red paint, a sleeveless flax vest.
+    "tryp_vest_01": lambda: bare(1, FLAX, lines=TRYP_RED, legs=(0.42, 0.3, 0.2)),
+    "tryp_vest_02": lambda: bare(2, FLAX_OAT, lines=TRYP_RED, skin=0.9, seed=1),
+    "tryp_vest_03": lambda: bare(3, MADDER, lines=SOOT, seed=2),
+    "tryp_vest_04": lambda: bare(1, FLAX_GREY, lines=TRYP_RED, skin=1.05, seed=3),
+    # Dart Throwers: bare, red lines from the ankles to the chest (the figurines), a hip wrap.
+    "tryp_runner_01": lambda: bare(1, lines=TRYP_RED, seed=10),
+    "tryp_runner_02": lambda: bare(2, lines=TRYP_RED, skin=0.88, seed=11),
+    "tryp_runner_03": lambda: bare(3, lines=SOOT, skin=1.05, seed=12),
+    # Spearmen, healers (long tunic): flax with a red hem, grey, oatmeal.
+    "tryp_long_01": lambda: tunic(FLAX, 1, spans=[(1.4, 1.56, TRYP_RED)]),
+    "tryp_long_02": lambda: tunic(FLAX_GREY, 2, skin=0.9),
+    "tryp_long_03": lambda: tunic(FLAX_OAT, 3, spans=[(1.4, 1.56, MADDER_DARK)], skin=1.05),
+    "tryp_long_04": lambda: tunic(RED_BROWN, 1, legs=(0.3, 0.21, 0.14)),
+    # Copper-axe Bearers: dark red cloth with rows of copper plates.
+    "tryp_copper_01": lambda: tunic(MADDER_DARK, 1, copper=(2.6, 2.8, 3.0, 1.55)),
+    "tryp_copper_02": lambda: tunic(MADDER, 2, copper=(2.6, 2.8, 3.0, 1.55), skin=0.9),
+    "tryp_copper_03": lambda: tunic(SOOT, 3, copper=(2.6, 2.8, 3.0, 1.55), skin=1.05),
+    # Heroes: the Speaker in a long tunic painted with spirals at the chest and the hem, the Keeper of the House
+    # Fire in a painted dress.
+    "tryp_speaker": lambda: tunic(FLAX, 1, spiral=(2.45, 2.9), spans=[(1.36, 1.62, TRYP_RED)], copper=(3.0,)),
+    "tryp_dress_keeper": lambda: dress(FLAX, spiral=(2.5, 2.9), spans=[(1.15, 1.35, TRYP_RED)], seed=16),
+}
+TRYP_MANTLES = {
+    "tryp_cape_wrap_01": ("cape_hd_cav", hide_mantle((0.56, 0.4, 0.26), seed=250)),
+    "tryp_cape_wrap_02": ("cape_hd_cav", hide_mantle((0.4, 0.22, 0.14), seed=251)),
+    "tryp_cape_wrap_03": ("cape_hd_cav", hide_mantle((0.62, 0.55, 0.44), seed=252)),
+    "tryp_cape_long_01": ("cape_hd_long", painted_mantle((0.5, 0.2, 0.12), 260)),
+    "tryp_cape_long_02": ("cape_hd_long", painted_mantle((0.62, 0.48, 0.32), 265)),
+    "tryp_cape_hero": ("cape_hd_ragged", hero_mantle((0.6, 0.24, 0.14), seed=270)),
+    "tryp_cape_elder": ("cape_hd_medium", hide_mantle((0.6, 0.5, 0.38), 0.08, 275)),
+    "tryp_cape_elder_f": ("f_cape_medium", hide_mantle((0.5, 0.24, 0.15), 0.08, 276)),
+    "tryp_cape_hero_f": ("f_cape_medium", hero_mantle((0.6, 0.24, 0.14), seed=277)),
+}
+
+# Yamnaya: hide and fur only (no woven cloth), tans to near black, fur at the hems, red ochre.
+BUFF, YAMN_TAN, YAMN_DARK = (0.64, 0.52, 0.36), (0.5, 0.37, 0.24), (0.3, 0.22, 0.15)
+YAMN_GREY, OCHRED = (0.43, 0.38, 0.31), (0.5, 0.3, 0.2)
+SHEEP = ((0.3, 0.25, 0.19), (0.8, 0.74, 0.62))
+BROWN_FUR = ((0.1, 0.07, 0.05), (0.45, 0.33, 0.22))
+
+YAMN = {
+    # Herders: hide tunics and dresses, some with a fleece at the hem.
+    "yamn_tunic_01": lambda: tunic(BUFF, 1, leather=True, legs=YAMN_DARK),
+    "yamn_tunic_02": lambda: tunic(YAMN_TAN, 2, leather=True, skin=0.9),
+    "yamn_tunic_03": lambda: tunic(YAMN_DARK, 3, leather=True, legs=YAMN_TAN, skin=1.05),
+    "yamn_tunic_04": lambda: tunic(YAMN_GREY, 1, leather=True, hem_fur=(1.9, *SHEEP)),
+    "yamn_tunic_05": lambda: tunic(OCHRED, 2, leather=True, legs=YAMN_DARK, skin=0.88),
+    "yamn_dress_01": lambda: dress(BUFF, leather=True, apron=YAMN_DARK, seed=21),
+    "yamn_dress_02": lambda: dress(YAMN_TAN, leather=True, seed=22, skin=0.92),
+    "yamn_dress_03": lambda: dress(YAMN_DARK, leather=True, apron=BUFF, seed=23),
+    "yamn_dress_04": lambda: dress(YAMN_GREY, leather=True, hem_fur=(1.35, *SHEEP), seed=24, skin=1.05),
+    "yamn_dress_05": lambda: dress(OCHRED, leather=True, apron=(0.62, 0.5, 0.34), seed=25),
+    # Archers: dark hide vests rimmed with fur, bare arms.
+    "yamn_vest_01": lambda: bare(1, YAMN_DARK, vest_fur=BROWN_FUR, seed=20),
+    "yamn_vest_02": lambda: bare(2, (0.22, 0.16, 0.11), vest_fur=SHEEP, skin=0.9, seed=21),
+    "yamn_vest_03": lambda: bare(3, YAMN_TAN, vest_fur=BROWN_FUR, skin=1.05, seed=22),
+    "yamn_vest_04": lambda: bare(1, OCHRED, legs=YAMN_DARK, seed=23),
+    # Axe-hammer warriors: sheep and goat skins, hair on.
+    "yamn_fur_01": lambda: tunic((0.6, 0.55, 0.45), 1, 0.4, pelt=SHEEP, seed=30),
+    "yamn_fur_02": lambda: tunic((0.4, 0.33, 0.25), 2, 0.4, pelt=BROWN_FUR, seed=31),
+    "yamn_fur_03": lambda: tunic((0.3, 0.3, 0.3), 3, 0.4, pelt=((0.04, 0.04, 0.04), (0.25, 0.24, 0.23)), seed=32),
+    "yamn_fur_04": lambda: tunic(
+        (0.6, 0.55, 0.45), 1, 0.4, pelt=SHEEP, patches=(0.12, 0.09, 0.07), seed=33, legs=YAMN_DARK
+    ),
+    # Staff herders, elders and champions (long coats): hide, fur at the hem.
+    "yamn_coat_01": lambda: tunic(YAMN_TAN, 1, leather=True, hem_fur=(1.62, *BROWN_FUR)),
+    "yamn_coat_02": lambda: tunic(YAMN_GREY, 2, leather=True, hem_fur=(1.62, *SHEEP), skin=0.9),
+    "yamn_coat_03": lambda: tunic(BUFF, 3, leather=True, hem_fur=(1.62, *BROWN_FUR), skin=1.05),
+    "yamn_coat_04": lambda: tunic(YAMN_DARK, 1, leather=True, hem_fur=(1.62, *SHEEP), dyed_hem=False, seed=4),
+    # Dart throwers and Dagger bearers: bare chests smeared with ochre, hide leggings.
+    "yamn_raider_01": lambda: bare(1, legs=YAMN_TAN, torso_ochre=True, seed=60),
+    "yamn_raider_02": lambda: bare(2, legs=YAMN_DARK, torso_ochre=True, skin=0.88, seed=61),
+    "yamn_raider_03": lambda: bare(3, legs=BUFF, torso_ochre=True, skin=1.05, seed=62),
+    "yamn_runner_01": lambda: bare(1, legs=YAMN_TAN, arms_ochre=True, seed=63),
+    "yamn_runner_02": lambda: bare(2, legs=YAMN_DARK, skin=0.9, seed=64),
+    "yamn_runner_03": lambda: bare(3, legs=BUFF, arms_ochre=True, skin=1.05, seed=65),
+    # Heroes: the Chief of Utyevka in a dark coat with a broad fur hem and an ochre band; the Smith of Pershin
+    # in hide blackened by the hearth.
+    "yamn_chief": lambda: tunic(
+        (0.2, 0.14, 0.1),
+        2,
+        leather=True,
+        hem_fur=(1.75, (0.05, 0.05, 0.05), (0.32, 0.3, 0.28)),
+        spans=[(2.45, 2.6, OCHRED)],
+    ),
+    "yamn_smith": lambda: tunic((0.26, 0.21, 0.17), 3, leather=True, spans=[(2.0, 2.4, (0.12, 0.1, 0.09))], skin=0.85),
+}
+YAMN_MANTLES = {
+    "yamn_cape_wrap_01": ("cape_hd_cav", fur_mantle(*SHEEP, 0.12, 280)),
+    "yamn_cape_wrap_02": ("cape_hd_cav", fur_mantle(*BROWN_FUR, 0.12, 281)),
+    "yamn_cape_wrap_03": ("cape_hd_cav", hide_mantle(OCHRED, seed=282)),
+    "yamn_cape_long_01": ("cape_hd_long", fur_mantle((0.04, 0.04, 0.04), (0.3, 0.28, 0.26), 0.3, 285, collar=PALE_FUR)),
+    "yamn_cape_long_02": ("cape_hd_long", fur_mantle((0.1, 0.05, 0.03), (0.5, 0.24, 0.12), 0.3, 286, collar=PALE_FUR)),
+    "yamn_cape_wolf": ("cape_hd_medium", fur_mantle((0.16, 0.15, 0.14), (0.62, 0.58, 0.52), 0.24, 287)),
+    "yamn_cape_hero": (
+        "cape_hd_ragged",
+        hero_mantle((0.5, 0.3, 0.2), ((0.05, 0.05, 0.05), (0.3, 0.28, 0.26)), False, 290),
+    ),
+    "yamn_cape_elder": ("cape_hd_medium", hide_mantle(OCHRED, 0.08, 292)),
+    "yamn_cape_elder_f": ("f_cape_medium", hide_mantle((0.44, 0.27, 0.18), 0.08, 293)),
+    "yamn_cape_hero_f": (
+        "f_cape_medium",
+        hero_mantle((0.5, 0.3, 0.2), ((0.05, 0.05, 0.05), (0.3, 0.28, 0.26)), False, 294),
+    ),
+}
+
+
+def skins(names: set[str] | None = None) -> None:
+    for table in (LBK, TRYP, YAMN):
+        for name, paint in table.items():
+            if not names or name in names:
+                save(paint(), OUT, name)
+    texels = body_map()
+    for n in (1, 2, 3):
+        if not names or f"lbk_miner_0{n}" in names:
+            save(miner(n, texels, (1.0, 0.75, 1.25)[n - 1]), OUT, f"lbk_miner_0{n}")
+
+
+def mantles(names: set[str] | None = None) -> None:
+    for table in (LBK_MANTLES, TRYP_MANTLES, YAMN_MANTLES):
+        for name, (mesh, paint) in table.items():
+            if not names or name in names:
+                cape(name, mesh, paint)
 
 
 # --------------------------------------------------------------------------- faces
@@ -561,14 +1031,13 @@ def ochre_face(face: str, mask: np.ndarray) -> None:
 
 
 def main() -> None:
-    tunics()
-    bare_bodies()
-    for n in (1, 2, 3):
-        dress(n)
-    mantles()
-    mask = ochre_mask()
-    for face in OCHRE_FACES:
-        ochre_face(face, mask)
+    names = set(sys.argv[1:])
+    skins(names)
+    mantles(names)
+    if not names:
+        mask = ochre_mask()
+        for face in OCHRE_FACES:
+            ochre_face(face, mask)
 
 
 if __name__ == "__main__":

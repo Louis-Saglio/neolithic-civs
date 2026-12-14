@@ -14,9 +14,9 @@
     <SpecificName>The Chief of Utyevka</SpecificName>
     <Tooltip>Hero. Structures within 40 m train units at −15 % food cost. Workers within 40 m +25 % build rate.</Tooltip>
     <History>The man under the 110 m Utyevka I kurgan, with gold rings, a tanged dagger, flat and sleeved axes, 2800 to 2500 BC: the richest known grave.</History>
-    <Icon>units/germ/hero_boiorix.png</Icon>
+    <Icon>units/yamn/hero_utyevka.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/yamn/copper_axe_male.xml</Actor>
+    <Actor>units/neolithic/yamn/hero_utyevka.xml</Actor>
   </VisualActor>
 </Entity>

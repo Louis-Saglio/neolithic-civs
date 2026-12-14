@@ -5,6 +5,12 @@
     <variant frequency="1" name="hair-tuft">
       <mesh>props/new/head_hero_chanakya.dae</mesh>
     </variant>
+    <variant frequency="1" name="hair-spiked">
+      <mesh>props/new/head_lime.dae</mesh>
+    </variant>
+    <variant frequency="1" name="hair-knot">
+      <mesh>props/new/head_mauryan_tall_hair.dae</mesh>
+    </variant>
   </group>
   <group>
     <variant frequency="1" name="face-celt_a">
@@ -48,8 +54,11 @@
     <variant frequency="3" name="hair-brown">
       <color>99 82 53</color>
     </variant>
-    <variant frequency="1" name="hair-medium brown">
+    <variant frequency="2" name="hair-medium brown">
       <color>138 110 61</color>
+    </variant>
+    <variant frequency="1" name="hair-light brown">
+      <color>160 128 80</color>
     </variant>
   </group>
   <group>

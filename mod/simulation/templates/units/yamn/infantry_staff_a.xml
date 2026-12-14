@@ -2,8 +2,12 @@
 <Entity parent="units/yamn/infantry_staff_b">
   <Identity>
     <Rank>Advanced</Rank>
+    <Icon>units/yamn/infantry_staff_a.png</Icon>
   </Identity>
   <Promotion>
     <Entity>units/yamn/infantry_staff_e</Entity>
   </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/staff_a.xml</Actor>
+  </VisualActor>
 </Entity>

@@ -24,13 +24,13 @@
     <Civ>yamn</Civ>
     <GenericName>Mace-bearer</GenericName>
     <History>A copper club like the one of Kutuluk I (48.7 cm), or a dark-green porphyrite mace head from the Caucasus.</History>
-    <Icon>units/kush/infantry_maceman.png</Icon>
+    <Icon>units/yamn/champion_mace.png</Icon>
   </Identity>
   <Loot>
     <stone>4</stone>
     <metal>4</metal>
   </Loot>
   <VisualActor>
-    <Actor>units/neolithic/yamn/mace_male.xml</Actor>
+    <Actor>units/neolithic/yamn/mace.xml</Actor>
   </VisualActor>
 </Entity>

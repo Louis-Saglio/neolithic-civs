@@ -46,6 +46,6 @@
     <metal>0</metal>
   </Loot>
   <VisualActor>
-    <Actor>units/neolithic/tryp/stone_mace_male.xml</Actor>
+    <Actor>units/neolithic/tryp/stone_mace.xml</Actor>
   </VisualActor>
 </Entity>

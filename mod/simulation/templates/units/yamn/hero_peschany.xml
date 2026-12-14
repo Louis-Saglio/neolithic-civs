@@ -13,9 +13,9 @@
     <SpecificName>The Elder woman of Peschany IV</SpecificName>
     <Tooltip>Hero. Heals units. Herders within 40 m +15 % gather rate; Cattle and Horses within 40 m +10 % milk.</Tooltip>
     <History>An elderly woman with a bone spiral hair ring of one and a half coils, in a kurgan cemetery where a whole family was buried (Sal-Manych, 2900 to 2700 BC).</History>
-    <Icon>units/kush/hero_amanirenas.png</Icon>
+    <Icon>units/yamn/hero_peschany.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/yamn/elder_female.xml</Actor>
+    <Actor>units/neolithic/yamn/hero_peschany.xml</Actor>
   </VisualActor>
 </Entity>

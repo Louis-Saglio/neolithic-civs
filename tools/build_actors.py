@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the actor and variant XML of the Linear Pottery people.
+"""Write the actor and variant XML of the people of the three civilisations.
 
     tools/build_actors.py
 
@@ -13,8 +13,14 @@ committed (the game needs it) and a rebuild leaves `git status` clean.
 How the vanilla animation machinery is used:
 
 - A variant group per concern: body (mesh, head, worn and held props), skin
-  textures, movement (idle/walk/run, carrying, approaching a resource),
-  actions (gather, build, attack, heal, death).
+  textures, options (what some people wear and others do not), movement
+  (idle/walk/run, carrying, approaching a resource), actions (gather, build,
+  attack, heal, death).
+- The engine picks one variant of every group at random for each new entity,
+  weighted by `frequency` (CObjectBase::CalculateRandomRemainingSelections),
+  and keeps it: a row of one unit shows several garments, hair styles, hair
+  colours, faces and ornaments. The head is a prop actor with groups of its own
+  (hair mesh, face, hair colour), drawn for each person in the same way.
 - The engine asks the actor for variants and animations by name: UnitAI and
   the components select `gather_<subtype>`, `approach_<subtype>`,
   `carry_<type>` (`carry_meat` for meat), `attack_<type>`, `build`, `heal`,
@@ -23,53 +29,70 @@ How the vanilla animation machinery is used:
   every tool variant empties the other hand points.
 - What each unit does is checked against its template by tools/check_assets.py.
 
-The look of each unit (docs/civs/linear-pottery.md, section 14). Classes differ
-by body and colour mass, seen from the game's camera: adze-men in pale linen
-tunics, bowmen bare-armed in brown hide vests and leggings, raiders bare-chested
-and painted; ranks add a hide over the shoulders, champions a fur mantle,
-heroes a mantle in the owner's colour, elders a shawl over a long tunic. Hair is
-tied back for the bowmen, in a knot for the champions (hypotheses: hair is not
-documented). Skins: tools/build_skins.py; props: tools/blender/lbk_tools.py.
+The looks (docs/civs/*.md, section 14). Classes differ by garment, colour mass
+and gear seen from the game's camera; inside a class, each person draws a
+garment of the class (3 to 6, differing in value, hue and pattern), a hair
+style of the class, a hair colour, a face and the class's options. Ranks are
+the same in every civilisation: the advanced rank adds a hide over the
+shoulders, the elite a long fur mantle lined with the owner's colour and a fur
+cap rimmed with pale fleece. Clothing and hair are hypotheses in all three
+civilisations.
 
-| actor (units/neolithic/lbk/) | who | body | mantle | head | worn, held |
-|---|---|---|---|---|---|
-| woman | Woman | linen dress | - | hair | necklace on one in two; flat adze, sickle... |
-| adze_b | Adze-man | linen tunic | - | long hair | adze |
-| adze_a | Adze-man, advanced | linen tunic | hide wrap | long hair | necklace, adze |
-| adze_e | Adze-man, elite | tunic, ochre chevrons | hide wrap | ochre | necklace, buckle, heavy adze |
-| bow_b | Bowman | hide vest, bare arms | - | tied back | quiver, bow |
-| bow_a | Bowman, advanced | hide vest, bare arms | hide wrap | tied back | quiver, necklace, bow |
-| bow_e | Bowman, elite | hide vest, ochre arms | hide wrap | tied, ochre | quiver, necklace, buckle, bow |
-| champion_adze | Veteran adze-bearer | leather tunic | wolf skin | grey, beard | necklace, buckle, heavy adze |
-| champion_mace | Disc-mace bearer | tunic, ochre chevrons | brown fur | knot, ochre | necklace, buckle, disc mace |
-| champion_bow | Raider bowman | bare chest, ochre | - | tuft, ochre | quiver, necklace, bow |
-| hero_carpenter | Master carpenter | leather tunic | owner's colour | beard | maul on the back, wedges, adze |
-| hero_armring | Arm-ring bearer | long linen tunic | owner's colour | long hair | two arm rings, pectoral, flat adze |
-| hero_raid_leader | Raid leader | bare chest, ochre | owner's colour | headband | quiver and adze on the back, bow |
-| elder_male, elder_female | Elder | long tunic, dress | hide shawl | grey | necklace, staff |
-| carrier | Exchange carrier | linen tunic | - | long hair | pack frame, staff |
-| miner | Flint miner (both civilisations) | bare, chalk dust, apron | - | beard | bag of nodules, antler pick |
-| club_b | Clubman | goat-skin tunic, hair on | - | long hair | root-knob club |
-| club_a | Clubman, advanced | goat-skin tunic | hide wrap | long hair | necklace, club |
-| club_e | Clubman, elite | goat-skin tunic | hide wrap | ochre | necklace, buckle, club |
-| guard_male | (source: Trypillia Spearman, Yamnaya Staff herder) | linen tunic | hide wrap | long hair | spear |
-| dagger_male | (source of the Yamnaya Dagger bearer) | bare chest, ochre | - | tuft, ochre | copper dagger |
+| actor (units/neolithic/) | who | body | head (hair styles) | worn, held; options |
+|---|---|---|---|---|
+| lbk/woman | Woman | 6 linen, bast and nettle dresses, aprons, bands | 4 female | flat adze...; necklace, pouch |
+| lbk/adze_{b,a,e} | Adze-man | 6 pale linen and bast tunics | farmer (6) | adze (elite: heavy); pouch, brow band |
+| lbk/bow_{b,a,e} | Bowman | 6 hide vests, bare arms (spots, fur rim) | tied (5) | quiver, bow; brow band, pouch |
+| lbk/club_{b,a,e} | Clubman | 5 goat and sheep skins, hair on | wild (5) | club; tooth necklace |
+| lbk/champion_adze | Veteran adze-bearer | leather, dyed hem, wolf skin | grey, bearded | heavy adze, necklace |
+| lbk/champion_mace | Disc-mace bearer | linen, ochre chevrons and skirt, brown fur | knot, ochre | disc mace |
+| lbk/champion_bow | Raider bowman | bare chest, ochre | tuft, ochre | quiver, bow; brow band |
+| lbk/hero_carpenter | Master carpenter | leather, mantle in the owner's colour | one beard | maul, wedges, adze |
+| lbk/hero_armring | Arm-ring bearer | long linen tunic, same mantle | long hair | two arm rings, pectoral, flat adze |
+| lbk/hero_raid_leader | Raid leader | bare chest, ochre, same mantle | one beard, ochre | tusk and feather headband |
+| lbk/elder_{male,female} | Elder | long tunic or dress, hide shawl | grey | necklace, staff |
+| lbk/carrier | Exchange carrier | linen tunic | farmer | pack frame, staff; necklace |
+| lbk/miner | Flint miner (all) | bare, chalk dust, apron | bearded (4) | nodule bag, antler pick; band, pouch |
+| tryp/worker_{male,female} | Household Worker | 5 flax tunics, 5 dresses, red bands | tryp (6), female | beads, pouch |
+| tryp/axe_hammer_{b,a,e} | Axe-hammer Warrior | 4 red-brown tunics (elite: spirals) | bearded | stone axe; copper |
+| tryp/bow_{b,a,e} | Bowman | 4 flax vests, red body lines | tied | quiver, bow; pouch |
+| tryp/dart_{b,a,e} | Dart Thrower | bare, red body lines | tuft | dart bag, dart |
+| tryp/spear_{b,a,e} | Spearman | 4 long flax tunics | tryp | spear; copper beads |
+| tryp/copper_axe | Copper-axe Bearer | 3 long dark tunics, copper plates | bearded | copper axe, rings; hair ring |
+| tryp/stone_mace | Stone-mace Bearer | spiral-painted tunic, brown fur | knot | stone mace |
+| tryp/hero_speaker | Speaker | long spiral-painted tunic, mantle | grey | stone mace, copper |
+| tryp/hero_axe_bearer | Axe Bearer | copper-plated long tunic, mantle | one beard | copper axe, hair ring |
+| tryp/hero_keeper | Keeper of the House Fire | painted dress, mantle | grey, female | staff, copper beads |
+| tryp/elder_{male,female} | Healer | long tunic or dress, shawl | grey | staff |
+| yamn/herder_{male,female} | Herder | 5 hide tunics, 5 dresses, fleece hems | steppe (6) | staff; teeth, hair ring |
+| yamn/archer_{b,a,e} | Archer | 4 dark fur-rimmed vests on bare arms | steppe | quiver, bow; hair ring |
+| yamn/axe_hammer_{b,a,e} | Axe-hammer warrior | 4 sheep and goat skins, hair on | steppe | stone axe; tooth necklace |
+| yamn/dart_{b,a,e} | Dart thrower | bare, ochre arms, hide leggings | steppe | dart bag, dart; tooth necklace |
+| yamn/staff_{b,a,e} | Staff herder | 4 long hide coats, fur hems | steppe | crook; tooth necklace |
+| yamn/mace | Mace bearer | long coat, wolf skin | bearded | mace; hair ring |
+| yamn/copper_axe | Copper-axe bearer | hide tunic, ochre hide | steppe | copper axe, arm rings, hair ring |
+| yamn/dagger | Dagger bearer | bare chest, ochre | tuft, ochre | dagger held ready (vanilla swordsman idle) |
+| yamn/hero_{kutuluk,utyevka,pershin} | Heroes | dark coats, smith's hide, mantle | beard, steppe, grey | maces, axe |
+| yamn/hero_peschany | Elder woman of Peschany | hide dress, mantle | grey, female | bone hair ring, staff |
+| yamn/elder_{male,female} | Healer | long coat or dress, ochre hide | ochre, grey | staff |
 
-The headband carries boar tusks and feathers; the necklace is *Spondylus*.
+The Yamnaya Mounted herder is written by tools/make_yamnaya_art.py, the axes
+of Cucuteni-Trypillia by tools/make_trypillia_art.py.
 
 A mantle is a vanilla skinned cape (it has bones of its own in the biped
 skeleton, so it follows every animation) at the `root` point. A prop plays the
 animation of the same name as its parent, from its own variants: each mantle
-actor (`units/neolithic/lbk/capes/<actor>.xml`) repeats its wearer's movement
+actor (`units/neolithic/<civ>/capes/<actor>.xml`) repeats its wearer's movement
 and action variants without their props (`neolithic/biped/cape/*.xml`), so
 that it moves with the body and holds no second tool.
 
-The generic actors of the first import (unarmed_, adze_, bow_ + male or female)
-stay, rebuilt with the same tools, for templates that want a plain farmer.
+The generic actors of the first import (lbk/unarmed_, adze_, bow_ + male or
+female) stay, rebuilt with the same tools, for templates that want a plain
+farmer.
 """
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from xml.sax.saxutils import quoteattr
 
@@ -77,10 +100,10 @@ from xml.sax.saxutils import quoteattr
 REPO = Path(__file__).resolve().parent.parent
 ART = REPO / "mod/art"
 ACTORS = ART / "actors"
-UNITS = ACTORS / "units/neolithic/lbk"
-CAPES = UNITS / "capes"
+UNITS = ACTORS / "units/neolithic"  # one directory per civilisation, each with its capes/
 VARIANTS = ART / "variants/neolithic/biped"
 CAPE_VARIANTS = VARIANTS / "cape"
+CIVS = ("lbk", "tryp", "yamn")
 
 HOLD_POINTS = ("weapon_R", "weapon_L", "weapon_bow", "shield", "shield_arm", "ammo")
 TOOL = "props/units/neolithic/{}.xml"
@@ -127,17 +150,50 @@ PROPS = [
     "armring_R",
     "headband",
     "buckle",
+    "cord_band",
+    "fur_cap",
+    "pouch",
+    "tooth_necklace",
+    "tooth_necklace_f",
+    "copper_necklace",
+    "copper_necklace_f",
+    "copper_armring",
+    "copper_armring_R",
+    "hair_ring",
+    "hair_ring_bone",
 ]
 
-# Mantles: a vanilla skinned cape mesh and a texture of tools/build_skins.py.
+# Mantles: a vanilla skinned cape mesh and a texture of tools/build_skins.py. A person given several mantles
+# wears one of them, picked at random.
+CAPE = "props/new/capes/{}.dae"
 MANTLES = {
-    "wrap": ("props/new/capes/cape_hd_cav.dae", "lbk_cape_wrap"),
-    "wolf": ("props/new/capes/cape_hd_medium.dae", "lbk_cape_wolf"),
-    "fur": ("props/new/capes/cape_hd_medium.dae", "lbk_cape_fur"),
-    "hero": ("props/new/capes/cape_hd_ragged.dae", "lbk_cape_hero"),
-    "elder": ("props/new/capes/cape_hd_medium.dae", "lbk_cape_elder"),
-    "elder_f": ("props/new/capes/f_cape_medium.dae", "lbk_cape_elder_f"),
+    # The ranks: a hide over the shoulders (advanced), a long fur mantle (elite).
+    **{f"wrap_{n}": (CAPE.format("cape_hd_cav"), f"lbk_cape_wrap_0{n}") for n in (1, 2, 3)},
+    **{f"long_{n}": (CAPE.format("cape_hd_long"), f"lbk_cape_long_0{n}") for n in (1, 2)},
+    **{f"tryp_wrap_{n}": (CAPE.format("cape_hd_cav"), f"tryp_cape_wrap_0{n}") for n in (1, 2, 3)},
+    **{f"tryp_long_{n}": (CAPE.format("cape_hd_long"), f"tryp_cape_long_0{n}") for n in (1, 2)},
+    **{f"yamn_wrap_{n}": (CAPE.format("cape_hd_cav"), f"yamn_cape_wrap_0{n}") for n in (1, 2, 3)},
+    **{f"yamn_long_{n}": (CAPE.format("cape_hd_long"), f"yamn_cape_long_0{n}") for n in (1, 2)},
+    "wolf": (CAPE.format("cape_hd_medium"), "lbk_cape_wolf"),
+    "fur": (CAPE.format("cape_hd_medium"), "lbk_cape_fur"),
+    "fur_2": (CAPE.format("cape_hd_medium"), "lbk_cape_fur_02"),
+    "yamn_wolf": (CAPE.format("cape_hd_medium"), "yamn_cape_wolf"),
+    "hero": (CAPE.format("cape_hd_ragged"), "lbk_cape_hero"),
+    "tryp_hero": (CAPE.format("cape_hd_ragged"), "tryp_cape_hero"),
+    "yamn_hero": (CAPE.format("cape_hd_ragged"), "yamn_cape_hero"),
+    "elder": (CAPE.format("cape_hd_medium"), "lbk_cape_elder"),
+    "elder_2": (CAPE.format("cape_hd_medium"), "lbk_cape_elder_02"),
+    "elder_f": (CAPE.format("f_cape_medium"), "lbk_cape_elder_f"),
+    "elder_f_2": (CAPE.format("f_cape_medium"), "lbk_cape_elder_f_02"),
+    "tryp_elder": (CAPE.format("cape_hd_medium"), "tryp_cape_elder"),
+    "tryp_elder_f": (CAPE.format("f_cape_medium"), "tryp_cape_elder_f"),
+    "yamn_elder": (CAPE.format("cape_hd_medium"), "yamn_cape_elder"),
+    "yamn_elder_f": (CAPE.format("f_cape_medium"), "yamn_cape_elder_f"),
+    "tryp_hero_f": (CAPE.format("f_cape_medium"), "tryp_cape_hero_f"),
+    "yamn_hero_f": (CAPE.format("f_cape_medium"), "yamn_cape_hero_f"),
 }
+WRAPS = {civ: tuple(f"{'' if civ == 'lbk' else civ + '_'}wrap_{n}" for n in (1, 2, 3)) for civ in CIVS}
+LONGS = {civ: tuple(f"{'' if civ == 'lbk' else civ + '_'}long_{n}" for n in (1, 2)) for civ in CIVS}
 
 # Women reap bent low with the sickle: a new animation (tools/build_animations.py).
 REAP = "neolithic/biped/reap.dae"
@@ -514,6 +570,22 @@ def write_variants() -> list[str]:
             frequency=1,
         ),
     )
+    # The Dagger bearer stands ready, the dagger held forward (vanilla's swordsman without a shield): a
+    # dagger hanging at the thigh does not show from the game's camera.
+    put(
+        "dagger_ready",
+        variant(
+            "Base",
+            [
+                *(animation(f"biped/infantry/swordsman/idle_ready_shieldarm_0{k}.dae", "Idle", 80) for k in (1, 2, 3)),
+                animation("biped/citizen/walk_relax_m_aggresive.dae", "Walk", 30),
+                animation("biped/citizen/run.dae", "Run", 5),
+                animation("biped/infantry/promotion.dae", "promotion", 80),
+            ],
+            None,
+            frequency=1,
+        ),
+    )
     # The same swings with whatever the body holds in the right hand: for the actors other civilisations
     # derive from these ones with a weapon of their own (tools/actor_derivation.py).
     put("attack_melee_held", variant("attack_melee", swings, None))
@@ -557,7 +629,8 @@ HAIR = [
     ("hair-black", 2, "52 42 30"),
     ("hair-dark brown", 4, "75 61 38"),
     ("hair-brown", 3, "99 82 53"),
-    ("hair-medium brown", 1, "138 110 61"),
+    ("hair-medium brown", 2, "138 110 61"),
+    ("hair-light brown", 1, "160 128 80"),
 ]
 GREY_HAIR = [("hair-grey", 3, "205 200 192"), ("hair-white", 2, "236 233 226"), ("hair-pepper", 2, "160 152 140")]
 MALE_FACES = ["celt_a", "celt_b", "celt_c", "celt_d", "celt_g", "celt_j"]
@@ -604,32 +677,69 @@ def head_actor(meshes: list[tuple[str, str]], faces: list[str], hair: list, ochr
     )
 
 
+# Hair meshes of 0 A.D. that fit the Celtic faces' layout. Hair is not documented for any of the three
+# cultures except the Yamnaya stelae (hair down the back, braids at the neck): every style is a hypothesis.
 LONG = ("hair-long", "props/new/head_longhair.dae")
-BEARD = ("beard", "props/new/head_beard_longhair.dae")
+BEARD = ("beard", "props/new/head_beard_longhair.dae")  # long hair and a full beard
+BEARD_SHORT = ("beard-short", "props/new/head_beard.dae")
+BEARD_SMALL = ("beard-small", "props/new/head_beard_small.dae")
+BEARD_WIDE = ("beard-wide", "props/new/head_beard_wide.dae")
+BEARD_LARGE = ("beard-large", "props/new/head_beard_large.dae")
+CROPPED = ("hair-cropped", "props/new/dude_head.dae")
+GOATEE = ("goatee", "props/new/head_goatee.dae")
+MOUSTACHE = ("hair-moustache", "props/new/head_vercingetorix.dae")  # long hair, a long moustache
 TIED = ("hair-tied", "props/new/head_m_ponytail.dae")  # tied back at the nape
+BRAID = ("hair-braid", "props/heads/m_beard_ponytail_01.dae")  # a beard, hair braided at the neck
+BRAID_LONG = ("hair-braid-long", "props/heads/m_beard_ponytail_02.dae")
+SIDE_KNOT = ("hair-side-knot", "props/heads/m_beard_suebian_01.dae")  # a beard, hair knotted at the side
+SIDE_KNOT_2 = ("hair-side-knot-2", "props/heads/m_beard_suebian_02.dae")
 KNOT = ("hair-knot", "props/new/head_mauryan_tall_hair.dae")  # a knot on the crown
 TUFT = ("hair-tuft", "props/new/head_hero_chanakya.dae")  # a high tuft, the rest cropped
+SPIKED = ("hair-spiked", "props/new/head_lime.dae")  # stiffened with clay or fat, standing
 FEMALE_HAIR = [
     ("Hair-Bun", "props/new/dudette_head_a.dae"),
+    ("Hair-Bun-Low", "props/new/dudette_head_b.dae"),
     ("Hair-Long", "props/new/head_boudicca.dae"),
     ("Hair-Short", "props/new/head_female_d.dae"),
 ]
+STEPPE_FEMALE_HAIR = [("Hair-Long", "props/new/head_boudicca.dae"), ("Hair-Bun-Low", "props/new/dudette_head_b.dae")]
+
+# The hair styles of each kind of person (the actor props/units/heads/neolithic/<name>.xml).
+HAIR_SETS = {
+    "farmer": [LONG, BEARD, BEARD_SHORT, BEARD_SMALL, CROPPED, TIED],  # adze-men, workers, carriers
+    "tied": [TIED, BRAID, BRAID_LONG, KNOT, TUFT],  # bowmen: hair kept out of the bowstring
+    "wild": [BEARD_LARGE, BEARD_WIDE, BEARD, SIDE_KNOT, MOUSTACHE],  # clubmen, axe-hammer warriors
+    "knot": [KNOT, SIDE_KNOT, SIDE_KNOT_2],  # Disc-mace and Stone-mace bearers
+    "tuft": [TUFT, SPIKED, KNOT],  # raiders, dart throwers, the Dagger bearer
+    "bearded": [BEARD, BEARD_WIDE, BEARD_LARGE, BRAID],  # miners, champions, heroes
+    "tryp": [CROPPED, BEARD_SMALL, GOATEE, LONG, TIED, BEARD_SHORT],  # Cucuteni-Trypillia men
+    "steppe": [LONG, BEARD, BRAID, BRAID_LONG, MOUSTACHE, TIED],  # Yamnaya men: hair down the back
+}
 
 
 def write_heads() -> None:
-    heads = {
-        "farmer_male": head_actor([LONG], MALE_FACES, HAIR),
-        "tied_male": head_actor([TIED], MALE_FACES, HAIR),
-        "ochre_tied_male": head_actor([TIED], MALE_FACES, HAIR, ochre=True),
-        "ochre_knot_male": head_actor([KNOT], MALE_FACES, HAIR, ochre=True),
-        "ochre_tuft_male": head_actor([TUFT], MALE_FACES, HAIR, ochre=True),
-        "bearded_male": head_actor([BEARD], MALE_FACES, HAIR),
-        "ochre_male": head_actor([LONG], MALE_FACES, HAIR, ochre=True),
-        "ochre_bearded_male": head_actor([BEARD], MALE_FACES, HAIR, ochre=True),
+    heads = {}
+    for name, meshes in HAIR_SETS.items():
+        heads[f"{name}_male"] = head_actor(meshes, MALE_FACES, HAIR)
+        heads[f"ochre_{name}_male"] = head_actor(meshes, MALE_FACES, HAIR, ochre=True)
+        heads[f"grey_{name}_male"] = head_actor(meshes, MALE_FACES, GREY_HAIR)
+    heads |= {
+        # One hair style each: the champions and heroes of Linear Pottery, the paddlers, the rider.
+        "farmer_long_male": head_actor([LONG], MALE_FACES, HAIR),
+        "tied_one_male": head_actor([TIED], MALE_FACES, HAIR),
+        "ochre_knot_one_male": head_actor([KNOT], MALE_FACES, HAIR, ochre=True),
+        "ochre_tuft_one_male": head_actor([TUFT], MALE_FACES, HAIR, ochre=True),
+        "bearded_one_male": head_actor([BEARD], MALE_FACES, HAIR),
+        "ochre_bearded_one_male": head_actor([BEARD], MALE_FACES, HAIR, ochre=True),
         "elder_male": head_actor([BEARD], MALE_FACES, GREY_HAIR),
         "female": head_actor(FEMALE_HAIR, FEMALE_FACES, HAIR),
+        "ochre_female": head_actor(FEMALE_HAIR, OCHRE_FEMALE_FACES, HAIR, ochre=True),
+        "steppe_female": head_actor(STEPPE_FEMALE_HAIR, FEMALE_FACES, HAIR),
         "elder_female": head_actor(FEMALE_HAIR, OCHRE_FEMALE_FACES, GREY_HAIR, ochre=True),
+        "steppe_elder_female": head_actor(STEPPE_FEMALE_HAIR, OCHRE_FEMALE_FACES, GREY_HAIR, ochre=True),
     }
+    for stale in (ACTORS / HEAD.format("x")).parent.glob("*.xml"):
+        stale.unlink()
     for name, text in heads.items():
         xml_file(ACTORS / HEAD.format(name), text)
 
@@ -639,19 +749,23 @@ def write_heads() -> None:
 
 @dataclass
 class Person:
-    """One actor: who, what is worn, what is held, what it does."""
+    """One actor: who, what is worn, what is held, what it does, and what changes from one person to the next."""
 
     sex: str
-    head: str
+    head: str  # a head actor of write_heads (several hair styles, faces and hair colours)
     movement: str  # vanilla base variant (idle, walk, run, and for some promotion or heal)
     body: str = ""  # vanilla mesh under skeletal/new (default: the sex's tunic or dress)
-    skin: str = ""  # texture stem of tools/build_skins.py, in three shades _01.._03 (default: the sex's)
-    mantle: str | None = None  # a key of MANTLES
+    skins: tuple[str, ...] = ()  # textures of tools/build_skins.py, one picked per person (default: the sex's)
+    mantle: tuple[str, ...] = ()  # keys of MANTLES, one worn, picked per person
     worn: dict[str, str] = field(default_factory=dict)  # attach point -> prop name (body variant)
     held: dict[str, str] = field(default_factory=dict)  # weapon_R / weapon_bow ... -> prop name
+    # Groups of things some people wear and others do not: each a tuple of (frequency, {point: prop}), {} for
+    # nothing; one choice per group and per person.
+    options: tuple = ()
     adze: str = "adze"  # the felling tool, for gatherers
     melee: str | None = "adze"  # attack_melee variant stem, None if no melee
     ranged: bool = False
+    attack: str = ""  # a vanilla attack variant file, for a thrown weapon
     gatherer: bool = False
     builder: bool = False
     capture: bool = True
@@ -667,10 +781,30 @@ MOVEMENT = {
     "healer_female": "biped/base_healer_female.xml",
     "trader": "biped/base_trader.xml",
     "spear": "neolithic/biped/spear_relax.xml",
+    "ready": "neolithic/biped/dagger_ready.xml",
 }
 
 QUIVER = {"back": "quiver_back"}
 NECK = {"male": "necklace_m", "female": "necklace_f"}
+NOTHING: dict[str, str] = {}
+POUCH = {"sheath_R": "pouch"}
+BAND = {"helmet": "cord_band"}
+HAIR_RING = {"helmet": "hair_ring"}
+TEETH = {"bevor": "tooth_necklace"}
+COPPER_BEADS = {"bevor": "copper_necklace"}
+COPPER_RINGS = {"armpad_L": "copper_armring", "armpad_R": "copper_armring_R"}
+DARTS = {"back": "props/units/jav_bag.xml"}
+DART = {"weapon_R": "props/units/weapons/jav.xml"}
+JAVELIN = "biped/attack_ranged_javelinist.xml"
+STONE_AXE = "props/units/neolithic/tryp/axe_hammer.xml"
+COPPER_AXE = "props/units/neolithic/tryp/copper_axe.xml"
+MACE = "props/units/weapons/kush_nubian_mace.xml"
+
+
+def sometimes(*choices) -> tuple:
+    """An option group: a person wears nothing (weight `choices[0]`) or one of the (weight, props) after it."""
+    none, *rest = choices
+    return ((none, NOTHING), *rest)
 
 
 def person(sex: str, head: str, movement: str, **kwargs) -> Person:
@@ -685,128 +819,190 @@ def bow(**kwargs) -> dict:
     return {"held": {"weapon_bow": "bow", "weapon_R": "props/units/weapons/arrow_back.xml"}, "ranged": True, **kwargs}
 
 
-TUNIC = {"body": "m_tunic_short", "skin": "lbk_tunic"}
-OCHRE_TUNIC = {"body": "m_tunic_short", "skin": "lbk_tunic_ochre"}
-LEATHER = {"body": "m_tunic_short", "skin": "lbk_leather"}
-VEST = {"body": "m_pants", "skin": "lbk_vest"}
-OCHRE_VEST = {"body": "m_pants", "skin": "lbk_vest_ochre"}
-PAINTED = {"body": "m_pants", "skin": "lbk_raider"}
-PELT = {"body": "m_tunic_short", "skin": "lbk_pelt"}
-MINER = {"body": "m_pants", "skin": "lbk_miner"}
-LONG_TUNIC = {"body": "m_tunic_long", "skin": "lbk_tunic"}
+def series(prefix: str, count: int, first: int = 1) -> tuple[str, ...]:
+    return tuple(f"{prefix}_{n:02d}" for n in range(first, first + count))
+
+
+def ranked(civ: str, b: Person, a: dict, e: dict) -> dict[str, Person]:
+    """A citizen soldier in three ranks, readable from the game's camera: the advanced rank wears a hide over
+    the shoulders, the elite a long fur mantle lined with the owner's colour and a fur cap rimmed with pale
+    fleece (and what `a` and `e` add: an ornament, ochre, a heavier weapon); the looks of the base rank vary
+    in each."""
+
+    def with_(extra: dict, mantle: tuple[str, ...], cap: bool = False) -> Person:
+        changes = {k: v for k, v in extra.items() if k not in ("worn", "held", "options")}
+        options = extra.get("options", b.options)
+        worn = {**b.worn, **extra.get("worn", {})}
+        if cap:  # nothing else on the head
+            worn["helmet"] = "fur_cap"
+            options = tuple(group for group in options if not any("helmet" in props for _w, props in group))
+        return replace(
+            b, mantle=mantle, worn=worn, held={**b.held, **extra.get("held", {})}, options=options, **changes
+        )
+
+    return {"b": b, "a": with_(a, WRAPS[civ]), "e": with_(e, LONGS[civ], cap=True)}
+
+
+def soldiers(civ: str, stem: str, b: Person, a: dict, e: dict) -> dict[str, Person]:
+    return {f"{civ}/{stem}_{rank}": p for rank, p in ranked(civ, b, a, e).items()}
+
+
+# ---------------------------------------------------------------------------- Linear Pottery
+
+LBK_TUNICS = series("lbk_tunic", 6)
+LBK_DRESSES = series("lbk_dress", 6)
+LBK_VESTS = series("lbk_vest", 6)
+LBK_PELTS = series("lbk_pelt", 5)
+TUNIC = {"body": "m_tunic_short", "skins": LBK_TUNICS}
+LONG_TUNIC = {"body": "m_tunic_long", "skins": ("lbk_tunic_01", "lbk_tunic_02", "lbk_tunic_05", "lbk_tunic_06")}
+LEATHER = {"body": "m_tunic_short", "skins": series("lbk_leather", 3)}
+VEST = {"body": "m_pants", "skins": LBK_VESTS}
+PAINTED = {"body": "m_pants", "skins": series("lbk_raider", 3)}
+PELT = {"body": "m_tunic_short", "skins": LBK_PELTS}
+MINER = {"body": "m_pants", "skins": series("lbk_miner", 3)}
+SPONDYLUS = {"bevor": "necklace_m"}
+BUCKLE = {"fauld": "buckle"}
 
 PEOPLE: dict[str, Person] = {
-    # Citizens by rank: a hide over the shoulders comes with rank, then ochre and the heavy adze.
-    "woman": worker("female", "female", "female", adze="adze_flat", melee="knife", capture=True),
-    "adze_b": worker("male", "farmer_male", "soldier", held={"weapon_R": "adze"}, **TUNIC),
-    "adze_a": worker(
-        "male",
-        "farmer_male",
-        "soldier",
-        held={"weapon_R": "adze"},
-        worn={"bevor": "necklace_m"},
-        mantle="wrap",
-        **TUNIC,
+    # Women: six dresses, four hair styles, a necklace on one in three, a pouch on one in four.
+    "lbk/woman": worker(
+        "female",
+        "female",
+        "female",
+        skins=LBK_DRESSES,
+        adze="adze_flat",
+        melee="knife",
+        options=(sometimes(2, (1, {"bevor": "necklace_f"})), sometimes(3, (1, POUCH))),
     ),
-    "adze_e": worker(
+    # Adze-men: pale linen and bast tunics; Bowmen: hide vests on bare arms, hair tied back; Clubmen: skins
+    # with the hair on, beards. Each rank: see `ranked`.
+    **soldiers(
+        "lbk",
+        "adze",
+        worker(
+            "male",
+            "farmer_male",
+            "soldier",
+            held={"weapon_R": "adze"},
+            options=(sometimes(3, (1, POUCH)), sometimes(4, (1, BAND))),
+            **TUNIC,
+        ),
+        {"worn": SPONDYLUS},
+        {
+            "worn": {**SPONDYLUS, **BUCKLE},
+            "head": "ochre_farmer_male",
+            "held": {"weapon_R": "adze_heavy"},
+            "adze": "adze_heavy",
+            "melee": "adze_heavy",
+        },
+    ),
+    **soldiers(
+        "lbk",
+        "bow",
+        worker(
+            "male",
+            "tied_male",
+            "archer",
+            worn=dict(QUIVER),
+            melee="knife",
+            options=(sometimes(2, (1, BAND)), sometimes(3, (1, POUCH))),
+            **VEST,
+            **bow(),
+        ),
+        {"worn": SPONDYLUS},
+        {"worn": {**SPONDYLUS, **BUCKLE}, "head": "ochre_tied_male", "skins": series("lbk_vest_ochre", 3)},
+    ),
+    **soldiers(
+        "lbk",
+        "club",
+        worker(
+            "male",
+            "wild_male",
+            "soldier",
+            held={"weapon_R": "club"},
+            melee="club",
+            options=(sometimes(2, (1, {"bevor": "tooth_necklace"})),),
+            **PELT,
+        ),
+        {"worn": SPONDYLUS, "options": ()},
+        {"worn": {**SPONDYLUS, **BUCKLE}, "head": "ochre_wild_male", "options": ()},
+    ),
+    # Champions: older men in leather under a wolf skin; painted linen and a fur for the Disc-mace bearers;
+    # the raiders light and painted.
+    "lbk/champion_adze": person(
         "male",
-        "ochre_male",
+        "grey_bearded_male",
         "soldier",
         held={"weapon_R": "adze_heavy"},
-        worn={"bevor": "necklace_m", "fauld": "buckle"},
-        adze="adze_heavy",
+        worn={**SPONDYLUS, **BUCKLE},
         melee="adze_heavy",
-        mantle="wrap",
-        **OCHRE_TUNIC,
-    ),
-    "bow_b": worker("male", "tied_male", "archer", worn=dict(QUIVER), melee="knife", **VEST, **bow()),
-    "bow_a": worker(
-        "male",
-        "tied_male",
-        "archer",
-        worn={**QUIVER, "bevor": "necklace_m"},
-        melee="knife",
-        mantle="wrap",
-        **VEST,
-        **bow(),
-    ),
-    "bow_e": worker(
-        "male",
-        "ochre_tied_male",
-        "archer",
-        worn={**QUIVER, "bevor": "necklace_m", "fauld": "buckle"},
-        melee="knife",
-        mantle="wrap",
-        **OCHRE_VEST,
-        **bow(),
-    ),
-    # Champions: older men in leather or painted linen under a fur; the raiders light and painted.
-    "champion_adze": person(
-        "male",
-        "elder_male",
-        "soldier",
-        held={"weapon_R": "adze_heavy"},
-        worn={"bevor": "necklace_m", "fauld": "buckle"},
-        melee="adze_heavy",
-        mantle="wolf",
+        mantle=("wolf",),
         **LEATHER,
     ),
-    "champion_mace": person(
+    "lbk/champion_mace": person(
         "male",
         "ochre_knot_male",
         "soldier",
         held={"weapon_R": "disc_mace"},
-        worn={"bevor": "necklace_m", "fauld": "buckle"},
+        worn={**SPONDYLUS, **BUCKLE},
         melee="disc_mace",
-        mantle="fur",
-        **OCHRE_TUNIC,
+        mantle=("fur", "fur_2"),
+        body="m_tunic_short",
+        skins=series("lbk_tunic_ochre", 3),
     ),
-    "champion_bow": person(
-        "male", "ochre_tuft_male", "archer", worn={**QUIVER, "bevor": "necklace_m"}, melee=None, **PAINTED, **bow()
+    "lbk/champion_bow": person(
+        "male",
+        "ochre_tuft_male",
+        "archer",
+        worn={**QUIVER, **SPONDYLUS},
+        melee=None,
+        options=(sometimes(1, (1, {"helmet": "cord_band"})),),
+        **PAINTED,
+        **bow(),
     ),
     # Heroes: a mantle in the owner's colour and one large sign each.
-    "hero_carpenter": person(
+    "lbk/hero_carpenter": person(
         "male",
-        "bearded_male",
+        "bearded_one_male",
         "soldier",
         held={"weapon_R": "adze"},
-        worn={"bevor": "necklace_m", "sheath_L": "tools_belt", "back": "maul_back"},
-        mantle="hero",
+        worn={**SPONDYLUS, "sheath_L": "tools_belt", "back": "maul_back"},
+        mantle=("hero",),
         **LEATHER,
     ),
-    "hero_armring": person(
+    "lbk/hero_armring": person(
         "male",
-        "farmer_male",
+        "farmer_long_male",
         "soldier",
         held={"weapon_R": "adze_flat"},
-        worn={"bevor": "pectoral", "armpad_L": "armring", "armpad_R": "armring_R", "fauld": "buckle"},
+        worn={"bevor": "pectoral", "armpad_L": "armring", "armpad_R": "armring_R", **BUCKLE},
         melee="adze_flat",
-        mantle="hero",
+        mantle=("hero",),
         **LONG_TUNIC,
     ),
-    "hero_raid_leader": person(
+    "lbk/hero_raid_leader": person(
         "male",
-        "ochre_bearded_male",
+        "ochre_bearded_one_male",
         "archer",
-        worn={"back": "quiver_adze", "bevor": "necklace_m", "helmet": "headband"},
+        worn={"back": "quiver_adze", **SPONDYLUS, "helmet": "headband"},
         melee=None,
-        mantle="hero",
+        mantle=("hero",),
         **PAINTED,
         **bow(),
     ),
     # Support.
-    "elder_male": person(
+    "lbk/elder_male": person(
         "male",
-        "elder_male",
+        "grey_farmer_male",
         "healer_male",
         held={"weapon_R": "staff"},
-        worn={"bevor": "necklace_m"},
+        worn=dict(SPONDYLUS),
         melee=None,
         capture=False,
-        mantle="elder",
+        mantle=("elder", "elder_2"),
         **LONG_TUNIC,
     ),
-    "elder_female": person(
+    "lbk/elder_female": person(
         "female",
         "elder_female",
         "healer_female",
@@ -814,13 +1010,23 @@ PEOPLE: dict[str, Person] = {
         worn={"bevor": "necklace_f"},
         melee=None,
         capture=False,
-        mantle="elder_f",
+        skins=LBK_DRESSES,
+        mantle=("elder_f", "elder_f_2"),
     ),
-    "carrier": person(
-        "male", "farmer_male", "trader", held={"weapon_R": "staff"}, worn={"back": "pack"}, melee=None, capture=False
+    "lbk/carrier": person(
+        "male",
+        "farmer_male",
+        "trader",
+        held={"weapon_R": "staff"},
+        worn={"back": "pack"},
+        melee=None,
+        capture=False,
+        options=(sometimes(2, (1, SPONDYLUS)),),
+        **TUNIC,
     ),
-    # The Flint miner: chalk-dusted, his bag of nodules on the back, the antler pick always in hand.
-    "miner": worker(
+    # The Flint miner (all civilisations): chalk-dusted, his bag of nodules on the back, the antler pick
+    # always in hand.
+    "lbk/miner": worker(
         "male",
         "bearded_male",
         "male",
@@ -828,51 +1034,396 @@ PEOPLE: dict[str, Person] = {
         worn={"back": "flint_bag"},
         melee=None,
         capture=False,
+        options=(sometimes(2, (1, BAND)), sometimes(2, (1, POUCH))),
         **MINER,
     ),
-    # Clubmen: goat skins with the hair on and a heavy root club; ranks as the Adze-men.
-    "club_b": worker("male", "farmer_male", "soldier", held={"weapon_R": "club"}, melee="club", **PELT),
-    "club_a": worker(
+    # Generic farmers (first import), for any template that wants a plain one.
+    "lbk/unarmed_male": worker("male", "farmer_male", "male", melee="knife", **TUNIC),
+    "lbk/unarmed_female": worker("female", "female", "female", adze="adze_flat", melee="knife", skins=LBK_DRESSES),
+    "lbk/adze_male": worker("male", "farmer_male", "male", held={"weapon_R": "adze"}, **TUNIC),
+    "lbk/adze_female": worker(
+        "female",
+        "female",
+        "female",
+        held={"weapon_R": "adze_flat"},
+        adze="adze_flat",
+        melee="adze_flat",
+        skins=LBK_DRESSES,
+    ),
+    "lbk/bow_male": worker("male", "tied_male", "archer", worn=dict(QUIVER), melee="knife", **VEST, **bow()),
+    "lbk/bow_female": worker(
+        "female", "female", "archer_female", worn=dict(QUIVER), melee="knife", skins=LBK_DRESSES, **bow()
+    ),
+}
+
+# ---------------------------------------------------------------------------- Cucuteni-Trypillia
+# Pale flax for the households, red-brown cloth for the Axe-hammer Warriors, red lines painted on the bare
+# arms and legs of Bowmen and Dart Throwers (the figurines' body lines), long tunics for the Spearmen,
+# copper plates and beads for the Copper-axe Bearers, pottery spirals for the elite and the heroes.
+
+TRYP_LONG = {"body": "m_tunic_long", "skins": series("tryp_long", 4)}
+COPPER_LONG = {"body": "m_tunic_long", "skins": series("tryp_copper", 3)}
+
+PEOPLE |= {
+    "tryp/worker_male": worker(
         "male",
-        "farmer_male",
-        "soldier",
-        held={"weapon_R": "club"},
-        worn={"bevor": "necklace_m"},
-        melee="club",
-        mantle="wrap",
-        **PELT,
-    ),
-    "club_e": worker(
+        "tryp_male",
         "male",
-        "ochre_male",
+        melee="knife",
+        body="m_tunic_short",
+        skins=series("tryp_tunic", 5),
+        options=(sometimes(3, (1, COPPER_BEADS)), sometimes(3, (1, POUCH))),
+    ),
+    "tryp/worker_female": worker(
+        "female",
+        "female",
+        "female",
+        adze="adze_flat",
+        melee="knife",
+        skins=series("tryp_dress", 5),
+        options=(sometimes(2, (1, {"bevor": "copper_necklace_f"})),),
+    ),
+    **soldiers(
+        "tryp",
+        "axe_hammer",
+        worker(
+            "male",
+            "bearded_male",
+            "soldier",
+            held={"weapon_R": STONE_AXE},
+            melee="held",
+            body="m_tunic_short",
+            skins=series("tryp_warrior", 4),
+            options=(sometimes(3, (1, POUCH)),),
+        ),
+        {"worn": COPPER_BEADS},
+        {"worn": {**COPPER_BEADS, **COPPER_RINGS}, "skins": series("tryp_painted", 3)},
+    ),
+    **soldiers(
+        "tryp",
+        "bow",
+        worker(
+            "male",
+            "tied_male",
+            "archer",
+            worn=dict(QUIVER),
+            melee="knife",
+            body="m_pants",
+            skins=series("tryp_vest", 4),
+            options=(sometimes(3, (1, POUCH)),),
+            **bow(),
+        ),
+        {"worn": COPPER_BEADS},
+        {"worn": {**COPPER_BEADS, **COPPER_RINGS}},
+    ),
+    **soldiers(
+        "tryp",
+        "dart",
+        worker(
+            "male",
+            "tuft_male",
+            "male",
+            held=dict(DART),
+            worn=dict(DARTS),
+            melee=None,
+            attack=JAVELIN,
+            body="m_pants",
+            skins=series("tryp_runner", 3),
+        ),
+        {"worn": COPPER_BEADS},
+        {"worn": {**COPPER_BEADS, **COPPER_RINGS}},
+    ),
+    **soldiers(
+        "tryp",
+        "spear",
+        worker(
+            "male",
+            "tryp_male",
+            "spear",
+            held={"weapon_R": "spear"},
+            melee="spear",
+            options=(sometimes(3, (1, COPPER_BEADS)),),
+            **TRYP_LONG,
+        ),
+        {"options": ()},
+        {"worn": COPPER_RINGS, "options": (), "skins": series("tryp_painted", 3), "body": "m_tunic_short"},
+    ),
+    "tryp/elder_male": person(
+        "male",
+        "grey_tryp_male",
+        "healer_male",
+        held={"weapon_R": "staff"},
+        worn=dict(COPPER_BEADS),
+        melee=None,
+        capture=False,
+        mantle=("tryp_elder",),
+        **TRYP_LONG,
+    ),
+    "tryp/elder_female": person(
+        "female",
+        "elder_female",
+        "healer_female",
+        held={"weapon_R": "staff"},
+        worn={"bevor": "copper_necklace_f"},
+        melee=None,
+        capture=False,
+        skins=series("tryp_dress", 5),
+        mantle=("tryp_elder_f",),
+    ),
+    "tryp/copper_axe": person(
+        "male",
+        "bearded_male",
         "soldier",
-        held={"weapon_R": "club"},
-        worn={"bevor": "necklace_m", "fauld": "buckle"},
-        melee="club",
-        mantle="wrap",
-        **PELT,
+        held={"weapon_R": COPPER_AXE},
+        worn={**COPPER_BEADS, **COPPER_RINGS},
+        melee="held",
+        options=(sometimes(2, (1, HAIR_RING)),),
+        **COPPER_LONG,
     ),
-    # Sources of other civilisations' actors (tools/actor_derivation.py): the guard with a spear and
-    # a hide over the shoulders, the light dagger fighter bare-chested and painted.
-    "guard_male": worker(
-        "male", "farmer_male", "spear", held={"weapon_R": "spear"}, melee="spear", mantle="wrap", **TUNIC
+    "tryp/stone_mace": person(
+        "male",
+        "knot_male",
+        "soldier",
+        held={"weapon_R": "stone_mace"},
+        worn=dict(COPPER_BEADS),
+        melee="side_held",
+        mantle=("fur", "fur_2"),
+        body="m_tunic_short",
+        skins=series("tryp_painted", 3),
     ),
-    "dagger_male": person("male", "ochre_tuft_male", "soldier", held={"weapon_R": "dagger"}, melee="dagger", **PAINTED),
-    # Generic farmers (first import), for any template that wants a plain one, and the other
-    # civilisations' derived actors (tools/actor_derivation.py).
-    "unarmed_male": worker("male", "farmer_male", "male", melee="knife"),
-    "unarmed_female": worker("female", "female", "female", adze="adze_flat", melee="knife"),
-    "adze_male": worker("male", "farmer_male", "male", held={"weapon_R": "adze"}),
-    "adze_female": worker(
-        "female", "female", "female", held={"weapon_R": "adze_flat"}, adze="adze_flat", melee="adze_flat"
+    "tryp/hero_speaker": person(
+        "male",
+        "grey_tryp_male",
+        "soldier",
+        held={"weapon_R": "stone_mace"},
+        worn={**COPPER_BEADS, **COPPER_RINGS},
+        melee="side_held",
+        mantle=("tryp_hero",),
+        body="m_tunic_long",
+        skins=("tryp_speaker",),
     ),
-    "bow_male": worker("male", "farmer_male", "archer", worn=dict(QUIVER), melee="knife", **bow()),
-    "bow_female": worker("female", "female", "archer_female", worn=dict(QUIVER), melee="knife", **bow()),
+    "tryp/hero_axe_bearer": person(
+        "male",
+        "bearded_one_male",
+        "soldier",
+        held={"weapon_R": COPPER_AXE},
+        worn={**COPPER_BEADS, **COPPER_RINGS, **HAIR_RING},
+        melee="held",
+        mantle=("tryp_hero",),
+        **COPPER_LONG,
+    ),
+    "tryp/hero_keeper": person(
+        "female",
+        "elder_female",
+        "healer_female",
+        held={"weapon_R": "staff"},
+        worn={"bevor": "copper_necklace_f"},
+        melee=None,
+        capture=False,
+        skins=("tryp_dress_keeper",),
+        mantle=("tryp_hero_f",),
+    ),
+}
+
+# ---------------------------------------------------------------------------- Yamnaya
+# Hide and fur, no woven cloth: light hides for the Herders, dark fur-rimmed vests on bare arms for the
+# Archers, hair-on skins for the Axe-hammer warriors, long coats rimmed with fleece for the Staff herders,
+# bare chests smeared with ochre for the Dart throwers and the Dagger bearers; hair long, braided at the
+# neck; tooth pendants and spiral hair rings (the graves' ornaments).
+
+YAMN_COAT = {"body": "m_tunic_long", "skins": series("yamn_coat", 4)}
+TOOTH = {"bevor": "tooth_necklace"}
+
+PEOPLE |= {
+    "yamn/herder_male": worker(
+        "male",
+        "steppe_male",
+        "male",
+        held={"weapon_R": "staff"},
+        melee="knife",
+        body="m_tunic_short",
+        skins=series("yamn_tunic", 5),
+        options=(sometimes(2, (1, TOOTH)), sometimes(3, (1, HAIR_RING))),
+    ),
+    "yamn/herder_female": worker(
+        "female",
+        "steppe_female",
+        "female",
+        held={"weapon_R": "staff"},
+        adze="adze_flat",
+        melee="knife",
+        skins=series("yamn_dress", 5),
+        options=(sometimes(2, (1, {"bevor": "tooth_necklace_f"})),),
+    ),
+    **soldiers(
+        "yamn",
+        "archer",
+        worker(
+            "male",
+            "steppe_male",
+            "archer",
+            worn=dict(QUIVER),
+            melee="knife",
+            body="m_pants",
+            skins=series("yamn_vest", 4),
+            options=(sometimes(3, (1, HAIR_RING)),),
+            **bow(),
+        ),
+        {"worn": TOOTH},
+        {"worn": {**TOOTH, **HAIR_RING}, "head": "ochre_steppe_male", "options": ()},
+    ),
+    **soldiers(
+        "yamn",
+        "axe_hammer",
+        worker(
+            "male",
+            "steppe_male",
+            "soldier",
+            held={"weapon_R": STONE_AXE},
+            melee="held",
+            body="m_tunic_short",
+            skins=series("yamn_fur", 4),
+            options=(sometimes(2, (1, TOOTH)),),
+        ),
+        {"options": (), "worn": TOOTH},
+        {"options": (), "worn": {**TOOTH, **HAIR_RING}, "head": "ochre_steppe_male"},
+    ),
+    **soldiers(
+        "yamn",
+        "dart",
+        worker(
+            "male",
+            "steppe_male",
+            "male",
+            held=dict(DART),
+            worn=dict(DARTS),
+            melee=None,
+            attack=JAVELIN,
+            body="m_pants",
+            skins=series("yamn_runner", 3),
+            options=(sometimes(2, (1, TOOTH)),),
+        ),
+        {"options": (), "worn": TOOTH},
+        {"options": (), "worn": {**TOOTH, **HAIR_RING}, "head": "ochre_steppe_male"},
+    ),
+    **soldiers(
+        "yamn",
+        "staff",
+        worker(
+            "male",
+            "steppe_male",
+            "spear",
+            held={"weapon_R": "crook"},
+            melee="thrust_held",
+            options=(sometimes(2, (1, TOOTH)),),
+            **YAMN_COAT,
+        ),
+        {"options": (), "worn": TOOTH},
+        {"options": (), "worn": {**TOOTH, **HAIR_RING}, "head": "ochre_steppe_male"},
+    ),
+    "yamn/elder_male": person(
+        "male",
+        "ochre_steppe_male",
+        "healer_male",
+        held={"weapon_R": "staff"},
+        worn=dict(TOOTH),
+        melee=None,
+        capture=False,
+        mantle=("yamn_elder",),
+        **YAMN_COAT,
+    ),
+    "yamn/elder_female": person(
+        "female",
+        "steppe_elder_female",
+        "healer_female",
+        held={"weapon_R": "staff"},
+        worn={"bevor": "tooth_necklace_f"},
+        melee=None,
+        capture=False,
+        skins=series("yamn_dress", 5),
+        mantle=("yamn_elder_f",),
+    ),
+    "yamn/mace": person(
+        "male",
+        "bearded_male",
+        "soldier",
+        held={"weapon_R": MACE},
+        worn=dict(TOOTH),
+        melee="held",
+        mantle=("yamn_wolf",),
+        options=(sometimes(1, (1, HAIR_RING)),),
+        **YAMN_COAT,
+    ),
+    "yamn/copper_axe": person(
+        "male",
+        "steppe_male",
+        "soldier",
+        held={"weapon_R": COPPER_AXE},
+        worn={**TOOTH, **COPPER_RINGS, **HAIR_RING},
+        melee="held",
+        mantle=("yamn_wrap_3",),
+        body="m_tunic_short",
+        skins=("yamn_tunic_03", "yamn_tunic_05", "yamn_tunic_02"),
+    ),
+    "yamn/dagger": person(
+        "male",
+        "ochre_tuft_male",
+        "ready",
+        held={"weapon_R": "dagger"},
+        worn=dict(TOOTH),
+        melee="dagger",
+        body="m_pants",
+        skins=series("yamn_raider", 3),
+    ),
+    "yamn/hero_kutuluk": person(
+        "male",
+        "bearded_one_male",
+        "soldier",
+        held={"weapon_R": MACE},
+        worn={**TOOTH, **HAIR_RING},
+        melee="held",
+        mantle=("yamn_hero",),
+        body="m_tunic_long",
+        skins=("yamn_coat_04",),
+    ),
+    "yamn/hero_utyevka": person(
+        "male",
+        "steppe_male",
+        "soldier",
+        held={"weapon_R": COPPER_AXE},
+        worn={**TOOTH, **COPPER_RINGS, **HAIR_RING},
+        melee="held",
+        mantle=("yamn_hero",),
+        body="m_tunic_long",
+        skins=("yamn_chief",),
+    ),
+    "yamn/hero_pershin": person(
+        "male",
+        "grey_bearded_male",
+        "soldier",
+        held={"weapon_R": "stone_mace"},
+        worn={**TOOTH, "sheath_R": "pouch"},
+        melee="side_held",
+        mantle=("yamn_hero",),
+        body="m_tunic_short",
+        skins=("yamn_smith",),
+    ),
+    "yamn/hero_peschany": person(
+        "female",
+        "steppe_elder_female",
+        "healer_female",
+        held={"weapon_R": "staff"},
+        worn={"bevor": "tooth_necklace_f", "helmet": "hair_ring_bone"},
+        melee=None,
+        capture=False,
+        skins=("yamn_dress_02",),
+        mantle=("yamn_hero_f",),
+    ),
 }
 
 LOOKS = {
-    "male": ("skeletal/new/m_tunic_short.dae", "lbk_tunic"),
-    "female": ("skeletal/new/f_dress.dae", "lbk_dress"),
+    "male": ("skeletal/new/m_tunic_short.dae", LBK_TUNICS),
+    "female": ("skeletal/new/f_dress.dae", LBK_DRESSES),
 }
 
 
@@ -881,12 +1432,17 @@ def resolve(name: str) -> str:
     return name if name.endswith(".xml") else TOOL.format(name)
 
 
-def body_group(p: Person, name: str) -> str:
+def cape_actor(key: str) -> str:
+    civ, name = key.split("/")
+    return f"units/neolithic/{civ}/capes/{name}.xml"
+
+
+def body_group(p: Person, key: str) -> str:
     mesh = f"skeletal/new/{p.body}.dae" if p.body else LOOKS[p.sex][0]
     lines = [prop("head", HEAD.format(p.head))]
     lines += [prop(point, resolve(actor)) for point, actor in {**p.worn, **p.held}.items()]
     if p.mantle:
-        lines.append(prop("root", f"units/neolithic/lbk/capes/{name}.xml"))
+        lines.append(prop("root", cape_actor(key)))
     body = "\n        ".join(lines)
     return (
         f"  <group>\n    <variant>\n      <mesh>{mesh}</mesh>\n      <props>\n        {body}\n      </props>\n"
@@ -895,32 +1451,38 @@ def body_group(p: Person, name: str) -> str:
 
 
 def skin_group(p: Person) -> str:
-    stem = p.skin or LOOKS[p.sex][1]
-    rows = "".join(texture_variant(f"{stem}_0{n}", f"skeletal/neolithic/{stem}_0{n}.png") for n in (1, 2, 3))
+    stems = p.skins or LOOKS[p.sex][1]
+    rows = "".join(texture_variant(stem, f"skeletal/neolithic/{stem}.png") for stem in stems)
     return f"  <group>\n{rows}  </group>\n"
 
 
-def ornament_group(name: str, p: Person) -> str:
-    """Women: one in two wears a Spondylus necklace (the graves of Vedrovice hold them for both sexes)."""
-    if name not in ("woman", "unarmed_female"):
-        return ""
-    return (
-        "  <group>\n"
-        '    <variant frequency="1" name="plain"/>\n'
-        '    <variant frequency="1" name="necklace">\n'
-        f"      <props>\n        {prop('bevor', TOOL.format(NECK[p.sex]))}\n      </props>\n"
-        "    </variant>\n"
-        "  </group>\n"
-    )
+def option_groups(key: str, p: Person) -> str:
+    """One group per option: a variant per choice, named after the actor, with its weight."""
+    out = ""
+    stem = key.replace("/", "-")
+    for g, choices in enumerate(p.options):
+        rows = ""
+        for k, (weight, worn) in enumerate(choices):
+            name = f"{stem}-option{g}-{k}"
+            if not worn:
+                rows += f'    <variant frequency="{weight}" name="{name}"/>\n'
+                continue
+            lines = "\n        ".join(prop(point, resolve(actor)) for point, actor in worn.items())
+            rows += (
+                f'    <variant frequency="{weight}" name="{name}">\n      <props>\n        {lines}\n'
+                "      </props>\n    </variant>\n"
+            )
+        out += f"  <group>\n{rows}  </group>\n"
+    return out
 
 
-def unit_actor(name: str, p: Person) -> str:
+def unit_actor(key: str, p: Person) -> str:
     movement, actions = behaviour(p, VARIANT)
     return (
         '<actor version="1">\n  <castshadow/>\n'
-        + body_group(p, name)
+        + body_group(p, key)
         + skin_group(p)
-        + ornament_group(name, p)
+        + option_groups(key, p)
         + "  <group>\n"
         + "\n".join(movement)
         + "\n  </group>\n  <group>\n"
@@ -930,18 +1492,21 @@ def unit_actor(name: str, p: Person) -> str:
 
 
 def mantle_actor(p: Person) -> str:
-    """The mantle a person wears: its mesh and hide, and the person's variants without their props, so
-    that the engine (which plays on a prop the animation of the parent's state, from the prop's own
-    variants chosen by the parent's selections) moves it with the body."""
-    mesh, texture = MANTLES[p.mantle]
+    """The mantle a person wears: its mesh and hide (one of several, at random), and the person's variants
+    without their props, so that the engine (which plays on a prop the animation of the parent's state, from
+    the prop's own variants chosen by the parent's selections) moves it with the body."""
     movement, actions = behaviour(p, "neolithic/biped/cape/{}.xml")
-    return (
-        '<actor version="1">\n  <castshadow/>\n'
-        f'  <group>\n    <variant name="Mantle">\n      <mesh>{mesh}</mesh>\n      <textures>\n'
-        f'        <texture file="props/neolithic/{texture}.png" name="baseTex"/>\n'
+    rows = "".join(
+        f'    <variant frequency="1" name="Mantle-{m}">\n      <mesh>{MANTLES[m][0]}</mesh>\n      <textures>\n'
+        f'        <texture file="props/neolithic/{MANTLES[m][1]}.png" name="baseTex"/>\n'
         '        <texture file="default_norm.png" name="normTex"/>\n'
         '        <texture file="null_black.dds" name="specTex"/>\n'
-        "      </textures>\n    </variant>\n  </group>\n"
+        "      </textures>\n    </variant>\n"
+        for m in p.mantle
+    )
+    return (
+        '<actor version="1">\n  <castshadow/>\n'
+        f"  <group>\n{rows}  </group>\n"
         + "  <group>\n"
         + "\n".join(movement)
         + "\n  </group>\n  <group>\n"
@@ -961,6 +1526,8 @@ def behaviour(p: Person, pattern: str) -> tuple[list[str], list[str]]:
         actions.append(v(f"attack_melee_{p.melee}"))
     if p.ranged:
         actions.append(v("attack_ranged_bow"))
+    if p.attack:
+        actions.append(f'    <variant file="{p.attack}"/>')
     if p.gatherer:
         sex = p.sex
         movement += [v(f"carry_{c}_{sex}") for c in ("food", "wood", "stone", "metal", "meat")]
@@ -979,10 +1546,11 @@ def behaviour(p: Person, pattern: str) -> tuple[list[str], list[str]]:
 
 
 def write_units() -> None:
-    for name, p in PEOPLE.items():
-        xml_file(UNITS / f"{name}.xml", unit_actor(name, p))
+    for key, p in PEOPLE.items():
+        civ, name = key.split("/")
+        xml_file(UNITS / civ / f"{name}.xml", unit_actor(key, p))
         if p.mantle:
-            xml_file(CAPES / f"{name}.xml", mantle_actor(p))
+            xml_file(ACTORS / cape_actor(key), mantle_actor(p))
 
 
 def write_boat_crew() -> None:
@@ -1013,11 +1581,11 @@ def write_boat_crew() -> None:
     )
     mesh, _ = LOOKS["male"]
     xml_file(
-        UNITS / "paddler.xml",
+        UNITS / "lbk/paddler.xml",
         '<actor version="1">\n  <castshadow/>\n'
         f"  <group>\n    <variant>\n      <mesh>{mesh}</mesh>\n      <props>\n"
         f"        {prop('head', HEAD.format('farmer_male'))}\n      </props>\n{NORMAL_SPEC}    </variant>\n  </group>\n"
-        + skin_group(PEOPLE["unarmed_male"])
+        + skin_group(PEOPLE["lbk/unarmed_male"])
         + f'  <group>\n    <variant file="{VARIANT.format("paddler")}"/>\n  </group>\n'
         + '  <group>\n    <variant frequency="1" name="Idle"/>\n'
         + f'    <variant file="{VARIANT.format("paddler_fishing")}"/>\n  </group>\n'
@@ -1049,7 +1617,8 @@ def write_boat_crew() -> None:
 
 
 def main() -> None:
-    for stale in [*VARIANTS.glob("*.xml"), *CAPE_VARIANTS.glob("*.xml"), *CAPES.glob("*.xml")]:  # all generated here
+    capes = [path for civ in CIVS for path in (UNITS / civ / "capes").glob("*.xml")]
+    for stale in [*VARIANTS.glob("*.xml"), *CAPE_VARIANTS.glob("*.xml"), *capes]:  # all generated here
         stale.unlink()
     write_props()
     write_variants()

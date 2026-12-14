@@ -2109,9 +2109,9 @@ def _tryp_clay_platforms(p):
 @scene("neighbourhood_muster", civ="tryp", frame={"azimuth": -8, "elevation": 8, "crop_bottom": 0.3})
 def _tryp_neighbourhood_muster(_p):
     # The neighbourhood's men mustered: a copper-axe man, an axe-hammer man and a bowman side by side.
-    actor("units/neolithic/tryp/axe_hammer_male.xml", (-1.5, 1.0, 0), heading=12)
-    actor("units/neolithic/tryp/bow_male.xml", (1.5, 1.0, 0), heading=-12)
-    actor("units/neolithic/tryp/copper_axe_male.xml", (0.0, -0.4, 0), heading=0)
+    actor("units/neolithic/tryp/axe_hammer_b.xml", (-1.5, 1.0, 0), heading=12)
+    actor("units/neolithic/tryp/bow_b.xml", (1.5, 1.0, 0), heading=-12)
+    actor("units/neolithic/tryp/copper_axe.xml", (0.0, -0.4, 0), heading=0)
 
 
 @scene("ox_ard", civ="tryp", frame={"azimuth": -20, "elevation": 20, "roll": -8})
@@ -3162,7 +3162,7 @@ def _tryp_woven_cloth(p):
 @scene("tall_robust", civ="yamn", frame={"azimuth": -15, "elevation": 4})
 def _yamn_tall_robust(_p):
     # A tall, broad Yamnaya man seen from low down, beside a man of ordinary height.
-    actor("units/neolithic/yamn/mace_male.xml", (0.0, 0.0, 0), heading=-10, scale=1.15)
+    actor("units/neolithic/yamn/mace.xml", (0.0, 0.0, 0), heading=-10, scale=1.15)
     actor("units/neolithic/yamn/herder_male.xml", (-1.6, 1.4, 0), heading=15, scale=0.92)
 
 

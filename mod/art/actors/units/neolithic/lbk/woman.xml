@@ -29,12 +29,35 @@
         <texture file="skeletal/neolithic/lbk_dress_03.png" name="baseTex"/>
       </textures>
     </variant>
+    <variant frequency="1" name="lbk_dress_04">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_dress_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_dress_05">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_dress_05.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_dress_06">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_dress_06.png" name="baseTex"/>
+      </textures>
+    </variant>
   </group>
   <group>
-    <variant frequency="1" name="plain"/>
-    <variant frequency="1" name="necklace">
+    <variant frequency="2" name="lbk-woman-option0-0"/>
+    <variant frequency="1" name="lbk-woman-option0-1">
       <props>
         <prop attachpoint="bevor" actor="props/units/neolithic/necklace_f.xml"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="lbk-woman-option1-0"/>
+    <variant frequency="1" name="lbk-woman-option1-1">
+      <props>
+        <prop attachpoint="sheath_R" actor="props/units/neolithic/pouch.xml"/>
       </props>
     </variant>
   </group>

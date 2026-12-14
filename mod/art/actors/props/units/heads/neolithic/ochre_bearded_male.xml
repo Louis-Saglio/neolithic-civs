@@ -5,6 +5,15 @@
     <variant frequency="1" name="beard">
       <mesh>props/new/head_beard_longhair.dae</mesh>
     </variant>
+    <variant frequency="1" name="beard-wide">
+      <mesh>props/new/head_beard_wide.dae</mesh>
+    </variant>
+    <variant frequency="1" name="beard-large">
+      <mesh>props/new/head_beard_large.dae</mesh>
+    </variant>
+    <variant frequency="1" name="hair-braid">
+      <mesh>props/heads/m_beard_ponytail_01.dae</mesh>
+    </variant>
   </group>
   <group>
     <variant frequency="1" name="face-celt_a">
@@ -48,8 +57,11 @@
     <variant frequency="3" name="hair-brown">
       <color>99 82 53</color>
     </variant>
-    <variant frequency="1" name="hair-medium brown">
+    <variant frequency="2" name="hair-medium brown">
       <color>138 110 61</color>
+    </variant>
+    <variant frequency="1" name="hair-light brown">
+      <color>160 128 80</color>
     </variant>
   </group>
   <group>

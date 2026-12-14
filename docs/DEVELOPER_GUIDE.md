@@ -59,20 +59,20 @@ civilisation code (`lbk_`).
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every loading-screen tip names only the mod's own text and image (512 x 512). |
 | `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
-| `tools/make_hide_skins.py` | Recolours the Linear Pottery clothing textures into the Yamnaya hide clothing. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
-| `tools/build_skins.py` | Re-dyes 0 A.D.'s citizen textures into the Linear Pottery clothes (linen, hide) and faces (ochre). |
-| `tools/build_actors.py` | Writes the actors and variants of the Linear Pottery people: one actor per unit and rank, an animation and a tool for every action; the dugout and its crew. |
+| `tools/build_skins.py [name...]` | Re-dyes 0 A.D.'s citizen textures into the clothes of the three civilisations (linen, flax, hide, fur, paint), their mantles and the ochre faces. |
+| `tools/build_actors.py` | Writes the actors and variants of the people of the three civilisations: one actor per unit and rank, its looks drawn at random for each person, an animation and a tool for every action; the heads; the dugout and its crew. |
 | `tools/build_fauna.py` | Scales and recolours 0 A.D.'s animals into the herd dog and the small livestock of the first farmers. |
 | `tools/build_animations.py` | Makes new animations by editing the keyframes of 0 A.D.'s (reaping with the sickle). |
 | `tools/pyrogenesis_files.py` | Reads and writes the engine's `.pmd` meshes and `.psa` animations (used by the tools above). |
 | `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
 | `tools/make_tip_images.py [name...]` | Makes the loading-screen tip images: one in-game screenshot per tip, from scenes of the mod's own entities (section Loading-screen tips). |
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
-| `tools/make_portraits.py [name...]` | Renders the portraits (Linear Pottery technologies, units and structures; Trypillia and Yamnaya technologies and vehicles) with Blender (section Art, Portraits). |
-| `tools/make_trypillia_art.py` | Derives the Cucuteni–Trypillia unit actors from the Linear Pottery ones (other clothes and weapons, same animations), its axe props, rally flag, emblem and minimap frame. |
-| `tools/make_yamnaya_art.py` | Derives the Yamnaya unit actors from the Linear Pottery ones (hide clothing, no Linear Pottery ornaments, their own weapons, same animations). Both derivations use `tools/actor_derivation.py`. |
+| `tools/make_portraits.py [name...]` | Renders the portraits (Linear Pottery technologies, units and structures; Trypillia and Yamnaya technologies, people and vehicles) with Blender (section Art, Portraits). |
+| `tools/render_lineup.py OUT.png --variety CIV` | Renders rows of units as the game's camera sees them with Blender, each person's looks drawn at random as the engine does (section Art, Previewing). |
+| `tools/make_trypillia_art.py` | Writes the Cucuteni–Trypillia axe props, rally flag, emblem and minimap frame. |
+| `tools/make_yamnaya_art.py` | Writes the Yamnaya Mounted herder (0 A.D.'s horse, a rider in hide). |
 | `tools/build_vehicles.py` | Models the Yamnaya wagons (skinned meshes and animations written as `.pmd`/`.psa`) and the Cucuteni–Trypillia ox sledge, their texture and actors (section Art, Vehicles). |
 
 `npm install` once provides ESLint and 0 A.D.'s plugins; ruff and shellcheck
@@ -462,14 +462,40 @@ rebuilds them (`main(GEOLOGY)`).
 People are 0 A.D.'s skeletal citizens re-dressed, so every vanilla animation
 keeps working: textures from `tools/build_skins.py`, heads, worn ornaments and
 hand-held tools (`tools/blender/lbk_tools.py`, one atlas) put together by
-`tools/build_actors.py`, whose docstring has the table of looks. Classes are
-told apart by body and colour mass as seen from the game's camera (linen
-tunics, hide vests on bare arms, painted bare chests), ranks by a hide over
-the shoulders, champions by a fur mantle, heroes by a mantle in the owner's
-colour and one large sign each. The engine picks an actor's variant by the
-name of what the unit does (`gather_<subtype>`, `approach_<subtype>`,
-`carry_<type>`, `attack_<type>`, `build`, `heal`, `death`...); each such
-variant gives the animation and replaces what the hands hold.
+`tools/build_actors.py` for the three civilisations, whose docstring has the
+table of looks. The engine picks an actor's variant by the name of what the
+unit does (`gather_<subtype>`, `approach_<subtype>`, `carry_<type>`,
+`attack_<type>`, `build`, `heal`, `death`...); each such variant gives the
+animation and replaces what the hands hold.
+
+Looks are judged from the game's camera, where faces do not show:
+
+- Classes differ by garment and colour mass: the value of the clothes (pale
+  linen or flax, mid hides, dark furs), bare or covered arms and chests, long
+  or short tunics, hair mass, and gear that sticks out (a quiver, a dart bag,
+  a pack, a long weapon). Small ornaments do not tell classes apart.
+- Inside a class, each person is drawn at random: the engine picks one variant
+  of every group of an actor for each new entity, weighted by `frequency`, and
+  passes the names picked on to the props. An actor has a group of garments
+  (3 to 6 textures that differ in value, hue and pattern, not only in shade),
+  groups of options (a pouch, a brow band, a necklace: one variant with the
+  props, one empty, weighted), and a head prop with its own groups: hair meshes
+  (0 A.D.'s heads that share the Celtic faces' layout), faces and hair colours
+  (`<color>` with the `objectcolor` material).
+- Ranks are the same in the three civilisations: the advanced rank adds a hide
+  over the shoulders, the elite a long fur mantle lined with the owner's
+  colour and a fur cap rimmed with pale fleece, which shows from the front and
+  from above when the mantle does not.
+- Champions and heroes have an actor of their own each, heroes a mantle in the
+  owner's colour and one large sign.
+
+Garments are painted on 0 A.D.'s layouts (`m_tunic_short` and `m_tunic_long`
+share one, `m_pants` another, `f_dress` a third) by where each texel lies on
+the body (below): bands round the body at a height, pottery spirals, copper
+plates, body lines, fur at a hem are functions of the texel's bind-pose
+position, so they need no hand-made mask. Garments and mantles are 256 × 256
+PNGs, about 145 of them; the engine caches them as DXT5 with mipmaps (0 A.D.'s
+`art/textures/textures.xml`), about 13 MB of video memory in all.
 
 Mantles are 0 A.D.'s skinned capes (`props/new/capes/*`: the biped skeleton
 has cape bones, so they follow every animation) at the `root` point. A prop
@@ -498,10 +524,7 @@ alone), so:
 
 Both write only the derived files; the sources stay in `public.zip`.
 
-The people of the other civilisations are the Linear Pottery actors with
-other clothes, ornaments and weapons (`tools/make_trypillia_art.py`,
-`tools/make_yamnaya_art.py`), so that they keep every animation; rerun both
-after `tools/build_actors.py`. A derived weapon swings with the variant
+A held weapon of another civilisation swings with the variant
 `attack_melee_held`, which leaves the body's weapon in the hand (the Linear
 Pottery attack variants put their own tool there). A ranged attack variant
 empties the right hand only, as 0 A.D.'s archers do: the bow stays at
@@ -518,7 +541,9 @@ to its new place, so the wheels turn about their own hubs. The oxen are the
 mod's cattle at two prop points (`ox_left`, `ox_right`) and play the wagon's
 walk, idle and death. The Trypillia ox sledge is a static mesh with the same
 oxen. Sizes are real sizes times 2.3: wheels 80 cm across, a gauge of 1.6 m,
-a bed of 1 × 2.4 m. The Shelter wagon is the Ox wagon with hides on stakes;
+a bed of 1 × 2.4 m. The Shelter wagon is the Ox wagon with whole hides and
+wattle hurdles between tall stakes (shaped as skins tied by their legs, so
+that they do not read as boards);
 it shoots through `BuildingAI`, and the attack its `UnitAI` plays is the
 wagon at rest (`attack_ranged` on the idle animation). The Work sledge is the
 Ox sledge with another load.
@@ -550,6 +575,9 @@ tools/art-preview/preview.py --row "units/lbk/infantry_adze_b|" "units/lbk/cow|"
 tools/art-preview/preview.py --scene work_woman  # real units at work (tools/art-preview/scenes.py)
 tools/art-preview/preview.py --scene new_units   # the second army: fighting, mining (also new_vehicles)
 tools/art-preview/preview.py --scene hafted      # hafted tools at rest, striking a unit and a building, felling, mining
+tools/art-preview/preview.py --scene variety_lbk # a row of 12 of every class, then the ranks (variety_tryp, variety_yamn)
+tools/art-preview/preview.py --scene classes     # two of every class of each civilisation beside 0 A.D.'s units
+tools/art-preview/preview.py --scene battle_tryp_yamn   # two armies closing in (also battle_lbk_yamn)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
 tools/art-preview/preview.py --row "structures/lbk/storage_pits|" --show-gui --select 0   # selection panel
 tools/art-preview/preview.py --scene-file village.json   # a scene written by a script (below)
@@ -569,6 +597,12 @@ Tagged items come first in the list: the director finds them by their index,
 and some vanilla entities (walls) create others when placed. Walls in neutral
 territory decay to Gaia and throw off the men on them: put a civic centre in
 scenes that man walls.
+
+Without the game (when the screen is busy), `tools/render_lineup.py` renders
+the same line-ups with Blender from the game's camera angle; each person's
+variants are drawn at random as the engine draws them
+(`tools/blender/actor_lib.py`, `rng`). The game stays the reference for
+lighting and texture filtering.
 
 The first run after a texture change can show placeholder textures (the engine
 converts PNGs in the background): run it twice. The camera pivot stays on the

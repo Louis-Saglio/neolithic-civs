@@ -31,6 +31,29 @@
         <texture file="skeletal/neolithic/lbk_tunic_03.png" name="baseTex"/>
       </textures>
     </variant>
+    <variant frequency="1" name="lbk_tunic_04">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_05">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_05.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_06">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_06.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="2" name="lbk-carrier-option0-0"/>
+    <variant frequency="1" name="lbk-carrier-option0-1">
+      <props>
+        <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
+      </props>
+    </variant>
   </group>
   <group>
     <variant file="biped/base_trader.xml"/>

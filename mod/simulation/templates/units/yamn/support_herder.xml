@@ -25,7 +25,7 @@
     <Civ>yamn</Civ>
     <GenericName>Herder</GenericName>
     <History>Herders of cattle, sheep and horses, men and women alike: the division of labour is unknown. A flint knife and a crook.</History>
-    <Icon>units/celt/support_civilian.png</Icon>
+    <Icon>units/yamn/support_herder.png</Icon>
     <SelectionGroupName>units/yamn/support_herder</SelectionGroupName>
   </Identity>
   <ResourceGatherer>

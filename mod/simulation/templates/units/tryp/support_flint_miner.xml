@@ -18,6 +18,6 @@
     <Icon>units/tryp/support_flint_miner.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/tryp/miner_male.xml</Actor>
+    <Actor>units/neolithic/lbk/miner.xml</Actor>
   </VisualActor>
 </Entity>

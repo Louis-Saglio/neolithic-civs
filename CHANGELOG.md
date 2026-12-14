@@ -84,6 +84,23 @@
 
 ### Changed
 
+- People of the three civilisations look varied and their classes distinct
+  from the game's camera. Each class has its own garment and colour mass
+  (pale linen or flax, hide vests on bare arms, hair-on skins, painted bare
+  bodies, long coats with fur hems), and each person draws one of 3 to 6
+  garments of the class, a hair style (beards, braids, knots, tufts, tied or
+  long hair), a hair colour, a face and some options (a pouch, a brow band, a
+  necklace, a hair ring). Ranks read the same way everywhere: a hide over the
+  shoulders for the advanced rank, a long fur mantle and a fleece-rimmed fur
+  cap for the elite. Cucuteni–Trypillia and Yamnaya have an actor per rank,
+  per champion and per hero (they shared one per unit type): red-brown
+  warriors, red body lines, copper plates and pottery spirals for
+  Trypillia; hides and furs, fleece hems and tooth pendants for the Yamnaya.
+  New portraits for their people.
+- The Yamnaya Shelter wagon's screens are whole hides tied to the stakes by
+  their legs and wattle hurdles (they read as planks); the Work Sledge's
+  stones are brown sandstone (they read pale blue); the Dagger bearer holds
+  his dagger forward at rest, so that it shows.
 - Linear Pottery: the Carpentry yard takes wood only and keeps the wood
   technologies, *Bark bags and cord* and *Tusk-tenon joinery*; its model
   lost its heaps of flint and adze rock. The Flint miner builds the Stone

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Mantle-yamn_elder">
+      <mesh>props/new/capes/cape_hd_medium.dae</mesh>
+      <textures>
+        <texture file="props/neolithic/yamn_cape_elder.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/base_healer_male.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="neolithic/biped/cape/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/cape/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

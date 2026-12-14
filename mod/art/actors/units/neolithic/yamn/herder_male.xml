@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Yamnaya Herder, man (derived from lbk/unarmed_male.xml, see tools/actor_derivation.py). -->
 <actor version="1">
   <castshadow/>
   <group>
     <variant>
       <mesh>skeletal/new/m_tunic_short.dae</mesh>
       <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/steppe_male.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/staff.xml"/>
-        <prop attachpoint="head" actor="props/units/heads/neolithic/farmer_male.xml"/>
       </props>
       <textures>
         <texture file="default_norm.png" name="normTex"/>
@@ -16,20 +15,46 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="yamn_hide_tunic_01">
+    <variant frequency="1" name="yamn_tunic_01">
       <textures>
-        <texture file="skeletal/neolithic/yamn_hide_tunic_01.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_tunic_01.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="yamn_hide_tunic_02">
+    <variant frequency="1" name="yamn_tunic_02">
       <textures>
-        <texture file="skeletal/neolithic/yamn_hide_tunic_02.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_tunic_02.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="yamn_hide_tunic_03">
+    <variant frequency="1" name="yamn_tunic_03">
       <textures>
-        <texture file="skeletal/neolithic/yamn_hide_tunic_03.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_tunic_03.png" name="baseTex"/>
       </textures>
+    </variant>
+    <variant frequency="1" name="yamn_tunic_04">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_tunic_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="yamn_tunic_05">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_tunic_05.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="2" name="yamn-herder_male-option0-0"/>
+    <variant frequency="1" name="yamn-herder_male-option0-1">
+      <props>
+        <prop attachpoint="bevor" actor="props/units/neolithic/tooth_necklace.xml"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="yamn-herder_male-option1-0"/>
+    <variant frequency="1" name="yamn-herder_male-option1-1">
+      <props>
+        <prop attachpoint="helmet" actor="props/units/neolithic/hair_ring.xml"/>
+      </props>
     </variant>
   </group>
   <group>

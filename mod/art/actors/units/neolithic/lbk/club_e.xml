@@ -5,9 +5,10 @@
     <variant>
       <mesh>skeletal/new/m_tunic_short.dae</mesh>
       <props>
-        <prop attachpoint="head" actor="props/units/heads/neolithic/ochre_male.xml"/>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/ochre_wild_male.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
         <prop attachpoint="fauld" actor="props/units/neolithic/buckle.xml"/>
+        <prop attachpoint="helmet" actor="props/units/neolithic/fur_cap.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/club.xml"/>
         <prop attachpoint="root" actor="units/neolithic/lbk/capes/club_e.xml"/>
       </props>
@@ -31,6 +32,16 @@
     <variant frequency="1" name="lbk_pelt_03">
       <textures>
         <texture file="skeletal/neolithic/lbk_pelt_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_pelt_04">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_pelt_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_pelt_05">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_pelt_05.png" name="baseTex"/>
       </textures>
     </variant>
   </group>

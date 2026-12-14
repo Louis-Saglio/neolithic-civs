@@ -60,6 +60,6 @@
     <WalkSpeed op="mul">1.15</WalkSpeed>
   </UnitMotion>
   <VisualActor>
-    <Actor>units/neolithic/yamn/staff_herder_male.xml</Actor>
+    <Actor>units/neolithic/yamn/staff_b.xml</Actor>
   </VisualActor>
 </Entity>

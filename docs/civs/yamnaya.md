@@ -458,28 +458,41 @@ equivalents.
   cloth. Hair long, falling down the back, sometimes braided at the neck (§4,
   stelae). Ornaments: silver or copper spiral hair rings at the temple,
   hammer-headed bone pins, canine-tooth pendants (§4). Red ochre on skin for
-  the Ritual elder.
-- *Herder*: men and women, a staff or shepherd's crook (stelae, §4), flint knife.
-- *Archer*: self bow, quiver of triangular flint-tipped arrows.
-- *Axe-hammer warrior*: polished drilled stone axe-hammer.
-- *Dart thrower*: a sheaf of darts with large leaf-shaped flint heads.
+  the Ritual elder. Classes are told apart by the hide's value and how much
+  of the body it covers (*hypothesis*, as all dress); each person draws one
+  of several hides of the class, a hair style (long, braided, tied) and
+  colour, a tooth pendant or a hair ring on some. Ranks add a hide over the
+  shoulders (advanced), a long fur mantle and a fur cap rimmed with fleece
+  (elite), as in every civilisation of the mod (`tools/build_actors.py`).
+- *Herder*: men and women in light hide tunics and dresses, some with a
+  fleece at the hem; a staff or shepherd's crook (stelae, §4), flint knife.
+- *Archer*: dark hide vest rimmed with fur on bare arms; self bow, quiver of
+  triangular flint-tipped arrows.
+- *Axe-hammer warrior*: sheep or goat skin with the hair on; polished drilled
+  stone axe-hammer.
+- *Dart thrower*: bare chest, ochre on the arms, hide leggings; a bag of darts
+  with large leaf-shaped flint heads.
 - *Mace-bearer*: copper club with a diamond section, or a dark-green porphyrite
   mace head.
 - *Copper-axe warrior*: single-bladed sleeved copper axe, tanged copper dagger
   at the belt.
-- *Staff herder*: hide tunic and a hide over the shoulders, a long crook hooked
+- *Staff herder*: a long hide coat with fur at the hem, a long crook hooked
   at the top, thrust like a spear.
 - *Dagger bearer*: bare chest painted with ochre, hide leggings, a tanged
-  copper dagger with a midrib, drawn larger than life to read at game zoom.
+  copper dagger with a midrib, drawn larger than life and held forward at rest
+  (0 A.D.'s swordsman's ready stance) to read at game zoom.
 - *Pack dog*: a larger dog than the Herd dog (scale 0.85 against 0.7),
   wolf-grey, grizzled or sandy, with a broad collar in the owner's colour.
 - *Mounted herder*: 0 A.D.'s horse with a hide blanket and a rope rein, a
   herder in hide with a crook in the rider's animations; no saddle cloth
   of metal, no weapon.
-- *Shelter wagon*: the Ox wagon with hides stretched between tall stakes
-  along both sides, a painted mat across each end.
-- *Heroes*: the Chief of Utyevka with gold rings; the Elder woman of Peschany IV
-  with a bone spiral hair ring.
+- *Shelter wagon*: the Ox wagon with whole hides tied by their legs and wattle
+  hurdles between tall stakes along both sides, a painted mat across each end.
+- *Heroes*: each a mantle in the owner's colour. Kutuluk in a dark coat with a
+  mace; the Chief of Utyevka in a dark coat with a broad fur hem and an ochre
+  band, a copper axe, copper arm rings and a hair ring (the gold rings are
+  not modelled); the Smith of Pershin, grey-bearded, in hide blackened by the
+  hearth; the Elder woman of Peschany IV with a bone spiral hair ring.
 - *Ox wagon*: four solid wheels of two or three planks doweled together,
   50–80 cm; bed 1 m × 2–2.5 m; driver's box seat on vertical struts; tilt of
   painted reed mats; a pair of oxen on a pole (§6, §8). The model is the
@@ -489,8 +502,9 @@ equivalents.
 **Fauna**: vanilla cattle, sheep, goat, horse and dog. No pig, no chicken, no
 donkey.
 
-**Reusable from Woikos**: the pen. The Linear Pottery unit actors lend bodies
-and animations, with hide clothing instead of linen and without LBK ornaments.
+**Reusable from Woikos**: the pen. The people share the bodies, animations
+and tools of the mod's other civilisations, with hide clothing and without the
+Linear Pottery ornaments.
 
 ## 15. Open questions
 

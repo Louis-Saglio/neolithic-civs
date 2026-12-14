@@ -2,11 +2,12 @@
 <Entity parent="units/yamn/infantry_axe_hammer_b">
   <Identity>
     <Rank>Advanced</Rank>
+    <Icon>units/yamn/infantry_axe_hammer_a.png</Icon>
   </Identity>
   <Promotion>
     <Entity>units/yamn/infantry_axe_hammer_e</Entity>
   </Promotion>
   <VisualActor>
-    <Actor>units/neolithic/yamn/axe_hammer_male.xml</Actor>
+    <Actor>units/neolithic/yamn/axe_hammer_a.xml</Actor>
   </VisualActor>
 </Entity>

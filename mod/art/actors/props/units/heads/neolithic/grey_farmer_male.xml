@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="hair-long">
+      <mesh>props/new/head_longhair.dae</mesh>
+    </variant>
+    <variant frequency="1" name="beard">
+      <mesh>props/new/head_beard_longhair.dae</mesh>
+    </variant>
+    <variant frequency="1" name="beard-short">
+      <mesh>props/new/head_beard.dae</mesh>
+    </variant>
+    <variant frequency="1" name="beard-small">
+      <mesh>props/new/head_beard_small.dae</mesh>
+    </variant>
+    <variant frequency="1" name="hair-cropped">
+      <mesh>props/new/dude_head.dae</mesh>
+    </variant>
+    <variant frequency="1" name="hair-tied">
+      <mesh>props/new/head_m_ponytail.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="face-celt_a">
+      <textures>
+        <texture file="props/head/celt_a.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="face-celt_b">
+      <textures>
+        <texture file="props/head/celt_b.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="face-celt_c">
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="face-celt_d">
+      <textures>
+        <texture file="props/head/celt_d.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="face-celt_g">
+      <textures>
+        <texture file="props/head/celt_g.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="face-celt_j">
+      <textures>
+        <texture file="props/head/celt_j.dds" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="hair-grey">
+      <color>205 200 192</color>
+    </variant>
+    <variant frequency="2" name="hair-white">
+      <color>236 233 226</color>
+    </variant>
+    <variant frequency="2" name="hair-pepper">
+      <color>160 152 140</color>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>objectcolor_norm_spec.xml</material>
+</actor>

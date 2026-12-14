@@ -27,12 +27,12 @@
     <GenericName>Axe-hammer Warrior</GenericName>
     <SelectionGroupName>units/tryp/infantry_axe_hammer_b</SelectionGroupName>
     <History>A sandstone shaft-hole axe-hammer: the weapon behind the lethal head wounds of Verteba Cave.</History>
-    <Icon>units/germ/infantry_axeman.png</Icon>
+    <Icon>units/tryp/infantry_axe_hammer.png</Icon>
   </Identity>
   <Promotion>
     <Entity>units/tryp/infantry_axe_hammer_a</Entity>
   </Promotion>
   <VisualActor>
-    <Actor>units/neolithic/tryp/axe_hammer_male.xml</Actor>
+    <Actor>units/neolithic/tryp/axe_hammer_b.xml</Actor>
   </VisualActor>
 </Entity>

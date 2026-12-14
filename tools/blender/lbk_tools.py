@@ -101,6 +101,7 @@ NAMES = [
     "ochre_hide",
     "fur",
     "copper",
+    "fleece",
 ]
 REGIONS = {name: (6 + (i % 5) * 101, 6 + (i // 5) * 101, 88, 88) for i, name in enumerate(NAMES)}
 
@@ -162,6 +163,13 @@ def fur(h: int, w: int, seed: int = 345) -> Painted:
     streak = fbm((h, w), beta=1.4, seed=seed, stretch=(1.0, 8.0))
     rgb = mix(hex_rgb("#2E2219"), hex_rgb("#7A5E44"), np.clip(streak * 1.3, 0, 1))
     return Painted(np.clip(rgb, 0, 1), streak * 0.6)
+
+
+def fleece(h: int, w: int, seed: int = 347) -> Painted:
+    """A sheepskin's wool, curly and creamy white."""
+    curl = fbm((h, w), beta=0.9, seed=seed)
+    rgb = mix(hex_rgb("#A89C86"), hex_rgb("#EFE8D8"), np.clip(curl * 1.4 - 0.1, 0, 1))
+    return Painted(np.clip(rgb, 0, 1), curl * 1.2)
 
 
 def cobble(h: int, w: int, seed: int = 321) -> Painted:
@@ -238,6 +246,7 @@ def paint(atlas: Atlas) -> None:
         ("tusk", tusk(*atlas.size_of("tusk"))),
         ("ochre_hide", ochre_hide(*atlas.size_of("ochre_hide"))),
         ("fur", fur(*atlas.size_of("fur"))),
+        ("fleece", fleece(*atlas.size_of("fleece"))),
         ("copper", copper(*atlas.size_of("copper"))),
     ]:
         atlas.paint(name, painted, wrap_x=True, wrap_y=True)
@@ -1002,13 +1011,23 @@ def to_prop_frame(model: pf.Model, point: str, pts: np.ndarray) -> np.ndarray:
     return local[:, [0, 2, 1]] / UNITS_PER_METRE
 
 
-def beads(b: MeshBuilder, atlas: Atlas, path: np.ndarray, size: float, seed: int, every: int = 3) -> None:
-    """A closed string of small barrel beads on a thin cord, white Spondylus with a red bead every `every`."""
+def beads(
+    b: MeshBuilder,
+    atlas: Atlas,
+    path: np.ndarray,
+    size: float,
+    seed: int,
+    every: int = 3,
+    regions: tuple[str, str] = ("shell_red", "shell"),
+    step: int = 2,
+) -> None:
+    """A closed string of small barrel beads on a thin cord, white Spondylus with a red bead every `every`
+    (or the two `regions` given: copper and teeth...), a bead every `step` points of the path."""
     n = len(path)
     b.tube(list(path), [size * 0.3] * n, 4, atlas.uv("cord"), closed=True, seed=seed)
-    for k in range(0, n, 2):
+    for k in range(0, n, step):
         along = path[(k + 1) % n] - path[k - 1]
-        region = "shell_red" if (k // 2) % every == 0 else "shell"
+        region = regions[0] if (k // step) % every == 0 else regions[1]
         lump(b, atlas, region, path[k], (size * 1.8, size * 2, size * 2), seed=seed + k, axis=along, sides=5)
 
 
@@ -1036,9 +1055,15 @@ def pendant(b: MeshBuilder, atlas: Atlas, at: np.ndarray, width: float, height: 
 
 
 def necklace(
-    mesh: str, front_drop: float, pendant_size: tuple[float, float] = (0.035, 0.045)
+    mesh: str,
+    front_drop: float,
+    pendant_size: tuple[float, float] | None = (0.035, 0.045),
+    regions: tuple[str, str] = ("shell_red", "shell"),
+    size: float = 0.0075,
+    every: int = 3,
 ) -> Callable[[Atlas], MeshBuilder]:
-    """Beads hanging low on the chest in a U (not a collar round the neck), one Spondylus pendant."""
+    """Beads hanging low on the chest in a U (not a collar round the neck), one Spondylus pendant (None:
+    none); `regions` and `size` make strings of teeth or of copper beads."""
 
     def build(atlas: Atlas) -> MeshBuilder:
         model = body(mesh)
@@ -1051,14 +1076,15 @@ def necklace(
         loop = surface_ring(model, centre, (0, 1, 0), height, 48, 0.035, 0.6)
         path = to_prop_frame(model, "bevor", loop)
         b = MeshBuilder()
-        beads(b, atlas, path, 0.0075, seed=80)
-        pendant(b, atlas, path[0], *pendant_size, seed=81)
+        beads(b, atlas, path, size, seed=80, every=every, regions=regions)
+        if pendant_size:
+            pendant(b, atlas, path[0], *pendant_size, seed=81)
         return b
 
     return build
 
 
-def armring(side: str) -> Callable[[Atlas], MeshBuilder]:
+def armring(side: str, region: str = "shell") -> Callable[[Atlas], MeshBuilder]:
     """A broad Spondylus arm ring on an upper arm (Vedrovice), a band of cut shell fitted to the arm,
     drawn broad (5 cm) so that it shows from above."""
     arm, forearm = (5, 6) if side == "L" else (20, 21)
@@ -1073,7 +1099,7 @@ def armring(side: str) -> Callable[[Atlas], MeshBuilder]:
         along = frame[-1] - frame[-2]
         b = MeshBuilder()
         # Sections: e1 = across the ring (radial), e2 = along the arm: a thin, broad band.
-        b.tube(list(frame[:-2]), [(0.008, 0.025)] * 18, 8, atlas.uv("shell"), up=tuple(along), closed=True, seed=82)
+        b.tube(list(frame[:-2]), [(0.008, 0.025)] * 18, 8, atlas.uv(region), up=tuple(along), closed=True, seed=82)
         return b
 
     return build
@@ -1107,9 +1133,9 @@ class _Surface:
         self.positions, self.faces = positions, faces
 
 
-def headband(atlas: Atlas) -> MeshBuilder:
-    """The raid leader's headband (hypothesis): a strip of ochre-red hide round the brow, two boar tusks
-    at the temples and two feathers standing at the back. At the `helmet` point, fitted to his head."""
+def head_loop(gap: float = 0.012):
+    """A loop round the brow of the vanilla head (head_beard_longhair, the largest hair) in the `helmet`
+    point's frame, metres, and the head's up direction in that frame."""
     model = body("m_tunic_short")
     head = pf.read_pmd(pf.vanilla("art/meshes/props/new/head_beard_longhair.dae"))
     m = model.prop_matrix("head")
@@ -1117,14 +1143,96 @@ def headband(atlas: Atlas) -> MeshBuilder:
     surface = _Surface(pts, head.faces)
     top, chin = pts[:, 1].max(), pts[:, 1].min()
     centre = np.array([pts[:, 0].mean(), top - (top - chin) * 0.3, pts[:, 2].mean()])
-    loop = surface_ring(surface, centre, (0, 1, 0), lambda a: 0.02 * math.cos(a), 24, 0.012, 0.6)
+    loop = surface_ring(surface, centre, (0, 1, 0), lambda a: 0.02 * math.cos(a), 24, gap, 0.6)
     path = to_prop_frame(model, "helmet", loop)
+    up = to_prop_frame(model, "helmet", np.array([centre + np.array((0.0, 1.0, 0.0)), centre]))
+    return path, (up[0] - up[1]) / np.linalg.norm(up[0] - up[1])
+
+
+def fur_cap(atlas: Atlas) -> MeshBuilder:
+    """The elite rank's cap (a hypothesis, as all dress): a dome of dark fur over the hair with a thick
+    roll of pale fleece round the brow, at `helmet`. Seen from the game's camera it changes the head's
+    colour and size, which a mantle seen from the front does not."""
+    path, up = head_loop(0.03)
+    centre = path.mean(axis=0)
+    n = len(path)
+
+    def ring(s: float, scale: float, rise: float) -> np.ndarray:
+        k = s * n
+        i, f = int(k) % n, k - int(k)
+        p = path[i] * (1 - f) + path[(i + 1) % n] * f
+        return centre + (p - centre) * scale + up * rise
+
+    def dome(s: float, t: float):
+        return tuple(ring(s, 1.05 * math.cos(t * math.pi / 2) ** 0.7, 0.02 + 0.15 * math.sin(t * math.pi / 2)))
+
+    b = MeshBuilder()
+    b.grid(dome, 12, 4, atlas.uv("fur"), smooth="cap", flip=True)
+    roll = [tuple(ring(s, 1.12, 0.015)) for s in np.linspace(0, 1, 24, endpoint=False)]
+    b.tube(roll, [0.032] * len(roll), 6, atlas.uv("fleece"), closed=True, seed=99)
+    return b
+
+
+def cord_band(atlas: Atlas) -> MeshBuilder:
+    """A plain band of dark hide round the brow (a hypothesis, as all hair and dress), at `helmet`."""
+    path, _up = head_loop()
+    b = MeshBuilder()
+    b.tube(list(path), [(0.01, 0.004)] * len(path), 6, atlas.uv("leather"), closed=True, seed=96)
+    return b
+
+
+def hair_ring(region: str) -> Callable[[Atlas], MeshBuilder]:
+    """A spiral hair ring of one and a half coils at the left temple (Yamnaya: copper or silver, the bone
+    ring of Peschany IV), at `helmet`, drawn about 4 cm across so that it catches the light."""
+
+    def build(atlas: Atlas) -> MeshBuilder:
+        path, up = head_loop(0.02)
+        n = len(path)
+        temple = path[n // 4]
+        out = temple - path.mean(axis=0)
+        out /= np.linalg.norm(out)
+        side = np.cross(up, out)
+        coil = [
+            temple - up * 0.03 + up * 0.02 * math.cos(a) + side * 0.02 * math.sin(a) + out * (0.002 * a)
+            for a in np.linspace(0, 3 * math.pi, 22)
+        ]
+        b = MeshBuilder()
+        b.tube(coil, [0.0045] * len(coil), 5, atlas.uv(region), seed=97)
+        return b
+
+    return build
+
+
+def pouch(atlas: Atlas) -> MeshBuilder:
+    """A hide pouch hanging from the belt at the right hip (`sheath_R`)."""
+    model = body("m_tunic_short")
+    level = np.array([0.0, 2.2, 0.0])
+    pts = section(model, level, (0, 1, 0))
+    hip = pts[np.argmax(pts[:, 0])] + np.array([0.06, 0.0, -0.04])
+    path = np.array([hip + np.array([0.0, dy, 0.0]) for dy in (0.06, 0.02, -0.12, -0.24, -0.29)])
+    frame = to_prop_frame(model, "sheath_R", path)
+    b = MeshBuilder()
+    b.tube(
+        list(frame),
+        [(0.035, 0.02), (0.06, 0.035), (0.07, 0.04), (0.06, 0.035), (0.025, 0.015)],
+        8,
+        atlas.uv("hide"),
+        up=tuple(frame[1] - frame[0]),
+        cap=atlas.uv("hide", 0.3, 0.3, 0.7, 0.7),
+        wobble=0.06,
+        seed=98,
+    )
+    return b
+
+
+def headband(atlas: Atlas) -> MeshBuilder:
+    """The raid leader's headband (hypothesis): a strip of ochre-red hide round the brow, two boar tusks
+    at the temples and two feathers standing at the back. At the `helmet` point, fitted to his head."""
+    path, up = head_loop()
     b = MeshBuilder()
     b.tube(list(path), [(0.012, 0.004)] * 24, 6, atlas.uv("ochre_hide"), closed=True, seed=90)
     n = len(path)
     centre_p = path.mean(axis=0)
-    up = to_prop_frame(model, "helmet", np.array([centre + np.array((0.0, 1.0, 0.0)), centre]))
-    up = (up[0] - up[1]) / np.linalg.norm(up[0] - up[1])
     for k in (n // 6, n - n // 6):  # tusks hanging at the temples, their points curving forward
         base = path[k]
         out = (base - centre_p) / np.linalg.norm(base - centre_p)
@@ -1205,6 +1313,18 @@ MODEL = PropSet(
         "armring_R": armring("R"),
         "headband": headband,
         "buckle": buckle,
+        # Worn by some people of a unit and not by others (tools/build_actors.py, options).
+        "cord_band": cord_band,
+        "fur_cap": fur_cap,
+        "pouch": pouch,
+        "tooth_necklace": necklace("m_tunic_short", 0.3, None, ("tusk", "tusk"), 0.011),
+        "tooth_necklace_f": necklace("f_dress", 0.3, None, ("tusk", "tusk"), 0.011),
+        "copper_necklace": necklace("m_tunic_short", 0.34, None, ("copper", "shell"), 0.009, 2),
+        "copper_necklace_f": necklace("f_dress", 0.34, None, ("copper", "shell"), 0.009, 2),
+        "copper_armring": armring("L", "copper"),
+        "copper_armring_R": armring("R", "copper"),
+        "hair_ring": hair_ring("copper"),
+        "hair_ring_bone": hair_ring("antler"),
     },
     scale=UNITS_PER_METRE,
 )

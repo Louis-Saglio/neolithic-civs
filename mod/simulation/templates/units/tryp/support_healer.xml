@@ -8,7 +8,7 @@
     <Civ>tryp</Civ>
     <GenericName>Healer</GenericName>
     <History>No healing practice is attested; inflammatory lesions on the Kosenivka skulls show that people lived with illness.</History>
-    <Icon>units/celt/support_healer.png</Icon>
+    <Icon>units/tryp/support_healer.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>

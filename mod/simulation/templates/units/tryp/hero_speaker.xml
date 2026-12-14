@@ -20,9 +20,9 @@
     <GenericName>Speaker of the Assembly</GenericName>
     <Tooltip>Hero. Technologies -15 % research time; own structures within 50 m +50 % capture regeneration.</Tooltip>
     <History>An archetype: the assembly houses were places of joint decision-making; no leader is known.</History>
-    <Icon>units/gaul/hero_viridomarus.png</Icon>
+    <Icon>units/tryp/hero_speaker.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/tryp/worker_male.xml</Actor>
+    <Actor>units/neolithic/tryp/hero_speaker.xml</Actor>
   </VisualActor>
 </Entity>

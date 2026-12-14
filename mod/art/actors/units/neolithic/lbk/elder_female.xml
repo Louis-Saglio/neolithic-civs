@@ -32,6 +32,21 @@
         <texture file="skeletal/neolithic/lbk_dress_03.png" name="baseTex"/>
       </textures>
     </variant>
+    <variant frequency="1" name="lbk_dress_04">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_dress_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_dress_05">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_dress_05.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_dress_06">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_dress_06.png" name="baseTex"/>
+      </textures>
+    </variant>
   </group>
   <group>
     <variant file="biped/base_healer_female.xml"/>

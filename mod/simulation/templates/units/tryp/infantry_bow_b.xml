@@ -31,7 +31,7 @@
     <GenericName>Bowman</GenericName>
     <SelectionGroupName>units/tryp/infantry_bow_b</SelectionGroupName>
     <History>A plain self bow with flint arrowheads; arrowheads are few on Trypillia sites.</History>
-    <Icon>units/cart/infantry_archer.png</Icon>
+    <Icon>units/tryp/infantry_bow.png</Icon>
   </Identity>
   <ResourceGatherer>
     <Rates>
@@ -42,6 +42,6 @@
     <Entity>units/tryp/infantry_bow_a</Entity>
   </Promotion>
   <VisualActor>
-    <Actor>units/neolithic/tryp/bow_male.xml</Actor>
+    <Actor>units/neolithic/tryp/bow_b.xml</Actor>
   </VisualActor>
 </Entity>

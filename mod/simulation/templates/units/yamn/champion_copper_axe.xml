@@ -25,13 +25,13 @@
     <Civ>yamn</Civ>
     <GenericName>Copper-axe warrior</GenericName>
     <History>A single-bladed sleeved copper axe and a tanged copper dagger at the belt, as in the Utyevka grave set.</History>
-    <Icon>units/germ/champion_infantry_axeman.png</Icon>
+    <Icon>units/yamn/champion_copper_axe.png</Icon>
   </Identity>
   <Loot>
     <stone>4</stone>
     <metal>4</metal>
   </Loot>
   <VisualActor>
-    <Actor>units/neolithic/yamn/copper_axe_male.xml</Actor>
+    <Actor>units/neolithic/yamn/copper_axe.xml</Actor>
   </VisualActor>
 </Entity>

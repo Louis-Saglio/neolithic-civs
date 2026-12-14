@@ -13,9 +13,9 @@
     <Tooltip>Hero. Melee infantry within 40 m +15 % attack; champions within 40 m +1 hack resistance. Copper-axe Bearer limit +4 while alive.</Tooltip>
     <History>An archetype: copper and stone axe-hammers read as symbols of power.</History>
     <Classes datatype="tokens">AxeBearer</Classes>
-    <Icon>units/germ/hero_boiorix.png</Icon>
+    <Icon>units/tryp/hero_axe_bearer.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/tryp/copper_axe_male.xml</Actor>
+    <Actor>units/neolithic/tryp/hero_axe_bearer.xml</Actor>
   </VisualActor>
 </Entity>

@@ -24,7 +24,7 @@
     <Civ>yamn</Civ>
     <GenericName>Axe-hammer warrior</GenericName>
     <History>A polished, drilled stone axe-hammer, or a ground flint axe-adze.</History>
-    <Icon>units/germ/infantry_clubman.png</Icon>
+    <Icon>units/yamn/infantry_axe_hammer.png</Icon>
     <SelectionGroupName>units/yamn/infantry_axe_hammer_b</SelectionGroupName>
   </Identity>
   <Attack>
@@ -36,6 +36,6 @@
     <Entity>units/yamn/infantry_axe_hammer_a</Entity>
   </Promotion>
   <VisualActor>
-    <Actor>units/neolithic/yamn/axe_hammer_male.xml</Actor>
+    <Actor>units/neolithic/yamn/axe_hammer_b.xml</Actor>
   </VisualActor>
 </Entity>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/m_tunic_long.dae</mesh>
+      <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/grey_tryp_male.xml"/>
+        <prop attachpoint="bevor" actor="props/units/neolithic/copper_necklace.xml"/>
+        <prop attachpoint="armpad_L" actor="props/units/neolithic/copper_armring.xml"/>
+        <prop attachpoint="armpad_R" actor="props/units/neolithic/copper_armring_R.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/neolithic/stone_mace.xml"/>
+        <prop attachpoint="root" actor="units/neolithic/tryp/capes/hero_speaker.xml"/>
+      </props>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="tryp_speaker">
+      <textures>
+        <texture file="skeletal/neolithic/tryp_speaker.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/base_citizen_soldier.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/attack_capture.xml"/>
+    <variant file="neolithic/biped/attack_melee_side_held.xml"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

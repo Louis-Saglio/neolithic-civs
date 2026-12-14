@@ -33,6 +33,22 @@
     </variant>
   </group>
   <group>
+    <variant frequency="2" name="lbk-miner-option0-0"/>
+    <variant frequency="1" name="lbk-miner-option0-1">
+      <props>
+        <prop attachpoint="helmet" actor="props/units/neolithic/cord_band.xml"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="2" name="lbk-miner-option1-0"/>
+    <variant frequency="1" name="lbk-miner-option1-1">
+      <props>
+        <prop attachpoint="sheath_R" actor="props/units/neolithic/pouch.xml"/>
+      </props>
+    </variant>
+  </group>
+  <group>
     <variant file="biped/base_peasant_male.xml"/>
     <variant file="neolithic/biped/carry_food_male.xml"/>
     <variant file="neolithic/biped/carry_wood_male.xml"/>

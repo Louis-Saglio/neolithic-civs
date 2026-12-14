@@ -24,9 +24,9 @@
     <SpecificName>The Mace-bearer of Kutuluk</SpecificName>
     <Tooltip>Hero. Soldiers within 30 m +15 % melee attack. His crush +25 % against Structures.</Tooltip>
     <History>The man of Kutuluk I, kurgan 4 (Samara), buried with a 48.7 cm, 750 g copper club on his left arm, 2900 to 2700 BC.</History>
-    <Icon>units/kush/hero_nastasen.png</Icon>
+    <Icon>units/yamn/hero_kutuluk.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/yamn/mace_male.xml</Actor>
+    <Actor>units/neolithic/yamn/hero_kutuluk.xml</Actor>
   </VisualActor>
 </Entity>

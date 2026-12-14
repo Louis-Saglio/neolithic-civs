@@ -484,7 +484,8 @@ rondels (*Kreisgrabenanlagen* are later, §9.2).
 General look (§4, §12): no clothing survives. Garments of linen or bast and
 leather, simple wraps or tunics in natural undyed tones (*hypothesis*); *Spondylus*
 beads, pendants and oval buckles, bone ornaments, red ochre in graves (§4.3).
-Hair and skin: not documented, leave neutral. Tools: hafted adzes with the blade
+Hair and skin: not documented; people vary within a neutral range (black to light
+brown hair, several hair styles and skin tones, *hypothesis*). Tools: hafted adzes with the blade
 **transverse** to the handle (§3.4), never axes; flint blades; bows plain.
 
 **Buildings** are modelled for the civilisation by the scripts of
@@ -496,6 +497,17 @@ strings at the Founders' yard gate and the Exchange place, the racks of sheaves,
 planks and hafts in the yards, the fish rack and net of the River landing, the
 bank of ditch spoil behind the palisade, the wings of the Screened gate turned
 outwards, the porch of the Great longhouse.
+
+**People** are told apart by garment and colour mass from the game's camera
+(*hypotheses*, as all clothing): pale linen and bast tunics for the adze-men,
+hide vests on bare arms for the bowmen, skins with the hair on for the
+clubmen, bare painted bodies for the raiders, leather and fur for the
+champions. Each person draws one of several garments of the class (undyed
+linen, bast and nettle tones, a woven band; hides of several colours, spotted
+or fur-rimmed), a hair style and colour and the class's options (a pouch, a
+brow band, a *Spondylus* or tooth necklace). Ranks: a hide over the shoulders
+(advanced), a long fur mantle and a fur cap rimmed with fleece (elite). The
+actors and their looks: `tools/build_actors.py`.
 **Reusable Woikos models** (`~/Projects/woikos/mod/art/actors/`): unit
 actors `units/woikos/lbk/adze_male.xml`,
 `adze_female.xml`, `bow_male.xml`, `bow_female.xml`, `unarmed_male.xml`,
@@ -525,21 +537,21 @@ exists; `fauna_cattle_bull` is not one.
 | River landing | Bank with a log jetty, dugout under construction (*hypothesis*) | `lbk_field_landing.py` |
 | Ritual enclosure | Two rings of connected long pits, feasting hearths, heaps of smashed decorated pottery, grinding stones, animal bones, skull caps (§9.2) | `lbk_sacred.py` |
 | Pottery everywhere | Round-bottomed three-quarter-spherical bowls (*Kümpfe*) with incised bands of curved lines, spirals, meanders and later stroke ornament; plain coarse jars (§6.2). Surface colour not documented: earthy brown-grey (*hypothesis*) | props |
-| Woman | Wrap or tunic, *Spondylus* beads; quern, sickle, hide scraper | `lbk/unarmed_female`, `adze_female` (light flat adze, §4.4) |
-| Adze-man | Hafted shoe-last adze (D-section blade), leather wrap | `lbk/adze_male` |
-| Bowman | Plain bow, quiver; elongated triangular points (west) or trapezes (east) | `lbk/bow_male`, `bow_female` not used for soldiers unless decided (section 15) |
+| Woman | Linen, bast or nettle dress, some with a hide apron or a band; *Spondylus* beads on some; quern, sickle, light flat adze (§4.4) | `lbk/woman` |
+| Adze-man | Pale linen or bast tunic; hafted shoe-last adze (D-section blade) | `lbk/adze_b`, `adze_a`, `adze_e` |
+| Bowman | Hide vest on bare arms, hair tied back; plain bow, quiver; elongated triangular points (west) or trapezes (east) | `lbk/bow_b`, `bow_a`, `bow_e` |
 | Herd dog | Medium dog | vanilla `fauna_dog_*`, smaller |
 | Pack dog | A larger hunting dog, wolf-grey, grizzled or sandy, a broad collar in the owner's colour | the wolfhound skeleton, scale 0.85 (`tools/build_fauna.py`) |
 | Clubman | Goat or sheep skin with the hair on, grey-brown; a heavy root-knob club | `lbk/club_b`, `club_a`, `club_e` |
 | Flint miner | Bare body and leggings pale with chalk dust, dark leather apron, bag of flint nodules on the back, antler pick | `lbk/miner` |
-| Elder | Older man or woman with ornaments, ochre | Woikos unarmed actors aged |
-| Exchange carrier | Pack frame or bark bag, flint blades, shells | new prop on `lbk/unarmed_male` |
-| Veteran adze-bearer | Older man, heavy U-section adze, many ornaments | `lbk/adze_male` with props |
-| Disc-mace bearer | Drilled serpentinite disc on a haft | new prop |
-| Raider bowman | Light gear, bow, ochre | `lbk/bow_male` |
-| Master carpenter | Adze, wedges and maul at the belt | `lbk/adze_male` |
-| Arm-ring bearer | *Spondylus* arm ring, beads, buckle; light flat adze | new |
-| Raid leader | Bow and adze, ornaments | `lbk/bow_male` |
+| Elder | Older man or woman, grey hair, long tunic or dress, hide shawl, *Spondylus* beads, staff | `lbk/elder_male`, `elder_female` |
+| Exchange carrier | Linen tunic, pack frame, staff | `lbk/carrier` |
+| Veteran adze-bearer | Older man, grey beard, leather tunic, wolf skin, heavy U-section adze, many ornaments | `lbk/champion_adze` |
+| Disc-mace bearer | Linen tunic with ochre chevrons and an ochre skirt, brown fur, hair in a knot; drilled serpentinite disc on a haft | `lbk/champion_mace` |
+| Raider bowman | Bare and painted with ochre, hair in a tuft; bow | `lbk/champion_bow` |
+| Master carpenter | Leather tunic, mantle in the owner's colour; adze, wedges at the belt, maul on the back | `lbk/hero_carpenter` |
+| Arm-ring bearer | Long linen tunic, mantle in the owner's colour; *Spondylus* arm rings, pectoral, buckle; light flat adze | `lbk/hero_armring` |
+| Raid leader | Bare and painted, mantle in the owner's colour, headband with boar tusks and feathers; bow and adze | `lbk/hero_raid_leader` |
 | Dugout canoe | Oak log hollowed by fire, adze marks | new |
 
 ## 15. Open questions

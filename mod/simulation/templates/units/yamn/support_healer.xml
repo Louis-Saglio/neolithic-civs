@@ -8,7 +8,7 @@
     <GenericName>Ritual elder</GenericName>
     <Tooltip>Heals units.</Tooltip>
     <History>Red ochre strewn on the dead and their graves; the healer role is a hypothesis.</History>
-    <Icon>units/celt/support_healer.png</Icon>
+    <Icon>units/yamn/support_healer.png</Icon>
     <Phenotype datatype="tokens" replace="">
       female
       male

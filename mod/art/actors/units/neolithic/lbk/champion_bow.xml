@@ -35,6 +35,14 @@
     </variant>
   </group>
   <group>
+    <variant frequency="1" name="lbk-champion_bow-option0-0"/>
+    <variant frequency="1" name="lbk-champion_bow-option0-1">
+      <props>
+        <prop attachpoint="helmet" actor="props/units/neolithic/cord_band.xml"/>
+      </props>
+    </variant>
+  </group>
+  <group>
     <variant file="biped/base_archer_relax.xml"/>
   </group>
   <group>

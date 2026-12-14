@@ -5,6 +5,9 @@
     <variant frequency="1" name="Hair-Bun">
       <mesh>props/new/dudette_head_a.dae</mesh>
     </variant>
+    <variant frequency="1" name="Hair-Bun-Low">
+      <mesh>props/new/dudette_head_b.dae</mesh>
+    </variant>
     <variant frequency="1" name="Hair-Long">
       <mesh>props/new/head_boudicca.dae</mesh>
     </variant>

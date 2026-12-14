@@ -24,7 +24,7 @@
     <SelectionGroupName>units/tryp/support_worker</SelectionGroupName>
     <History>Households built, plastered and farmed together: five people raised a house in four weeks in the Talianky experiment.</History>
     <Phenotype datatype="tokens" replace="">female male</Phenotype>
-    <Icon>units/celt/support_female_citizen.png</Icon>
+    <Icon>units/tryp/support_worker.png</Icon>
   </Identity>
   <ResourceGatherer>
     <Rates>

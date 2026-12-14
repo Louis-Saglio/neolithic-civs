@@ -28,11 +28,12 @@
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
+    <Icon>units/yamn/infantry_dart.png</Icon>
   </Identity>
   <Promotion>
     <Entity>units/yamn/infantry_dart_a</Entity>
   </Promotion>
   <VisualActor>
-    <Actor>units/neolithic/yamn/dart_male.xml</Actor>
+    <Actor>units/neolithic/yamn/dart_b.xml</Actor>
   </VisualActor>
 </Entity>

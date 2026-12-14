@@ -59,6 +59,6 @@
     <WalkSpeed>12.5</WalkSpeed>
   </UnitMotion>
   <VisualActor>
-    <Actor>units/neolithic/yamn/dagger_male.xml</Actor>
+    <Actor>units/neolithic/yamn/dagger.xml</Actor>
   </VisualActor>
 </Entity>

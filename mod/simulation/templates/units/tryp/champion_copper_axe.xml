@@ -25,7 +25,7 @@
     <GenericName>Copper-axe Bearer</GenericName>
     <History>A cast copper hammer-axe, near-pure copper, among the few metal objects of the culture: a symbol of power as much as a weapon.</History>
     <Classes datatype="tokens">CopperAxe</Classes>
-    <Icon>units/germ/champion_infantry_axeman.png</Icon>
+    <Icon>units/tryp/champion_copper_axe.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">tryp_crucible_casting</Techs>
     </Requirements>
@@ -34,6 +34,6 @@
     <Category>CopperAxe</Category>
   </TrainingRestrictions>
   <VisualActor>
-    <Actor>units/neolithic/tryp/copper_axe_male.xml</Actor>
+    <Actor>units/neolithic/tryp/copper_axe.xml</Actor>
   </VisualActor>
 </Entity>

@@ -3,32 +3,15 @@
 
     tools/make_trypillia_art.py
 
-Trypillia has no models of its own yet (docs/civs/cucuteni-trypillia.md,
-section 14). Its people are the Linear Pottery unit actors with other clothes
-and weapons, so that every animation of those actors (gathering each resource
-subtype, building, fighting) carries over:
-
-  - clothes: the Linear Pottery tunic and dress textures recoloured as undyed
-    flax with red-brown shading (skeletal/neolithic/tryp_*.png);
-  - Axe-hammer Warrior: the adze actor with a stone axe (the Woikos axe,
-    meshes/props/neolithic/tryp/axe_hammer.dae, textures/skins/props/neolithic/tryp/tools.png),
-    which it keeps in hand when it fights; the axe is held as `axe_hammer_held.dae`, the same mesh
-    turned a quarter about its haft so that the blade hangs down at rest and leads in the swing
-    (tools/blender/lbk_tools.py, `leading`);
-  - Copper-axe Bearer: the same axe with a copper-tinted texture;
-  - Dart Thrower: the unarmed actor with 0 A.D.'s javelin and javelin throw;
-  - Spearman: the guard source actor (a flint-tipped spear, a hide over the
-    shoulders) in the flax tunic;
-  - Stone-mace Bearer: the Disc-mace bearer's body (painted tunic, brown fur)
-    with a pear-shaped stone mace, swung with the disc mace's side blows;
-  - Flint Miner: the Linear Pottery Flint miner as he is (chalk-dusted, bag of
-    nodules, antler pick): the shared miner of the cores;
-  - Healer and Keeper of the House Fire: the elders (staff, heal animation);
-  - workers and bowmen: the Linear Pottery actors with the new clothes.
+The axes of the Axe-hammer Warrior and the Copper-axe Bearer: the Woikos axe
+(meshes/props/neolithic/tryp/axe_hammer.dae, textures/skins/props/neolithic/tryp/tools.png)
+held as `axe_hammer_held.dae`, the same mesh turned a quarter about its haft so
+that the blade hangs down at rest and leads in the swing (tools/blender/lbk_tools.py,
+`leading`), and a copper-tinted texture of it. The people who hold them are
+written by tools/build_actors.py with the rest of the people.
 
 It also draws the emblem, writes the minimap frame of the civilisation code
-and the rally point flag. The output is committed; rerun after the Linear
-Pottery unit actors change, so that Trypillia keeps their animations.
+and the rally point flag. The output is committed.
 """
 
 import io
@@ -36,20 +19,14 @@ import re
 import zipfile
 from pathlib import Path
 
-import actor_derivation
 from PIL import Image, ImageDraw
 
 
 REPO = Path(__file__).resolve().parent.parent
 ART = REPO / "mod/art"
-OUT_ACTORS = ART / "actors/units/neolithic/tryp"
-SKINS = ART / "textures/skins/skeletal/neolithic"
 PROPS = ART / "textures/skins/props/neolithic/tryp"
 ZIP = "/usr/share/0ad/data/mods/public/public.zip"
 
-# Undyed flax, shaded towards red-brown (the red body lines of the figurines are a hypothesis).
-FLAX_DARK = (96, 46, 34)
-FLAX_LIGHT = (232, 222, 196)
 COPPER_DARK = (70, 34, 18)
 COPPER_LIGHT = (214, 138, 84)
 
@@ -127,65 +104,15 @@ def gradient(image, dark, light):
 
 
 def textures():
-    # The plain tunic and dress only: the Linear Pottery ranks' vests, leather and painted skins are theirs.
-    sources = [*SKINS.glob("lbk_tunic_0*.png"), *SKINS.glob("lbk_tunic_ochre_0*.png"), *SKINS.glob("lbk_dress_0*.png")]
-    for source in sorted(sources):
-        gradient(Image.open(source), FLAX_DARK, FLAX_LIGHT).save(SKINS / source.name.replace("lbk_", "tryp_"))
     gradient(Image.open(PROPS / "tools.png"), COPPER_DARK, COPPER_LIGHT).save(PROPS / "tools_copper.png")
 
 
-def tryp_skin(stem):
-    return stem.replace("lbk_", "tryp_", 1)
-
-
-def derive(source, target, comment, **kwargs):
-    """A Trypillia actor from a Linear Pottery one: flax clothes, optionally another weapon and attack."""
-    actor_derivation.derive(source, OUT_ACTORS / target, comment, tryp_skin, **kwargs)
-
-
 def actors():
-    OUT_ACTORS.mkdir(parents=True, exist_ok=True)
     props = ART / "actors/props/units/neolithic/tryp"
     props.mkdir(parents=True, exist_ok=True)
     held_axe()
     (props / "axe_hammer.xml").write_text(AXE_PROP.format(what="Stone axe-hammer", texture="tools"))
     (props / "copper_axe.xml").write_text(AXE_PROP.format(what="Copper hammer-axe", texture="tools_copper"))
-    derive("unarmed_female.xml", "worker_female.xml", "Household Worker, female")
-    derive("unarmed_male.xml", "worker_male.xml", "Household Worker, male; Speaker of the Assembly")
-    derive("bow_male.xml", "bow_male.xml", "Bowman")
-    derive(
-        "adze_male.xml",
-        "axe_hammer_male.xml",
-        "Axe-hammer Warrior",
-        weapon="props/units/neolithic/tryp/axe_hammer.xml",
-        attack=actor_derivation.HELD_SWING,
-    )
-    derive(
-        "adze_male.xml",
-        "copper_axe_male.xml",
-        "Copper-axe Bearer, Axe-bearer",
-        weapon="props/units/neolithic/tryp/copper_axe.xml",
-        attack=actor_derivation.HELD_SWING,
-    )
-    derive("elder_male.xml", "elder_male.xml", "Healer")
-    derive("elder_female.xml", "elder_female.xml", "Keeper of the House Fire")
-    derive(
-        "unarmed_male.xml",
-        "dart_male.xml",
-        "Dart Thrower",
-        weapon="props/units/weapons/jav.xml",
-        attack="biped/attack_ranged_javelinist.xml",
-    )
-    derive("guard_male.xml", "spear_male.xml", "Spearman")
-    derive(
-        "champion_mace.xml",
-        "stone_mace_male.xml",
-        "Stone-mace Bearer",
-        weapon="props/units/neolithic/stone_mace.xml",
-        attack="neolithic/biped/attack_melee_side_held.xml",
-        drop=("bevor", "fauld"),
-    )
-    actor_derivation.derive("miner.xml", OUT_ACTORS / "miner_male.xml", "Flint Miner", lambda stem: stem)
     (ART / "actors/props/special/common/tryp_waypoint_flag.xml").write_text(FLAG)
 
 

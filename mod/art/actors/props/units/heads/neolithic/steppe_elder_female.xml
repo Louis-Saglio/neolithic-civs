@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Hair-Long">
+      <mesh>props/new/head_boudicca.dae</mesh>
+    </variant>
+    <variant frequency="1" name="Hair-Bun-Low">
+      <mesh>props/new/dudette_head_b.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="face-celt_fem_b">
+      <textures>
+        <texture file="props/head/neolithic/ochre_celt_fem_b.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="face-celt_fem_c">
+      <textures>
+        <texture file="props/head/neolithic/ochre_celt_fem_c.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="hair-grey">
+      <color>205 200 192</color>
+    </variant>
+    <variant frequency="2" name="hair-white">
+      <color>236 233 226</color>
+    </variant>
+    <variant frequency="2" name="hair-pepper">
+      <color>160 152 140</color>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>objectcolor_norm_spec.xml</material>
+</actor>

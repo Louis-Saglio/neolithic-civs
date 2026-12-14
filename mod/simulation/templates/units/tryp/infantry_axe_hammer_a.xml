@@ -2,8 +2,12 @@
 <Entity parent="units/tryp/infantry_axe_hammer_b">
   <Identity>
     <Rank>Advanced</Rank>
+    <Icon>units/tryp/infantry_axe_hammer_a.png</Icon>
   </Identity>
   <Promotion>
     <Entity>units/tryp/infantry_axe_hammer_e</Entity>
   </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/tryp/axe_hammer_a.xml</Actor>
+  </VisualActor>
 </Entity>

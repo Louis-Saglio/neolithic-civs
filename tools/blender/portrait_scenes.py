@@ -45,6 +45,43 @@ EXTRA = {
     "units/yamn/champion_dagger": "bust",
     "units/yamn/pack_dog": "animal",
     "units/yamn/cavalry_herder": "animal",
+    # The people of Cucuteni-Trypillia and Yamnaya, each class and rank its own actor (tools/build_actors.py).
+    **{
+        f"units/{civ}/{stem}": "bust"
+        for civ, stems in (
+            (
+                "tryp",
+                (
+                    "support_worker",
+                    "support_healer",
+                    "infantry_spear_a",
+                    "infantry_spear_e",
+                    "champion_copper_axe",
+                    "hero_axe_bearer",
+                    "hero_keeper",
+                    "hero_speaker",
+                    *(f"infantry_{t}_{r}" for t in ("axe_hammer", "bow", "dart") for r in "bae"),
+                ),
+            ),
+            (
+                "yamn",
+                (
+                    "support_herder",
+                    "support_healer",
+                    "infantry_staff_a",
+                    "infantry_staff_e",
+                    "champion_copper_axe",
+                    "champion_mace",
+                    "hero_kutuluk",
+                    "hero_pershin",
+                    "hero_peschany",
+                    "hero_utyevka",
+                    *(f"infantry_{t}_{r}" for t in ("axe_hammer", "bow", "dart") for r in "bae"),
+                ),
+            ),
+        )
+        for stem in stems
+    },
 }
 VEHICLE_VIEW = {"azimuth": -125, "elevation": 24, "lens": 70, "margin": 0.03}
 

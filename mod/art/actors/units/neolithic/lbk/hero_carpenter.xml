@@ -5,7 +5,7 @@
     <variant>
       <mesh>skeletal/new/m_tunic_short.dae</mesh>
       <props>
-        <prop attachpoint="head" actor="props/units/heads/neolithic/bearded_male.xml"/>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/bearded_one_male.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
         <prop attachpoint="sheath_L" actor="props/units/neolithic/tools_belt.xml"/>
         <prop attachpoint="back" actor="props/units/neolithic/maul_back.xml"/>

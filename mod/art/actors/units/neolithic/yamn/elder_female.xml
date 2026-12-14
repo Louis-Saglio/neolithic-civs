@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Yamnaya Ritual elder, woman; the Elder woman of Peschany IV (derived from lbk/elder_female.xml, see tools/actor_derivation.py). -->
 <actor version="1">
   <castshadow/>
   <group>
     <variant>
       <mesh>skeletal/new/f_dress.dae</mesh>
       <props>
-        <prop attachpoint="head" actor="props/units/heads/neolithic/elder_female.xml"/>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/steppe_elder_female.xml"/>
+        <prop attachpoint="bevor" actor="props/units/neolithic/tooth_necklace_f.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/staff.xml"/>
-        <prop attachpoint="root" actor="units/neolithic/lbk/capes/elder_female.xml"/>
+        <prop attachpoint="root" actor="units/neolithic/yamn/capes/elder_female.xml"/>
       </props>
       <textures>
         <texture file="default_norm.png" name="normTex"/>
@@ -17,19 +17,29 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="yamn_hide_dress_01">
+    <variant frequency="1" name="yamn_dress_01">
       <textures>
-        <texture file="skeletal/neolithic/yamn_hide_dress_01.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_dress_01.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="yamn_hide_dress_02">
+    <variant frequency="1" name="yamn_dress_02">
       <textures>
-        <texture file="skeletal/neolithic/yamn_hide_dress_02.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_dress_02.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="yamn_hide_dress_03">
+    <variant frequency="1" name="yamn_dress_03">
       <textures>
-        <texture file="skeletal/neolithic/yamn_hide_dress_03.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_dress_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="yamn_dress_04">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_dress_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="yamn_dress_05">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_dress_05.png" name="baseTex"/>
       </textures>
     </variant>
   </group>

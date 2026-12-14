@@ -2,10 +2,26 @@
 <actor version="1">
   <castshadow/>
   <group>
-    <variant name="Mantle">
+    <variant frequency="1" name="Mantle-wrap_1">
       <mesh>props/new/capes/cape_hd_cav.dae</mesh>
       <textures>
-        <texture file="props/neolithic/lbk_cape_wrap.png" name="baseTex"/>
+        <texture file="props/neolithic/lbk_cape_wrap_01.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="Mantle-wrap_2">
+      <mesh>props/new/capes/cape_hd_cav.dae</mesh>
+      <textures>
+        <texture file="props/neolithic/lbk_cape_wrap_02.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="Mantle-wrap_3">
+      <mesh>props/new/capes/cape_hd_cav.dae</mesh>
+      <textures>
+        <texture file="props/neolithic/lbk_cape_wrap_03.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>

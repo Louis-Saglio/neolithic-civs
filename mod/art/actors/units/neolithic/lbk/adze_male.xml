@@ -30,6 +30,21 @@
         <texture file="skeletal/neolithic/lbk_tunic_03.png" name="baseTex"/>
       </textures>
     </variant>
+    <variant frequency="1" name="lbk_tunic_04">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_05">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_05.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_06">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_06.png" name="baseTex"/>
+      </textures>
+    </variant>
   </group>
   <group>
     <variant file="biped/base_peasant_male.xml"/>

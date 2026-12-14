@@ -5,7 +5,7 @@
     <variant>
       <mesh>skeletal/new/m_tunic_long.dae</mesh>
       <props>
-        <prop attachpoint="head" actor="props/units/heads/neolithic/farmer_male.xml"/>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/farmer_long_male.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/pectoral.xml"/>
         <prop attachpoint="armpad_L" actor="props/units/neolithic/armring.xml"/>
         <prop attachpoint="armpad_R" actor="props/units/neolithic/armring_R.xml"/>
@@ -30,9 +30,14 @@
         <texture file="skeletal/neolithic/lbk_tunic_02.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="lbk_tunic_03">
+    <variant frequency="1" name="lbk_tunic_05">
       <textures>
-        <texture file="skeletal/neolithic/lbk_tunic_03.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/lbk_tunic_05.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_06">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_06.png" name="baseTex"/>
       </textures>
     </variant>
   </group>

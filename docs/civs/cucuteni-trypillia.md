@@ -501,20 +501,25 @@ at ×1.5.
 | Potters' Kiln | the Maidanetske communal kiln: a clay dome over three channels, a firing pit, stacked painted pots | as a forge |
 | Enclosure Ditch | ditch with an earth bank, segmented pits at the causeways; *Palisaded Bank* shows a timber fence | pieces of 36, 24 and 12 m |
 | River Landing | a few posts on a bank with dugouts pulled up | as a small dock |
-| Household Worker | plant-fibre tabby tunics or wraps, leather footwear, copper beads and small copper plates sewn on clothes on some, red body-line painting as a variant (all clothing is an extrapolation, §4, §12) | |
-| Axe-hammer Warrior | as the worker, with a sandstone shaft-hole axe-hammer | |
-| Dart Thrower | bundle of flint-tipped darts | |
-| Bowman | simple self bow, flint-tipped arrows | |
-| Spearman | the flax tunic, a hide over the shoulders, a hazel spear with a broad leaf-shaped flint point | `tryp/spear_male` |
-| Stone-mace Bearer | the champion's painted tunic and brown fur, a pear-shaped pale stone mace | `tryp/stone_mace_male` |
-| Flint Miner | Linear Pottery's Flint miner (chalk dust, leather apron, bag of nodules, antler pick): the shared miner | `tryp/miner_male` |
-| Work Sledge | the Ox Sledge's runners and oxen, loaded with split logs and stone blocks | `tryp/work_sledge` |
-| Copper-axe Bearer | green-brown copper hammer-axe, copper bracelets and beads, a gold or copper hair ornament on some | |
-| Healer | older figure carrying a painted vessel | |
+| Household Worker | plant-fibre tabby tunics or dresses in undyed flax tones, some with a red band, leather footwear, copper beads and small copper plates sewn on clothes on some (all clothing is an extrapolation, §4, §12) | `tryp/worker_male`, `worker_female` |
+| Axe-hammer Warrior | red-brown tunics or flax under broad red bands (the red of the painted pottery, *hypothesis*), bearded; a sandstone shaft-hole axe-hammer; the elite in a tunic painted with running spirals | `tryp/axe_hammer_b`, `_a`, `_e` |
+| Dart Thrower | bare, red body-line painting on the arms and legs (the figurines, §4), a bag of flint-tipped darts | `tryp/dart_b`, `_a`, `_e` |
+| Bowman | a sleeveless flax vest on bare arms with red body lines, hair tied back; simple self bow, flint-tipped arrows | `tryp/bow_b`, `_a`, `_e` |
+| Spearman | a long flax tunic, a hazel spear with a broad leaf-shaped flint point | `tryp/spear_b`, `_a`, `_e` |
+| Stone-mace Bearer | a tunic painted with running spirals, brown fur, hair in a knot, a pear-shaped pale stone mace | `tryp/stone_mace` |
+| Flint Miner | Linear Pottery's Flint miner (chalk dust, leather apron, bag of nodules, antler pick): the shared miner | `lbk/miner` |
+| Work Sledge | the Ox Sledge's runners and oxen, loaded with split logs and blocks of brown sandstone | `tryp/work_sledge` |
+| Copper-axe Bearer | a long dark-red tunic with rows of copper plates, green-brown copper hammer-axe, copper bracelets and beads, a copper hair ring on some | `tryp/copper_axe` |
+| Healer | older figure, grey hair, long flax tunic or dress, hide shawl, copper beads, staff (the painted vessel is not modelled) | `tryp/elder_male`, `elder_female` |
 | Ox Sledge | wooden runner sledge with a load of pots, flint and salt, drawn by two small oxen | |
 | Dugout Canoe | small log boat | |
 | Cattle, Pig | small-bodied cattle (scale about 0.85) | |
-| Heroes | Speaker with a stone mace and painted cloth; Axe-bearer with copper hammer-axe and copper ornaments; Keeper with a torch and a figurine | |
+| Heroes | Speaker with a stone mace and a long tunic painted with spirals; Axe-bearer with copper hammer-axe and copper ornaments; Keeper in a painted dress with a staff (torch and figurine not modelled); each a mantle in the owner's colour | `tryp/hero_speaker`, `hero_axe_bearer`, `hero_keeper` |
+
+Each person draws one of several garments of the class, a hair style and colour,
+and the class's options (copper beads, a pouch); ranks add a hide over the
+shoulders (advanced), a long mantle and a fur cap rimmed with fleece (elite), as
+in every civilisation of the mod (`tools/build_actors.py`).
 
 Map fauna for hunting (§5.2): red deer and boar (vanilla). Aurochs (sampled at
 Kosenivka) has no vanilla actor.
