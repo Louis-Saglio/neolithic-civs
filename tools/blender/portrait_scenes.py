@@ -31,6 +31,17 @@ ANIMAL_VIEW = {"azimuth": -60, "elevation": 14, "lens": 80, "margin": 0.05}
 STRUCTURE_VIEW = {"azimuth": -38, "elevation": 30, "lens": 50, "margin": 0.04}
 
 ANIMALS = ("cow", "goat", "pig", "sheep", "herd_dog")
+HERO_VIEW = {**UNIT_VIEW, "crop_bottom": 0.42}
+# Light linen clothes burn out under the technology icons' key light.
+LIGHTS = {"units": {"key": 0.7, "fill": 0.8}}
+
+# The moment each soldier is shown in: (template name pattern, animation, fraction of the animation).
+# Melee soldiers raise their weapon; bowmen stand with the bow (the ranged attack variant takes it off
+# the bow hand), everyone else is idle.
+POSES = [
+    (r"bow|raid_leader", "idle", 0.0),
+    (r"adze|mace|carpenter|armring", "attack_melee", 0.2),
+]
 # Variants of vanilla animals that look like Neolithic stock (no black-and-white dairy breeds).
 ANIMAL_LOOKS = ("beige", "cattle_horned")
 
@@ -68,7 +79,7 @@ def template_actor(assets, name):
 
 
 def portraits(assets):
-    """[(icon path under portraits/, actor, view, kind)] for every template that gets its own portrait."""
+    """[(icon path under portraits/, actor, view, kind, (animation, frame))] for every template with a portrait."""
     out = []
     for kind in ("units", "structures"):
         for f in sorted((TEMPLATES / kind / "lbk").glob("*.xml")):
@@ -87,22 +98,23 @@ def portraits(assets):
             elif f.stem in ANIMALS or f.stem.startswith("ship"):
                 view = ANIMAL_VIEW
             else:
-                view = UNIT_VIEW
-            out.append((f"{kind}/lbk/{stem}.png", actor, view, kind))
+                view = HERO_VIEW if f.stem.startswith("hero") else UNIT_VIEW
+            pose = next(((a, t) for p, a, t in POSES if kind == "units" and re.search(p, f.stem)), ("idle", 0.0))
+            out.append((f"{kind}/lbk/{stem}.png", actor, view, kind, pose))
     return out
 
 
-def build(assets, actor, kind):
-    objects = _load(assets, actor, kind)
+def build(assets, actor, kind, pose=("idle", 0.0)):
+    objects = _load(assets, actor, kind, pose)
     for obj in objects:
         if obj.get("decal"):
             obj["nofit"] = True
     return objects
 
 
-def _load(assets, actor, kind):
+def _load(assets, actor, kind, pose):
     if kind == "units":
         return actor_lib.load_actor(
-            assets, actor, prefer=("idle", "alive", "base", *ANIMAL_LOOKS), animation="idle", frame=0.0
+            assets, actor, prefer=("idle", "alive", "base", *ANIMAL_LOOKS), animation=pose[0], frame=pose[1]
         )
     return actor_lib.load_actor(assets, actor, prefer=("alive", "base", "idle"), animation="idle", frame=0.0)

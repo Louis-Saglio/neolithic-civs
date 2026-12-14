@@ -105,6 +105,14 @@ def _merge(target, element):
         target.color = tuple(int(c) for c in color.text.split())
 
 
+def _variant_file_name(assets, file):
+    """The name of a variant defined in art/variants (the actor's element may not repeat it)."""
+    if not file:
+        return None
+    data, _ = assets.find(f"art/variants/{file}")
+    return ET.fromstring(data).get("name") if data is not None else None
+
+
 def resolve_actor(assets, actor_path, prefer=()):
     """The merged variant of an actor (art/actors/<actor_path>)."""
     data, _ = assets.find(f"art/actors/{actor_path}")
@@ -119,9 +127,9 @@ def resolve_actor(assets, actor_path, prefer=()):
             continue
 
         def score(v):
-            name = (v.get("name") or "").lower()
+            name = (v.get("name") or _variant_file_name(assets, v.get("file")) or "").lower()
             if name in prefer:
-                return (2, 0)
+                return (1, -prefer.index(name))  # the earlier in `prefer`, the better
             return (0, float(v.get("frequency", "0")))
 
         best = variants[0]
@@ -481,7 +489,7 @@ def load_actor(
     """Build an actor's meshes in the scene; returns the list of objects created."""
     objects = [] if objects is None else objects
     transform = transform or Matrix.Identity(4)
-    variant = resolve_actor(assets, actor_path, prefer)
+    variant = resolve_actor(assets, actor_path, (animation, *prefer) if animation else prefer)
     if variant.decal and not variant.mesh:
         mesh = _decal_mesh(variant.decal)
     elif not variant.mesh:
@@ -491,6 +499,8 @@ def load_actor(
     pose = None
     if mesh.bones:
         pose = _animation(assets, variant, animation, frame) if animation else None
+        if pose is None and animation and animation.lower() != "idle":
+            pose = _animation(assets, variant, "idle", 0.0)
         if pose is None or len(pose) < len(mesh.bones):
             pose = list(mesh.bones)
         skin = [pose[i] @ mesh.bones[i].inverted() for i in range(len(mesh.bones))]

@@ -28,12 +28,12 @@ def main():
     jobs = []
     for name, (build, view) in tech_icons.SCENES.items():
         jobs.append((f"technologies/lbk/{name}.png", name, build, view, 128))
-    for path, actor, view, kind in portrait_scenes.portraits(assets):
+    for path, actor, view, kind, pose in portrait_scenes.portraits(assets):
 
-        def build(_palette, a=actor, k=kind):
-            portrait_scenes.build(assets, a, k)
+        def build(_palette, a=actor, k=kind, ps=pose):
+            portrait_scenes.build(assets, a, k, ps)
 
-        jobs.append((path, path, build, {"frame": view}, 256))
+        jobs.append((path, path, build, {"frame": view, "lights": portrait_scenes.LIGHTS.get(kind, {})}, 256))
     for path, name, build, view, size in jobs:
         if names and name not in names and path not in names:
             continue
