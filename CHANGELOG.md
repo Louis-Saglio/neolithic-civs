@@ -68,6 +68,19 @@
   load home; axe-hammers, copper axes and maces stay in hand while fighting.
   The Yamnaya Axe-hammer warrior holds a stone axe-hammer.
 - Bowmen keep their bow in hand while they shoot.
+- Linear Pottery people can be told apart at the game's distance: Adze-men in
+  grey-beige linen, Bowmen bare-armed in hide vests, the Raider bowman and the
+  Raid leader bare-chested and painted with ochre; ranks wear a hide over the
+  shoulders, champions a wolf skin or a fur, heroes a mantle in the owner's
+  colour with one sign each (the Master carpenter's maul, the Arm-ring
+  bearer's two arm rings and shell pectoral, the Raid leader's headband with
+  boar tusks); elders a grey hide shawl. The disc mace is a large pale disc
+  with its own side blows; the necklace is small beads hanging low; ochre on
+  faces is dark red stripes; the belt is a plain hide cord.
+- Linear Pottery unit portraits are busts, each from its own angle and moment.
+- The Herd dog is 0 A.D.'s dog (it sits and lies down when idle) instead of a
+  small wolf; cattle coats vary in shade and have darker legs, a pale muzzle
+  and pale horns; pigs have a dark crest.
 - Longhouses modelled anew at the scale of the units (Blender scripts in
   `tools/blender/`): the three stages of the Longhouse, the Founders'
   longhouse, the Daughter hamlet and the Great longhouse, each with its
@@ -155,6 +168,8 @@
 
 ### Fixed
 
+- Linear Pottery unit portraits show the owner's colour on the clothes; it
+  rendered black.
 - The Cucuteni–Trypillia Two-storey House takes infantry in, so garrisoned
   Bowmen and Dart Throwers make it shoot (its garrison was the House's,
   support units only); its arrows reach 60 m every 3.5 s, as a sentry tower.

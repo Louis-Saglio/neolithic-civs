@@ -342,12 +342,28 @@ the actor alone) next to vanilla women.
 People are 0 A.D.'s skeletal citizens re-dressed, so every vanilla animation
 keeps working: textures from `tools/build_skins.py`, heads, worn ornaments and
 hand-held tools (`tools/blender/lbk_tools.py`, one atlas) put together by
-`tools/build_actors.py`, whose docstring has the table of looks (rank and role
-read from the *Spondylus* necklace, the shell buckle, ochre, the heavier adze,
-the heroes' own props). The engine picks an actor's variant by the name of
-what the unit does (`gather_<subtype>`, `approach_<subtype>`, `carry_<type>`,
-`attack_<type>`, `build`, `heal`, `death`...); each such variant gives the
-animation and replaces what the hands hold.
+`tools/build_actors.py`, whose docstring has the table of looks. Classes are
+told apart by body and colour mass as seen from the game's camera (linen
+tunics, hide vests on bare arms, painted bare chests), ranks by a hide over
+the shoulders, champions by a fur mantle, heroes by a mantle in the owner's
+colour and one large sign each. The engine picks an actor's variant by the
+name of what the unit does (`gather_<subtype>`, `approach_<subtype>`,
+`carry_<type>`, `attack_<type>`, `build`, `heal`, `death`...); each such
+variant gives the animation and replaces what the hands hold.
+
+Mantles are 0 A.D.'s skinned capes (`props/new/capes/*`: the biped skeleton
+has cape bones, so they follow every animation) at the `root` point. A prop
+plays the animation of its parent's state from its own variants, chosen by
+the parent's variant names, so each mantle actor
+(`units/neolithic/lbk/capes/<wearer>.xml`) repeats its wearer's variants
+without their props (`variants/neolithic/biped/cape/`): a prop at a point the
+mantle's mesh lacks is an engine error, and one it has (cape meshes carry
+`weapon_R`) would be drawn twice.
+
+Clothes and coats are painted by where each texel lies on the body:
+`tools/texture_maps.py` rasterises a mesh's triangles into its texture and
+gives each texel its bind-pose position and bone (an ochre stripe across the
+chest, a cow's darker fore-quarters, a band at a cape's hem).
 
 The engine loads a `.psa` animation or a `.pmd` mesh directly when no
 `.dae` of the same name exists. A `.psa` stores each bone's transform in model
@@ -428,7 +444,7 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 | Kind | Source | Output |
 |---|---|---|
 | Technologies | a small modelled scene per technology, `tools/blender/tech_icons.py`; a scene of another civilisation is registered as `<civ>/<name>` (`yamn/plank_wheels`) | `technologies/<civ>/<name>.png`, 128 px; the technology (`<civ>_<name>.json` or `<name>_<civ>.json`) gets `icon` `<civ>/<name>.png` |
-| Units | the actor of `units/lbk/<template>`, posed by its idle animation, from the knees up | `units/lbk/<template>.png`, 256 px |
+| Units | the actor of `units/lbk/<template>`: people as busts, each at its own moment of an animation and angle (`BUSTS` in `tools/blender/portrait_scenes.py`), animals and the dugout whole | `units/lbk/<template>.png`, 256 px |
 | Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
 | Vehicles of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py` (the Yamnaya wagons, the Trypillia ox sledge), seen from behind the vehicle with its team beyond | `units/<civ>/<template>.png`, 256 px |
 
@@ -458,7 +474,9 @@ tools/make_portraits.py --keep /tmp/renders               # also keep the transp
   its parents (`tools/blender/portrait_scenes.py`): a new model gives a new
   portrait on the next run. `tools/blender/actor_lib.py` reads actors as the
   engine does (variants, props at their prop points, `.pmd` and COLLADA meshes,
-  skinning by a frame of a `.psa`, player colour from the texture alpha).
+  skinning by a frame of a `.psa`, player colour from the texture alpha;
+  textures load channel-packed, since Blender's default premultiplied alpha
+  blackens the colour of texels of alpha 0, the player-coloured ones).
   A template that shows its parent's actor (the house-trained Woman) keeps
   the parent's icon, so do the ditch lengths; the ranks have actors of their
   own, hence portraits of their own. An actor named by `{phenotype}` is shown

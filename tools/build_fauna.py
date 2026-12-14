@@ -259,7 +259,7 @@ def cow_markings(t: texture_maps.TexelMap, rgb: np.ndarray) -> np.ndarray:
     out = rgb * (1 - 0.45 * ramp(y, 1.5, 0.9))[..., None]  # legs
     out = out * (1 - 0.3 * ramp(z, -0.5, -1.8) * ramp(y, 1.0, 1.6))[..., None]  # neck and shoulders
     back = ramp(np.abs(x), 0.16, 0.05) * ramp(y, 2.85, 3.15) * ramp(z, -2.0, -1.6) * ramp(z, 1.7, 1.3)
-    out = blend(out, np.clip(rgb * 1.6 + 0.08, 0, 1), 0.55 * back)
+    out = blend(out, np.clip(rgb * 1.35 + 0.05, 0, 1), 0.35 * back)
     head = z < -2.35
     muzzle = ramp(z, -3.2, -3.42) * (y < 2.6)
     out = blend(out, (0.66, 0.6, 0.52), 0.6 * muzzle)
