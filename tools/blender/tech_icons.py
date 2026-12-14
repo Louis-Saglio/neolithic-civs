@@ -2340,27 +2340,33 @@ def _tryp_deposition_rites(p):
         [(-0.07, -0.02), (0.06, -0.04), (0.085, -0.02), (0.09, 0.0), (0.085, 0.02), (0.06, 0.04), (-0.07, 0.02)],
         0.022,
         copper_mat(),
-        rings=3,
-        ridge=(0.8, 0.5),
-        smooth=True,
+        rings=2,
+        ridge=(0.95, 0.1),
     )
     place(axe, (0.18, 0.12, 0.02), (0, 0, -30), 1.8)
 
 
-@scene("copper_axes", civ="tryp", frame={"azimuth": -12, "elevation": 24, "roll": 10})
+@scene("copper_axes", civ="tryp", frame={"azimuth": -10, "elevation": 58, "roll": -20})
 def _tryp_copper_axes(p):
-    # Flat copper axes: one hafted through a club-shaped wooden haft, the edge spread by hammering; a loose
-    # blade with its thick butt and flaring edge.
-    cu = copper_mat()
-    outline = [(-0.1, -0.02), (0.05, -0.035), (0.1, -0.05), (0.115, 0.0), (0.1, 0.05), (0.05, 0.035), (-0.1, 0.02)]
-    hafted = lens("flat_axe", outline, 0.026, cu, rings=3, ridge=(0.85, 0.55), smooth=True)
-    place(hafted, (0.05, 0.0, 0.5), (90, 0, 0))
-    haft = tube(
-        "haft", [(0.0, 0.0, -0.1), (0.0, 0.0, 0.5), (-0.005, 0.0, 0.56)], [0.022, 0.03, 0.03], p["oak"], segments=14
-    )
-    nofit(haft)
-    loose = lens("flat_axe", outline, 0.026, cu, rings=3, ridge=(0.85, 0.55), smooth=True)
-    place(loose, (0.2, -0.06, 0.38), (70, 0, -50), 1.1)
+    # Flat copper axes hammered from cast blanks: three blades of growing size fanned out on a hide, each with
+    # a thick butt, a lens section and an edge spread wide by hammering.
+    # half-metallic and rough: seen from above, a metallic face reflects the dark world and reads black
+    cu = material("copper_hammered", (214, 128, 70), (176, 100, 56), scale=14, rough=0.5, bump=0.3, metallic=0.25)
+    hide = hide_sheet(p, 0.7, 0.5, seed=2, mat=p["hide_dark"], sag=0.004)
+    place(hide, (0.02, 0.0, -0.01))
+    nofit(hide)
+    for k, (x, y, rot, s) in enumerate([(-0.12, 0.02, 100, 0.8), (0.0, 0.0, 88, 1.0), (0.13, 0.0, 76, 1.2)]):
+        outline = [
+            (-0.09, -0.018),
+            (0.03, -0.032),
+            (0.085, -0.05),
+            (0.106, 0.0),
+            (0.085, 0.05),
+            (0.03, 0.032),
+            (-0.09, 0.018),
+        ]
+        blade = lens("flat_axe", outline, 0.022, cu, rings=2, ridge=(0.95, 0.1), seed=k)
+        place(blade, (x, y, 0.012 * s), (0, 0, rot), s)
 
 
 @scene("polished_axes", civ="tryp", frame={"azimuth": 90, "elevation": 8})
@@ -2732,8 +2738,8 @@ def _tryp_herbal_remedies(p):
     for b, (bx, by, rot) in enumerate([(-0.02, 0.07, 25), (0.04, -0.08, -5)]):
         parts = []
         for k in range(12):
-            a = rng.uniform(-0.25, 0.25)
-            tip = (0.32, math.sin(a) * 0.3, rng.uniform(0.0, 0.06))
+            a = -0.45 + 0.9 * k / 11 + rng.uniform(-0.04, 0.04)
+            tip = (0.32 * math.cos(a), math.sin(a) * 0.32, rng.uniform(0.0, 0.06))
             parts.append(tube("stem", [(0, 0, 0), tip], 0.0035, p["straw"], segments=5))
             for i in range(8):
                 t = 0.3 + 0.09 * i
@@ -2870,24 +2876,24 @@ def _tryp_manuring(p):
     _manured_plots(p)
 
 
-@scene("neighbourhood_autonomy", civ="tryp", frame={"azimuth": -20, "elevation": 40})
+@scene("neighbourhood_autonomy", civ="tryp", frame={"azimuth": -20, "elevation": 50})
 def _tryp_neighbourhood_autonomy(p):
-    # A neighbourhood of its own: a cluster of houses in an arc round their larger assembly house.
-    g = ground_block("ground", (2.2, 1.8, 0.08), p["grass"])
+    # A neighbourhood of its own: a cluster of houses gathered round their assembly house, the open yard before it.
+    g = ground_block("ground", (3.0, 2.6, 0.08), p["grass"])
     nofit(g)
     yard = material("yard", (176, 148, 108), (150, 124, 88), scale=4, rough=1)
-    disc = cylinder("square", 0.34, 0.006, yard, loc=(0, -0.05, 0), segments=40)
-    del disc
-    group(trypillia_house(p, 0.5, 0.3, 0.17, horns=True), loc=(0, 0.06, 0), rot=(0, 0, 90))
+    disc = cylinder("square", 0.4, 0.006, yard, loc=(0, -0.1, 0), segments=40)
+    disc.scale = (1.4, 1.0, 1.0)
+    group(trypillia_house(p, 0.8, 0.5, 0.26, horns=True), loc=(0, 0.25, 0), rot=(0, 0, 90), scale=0.7)
     for k in range(7):
-        a = math.radians(200 + k * 23)
-        x, y = 0.62 * math.cos(a), 0.5 * math.sin(a) + 0.15
-        group(trypillia_house(p, 0.24, 0.15, 0.09), loc=(x, y + 0.25, 0), rot=(0, 0, math.degrees(a) + 90))
+        a = math.radians(-20 + k * 36.7)
+        x, y = 0.85 * math.cos(a), 0.62 * math.sin(a) + 0.05
+        group(trypillia_house(p, 0.8, 0.5, 0.26), loc=(x, y, 0), rot=(0, 0, math.degrees(a) + 90), scale=0.4)
 
 
-@scene("ox_traction", civ="tryp", frame={"azimuth": -60, "elevation": 18})
+@scene("ox_traction", civ="tryp", frame={"azimuth": -35, "elevation": 22})
 def _tryp_ox_traction(_p):
-    # A pair of oxen on a pole hauling a loaded sledge.
+    # A pair of oxen on a pole hauling a loaded sledge, seen from ahead.
     actor("units/neolithic/tryp/ox_sledge.xml", (0, 0, 0), heading=0)
 
 
@@ -3197,30 +3203,20 @@ def _yamn_bifacial_knapping(p):
         place(flake, (0.03 + 0.2 * math.cos(a), 0.02 + 0.13 * math.sin(a), 0.002), (0, 0, rng.uniform(0, 180)))
 
 
-@scene("caucasian_exchange", civ="yamn", frame={"azimuth": -18, "elevation": 22})
-def _yamn_caucasian_exchange(_p):
-    # Goods from over the Caucasus, its snowy peaks behind: a porphyrite mace head, an arsenical copper dagger
-    # and a pot of Maikop shape.
-    snow = material("snow", (240, 242, 246), (210, 216, 226), scale=8, rough=0.6)
-    rock = material("mountain", (110, 110, 118), (80, 80, 90), scale=6, rough=0.9, bump=0.5)
-    for x, h in [(-0.5, 0.75), (-0.1, 1.0), (0.35, 0.8), (0.7, 0.6)]:
-        peak = cylinder("peak", 0.42, h, rock, loc=(x, 1.0, -0.1), top=0.02, segments=7, smooth=False)
-        cap = cylinder(
-            "snow",
-            0.42 * 0.36 + 0.01,
-            h * 0.36,
-            snow,
-            loc=(x, 1.0, -0.1 + h * 0.64),
-            top=0.025,
-            segments=7,
-            smooth=False,
-        )
-        nofit(peak, cap)
+@scene("caucasian_exchange", civ="yamn", frame={"azimuth": -18, "elevation": 34})
+def _yamn_caucasian_exchange(p):
+    # Goods from over the Caucasus laid out on a hide: a porphyrite mace head, an arsenical copper dagger and a
+    # burnished pot of Maikop shape.
+    hide = hide_sheet(p, 0.8, 0.6, seed=4, sag=0.004)
+    place(hide, (0.0, 0.0, -0.005))
+    nofit(hide)
     porph = material(
         "porphyrite", (104, 36, 42), (214, 178, 164), scale=70, rough=0.3, bump=0.1, coat=0.5, contrast=4.0
     )
     head = lathe("mace", [(0, 0), (0.06, 0.01), (0.085, 0.07), (0.072, 0.13), (0.036, 0.165), (0, 0.17)], porph)
-    place(head, (-0.2, 0.0, 0.0))
+    place(head, (-0.18, 0.02, 0.0))
+    hole = cylinder("shaft_hole", 0.018, 0.01, p["dark"], loc=(-0.18, 0.02, 0.168), segments=16)
+    del hole
     arsenical = material("arsenical", (214, 170, 150), (170, 126, 108), scale=12, rough=0.25, bump=0.1, metallic=0.6)
     dagger = lens(
         "dagger",
@@ -3241,14 +3237,14 @@ def _yamn_caucasian_exchange(_p):
         ridge=(0.95, 0.1),
         seed=3,
     )
-    place(dagger, (0.08, -0.14, 0.01), (0, 0, 20), 1.3)
+    place(dagger, (0.04, -0.16, 0.01), (0, 0, 15), 1.4)
     pot = vessel(
         "maikop_pot",
         [(0.0, 0.0), (0.05, 0.0), (0.11, 0.08), (0.1, 0.17), (0.05, 0.21), (0.055, 0.24)],
         material("burnished_red", (150, 70, 46), (120, 52, 34), scale=6, rough=0.35, coat=0.4),
         wall=0.008,
     )
-    place(pot, (0.2, 0.08, 0))
+    place(pot, (0.16, 0.1, 0))
 
 
 @scene("fortification_ditches", civ="yamn", frame={"azimuth": -28, "elevation": 30})
