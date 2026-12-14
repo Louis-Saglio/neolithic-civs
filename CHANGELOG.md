@@ -62,8 +62,12 @@
   that cattle still come first. *Bowmen at the door* moves to Phase 3, with
   the loft.
 - Milk: a kept animal gives 2 food every 5 s (was 1), 2.5 with the first dairy
-  technology; Yamnaya Cattle keep 1 food every 5 s and their own dairy
-  technologies.
+  technology; Yamnaya Cattle, the herd of a people without fields, give 2.5
+  (3.6 with both their dairy technologies).
+- Linear Pottery soldiers are trained in every Longhouse, from the first
+  stage, eight times slower than at a centre (their own house templates,
+  which promote into the ordinary ranks); Petra gives idle houses part of
+  each batch and counts eight houses as one barracks.
 - Carcasses of kept and slaughter animals (Cows, Cattle, Horses, Pigs, Sheep)
   rot while nobody butchers them, 1 food every 2 s, until they are gone.
 - Gathering technologies form chains, as vanilla's: each level requires the

@@ -64,7 +64,7 @@ civic centre territory ×1.25) are kept.
 |---|---|---|---|---|---|
 | **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Herd dog, Cow, from Phase 2 the Master carpenter and the Arm-ring bearer; phase techs, household techs | A full longhouse beside a yard (pits, woodstack, small pen) that shows its dropsite roles, 27 × 33 m (vanilla centre 32 × 32). Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health as parent (Timber builders: −10 %); pop bonus 20 as vanilla. Its byre is the only one in Phase 1 (class `Byre`); the two starting Cows stand in its yard. | §3.2 |
 | **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. Producer settlement aura (civ bonus): workers within 50 m +15 % flint and stone rate. The settlement chamber of up to forty sites in one valley; planted beside a distant flint source, the mining village. | §3.1, §1, §5.3 |
-| **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | Woman (after *Extended households*); from stage 2 (Phase 2) Cow; stage 3 (Phase 3) Adze-man, Bowman; herd and house techs | See below: grows by sections; the byre raises the cattle; the full house is also a food dropsite and a trainer. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
+| **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | Adze-man and Bowman (slowly, every stage); Woman (after *Extended households*); from stage 2 (Phase 2) Cow; herd and house techs | See below: grows by sections; every stage trains soldiers slowly; the byre raises the cattle; the full house is also a food dropsite. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
 | **Storage pits** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming and gathering techs | A cluster of sealed beehive pits under a small shelter. As parent. | §3.3, §5.3 |
 | **Carpentry yard** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | wood, stone and flint techs | Timber stacks, split planks, adze work. As parent. | §3.4, §6.4 |
 | **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. As parent. | §5.1 |
@@ -84,11 +84,16 @@ is a template):
 
 | Stage | Name | Phase | Cost | Population | Health | Garrison | Function | Basis |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Longhouse, living section | 1 | 75 wood, 30 s | 5 | 800 | 3 | housing; trains Women after *Extended households* | §3.2 (smaller buildings with one module [39]) |
+| 1 | Longhouse, living section | 1 | 75 wood, 30 s | 5 | 800 | 3 | housing; trains Adze-man and Bowman slowly; Women after *Extended households* | §3.2 (smaller buildings with one module [39]) |
 | 2 | + byre section | 2 | +50 wood, 20 s | 8 | 1000 | 4 | raises Cows (as the Founders' longhouse) | §3.2 (north-west section read as winter stall) |
-| 3 | + grain loft | 3 | +85 wood, 30 s | 10 | 1200 | 6; Infantry after *Bowmen at the door* | food dropsite; trains Adze-man and Bowman; shoots 1 arrow per garrisoned Bowman, at most 3 | §3.2 (south-east section read as raised grain loft), §3.3 |
+| 3 | + grain loft | 3 | +85 wood, 30 s | 10 | 1200 | 6; Infantry after *Bowmen at the door* | food dropsite; shoots 1 arrow per garrisoned Bowman, at most 3 | §3.2 (south-east section read as raised grain loft), §3.3 |
 
-Every stage garrisons Support units as the vanilla house, trains one unit at a
+Every stage trains Adze-men and Bowmen eight times slower than a centre (80 s
+instead of 10: house versions of the two soldiers, `infantry_adze_house` and
+`infantry_bow_house`, which promote into the ordinary ranks), so that ten houses
+train about as fast as one barracks and a village of many houses trains many
+soldiers without a military building. Every stage also garrisons Support units
+as the vanilla house, trains one unit at a
 time (`BatchTimeModifier` 1.0, no batch discount) and researches the house and
 herd technologies. The footprint is the full house plot (12 × 32 m) from
 stage 1, so that the upgrades never collide with the neighbours. A full
@@ -112,8 +117,8 @@ Rates and stats are relative to the parent; "as parent" means unchanged.
 |---|---|---|---|---|---|---|
 | **Woman** | Support worker (`template_unit_support_female_citizen`) | none | 1 | Founders' longhouse, Daughter hamlet, full Longhouse (tech) | Grain rate +10 % (saddle querns); otherwise as parent. Hide and linen clothing techs. | §4.4, §5.1, §6.4 |
 | **Herd dog** | Scout (the herd dog of the cores, `template_core_herd_dog`, from `template_unit_dog`) | bite | 1 | Founders' longhouse | Fills cavalry's scouting role. Cost 40 food (vanilla dog 100); attack −60 %, health −30 %, vision +20 %, speed as vanilla; pop 1; cannot capture. | §5.2 (dogs domestic); herding/scouting use *hypothesis* |
-| **Adze-man** | Melee citizen-soldier (`template_unit_infantry_melee_axeman`) | hafted shoe-last adze | 1 | Founders' longhouse, Daughter hamlet, full Longhouse | Cost 50 food, 40 wood, 10 stone (parent: 10 flint; the adze blade is ground rock, not flint). +2 crush damage (heavy stone head, good against buildings); wood rate +15 %; meat rate +10 % (butchery tools in men's graves). | §6.1, §7.1, §4.4, §5.3 |
-| **Bowman** | Ranged citizen-soldier (the bowman of the cores, `template_core_infantry_bowman`, from `template_unit_infantry_ranged_archer`) | self bow, flint or bone arrowheads | 1 | Founders' longhouse, Daughter hamlet, full Longhouse | Cost 50 food, 40 wood, 10 flint (vanilla archer 50 food, 50 wood). As vanilla otherwise; arrowhead techs choose west or east. | §7.1 |
+| **Adze-man** | Melee citizen-soldier (`template_unit_infantry_melee_axeman`) | hafted shoe-last adze | 1 | Founders' longhouse, Daughter hamlet; every Longhouse, slowly | Cost 50 food, 40 wood, 10 stone (parent: 10 flint; the adze blade is ground rock, not flint). +2 crush damage (heavy stone head, good against buildings); wood rate +15 %; meat rate +10 % (butchery tools in men's graves). | §6.1, §7.1, §4.4, §5.3 |
+| **Bowman** | Ranged citizen-soldier (the bowman of the cores, `template_core_infantry_bowman`, from `template_unit_infantry_ranged_archer`) | self bow, flint or bone arrowheads | 1 | Founders' longhouse, Daughter hamlet; every Longhouse, slowly | Cost 50 food, 40 wood, 10 flint (vanilla archer 50 food, 50 wood). As vanilla otherwise; arrowhead techs choose west or east. | §7.1 |
 | **Elder** | Healer (the healer of the cores, `template_core_support_healer`, from `template_unit_support_healer`) | none | 2 | Cemetery | An older man or woman. Heal rate −10 %, cost 100 food, 20 stone (vanilla 30 flint); aura: soldiers within 15 m need −10 % experience to promote (status came with age). | §4.4, §12; healing *hypothesis* |
 | **Exchange carrier** | Trader (`template_unit_support_trader`) | none | 2 | Exchange place | On foot, a pack on the back, no animal. Walk speed −10 %, cost 100 food, 40 flint (parent 80 flint). | §5.3, §8 |
 | **Dugout canoe** | Fishing and small transport (`template_unit_ship_fishing`) | none | 2 | River landing | Fishing as parent; garrison 5 for crossing; health −30 %. | *hypothesis* (§8) |
@@ -342,7 +347,7 @@ smashed fine pottery, grinding stones, animal bones and human remains.
 
 | Role | Status | Compensation |
 |---|---|---|
-| Military training (`Barracks`) | **None.** No military building is attested. | Every full Longhouse (stage 3, Phase 3) and every centre trains Adze-men and Bowmen, one at a time without batch discount. More trainers, slower batches. |
+| Military training (`Barracks`) | **None.** No military building is attested. | Every centre trains Adze-men and Bowmen, one at a time without batch discount; every Longhouse trains them eight times slower, so that the village as a whole is the barracks. |
 | Archery range, stable | None | No cavalry in the mod; Bowmen from houses. |
 | Defence tower | **None.** No tower or lookout is attested (§3.5). | Screened gates shoot; *Bowmen at the door* lets full longhouses shoot up to 3 arrows; Great longhouse and centres shoot as vanilla. |
 | Fortress | Filled by the **Great longhouse** (*hypothesis* on its function). | — |
@@ -536,9 +541,9 @@ shaped to suit the AI.
 
 - **No barracks.** Petra launches early attacks only once it owns a `Barracks`
   or `Range` (`ai/petra/attackManager.js`, `headquarters.js`). The mod's Petra
-  counts full Longhouses (stage 3), the Founders' longhouse, Daughter hamlets
-  and the Great longhouse as soldier trainers, and spreads training over many
-  single queues instead of batches.
+  counts the Founders' longhouse, Daughter hamlets, the Great longhouse and
+  one trainer per eight Longhouses, spreads training over many single queues
+  instead of batches, and gives idle Longhouses part of each batch.
 - **Longhouse growth.** Petra builds houses by class; it must upgrade
   Longhouses to stages 2 and 3, and use stage-3 Longhouses as food dropsites
   and trainers.

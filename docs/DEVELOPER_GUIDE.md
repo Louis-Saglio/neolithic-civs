@@ -543,9 +543,14 @@ herding civilisation without fields:
 - **Attacks without Barracks.** `soldierTrainerCount` replaces Petra's count
   of Barracks; it counts from the population at which Petra would build its
   first Barracks, so that the civic centre does not trigger rushes earlier
-  than for other civilisations.
+  than for other civilisations; a civilisation whose houses train soldiers
+  slowly counts `houseSoldiersPerTrainer` houses as one trainer.
 - **Training.** A batch is spread over the free trainers one unit each
-  (`queueplanTraining.js`), since the houses have no batch discount. When
+  (`queueplanTraining.js`), since the houses have no batch discount. Where
+  houses train a slower version of a soldier (`houseSoldiers`), Petra
+  never chooses that version itself (`findBestTrainableUnit`); a batch of the
+  ordinary soldier goes first to idle trainers, then one unit to each idle
+  house as the house version, then to the trainers again. When
   two citizen soldiers fit a request, the second-best is trained whenever
   the best outnumbers it more than twice (`variedSoldier`), so that Dart
   Throwers serve beside Bowmen.

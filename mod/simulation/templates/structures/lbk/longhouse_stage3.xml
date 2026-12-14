@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Longhouse, stage 3: living section, byre and grain loft (section 4): a small barracks and a food dropsite.
+  Longhouse, stage 3: living section, byre and grain loft (section 4): a food dropsite; like every
+  Longhouse it trains soldiers slowly.
   The bow attack only fires with Bowmen inside, which the Bowmen at the door technology allows.
 -->
 <Entity parent="template_structure_civic_house_big">
@@ -8,7 +9,7 @@
     <Civ>lbk</Civ>
     <GenericName>Longhouse</GenericName>
     <SpecificName>Full longhouse</SpecificName>
-    <Tooltip>Housing, food dropsite. Trains Adze-men and Bowmen one at a time, Cows, and Women after Extended households. Shoots 1 arrow per garrisoned Bowman (Bowmen at the door), at most 3.</Tooltip>
+    <Tooltip>Housing, food dropsite. Trains Adze-men and Bowmen slowly (eight times the time of a centre), Cows, and Women after Extended households. Shoots 1 arrow per garrisoned Bowman (Bowmen at the door), at most 3.</Tooltip>
     <History>The south-east section with heavy double posts, read as a raised grain loft.</History>
     <Classes datatype="tokens">Byre LonghouseFull DropsiteFood</Classes>
     <Icon>structures/lbk/longhouse_stage3.png</Icon>
@@ -79,8 +80,8 @@
   <Trainer>
     <BatchTimeModifier>1.0</BatchTimeModifier>
     <Entities datatype="tokens" replace="">
-      units/lbk/infantry_adze_b
-      units/lbk/infantry_bow_b
+      units/lbk/infantry_adze_house
+      units/lbk/infantry_bow_house
       units/lbk/support_female_citizen_house
       units/lbk/cow
     </Entities>

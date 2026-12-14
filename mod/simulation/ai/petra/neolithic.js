@@ -78,6 +78,8 @@ const ROLES = {
  *    technology required (optional)];
  *  - soldierTrainers: classes of the buildings that train citizen soldiers
  *    (the civilisation may have no Barracks);
+ *  - houseSoldiers (optional): soldier template -> its slower version trained
+ *    in houses, with houseSoldiersPerTrainer houses counted as one trainer;
  *  - cattle: the kept animal (it grows and gives milk), trained in buildings
  *    of the class cattleTrainer up to the player's entity limit "Cattle"; the
  *    slaughter animal comes from Petra's own corral logic;
@@ -110,7 +112,12 @@ const CIVS = {
 			"structures/lbk/longhouse_stage1": ["structures/lbk/longhouse_stage2", 50, 2],
 			"structures/lbk/longhouse_stage2": ["structures/lbk/longhouse_stage3", 85, 3]
 		},
-		"soldierTrainers": ["LonghouseFull", "CivCentre", "Fortress"],
+		"soldierTrainers": ["CivCentre", "Fortress"],
+		"houseSoldiers": {
+			"units/lbk/infantry_adze_b": "units/lbk/infantry_adze_house",
+			"units/lbk/infantry_bow_b": "units/lbk/infantry_bow_house"
+		},
+		"houseSoldiersPerTrainer": 8,
 		"cattle": "units/lbk/cow",
 		"cattleTrainer": "Byre",
 		"herdTechs": [["lbk_dairying", 6], ["lbk_neighbourhood_herds", "full"]],
@@ -259,8 +266,29 @@ export function soldierTrainerCount(gameState)
 		return gameState.getOwnEntitiesByClass("Barracks", true).filter(filters.isBuilt()).length;
 	if (gameState.getPopulation() < gameState.ai.Config.Military.popForBarracks1)
 		return 0;
-	return gameState.getOwnStructures().filter(filters.byClasses(civ.soldierTrainers))
+	const trainers = gameState.getOwnStructures().filter(filters.byClasses(civ.soldierTrainers))
 		.filter(filters.isBuilt()).length;
+	if (!civ.houseSoldiers)
+		return trainers;
+	const houses = gameState.getOwnStructures().filter(filters.byClass("House")).filter(filters.isBuilt()).length;
+	return trainers + Math.floor(houses / civ.houseSoldiersPerTrainer);
+}
+
+/**
+ * The slower version of a soldier that the civilisation's houses train, or
+ * undefined. Petra plans the ordinary soldier; TrainingPlan puts part of a
+ * batch in idle houses as this version.
+ */
+export function houseSoldierVersion(gameState, type)
+{
+	return CIVS[gameState.getPlayerCiv()]?.houseSoldiers?.[type];
+}
+
+/** Whether a template is a house version of a soldier (left out of Petra's choice of unit). */
+export function isHouseSoldier(gameState, type)
+{
+	const houseSoldiers = CIVS[gameState.getPlayerCiv()]?.houseSoldiers;
+	return !!houseSoldiers && Object.values(houseSoldiers).indexOf(type) != -1;
 }
 
 /**

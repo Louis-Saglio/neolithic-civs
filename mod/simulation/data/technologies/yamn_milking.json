@@ -17,7 +17,7 @@
 	},
 	"icon": "yamn/milking.png",
 	"researchTime": 40,
-	"tooltip": "Cattle +0.5 milk (1 → 1.5 food per 5 s).",
+	"tooltip": "Cattle +0.5 milk (2.5 → 3 food per 5 s).",
 	"modifications": [
 		{
 			"value": "ResourceTrickle/Rates/food",

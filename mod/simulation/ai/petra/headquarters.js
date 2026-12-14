@@ -24,8 +24,8 @@ import "simulation/ai/petra/startingStrategy.js";
 import { TradeManager } from "simulation/ai/petra/tradeManager.js";
 import { VictoryManager } from "simulation/ai/petra/victoryManager.js";
 // NEOLITHIC
-import { colonyOnNeutralGround, herdersWithoutFields, isNeolithicCiv, phaseClassPlacedByNeolithic, variedSoldier } from
-	"simulation/ai/petra/neolithic.js";
+import { colonyOnNeutralGround, herdersWithoutFields, isHouseSoldier, isNeolithicCiv, phaseClassPlacedByNeolithic,
+	variedSoldier } from "simulation/ai/petra/neolithic.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
 /**
@@ -527,6 +527,11 @@ Headquarters.prototype.findBestTrainableUnit = function(gameState, classes, requ
 	// We do not want siege tower as AI does not know how to use it nor hero when not explicitely specified.
 	else
 		units = gameState.findTrainableUnits(classes, ["Hero", "SiegeTower"]);
+	// NEOLITHIC: the slow house version of a soldier is never chosen by itself;
+	// TrainingPlan gives idle houses part of a batch of the ordinary soldier.
+	const ordinary = units.filter(unit => !isHouseSoldier(gameState, unit[0]));
+	if (ordinary.length)
+		units = ordinary;
 
 	if (!units.length)
 		return undefined;

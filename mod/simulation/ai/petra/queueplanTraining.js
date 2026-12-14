@@ -2,7 +2,7 @@ import * as filters from "simulation/ai/common-api/filters.js";
 import { ResourcesManager } from "simulation/ai/common-api/resources.js";
 import { aiWarn } from "simulation/ai/common-api/utils.js";
 // NEOLITHIC
-import { isNeolithicCiv } from "simulation/ai/petra/neolithic.js";
+import { houseSoldierVersion, isNeolithicCiv } from "simulation/ai/petra/neolithic.js";
 import { QueuePlan } from "simulation/ai/petra/queueplan.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
@@ -135,7 +135,26 @@ TrainingPlan.prototype.start = function(gameState)
 		this.metadata.base = this.trainers[0].getMetadata(PlayerID, "base");
 	// NEOLITHIC: the mod's trainers give no batch discount (houses train one
 	// unit at a time), so a batch is spread over the free trainers, one unit each.
-	if (isNeolithicCiv(gameState) && this.trainers.length > 1 && this.number > 1)
+	// Where houses train a slower version of the soldier, idle trainers come
+	// first, then idle houses (one unit each), then the trainers again.
+	const houseType = isNeolithicCiv(gameState) && houseSoldierVersion(gameState, this.type);
+	if (houseType && this.number > 0)
+	{
+		const civ = gameState.getPlayerCiv();
+		const idle = ent => !ent.trainingQueueTime();
+		const idleTrainers = this.trainers.filter(idle);
+		const idleHouses = [...gameState.findTrainers(houseType).values()].filter(idle);
+		let left = this.number;
+		for (const trainer of idleTrainers)
+			if (left > 0 && left--)
+				trainer.train(civ, this.type, 1, this.metadata);
+		for (const house of idleHouses)
+			if (left > 0 && left--)
+				house.train(civ, houseType, 1, this.metadata);
+		for (let i = 0; left > 0; ++i, --left)
+			this.trainers[i % this.trainers.length].train(civ, this.type, 1, this.metadata);
+	}
+	else if (isNeolithicCiv(gameState) && this.trainers.length > 1 && this.number > 1)
 	{
 		for (let i = 0; i < this.number; ++i)
 			this.trainers[i % this.trainers.length].train(gameState.getPlayerCiv(), this.type, 1, this.metadata);

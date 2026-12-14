@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adze-man trained in a Longhouse (docs/civs/linear-pottery.md, section 4): the same soldier as the
+  one of the centres, trained eight times slower, so that ten houses train about as fast as one
+  barracks. It promotes into the ordinary advanced rank.
+-->
+<Entity parent="units/lbk/infantry_adze_b">
+  <Cost>
+    <BuildTime>80</BuildTime>
+  </Cost>
+</Entity>

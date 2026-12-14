@@ -131,7 +131,7 @@ camps fill it), field, tower, dock (section 10).
 | **Mace-bearer** | Champion; `template_unit_champion_infantry_maceman` | copper club or porphyrite mace | 3 | Walled central place | Crush +20 %; cost 80 food, 60 wood, 40 stone, 40 flint | §7 (Kutuluk copper club, 48.7 cm; Kalmyk porphyrite maces) |
 | **Copper-axe warrior** | Champion; `template_unit_champion_infantry_axeman` | sleeved copper axe and tanged copper dagger | 3 | Walled central place | Hack +10 %, attack speed +10 %; cost as Mace-bearer | §6, §7 (sleeved axes, tanged daggers; Utyevka grave set) |
 | **Chief's bowman** | Champion; `template_unit_champion_infantry_archer` | bow, flint arrowheads | 3 | Walled central place | Range +10 %, HP −10 %; cost as Mace-bearer; no copper | §7 (arrowheads); an elite archer is a hypothesis |
-| **Cattle** | Kept animal; the cow of the cores (`gaia/fauna_cattle_cow_trainable`) | — | **1** (vanilla: phase 3) | Stock pen | Cost 150 food, born carrying 150 food and fattening to 300 (2 food per 8 s, 10 min); milk 1 food per 5 s wherever it stands (the mod's core gives 2: the Yamnaya herd is twice as large for the population, one head per 2.5, and its milk is tuned by its own technologies); the carcass rots while nobody butchers it (1 food every 2 s); counts in the herd limit | §5 (cattle 60–66 % of bones at Mikhailovka; milk proteins) |
+| **Cattle** | Kept animal; the cow of the cores (`gaia/fauna_cattle_cow_trainable`) | — | **1** (vanilla: phase 3) | Stock pen | Cost 150 food, born carrying 150 food and fattening to 300 (2 food per 8 s, 10 min); milk 2.5 food per 5 s wherever it stands (the mod's core gives 2: without fields, the herders' cattle are the better milkers, and their herd is twice as large for the population, one head per 2.5); the carcass rots while nobody butchers it (1 food every 2 s); counts in the herd limit | §5 (cattle 60–66 % of bones at Mikhailovka; milk proteins) |
 | **Horse** | Kept animal; `gaia/fauna_horse_trainable` | — | 2 (tech) | Stock pen | Cost 100 food, 50 s; born carrying 100, fattening to 200 at the cattle's rate; walk speed 5.0 (cattle 2.5); no milk before *Mare's milk*. A limit of its own beside the cattle herd: 6, +6 per Wagon camp, so that horses add to the herd instead of taking the places of cows (which give milk from phase 1 and carry 300). The herd that keeps up with the wagons to the summer pastures and escapes a raid | §5, §8 (horses kept, eaten, milked) |
 | **Sheep** | Slaughter animal; `gaia/fauna_sheep_trainable` | — | 1 | Stock pen | Cost 50 food, 20 s, 150 meat at once; no fattening, no milk; sheep and goat looks of one animal. The staple of a people without fields: at three times its price a Herder keeps two thirds of what it butchers (0.83 food/s; the farmers' Pig returns 2.5 times its price as a side dish), and at 20 s a Stock pen makes 7.5 food/s gross and feeds six Herders |  §5 (sheep/goat 32 % of bones, 65 % of grave sacrifices) |
 | **Heroes** (4) | section 8 | | 3 | Walled central place | | §10 |
@@ -169,12 +169,12 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 
 | Technology | Ph | Effect | Basis |
 |---|---|---|---|
-| Milking | 1 | Cattle milk +0.5 (1.5 food per 5 s): the first dairy technology of every civilisation of the mod, here in phase 1 | §5 (milk proteins in 15 of 16 EBA individuals) |
+| Milking | 1 | Cattle milk +0.5 (3 food per 5 s): the first dairy technology of every civilisation of the mod, here in phase 1 | §5 (milk proteins in 15 of 16 EBA individuals) |
 | Stockbreeding | 1 | Animals −25 % training time (vanilla `gather_animals_stockbreeding`) | §5 |
 | Herding dogs | 1 | Domestic animals within 20 m of a Herd dog +25 % walk speed; Herd dogs +2 hack resistance | §5 (dogs); herding use hypothesis |
 | Hide sacks | 1 | Workers +5 capacity for every resource (pattern: `gather_wicker_baskets`) | §4 (hides from the herds); sacks hypothesis |
 | Horse keeping | 2 | Horses trainable at the pen | §5, §8 |
-| Soured milk and cheese | 2 | Cattle milk +20 % (1.8 food per 5 s with *Milking*); the herders' advantage is the size of the herd (one head per 2.5 population), not the milk per head | §5 (processed products likely because lactase persistence was rare) |
+| Soured milk and cheese | 2 | Cattle milk +20 % (3.6 food per 5 s with *Milking*), which keeps the herders ahead in milk per head (the farmers' best is 2.5) | §5 (processed products likely because lactase persistence was rare) |
 | Mare's milk | 3 | Horses give milk, 1.5 food per 5 s | §5 (horse milk proteins, Krivyanskiy 9) |
 | Great herds | 3 | Herd limit one head per 2 population (from 2.5) | §3 (≥1627 cattle at Mikhailovka) |
 
@@ -255,9 +255,9 @@ self-play): a vanilla or Linear Pottery farmer without technology makes 0.50
 food/s; a Herder on Sheep (50 food → 150 meat, meat ×1.25) 0.83, 1.0 after
 *Large flint bifaces*; a Stock pen makes a Sheep every 20 s (7.5 food/s
 gross) and feeds six Herders; a Herder on a grown Cow (150 → 300) 0.63 from meat
-plus 120 food of milk given while it grew; milk itself takes no worker, 0.2
-food/s per Cow (0.36 with both dairy technologies). At 100 population the
-limit is 40 head: 8 food/s of milk (14.4 with technologies) for 6,000 food of
+plus 300 food of milk given while it grew; milk itself takes no worker, 0.5
+food/s per Cow (0.72 with both dairy technologies). At 100 population the
+limit is 40 head: 20 food/s of milk (28.8 with technologies) for 6,000 food of
 animals on the map, 12,000 once grown.
 Targets: food income per food worker at minute 10 within 15 % of Linear
 Pottery's, and no more than half of the food from milk at minute 20.

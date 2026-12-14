@@ -9,7 +9,7 @@
     <Civ>lbk</Civ>
     <GenericName>Longhouse</GenericName>
     <SpecificName>Longhouse with byre</SpecificName>
-    <Tooltip>Housing. Raises Cows (one per 5 population), and Women after Extended households. Upgrade to stage 3 (grain loft) in Agglomeration.</Tooltip>
+    <Tooltip>Housing. Raises Cows (one per 5 population), trains Adze-men and Bowmen slowly (eight times the time of a centre), and Women after Extended households. Upgrade to stage 3 (grain loft) in Agglomeration.</Tooltip>
     <History>The north-west section with a full wall trench, read as a winter stall.</History>
     <Classes datatype="tokens">Byre</Classes>
     <Icon>structures/lbk/longhouse_stage2.png</Icon>
@@ -51,6 +51,8 @@
   <Trainer>
     <BatchTimeModifier>1.0</BatchTimeModifier>
     <Entities datatype="tokens" replace="">
+      units/lbk/infantry_adze_house
+      units/lbk/infantry_bow_house
       units/lbk/support_female_citizen_house
       units/lbk/cow
     </Entities>
@@ -58,7 +60,7 @@
   <Upgrade>
     <Loft>
       <Entity>structures/lbk/longhouse_stage3</Entity>
-      <Tooltip>Add a grain loft: 10 population, garrison 6, food dropsite, trains Adze-men and Bowmen.</Tooltip>
+      <Tooltip>Add a grain loft: 10 population, garrison 6, food dropsite; with Bowmen at the door, shoots arrows.</Tooltip>
       <Cost>
         <wood>85</wood>
       </Cost>

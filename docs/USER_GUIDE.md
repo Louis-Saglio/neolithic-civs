@@ -58,13 +58,14 @@ its selection panel:
 |---|---|---|
 | 1, living section | housing | 5 |
 | 2, byre section (Phase 2) | raises Cows | 8 |
-| 3, grain loft (Phase 3) | food dropsite; trains Adze-men and Bowmen, one at a time | 10 |
+| 3, grain loft (Phase 3) | food dropsite | 10 |
 
 After *Extended households*, every Longhouse trains Women. Upgrading is
 cheaper housing than a new Longhouse.
 
-There is no Barracks: the Founders' longhouse, the Daughter hamlets and, in
-Phase 3, every full Longhouse train soldiers. Many small queues replace batches.
+There is no Barracks: the Founders' longhouse and the Daughter hamlets train
+soldiers, and every Longhouse trains them too, eight times slower: a village of
+many houses is a barracks. Many small queues replace batches.
 
 **Cattle.** Cows are raised at the Founders' longhouse from Phase 1, and in
 the byres of the Longhouses from Phase 2. A
