@@ -18,6 +18,6 @@
     </Requirements>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/yamn/herder_{phenotype}.xml</Actor>
+    <Actor>units/neolithic/yamn/elder_{phenotype}.xml</Actor>
   </VisualActor>
 </Entity>

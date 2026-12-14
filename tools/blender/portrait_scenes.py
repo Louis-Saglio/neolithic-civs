@@ -36,8 +36,7 @@ HERO_VIEW = {**UNIT_VIEW, "crop_bottom": 0.42}
 LIGHTS = {"units": {"key": 0.7, "fill": 0.8}}
 
 # The moment each soldier is shown in: (template name pattern, animation, fraction of the animation).
-# Melee soldiers raise their weapon; bowmen stand with the bow (the ranged attack variant takes it off
-# the bow hand), everyone else is idle.
+# Melee soldiers raise their weapon; bowmen stand idle with the bow, everyone else is idle.
 POSES = [
     (r"bow|raid_leader", "idle", 0.0),
     (r"adze|mace|carpenter|armring", "attack_melee", 0.2),

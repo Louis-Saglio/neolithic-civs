@@ -98,6 +98,10 @@ def build(
     spacing: float = SPACING,
 ):
     stations = stations[:limit]
+    last = first_x + (len(stations) - 1) * spacing
+    if last > 2 * CENTRE - 30:
+        # A unit off the 512 m map trips an assertion in UnitMotion and hangs the game.
+        raise ValueError(f"{len(stations)} stations {spacing} m apart leave the map (last at x = {last} m)")
     items, shots, templates = [], [], {}
     players = 1
     # Textures are converted by the engine in the background when first seen: look at every station
@@ -117,7 +121,8 @@ def build(
         }
     )
     for i, st in enumerate(stations):
-        stem = st.template.split("/")[-1]
+        # Civilisation and unit: units of several civilisations share names (units/*/infantry_bow_b).
+        stem = "_".join(st.template.split("/")[-2:])
         template = f"art_preview/{stem}_{st.order}"
         templates[template] = template_xml(st.template, st.order == "gather")
         x = first_x + i * spacing
@@ -250,6 +255,83 @@ SCENES = {
             fight(U + "hero_raid_leader", True),
             fight(U + "herd_dog", False),
             fight(U + "support_female_citizen", False),
+        ],
+        n,
+    ),
+    # Bowmen of every civilisation shooting, seen from the side at close range (the bow must stay in hand).
+    "archers": lambda n=None: build(
+        [
+            # Three moments of the draw-and-loose cycle per bowman (each station a unit of its own).
+            Station(
+                f"units/{civ}/{unit}",
+                "attack",
+                offset=(0.0, 14.0),
+                foe=True,
+                name=f"shoot{k}",
+                settle=settle,
+                zoom=7.0,
+                pitch=12.0,
+                yaw=60,
+                look=(0, 0),
+            )
+            for civ, unit in (
+                ("lbk", "infantry_bow_b"),
+                ("lbk", "champion_infantry_bow"),
+                ("lbk", "hero_raid_leader"),
+                ("tryp", "infantry_bow_b"),
+                ("yamn", "infantry_bow_b"),
+                ("yamn", "champion_bow"),
+            )
+            for k, settle in enumerate((2600, 3200))
+        ],
+        n,
+        spacing=30.0,
+    ),
+    # The Trypillia and Yamnaya people derived from the Linear Pottery actors: melee weapons kept in hand
+    # while fighting, healers healing.
+    "derived": lambda n=None: build(
+        [
+            fight("units/tryp/infantry_axe_hammer_b", False),
+            fight("units/tryp/champion_copper_axe", False),
+            fight("units/yamn/infantry_axe_hammer_b", False),
+            fight("units/yamn/champion_mace", False),
+            fight("units/yamn/champion_copper_axe", False),
+            fight("units/yamn/support_herder", False),
+            *(
+                Station(t, "heal", offset=(2.5, 0.0), wounded=True, name="heal", settle=4000, zoom=9)
+                for t in (
+                    "units/tryp/support_healer",
+                    "units/tryp/hero_keeper",
+                    "units/yamn/support_healer",
+                    "units/yamn/hero_peschany",
+                )
+            ),
+        ],
+        n,
+    ),
+    # Ox-drawn vehicles driving off (wheels turning, oxen walking), then standing (the late shot).
+    "vehicles": lambda n=None: build(
+        [
+            Station(
+                template,
+                "walk",
+                name="drive",
+                settle=2200,
+                late=7000,
+                zoom=26.0,
+                pitch=22.0,
+                yaw=0,
+                walk_to=(60.0 + 40.0 * i + 20.0, CENTRE),
+                look=(10.0, 0.0),
+            )
+            for i, template in enumerate(
+                (
+                    "units/yamn/support_wagon",
+                    "units/yamn/support_wagon_tilt",
+                    "units/yamn/support_trader",
+                    "units/tryp/support_trader",
+                )
+            )
         ],
         n,
     ),

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ox wagon of the Yamnaya, loaded with rolled mats, hides and pots.
+  Solid three-plank wheels, a pair of oxen on a pole (tools/build_vehicles.py).
+-->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Ox wagon">
+      <mesh>skeletal/neolithic/yamn_ox_wagon.dae</mesh>
+      <props>
+        <prop actor="fauna/neolithic/cow.xml" attachpoint="ox_left"/>
+        <prop actor="fauna/neolithic/cow.xml" attachpoint="ox_right"/>
+      </props>
+      <animations>
+        <animation file="neolithic/wagon/yamn_wagon_walk.dae" name="Walk" speed="18"/>
+        <animation file="neolithic/wagon/yamn_wagon_walk.dae" name="Run" speed="20"/>
+        <animation file="neolithic/wagon/yamn_wagon_idle.dae" name="Idle" speed="120"/>
+        <animation file="neolithic/wagon/yamn_wagon_idle.dae" name="collecting_treasure" speed="120"/>
+        <animation file="neolithic/wagon/yamn_wagon_idle.dae" name="promotion" speed="120"/>
+        <animation file="neolithic/wagon/yamn_wagon_death.dae" name="Death" speed="100"/>
+      </animations>
+      <textures>
+        <texture file="structural/neolithic/vehicles.png" name="baseTex"/>
+        <texture file="structural/neolithic/vehicles_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

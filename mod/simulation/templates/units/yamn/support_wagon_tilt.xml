@@ -22,6 +22,6 @@
     </Entities>
   </Trainer>
   <VisualActor>
-    <Actor>structures/germans/wagon_house.xml</Actor>
+    <Actor>units/neolithic/yamn/tilt_wagon.xml</Actor>
   </VisualActor>
 </Entity>

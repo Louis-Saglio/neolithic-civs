@@ -11,10 +11,12 @@ subtype, building, fighting) carries over:
   - clothes: the Linear Pottery tunic and dress textures recoloured as undyed
     flax with red-brown shading (skeletal/neolithic/tryp_*.png);
   - Axe-hammer Warrior: the adze actor with a stone axe (the Woikos axe,
-    meshes/props/neolithic/tryp/axe_hammer.dae, textures/skins/props/neolithic/tryp/tools.png);
+    meshes/props/neolithic/tryp/axe_hammer.dae, textures/skins/props/neolithic/tryp/tools.png),
+    which it keeps in hand when it fights;
   - Copper-axe Bearer: the same axe with a copper-tinted texture;
   - Dart Thrower: the unarmed actor with 0 A.D.'s javelin and javelin throw;
-  - workers, bowmen, healers: the Linear Pottery actors with the new clothes.
+  - Healer and Keeper of the House Fire: the elders (staff, heal animation);
+  - workers and bowmen: the Linear Pottery actors with the new clothes.
 
 It also draws the emblem, writes the minimap frame of the civilisation code
 and the rally point flag. The output is committed; rerun after the Linear
@@ -22,16 +24,15 @@ Pottery unit actors change, so that Trypillia keeps their animations.
 """
 
 import io
-import re
 import zipfile
 from pathlib import Path
 
+import actor_derivation
 from PIL import Image, ImageDraw
 
 
 REPO = Path(__file__).resolve().parent.parent
 ART = REPO / "mod/art"
-LBK_ACTORS = ART / "actors/units/neolithic/lbk"
 OUT_ACTORS = ART / "actors/units/neolithic/tryp"
 SKINS = ART / "textures/skins/skeletal/neolithic"
 PROPS = ART / "textures/skins/props/neolithic/tryp"
@@ -101,29 +102,13 @@ def textures():
     gradient(Image.open(PROPS / "tools.png"), COPPER_DARK, COPPER_LIGHT).save(PROPS / "tools_copper.png")
 
 
-def derive(source, target, comment, weapon=None, attack=None):
-    """A Trypillia actor from a Linear Pottery one: new clothes, optionally another weapon and attack."""
-    text = (LBK_ACTORS / source).read_text()
-    text = re.sub(r"skeletal/neolithic/lbk_(\w+)\.png", r"skeletal/neolithic/tryp_\1.png", text)
-    text = re.sub(r'name="lbk_(\w+)"', r'name="tryp_\1"', text)
-    if weapon is not None:
-        text, count = re.subn(
-            r'<prop attachpoint="weapon_R" actor="[^"]+"/>', f'<prop attachpoint="weapon_R" actor="{weapon}"/>', text
-        )
-        if not count:
-            text = text.replace(
-                '<prop attachpoint="head"',
-                f'<prop attachpoint="weapon_R" actor="{weapon}"/>\n        <prop attachpoint="head"',
-                1,
-            )
-    if attack is not None:
-        text = re.sub(r'<variant file="[^"]*attack_(melee|ranged)[^"]*"/>', f'<variant file="{attack}"/>', text)
-    text = text.replace(
-        '<actor version="1">',
-        f'<!-- {comment} (tools/make_trypillia_art.py, from lbk/{source}). -->\n<actor version="1">',
-        1,
-    )
-    (OUT_ACTORS / target).write_text(text)
+def tryp_skin(stem):
+    return stem.replace("lbk_", "tryp_", 1)
+
+
+def derive(source, target, comment, **kwargs):
+    """A Trypillia actor from a Linear Pottery one: flax clothes, optionally another weapon and attack."""
+    actor_derivation.derive(source, OUT_ACTORS / target, comment, tryp_skin, **kwargs)
 
 
 def actors():
@@ -133,17 +118,24 @@ def actors():
     (props / "axe_hammer.xml").write_text(AXE_PROP.format(what="Stone axe-hammer", texture="tools"))
     (props / "copper_axe.xml").write_text(AXE_PROP.format(what="Copper hammer-axe", texture="tools_copper"))
     derive("unarmed_female.xml", "worker_female.xml", "Household Worker, female")
-    derive("unarmed_male.xml", "worker_male.xml", "Household Worker, male; Healer, heroes")
+    derive("unarmed_male.xml", "worker_male.xml", "Household Worker, male; Speaker of the Assembly")
     derive("bow_male.xml", "bow_male.xml", "Bowman")
     derive(
-        "adze_male.xml", "axe_hammer_male.xml", "Axe-hammer Warrior", weapon="props/units/neolithic/tryp/axe_hammer.xml"
+        "adze_male.xml",
+        "axe_hammer_male.xml",
+        "Axe-hammer Warrior",
+        weapon="props/units/neolithic/tryp/axe_hammer.xml",
+        attack=actor_derivation.HELD_SWING,
     )
     derive(
         "adze_male.xml",
         "copper_axe_male.xml",
         "Copper-axe Bearer, Axe-bearer",
         weapon="props/units/neolithic/tryp/copper_axe.xml",
+        attack=actor_derivation.HELD_SWING,
     )
+    derive("elder_male.xml", "elder_male.xml", "Healer")
+    derive("elder_female.xml", "elder_female.xml", "Keeper of the House Fire")
     derive(
         "unarmed_male.xml",
         "dart_male.xml",

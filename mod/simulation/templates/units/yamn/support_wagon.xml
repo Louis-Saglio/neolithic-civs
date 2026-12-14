@@ -26,6 +26,6 @@
     <WalkSpeed>4.5</WalkSpeed>
   </UnitMotion>
   <VisualActor>
-    <Actor>structures/germans/wagon.xml</Actor>
+    <Actor>units/neolithic/yamn/ox_wagon.xml</Actor>
   </VisualActor>
 </Entity>

@@ -28,6 +28,6 @@
     <WalkSpeed op="mul">0.8</WalkSpeed>
   </UnitMotion>
   <VisualActor>
-    <Actor>structures/germans/wagon.xml</Actor>
+    <Actor>units/neolithic/yamn/trade_wagon.xml</Actor>
   </VisualActor>
 </Entity>

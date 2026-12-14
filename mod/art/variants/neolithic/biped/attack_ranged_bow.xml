@@ -6,11 +6,6 @@
   </animations>
   <props>
     <prop attachpoint="weapon_R"/>
-    <prop attachpoint="weapon_L"/>
-    <prop attachpoint="weapon_bow"/>
-    <prop attachpoint="shield"/>
-    <prop attachpoint="shield_arm"/>
-    <prop attachpoint="ammo"/>
     <prop attachpoint="projectile" actor="props/units/weapons/arrow_front.xml"/>
     <prop attachpoint="loaded-projectile" actor="props/units/weapons/arrow_back.xml"/>
   </props>

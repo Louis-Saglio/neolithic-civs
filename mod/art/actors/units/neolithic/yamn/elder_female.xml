@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yamnaya Ritual elder, woman; the Elder woman of Peschany IV (derived from lbk/elder_female.xml, see tools/actor_derivation.py). -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/f_dress.dae</mesh>
+      <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/elder_female.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/neolithic/staff.xml"/>
+      </props>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="yamn_hide_dress_01">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_hide_dress_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="yamn_hide_dress_02">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_hide_dress_02.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="yamn_hide_dress_03">
+      <textures>
+        <texture file="skeletal/neolithic/yamn_hide_dress_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/base_healer_female.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

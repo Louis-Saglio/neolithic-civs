@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Yamnaya Dart thrower: hide clothing, vanilla javelins as stand-in darts, the vanilla javelin throw.
--->
+<!-- Yamnaya Dart thrower (derived from lbk/unarmed_male.xml, see tools/actor_derivation.py). -->
 <actor version="1">
   <castshadow/>
   <group>
     <variant>
       <mesh>skeletal/new/m_tunic_short.dae</mesh>
       <props>
+        <prop attachpoint="weapon_R" actor="props/units/weapons/jav.xml"/>
         <prop attachpoint="head" actor="props/units/heads/neolithic/farmer_male.xml"/>
-        <prop attachpoint="weapon_R" actor="props/units/weapons/jav_loaded.xml"/>
-        <prop attachpoint="ammo" actor="props/units/weapons/jav_ammo.xml"/>
       </props>
       <textures>
         <texture file="default_norm.png" name="normTex"/>
@@ -36,43 +33,41 @@
     </variant>
   </group>
   <group>
-    <variant file="biped/base_skirmisher_fast.xml"/>
+    <variant file="biped/base_peasant_male.xml"/>
     <variant file="neolithic/biped/carry_food_male.xml"/>
     <variant file="neolithic/biped/carry_wood_male.xml"/>
     <variant file="neolithic/biped/carry_stone_male.xml"/>
+    <variant file="neolithic/biped/carry_metal_male.xml"/>
     <variant file="neolithic/biped/carry_meat_male.xml"/>
-    <variant file="neolithic/biped/approach_tree.xml"/>
-    <variant file="neolithic/biped/approach_grain.xml"/>
+    <variant file="neolithic/biped/approach_tree_adze.xml"/>
+    <variant file="neolithic/biped/approach_grain_sickle.xml"/>
     <variant file="neolithic/biped/approach_rock.xml"/>
+    <variant file="neolithic/biped/approach_ruins.xml"/>
     <variant file="neolithic/biped/approach_ore.xml"/>
     <variant file="neolithic/biped/approach_chert.xml"/>
     <variant file="neolithic/biped/approach_obsidian.xml"/>
     <variant file="neolithic/biped/approach_radiolarite.xml"/>
-    <variant file="neolithic/biped/approach_ruins.xml"/>
     <variant file="neolithic/biped/approach_meat.xml"/>
-    <variant file="biped/approach_fruit.xml"/>
-    <variant file="biped/approach_praise.xml"/>
+    <variant file="neolithic/biped/approach_fruit.xml"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>
     <variant file="biped/attack_capture.xml"/>
-    <variant file="neolithic/biped/attack_melee_knife.xml"/>
     <variant file="biped/attack_ranged_javelinist.xml"/>
     <variant file="neolithic/biped/attack_slaughter.xml"/>
-    <variant file="neolithic/biped/gather_tree.xml"/>
-    <variant file="neolithic/biped/gather_grain.xml"/>
-    <variant file="neolithic/biped/gather_rock.xml"/>
-    <variant file="neolithic/biped/gather_ore.xml"/>
-    <variant file="neolithic/biped/gather_chert.xml"/>
-    <variant file="neolithic/biped/gather_obsidian.xml"/>
-    <variant file="neolithic/biped/gather_radiolarite.xml"/>
-    <variant file="neolithic/biped/gather_ruins.xml"/>
+    <variant file="neolithic/biped/gather_tree_adze_male.xml"/>
+    <variant file="neolithic/biped/gather_grain_sickle_male.xml"/>
+    <variant file="neolithic/biped/gather_rock_male.xml"/>
+    <variant file="neolithic/biped/gather_ruins_male.xml"/>
+    <variant file="neolithic/biped/gather_ore_male.xml"/>
+    <variant file="neolithic/biped/gather_chert_male.xml"/>
+    <variant file="neolithic/biped/gather_obsidian_male.xml"/>
+    <variant file="neolithic/biped/gather_radiolarite_male.xml"/>
     <variant file="neolithic/biped/gather_meat.xml"/>
-    <variant file="biped/gather_fruit.xml"/>
-    <variant file="biped/gather_praise.xml"/>
-    <variant file="biped/build.xml"/>
-    <variant file="biped/build_farm.xml"/>
-    <variant file="biped/death_infantry.xml"/>
+    <variant file="neolithic/biped/gather_fruit_male.xml"/>
+    <variant file="neolithic/biped/build_male.xml"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
   </group>
   <material>player_trans_norm_spec.xml</material>
 </actor>

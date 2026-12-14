@@ -27,11 +27,13 @@ unset for the game (same trick as tools/bench).
 """
 
 import argparse
+import contextlib
 import json
 import math
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -330,6 +332,8 @@ def main() -> int:
     ap.add_argument("--full-size", action="store_true", help="keep screenshots at the window's size, uncompressed")
     ap.add_argument("--keep-open", action="store_true", help="do not exit after the last shot (kill the game yourself)")
     args = ap.parse_args()
+    # Stopped from outside (`timeout`, `kill`): still stop the game (the `finally` below).
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
 
     preset = PRESETS.get(args.model or "", {"actor": None, "units": [(1.5, 8.0)], "shots": ["overview", "corner"]})
     if args.row:
@@ -470,12 +474,22 @@ def main() -> int:
                 print("[preview] timeout", file=sys.stderr)
                 break
     finally:
-        if not args.keep_open and game.poll() is None:
-            game.terminate()
+        # The engine re-launches itself into the selected mods: stop the whole process tree, or the
+        # re-launched game outlives this script, hangs without its parent and keeps its window on screen.
+        tree = process_tree(game.pid)
+        if not args.keep_open:
+            for pid in tree:
+                with contextlib.suppress(ProcessLookupError):
+                    os.kill(pid, signal.SIGTERM)
         try:
             game.wait(timeout=20)
         except subprocess.TimeoutExpired:
             game.kill()
+        if not args.keep_open:
+            time.sleep(2)
+            for pid in tree - {game.pid}:
+                with contextlib.suppress(ProcessLookupError):
+                    os.kill(pid, signal.SIGKILL)
 
     errors = log_dir / "interestinglog.html"
     if errors.exists():

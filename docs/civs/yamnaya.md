@@ -366,7 +366,7 @@ Every line of the dossier's §11 "Absent technologies", against this design:
 | Domestic horse | Kept and milked | Kept animal, phase 2; Mare's milk |
 | Riding | Disputed | **Absent** |
 | Draught animals | Inferred (oxen) | Ox wagon; marked hypothesis |
-| Chariot, spoked wheel | Absent | **Absent**; wagon art replaces the vanilla spoked wheels |
+| Chariot, spoked wheel | Absent | **Absent**; the wagons have solid plank wheels |
 | Pack animals | No evidence | **Absent**; no donkey; trade by wagon |
 | Boats, sails | No evidence | **Absent**; no dock |
 | Writing, state, cities | Absent | No library or administrative building; the central place is limited to one and is a walled camp |
@@ -454,10 +454,9 @@ equivalents.
   with a bone spiral hair ring.
 - *Ox wagon*: four solid wheels of two or three planks doweled together,
   50–80 cm; bed 1 m × 2–2.5 m; driver's box seat on vertical struts; tilt of
-  painted reed mats; a pair of oxen on a pole (§6, §8). The vanilla Germanic
-  wagon (`structures/germans/wagon.xml`, animated, ox-drawn) and its covered
-  form `wagon_house.xml` supply the model; their spoked wheels are replaced by
-  solid plank wheels (no spokes, §11).
+  painted reed mats; a pair of oxen on a pole (§6, §8). The model is the
+  mod's own, on the skeleton and animations of the vanilla Germanic wagon:
+  solid plank wheels, no spokes (§11).
 
 **Fauna**: vanilla cattle, sheep, goat, horse and dog. No pig, no chicken, no
 donkey.

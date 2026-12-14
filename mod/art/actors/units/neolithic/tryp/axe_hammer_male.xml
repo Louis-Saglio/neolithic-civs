@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Axe-hammer Warrior (tools/make_trypillia_art.py, from lbk/adze_male.xml). -->
+<!-- Axe-hammer Warrior (derived from lbk/adze_male.xml, see tools/actor_derivation.py). -->
 <actor version="1">
   <castshadow/>
   <group>
@@ -53,7 +53,7 @@
   <group>
     <variant frequency="1" name="Idle"/>
     <variant file="biped/attack_capture.xml"/>
-    <variant file="neolithic/biped/attack_melee_adze.xml"/>
+    <variant file="neolithic/biped/attack_melee_held.xml"/>
     <variant file="neolithic/biped/attack_slaughter.xml"/>
     <variant file="neolithic/biped/gather_tree_adze_male.xml"/>
     <variant file="neolithic/biped/gather_grain_sickle_male.xml"/>

@@ -129,12 +129,22 @@ def animation(
     return f"<animation {attrs}/>"
 
 
-def variant(name: str, animations: list[str], held: dict[str, str] | None, parent: str | None = None) -> str:
+def variant(
+    name: str,
+    animations: list[str],
+    held: dict[str, str] | None,
+    parent: str | None = None,
+    keep_others: bool = False,
+) -> str:
+    """A variant file. `held` sets what the hands hold; with `keep_others` only the points it names change,
+    otherwise every other hand point is emptied."""
     head = f"<variant name={quoteattr(name)}" + (f" file={quoteattr(parent)}" if parent else "") + ">"
     out = head
     if animations:
         out += "\n  <animations>\n    " + "\n    ".join(animations) + "\n  </animations>"
-    if held is not None:
+    if held is not None and keep_others:
+        out += "\n  <props>\n    " + "\n    ".join(prop(p, a) for p, a in held.items()) + "\n  </props>"
+    elif held is not None:
         out += "\n  " + props(held)
     return out + "\n</variant>\n"
 
@@ -390,7 +400,12 @@ def write_variants() -> list[str]:
     for weapon, anims in (("adze", swings), ("adze_flat", swings), ("adze_heavy", heavy), ("disc_mace", heavy)):
         put(f"attack_melee_{weapon}", variant("attack_melee", anims, {"weapon_R": TOOL.format(weapon)}))
     put("attack_melee_knife", variant("attack_melee", stabs, {"weapon_R": knife}))
-    # The bow: vanilla's draw and loose; the arrow in hand and in flight are vanilla's.
+    # The same swings with whatever the body holds in the right hand: for the actors other civilisations
+    # derive from these ones with a weapon of their own (tools/actor_derivation.py).
+    put("attack_melee_held", variant("attack_melee", swings, None))
+    # The bow: vanilla's draw and loose; the arrow in hand and in flight are vanilla's. As in vanilla's
+    # biped/attack_ranged_archer.xml, only the right hand is emptied: the bow stays in the left hand
+    # (weapon_bow) and the quiver on the back.
     put(
         "attack_ranged_bow",
         variant(
@@ -406,6 +421,7 @@ def write_variants() -> list[str]:
                 "projectile": "props/units/weapons/arrow_front.xml",
                 "loaded-projectile": "props/units/weapons/arrow_back.xml",
             },
+            keep_others=True,
         ),
     )
     # Deaths: vanilla's two falls; the blood pool of vanilla's base death variant.

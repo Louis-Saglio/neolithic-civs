@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Household Worker, female (tools/make_trypillia_art.py, from lbk/unarmed_female.xml). -->
+<!-- Household Worker, female (derived from lbk/unarmed_female.xml, see tools/actor_derivation.py). -->
 <actor version="1">
   <castshadow/>
   <group>

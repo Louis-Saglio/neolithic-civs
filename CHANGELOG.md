@@ -56,6 +56,17 @@
 
 ### Changed
 
+- The Yamnaya Ox wagon, Tilt wagon and Trade wagon have their own model: four
+  solid three-plank wheels (no spokes), a bed with a driver's seat, a pair of
+  oxen on a pole and yoke; the Tilt wagon is covered with painted reed mats
+  and the Trade wagon piled with hides. The Cucuteni–Trypillia Ox Sledge is a
+  sledge drawn by two oxen, loaded with painted pots and sacks.
+- The Cucuteni–Trypillia and Yamnaya people have an animation for every
+  action, as the Linear Pottery people do: healers and healer heroes heal
+  (elders with a staff), every unit collects treasure, soldiers carry each
+  load home; axe-hammers, copper axes and maces stay in hand while fighting.
+  The Yamnaya Axe-hammer warrior holds a stone axe-hammer.
+- Bowmen keep their bow in hand while they shoot.
 - Longhouses modelled anew at the scale of the units (Blender scripts in
   `tools/blender/`): the three stages of the Longhouse, the Founders'
   longhouse, the Daughter hamlet and the Great longhouse, each with its

@@ -8,12 +8,13 @@
   </Auras>
   <Identity>
     <Civ>tryp</Civ>
+    <Phenotype>female</Phenotype>
     <GenericName>Keeper of the House Fire</GenericName>
     <Tooltip>Hero healer. Burning a house -50 % wood and time (also the Two-storey upgrade); Remembered House aura range +25 %.</Tooltip>
     <History>An archetype: houses were burnt deliberately at the end of their life, with rites before and after the fire.</History>
     <Icon>units/germ/champion_healer.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/tryp/worker_female.xml</Actor>
+    <Actor>units/neolithic/tryp/elder_female.xml</Actor>
   </VisualActor>
 </Entity>

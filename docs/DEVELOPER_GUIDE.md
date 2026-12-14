@@ -54,7 +54,7 @@ civilisation code (`lbk_`).
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
-| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every Linear Pottery unit's actor has an animation for each action its template allows (gather and approach per resource subtype, attack per type, build, heal, walk, run, death). |
+| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death). |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
 | `tools/make_icons.py` | Draws the Flint resource icons, the civilisations' emblems and their backgrounds. |
 | `tools/make_hide_skins.py` | Recolours the Linear Pottery clothing textures into the Yamnaya hide clothing. |
@@ -69,6 +69,8 @@ civilisation code (`lbk_`).
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
 | `tools/make_portraits.py [name...]` | Renders the Linear Pottery portraits (technologies, units, structures) with Blender (section Art, Portraits). |
 | `tools/make_trypillia_art.py` | Derives the Cucuteni–Trypillia unit actors from the Linear Pottery ones (other clothes and weapons, same animations), its axe props, rally flag, emblem and minimap frame. |
+| `tools/make_yamnaya_art.py` | Derives the Yamnaya unit actors from the Linear Pottery ones (hide clothing, no Linear Pottery ornaments, their own weapons, same animations). Both derivations use `tools/actor_derivation.py`. |
+| `tools/build_vehicles.py` | Models the Yamnaya wagons (skinned meshes and animations written as `.pmd`/`.psa`) and the Cucuteni–Trypillia ox sledge, their texture and actors (section Art, Vehicles). |
 
 `npm install` once provides ESLint and 0 A.D.'s plugins; ruff and shellcheck
 come from the system.
@@ -356,6 +358,28 @@ alone), so:
   (`tools/build_animations.py`, bone names from `art/skeletons/biped.xml`).
 
 Both write only the derived files; the sources stay in `public.zip`.
+
+The people of the other civilisations are the Linear Pottery actors with
+other clothes, ornaments and weapons (`tools/make_trypillia_art.py`,
+`tools/make_yamnaya_art.py`), so that they keep every animation; rerun both
+after `tools/build_actors.py`. A derived weapon swings with the variant
+`attack_melee_held`, which leaves the body's weapon in the hand (the Linear
+Pottery attack variants put their own tool there). A ranged attack variant
+empties the right hand only, as 0 A.D.'s archers do: the bow stays at
+`weapon_bow`.
+
+### Vehicles
+
+`tools/build_vehicles.py` writes the engine's binary files directly, since the
+Blender pipeline exports static meshes only. The Yamnaya wagons are built with
+the `MeshBuilder` of `tools/blender/neolithic_art` and skinned to the
+skeleton of 0 A.D.'s Germanic wagon: each part follows one bone (body, pole,
+four wheels). Their animations are the Germanic wagon's with each bone moved
+to its new place, so the wheels turn about their own hubs. The oxen are the
+mod's cattle at two prop points (`ox_left`, `ox_right`) and play the wagon's
+walk, idle and death. The Trypillia ox sledge is a static mesh with the same
+oxen. Sizes are real sizes times 2.3: wheels 80 cm across, a gauge of 1.6 m,
+a bed of 1 × 2.4 m.
 
 ### Previewing
 
