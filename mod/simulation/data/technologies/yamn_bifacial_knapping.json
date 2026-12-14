@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "mining_metal_01.png",
+	"icon": "yamn/bifacial_knapping.png",
 	"researchTime": 40,
 	"tooltip": "Workers +15 % flint gather rate.",
 	"modifications": [

@@ -1,6 +1,6 @@
 {
 	"genericName": "Neighbourhood herds",
-	"description": "The neighbourhoods of Vráble specialised in sheep, pigs or cattle: herding was shared out among the households.",
+	"description": "The neighbourhoods of Vráble each specialised in a herd: herding was shared out among the households.",
 	"cost": {
 		"food": 400,
 		"wood": 200

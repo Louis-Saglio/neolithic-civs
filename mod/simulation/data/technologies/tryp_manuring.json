@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "cornucopia.png",
+	"icon": "tryp/manuring.png",
 	"researchTime": 60,
 	"tooltip": "Each Cattle: Workers within 25 m +15 % grain gather rate (not stacking).",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "mining_stone_01.png",
+	"icon": "tryp/ground_stone.png",
 	"researchTime": 60,
 	"tooltip": "Workers +25 % stone gather rate.",
 	"modifications": [

@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "trade_routes.png",
+	"icon": "tryp/shell_copper.png",
 	"researchTime": 80,
 	"tooltip": "Traders +15 % trade gain; barter buy prices −10 %.",
 	"modifications": [

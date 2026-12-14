@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "gather_basket.png",
+	"icon": "yamn/goosefoot.png",
 	"researchTime": 40,
 	"tooltip": "Herders +30 % fruit gather rate.",
 	"modifications": [

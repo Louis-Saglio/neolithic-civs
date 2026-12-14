@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "meat.png",
+	"icon": "yamn/herding_dogs.png",
 	"researchTime": 40,
 	"tooltip": "Herd dogs +2 hack resistance. Animals within 20 m of a Herd dog +25 % walk speed.",
 	"modifications": [

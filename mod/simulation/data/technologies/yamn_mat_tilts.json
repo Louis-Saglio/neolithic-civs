@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "population.png",
+	"icon": "yamn/mat_tilts.png",
 	"researchTime": 40,
 	"tooltip": "Every Ox wagon becomes a Tilt wagon: +5 population.",
 	"modifications": [

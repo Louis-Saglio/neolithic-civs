@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Central place.",
-	"icon": "breeding_herd.png",
+	"icon": "yamn/great_herds.png",
 	"researchTime": 80,
 	"tooltip": "Herd limit one head per 2 population (from 2.5).",
 	"modifications": [

@@ -1,6 +1,6 @@
 {
 	"genericName": "Mixed herds",
-	"description": "Cattle, sheep, goats and pigs kept together from the start.",
+	"description": "Cattle and pigs kept together from the start.",
 	"cost": {
 		"food": 100
 	},

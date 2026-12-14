@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "mining_metal_03.png",
+	"icon": "tryp/flint_mines.png",
 	"researchTime": 80,
 	"tooltip": "Workers +25 % flint gather rate.",
 	"modifications": [

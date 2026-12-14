@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "wooden_walls.png",
+	"icon": "yamn/fortification_ditches.png",
 	"researchTime": 60,
 	"tooltip": "Unlocks the Ditch and bank.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

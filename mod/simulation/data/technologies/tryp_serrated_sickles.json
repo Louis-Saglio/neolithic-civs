@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement Requires Flint Sickle Inserts.",
-	"icon": "grain_harvesting.png",
+	"icon": "tryp/serrated_sickles.png",
 	"researchTime": 60,
 	"tooltip": "Workers +20 % grain gather rate.",
 	"modifications": [

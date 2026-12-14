@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "arrow_01.png",
+	"icon": "tryp/flint_arrowheads.png",
 	"researchTime": 60,
 	"tooltip": "Ranged infantry +15 % attack.",
 	"modifications": [

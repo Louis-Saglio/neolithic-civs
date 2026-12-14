@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "political_face.png",
+	"icon": "tryp/joint_decisions.png",
 	"researchTime": 60,
 	"tooltip": "Settlement, Neighbourhood and Plaza Halls −20 % research time.",
 	"modifications": [

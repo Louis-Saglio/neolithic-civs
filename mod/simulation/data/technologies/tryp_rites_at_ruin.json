@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "high_priest.png",
+	"icon": "tryp/rites_at_ruin.png",
 	"researchTime": 80,
 	"tooltip": "Remembered House aura: own units +0.5 health regeneration rate.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

@@ -2079,38 +2079,40 @@ def _tryp_clay_platforms(p):
     box("ground", (1.0, 0.7, 0.04), p["soil"], loc=(0, 0, 0.02))
 
 
-@scene("neighbourhood_muster", civ="tryp", frame={"azimuth": -20, "elevation": 14, "crop_bottom": 0.35})
-def _tryp_neighbourhood_muster(p):
-    # A neighbourhood's arms gathered: axes of copper and stone leaning together with a bow.
-    stone = material("axe_sandstone", (150, 138, 118), (110, 100, 86), scale=30, rough=0.85, bump=0.4)
-    for k, (x, tilt, mat) in enumerate([(-0.12, 14, copper_mat()), (0.0, -6, stone), (0.13, -18, copper_mat())]):
-        axe = shaft_hole_axe(mat, blade=0.17, width=0.075, collar=0.026, butt=0.035, hammer=k == 1)
-        haft = tube("haft", [(0, 0, -0.62), (0, 0, 0.05)], 0.02, p["oak"], segments=10)
-        group([*axe, haft], loc=(x, 0.0, 0.62), rot=(0, tilt, 180 if k == 2 else 0))
-    bow = [(-0.3 + 0.07 * math.sin(math.pi * t), 0.06, 0.72 * t) for t in [i / 16 for i in range(17)]]
-    tube("bow", bow, [0.013 + 0.008 * math.sin(math.pi * i / 16) for i in range(17)], p["oak_fresh"], segments=8)
-    tube("string", [bow[0], bow[-1]], 0.003, p["cord"], segments=4)
+@scene("neighbourhood_muster", civ="tryp", frame={"azimuth": -8, "elevation": 8, "crop_bottom": 0.3})
+def _tryp_neighbourhood_muster(_p):
+    # The neighbourhood's men mustered: a copper-axe man, an axe-hammer man and a bowman side by side.
+    actor("units/neolithic/tryp/axe_hammer_male.xml", (-1.5, 1.0, 0), heading=12)
+    actor("units/neolithic/tryp/bow_male.xml", (1.5, 1.0, 0), heading=-12)
+    actor("units/neolithic/tryp/copper_axe_male.xml", (0.0, -0.4, 0), heading=0)
 
 
-@scene("ox_ard", civ="tryp", frame={"azimuth": -50, "elevation": 22, "roll": -6})
+@scene("ox_ard", civ="tryp", frame={"azimuth": -20, "elevation": 20, "roll": -8})
 def _tryp_ox_ard(p):
-    # A wooden crook ard close: the sole cutting a furrow, the stilt to guide it, the long beam to the oxen.
+    # A wooden crook ard, stout and close: the sole cutting a furrow through dark soil, the stilt to guide it,
+    # the beam rising to the yoke; clods turned aside.
     field = ground_block("field", (2.0, 1.2, 0.08), p["soil"])
     nofit(field)
-    furrow = tube("furrow", [(-1.0, 0.0, 0.0), (0.0, 0.0, 0.0)], 0.06, p["fill"], segments=8)
+    furrow = tube("furrow", [(-1.0, 0.0, 0.0), (0.0, 0.0, 0.0)], 0.09, p["fill"], segments=8)
     furrow.scale = (1, 1, 0.3)
     nofit(furrow)
-    tube("sole", [(-0.06, 0.0, 0.0), (0.22, 0.0, 0.03)], [0.022, 0.045], p["oak"], segments=12)
-    tube("share", [(-0.12, 0.0, -0.01), (-0.04, 0.0, 0.0)], [0.006, 0.02], p["oak_fresh"], segments=10)
-    tube("stilt", [(0.2, 0.0, 0.03), (0.3, 0.0, 0.32), (0.42, 0.0, 0.44)], [0.03, 0.024, 0.02], p["oak"], segments=12)
-    tube("handle", [(0.38, -0.08, 0.44), (0.46, 0.08, 0.44)], 0.014, p["oak"], segments=8)
+    oak = material("ard_oak", (176, 124, 74), (132, 88, 50), kind="wood", axis="X", scale=4, rough=0.7, bump=0.3)
+    tube("sole", [(-0.1, 0.0, 0.0), (0.22, 0.0, 0.04)], [0.035, 0.07], oak, segments=14)
+    tube("share", [(-0.2, 0.0, -0.02), (-0.08, 0.0, 0.0)], [0.01, 0.034], p["oak_fresh"], segments=12)
+    tube("stilt", [(0.2, 0.0, 0.04), (0.3, 0.0, 0.34), (0.44, 0.0, 0.48)], [0.05, 0.04, 0.032], oak, segments=14)
+    tube("handle", [(0.42, -0.1, 0.48), (0.48, 0.1, 0.48)], 0.024, oak, segments=10)
     beam = tube(
-        "beam", [(0.12, 0.0, 0.05), (-0.2, 0.0, 0.22), (-0.8, 0.0, 0.4)], [0.028, 0.026, 0.022], p["oak"], segments=12
+        "beam", [(0.12, 0.0, 0.07), (-0.2, 0.0, 0.26), (-0.75, 0.0, 0.44)], [0.045, 0.04, 0.034], oak, segments=14
     )
     del beam
-    for k in range(6):
-        clod = blob("clod", 0.04, p["soil"], seed=k, squash=(1.2, 1, 0.6), rough=0.3)
-        place(clod, (-0.1 - 0.12 * k, 0.07 * (1 if k % 2 else -1), 0.01))
+    tube("lashing", arc_points(0.06, 0, 360, 16), 0.01, p["hide_dark"], segments=6, caps=False).location = (
+        0.14,
+        0,
+        0.07,
+    )
+    for k in range(7):
+        clod = blob("clod", 0.05, p["soil"], seed=k, squash=(1.2, 1, 0.6), rough=0.3)
+        place(clod, (-0.2 - 0.11 * k, 0.1 * (1 if k % 2 else -1), 0.015))
 
 
 @scene("chiefs_retinues", civ="yamn", frame={"azimuth": 0, "elevation": 70, "roll": -30})
@@ -2322,33 +2324,43 @@ def _tryp_multichannel_kiln(p):
         group(cucuteni_pot(p, 0.16 if k != 1 else 0.2, name=f"pot{k}"), loc=(x, y, 0.2))
 
 
-@scene("deposition_rites", civ="tryp", frame={"azimuth": -15, "elevation": 52})
+@scene("deposition_rites", civ="tryp", frame={"azimuth": -15, "elevation": 50, "roll": -10})
 def _tryp_deposition_rites(p):
-    # A deposit in a pit: a painted pot laid on its side with figurines and a copper axe beside it.
-    ground_block("ground", (0.8, 0.6, 0.05), p["loess_flat"])
-    pit = blob("pit", 0.3, p["fill"], seed=2, squash=(1.0, 0.75, 0.05), rough=0.03)
-    place(pit, (0, 0, 0.0))
-    group(cucuteni_pot(p, 0.22), loc=(-0.08, 0.04, 0.09), rot=(90, 0, 60))
+    # A deposit in a pit: a painted pot laid on its side, clay figurines and a copper axe set beside it.
+    ground = ground_block("ground", (1.2, 1.0, 0.05), p["loess_flat"])
+    nofit(ground)
+    pit = blob("pit", 0.36, p["fill"], seed=2, squash=(1.0, 0.75, 0.05), rough=0.03)
+    nofit(pit)
+    group(cucuteni_pot(p, 0.24), loc=(-0.12, 0.08, 0.1), rot=(90, 0, 60))
     for k in range(3):
-        fig = lathe(
-            "figurine",
-            [(0, 0), (0.018, 0), (0.022, 0.03), (0.012, 0.06), (0.016, 0.075), (0, 0.085)],
-            p["clay_fired"],
-            segments=16,
-        )
-        place(fig, (0.1 + 0.035 * k, -0.08 + 0.02 * k, 0.01), (80, 0, 10 * k))
-    axe = prism("flat_axe", [(-0.06, -0.018), (0.07, -0.035), (0.075, 0.035), (-0.06, 0.018)], 0.012, copper_mat())
-    place(axe, (0.15, 0.1, 0.012), (0, 0, -30))
+        fig = cucuteni_figurine(p, 0.2)
+        group(fig, loc=(0.06 + 0.07 * k, -0.14 + 0.02 * k, 0.03), rot=(-80, 0, 10 * k))
+    axe = lens(
+        "flat_axe",
+        [(-0.07, -0.02), (0.06, -0.04), (0.085, -0.02), (0.09, 0.0), (0.085, 0.02), (0.06, 0.04), (-0.07, 0.02)],
+        0.022,
+        copper_mat(),
+        rings=3,
+        ridge=(0.8, 0.5),
+        smooth=True,
+    )
+    place(axe, (0.18, 0.12, 0.02), (0, 0, -30), 1.8)
 
 
-@scene("copper_axes", civ="tryp", frame={"azimuth": -25, "elevation": 40, "roll": -20})
-def _tryp_copper_axes(_p):
-    # Flat copper axe and adze blades, hammered thin, their edges spread.
+@scene("copper_axes", civ="tryp", frame={"azimuth": -12, "elevation": 24, "roll": 10})
+def _tryp_copper_axes(p):
+    # Flat copper axes: one hafted through a club-shaped wooden haft, the edge spread by hammering; a loose
+    # blade with its thick butt and flaring edge.
     cu = copper_mat()
-    a = prism("flat_axe", [(-0.1, -0.025), (0.11, -0.05), (0.12, 0.05), (-0.1, 0.025)], 0.016, cu)
-    place(a, (0, 0.04, 0.008), (0, 0, 15))
-    b = prism("flat_adze", [(-0.08, -0.018), (0.08, -0.034), (0.085, 0.034), (-0.08, 0.018)], 0.012, cu)
-    place(b, (0.03, -0.08, 0.006), (0, 6, -20))
+    outline = [(-0.1, -0.02), (0.05, -0.035), (0.1, -0.05), (0.115, 0.0), (0.1, 0.05), (0.05, 0.035), (-0.1, 0.02)]
+    hafted = lens("flat_axe", outline, 0.026, cu, rings=3, ridge=(0.85, 0.55), smooth=True)
+    place(hafted, (0.05, 0.0, 0.5), (90, 0, 0))
+    haft = tube(
+        "haft", [(0.0, 0.0, -0.1), (0.0, 0.0, 0.5), (-0.005, 0.0, 0.56)], [0.022, 0.03, 0.03], p["oak"], segments=14
+    )
+    nofit(haft)
+    loose = lens("flat_axe", outline, 0.026, cu, rings=3, ridge=(0.85, 0.55), smooth=True)
+    place(loose, (0.2, -0.06, 0.38), (70, 0, -50), 1.1)
 
 
 @scene("polished_axes", civ="tryp", frame={"azimuth": 90, "elevation": 8})
@@ -2469,3 +2481,1109 @@ def _yamn_drawknives(p):
             caps=False,
         )
         place(curl, (-0.12 + 0.05 * k, -0.08 + rng.uniform(-0.02, 0.02), 0.01), (90, 0, rng.uniform(0, 180)))
+
+
+# ------------------------------------------- Trypillia and Yamnaya: the technologies left on 0 A.D.'s icons
+
+
+def bucranium(p, scale=1.0, mat=None):
+    """A cattle skull with its horn cores, muzzle along -Y, horns spreading up and out."""
+    m = mat or p["bone"]
+    parts = []
+    head = blob("bull_skull", 0.1 * scale, m, seed=6, squash=(0.75, 1.4, 0.55), rough=0.05)
+    parts.append(head)
+    muzzle = blob("muzzle", 0.06 * scale, m, seed=7, squash=(0.8, 1.2, 0.6), rough=0.05)
+    place(muzzle, (0, -0.16 * scale, -0.02 * scale))
+    parts.append(muzzle)
+    for side in (-1, 1):
+        horn = tube(
+            "horn",
+            [
+                (side * 0.06 * scale, 0.08 * scale, 0.02 * scale),
+                (side * 0.17 * scale, 0.1 * scale, 0.07 * scale),
+                (side * 0.24 * scale, 0.06 * scale, 0.16 * scale),
+            ],
+            [0.03 * scale, 0.022 * scale, 0.006 * scale],
+            m,
+            segments=10,
+        )
+        orbit = blob("orbit", 0.025 * scale, p["dark"], seed=3, squash=(1, 0.8, 0.8), rough=0.0, subdiv=2)
+        place(orbit, (side * 0.06 * scale, -0.02 * scale, 0.03 * scale))
+        parts += [horn, orbit]
+    return parts
+
+
+def cucuteni_figurine(p, height=0.2, painted=True):
+    """A Cucuteni clay figurine: a flat torso with arm stubs, broad hips, legs joined, a beaked head."""
+    h = height
+    body = lathe(
+        "figurine",
+        [
+            (0.0, 0.0),
+            (h * 0.08, 0.0),
+            (h * 0.13, h * 0.3),
+            (h * 0.17, h * 0.45),
+            (h * 0.1, h * 0.6),
+            (h * 0.09, h * 0.75),
+            (h * 0.05, h * 0.82),
+            (h * 0.06, h * 0.9),
+            (h * 0.04, h * 0.98),
+            (0.0, h),
+        ],
+        p["clay_fired"],
+        segments=28,
+    )
+    body.scale = (1, 0.55, 1)
+    parts = [body]
+    for side in (-1, 1):
+        parts.append(
+            tube(
+                "arm",
+                [(side * h * 0.07, 0, h * 0.72), (side * h * 0.17, -h * 0.01, h * 0.66)],
+                [h * 0.04, h * 0.025],
+                p["clay_fired"],
+                segments=10,
+            )
+        )
+    if painted:
+        paint = material("figurine_paint", (40, 26, 20), kind="flat", rough=0.8)
+        for side in (-1, 1):
+            parts.append(
+                tube(
+                    "spiral",
+                    [
+                        (side * h * (0.06 + 0.05 * math.cos(a)), -h * 0.09, h * (0.42 + 0.05 * math.sin(a)))
+                        for a in [math.pi * i / 6 * side for i in range(13)]
+                    ],
+                    h * 0.008,
+                    paint,
+                    segments=5,
+                    caps=False,
+                )
+            )
+        parts.append(
+            tube("belt", [(-h * 0.12, -h * 0.085, h * 0.56), (h * 0.12, -h * 0.085, h * 0.56)], h * 0.008, paint)
+        )
+    return parts
+
+
+@scene("figurine_sets", civ="tryp", frame={"azimuth": -12, "elevation": 22})
+def _tryp_figurine_sets(p):
+    # A set of painted clay figurines standing together in an arc on a clay platform, as kept in the
+    # assembly houses: two tall ones behind, three before them.
+    disc = cylinder(
+        "bench", 0.3, 0.03, material("platform", (196, 120, 70), (160, 92, 54), scale=6), loc=(0, 0.04, -0.03)
+    )
+    disc.scale = (1.1, 0.7, 1)
+    nofit(disc)
+    for x, y, h in [
+        (-0.07, 0.12, 0.3),
+        (0.07, 0.12, 0.3),
+        (-0.16, -0.02, 0.24),
+        (0.0, -0.04, 0.25),
+        (0.16, -0.02, 0.24),
+    ]:
+        group(cucuteni_figurine(p, h, painted=True), loc=(x, y, 0), rot=(0, 0, -x * 60))
+
+
+@scene("flint_arrowheads", civ="tryp", frame={"azimuth": 0, "elevation": 66, "roll": -36})
+def _tryp_flint_arrowheads(p):
+    # Triangular flint arrowheads with straight bases, one hafted on its shaft with sinew.
+    heads = [(-0.05, 0.05, 10, p["flint"]), (0.03, 0.07, -20, p["flint_honey"]), (0.07, -0.01, 30, p["flint"])]
+    for k, (x, y, rot, mat) in enumerate(heads):
+        place(triangle_point(p, 0.07, 0.04, seed=20 + k, mat=mat), (x, y, 0), (0, 0, 90 + rot))
+    parts = arrow(p, triangle_point(p, 0.07, 0.04, seed=30, mat=p["flint_honey"]), length=0.4)
+    g = group(parts, loc=(0.0, -0.07, 0.01), rot=(0, 0, 8))
+    nofit(g)
+    for o in parts:
+        if o.name.startswith("point"):
+            o["nofit"] = False
+
+
+@scene("flint_mines", civ="tryp", frame={"azimuth": -22, "elevation": 48})
+def _tryp_flint_mines(p):
+    # A mine shaft sunk into white chalk, a notched log ladder going down into the dark; black flint nodules
+    # heaped at the rim, two split, and the antler pick that dug them.
+    chalk = material("chalk", (236, 232, 220), (204, 198, 184), scale=10, rough=0.95, bump=0.4)
+    block = box("chalk", (1.0, 0.8, 0.5), chalk, loc=(0, 0.05, -0.25))
+    nofit(block)
+    shaft = cylinder(
+        "shaft",
+        0.22,
+        0.6,
+        material("shaft_dark", (40, 36, 32), kind="flat", rough=1.0),
+        loc=(-0.08, 0.1, -0.55),
+        segments=40,
+    )
+    boolean(block, shaft)
+    cylinder("depth", 0.218, 0.01, p["dark"], loc=(-0.08, 0.1, -0.12), segments=40)
+    tube("ladder", [(-0.2, 0.18, -0.4), (0.06, 0.02, 0.16)], 0.03, p["oak"], segments=10)
+    for k in range(4):
+        t = 0.45 + 0.13 * k
+        notch = box(
+            "notch",
+            (0.05, 0.02, 0.012),
+            p["dark"],
+            loc=(-0.2 + 0.26 * t, 0.18 - 0.16 * t - 0.025, -0.4 + 0.56 * t),
+            rot=(0, -50, 30),
+        )
+        del notch
+    flint_black = material(
+        "flint_black", (22, 22, 26), (52, 52, 58), kind="voronoi", scale=6, rough=0.2, bump=0.4, contrast=1.0
+    )
+    for k, (x, y, split) in enumerate(
+        [(0.22, -0.12, True), (0.32, -0.02, False), (0.14, -0.24, False), (0.3, -0.2, True), (0.24, 0.12, False)]
+    ):
+        nod = blob("nodule", 0.065, p["cortex"], seed=50 + k, squash=(1.3, 0.9, 0.8), rough=0.3, freq=1.0)
+        if split:
+            cut(nod, [((0, 0, 0), (0, 0, 1))], cap=flint_black)
+        place(nod, (x, y, 0.03 if split else 0.05), (0, 0, 40 * k))
+    tube(
+        "antler_pick",
+        [(-0.42, -0.3, 0.02), (-0.28, -0.24, 0.04), (-0.2, -0.14, 0.1)],
+        [0.026, 0.022, 0.012],
+        p["antler"],
+        segments=12,
+    )
+    tube("tine", [(-0.35, -0.27, 0.03), (-0.38, -0.14, 0.05)], [0.016, 0.006], p["antler"], segments=10)
+
+
+@scene("fruit_nuts", civ="tryp", frame={"azimuth": -20, "elevation": 42})
+def _tryp_fruit_nuts(p):
+    # Gathered fruit and nuts: a painted Cucuteni bowl of crab apples and wild pears, acorns and hazelnuts beside.
+    red = material("cucuteni_red", (184, 84, 46), (156, 66, 36), scale=5, rough=0.6, bump=0.05)
+    white = material("cucuteni_white", (240, 228, 206), kind="flat", rough=0.7)
+    kumpf(p, 0.16, mat=red, band_mat=white, waves=4, rim=120)
+    pear = material("pear", (190, 170, 70), (140, 120, 40), scale=8, rough=0.5)
+    rng = random.Random(5)
+    for k in range(11):
+        r = 0.1 * math.sqrt(rng.random())
+        a = rng.uniform(0, 2 * math.pi)
+        if k % 3 == 2:
+            fruit = blob("pear", 0.034, pear, seed=k, squash=(0.9, 0.9, 1.3), rough=0.05, subdiv=3)
+        else:
+            fruit = blob("apple", 0.036, p["apple"], seed=k, squash=(1, 1, 0.85), rough=0.04, subdiv=3)
+        place(fruit, (r * math.cos(a), r * math.sin(a), 0.2 + rng.uniform(0, 0.03)))
+    acorn_cap = material("acorn_cap", (104, 84, 52), (70, 54, 34), scale=40, rough=0.9, bump=0.6)
+    acorn = material("acorn", (150, 110, 50), (120, 84, 36), scale=6, rough=0.4)
+    for k in range(6):
+        x, y = 0.24 + rng.uniform(-0.05, 0.05), -0.12 + rng.uniform(-0.05, 0.05)
+        nut = blob("acorn", 0.016, acorn, seed=60 + k, squash=(1, 1, 1.5), rough=0.03, subdiv=2)
+        cap = blob("cap", 0.017, acorn_cap, seed=70 + k, squash=(1, 1, 0.6), rough=0.1, subdiv=2)
+        place(nut, (x, y, 0.022))
+        place(cap, (x, y, 0.04))
+    for k in range(7):
+        nut = blob("hazel", 0.018, p["hazel"], seed=50 + k, squash=(1, 1, 1.2), rough=0.05, subdiv=2)
+        place(nut, (-0.24 + rng.uniform(-0.05, 0.05), -0.14 + rng.uniform(-0.05, 0.05), 0.018))
+
+
+@scene("ground_stone", civ="tryp", frame={"azimuth": -22, "elevation": 36, "roll": -8})
+def _tryp_ground_stone(p):
+    # Ground stone: a sandstone grinding slab with a shaft-hole axe being ground on it, sand and water, a round
+    # hammerstone beside.
+    slab = blob("slab", 0.26, p["sandstone"], seed=8, squash=(1.2, 0.8, 0.18), rough=0.06)
+    cut(slab, [((0, 0, 0.02), (0, 0, 1))], cap=material("ground_face", (150, 128, 100), (120, 100, 76), scale=20))
+    nofit(slab)
+    stone = material("axe_serp", (84, 110, 86), (40, 56, 44), scale=14, rough=0.25, bump=0.2, coat=0.5)
+    axe = shaft_hole_axe(stone, blade=0.2, width=0.09, collar=0.042, butt=0.07, hammer=True)
+    group(axe, loc=(-0.02, 0.0, 0.065), rot=(90, 0, 20))
+    hammer = blob(
+        "hammerstone",
+        0.065,
+        material("quartzite", (220, 210, 196), (170, 160, 150), scale=12),
+        seed=3,
+        squash=(1, 0.95, 0.9),
+        rough=0.05,
+    )
+    place(hammer, (0.2, -0.13, 0.08))
+
+
+@scene("hearth_care", civ="tryp", frame={"azimuth": -20, "elevation": 22})
+def _tryp_hearth_care(p):
+    # A domed clay oven on the red-plastered floor, the fire burning in its mouth, logs ready beside it.
+    clay = material("oven_clay", (198, 150, 104), (160, 112, 74), scale=7, rough=0.95, bump=0.5)
+    floor = material("red_floor", (172, 66, 42), (140, 50, 32), scale=6, rough=0.9)
+    box("floor", (1.0, 0.8, 0.04), floor, loc=(0, 0, -0.02))
+    dome = lathe(
+        "oven",
+        [(0.0, 0.0), (0.3, 0.0), (0.3, 0.08), (0.26, 0.2), (0.17, 0.3), (0.0, 0.34)],
+        clay,
+        segments=40,
+    )
+    mouth = cylinder("mouth", 0.1, 0.3, p["dark"], loc=(0, -0.15, 0.0), rot=(90, 0, 0), segments=24)
+    mouth.scale = (1, 1.3, 1)
+    boolean(dome, mouth)
+    inside = cylinder("inside", 0.27, 0.25, p["dark"], loc=(0, 0, 0.0), segments=32)
+    boolean(dome, inside)
+    group(flame(p, 0.16, seed=6), loc=(0, -0.2, 0.0))
+    for k in range(3):
+        group(log(p, 0.36, 0.025), loc=(0.28, -0.28 + 0.06 * k, 0.025 + 0.002 * k), rot=(0, 0, 70 + 6 * k))
+
+
+@scene("herbal_remedies", civ="tryp", frame={"azimuth": -18, "elevation": 26})
+def _tryp_herbal_remedies(p):
+    # Bundles of herbs tied with cord and laid to dry, a small painted cup of infusion.
+    rng = random.Random(8)
+    greens = [
+        material("herb_sage", (120, 140, 100), (90, 110, 76), scale=12, rough=0.8),
+        material("herb_green", (78, 122, 58), (52, 90, 40), scale=12, rough=0.8),
+        material("herb_flower", (214, 190, 70), (180, 150, 40), scale=12, rough=0.8),
+    ]
+    for b, (bx, by, rot) in enumerate([(-0.02, 0.07, 25), (0.04, -0.08, -5)]):
+        parts = []
+        for k in range(12):
+            a = rng.uniform(-0.25, 0.25)
+            tip = (0.32, math.sin(a) * 0.3, rng.uniform(0.0, 0.06))
+            parts.append(tube("stem", [(0, 0, 0), tip], 0.0035, p["straw"], segments=5))
+            for i in range(8):
+                t = 0.3 + 0.09 * i
+                leaf = lens(
+                    "leaf",
+                    ellipse(0.04, 0.016, 12),
+                    0.004,
+                    greens[(k + b) % 2],
+                    rings=2,
+                    ridge=(0.9, 0.05),
+                    seed=k * 6 + i,
+                )
+                place(
+                    leaf, (tip[0] * t, tip[1] * t, tip[2] * t + 0.004), (0, 0, math.degrees(a) + (40 if i % 2 else -40))
+                )
+                parts.append(leaf)
+            if k % 3 == 0:
+                for i in range(4):
+                    fl = blob("flower", 0.008, greens[2], seed=k * 4 + i, rough=0.3, subdiv=2)
+                    place(fl, (tip[0] + rng.uniform(-0.015, 0.01), tip[1] + rng.uniform(-0.01, 0.01), tip[2] + 0.005))
+                    parts.append(fl)
+        parts.append(tube("tie", arc_points(0.022, 0, 360, 16, z=0.0), 0.006, p["cord"], segments=6, caps=False))
+        parts[-1].rotation_euler = (0, math.radians(90), 0)
+        parts[-1].location = (0.06, 0, 0.005)
+        group(parts, loc=(bx - 0.18, by, 0.01), rot=(0, 0, rot))
+    red = material("cucuteni_red", (184, 84, 46), (156, 66, 36), scale=5, rough=0.6, bump=0.05)
+    cup = vessel("cup", [(0.0, 0.0), (0.04, 0.0), (0.06, 0.03), (0.065, 0.08)], red, wall=0.006)
+    place(cup, (0.2, 0.14, 0), (0, 0, 0), 1.4)
+    cylinder(
+        "infusion", 0.081, 0.003, material("infusion", (110, 96, 40), kind="flat", rough=0.1), loc=(0.2, 0.14, 0.1)
+    )
+
+
+@scene("household_pigs", civ="tryp", frame={"azimuth": -30, "elevation": 26})
+def _tryp_household_pigs(p):
+    # Pigs at the house: two pigs nosing at a trough of household scraps by a clay house wall.
+    actor("fauna/neolithic/pig.xml", (-0.9, 0.4, 0), heading=70, prefer=("russet",), scale=1.15)
+    actor("fauna/neolithic/pig.xml", (1.0, -0.6, 0), heading=200, prefer=("dark",), scale=1.15)
+    trough = vessel("trough", [(0.0, 0.0), (0.5, 0.0), (0.7, 0.25), (0.75, 0.35)], p["clay_fired"], wall=0.06)
+    place(trough, (0.4, 1.0, 0))
+    scraps = blob(
+        "scraps",
+        0.6,
+        material("scraps", (120, 100, 60), (80, 70, 40), scale=20, rough=0.9, bump=0.8),
+        seed=3,
+        squash=(1, 1, 0.25),
+        rough=0.3,
+    )
+    place(scraps, (0.4, 1.0, 0.28))
+    daub = material("tryp_daub", (210, 176, 136), (176, 140, 102), scale=7, rough=0.95, bump=0.5)
+    wall = box("wall", (9, 0.6, 3.2), daub, loc=(0, 3.2, 1.6))
+    nofit(wall)
+
+
+@scene("household_workers", civ="tryp", frame={"azimuth": -28, "elevation": 12})
+def _tryp_household_workers(p):
+    # The household: a woman and a man of the house before their two-storey clay house.
+    house = trypillia_house(p, 0.8, 0.46, 0.26, storeys=1)
+    g = group(house, loc=(0, 4.5, 0), rot=(0, 0, 0), scale=12)
+    nofit(g)
+    actor("units/neolithic/tryp/worker_female.xml", (-1.0, 0, 0), heading=20)
+    actor("units/neolithic/tryp/worker_male.xml", (1.1, -0.4, 0), heading=-15)
+
+
+@scene("intensive_cattle", civ="tryp", frame={"azimuth": -25, "elevation": 30})
+def _tryp_intensive_cattle(p):
+    # Cattle kept close: three cows crowded in a small fenced pasture of trodden ground.
+    g = ground_block("ground", (9, 7.5, 0.4), p["grass"])
+    nofit(g)
+    yard = material("yard", (110, 86, 58), (84, 64, 44), scale=2, rough=1)
+    nofit(box("trodden", (5.6, 5.0, 0.02), yard, loc=(0, 0, 0.0)))
+    ring = [(-2.8 + 5.6 * t, -2.5) for t in [i / 7 for i in range(8)]]
+    ring += [(2.8, -2.5 + 5.0 * t) for t in [i / 6 for i in range(1, 7)]]
+    ring += [(-2.8, -2.5 + 5.0 * t) for t in [i / 6 for i in range(1, 7)]]
+    posts_row(p, ring, 1.3, 0.1, seed=4)
+    for y in (0.5, 1.0):
+        tube("rail", [(-2.8, -2.5, y), (2.8, -2.5, y)], 0.06, p["oak"], segments=6)
+        tube("rail", [(2.8, -2.5, y), (2.8, 2.5, y)], 0.06, p["oak"], segments=6)
+        tube("rail", [(-2.8, -2.5, y), (-2.8, 2.5, y)], 0.06, p["oak"], segments=6)
+    actor("fauna/neolithic/cow.xml", (-1.0, 0.8, 0), heading=60, prefer=("red_brown",), scale=0.85)
+    actor("fauna/neolithic/cow.xml", (1.2, 1.0, 0), heading=140, prefer=("black",), scale=0.85)
+    actor("fauna/neolithic/cow.xml", (0.3, -1.1, 0), heading=20, prefer=("fawn",), scale=0.85)
+
+
+@scene("leather_bags", civ="tryp", frame={"azimuth": -22, "elevation": 22})
+def _tryp_leather_bags(p):
+    # Tanned leather bags: a full shoulder bag with its flap laced down and a strap, a smaller pouch beside.
+    leather = material("tanned", (150, 92, 52), (108, 62, 34), scale=10, rough=0.6, bump=0.3, coat=0.2)
+    dark = material("tanned_dark", (96, 58, 34), (70, 40, 24), scale=10, rough=0.6, bump=0.3)
+    body = blob("bag", 0.2, leather, seed=4, squash=(1.0, 0.45, 1.0), rough=0.06)
+    cut(body, [((0, 0, 0.17), (0, 0, 1))])
+    place(body, (0, 0, 0.19))
+    flap = blob("flap", 0.19, dark, seed=5, squash=(1.02, 0.5, 0.55), rough=0.03)
+    cut(flap, [((0, 0, 0.0), (0, 0, -1))])
+    place(flap, (0, -0.005, 0.25), (180, 0, 0))
+    place(flap, (0, -0.005, 0.37), (0, 0, 0))
+    for k in range(5):
+        x = -0.12 + 0.06 * k
+        tube("lace", [(x, -0.095, 0.17), (x, -0.1, 0.22)], 0.006, p["cord"], segments=6)
+    strap = [(-0.18 + 0.36 * t, 0.0, 0.34 + 0.32 * math.sin(math.pi * t)) for t in [i / 16 for i in range(17)]]
+    tube("strap", strap, 0.016, dark, segments=8)
+    pouch = blob("pouch", 0.1, leather, seed=9, squash=(1.0, 0.8, 1.1), rough=0.08)
+    place(pouch, (0.3, -0.12, 0.1))
+    tube("neck", arc_points(0.035, 0, 360, 16, z=0.0), 0.009, p["cord"], segments=6, caps=False).location = (
+        0.3,
+        -0.12,
+        0.2,
+    )
+
+
+@scene("long_blade_cores", civ="tryp", frame={"azimuth": -20, "elevation": 30, "roll": -8})
+def _tryp_long_blade_cores(p):
+    # A tall prepared core, faceted all round by the blades taken off it, and three long blades beside it.
+    core = lathe(
+        "core",
+        [(0.0, 0.0), (0.02, 0.0), (0.045, 0.08), (0.058, 0.2), (0.06, 0.26), (0.0, 0.27)],
+        p["flint"],
+        segments=9,
+        smooth=False,
+    )
+    place(core, (-0.06, 0.04, 0.0), (0, 0, 15))
+    cortex_top = cylinder("platform", 0.058, 0.006, p["cortex"], loc=(-0.06, 0.04, 0.262), segments=9, smooth=False)
+    del cortex_top
+    for k in range(3):
+        b = flint_blade(
+            p, length=0.3 - 0.03 * k, width=0.04, seed=k + 3, mat=p["flint_honey"] if k == 1 else p["flint"]
+        )
+        place(b, (0.06 + 0.055 * k, -0.02 - 0.015 * k, 0.12), (0, -62, 80 + 6 * k))
+
+
+@scene("manuring", civ="tryp", frame={"azimuth": -25, "elevation": 38})
+def _tryp_manuring(p):
+    # Manured soil, rows of grain and a heap of dung (as Linear Pottery's).
+    _manured_plots(p)
+
+
+@scene("neighbourhood_autonomy", civ="tryp", frame={"azimuth": -20, "elevation": 40})
+def _tryp_neighbourhood_autonomy(p):
+    # A neighbourhood of its own: a cluster of houses in an arc round their larger assembly house.
+    g = ground_block("ground", (2.2, 1.8, 0.08), p["grass"])
+    nofit(g)
+    yard = material("yard", (176, 148, 108), (150, 124, 88), scale=4, rough=1)
+    disc = cylinder("square", 0.34, 0.006, yard, loc=(0, -0.05, 0), segments=40)
+    del disc
+    group(trypillia_house(p, 0.5, 0.3, 0.17, horns=True), loc=(0, 0.06, 0), rot=(0, 0, 90))
+    for k in range(7):
+        a = math.radians(200 + k * 23)
+        x, y = 0.62 * math.cos(a), 0.5 * math.sin(a) + 0.15
+        group(trypillia_house(p, 0.24, 0.15, 0.09), loc=(x, y + 0.25, 0), rot=(0, 0, math.degrees(a) + 90))
+
+
+@scene("ox_traction", civ="tryp", frame={"azimuth": -60, "elevation": 18})
+def _tryp_ox_traction(_p):
+    # A pair of oxen on a pole hauling a loaded sledge.
+    actor("units/neolithic/tryp/ox_sledge.xml", (0, 0, 0), heading=0)
+
+
+@scene("palisaded_bank", civ="tryp", frame={"azimuth": -25, "elevation": 26})
+def _tryp_palisaded_bank(p):
+    # A ditch, and on its bank a palisade of pointed stakes: the enclosure in section.
+    g = ground_block("ground", (1.6, 1.2, 0.2), p["fill"], top_mat=p["grass"])
+    del g
+    ditch = tube("ditch", [(-0.85, -0.3, 0.0), (0.85, -0.3, 0.0)], 0.13, p["dark"], segments=12)
+    ditch.scale = (1, 1, 0.5)
+    bank = prism("bank", [(-0.2, 0.0), (0.2, 0.0), (0.08, 0.14), (-0.08, 0.14)], 1.6, p["fill"])
+    place(bank, (0, -0.02, 0.0), (90, 0, 90))
+    grass_top = prism("bank_top", [(-0.21, 0.0), (0.21, 0.0), (0.09, 0.145), (-0.09, 0.145)], 1.58, p["grass"])
+    place(grass_top, (0, -0.02, 0.004), (90, 0, 90))
+    xs = [-0.76 + i * 0.068 for i in range(23)]
+    for post in posts_row(p, [(x, -0.02) for x in xs], 0.44, 0.03, seed=5):
+        post.location.z += 0.1
+    tube("rail", [(-0.78, 0.02, 0.46), (0.78, 0.02, 0.46)], 0.012, p["oak_dark"], segments=6)
+
+
+@scene("radial_streets", civ="tryp", frame={"azimuth": 0, "elevation": 34})
+def _tryp_radial_streets(p):
+    # A street running out from the centre between the house rings: rows of houses on either side.
+    g = ground_block("ground", (2.4, 2.4, 0.08), p["grass"])
+    nofit(g)
+    street = material("street", (176, 148, 108), (150, 124, 88), scale=4, rough=1)
+    box("street", (0.16, 2.2, 0.006), street, loc=(0, 0.0, 0.0))
+    for ring, r in enumerate((0.45, 0.8, 1.15)):
+        for k in range(-3, 4):
+            if k == 0:
+                continue
+            a = math.radians(90 + k * (22 - ring * 5))
+            x, y = r * math.cos(a), r * math.sin(a) - 0.9
+            house = trypillia_house(p, 0.22, 0.13, 0.08)
+            group(house, loc=(x, y, 0), rot=(0, 0, math.degrees(a) + 90))
+
+
+@scene("repainted_floors", civ="tryp", frame={"azimuth": -25, "elevation": 30})
+def _tryp_repainted_floors(p):
+    # A house floor in section: coat over coat of red plaster; a bowl of red paint and a brush on top.
+    coats = [
+        material("coat_red", (184, 62, 40), (150, 48, 30), scale=8, rough=0.85),
+        material("coat_pale", (224, 196, 156), (196, 168, 128), scale=8, rough=0.9),
+    ]
+    box("base", (0.8, 0.5, 0.1), p["clay_fired"], loc=(0, 0, 0.05))
+    z = 0.1
+    for k in range(6):
+        t = 0.018
+        box("coat", (0.8 - 0.03 * k, 0.5 - 0.02 * k, t), coats[k % 2], loc=(0.015 * k, 0.01 * k, z + t / 2))
+        z += t
+    box("top", (0.62, 0.38, 0.012), coats[0], loc=(0.09, 0.06, z + 0.006))
+    z += 0.012
+    bowl = vessel("paint_bowl", [(0.0, 0.0), (0.05, 0.0), (0.08, 0.04), (0.09, 0.07)], p["clay_fired"], wall=0.008)
+    place(bowl, (0.18, 0.1, z))
+    cylinder(
+        "paint", 0.082, 0.004, material("red_paint", (176, 40, 26), kind="flat", rough=0.3), loc=(0.18, 0.1, z + 0.06)
+    )
+    brush = tube("brush", [(-0.1, -0.05, z + 0.01), (0.12, 0.04, z + 0.09)], 0.009, p["oak"], segments=8)
+    del brush
+    tube("bristles", [(-0.16, -0.07, z + 0.008), (-0.1, -0.05, z + 0.01)], [0.008, 0.016], p["straw"], segments=8)
+    stroke = box(
+        "stroke",
+        (0.2, 0.05, 0.003),
+        material("red_paint", (176, 40, 26), kind="flat", rough=0.3),
+        loc=(-0.08, -0.08, z + 0.0015),
+        rot=(0, 0, 20),
+    )
+    del stroke
+
+
+@scene("retouched_points", civ="tryp", frame={"azimuth": 0, "elevation": 66, "roll": -34})
+def _tryp_retouched_points(p):
+    # Points made on blades: the edges retouched with small regular scars to a sharp point.
+    rng = random.Random(4)
+    grey = material(
+        "flint_grey", (46, 48, 56), (92, 94, 104), kind="voronoi", scale=9, rough=0.3, bump=0.5, contrast=1.0
+    )
+    for k, (x, y, rot, mat) in enumerate(
+        [(-0.035, 0.05, 6, grey), (0.03, -0.005, -4, p["flint_honey"]), (0.0, -0.065, 2, grey)]
+    ):
+        n = 18
+        length, width = 0.17, 0.05
+        outline = []
+        for i in range(n):
+            t = i / (n - 1)
+            w = width / 2 * (1 - t**2.6) * (1 + 0.08 * math.sin(t * 60 + k)) + 0.001
+            outline.append((-length / 2 + length * t, -w))
+        outline.append((length / 2 + 0.006, 0))
+        for i in range(n - 1, -1, -1):
+            t = i / (n - 1)
+            w = width / 2 * (1 - t**2.6) * (1 + 0.08 * math.sin(t * 60 + k + 1)) + 0.001
+            outline.append((-length / 2 + length * t, w))
+        pt = lens("point", outline, 0.01, mat, rings=2, ridge=(0.9, 0.05), seed=40 + k)
+        place(pt, (x, y, 0.0), (0, 0, rot + rng.uniform(-2, 2)))
+
+
+@scene("rites_at_ruin", civ="tryp", frame={"azimuth": -22, "elevation": 28})
+def _tryp_rites_at_ruin(p):
+    # The ruin of a burnt house: fired orange clay rubble and charred timbers, a cattle skull laid on it.
+    burnt = material("burnt_clay", (210, 104, 56), (150, 64, 34), scale=9, rough=0.95, bump=0.6)
+    g = ground_block("ground", (1.4, 1.0, 0.06), p["soil"])
+    nofit(g)
+    rng = random.Random(3)
+    for k in range(16):
+        lump = knapped_stone("rubble", rng.uniform(0.06, 0.12), burnt, seed=k, squash=(1.3, 1.0, 0.6), cuts=6)
+        place(
+            lump, (rng.uniform(-0.5, 0.5), rng.uniform(-0.3, 0.35), rng.uniform(0.0, 0.05)), (0, 0, rng.uniform(0, 180))
+        )
+    for k in range(3):
+        tube(
+            "charred",
+            [(-0.5 + 0.2 * k, 0.3, 0.02), (-0.1 + 0.25 * k, -0.2 + 0.1 * k, 0.12 + 0.05 * k)],
+            0.035,
+            p["charcoal"],
+            segments=10,
+        )
+    group(bucranium(p, 1.3), loc=(0.05, -0.05, 0.16), rot=(10, 0, 15))
+
+
+@scene("serrated_sickles", civ="tryp", frame={"azimuth": 0, "elevation": 64, "roll": -24})
+def _tryp_serrated_sickles(p):
+    # A sickle of the late kind: one long flint blade, its edge serrated, set along a curved wooden haft.
+    haft = [(-0.22 + 0.44 * t, 0.06 * math.sin(math.pi * t) - 0.03 * t, 0.0) for t in [i / 16 for i in range(17)]]
+    tube("haft", [*haft, (0.27, 0.02, 0.0)], 0.02, p["oak"], segments=12)
+    tube("grip", [(-0.33, -0.02, 0.0), (-0.21, 0.0, 0.0)], 0.024, p["hide_dark"], segments=12)
+    outline = []
+    n = 40
+    for i in range(n + 1):
+        t = i / n
+        x = -0.18 + 0.4 * t
+        tooth = 0.006 if i % 2 else 0.0
+        outline.append((x, -0.03 - tooth))
+    outline += [(0.22, -0.012), (-0.18, -0.012)]
+    blade = prism("blade", outline[::-1], 0.008, p["flint_honey"])
+    place(blade, (0.0, 0.035, 0.002), (0, 0, 2))
+    for k in range(5):
+        e = ear(p, length=0.1, seed=k, stem=0.3)
+        group(e, loc=(0.05 + 0.04 * k, 0.12 + 0.01 * k, -0.02), rot=(-80, 0, -15 + 8 * k))
+
+
+@scene("shell_copper", civ="tryp", frame={"azimuth": 0, "elevation": 60, "roll": -14})
+def _tryp_shell_copper(p):
+    # Exchange goods: a Spondylus valve, copper spiral bracelets and a string of copper beads.
+    place(spondylus_valve(p, seed=3), (-0.08, 0.04, 0), (0, 0, 20))
+    cu = copper_mat()
+    for k in range(2):
+        pts = []
+        for i in range(97):
+            a = 2 * math.pi * 2.5 * i / 96
+            pts.append((0.055 * math.cos(a), 0.055 * math.sin(a), 0.007 * i / 96 * 2.5))
+        coil = tube("bracelet", pts, 0.007, cu, segments=8)
+        place(coil, (0.1 + 0.03 * k, 0.07 - 0.1 * k, 0.0), (10, 0, 40 * k))
+    for k in range(12):
+        a = math.radians(190 + k * 14)
+        bead = cylinder("bead", 0.011, 0.012, cu, segments=12)
+        place(bead, (0.0 + 0.13 * math.cos(a), -0.02 + 0.1 * math.sin(a), 0.0), (0, 90, math.degrees(a) + 90))
+
+
+@scene("storage_jars", civ="tryp", frame={"azimuth": -18, "elevation": 18})
+def _tryp_storage_jars(p):
+    # Large painted storage jars on the house's clay ledge, grain heaped in the open one.
+    ledge = box(
+        "ledge", (1.0, 0.36, 0.08), material("platform", (196, 120, 70), (160, 92, 54), scale=6), loc=(0, 0, 0.04)
+    )
+    nofit(ledge)
+    group(cucuteni_pot(p, 0.5, name="jar_a"), loc=(-0.2, 0.05, 0.08))
+    group(cucuteni_pot(p, 0.42, name="jar_b"), loc=(0.18, 0.02, 0.08))
+    grain = blob("grain", 0.085, p["grain"], seed=2, squash=(1, 1, 0.5), rough=0.15)
+    place(grain, (0.18, 0.02, 0.08 + 0.42))
+
+
+@scene("stubble_burning", civ="tryp", frame={"azimuth": -25, "elevation": 30})
+def _tryp_stubble_burning(p):
+    # A harvested field fired: rows of stubble, a line of flames across it, black burnt ground behind.
+    g = ground_block("field", (1.4, 1.0, 0.1), p["soil"])
+    nofit(g)
+    box("burnt", (1.4, 0.45, 0.004), p["charcoal"], loc=(0, 0.27, 0.002))
+    rng = random.Random(6)
+    for row in range(7):
+        y = -0.45 + row * 0.08
+        for k in range(16):
+            x = -0.66 + k * 0.088 + rng.uniform(-0.01, 0.01)
+            tube("stubble", [(x, y, 0), (x + rng.uniform(-0.01, 0.01), y, 0.05)], 0.006, p["straw"], segments=4)
+    for k in range(6):
+        group(flame(p, rng.uniform(0.22, 0.34), seed=k), loc=(-0.6 + k * 0.24, 0.02 + rng.uniform(-0.03, 0.03), 0))
+
+
+@scene("volhynian_flint", civ="tryp", frame={"azimuth": -20, "elevation": 40, "roll": -10})
+def _tryp_volhynian_flint(p):
+    # Volhynian flint carried far: big black-grey nodules with a white cortex, one split, and a bundle of large
+    # blanks tied with cord for the road.
+    flint_black = material(
+        "flint_black", (34, 36, 42), (70, 72, 80), kind="voronoi", scale=6, rough=0.2, bump=0.4, contrast=1.0
+    )
+    for k, (x, y) in enumerate([(-0.18, 0.08), (-0.02, 0.14)]):
+        nod = blob("nodule", 0.1, p["cortex"], seed=60 + k, squash=(1.3, 0.9, 0.8), rough=0.3, freq=1.0)
+        if k == 0:
+            cut(nod, [((0, 0, 0), (0, 0, 1))], cap=flint_black)
+        place(nod, (x, y, 0.04 if k == 0 else 0.07))
+    blanks = []
+    for k in range(4):
+        b = flint_blade(p, length=0.3, width=0.055, seed=k + 9, mat=p["flint"])
+        place(b, (0.0, -0.03 * k + 0.045, 0.012 + 0.006 * (k % 2)), (0, 0, 0))
+        blanks.append(b)
+    for x in (-0.06, 0.06):
+        ring = tube("tie", arc_points(0.075, 0, 360, 20, z=0.0), 0.006, p["cord"], segments=6, caps=False)
+        place(ring, (x, 0.0, 0.015), (0, 90, 0), (1.0, 1.0, 0.35))
+        blanks.append(ring)
+    group(blanks, loc=(0.06, -0.12, 0.0), rot=(0, 0, 25), scale=1.2)
+
+
+@scene("woven_cloth", civ="tryp", frame={"azimuth": -18, "elevation": 10})
+def _tryp_woven_cloth(p):
+    # A warp-weighted loom: two uprights and a beam, the woven cloth at the top, the warp hanging down to rows of
+    # clay loom weights.
+    for x in (-0.4, 0.4):
+        tube("upright", [(x, 0.05, 0.0), (x, 0.0, 1.0)], 0.022, p["oak"], segments=10)
+    tube("beam", [(-0.46, 0.0, 0.94), (0.46, 0.0, 0.94)], 0.025, p["oak_dark"], segments=12)
+    cloth = material("cloth", (214, 196, 160), (180, 160, 124), scale=60, rough=0.95, bump=0.4)
+    stripe = material("cloth_stripe", (150, 60, 40), kind="flat", rough=0.9)
+    box("cloth", (0.72, 0.01, 0.3), cloth, loc=(0, -0.025, 0.77))
+    for z in (0.68, 0.72, 0.84):
+        box("stripe", (0.72, 0.012, 0.012), stripe, loc=(0, -0.025, z))
+    tube("shed_rod", [(-0.44, -0.04, 0.5), (0.44, -0.04, 0.5)], 0.01, p["oak"], segments=8)
+    weight_clay = material("loom_weight", (176, 126, 84), (140, 96, 60), scale=8, rough=0.9)
+    for k in range(9):
+        x = -0.34 + k * 0.085
+        tube("warp", [(x, -0.025, 0.62), (x, -0.03 + 0.012 * (k % 2), 0.2)], 0.003, p["linen"], segments=4)
+        w = lathe(
+            "weight",
+            [(0.0, 0.0), (0.03, 0.0), (0.025, 0.06), (0.012, 0.11), (0.0, 0.115)],
+            weight_clay,
+            segments=4,
+            smooth=False,
+        )
+        place(w, (x, -0.03 + 0.012 * (k % 2), 0.09), (0, 0, 45))
+
+
+@scene("tall_robust", civ="yamn", frame={"azimuth": -15, "elevation": 4})
+def _yamn_tall_robust(_p):
+    # A tall, broad Yamnaya man seen from low down, beside a man of ordinary height.
+    actor("units/neolithic/yamn/mace_male.xml", (0.0, 0.0, 0), heading=-10, scale=1.15)
+    actor("units/neolithic/yamn/herder_male.xml", (-1.6, 1.4, 0), heading=15, scale=0.92)
+
+
+def biface(p, length=0.24, width=0.07, mat=None, seed=0, tang=False):
+    """A large bifacial flint knife or dart head: a long leaf, flaked both faces to a central ridge (X = length)."""
+    n = 16
+    outline = []
+    for i in range(n):
+        t = i / (n - 1)
+        x = -length / 2 + length * t
+        w = width / 2 * math.sin(math.pi * min(1.0, 0.08 + t * 0.95)) ** 0.8
+        if tang and t < 0.18:
+            w = width * 0.14
+        outline.append((x, -w))
+    outline.append((length / 2 + 0.004, 0.0))
+    for i in range(n - 1, -1, -1):
+        t = i / (n - 1)
+        x = -length / 2 + length * t
+        w = width / 2 * math.sin(math.pi * min(1.0, 0.08 + t * 0.95)) ** 0.8
+        if tang and t < 0.18:
+            w = width * 0.14
+        outline.append((x, w))
+    return lens("biface", outline, width * 0.26, mat or p["flint"], rings=4, ridge=(0.95, 0.1), seed=seed)
+
+
+@scene("ancestor_cult", civ="yamn", frame={"azimuth": -22, "elevation": 22})
+def _yamn_ancestor_cult(p):
+    # Offerings at the ancestors' mound: a stela at the kurgan's foot, a pot and an ox skull laid before it, red
+    # ochre spilled on the ground.
+    mound = kurgan(p, 1.3, 0.5, seed=12)
+    place(mound, (0.2, 1.0, 0))
+    nofit(mound)
+    g = blob("ground", 1.4, p["grass"], seed=2, squash=(1.0, 0.8, 0.03), rough=0.05)
+    nofit(g)
+    slab = prism(
+        "stela",
+        [(-0.14, 0), (0.14, 0), (0.15, 0.5), (0.1, 0.58), (0.0, 0.62), (-0.1, 0.58), (-0.15, 0.5)][::-1],
+        0.07,
+        p["granite"],
+    )
+    place(slab, (-0.05, 0.12, 0), (90, 0, 0))
+    groove = material("groove", (54, 50, 46), kind="flat", rough=1.0)
+    tube("belt", [(-0.15, 0.08, 0.26), (0.05, 0.08, 0.26)], 0.01, groove, segments=6)
+    group(bucranium(p, 0.9), loc=(0.22, -0.12, 0.06), rot=(15, 0, -20))
+    group(yamn_pot(p, 0.22), loc=(-0.3, -0.12, 0))
+    ochre = blob("ochre", 0.14, p["ochre"], seed=4, squash=(1.2, 0.8, 0.05), rough=0.2)
+    place(ochre, (0.0, -0.22, 0.0))
+
+
+@scene("bifacial_knapping", civ="yamn", frame={"azimuth": -15, "elevation": 46, "roll": -18})
+def _yamn_bifacial_knapping(p):
+    # Bifacial knapping: a half-made flint biface, the antler billet that thins it, flakes struck off around.
+    place(biface(p, 0.26, 0.09, mat=p["flint_honey"], seed=3), (0.0, 0.02, 0.02), (0, 0, 10))
+    tube(
+        "billet",
+        [(-0.05, -0.22, 0.03), (0.12, -0.1, 0.04), (0.2, -0.05, 0.06)],
+        [0.02, 0.024, 0.03],
+        p["antler"],
+        segments=12,
+    )
+    rng = random.Random(5)
+    for k in range(7):
+        a = rng.uniform(0, 2 * math.pi)
+        flake = lens("flake", ellipse(0.022, 0.016, 10), 0.004, p["flint_honey"], rings=2, seed=k)
+        place(flake, (0.03 + 0.2 * math.cos(a), 0.02 + 0.13 * math.sin(a), 0.002), (0, 0, rng.uniform(0, 180)))
+
+
+@scene("caucasian_exchange", civ="yamn", frame={"azimuth": -18, "elevation": 22})
+def _yamn_caucasian_exchange(_p):
+    # Goods from over the Caucasus, its snowy peaks behind: a porphyrite mace head, an arsenical copper dagger
+    # and a pot of Maikop shape.
+    snow = material("snow", (240, 242, 246), (210, 216, 226), scale=8, rough=0.6)
+    rock = material("mountain", (110, 110, 118), (80, 80, 90), scale=6, rough=0.9, bump=0.5)
+    for x, h in [(-0.5, 0.75), (-0.1, 1.0), (0.35, 0.8), (0.7, 0.6)]:
+        peak = cylinder("peak", 0.42, h, rock, loc=(x, 1.0, -0.1), top=0.02, segments=7, smooth=False)
+        cap = cylinder(
+            "snow",
+            0.42 * 0.36 + 0.01,
+            h * 0.36,
+            snow,
+            loc=(x, 1.0, -0.1 + h * 0.64),
+            top=0.025,
+            segments=7,
+            smooth=False,
+        )
+        nofit(peak, cap)
+    porph = material(
+        "porphyrite", (104, 36, 42), (214, 178, 164), scale=70, rough=0.3, bump=0.1, coat=0.5, contrast=4.0
+    )
+    head = lathe("mace", [(0, 0), (0.06, 0.01), (0.085, 0.07), (0.072, 0.13), (0.036, 0.165), (0, 0.17)], porph)
+    place(head, (-0.2, 0.0, 0.0))
+    arsenical = material("arsenical", (214, 170, 150), (170, 126, 108), scale=12, rough=0.25, bump=0.1, metallic=0.6)
+    dagger = lens(
+        "dagger",
+        [
+            (-0.13, -0.007),
+            (-0.08, -0.024),
+            (0.02, -0.03),
+            (0.1, -0.012),
+            (0.14, 0.0),
+            (0.1, 0.012),
+            (0.02, 0.03),
+            (-0.08, 0.024),
+            (-0.13, 0.007),
+        ],
+        0.012,
+        arsenical,
+        rings=2,
+        ridge=(0.95, 0.1),
+        seed=3,
+    )
+    place(dagger, (0.08, -0.14, 0.01), (0, 0, 20), 1.3)
+    pot = vessel(
+        "maikop_pot",
+        [(0.0, 0.0), (0.05, 0.0), (0.11, 0.08), (0.1, 0.17), (0.05, 0.21), (0.055, 0.24)],
+        material("burnished_red", (150, 70, 46), (120, 52, 34), scale=6, rough=0.35, coat=0.4),
+        wall=0.008,
+    )
+    place(pot, (0.2, 0.08, 0))
+
+
+@scene("fortification_ditches", civ="yamn", frame={"azimuth": -28, "elevation": 30})
+def _yamn_fortification_ditches(p):
+    # A ditch closing the camp, in section: cut deep into the pale loess, the spoil heaped as a bank inside,
+    # huts behind.
+    front = ground_block("ground", (1.6, 0.35, 0.3), p["loess"], top_mat=p["grass"], loc=(0, -0.5, 0))
+    back = ground_block("ground", (1.6, 0.75, 0.3), p["loess"], top_mat=p["grass"], loc=(0, 0.3, 0))
+    floor = ground_block(
+        "ditch_floor", (1.6, 0.26, 0.06), material("ditch_fill", (70, 54, 40), scale=6), loc=(0, -0.2, -0.24)
+    )
+    nofit(front, back, floor)
+    bank = prism("bank", [(-0.16, 0.0), (0.16, 0.0), (0.06, 0.12), (-0.06, 0.12)], 1.6, p["loess_flat"])
+    place(bank, (0, 0.1, 0.0), (90, 0, 90))
+    daub = material("yamn_daub", (176, 150, 110), (138, 112, 80), scale=7, rough=0.95)
+    for k, x in enumerate((-0.35, 0.05, 0.42)):
+        hut = lathe("hut", [(0, 0), (0.12, 0), (0.12, 0.07), (0.0, 0.2)], daub, segments=10)
+        place(hut, (x, 0.45, 0), (0, 0, 20 * k))
+
+
+@scene("goosefoot", civ="yamn", frame={"azimuth": -18, "elevation": 24})
+def _yamn_goosefoot(p):
+    # Goosefoot and amaranth: tall plants with toothed leaves and dense seed spikes, a pot of their black seeds.
+    rng = random.Random(7)
+    leaf_mat = material("goosefoot_leaf", (110, 140, 96), (80, 108, 70), scale=10, rough=0.8)
+    seed_mat = material("amaranth_seed", (168, 60, 70), (120, 40, 50), scale=30, rough=0.8, bump=0.5)
+    pale_seed = material("goosefoot_seed", (170, 170, 120), (130, 130, 90), scale=30, rough=0.8, bump=0.5)
+    for k, (x, y, h) in enumerate([(-0.15, 0.05, 0.7), (0.02, 0.12, 0.85), (0.16, 0.02, 0.62)]):
+        lean = rng.uniform(-0.06, 0.06)
+        tube("stem", [(x, y, 0), (x + lean, y, h)], 0.01, p["emmer_green"], segments=6)
+        for i in range(5):
+            z = h * (0.2 + 0.13 * i)
+            side = 1 if i % 2 else -1
+            leaf = lens(
+                "leaf",
+                [(0, 0), (0.05, -0.04), (0.09, -0.02), (0.11, 0.0), (0.09, 0.02), (0.05, 0.04)],
+                0.004,
+                leaf_mat,
+                rings=2,
+                ridge=(0.9, 0.05),
+                seed=k * 5 + i,
+            )
+            place(
+                leaf, (x + lean * z / h, y, z), (0, -20, 90 + side * 90 + rng.uniform(-30, 30)), 0.8 + 0.2 * (5 - i) / 5
+            )
+        spike = blob(
+            "spike", 0.04, seed_mat if k != 1 else pale_seed, seed=k, squash=(0.8, 0.8, 3.0), rough=0.4, freq=6.0
+        )
+        place(spike, (x + lean, y, h + 0.08), (lean * 200, 0, 0))
+    group(yamn_pot(p, 0.22), loc=(0.15, -0.22, 0))
+    seeds = blob("seeds", 0.05, p["charcoal"], seed=4, squash=(1, 1, 0.4), rough=0.3, freq=8.0)
+    place(seeds, (0.15, -0.22, 0.215))
+
+
+@scene("great_herds", civ="yamn", frame={"azimuth": -30, "elevation": 26})
+def _yamn_great_herds(p):
+    # A great herd of cattle on the steppe, packed together.
+    g = box("ground", (40, 40, 0.2), p["grass"], loc=(0, 0, -0.1))
+    nofit(g)
+    rng = random.Random(4)
+    looks = ("red_brown", "black", "fawn")
+    for k in range(9):
+        x = (k % 3) * 3.2 - 3.2 + rng.uniform(-0.6, 0.6)
+        y = (k // 3) * 2.6 - 2.6 + rng.uniform(-0.5, 0.5)
+        actor("fauna/neolithic/cow.xml", (x, y, 0), heading=rng.uniform(40, 90), prefer=(looks[k % 3],), scale=0.85)
+
+
+@scene("guest_feasts", civ="yamn", frame={"azimuth": -20, "elevation": 40})
+def _yamn_guest_feasts(p):
+    # A feast for guests: a ring of cups round a great pot of stew on its fire, joints of beef on a spread hide.
+    place(hide_sheet(p, 1.0, 0.8, seed=3, sag=0.01), (0, 0, 0.0))
+    group(flame(p, 0.18, seed=5), loc=(0, 0.05, 0.0))
+    group(yamn_pot(p, 0.36), loc=(0, 0.05, 0.08))
+    cylinder("stew", 0.075, 0.004, material("stew", (120, 70, 40), kind="flat", rough=0.3), loc=(0, 0.05, 0.43))
+    for k in range(6):
+        a = math.radians(-90 + k * 60 + 30)
+        cup = vessel("cup", [(0.0, 0.0), (0.03, 0.0), (0.045, 0.03), (0.05, 0.06)], p["clay_dark"], wall=0.006)
+        place(cup, (0.36 * math.cos(a), 0.05 + 0.3 * math.sin(a), 0.005))
+    roast = material("roast", (132, 58, 30), (84, 34, 18), scale=8, rough=0.6, bump=0.4)
+    for k, (x, y) in enumerate([(-0.18, -0.24), (0.2, -0.26)]):
+        joint = blob("joint", 0.07, roast, seed=k, squash=(1.5, 0.9, 0.7), rough=0.15)
+        place(joint, (x, y, 0.04), (0, 0, 30 * k - 15))
+        tube("bone", [(x - 0.12, y, 0.04), (x - 0.06, y, 0.04)], 0.014, p["bone"], segments=8)
+
+
+@scene("hammerstones", civ="yamn", frame={"azimuth": -20, "elevation": 36, "roll": -10})
+def _yamn_hammerstones(p):
+    # A bow drill boring the shaft hole of a stone axe-hammer, a round hammerstone and a flint piercer beside.
+    stone = p["serpentinite"]
+    head = blob("axe_blank", 0.11, stone, seed=4, squash=(1.6, 0.6, 0.45), rough=0.05)
+    place(head, (0, 0, 0.05))
+    tube("spindle", [(0, 0, 0.06), (0, 0, 0.42)], 0.012, p["oak_fresh"], segments=10)
+    cap = blob("cap", 0.035, p["granite"], seed=2, squash=(1, 1, 0.6), rough=0.05)
+    place(cap, (0, 0, 0.44))
+    bow = [(-0.04 + 0.42 * t, -0.04 - 0.06 * math.sin(math.pi * t), 0.28) for t in [i / 14 for i in range(15)]]
+    tube("bow", bow, 0.012, p["oak"], segments=8)
+    tube("string", [bow[0], (0.0, 0.015, 0.28), bow[-1]], 0.003, p["cord"], segments=4)
+    hammer = blob(
+        "hammerstone",
+        0.07,
+        material("quartzite", (220, 210, 196), (170, 160, 150), scale=12),
+        seed=3,
+        squash=(1, 0.95, 0.9),
+        rough=0.05,
+    )
+    place(hammer, (-0.24, -0.08, 0.06))
+    piercer = triangle_point(p, 0.09, 0.03, seed=8, mat=p["flint_honey"])
+    place(piercer, (-0.12, 0.16, 0.005), (0, 0, 120))
+
+
+@scene("herding_dogs", civ="yamn", frame={"azimuth": -25, "elevation": 18})
+def _yamn_herding_dogs(p):
+    # A herding dog bringing in the sheep.
+    g = box("ground", (40, 40, 0.2), p["grass"], loc=(0, 0, -0.1))
+    nofit(g)
+    actor("fauna/neolithic/herd_dog.xml", (-1.2, -1.0, 0), heading=70, prefer=("black_tan",), scale=1.3)
+    actor("fauna/neolithic/yamn_sheep.xml", (1.0, 0.6, 0), heading=80, prefer=("Sheep",))
+    actor("fauna/neolithic/yamn_sheep.xml", (2.2, -0.6, 0), heading=100, prefer=("Sheep",))
+    actor("fauna/neolithic/yamn_sheep.xml", (2.4, 1.6, 0), heading=60, prefer=("Sheep",))
+
+
+@scene("hide_sacks", civ="yamn", frame={"azimuth": -22, "elevation": 22})
+def _yamn_hide_sacks(p):
+    # Rawhide sacks of the herds, the fur left on, bulging full and tied at the neck.
+    fur = material("cow_fur", (138, 84, 50), (90, 52, 30), scale=30, rough=0.95, bump=0.7)
+    pale = material("cow_fur_pale", (214, 196, 166), (170, 150, 120), scale=30, rough=0.95, bump=0.7)
+    for k, (x, y, s, m) in enumerate([(-0.12, 0.05, 1.0, fur), (0.16, -0.06, 0.8, pale)]):
+        sack = blob("sack", 0.18 * s, m, seed=4 + k, squash=(0.95, 0.85, 1.15), rough=0.12)
+        place(sack, (x, y, 0.17 * s))
+        neck = cylinder("neck", 0.05 * s, 0.08 * s, m, loc=(x, y, 0.36 * s), top=0.07 * s, segments=14)
+        del neck
+        tie = tube("tie", arc_points(0.052 * s, 0, 360, 16, z=0.0), 0.012 * s, p["cord"], segments=6, caps=False)
+        tie.location = (x, y, 0.38 * s)
+        for side in (-1, 1):
+            tube(
+                "leg",
+                [(x + side * 0.1 * s, y - 0.1 * s, 0.24 * s), (x + side * 0.16 * s, y - 0.14 * s, 0.14 * s)],
+                0.02 * s,
+                m,
+                segments=8,
+            )
+
+
+@scene("horse_keeping", civ="yamn", frame={"azimuth": -30, "elevation": 14})
+def _yamn_horse_keeping(p):
+    # Steppe horses kept by the camp: a mare and a dun stallion grazing.
+    g = box("ground", (40, 40, 0.2), p["grass"], loc=(0, 0, -0.1))
+    nofit(g)
+    actor("fauna/horse_brown.xml", (0.0, 0.0, 0), heading=80)
+    actor("fauna/horse_beige.xml", (-1.0, 2.6, 0), heading=110)
+
+
+@scene("hunting_steppe", civ="yamn", frame={"azimuth": -25, "elevation": 12})
+def _yamn_hunting_steppe(p):
+    # Hunting on the steppe: a red deer, and before it the hunter's bow and arrows laid in the grass.
+    g = box("ground", (40, 40, 0.2), p["grass"], loc=(0, 0, -0.1))
+    nofit(g)
+    actor("fauna/deer.xml", (0.6, 1.4, 0), heading=60)
+    bow = [(-1.4 + 2.8 * t, -0.4 + 0.45 * math.sin(math.pi * t), 0.1) for t in [i / 16 for i in range(17)]]
+    tube("bow", bow, [0.07 + 0.04 * math.sin(math.pi * i / 16) for i in range(17)], p["oak_fresh"], segments=8)
+    tube("string", [bow[0], bow[-1]], 0.02, p["cord"], segments=4)
+    for k in range(2):
+        parts = arrow(p, triangle_point(p, 0.07, 0.04, base_notch=0.02, seed=k, mat=p["flint"]), length=0.75)
+        group(parts, loc=(-0.2 + 0.9 * k, -0.9 + 0.15 * k, 0.1), rot=(0, 0, 15 + 8 * k), scale=3.2)
+
+
+@scene("kargaly_ore", civ="yamn", frame={"azimuth": -20, "elevation": 42, "roll": -10})
+def _yamn_kargaly_ore(p):
+    # Kargaly ore: green malachite and blue azurite lumps, some crushed in a stone mortar with a crushing hammer.
+    malachite = material("malachite", (54, 150, 100), (20, 80, 56), scale=20, rough=0.4, bump=0.5)
+    azurite = material("azurite", (50, 90, 190), (24, 40, 110), scale=20, rough=0.4, bump=0.5)
+    mortar = blob("mortar", 0.2, p["sandstone"], seed=5, squash=(1.2, 1.0, 0.35), rough=0.06)
+    hollow = blob("hollow", 0.13, p["dark"], seed=2, squash=(1.1, 0.9, 0.5), rough=0.0)
+    place(hollow, (0, 0, 0.08))
+    boolean(mortar, hollow)
+    powder = blob("powder", 0.11, malachite, seed=3, squash=(1.0, 0.85, 0.2), rough=0.3, freq=6)
+    place(powder, (0, 0, 0.035))
+    for k, (x, y) in enumerate([(0.26, -0.06), (0.32, 0.08), (0.18, -0.2), (-0.26, -0.16), (0.05, -0.27)]):
+        lump = knapped_stone("ore", 0.05, malachite if k % 2 == 0 else azurite, seed=k, squash=(1.2, 1, 0.8), cuts=6)
+        place(lump, (x, y, 0.03))
+    hammer = blob("hammer", 0.08, p["granite"], seed=9, squash=(1.4, 1.0, 0.85), rough=0.06)
+    place(hammer, (-0.08, 0.2, 0.1), (0, 0, 30))
+
+
+@scene("large_bifaces", civ="yamn", frame={"azimuth": 0, "elevation": 64, "roll": -34})
+def _yamn_large_bifaces(p):
+    # Large flint bifaces: a long knife-dagger in a bound grip, and broad leaf-shaped dart heads.
+    knife = biface(p, 0.3, 0.07, mat=p["flint"], seed=11, tang=True)
+    grip = tube("grip", [(-0.27, 0, 0), (-0.11, 0, 0)], 0.02, p["oak_dark"], segments=12)
+    wrap = tube("wrap", [(-0.13, 0, 0), (-0.09, 0, 0)], 0.022, p["cord"], segments=12)
+    group([knife, grip, wrap], loc=(0.04, 0.05, 0.0), rot=(0, 0, 4))
+    for k in range(2):
+        head = biface(p, 0.19, 0.08, mat=p["flint_honey"], seed=20 + k)
+        place(head, (0.0 + 0.07 * k, -0.07 - 0.08 * k, 0.0), (0, 0, -6 + 8 * k))
+
+
+@scene("mat_tilts", civ="yamn", frame={"azimuth": -15, "elevation": 26})
+def _yamn_mat_tilts(p):
+    # A wagon's tilt of reed mats, painted in red, white and black, half unrolled from its roll.
+    reed = material("reed_mat", (196, 170, 120), (150, 124, 84), kind="wood", axis="X", scale=40, rough=0.9, bump=0.4)
+    paints = [
+        material("mat_red", (170, 48, 34), kind="flat", rough=0.9),
+        material("mat_white", (236, 226, 206), kind="flat", rough=0.9),
+        material("mat_black", (28, 24, 22), kind="flat", rough=0.9),
+    ]
+    box("mat", (0.9, 0.6, 0.012), reed, loc=(0.0, -0.05, 0.006))
+    for k in range(5):
+        x = -0.36 + k * 0.18
+        zig = [(x + 0.05 * ((i % 2) * 2 - 1), -0.32 + 0.54 * i / 8, 0.0135) for i in range(9)]
+        tube("zigzag", zig, 0.016, paints[k % 3], segments=4)
+    for y, m in ((-0.33, paints[0]), (0.22, paints[2])):
+        box("band", (0.9, 0.04, 0.002), m, loc=(0, y, 0.013))
+    roll = cylinder("roll", 0.09, 0.9, reed, loc=(-0.45, 0.3, 0.09), rot=(0, 90, 0), segments=28)
+    del roll
+    for x in (-0.3, 0.3):
+        tie = tube("tie", arc_points(0.093, 0, 360, 20, z=0.0), 0.007, p["cord"], segments=6, caps=False)
+        place(tie, (x, 0.3, 0.09), (0, 90, 0))
+
+
+@scene("ox_teams", civ="yamn", frame={"azimuth": 35, "elevation": 14})
+def _yamn_ox_teams(_p):
+    # A pair of oxen on the pole of a wagon, seen from the front.
+    actor("units/neolithic/yamn/ox_wagon.xml", (0, 0, 0), heading=0)
+
+
+@scene("reused_mounds", civ="yamn", frame={"azimuth": -12, "elevation": 12})
+def _yamn_reused_mounds(p):
+    # A kurgan in section: the old mound's dark core with its first grave on the old ground, the newer pale mantle
+    # heaped over it, and a later grave dug down into it from the top.
+    old = material("old_mound", (110, 82, 58), (86, 64, 44), scale=8, rough=1)
+    new = material("new_mantle", (206, 178, 132), (180, 152, 108), scale=8, rough=1)
+
+    def dome(rx, h, n=24):
+        return [(rx * math.cos(math.pi * i / n), h * math.sin(math.pi * i / n) ** 0.8) for i in range(n, -1, -1)][::-1]
+
+    def section(name, outline, mat, y):
+        obj = prism(name, outline, 0.02, mat)
+        return place(obj, (0, y, 0), (90, 0, 0))
+
+    section("mantle", dome(1.0, 0.5), new, 0.0)
+    section("core", dome(0.6, 0.28), old, -0.012)
+    top = [(math.cos(math.pi * i / 24), 0.0, 0.5 * math.sin(math.pi * i / 24) ** 0.8 + 0.01) for i in range(25)]
+    tube("turf", top, 0.025, p["grass"], segments=8)
+    grave = material("grave_fill", (60, 44, 34), kind="flat", rough=1)
+    box("first_grave", (0.24, 0.01, 0.09), grave, loc=(0.0, -0.025, 0.05))
+    box("ochre", (0.18, 0.012, 0.025), p["ochre"], loc=(0.0, -0.028, 0.015))
+    box("later_grave", (0.2, 0.01, 0.2), grave, loc=(0.46, -0.025, 0.28), rot=(0, 18, 0))
+    box("bones", (0.15, 0.012, 0.025), p["bone"], loc=(0.43, -0.028, 0.2), rot=(0, 18, 0))
+    behind = blob("kurgan", 1.0, p["grass"], seed=3, squash=(1.0, 0.6, 0.5), rough=0.04)
+    cut(behind, [((0, 0, 0), (0, 0, -1)), ((0, 0.01, 0), (0, -1, 0))])
+    g = box("ground", (2.6, 1.4, 0.2), p["soil"], loc=(0, 0.6, -0.1))
+    nofit(g)
+
+
+@scene("soured_milk", civ="yamn", frame={"azimuth": -20, "elevation": 40})
+def _yamn_soured_milk(p):
+    # Soured milk and cheese: a pot of thick curdled milk, a cloth bag of curds dripping, and fresh cheeses.
+    group(yamn_pot(p, 0.3), loc=(-0.12, 0.06, 0))
+    curd = blob("curd", 0.07, p["milk"], seed=3, squash=(1, 1, 0.3), rough=0.25, freq=4)
+    place(curd, (-0.12, 0.06, 0.28))
+    cheese_mat = material("cheese", (240, 226, 180), (214, 194, 140), scale=20, rough=0.6, bump=0.3)
+    for x, y in [(0.15, -0.1), (0.25, 0.02), (0.08, -0.22)]:
+        c = cylinder("cheese", 0.055, 0.05, cheese_mat, loc=(x, y, 0.0), segments=28)
+        modifier_bevel_soft(c)
+    bag = blob("bag", 0.09, p["linen"], seed=7, squash=(1, 1, 1.2), rough=0.12)
+    place(bag, (0.25, 0.18, 0.1))
+    tube("tie", arc_points(0.03, 0, 360, 12, z=0.0), 0.007, p["cord"], segments=6, caps=False).location = (
+        0.25,
+        0.18,
+        0.2,
+    )
+    hide = hide_sheet(p, 0.8, 0.6, seed=6, sag=0.005)
+    place(hide, (0.05, 0, -0.005))
+    nofit(hide)
+
+
+@scene("stockbreeding", civ="yamn", frame={"azimuth": -28, "elevation": 18})
+def _yamn_stockbreeding(p):
+    # The herds bred in the valleys: a cow with her calf, sheep and a horse together.
+    g = box("ground", (40, 40, 0.2), p["grass"], loc=(0, 0, -0.1))
+    nofit(g)
+    actor("fauna/neolithic/cow.xml", (0.0, 0.8, 0), heading=70, prefer=("red_brown",), scale=0.85)
+    actor("fauna/neolithic/cow.xml", (-1.6, -0.4, 0), heading=40, prefer=("fawn",), scale=0.5)
+    actor("fauna/horse_brown.xml", (2.4, 3.0, 0), heading=100)
+    actor("fauna/neolithic/yamn_sheep.xml", (1.4, -1.2, 0), heading=60, prefer=("Sheep",))
+
+
+@scene("stone_foundations", civ="yamn", frame={"azimuth": -25, "elevation": 30})
+def _yamn_stone_foundations(p):
+    # A house on stone foundations: two courses of dry-laid stones, the wattle wall rising on them at one end.
+    g = ground_block("ground", (1.5, 1.1, 0.06), p["grass"])
+    nofit(g)
+    rng = random.Random(9)
+    w, d = 1.1, 0.7
+    perimeter = []
+    for k in range(12):
+        perimeter.append((-w / 2 + w * k / 11, -d / 2, 0))
+        perimeter.append((-w / 2 + w * k / 11, d / 2, 0))
+    for k in range(1, 7):
+        perimeter.append((-w / 2, -d / 2 + d * k / 7, 90))
+        perimeter.append((w / 2, -d / 2 + d * k / 7, 90))
+    for layer in range(2):
+        for k, (x, y, rot) in enumerate(perimeter):
+            stone = knapped_stone("stone", 0.055, p["granite"], seed=k * 3 + layer, squash=(1.3, 0.8, 0.6), cuts=5)
+            place(stone, (x + rng.uniform(-0.01, 0.01), y, 0.03 + layer * 0.06), (0, 0, rot + rng.uniform(-10, 10)))
+    for k in range(8):
+        y = -d / 2 + 0.05 + k * (d - 0.1) / 7
+        tube("stake", [(w / 2, y, 0.1), (w / 2, y, 0.42)], 0.014, p["oak"], segments=6)
+    for z in (0.18, 0.26, 0.34):
+        tube(
+            "wattle", [(w / 2 + 0.01, -d / 2 + 0.04, z), (w / 2 + 0.01, d / 2 - 0.04, z)], 0.012, p["bark"], segments=6
+        )
+
+
+@scene("tanged_arrowheads", civ="yamn", frame={"azimuth": 0, "elevation": 66, "roll": -36})
+def _yamn_tanged_arrowheads(p):
+    # Tanged flint arrowheads: a leaf-shaped point on a narrow tang for the shaft, one hafted.
+    for k, (x, y, rot) in enumerate([(-0.04, 0.05, 6), (0.04, 0.03, -10), (0.0, -0.03, 3)]):
+        head = biface(p, 0.08, 0.034, mat=p["flint"] if k != 1 else p["flint_honey"], seed=30 + k, tang=True)
+        place(head, (x, y, 0.0), (0, 0, 90 + rot + (k - 1) * 15))
+    parts = arrow(p, biface(p, 0.08, 0.034, mat=p["flint"], seed=40, tang=True), length=0.4)
+    g = group(parts, loc=(0.02, -0.1, 0.01), rot=(0, 0, 4))
+    nofit(g)
+    for o in parts:
+        if o.name.startswith("biface"):
+            o["nofit"] = False
+
+
+@scene("joint_decisions", civ="tryp", frame={"azimuth": -10, "elevation": 22})
+def _tryp_joint_decisions(p):
+    # Deciding together: elders of the neighbourhood, women and men, standing in a ring round the assembly
+    # house's hearth.
+    floor = cylinder("floor", 3.4, 0.05, material("red_floor", (172, 66, 42), (140, 50, 32), scale=6, rough=0.9))
+    nofit(floor)
+    group(flame(p, 0.9, seed=2), loc=(0, 0, 0.05))
+    actor("units/neolithic/tryp/elder_male.xml", (0.0, 1.7, 0), heading=0)
+    actor("units/neolithic/tryp/elder_female.xml", (-1.7, 0.4, 0), heading=-70)
+    actor("units/neolithic/tryp/elder_male.xml", (1.7, 0.3, 0), heading=70)

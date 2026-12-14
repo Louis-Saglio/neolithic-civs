@@ -12,7 +12,7 @@
 			}
 		]
 	},
-	"icon": "wrestling_01.png",
+	"icon": "yamn/tall_robust.png",
 	"tooltip": "Herders and citizen-soldiers +10 % health.",
 	"modifications": [
 		{

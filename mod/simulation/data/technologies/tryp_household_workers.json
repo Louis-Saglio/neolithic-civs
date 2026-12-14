@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "wives_festival.png",
+	"icon": "tryp/household_workers.png",
 	"researchTime": 60,
 	"tooltip": "Houses train Household Workers.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

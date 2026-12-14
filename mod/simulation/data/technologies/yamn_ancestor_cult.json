@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Central place.",
-	"icon": "sacrifice.png",
+	"icon": "yamn/ancestor_cult.png",
 	"researchTime": 80,
 	"tooltip": "Units within 30 m of a Kurgan +10 % attack.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

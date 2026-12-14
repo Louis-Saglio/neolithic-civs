@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "husbandry.png",
+	"icon": "tryp/ox_traction.png",
 	"researchTime": 60,
 	"tooltip": "Trains Ox Sledges at the Settlement Hall. Houses −10 % build time.",
 	"modifications": [

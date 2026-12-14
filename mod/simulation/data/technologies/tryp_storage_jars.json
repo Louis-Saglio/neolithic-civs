@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Village.",
-	"icon": "grain_bag.png",
+	"icon": "tryp/storage_jars.png",
 	"researchTime": 40,
 	"tooltip": "Workers +5 food capacity.",
 	"modifications": [

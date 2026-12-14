@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Central place.",
-	"icon": "masonry_rubble.png",
+	"icon": "yamn/stone_foundations.png",
 	"researchTime": 80,
 	"tooltip": "Pit-houses, Valley camps and the Walled central place +25 % health.",
 	"modifications": [

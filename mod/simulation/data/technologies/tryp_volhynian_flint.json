@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Village.",
-	"icon": "mining_metal_01.png",
+	"icon": "tryp/volhynian_flint.png",
 	"researchTime": 40,
 	"tooltip": "Workers +20 % flint gather rate.",
 	"modifications": [

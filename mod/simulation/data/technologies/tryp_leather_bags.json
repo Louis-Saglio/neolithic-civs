@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "gather_basket_empty.png",
+	"icon": "tryp/leather_bags.png",
 	"researchTime": 60,
 	"tooltip": "Workers +5 capacity for every resource.",
 	"modifications": [

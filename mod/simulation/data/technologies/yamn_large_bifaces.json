@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "javelin_thong.png",
+	"icon": "yamn/large_bifaces.png",
 	"researchTime": 60,
 	"tooltip": "Dart throwers +20 % pierce attack; Herders +1 hack attack and +20 % meat gather rate.",
 	"modifications": [

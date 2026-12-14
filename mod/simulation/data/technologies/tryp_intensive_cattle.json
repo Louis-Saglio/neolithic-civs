@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Village.",
-	"icon": "breeding_herd.png",
+	"icon": "tryp/intensive_cattle.png",
 	"researchTime": 40,
 	"tooltip": "Cattle and Pigs −25 % training time.",
 	"modifications": [

@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Bifacial knapping.",
-	"icon": "mining_metal_02.png",
+	"icon": "yamn/hammerstones.png",
 	"researchTime": 60,
 	"tooltip": "Workers +15 % flint gather rate.",
 	"modifications": [

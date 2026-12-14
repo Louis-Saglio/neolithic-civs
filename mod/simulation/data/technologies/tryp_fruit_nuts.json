@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Village.",
-	"icon": "gather_basket.png",
+	"icon": "tryp/fruit_nuts.png",
 	"researchTime": 40,
 	"tooltip": "Workers +30 % fruit gather rate.",
 	"modifications": [

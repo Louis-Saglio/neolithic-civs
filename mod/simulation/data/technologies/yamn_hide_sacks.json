@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "gather_basket_empty.png",
+	"icon": "yamn/hide_sacks.png",
 	"researchTime": 40,
 	"tooltip": "Workers +5 capacity for every resource.",
 	"modifications": [

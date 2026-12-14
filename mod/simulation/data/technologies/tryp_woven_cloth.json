@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site Requires Hide Garments.",
-	"icon": "loom.png",
+	"icon": "tryp/woven_cloth.png",
 	"researchTime": 80,
 	"tooltip": "Infantry +1 pierce resistance.",
 	"modifications": [

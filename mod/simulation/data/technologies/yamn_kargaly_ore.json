@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "mining_stone_01.png",
+	"icon": "yamn/kargaly_ore.png",
 	"researchTime": 60,
 	"tooltip": "Workers +20 % stone gather rate.",
 	"modifications": [

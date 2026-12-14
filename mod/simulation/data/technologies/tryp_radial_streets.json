@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "walk.png",
+	"icon": "tryp/radial_streets.png",
 	"researchTime": 60,
 	"tooltip": "Settlement and Neighbourhood Halls: own units within 60 m +10 % walk speed.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

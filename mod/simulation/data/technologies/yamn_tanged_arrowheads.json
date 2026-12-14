@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Concave-based arrowheads.",
-	"icon": "arrow_02.png",
+	"icon": "yamn/tanged_arrowheads.png",
 	"researchTime": 60,
 	"tooltip": "Archers and Chief's bowmen +15 % pierce attack.",
 	"modifications": [

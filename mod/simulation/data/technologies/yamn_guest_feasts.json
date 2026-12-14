@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Central place.",
-	"icon": "wives_festival.png",
+	"icon": "yamn/guest_feasts.png",
 	"researchTime": 80,
 	"tooltip": "Citizen-soldiers −15 % food cost.",
 	"modifications": [

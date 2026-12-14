@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "architecture.png",
+	"icon": "yamn/reused_mounds.png",
 	"researchTime": 60,
 	"tooltip": "Kurgans −30 % build time.",
 	"modifications": [

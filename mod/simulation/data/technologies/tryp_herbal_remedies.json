@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "healing_rate_01.png",
+	"icon": "tryp/herbal_remedies.png",
 	"researchTime": 60,
 	"tooltip": "Healers −20 % heal time.",
 	"modifications": [

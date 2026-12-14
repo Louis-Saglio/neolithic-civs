@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "sacrifice.png",
+	"icon": "tryp/figurine_sets.png",
 	"researchTime": 60,
 	"tooltip": "Neighbourhood aura range +50 % (75 m).",
 	"modifications": [

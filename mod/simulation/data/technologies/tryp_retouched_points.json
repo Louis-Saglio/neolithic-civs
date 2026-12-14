@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site Requires Flint Arrowheads.",
-	"icon": "arrow_02.png",
+	"icon": "tryp/retouched_points.png",
 	"researchTime": 80,
 	"tooltip": "Ranged infantry +10 % attack.",
 	"modifications": [

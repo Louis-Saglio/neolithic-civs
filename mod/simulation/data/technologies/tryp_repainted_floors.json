@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "architecture.png",
+	"icon": "tryp/repainted_floors.png",
 	"researchTime": 60,
 	"tooltip": "Houses and Halls +1 health regeneration rate.",
 	"modifications": [

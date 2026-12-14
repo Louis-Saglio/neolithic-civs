@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "wooden_walls.png",
+	"icon": "tryp/palisaded_bank.png",
 	"researchTime": 60,
 	"tooltip": "Enclosure Ditch pieces +100 % health.",
 	"modifications": [

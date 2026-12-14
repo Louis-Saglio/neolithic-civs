@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "walk.png",
+	"icon": "yamn/ox_teams.png",
 	"researchTime": 60,
 	"tooltip": "Ox wagons, Tilt wagons and Trade wagons +15 % walk speed.",
 	"modifications": [

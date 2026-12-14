@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "healing_range.png",
+	"icon": "tryp/hearth_care.png",
 	"researchTime": 60,
 	"tooltip": "Units garrisoned in Houses and Halls heal +1 health per second.",
 	"modifications": [

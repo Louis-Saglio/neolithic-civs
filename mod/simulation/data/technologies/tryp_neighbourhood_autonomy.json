@@ -17,7 +17,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "friendship.png",
+	"icon": "tryp/neighbourhood_autonomy.png",
 	"researchTime": 80,
 	"tooltip": "Neighbourhood Halls −25 % train and research time; Neighbourhood aura: Houses +25 % capture regeneration.",
 	"modifications": [

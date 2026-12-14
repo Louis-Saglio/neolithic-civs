@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "breeding_herd.png",
+	"icon": "tryp/household_pigs.png",
 	"researchTime": 40,
 	"tooltip": "Houses train Pigs.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

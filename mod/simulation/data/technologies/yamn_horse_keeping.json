@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "husbandry_horses.png",
+	"icon": "yamn/horse_keeping.png",
 	"researchTime": 60,
 	"tooltip": "Horses can be raised at the Stock pen.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

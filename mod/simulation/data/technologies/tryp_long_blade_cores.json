@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "mining_metal_02.png",
+	"icon": "tryp/long_blade_cores.png",
 	"researchTime": 60,
 	"tooltip": "Workers +20 % flint gather rate.",
 	"modifications": [

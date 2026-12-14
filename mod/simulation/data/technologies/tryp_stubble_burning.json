@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "crop_rotation.png",
+	"icon": "tryp/stubble_burning.png",
 	"researchTime": 60,
 	"tooltip": "Fields −30 % build time.",
 	"modifications": [

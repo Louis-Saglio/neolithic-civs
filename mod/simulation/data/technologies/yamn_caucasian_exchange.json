@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round.",
-	"icon": "trade_routes.png",
+	"icon": "yamn/caucasian_exchange.png",
 	"researchTime": 60,
 	"tooltip": "Trade wagons +15 % gain per trip. Required by Porphyrite maces and Arsenical copper.",
 	"modifications": [
