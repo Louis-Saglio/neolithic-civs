@@ -1,6 +1,7 @@
 import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
+import { fullHerdCull, planKeptAnimal } from "simulation/ai/petra/neolithic.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
@@ -86,10 +87,12 @@ export function manageHerd(gameState, queues, civ, state)
 		HQ.canBuild(gameState, "structures/{civ}/corral"))
 		queues.field.addPlan(new ConstructionPlan(gameState, "structures/{civ}/corral"));
 
-	if (!builtPens.length)
-		return;
-	const freePens = builtPens.filter(pen => (pen.trainingQueue() || []).length < 3);
 	const civCode = gameState.getPlayerCiv();
+	// Only pens of our own civilisation train our animals (not a captured one).
+	const ownPens = builtPens.filter(pen => (pen.trainableEntities(civCode) || []).indexOf(herd.slaughter) != -1);
+	if (!ownPens.length)
+		return;
+	const freePens = ownPens.filter(pen => (pen.trainingQueue() || []).length < 3);
 	let food = gameState.getResources().food;
 
 	// Slaughter animals: enough for the food gatherers, a few per pen. They
@@ -98,7 +101,7 @@ export function manageHerd(gameState, queues, civ, state)
 	// to gather (and Petra would stop sending any).
 	const flock = gameState.getOwnUnits().filter(filters.byType(herd.slaughter)).length +
 		queuedCount(gameState, herd.slaughter);
-	const wantedFlock = Math.min(4 * builtPens.length + 2, Math.max(4, Math.ceil(foodGatherers)));
+	const wantedFlock = Math.min(4 * builtPens.length + 2, Math.max(3, Math.ceil(foodGatherers / 2) + 1));
 	const price = +gameState.getTemplate(herd.slaughter).get("Cost/Resources/food") || 50;
 	for (let missing = wantedFlock - flock; missing > 0 && food >= price && freePens.length;)
 	{
@@ -109,37 +112,22 @@ export function manageHerd(gameState, queues, civ, state)
 		missing -= batch;
 	}
 
-	// Kept animals up to the herd limit, once the village feeds itself: one at
-	// a time, more often in later phases (milk repays a Cow in about twelve
-	// minutes, so the herd is built while the flock feeds the village); the
-	// phase research comes first.
-	const limit = gameState.getEntityLimits().Cattle;
-	const count = gameState.getEntityCounts().Cattle || 0;
+	// Kept animals up to the herd limit, once the village feeds itself,
+	// through the herd queue (neolithic.js): horses beside the cattle once
+	// they are kept, one horse for two head of cattle.
 	const now = gameState.ai.elapsedTime;
-	if (limit !== undefined && count < limit && gameState.getPopulation() >= herd.minPopForHerd &&
-		now >= (state.nextKept || 0) && !HQ.phasing && food >= 150 && freePens.length)
+	if (gameState.getPopulation() >= herd.minPopForHerd)
 	{
-		state.nextKept = now + 60 / phase;
 		const horses = gameState.getOwnUnits().filter(filters.byClass("Horse")).length;
-		const cattle = count - horses;
+		const count = gameState.getEntityCounts().Cattle || 0;
 		const horse = herd.kept[1];
-		const template = horse && gameState.isResearched(herd.horseTech) && horses * 2 < cattle ? horse : herd.kept[0];
-		freePens[0].train(civCode, template, 1, { "base": builtPens[0].getMetadata(PlayerID, "base") });
+		const template = horse && gameState.isResearched(herd.horseTech) && horses * 2 < count - horses ?
+			horse : herd.kept[0];
+		planKeptAnimal(gameState, queues, template, "Corral");
 	}
 
-	// Above the limit (after a lost battle, or the herd full and food short):
-	// one grown animal at a time is marked for slaughter.
-	if (limit !== undefined && now > (state.nextSlaughter || 0) && (count > limit || count == limit && food < 300))
-	{
-		const kept = gameState.getOwnUnits().filter(filters.byClass("Kept")).toEntityArray();
-		const grown = kept.find(ent => !ent.getMetadata(PlayerID, "slaughter") &&
-			ent.resourceSupplyAmount() >= ent.resourceSupplyMax());
-		if (grown)
-		{
-			grown.setMetadata(PlayerID, "slaughter", true);
-			state.nextSlaughter = now + 60;
-		}
-	}
+	// A full herd: grown animals slaughtered one at a time, young ones take their place.
+	fullHerdCull(gameState, state);
 
 	// Summer pasture: young animals driven to a Wagon camp.
 	if (civ.wagonCamp && now > (state.nextPasture || 0))

@@ -52,6 +52,7 @@ civilisation code (`lbk_`).
 | `tools/install.sh` | Links `mod/` into the user mod folder as `neolithic`. |
 | `tools/play.sh [--quick]` | Starts 0 A.D. with the mod (`--quick`: autostart against Petra). |
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
+| `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every Linear Pottery unit's actor has an animation for each action its template allows (gather and approach per resource subtype, attack per type, build, heal, walk, run, death). |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
@@ -105,6 +106,24 @@ given so far.
 `--camera N` (visual) moves the camera every N seconds to player 1's
 village, the largest fight between players, player 2's village, and prints a
 `[CAMERA] {json}` line at each move, for screenshots.
+
+`tools/matrix.py` plays every ordered pair of the given civilisations
+(mirrors included) on every map and seed, from a copy of `mod/` and `tools/`
+taken at the start, with one `tools/run.py` per game in parallel (`--jobs`,
+default all cores but two). Each game is scored from the last report line:
+a player's strength is its population, plus half its kills, plus 10 per
+enemy building razed or captured, plus 25 per phase above the first; a
+defeated player loses, otherwise player 1 wins when
+(strength 1 − strength 2) / (strength 1 + strength 2) is above 0.15 and
+player 2 when it is below −0.15. It prints a table per ordered pair and a
+table of points per civilisation (win 1, draw 0.5, both seats), and exits
+non-zero when a game had an error, a warning or no report.
+
+```sh
+tools/matrix.py --civs lbk,tryp,yamn --maps mainland,alpine_lakes,lorraine_plain --seeds 1,2
+tools/matrix.py --pairs yamn+lbk,lbk+yamn --seeds 1,2,3,4 --out OUT
+tools/matrix.py --summary OUT                         # the tables of a finished batch
+```
 
 Checks before a change is done: `tools/lint.sh`, `tools/run.py --validate`,
 and a few 30-minute games on different maps and seeds, all with 0 errors and
@@ -411,8 +430,8 @@ tools/make_portraits.py --keep /tmp/renders               # also keep the transp
 The mod ships a modified Petra under `mod/simulation/ai/petra/`, which replaces
 0 A.D.'s files by path, so "Petra" in game setup plays the mod. Only the
 changed files are in the mod: `_petrabot.js`, `attackManager.js`,
-`headquarters.js`, `queueplanTraining.js`, `worker.js` (0.28.0 copies, each
-change marked `NEOLITHIC`), `neolithic.js`, which holds the
+`headquarters.js`, `navalManager.js`, `queueplanTraining.js`, `worker.js`
+(0.28.0 copies, each change marked `NEOLITHIC`), `neolithic.js`, which holds the
 civilisation-specific code, and `neolithicHerders.js`, which it calls for a
 herding civilisation without fields:
 
@@ -433,17 +452,40 @@ herding civilisation without fields:
   first Barracks, so that the civic centre does not trigger rushes earlier
   than for other civilisations.
 - **Training.** A batch is spread over the free trainers one unit each
-  (`queueplanTraining.js`), since the houses have no batch discount.
+  (`queueplanTraining.js`), since the houses have no batch discount. When
+  two citizen soldiers fit a request, the second-best is trained whenever
+  the best outnumbers it more than twice (`variedSoldier`), so that Dart
+  Throwers serve beside Bowmen.
+- **Transports.** A fishing boat that carries people and is trained as a
+  transport (no worker role) counts as a transport ship
+  (`navalManager.js`): the Dugout canoe, the only boat of the mod's
+  civilisations, carries armies and settlers across water.
 - **NeolithicManager**, called each turn after Petra's headquarters: house
   upgrades (after the phase research, keeping a wood reserve), livestock
-  (Cows trained at idle byres up to the herd limit, never slaughtered:
-  `worker.js` hunters skip live `Kept` animals; the herd technologies once
-  the herd is large enough; a pen at population 20, after which Petra's own
-  corral logic trains Pigs that its gatherers slaughter), the dog (hunts near
-  the base, else scouts a widening circle), flint camps beside secondary
-  centres for civilisations that have them, and the Phase 3 ditch, from a
-  surplus (a straight ditch with a Screened gate toward the nearest enemy
-  centre, on free ground from Petra's obstruction map). For
+  (kept animals planned one at a time in the herd queue, `corral`, up to the
+  herd limit, at the trainers of the player's own civilisation; the queue
+  weighs a quarter of the field queue in Phase 1, where workers repay their
+  price faster, and as much as the field queue later; food piled up beyond
+  400 more than an animal's price trains one directly; live `Kept` animals
+  are not slaughtered, since `worker.js` hunters skip them, except that a
+  full herd has one grown animal at a time marked for slaughter every 40 s
+  so that a young one takes its place; the herd technologies once the herd
+  is large enough; a pen at population 20, after which Petra's own corral
+  logic trains Pigs that its gatherers slaughter, and for Cattle trained in
+  pens a second and third pen while the pens are busy and the herd far
+  under its limit), the dog (hunts near the base, else scouts a widening
+  circle), flint camps beside secondary centres for civilisations that have
+  them, and the Phase 3 ditch, from a surplus (a straight ditch with a
+  Screened gate toward the nearest enemy centre, on free ground from
+  Petra's obstruction map; its foundations are given to the main base so
+  that Petra's builders finish them). For every civilisation also: Healers
+  from Phase 2 (one per 15 soldiers, at most 6), which stand by the main
+  centre and guard a soldier of the largest attack under way; the monument
+  (Petra's wonder role) in the last phase once the stores hold half its
+  price in every resource, since Petra's own rule waits for the population
+  cap; the phase research given the income first while it runs. For Linear
+  Pottery also: Timber-lined wells from Phase 2, one per four fields, in the
+  middle of a group of fields no well serves, deepened in Phase 3. For
   Cucuteni–Trypillia also: idle Cattle led to graze beside the fields (the
   manure aura), a first field from population 15 (every House is a food
   dropsite, so Petra's own trigger for fields comes late), no field cap
@@ -454,10 +496,12 @@ herding civilisation without fields:
   neighbours. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
-  the food gatherers, Sheep trained directly at the pens for slaughter, kept
-  animals up to the herd limit, grown ones above it marked for slaughter
-  (the hunters skip every other live `Kept` animal), young ones driven to the
-  Wagon camp; Ox wagons trained for the wood, stone and flint gatherers,
+  the food gatherers, Sheep trained directly at the pens for slaughter (one
+  for two food gatherers, plus one), kept animals through the herd queue as
+  above (a Horse for two head of Cattle once horses are kept), young ones
+  driven to the Wagon camp; Petra's cut of support workers for
+  civilisations without fields does not apply (Herders gather meat better
+  than soldiers); Ox wagons trained for the wood, stone and flint gatherers,
   each parked at the richest resource cluster no dropsite serves and
   registered with its base as a dropsite until the cluster is exhausted; the
   Wagon camp placed on rings around the main centre (own territory only,
@@ -468,13 +512,18 @@ herding civilisation without fields:
 - **Strategy.** Secondary centres are planted by flint (`headquarters.js`),
   and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`); a
   `CIVS` entry's `phasePopulation` replaces the factors of the Phase 2
-  population and the Phase 3 workers (Yamnaya: 0.25 and 0.25).
+  population and the Phase 3 workers (Yamnaya: 0.25 and 0.25). Petra stops
+  training workers in Phase 1 once it reaches its Phase 2 population; a
+  civilisation that phases up earlier keeps training up to the 70 % mark
+  (`boomPhase1`) while the phase waits for its buildings and resources.
+  `keyTechs` lists the technologies Petra's research choice leaves out
+  (meat, herd and house technologies, among others).
 
 Petra's own defence garrisons Bowmen in attacked Screened gates, since gates
 shoot arrows per garrisoned Archer.
 
 To update Petra to a new 0 A.D. release: copy the new release's versions of
-the five files and reapply each `NEOLITHIC` block.
+the six files and reapply each `NEOLITHIC` block.
 
 ## Adding a civilisation
 

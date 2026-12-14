@@ -93,7 +93,9 @@ const ROLES = {
  *    flint outside the territory ("border");
  *  - burn (optional): houses upgraded into mounds (the templates, the mound,
  *    how many);
- *  - ditch: the wall set of the enclosure and the length of its pieces.
+ *  - ditch: the wall set of the enclosure and the length of its pieces;
+ *  - well (optional): a building with a gather aura for the fields around
+ *    it, and its deeper upgrade;
  *  - phasePopulation (optional): factors of Petra's phase-up populations;
  *  - keyTechs (optional): [technology, phase, population] researched one at
  *    a time once phase and population allow, for technologies Petra's own
@@ -102,6 +104,9 @@ const ROLES = {
  *    dropsites are wagons (neolithicHerders.js); a ditch may name the
  *    technology that unlocks it (ditch.tech).
  */
+/** Petra role (unit metadata) of the Healers the NeolithicManager trains and leads. */
+const ROLE_HEALER = "neolithicHealer";
+
 const CIVS = {
 	"lbk": {
 		"upgrades": {
@@ -112,6 +117,7 @@ const CIVS = {
 		"cattle": "units/lbk/cow",
 		"cattleTrainer": "Byre",
 		"herdTechs": [["lbk_dairying", 6], ["lbk_neighbourhood_herds", "full"]],
+		"well": { "template": "structures/lbk/well", "deep": "structures/lbk/well_deep" },
 		"ditch": {
 			"wallSet": "structures/lbk/wallset_ditch",
 			"tower": ["structures/lbk/corner_post", 9],
@@ -134,9 +140,10 @@ const CIVS = {
 		"phasePopulation": [0.25, 0.25],
 		"kurgans": { "template": "structures/yamn/kurgan", "perPhase": [0, 2, 3] },
 		"keyTechs": [
-			["yamn_milking", 1, 20],
+			["yamn_hunting_steppe", 1, 15],
+			["yamn_stockbreeding", 1, 20],
+			["yamn_milking", 1, 25],
 			["yamn_mat_tilts", 1, 35],
-			["yamn_stockbreeding", 1, 40],
 			["yamn_hide_sacks", 1, 45],
 			["yamn_horse_keeping", 2, 0],
 			["yamn_fortification_ditches", 2, 60],
@@ -157,6 +164,7 @@ const CIVS = {
 			"structures/tryp/house": ["structures/tryp/house_two_storey", 80, 2, "tryp_upper_floors"]
 		},
 		"keyTechs": [
+			["tryp_intensive_cattle", 1, 25],
 			["tryp_upper_floors", 2, 0],
 			["tryp_crucible_casting", 3, 0]
 		],
@@ -189,6 +197,16 @@ const CIVS = {
 export function isNeolithicCiv(gameState)
 {
 	return gameState.getPlayerCiv() in CIVS;
+}
+
+/**
+ * Whether the civilisation lives from its herds without fields: its support
+ * workers (Herders) then gather meat better than its soldiers, and Petra's
+ * cut of support workers for civilisations without fields does not apply.
+ */
+export function herdersWithoutFields(gameState)
+{
+	return !!CIVS[gameState.getPlayerCiv()]?.herd;
 }
 
 /**
@@ -249,6 +267,25 @@ export function soldierTrainerCount(gameState)
 		.filter(filters.isBuilt()).length;
 }
 
+/**
+ * Petra's choice among the soldiers a building can train (headquarters.js,
+ * findBestTrainableUnit, sorted best first): it would always train the
+ * same one. For the mod's civilisations, when two citizen soldiers fit the
+ * request, the second is trained whenever the best one outnumbers it more
+ * than twice, so that the roles the design gives each (Dart Throwers beside
+ * Bowmen) appear in the army.
+ */
+export function variedSoldier(gameState, units)
+{
+	if (units.length < 2 || !isNeolithicCiv(gameState))
+		return units[0][0];
+	const [first, second] = units;
+	if (!first[1].hasClass("CitizenSoldier") || !second[1].hasClass("CitizenSoldier"))
+		return first[0];
+	const count = name => gameState.countEntitiesByType(name, true);
+	return count(first[0]) > 2 * (count(second[0]) + 1) ? second[0] : first[0];
+}
+
 function mainCentre(gameState)
 {
 	return gameState.getOwnEntitiesByClass("CivCentre", true).filter(filters.isBuilt())
@@ -305,15 +342,16 @@ NeolithicManager.prototype.adjustConfig = function(gameState)
 	if (!civ)
 		return;
 	const [phase2, phase3] = civ.phasePopulation || [0.7, 1];
+	// Petra stops training workers in Phase 1 at the population where it
+	// starts the phase research; a civilisation that starts it earlier keeps
+	// growing up to Linear Pottery's threshold while the phase waits for its
+	// buildings and resources (headquarters.js, trainMoreWorkers).
+	this.Config.Economy.boomPhase1 = Math.round(this.Config.Economy.popPhase2 * Math.max(phase2, 0.7));
 	this.Config.Economy.popPhase2 = Math.round(this.Config.Economy.popPhase2 * phase2);
 	this.Config.Economy.workPhase3 = Math.round(this.Config.Economy.workPhase3 * phase3);
-	// Without fields, the herd queue (pens' animals) feeds the village: give it
-	// the field queue's weight.
-	if (civ.herd)
-	{
-		this.Config.priorities.corral = this.Config.priorities.field;
-		gameState.ai.queueManager.changePriority("corral", this.Config.priorities.corral);
-	}
+	// Healers (manageHealers): a small share, like the minor technologies'.
+	this.Config.priorities.healer = Math.round(this.Config.priorities.minorTech / 2);
+	gameState.ai.queueManager.changePriority("healer", this.Config.priorities.healer);
 };
 
 NeolithicManager.prototype.update = function(gameState, queues)
@@ -329,6 +367,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		gameState.ai.HQ.maxFields = false;
 	if (turn % 3 == 0)
 		this.upgradeHouses(gameState, civ);
+	if (civ.herd || civ.cattle)
+		this.herdPriority(gameState);
 	if (turn % 4 == 1 && civ.cattle)
 	{
 		this.manageCattle(gameState, queues, civ);
@@ -347,8 +387,7 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		this.buildFlintCamps(gameState, queues, civ);
 	if (turn % 4 == 3 && civ.herd)
 		manageHerd(gameState, queues, civ, this.herders);
-	if (civ.herd)
-		prioritisePhase(gameState, this.herders);
+	prioritisePhase(gameState, this.herders);
 	if (turn % 5 == 2 && civ.wagons)
 		manageWagons(gameState, queues, civ, this.herders);
 	if (turn % 10 == 5 && civ.wagonCamp)
@@ -357,6 +396,14 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		buildKurgans(gameState, queues, civ, this.herders);
 	if (turn % 7 == 4 && civ.keyTechs)
 		researchKeyTechs(gameState, queues, civ);
+	if (turn % 10 == 1)
+		this.manageHealers(gameState, queues);
+	if (turn % 10 == 6 && this.ditchOrdered)
+		this.adoptDitch(gameState, civ);
+	if (turn % 30 == 11)
+		this.buildMonument(gameState, queues);
+	if (turn % 10 == 8 && civ.well)
+		this.buildWells(gameState, queues, civ);
 };
 
 /**
@@ -405,24 +452,30 @@ NeolithicManager.prototype.upgradeHouses = function(gameState, civ)
 };
 
 /**
- * Livestock. Cows: one at a time at an idle byre, while the herd is under the
- * player's limit (a share of the population), food is plentiful and the
- * village has grown past its first houses; they stay in the open, giving milk
- * and growing, and are never slaughtered. Pigs: one Stock pen once the
- * village grows, then Petra's own corral logic trains them and its
- * gatherers slaughter them as any domestic animal. The herd technologies are
- * researched once the herd is large enough for them to pay.
+ * Livestock. Cows: trained through the herd queue (planKeptAnimal) at the
+ * byres, while the herd is under the player's limit; they stay in the open,
+ * giving milk and growing. A Cow costs no population and is worth its price
+ * on the hoof from birth; in Phase 1 the workers come first. Once the herd
+ * is full, grown Cows are slaughtered one at a time (fullHerdCull) and young
+ * ones take their place. Pigs: one Stock pen once the village grows, then
+ * Petra's own corral logic trains them and its gatherers slaughter them as
+ * any domestic animal; a second pen when the pens are too busy to raise the
+ * herd. The herd technologies are researched once the herd is large enough
+ * for them to pay.
  */
 NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
 {
-	if (gameState.getPopulation() >= 20 && !gameState.getOwnEntitiesByClass("Corral", true).hasEntities() &&
-		!queues.corral.hasQueuedUnits() && gameState.ai.HQ.canBuild(gameState, "structures/{civ}/corral"))
+	const pens = gameState.getOwnEntitiesByClass("Corral", true);
+	const limit = gameState.getEntityLimits().Cattle;
+	const count = gameState.getEntityCounts().Cattle || 0;
+	if (gameState.getPopulation() >= 20 && !queues.corral.hasQueuedUnits() &&
+		gameState.ai.HQ.canBuild(gameState, "structures/{civ}/corral") &&
+		(!pens.hasEntities() || civ.cattleTrainer == "Corral" && pens.length < 3 && limit !== undefined &&
+			count < limit - 4 && pens.toEntityArray().every(pen => (pen.trainingQueue() || []).length >= 2)))
 	{
 		queues.corral.addPlan(new ConstructionPlan(gameState, "structures/{civ}/corral"));
 		gameState.ai.HQ.needCorral = true;
 	}
-	const limit = gameState.getEntityLimits().Cattle;
-	const count = gameState.getEntityCounts().Cattle || 0;
 	if (civ.herdTechs && !queues.minorTech.hasQueuedUnits())
 	{
 		const available = gameState.findAvailableTech().map(tech => tech[0]);
@@ -431,14 +484,100 @@ NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
 		if (tech)
 			queues.minorTech.addPlan(new ResearchPlan(gameState, tech[0]));
 	}
-	if (limit === undefined || count >= limit || queues.corral.hasQueuedUnits() ||
-		gameState.getResources().food < 300 || gameState.getPopulation() < 20)
-		return;
-	const byre = gameState.getOwnStructures().filter(filters.byClass(civ.cattleTrainer)).filter(filters.isBuilt())
-		.toEntityArray().find(ent => !ent.trainingQueue()?.length);
-	if (byre)
-		queues.corral.addPlan(new TrainingPlan(gameState, civ.cattle, { "trainer": byre.id() }, 1));
+	fullHerdCull(gameState, this);
+	planKeptAnimal(gameState, queues, civ.cattle, civ.cattleTrainer);
 };
+
+/**
+ * One kept animal at a time is planned in the herd queue (corral), while the
+ * herd is under its limit; one animal per plan, so that each starts as soon
+ * as its price is saved. The queue's weight follows the phase
+ * (herdPriority); the phase research, whose queue weighs more, is paid
+ * first. Food that piles up in the stores (more than 400 beyond the
+ * animal's price, often held in the accounts of plans that wait for another
+ * resource) trains one directly.
+ */
+export function planKeptAnimal(gameState, queues, template, cls)
+{
+	const limit = gameState.getEntityLimits().Cattle;
+	const count = gameState.getEntityCounts().Cattle || 0;
+	if (limit === undefined || count >= limit)
+		return;
+	const trainers = keptTrainers(gameState, template, cls);
+	if (!trainers.length)
+		return;
+	const price = +gameState.getTemplate(template).get("Cost/Resources/food") || 150;
+	if (gameState.getResources().food >= price + 400)
+	{
+		trainers[0].train(gameState.getPlayerCiv(), template, 1, { "base": trainers[0].getMetadata(PlayerID, "base") });
+		return;
+	}
+	if (!queues.corral.plans.some(plan => plan.template && plan.template.hasClass("Kept")))
+		queues.corral.addPlan(new TrainingPlan(gameState, template, { "base": 0 }, 1, 1));
+}
+
+/**
+ * The herd queue's weight. In Phase 1 a worker repays its price within a
+ * minute or two and a kept animal in about six (milk and growth), so the
+ * herd gets a quarter of the field queue's weight; from Phase 2 it gets the
+ * field queue's (without fields, the herd feeds the village).
+ */
+NeolithicManager.prototype.herdPriority = function(gameState)
+{
+	const phase = gameState.currentPhase();
+	if (this.herdPhase == phase)
+		return;
+	this.herdPhase = phase;
+	this.Config.priorities.corral = phase == 1 ? Math.round(this.Config.priorities.field / 4) : this.Config.priorities.field;
+	gameState.ai.queueManager.changePriority("corral", this.Config.priorities.corral);
+};
+
+/**
+ * Whether the phase research is waiting for its resources: Petra then saves
+ * for it, and the herd waits.
+ */
+export function savingForPhase(gameState)
+{
+	const HQ = gameState.ai.HQ;
+	return !!HQ.phasing && !gameState.isResearching(gameState.getPhaseName(HQ.phasing));
+}
+
+/**
+ * Own built structures of a class that can train a template (a captured
+ * building of another civilisation may share the class but not the list),
+ * with room in their queue.
+ */
+export function keptTrainers(gameState, template, cls)
+{
+	const civ = gameState.getPlayerCiv();
+	return gameState.getOwnStructures().filter(filters.byClass(cls)).filter(filters.isBuilt()).toEntityArray()
+		.filter(ent => (ent.trainableEntities(civ) || []).indexOf(template) != -1 && (ent.trainingQueue() || []).length < 2);
+}
+
+/**
+ * A full herd no longer grows: one grown kept animal at a time (every 40 s)
+ * is marked for slaughter, so that the gatherers butcher it (twice its
+ * price) and a young one takes its place in the herd. Also after a lost
+ * battle, when the limit falls under the herd.
+ */
+export function fullHerdCull(gameState, state)
+{
+	const limit = gameState.getEntityLimits().Cattle;
+	const count = gameState.getEntityCounts().Cattle || 0;
+	const now = gameState.ai.elapsedTime;
+	if (limit === undefined || count < limit || now < (state.nextCull || 0))
+		return;
+	const marked = gameState.getOwnUnits().filter(filters.byClass("Kept")).toEntityArray()
+		.filter(ent => ent.getMetadata(PlayerID, "slaughter"));
+	if (marked.length && count <= limit)
+		return;
+	const grown = gameState.getOwnUnits().filter(filters.byClass("Kept")).toEntityArray()
+		.find(ent => !ent.getMetadata(PlayerID, "slaughter") && ent.resourceSupplyAmount() >= ent.resourceSupplyMax());
+	if (!grown)
+		return;
+	grown.setMetadata(PlayerID, "slaughter", true);
+	state.nextCull = now + 40;
+}
 
 /**
  * The Herd dog does cavalry's scouting and first hunting: when idle, it
@@ -808,6 +947,133 @@ NeolithicManager.prototype.burnHouses = function(gameState, civ)
 	});
 };
 
+/**
+ * Healers (Phase 2 and later): one per 15 soldiers, at most 6. Petra trains
+ * Healers only to guard a hero in regicide games; these stand by the main
+ * centre, where they heal the wounded, and walk with the largest army out
+ * on an attack, guarding one of its soldiers.
+ */
+NeolithicManager.prototype.manageHealers = function(gameState, queues)
+{
+	if (gameState.currentPhase() < 2)
+		return;
+	const template = gameState.applyCiv("units/{civ}/support_healer_b");
+	const healers = gameState.getOwnUnits().filter(ent => ent.getMetadata(PlayerID, "role") == ROLE_HEALER);
+	const soldiers = gameState.getOwnEntitiesByClass("Soldier", true).length;
+	const wanted = Math.min(6, Math.floor(soldiers / 15));
+	if (healers.length + queues.healer.countQueuedUnits() < wanted && !queues.healer.hasQueuedUnits() &&
+		!gameState.ai.HQ.saveResources && gameState.isTemplateAvailable(template) && gameState.findTrainers(template).hasEntities())
+		queues.healer.addPlan(new TrainingPlan(gameState, template, { "role": ROLE_HEALER, "base": 0 }, 1, 1));
+	if (!healers.hasEntities())
+		return;
+	// The largest attack under way.
+	let army;
+	for (const type in gameState.ai.HQ.attackManager.startedAttacks)
+		for (const attack of gameState.ai.HQ.attackManager.startedAttacks[type])
+			if (attack.unitCollection && (!army || attack.unitCollection.length > army.length))
+				army = attack.unitCollection;
+	const soldiersOut = army ? army.filter(filters.byClass("Soldier")).toEntityArray().filter(ent => ent.position()) : [];
+	const centre = mainCentre(gameState);
+	for (const healer of healers.values())
+	{
+		if (!healer.position() || !healer.isIdle())
+			continue;
+		if (soldiersOut.length)
+			healer.guard(soldiersOut[healer.id() % soldiersOut.length]);
+		else if (centre && SquareVectorDistance(healer.position(), centre.position()) > 40 * 40)
+			healer.move(centre.position()[0] + 15, centre.position()[1] + 15);
+	}
+};
+
+/**
+ * Foundations of the ditch are laid by one wall command, outside Petra's
+ * bases, so its builders never come to them: each is given to the main
+ * centre's base, whose builders then finish it like any foundation.
+ */
+NeolithicManager.prototype.adoptDitch = function(gameState, civ)
+{
+	const centre = mainCentre(gameState);
+	const base = centre && gameState.ai.HQ.getBaseByID(centre.getMetadata(PlayerID, "base"));
+	if (!base)
+		return;
+	const pieces = [civ.ditch.tower[0], civ.ditch.long[0], civ.ditch.gate[0]];
+	for (const foundation of gameState.getOwnFoundations().values())
+		if (foundation.getMetadata(PlayerID, "base") === undefined &&
+			pieces.indexOf(foundation.templateName().replace(/^foundation\|/, "")) != -1)
+			base.assignEntity(gameState, foundation);
+};
+
+/**
+ * The monument (Petra's wonder role): Petra plans it only near the
+ * population cap, and its queue has almost no weight, so it is never built
+ * in a game of normal length. In the last phase, once the stores hold half
+ * of its price in every resource, it is planned in the queue of economic
+ * buildings, which pays for it from then on.
+ */
+NeolithicManager.prototype.buildMonument = function(gameState, queues)
+{
+	const HQ = gameState.ai.HQ;
+	if (gameState.currentPhase() < 3 || HQ.saveResources || HQ.phasing || queues.economicBuilding.hasQueuedUnits() ||
+		gameState.getOwnEntitiesByClass("Wonder", true).hasEntities() || !HQ.canBuild(gameState, "structures/{civ}/wonder"))
+		return;
+	const template = gameState.getTemplate(gameState.applyCiv("structures/{civ}/wonder"));
+	const cost = template.cost();
+	const resources = gameState.getResources();
+	for (const res in cost)
+		if (resources[res] < cost[res] / 2)
+			return;
+	queues.economicBuilding.addPlan(new ConstructionPlan(gameState, "structures/{civ}/wonder"));
+};
+
+/**
+ * Wells among the fields (Phase 2 and later): one per four fields, on the
+ * middle of a group of fields that no well serves (the aura reaches 30 m;
+ * wells stand 60 m apart), then deepened in Phase 3 when wood and stone
+ * allow.
+ */
+NeolithicManager.prototype.buildWells = function(gameState, queues, civ)
+{
+	const well = civ.well;
+	if (gameState.currentPhase() < 2 || gameState.ai.HQ.saveResources || savingForPhase(gameState))
+		return;
+	const wells = gameState.getOwnStructures().filter(filters.byClass("Well")).toEntityArray().filter(ent => ent.position());
+	const resources = gameState.getResources();
+	if (well.deep && gameState.currentPhase() >= 3 && resources.wood > 500 && resources.stone > 300)
+	{
+		const shallow = wells.find(ent => ent.templateName() == well.template && ent.foundationProgress() === undefined &&
+			!ent.trainingQueue()?.length);
+		const now = gameState.ai.elapsedTime;
+		if (shallow && (this.ordered[shallow.id()] === undefined || now - this.ordered[shallow.id()] > 90))
+		{
+			this.ordered[shallow.id()] = now;
+			Engine.PostCommand(PlayerID, { "type": "upgrade", "entities": [shallow.id()], "template": well.deep, "queued": false });
+		}
+	}
+	const fields = gameState.getOwnEntitiesByClass("Field", true).filter(filters.isBuilt()).toEntityArray()
+		.filter(ent => ent.position());
+	if (wells.length >= Math.floor(fields.length / 4) || queues.economicBuilding.hasQueuedUnits() ||
+		resources.wood < 300 || !gameState.ai.HQ.canBuild(gameState, well.template))
+		return;
+	let best;
+	let bestCount = 2;
+	for (const field of fields)
+	{
+		const pos = field.position();
+		if (wells.some(ent => SquareVectorDistance(ent.position(), pos) < 60 * 60))
+			continue;
+		const near = fields.filter(other => SquareVectorDistance(other.position(), pos) < 30 * 30);
+		if (near.length <= bestCount)
+			continue;
+		bestCount = near.length;
+		best = [near.reduce((sum, ent) => sum + ent.position()[0], 0) / near.length,
+			near.reduce((sum, ent) => sum + ent.position()[1], 0) / near.length, field];
+	}
+	if (!best)
+		return;
+	queues.economicBuilding.addPlan(new ConstructionPlan(gameState, well.template,
+		{ "base": best[2].getMetadata(PlayerID, "base") }, [best[0], best[1]]));
+};
+
 NeolithicManager.prototype.Serialize = function()
 {
 	return {
@@ -817,7 +1083,9 @@ NeolithicManager.prototype.Serialize = function()
 		"ditchRetry": this.ditchRetry,
 		"flintCampFor": this.flintCampFor,
 		"herders": this.herders,
-		"flintCampTime": this.flintCampTime
+		"flintCampTime": this.flintCampTime,
+		"herdPhase": this.herdPhase,
+		"nextCull": this.nextCull
 	};
 };
 

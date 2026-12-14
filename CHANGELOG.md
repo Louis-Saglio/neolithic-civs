@@ -44,6 +44,12 @@
   suited to a civilisation without fields.
 - Flint, the resource that takes the place of metal, with its own icons and
   cursors.
+- `tools/matrix.py`: every ordered pair of civilisations played headless in
+  parallel on several maps and seeds, each game scored, with a win table.
+- The mod's Petra trains Healers (from Phase 2) that guard its attacking
+  army, mixes the soldiers a building trains (Dart Throwers beside Bowmen),
+  builds the monument from a surplus in the last phase, builds Linear
+  Pottery's wells among its fields, and uses Dugout canoes as transports.
 - An AI that plays Linear Pottery: 0 A.D.'s Petra with the changes the
   civilisation needs (no Barracks, growing houses, livestock, flint hamlets,
   ditches, the dog as scout).
@@ -85,8 +91,14 @@
   Master carpenter and the Arm-ring bearer are also trained at the Founders'
   longhouse.
 - The mod's Petra plays the new livestock: Cows from the byres up to the
-  herd limit, never slaughtered, the herd technologies, a Stock pen for Pigs;
-  its ditch waits for Phase 3 and a surplus.
+  herd limit, the herd technologies, a Stock pen for Pigs; its ditch waits
+  for Phase 3 and a surplus.
+- The mod's Petra fills its herd through a queue of its own (behind the
+  workers in Phase 1), replaces grown animals of a full herd by young ones,
+  builds more Cattle pens for Trypillia, keeps training Yamnaya workers
+  (Herders rather than soldiers) while its early phase research waits,
+  researches the meat and herd technologies it used to leave out, and
+  finishes the foundations of its ditch.
 - 0 A.D.'s own civilisations are hidden from game setup and from random
   civilisation choice; scenario maps that use them still load.
 
@@ -100,6 +112,9 @@
   *Communal digging*, *Drilled stone*, *Mature herds*).
 
 ### Fixed
+
+- The mod's Petra no longer orders its kept animals trained in a captured
+  building of another civilisation (an engine error).
 
 - Rally points of Linear Pottery: the flag model was missing (an error on
   every rally point).

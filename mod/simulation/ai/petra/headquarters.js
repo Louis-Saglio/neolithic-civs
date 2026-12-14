@@ -24,7 +24,8 @@ import "simulation/ai/petra/startingStrategy.js";
 import { TradeManager } from "simulation/ai/petra/tradeManager.js";
 import { VictoryManager } from "simulation/ai/petra/victoryManager.js";
 // NEOLITHIC
-import { colonyOnNeutralGround, isNeolithicCiv, phaseClassPlacedByNeolithic } from "simulation/ai/petra/neolithic.js";
+import { colonyOnNeutralGround, herdersWithoutFields, isNeolithicCiv, phaseClassPlacedByNeolithic, variedSoldier } from
+	"simulation/ai/petra/neolithic.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
 /**
@@ -460,7 +461,10 @@ Headquarters.prototype.trainMoreWorkers = function(gameState, queues)
 
 	if (this.saveResources && numberTotal > this.Config.Economy.popPhase2 + 10)
 		return;
-	if (numberTotal > this.targetNumWorkers || (numberTotal >= this.Config.Economy.popPhase2 &&
+	// NEOLITHIC: a civilisation that phases up early keeps growing in Phase 1
+	// up to boomPhase1 (neolithic.js, adjustConfig) while the phase waits.
+	if (numberTotal > this.targetNumWorkers ||
+		(numberTotal >= (this.Config.Economy.boomPhase1 || this.Config.Economy.popPhase2) &&
 		this.currentPhase == 1 && !gameState.isResearching(gameState.getPhaseName(2))))
 		return;
 	if (numberQueued > 50 || (numberOfQueuedSupports > 20 && numberOfQueuedSoldiers > 20) || numberInTraining > 15)
@@ -474,7 +478,8 @@ Headquarters.prototype.trainMoreWorkers = function(gameState, queues)
 
 	let supportRatio = this.supportRatio;
 	let alpha = 0.85;
-	if (!gameState.isTemplateAvailable(gameState.applyCiv("structures/{civ}/field")))
+	// NEOLITHIC: herders without fields gather meat better than soldiers.
+	if (!gameState.isTemplateAvailable(gameState.applyCiv("structures/{civ}/field")) && !herdersWithoutFields(gameState))
 		supportRatio = Math.min(this.supportRatio, 0.1);
 	if (this.attackManager.rushNumber < this.attackManager.maxRushes ||
 		this.attackManager.upcomingAttacks[AttackPlan.TYPE_RUSH].length)
@@ -589,7 +594,8 @@ Headquarters.prototype.findBestTrainableUnit = function(gameState, classes, requ
 		}
 		return -aValue/aCost + bValue/bCost;
 	});
-	return units[0][0];
+	// NEOLITHIC: a mixed army (the second-best soldier when the best one is plenty).
+	return variedSoldier(gameState, units);
 };
 
 /**

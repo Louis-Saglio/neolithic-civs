@@ -525,9 +525,10 @@ shaped to suit the AI.
   Longhouses to stages 2 and 3, and use stage-3 Longhouses as food dropsites
   and trainers.
 - **Cattle.** Petra must train Cows in the byres up to the herd limit, never
-  slaughter its live Cows, research the herd technologies once the herd is
-  large enough, and build a Stock pen for Pigs, which its gatherers
-  slaughter as any domestic animal.
+  slaughter a growing Cow (a full herd replaces its grown Cows by young
+  ones), research the herd technologies once the herd is large enough, and
+  build a Stock pen for Pigs, which its gatherers slaughter as any domestic
+  animal.
 - **Flint.** Petra must plant Daughter hamlets beside distant flint (the
   producer settlement aura).
 - **Ditch and palisade.** Petra builds walls rarely; it must build the Phase 3
