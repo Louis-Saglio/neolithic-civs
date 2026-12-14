@@ -467,7 +467,7 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 | Vehicles of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py` (the Yamnaya wagons, the Trypillia ox sledge), seen from behind the vehicle with its team beyond | `units/<civ>/<template>.png`, 256 px |
 | Structures of other civilisations | a modelled scene registered with `structure(name, civ)` in `tools/blender/tech_icons.py` (the Yamnaya Carved stela, Great kurgan, Exchange ground, Smith's hearth), lit like the technology icons | `structures/<civ>/<template>.png`, 256 px |
 | Village phase | the scene `neolithic/phase_village` (a hearth lit in a clearing, badge I), shared by the mod's civilisations | `technologies/neolithic/phase_village.png`, set by hand in `phase_village.json` |
-| Resources | a scene registered with `resource_icon(name)` in `tools/blender/tech_icons.py`: Stone (fieldstones and a grinding slab), Flint (`metal`: a knapped core, a nodule in its cortex, blades) | `../icons/resources/<name>.png` 64 px and `<name>_small.png` 16 px, transparent |
+| Resources | a scene registered with `resource_icon(name)` in `tools/blender/tech_icons.py`: Stone (fieldstones and a grinding slab), Flint (`metal`: a knapped core, a nodule in its cortex, blades), Population (a Linear Pottery man and woman, head and shoulders) | `../icons/resources/<name>.png` 64 px and `<name>_small.png` 16 px, transparent |
 
 ```sh
 tools/make_portraits.py                                  # everything (about two minutes)

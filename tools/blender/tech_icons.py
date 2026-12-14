@@ -3762,3 +3762,11 @@ def _resource_flint(p):
     place(core, (-0.1, 0.05, 0.18))
     place(flint_blade(p, length=0.5, width=0.085, seed=4), (0.08, -0.22, 0.02), (0, 0, 18))
     place(flint_blade(p, length=0.42, width=0.075, seed=5), (0.2, -0.08, 0.02), (0, 0, 32))
+
+
+@resource_icon("population", frame={"azimuth": -8, "elevation": 6, "lens": 90, "crop_bottom": 0.76, "margin": 0.0})
+def _resource_population(_p):
+    # Population: a man and a woman of the mod's people, head and shoulders (the vanilla icon is a classical
+    # couple).
+    actor("units/neolithic/lbk/woman.xml", (0.42, 0.45, 0), heading=-14, prefer=("lbk_dress_02",))
+    actor("units/neolithic/lbk/unarmed_male.xml", (-0.38, 0.0, 0), heading=12)
