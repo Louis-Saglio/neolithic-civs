@@ -17,6 +17,7 @@ import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
  *  - wagons: { template, perGatherers, max };
  *  - wagonCamp: template of a secondary centre built in own territory only;
  *  - kurgans: { template, perPhase: [wanted in phase 1, 2, 3] };
+ *  - earlyForge: population from which the forge is built in Phase 1;
  *  - keyTechs: [[technology, phase, population]...].
  * The state (parked wagons, retry times) lives in the manager and is
  * serialised with it. Nothing here changes the game.
@@ -106,31 +107,39 @@ export function manageHerd(gameState, queues, civ, state)
 	const flock = gameState.getOwnUnits().filter(filters.byType(herd.slaughter)).length +
 		queuedCount(gameState, herd.slaughter);
 	// Petra sends gatherers to food only where there is food to gather, so the
-	// flock is kept up with the pens (two per pen) as well as with the food
-	// gatherers: a flock sized on the gatherers alone shrinks with them.
-	const wantedFlock = Math.min(4 * builtPens.length + 2, Math.max(4, foodGatherers, 2 * builtPens.length));
+	// flock is kept up with the pens (one per pen) as well as with the food
+	// gatherers: a flock sized on the gatherers alone shrinks with them. A
+	// gatherer takes a few minutes to butcher an animal that a pen replaces
+	// in 20 s: one standing animal per two food gatherers is enough, and more
+	// would hold food that the village needs for workers and soldiers.
+	const wantedFlock = Math.min(4 * builtPens.length + 2,
+		Math.max(4, Math.ceil(foodGatherers / 2), builtPens.length));
 	const price = +gameState.getTemplate(herd.slaughter).get("Cost/Resources/food") || 50;
 	for (let missing = wantedFlock - flock; missing > 0 && food >= price && freePens.length;)
 	{
-		// Batches of up to five when the food allows: each further animal of a
-		// batch comes cheaper in time (BatchTimeModifier).
-		const batch = Math.min(missing, 5, Math.floor(food / price));
+		// Batches of up to five when the stores hold food to spare (each further
+		// animal of a batch comes cheaper in time, BatchTimeModifier), else one
+		// or two, so that the workers' training is not starved.
+		const batch = Math.min(missing, food >= 400 ? 5 : 2, Math.floor(food / price));
 		freePens.shift().train(civCode, herd.slaughter, batch, { "base": builtPens[0].getMetadata(PlayerID, "base") });
 		food -= batch * price;
 		missing -= batch;
 	}
 
 	// Kept animals up to their limits, once the village feeds itself,
-	// through the herd queue (neolithic.js): cattle up to the herd limit,
-	// then horses (a limit of their own) once they are kept.
+	// through the herd queue (neolithic.js): once horses are kept, a horse
+	// for two head of cattle, or whenever the cattle herd is full, up to the
+	// horses' own limit.
 	const now = gameState.ai.elapsedTime;
 	if (gameState.getPopulation() >= herd.minPopForHerd)
 	{
 		const limits = gameState.getEntityLimits();
 		const counts = gameState.getEntityCounts();
 		const horse = herd.kept[1];
-		const cattleFull = (counts.Cattle || 0) >= (limits.Cattle ?? Infinity);
-		const template = horse && cattleFull && gameState.isResearched(herd.horseTech) ? horse : herd.kept[0];
+		const cattle = counts.Cattle || 0;
+		const horses = counts.Horse || 0;
+		const horseRoom = horse && gameState.isResearched(herd.horseTech) && horses < (limits.Horse ?? 0);
+		const template = horseRoom && (cattle >= (limits.Cattle ?? Infinity) || 2 * horses < cattle) ? horse : herd.kept[0];
 		planKeptAnimal(gameState, queues, template, "Corral");
 	}
 
@@ -410,6 +419,20 @@ export function buildKurgans(gameState, queues, civ, state)
 		return;
 	queues.economicBuilding.addPlan(new ConstructionPlan(gameState, config.template,
 		{ "base": centre.getMetadata(PlayerID, "base") }, pos));
+}
+
+/**
+ * The forge early, for a civilisation whose gathering technologies are at its
+ * forge (the Yamnaya Smith's hearth: wood and flint): Petra's own rule waits
+ * for a Market and a population of popForForge, which comes in Phase 2 or
+ * later, so the Phase 1 gathering technologies would wait as long.
+ */
+export function buildEarlyForge(gameState, queues, civ)
+{
+	if (gameState.getPopulation() < civ.earlyForge || gameState.getOwnEntitiesByClass("Forge", true).hasEntities() ||
+		queues.economicBuilding.hasQueuedUnits() || !gameState.ai.HQ.canBuild(gameState, "structures/{civ}/forge"))
+		return;
+	queues.economicBuilding.addPlan(new ConstructionPlan(gameState, "structures/{civ}/forge"));
 }
 
 /**

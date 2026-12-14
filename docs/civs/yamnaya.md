@@ -133,7 +133,7 @@ camps fill it), field, tower, dock (section 10).
 | **Chief's bowman** | Champion; `template_unit_champion_infantry_archer` | bow, flint arrowheads | 3 | Walled central place | Range +10 %, HP −10 %; cost as Mace-bearer; no copper | §7 (arrowheads); an elite archer is a hypothesis |
 | **Cattle** | Kept animal; the cow of the cores (`gaia/fauna_cattle_cow_trainable`) | — | **1** (vanilla: phase 3) | Stock pen | Cost 150 food, born carrying 150 food and fattening to 300 (2 food per 8 s, 10 min); milk 1 food per 5 s wherever it stands; counts in the herd limit | §5 (cattle 60–66 % of bones at Mikhailovka; milk proteins) |
 | **Horse** | Kept animal; `gaia/fauna_horse_trainable` | — | 2 (tech) | Stock pen | Cost 100 food, 50 s; born carrying 100, fattening to 200 at the cattle's rate; walk speed 5.0 (cattle 2.5); no milk before *Mare's milk*. A limit of its own beside the cattle herd: 6, +6 per Wagon camp, so that horses add to the herd instead of taking the places of cows (which give milk from phase 1 and carry 300). The herd that keeps up with the wagons to the summer pastures and escapes a raid | §5, §8 (horses kept, eaten, milked) |
-| **Sheep** | Slaughter animal; `gaia/fauna_sheep_trainable` | — | 1 | Stock pen | Cost 50 food, 20 s, 100 meat at once; no fattening, no milk; sheep and goat looks of one animal. At 20 s a Stock pen makes 5 food/s gross (2.5 net) and feeds four Herders, about what a pig pen of the farmers feeds |  §5 (sheep/goat 32 % of bones, 65 % of grave sacrifices) |
+| **Sheep** | Slaughter animal; `gaia/fauna_sheep_trainable` | — | 1 | Stock pen | Cost 50 food, 20 s, 150 meat at once; no fattening, no milk; sheep and goat looks of one animal. The staple of a people without fields: at three times its price a Herder keeps two thirds of what it butchers (0.83 food/s; the farmers' Pig returns 2.5 times its price as a side dish), and at 20 s a Stock pen makes 7.5 food/s gross and feeds six Herders |  §5 (sheep/goat 32 % of bones, 65 % of grave sacrifices) |
 | **Heroes** (4) | section 8 | | 3 | Walled central place | | §10 |
 
 10 trained human or working units, 3 animals, 4 heroes.
@@ -252,9 +252,9 @@ towers, stone walls.
 
 **Expected economy, per food worker** (nominal, before walking; to measure in
 self-play): a vanilla or Linear Pottery farmer without technology makes 0.50
-food/s; a Herder on Sheep (50 food → 100 meat, meat ×1.25) 0.63, 0.75 after
-*Large flint bifaces*; a Stock pen makes a Sheep every 20 s (5 food/s gross)
-and feeds four Herders; a Herder on a grown Cow (150 → 300) 0.63 from meat
+food/s; a Herder on Sheep (50 food → 150 meat, meat ×1.25) 0.83, 1.0 after
+*Large flint bifaces*; a Stock pen makes a Sheep every 20 s (7.5 food/s
+gross) and feeds six Herders; a Herder on a grown Cow (150 → 300) 0.63 from meat
 plus 120 food of milk given while it grew; milk itself takes no worker, 0.2
 food/s per Cow (0.36 with both dairy technologies). At 100 population the
 limit is 40 head: 8 food/s of milk (14.4 with technologies) for 6,000 food of
@@ -489,16 +489,21 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
 
 - **Food without fields**: Petra's economy expects fields. It feeds itself
   from Sheep trained at the Stock pens for slaughter (a pen per four food
-  gatherers, Sheep in batches of up to five), berries and game, keeps
-  a herd of Cattle up to the herd limit for milk, then Horses up to theirs,
-  and slaughters grown Cattle of a full herd so that young ones replace
-  them.
+  gatherers, one standing Sheep per two food gatherers, in batches of up
+  to five when food is to spare), berries and game, keeps
+  a herd of Cattle up to the herd limit for milk and Horses up to theirs (a
+  Horse for two head of Cattle), and slaughters grown Cattle of a full herd
+  so that young ones replace them.
 - **Wagons as dropsites and dwellings**: Petra trains Ox wagons for its wood,
   stone and flint gatherers (vanilla Petra already moves mobile dropsites to
   its gatherers), and counts Tilt wagons as housing.
 - **Wagon camps in own territory**: Petra's expansion looks for neutral
   ground; the Wagon camp is placed inside the territory, at the distance its
   restriction asks.
+- **Gathering technologies at the Smith's hearth**: Petra builds its forge
+  only after a Market and at a large population; the Yamnaya build the
+  Smith's hearth in phase 1 (from population 20) for its wood and flint
+  technologies.
 - **Phase 3** requires a Wagon camp and two Kurgans: Petra builds the Kurgans
   in Phase 2 (two, a third in Phase 3).
 - **Slow growth**: without fields the population grows slowly; Petra phases

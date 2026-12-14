@@ -125,7 +125,9 @@
   researches the meat and herd technologies it used to leave out, and
   finishes the foundations of its ditch. Animals raised in pens no longer
   stop its worker training, and the Yamnaya flock and pens no longer shrink
-  with the food gatherers.
+  with the food gatherers. The Yamnaya build their Smith's hearth in Phase 1
+  for its wood and flint technologies, and train Horses beside a full
+  cattle herd.
 - 0 A.D.'s own civilisations are hidden from game setup and from random
   civilisation choice; scenario maps that use them still load.
 - Balance between the three civilisations, after a review of the built
@@ -134,7 +136,9 @@
   instead of 5 (7.1 damage/s against a melee soldier, the Adze-man 8.3);
   the first dairy technology of every civilisation gives +0.5 milk for
   200 food and 100 wood (Linear Pottery's *Dairying* gave +1, the Yamnaya
-  *Milking* +25 %); Yamnaya wood technologies +25 % instead of +15 %, Phase 2
+  *Milking* +25 %); Cucuteni–Trypillia *Polished Stone Axes* and
+  *Wedge-split Timber* +25 % wood instead of +15 %; Yamnaya wood
+  technologies +25 % instead of +15 %, Phase 2
   500 food and 350 wood (650 food), Phase 3 400 stone and 400 flint (600
   each), *Large flint bifaces* also +20 % meat for Herders, *Goosefoot and
   amaranth* +30 % fruit.
@@ -176,10 +180,12 @@
 - The Potters' Kiln and the Smith's hearth can be built in Phase 1, as their
   designs say (they kept the Phase 2 requirement of 0 A.D.'s forge), so the
   Yamnaya have their gathering and weapon technologies in Phase 1.
-- Yamnaya Sheep train in 20 s instead of 40 s: a Stock pen feeds four
-  Herders instead of two. The mod's Petra builds a Stock pen per four food
-  gatherers (at most three per phase) and trains Sheep in batches of up to
-  five.
+- Yamnaya Sheep train in 20 s instead of 40 s and carry 150 meat instead
+  of 100: a Herder keeps two thirds of what it butchers and a Stock pen
+  feeds six Herders instead of two. The mod's Petra builds a Stock pen per
+  four food gatherers (at most three per phase), keeps one standing Sheep
+  per two food gatherers instead of one per gatherer, and trains them in
+  batches of up to five when food is to spare.
 - Linear Pottery walls: men posted on the Ditch and palisade and the Screened
   gate stand on an earth bank behind the stakes instead of floating 9.5 m up;
   burnt wall pieces no longer throw 40 m poles and keep their ditch. The

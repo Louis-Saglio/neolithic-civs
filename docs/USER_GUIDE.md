@@ -143,12 +143,12 @@ the herds, resources go into ox wagons, and burial mounds hold the land.
 instead of chickens.
 
 **Food.** Build Stock pens: they are the food dropsites and raise the animals.
-**Sheep** (50 food) are for slaughter: 100 meat each, butchered at once.
+**Sheep** (50 food) are for slaughter: 150 meat each, butchered at once.
 **Cattle** (from Phase 1) and **Horses** (after *Horse keeping*, Phase 2) are
 kept: a Cow grows from 150 to 300 food in 10 minutes and gives milk wherever
 it stands; Horses walk twice as fast and give milk after *Mare's milk*. Cattle
 are limited to one head per 2.5 population, Horses to 6 plus 6 per Wagon camp.
-A Stock pen raises a Sheep every 20 s, enough for four Herders. Herders leave
+A Stock pen raises a Sheep every 20 s, enough for six Herders. Herders leave
 live Cattle and Horses alone unless ordered to slaughter one. Berries and game
 complete the food. *Milking* and *Soured milk and cheese* raise the milk.
 

@@ -229,8 +229,8 @@ feasting technology for it is not needed.
 
 | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|
-| Polished Stone Axes (`gather_lumbering_ironaxes`) | 1 | 150 food, 50 stone | wood gather +15 % | polished stone axes and adzes (§5.3, §6) |
-| Wedge-split Timber | 2 | 200 food, 100 wood | wood gather +15 % | daub with imprints of split ash and oak timbers (§3.2) |
+| Polished Stone Axes (`gather_lumbering_ironaxes`) | 1 | 150 food, 50 stone | wood gather +25 % (as Linear Pottery's per phase: the civilisation with the largest wood bills had −16 % wood per worker in phase 1 and −26 % in phase 3) | polished stone axes and adzes (§5.3, §6) |
+| Wedge-split Timber | 2 | 200 food, 100 wood | wood gather +25 % | daub with imprints of split ash and oak timbers (§3.2) |
 | Copper Axes and Adzes | 3 | 300 food, 200 flint | wood gather +15 % | copper flat axes and axe-adzes (§6) |
 | Ground-stone Working (`gather_mining_slaves` slot) | 2 | 200 food, 100 wood | stone gather +25 % | querns, hammerstones, polished and shaft-hole axes; ground-stone sources unknown (§5.3, §6) |
 | Leather Carrying Bags (`gather_capacity_basket`) | 2 | 200 food, 100 wood | workers +5 capacity for every resource | tanning attested (§4) — bags *hypothesis* |

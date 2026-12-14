@@ -559,15 +559,16 @@ herding civilisation without fields:
   neighbours. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
-  the food gatherers (one per four, what a pen feeds) and to the population
-  (one per 12), at most three per phase reached; Sheep trained directly at
-  the pens for slaughter in batches of up to five (as many as the food
-  gatherers, and at
-  least two per pen: Petra sends gatherers to food only where there is food
-  to gather, so a flock sized on the gatherers alone shrinks with them),
-  kept animals through the herd queue as
-  above (Cattle up to the herd limit, then Horses up to their own limit;
-  each animal's limit is the entity limit of its training category), young ones
+  the food gatherers (one per four) and to the population (one per 12), at
+  most three per phase reached; Sheep trained directly at the pens for
+  slaughter, one standing per two food gatherers and at least one per pen
+  (Petra sends gatherers to food only where there is food to gather, so a
+  flock sized on the gatherers alone shrinks with them; more standing
+  animals hold food the village needs for workers), in batches of up to
+  five when the stores hold 400 food, else one or two; kept animals through the herd queue as
+  above (once horses are kept, a Horse for two head of Cattle, or whenever
+  the cattle herd is full, up to the Horses' own limit; each animal's limit
+  is the entity limit of its training category), young ones
   driven to the Wagon camp; Petra's cut of support workers for
   civilisations without fields does not apply (Herders gather meat better
   than soldiers); Ox wagons trained for the wood, stone and flint gatherers,
@@ -576,7 +577,9 @@ herding civilisation without fields:
   Wagon camp placed on rings around the main centre (own territory only,
   which Petra's expansion cannot place: `headquarters.js` skips such a colony
   and the `WagonCamp` phase requirement); Kurgans up to the number each phase
-  wants; the technologies Petra does not value; the phase research gets the
+  wants; the Smith's hearth (Petra's forge) from population 20 in Phase 1,
+  since it holds the wood and flint technologies and Petra's own rule waits
+  for a Market (`earlyForge`); the technologies Petra does not value; the phase research gets the
   income first while it runs.
 - **Strategy.** Secondary centres are planted by flint (`headquarters.js`),
   and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`); a

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Sheep: the slaughter animal (section 5): 50 food, 20 s, 100 meat at once; no fattening, no milk.
-  20 s makes one Stock pen feed four Herders (5 food/s gross), as a pig pen of the farmers feeds five.
+  Sheep: the slaughter animal (section 5): 50 food, 20 s, 150 meat at once; no fattening, no milk.
+  The staple of a people without fields: three times its price, so that a Herder keeps two thirds of
+  what it butchers (0.83 food/s), and 20 s, so that one Stock pen (7.5 food/s gross) feeds six Herders.
   One animal with sheep and goat looks. No corral aura.
 -->
 <Entity parent="gaia/fauna_sheep_trainable">
@@ -18,6 +19,9 @@
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
+  <ResourceSupply>
+    <Max>150</Max>
+  </ResourceSupply>
   <VisualActor>
     <Actor>fauna/neolithic/yamn_sheep.xml</Actor>
   </VisualActor>

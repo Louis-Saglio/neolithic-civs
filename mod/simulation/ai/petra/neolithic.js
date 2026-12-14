@@ -1,8 +1,8 @@
 import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
-import { buildKurgans, buildWagonCamp, manageHerd, manageWagons, prioritisePhase, researchKeyTechs } from
-	"simulation/ai/petra/neolithicHerders.js";
+import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons, prioritisePhase,
+	researchKeyTechs } from "simulation/ai/petra/neolithicHerders.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
@@ -97,7 +97,7 @@ const ROLES = {
  *  - keyTechs (optional): [technology, phase, population] researched one at
  *    a time once phase and population allow, for technologies Petra's own
  *    research choice would leave out (neolithicHerders.js);
- *  - herd, wagons, wagonCamp, kurgans: herders without fields whose
+ *  - herd, wagons, wagonCamp, kurgans, earlyForge: herders without fields whose
  *    dropsites are wagons (neolithicHerders.js); a ditch may name the
  *    technology that unlocks it (ditch.tech).
  */
@@ -136,6 +136,7 @@ const CIVS = {
 		"wagonCamp": "structures/yamn/wagon_camp",
 		"phasePopulation": [0.25, 0.25],
 		"kurgans": { "template": "structures/yamn/kurgan", "perPhase": [0, 2, 3] },
+		"earlyForge": 20,
 		"keyTechs": [
 			["yamn_hunting_steppe", 1, 15],
 			["yamn_stockbreeding", 1, 20],
@@ -383,6 +384,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		buildWagonCamp(gameState, queues, civ, this.herders);
 	if (turn % 10 == 9 && civ.kurgans)
 		buildKurgans(gameState, queues, civ, this.herders);
+	if (turn % 10 == 3 && civ.earlyForge)
+		buildEarlyForge(gameState, queues, civ);
 	if (turn % 7 == 4 && civ.keyTechs)
 		researchKeyTechs(gameState, queues, civ);
 	if (turn % 10 == 1)
