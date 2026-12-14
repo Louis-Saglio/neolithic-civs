@@ -495,17 +495,18 @@ def paddle(atlas: Atlas) -> MeshBuilder:
 def leister(atlas: Atlas) -> MeshBuilder:
     """Fish spear: a long hazel shaft with three barbed bone points lashed at its head."""
     b = MeshBuilder()
-    haft(b, atlas, [(0, 0, -0.9), (0, 0, 0.3), (0, 0, 1.1)], [0.014, 0.015, 0.013], seed=24)
-    for k, dx in enumerate((-0.025, 0.0, 0.025)):
+    # Drawn thicker than a real one (2 cm shaft) so that it does not vanish at the game's distance.
+    haft(b, atlas, [(0, 0, -0.9), (0, 0, 0.3), (0, 0, 1.1)], [0.02, 0.021, 0.018], seed=24)
+    for k, dx in enumerate((-0.03, 0.0, 0.03)):
         b.tube(
-            [(dx * 0.6, 0, 1.06), (dx, 0, 1.18), (dx * 1.2, 0, 1.28)],
-            [0.008, 0.006, 0.001],
+            [(dx * 0.6, 0, 1.06), (dx, 0, 1.2), (dx * 1.2, 0, 1.32)],
+            [0.012, 0.009, 0.0015],
             5,
             atlas.uv("antler"),
             cap=atlas.uv("antler", 0.3, 0.3, 0.7, 0.7),
             seed=25 + k,
         )
-    lashing(b, atlas, (0, 0, 1.08), "z", 0.022, 3, 0.015, thickness=0.005)
+    lashing(b, atlas, (0, 0, 1.08), "z", 0.028, 3, 0.015, thickness=0.006)
     return b
 
 
@@ -944,7 +945,7 @@ def headband(atlas: Atlas) -> MeshBuilder:
     b.tube(list(path), [(0.012, 0.004)] * 24, 6, atlas.uv("ochre_hide"), closed=True, seed=90)
     n = len(path)
     centre_p = path.mean(axis=0)
-    up = to_prop_frame(model, "helmet", np.array([(*centre, 0, 1, 0), centre]))
+    up = to_prop_frame(model, "helmet", np.array([centre + np.array((0.0, 1.0, 0.0)), centre]))
     up = (up[0] - up[1]) / np.linalg.norm(up[0] - up[1])
     for k in (n // 6, n - n // 6):  # tusks hanging at the temples, their points curving forward
         base = path[k]
