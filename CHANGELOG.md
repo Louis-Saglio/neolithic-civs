@@ -11,6 +11,24 @@
   Women, Herd dog, Adze-men, Bowmen, Elders, Exchange carriers, Dugout canoe,
   three champions and three heroes; its technologies, bonuses and team bonus.
   Two cows replace the starting chickens on random maps.
+- The Yamnaya, the second playable civilisation: herders without fields
+  (Pontic–Caspian steppe, 3300–2600 BC). Valley camp, Wagon camp, Mat tent,
+  Pit-house, Stock pen as food dropsite, Feasting ground, Smith's hearth,
+  Exchange ground, Kurgans that root their territory, Carved stelae, Ditch and
+  bank, Walled central place, Great kurgan; Herders, Ox wagons (mobile
+  dropsites, and housing as Tilt wagons), Trade wagons, Archers, Axe-hammer
+  warriors, Dart throwers, Herd dogs, Ritual elders, three champions and four
+  heroes; Cattle and Horses kept for milk under a herd limit, Sheep for
+  slaughter; 47 technologies, the civilisation bonus and the emblem. Hide
+  clothing on the Linear Pottery bodies; the buildings use 0 A.D. models as
+  stand-ins. Three Sheep replace the starting chickens on random maps.
+- Shared parents for the items common to several civilisations
+  (`template_core_*`): bowman, axe-hammer warrior, healer, herd dog, the plain
+  ditch with its end and causeway.
+- Petra plays the Yamnaya: food from Sheep and the herd, Ox wagons parked at
+  the resources as dropsites, the Wagon camp placed in its own territory,
+  Kurgans for Phase 3, the herding technologies, and phase-up populations
+  suited to a civilisation without fields.
 - Flint, the resource that takes the place of metal, with its own icons and
   cursors.
 - An AI that plays Linear Pottery: 0 A.D.'s Petra with the changes the

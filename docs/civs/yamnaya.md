@@ -492,7 +492,9 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
 - **Wagon camps in own territory**: Petra's expansion looks for neutral
   ground; the Wagon camp is placed inside the territory, at the distance its
   restriction asks.
-- **Phase 3** requires a Wagon camp and two Kurgans; Kurgans are built up to
-  their limit.
+- **Phase 3** requires a Wagon camp and two Kurgans: Petra builds the Kurgans
+  in Phase 2 (two, a third in Phase 3).
+- **Slow growth**: without fields the population grows slowly; Petra phases
+  up at a lower population than for a farming civilisation.
 - **No towers**: Petra's defence relies on the Valley camp, the Walled central
   place, archers and garrisoned kurgans.

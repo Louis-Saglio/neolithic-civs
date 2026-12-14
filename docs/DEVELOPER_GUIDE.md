@@ -55,7 +55,8 @@ civilisation code (`lbk_`).
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every Linear Pottery unit's actor has an animation for each action its template allows (gather and approach per resource subtype, attack per type, build, heal, walk, run, death). |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
-| `tools/make_icons.py` | Draws the Flint resource icons, the emblem and its background. |
+| `tools/make_icons.py` | Draws the Flint resource icons, the civilisations' emblems and their backgrounds. |
+| `tools/make_hide_skins.py` | Recolours the Linear Pottery clothing textures into the Yamnaya hide clothing. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
 | `tools/build_skins.py` | Re-dyes 0 A.D.'s citizen textures into the Linear Pottery clothes (linen, hide) and faces (ochre). |
@@ -397,8 +398,9 @@ The mod ships a modified Petra under `mod/simulation/ai/petra/`, which replaces
 0 A.D.'s files by path, so "Petra" in game setup plays the mod. Only the
 changed files are in the mod: `_petrabot.js`, `attackManager.js`,
 `headquarters.js`, `queueplanTraining.js`, `worker.js` (0.28.0 copies, each
-change marked `NEOLITHIC`), and `neolithic.js`, which holds the
-civilisation-specific code:
+change marked `NEOLITHIC`), `neolithic.js`, which holds the
+civilisation-specific code, and `neolithicHerders.js`, which it calls for a
+herding civilisation without fields:
 
 - **Roles.** Petra asks for buildings by vanilla template name
   (`structures/{civ}/house`); `ROLES` maps them to each civilisation's own.
@@ -423,8 +425,23 @@ civilisation-specific code:
   surplus (a straight ditch with a Screened gate toward the nearest enemy
   centre, on free ground from Petra's obstruction map). Its state is
   serialised with Petra's.
+- **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
+  `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
+  the food gatherers, Sheep trained directly at the pens for slaughter, kept
+  animals up to the herd limit, grown ones above it marked for slaughter
+  (the hunters skip every other live `Kept` animal), young ones driven to the
+  Wagon camp; Ox wagons trained for the wood, stone and flint gatherers,
+  each parked at the richest resource cluster no dropsite serves and
+  registered with its base as a dropsite until the cluster is exhausted; the
+  Wagon camp placed on rings around the main centre (own territory only,
+  which Petra's expansion cannot place: `headquarters.js` skips such a colony
+  and the `WagonCamp` phase requirement); Kurgans up to the number each phase
+  wants; the technologies Petra does not value; the phase research gets the
+  income first while it runs.
 - **Strategy.** Secondary centres are planted by flint (`headquarters.js`),
-  and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`).
+  and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`); a
+  `CIVS` entry's `phasePopulation` replaces the factors of the Phase 2
+  population and the Phase 3 workers (Yamnaya: 0.25 and 0.25).
 
 Petra's own defence garrisons Bowmen in attacked Screened gates, since gates
 shoot arrows per garrisoned Archer.
@@ -442,6 +459,6 @@ the five files and reapply each `NEOLITHIC` block.
 3. Art: reuse or add actors under `mod/art/`; icons from 0 A.D. where none
    exist. `tools/check_assets.py` lists what is missing.
 4. AI: add the civilisation to `ROLES` and `CIVS` in
-   `mod/simulation/ai/petra/neolithic.js`.
+   `mod/simulation/ai/petra/neolithic.js` (the keys are listed above `CIVS`).
 5. Run `tools/lint.sh`, `tools/run.py --validate --civ <code>`, then
    30-minute games on several maps (`tools/run.py --civ <code>`).

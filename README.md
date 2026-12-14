@@ -6,9 +6,11 @@ Cahokia, Māori, and more), played against each other with 0 A.D.'s mechanics.
 Each civilisation's units, buildings, technologies and looks come from what
 archaeology knows of its culture.
 
-One civilisation is playable: **Linear Pottery** (central Europe,
-5500–4900 BC), against a human or against 0 A.D.'s AI. The others are at the
-research and design stage. Many models are stand-ins.
+Playable civilisations, against a human or against 0 A.D.'s AI:
+**Linear Pottery** (central Europe, 5500–4900 BC) and the **Yamnaya**
+(Pontic–Caspian steppe, 3300–2600 BC), herders without fields who live from
+their herds and wagons. The others are at the research and design stage. Many
+models are stand-ins.
 
 ## Quick start
 
@@ -23,7 +25,7 @@ tools/play.sh --quick   # straight into Linear Pottery against the AI
 ## Documentation
 
 - [User guide](docs/USER_GUIDE.md): installing, starting a game, playing
-  Linear Pottery.
+  each civilisation.
 - [Developer guide](docs/DEVELOPER_GUIDE.md): layout of the mod, tools,
   tests, the new code and the AI.
 - [Changelog](CHANGELOG.md).

@@ -25,10 +25,10 @@ tools/play.sh --quick             # Linear Pottery against Linear Pottery (AI), 
 tools/play.sh --quick --map alpine_lakes --seed 7 --size 320
 ```
 
-From the main menu: Single player > Matches. The game setup offers Linear
-Pottery only; 0 A.D.'s own civilisations are hidden, and "Random" picks among
+From the main menu: Single player > Matches. The game setup offers the mod's
+civilisations only; 0 A.D.'s own civilisations are hidden, and "Random" picks among
 the mod's civilisations. Random maps are the intended maps; skirmish maps
-give Linear Pottery its own buildings in place of the map's, and scenario
+give each civilisation its own buildings in place of the map's, and scenario
 maps built for 0 A.D.'s civilisations still load with those civilisations.
 
 The mod can also be enabled from 0 A.D.'s Settings > Mod selection
@@ -92,6 +92,47 @@ soldiers regenerate health.
 
 The full list of buildings, units, technologies and bonuses, with the
 archaeology behind them, is in [civs/linear-pottery.md](civs/linear-pottery.md).
+
+## Playing the Yamnaya
+
+The steppe herders: no field, no tower, no woodcutter's camp. Food comes from
+the herds, resources go into ox wagons, and burial mounds hold the land.
+
+**Start.** A Valley camp (civic centre), 4 Herders (men and women), 2 Archers,
+2 Axe-hammer warriors, an Ox wagon, a Herd dog and, on random maps, 3 Sheep
+instead of chickens.
+
+**Food.** Build Stock pens: they are the food dropsites and raise the animals.
+**Sheep** (50 food) are for slaughter: 100 meat each, butchered at once.
+**Cattle** (from Phase 1) and **Horses** (after *Horse keeping*, Phase 2) are
+kept: a Cow grows from 150 to 300 food in 10 minutes and gives milk wherever
+it stands; Horses walk twice as fast and give milk after *Mare's milk*. Cattle
+and Horses together are limited to one head per 2.5 population. Herders leave
+live Cattle and Horses alone unless ordered to slaughter one. Berries and game
+complete the food. *Milking* and *Soured milk and cheese* raise the milk.
+
+**Wagons.** The Ox wagon is a dropsite for every resource that follows the
+gatherers: park it by the trees, the stone or the flint. *Painted mat tilts*
+turns every Ox wagon into a Tilt wagon that houses 5; after *Wagon
+households*, Tilt wagons train Herders.
+
+**Spread.** The Wagon camp (Phase 2) is a secondary centre built inside your
+own territory, at least 120 m from any centre; Cattle and Horses near it
+fatten 50 % faster. Kurgans keep their territory when cut off, heal the units
+inside, and are limited to 2, plus 1 per Valley camp and per Wagon camp.
+Phase 3 needs a Wagon camp and two Kurgans.
+
+**Defend.** No towers and no stone walls: the Ditch and bank with its Causeway
+(after *Fortification ditches*), the arrows of the camps, Archers, and units
+healing in the Kurgans.
+
+**Win.** The Walled central place (Phase 3, one only) trains the champions
+(Mace-bearer, Copper-axe warrior, Chief's bowman) and the four heroes. The
+Great kurgan is the wonder. Axe-hammer warriors and Mace-bearers break
+buildings; there are no siege engines.
+
+The full list of buildings, units, technologies and bonuses, with the
+archaeology behind them, is in [civs/yamnaya.md](civs/yamnaya.md).
 
 ## Common problems
 
