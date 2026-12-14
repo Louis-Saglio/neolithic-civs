@@ -425,6 +425,9 @@ Headquarters.prototype.trainMoreWorkers = function(gameState, queues)
 	gameState.getOwnTrainingFacilities().forEach(function(ent) {
 		for (const item of ent.trainingQueue())
 		{
+			// NEOLITHIC: animals raised in pens and byres are not people in training.
+			if (isNeolithicCiv(gameState) && item.unitTemplate && gameState.getTemplate(item.unitTemplate)?.hasClass("Animal"))
+				continue;
 			numberInTraining += item.count;
 			if (item.metadata && item.metadata.role && item.metadata.role === Worker.ROLE_WORKER &&
 			    item.metadata.plan === undefined)

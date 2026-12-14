@@ -81,8 +81,11 @@ export function manageHerd(gameState, queues, civ, state)
 	const builtPens = ownBuilt(gameState, "Corral");
 	const phase = gameState.currentPhase();
 
-	// Pens: one per pensPerFoodGatherer food gatherers, at least one.
-	const wantedPens = Math.min(2 + 2 * phase, Math.max(1, Math.ceil(foodGatherers / herd.pensPerFoodGatherer)));
+	// Pens: one per pensPerFoodGatherer food gatherers, and one per 12 of
+	// population, so that a village whose food gatherers went elsewhere for
+	// want of animals gets its pens all the same.
+	const wantedPens = Math.min(2 + 2 * phase, Math.max(1, Math.ceil(foodGatherers / herd.pensPerFoodGatherer),
+		Math.ceil(gameState.getPopulation() / 12)));
 	if (pens.length < wantedPens && !queues.field.hasQueuedUnits() &&
 		HQ.canBuild(gameState, "structures/{civ}/corral"))
 		queues.field.addPlan(new ConstructionPlan(gameState, "structures/{civ}/corral"));
@@ -95,13 +98,16 @@ export function manageHerd(gameState, queues, civ, state)
 	const freePens = ownPens.filter(pen => (pen.trainingQueue() || []).length < 3);
 	let food = gameState.getResources().food;
 
-	// Slaughter animals: enough for the food gatherers, a few per pen. They
+	// Slaughter animals: enough for the food gatherers and the pens. They
 	// are ordered directly, not through a queue: each one returns twice its
 	// price within a minute, and without them the food gatherers have nothing
 	// to gather (and Petra would stop sending any).
 	const flock = gameState.getOwnUnits().filter(filters.byType(herd.slaughter)).length +
 		queuedCount(gameState, herd.slaughter);
-	const wantedFlock = Math.min(4 * builtPens.length + 2, Math.max(3, Math.ceil(foodGatherers / 2) + 1));
+	// Petra sends gatherers to food only where there is food to gather, so the
+	// flock is kept up with the pens (two per pen) as well as with the food
+	// gatherers: a flock sized on the gatherers alone shrinks with them.
+	const wantedFlock = Math.min(4 * builtPens.length + 2, Math.max(4, foodGatherers, 2 * builtPens.length));
 	const price = +gameState.getTemplate(herd.slaughter).get("Cost/Resources/food") || 50;
 	for (let missing = wantedFlock - flock; missing > 0 && food >= price && freePens.length;)
 	{

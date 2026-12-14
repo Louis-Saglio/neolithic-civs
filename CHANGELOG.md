@@ -98,7 +98,9 @@
   builds more Cattle pens for Trypillia, keeps training Yamnaya workers
   (Herders rather than soldiers) while its early phase research waits,
   researches the meat and herd technologies it used to leave out, and
-  finishes the foundations of its ditch.
+  finishes the foundations of its ditch. Animals raised in pens no longer
+  stop its worker training, and the Yamnaya flock and pens no longer shrink
+  with the food gatherers.
 - 0 A.D.'s own civilisations are hidden from game setup and from random
   civilisation choice; scenario maps that use them still load.
 

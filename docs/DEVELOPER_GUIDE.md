@@ -496,8 +496,11 @@ herding civilisation without fields:
   neighbours. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
-  the food gatherers, Sheep trained directly at the pens for slaughter (one
-  for two food gatherers, plus one), kept animals through the herd queue as
+  the food gatherers and to the population (one per 12), Sheep trained
+  directly at the pens for slaughter (as many as the food gatherers, and at
+  least two per pen: Petra sends gatherers to food only where there is food
+  to gather, so a flock sized on the gatherers alone shrinks with them),
+  kept animals through the herd queue as
   above (a Horse for two head of Cattle once horses are kept), young ones
   driven to the Wagon camp; Petra's cut of support workers for
   civilisations without fields does not apply (Herders gather meat better
@@ -516,6 +519,9 @@ herding civilisation without fields:
   training workers in Phase 1 once it reaches its Phase 2 population; a
   civilisation that phases up earlier keeps training up to the 70 % mark
   (`boomPhase1`) while the phase waits for its buildings and resources.
+  Animals in the training queues of pens and byres do not count against
+  Petra's limit of 15 units in training (`trainMoreWorkers`), which a few
+  pens of Sheep would otherwise fill.
   `keyTechs` lists the technologies Petra's research choice leaves out
   (meat, herd and house technologies, among others).
 
