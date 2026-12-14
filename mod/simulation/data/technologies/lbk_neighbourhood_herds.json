@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "husbandry_horses.png",
+	"icon": "lbk/neighbourhood_herds.png",
 	"researchTime": 80,
 	"tooltip": "Sheep and Pigs −20 % cost.",
 	"modifications": [

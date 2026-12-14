@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "murder_holes.png",
+	"icon": "lbk/baffled_gates.png",
 	"researchTime": 80,
 	"tooltip": "Screened gates ×1.5 garrison arrows.",
 	"modifications": [

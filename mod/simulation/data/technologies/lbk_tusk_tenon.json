@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "wooden_walls.png",
+	"icon": "lbk/tusk_tenon.png",
 	"researchTime": 80,
 	"tooltip": "Structures +15 % health.",
 	"modifications": [

@@ -61,6 +61,7 @@ civilisation code (`lbk_`).
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
 | `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
+| `tools/make_portraits.py [name...]` | Renders the Linear Pottery portraits (technologies, units, structures) with Blender (section Art, Portraits). |
 
 `npm install` once provides ESLint and 0 A.D.'s plugins; ruff and shellcheck
 come from the system.
@@ -291,6 +292,40 @@ tools/art-preview/preview.py longhouse_stage3 --shots corner
 The first run after a texture change can show placeholder textures (the engine
 converts PNGs in the background): run it twice. The camera pivot stays on the
 ground; the scenes shift it along the view so that people are framed.
+
+### Portraits
+
+`tools/make_portraits.py` renders every Linear Pottery icon with Blender
+(Cycles on the CPU) and lays each render on the dark backdrop of 0 A.D.'s
+portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
+
+| Kind | Source | Output |
+|---|---|---|
+| Technologies | a small modelled scene per technology, `tools/blender/tech_icons.py` | `technologies/lbk/<name>.png`, 128 px; the technology's `icon` is `lbk/<name>.png` |
+| Units | the actor of `units/lbk/<template>`, posed by its idle animation, from the knees up | `units/lbk/<template>.png`, 256 px |
+| Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
+
+```sh
+tools/make_portraits.py                                  # everything (about two minutes)
+tools/make_portraits.py flint_sickles units/lbk/cow.png  # a technology scene, a portrait
+tools/make_portraits.py --keep /tmp/renders               # also keep the transparent renders
+```
+
+- **Technology scenes** model what the technology is about (an adze, flint
+  sickle blades, a quern, a beehive pit, Spondylus shells, a ditch section) in
+  metres, from the shapes and materials of `tools/blender/icon_lib.py`: one
+  palette, one backdrop, one light rig (a warm key from the upper left, a cool
+  rim, a soft fill) and a camera that frames whatever the scene holds, so that
+  the icons stay consistent. Herds and people are the game's own actors.
+- **Unit and structure portraits** follow the template's `VisualActor` through
+  its parents (`tools/blender/portrait_scenes.py`): a new model gives a new
+  portrait on the next run. `tools/blender/actor_lib.py` reads actors as the
+  engine does (variants, props at their prop points, `.pmd` and COLLADA meshes,
+  skinning by a frame of a `.psa`, player colour from the texture alpha).
+  Ranks, the house-trained Woman and the ditch lengths keep their parent's
+  icon.
+- Rerun after a model changes; renders are seeded, so unchanged scenes give
+  unchanged files.
 
 ## The AI
 

@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "statue_face_stone.png",
+	"icon": "lbk/broken_figurines.png",
 	"researchTime": 60,
 	"tooltip": "Structures +1 capture points regeneration per garrisoned unit.",
 	"modifications": [

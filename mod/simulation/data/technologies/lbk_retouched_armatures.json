@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "arrow_02.png",
+	"icon": "lbk/retouched_armatures.png",
 	"researchTime": 80,
 	"tooltip": "Archers +15 % pierce damage.",
 	"modifications": [

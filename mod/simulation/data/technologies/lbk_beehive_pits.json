@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "mining_pit.png",
+	"icon": "lbk/beehive_pits.png",
 	"researchTime": 60,
 	"tooltip": "Storage pits +50 % health; Women +5 food capacity.",
 	"modifications": [

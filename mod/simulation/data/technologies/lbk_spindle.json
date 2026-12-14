@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "loom.png",
+	"icon": "lbk/spindle.png",
 	"researchTime": 80,
 	"tooltip": "Women +1 hack and +1 pierce resistance.",
 	"modifications": [

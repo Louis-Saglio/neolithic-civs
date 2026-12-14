@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "armor_leather_ax.png",
+	"icon": "lbk/hide_wraps.png",
 	"researchTime": 60,
 	"tooltip": "Soldiers +1 hack resistance.",
 	"modifications": [

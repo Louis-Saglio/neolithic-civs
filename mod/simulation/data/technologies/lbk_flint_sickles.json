@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
-	"icon": "sickle_2.png",
+	"icon": "lbk/flint_sickles.png",
 	"researchTime": 40,
 	"tooltip": "Workers +20 % grain gather rate.",
 	"modifications": [

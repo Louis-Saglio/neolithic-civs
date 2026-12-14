@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "crenelations.png",
+	"icon": "lbk/v_ditch.png",
 	"researchTime": 80,
 	"tooltip": "Ditch and palisade and gates +25 % health.",
 	"modifications": [

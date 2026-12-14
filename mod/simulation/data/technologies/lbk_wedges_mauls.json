@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "wood_axe_02.png",
+	"icon": "lbk/wedges_mauls.png",
 	"researchTime": 60,
 	"tooltip": "Workers +25 % wood gather rate.",
 	"modifications": [

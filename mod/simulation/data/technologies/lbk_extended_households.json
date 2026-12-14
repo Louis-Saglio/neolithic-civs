@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
-	"icon": "wives_festival.png",
+	"icon": "lbk/extended_households.png",
 	"researchTime": 40,
 	"tooltip": "Full Longhouses (stage 3) train Women.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

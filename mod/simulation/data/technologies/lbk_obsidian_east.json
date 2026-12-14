@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "trade_caravan.png",
+	"icon": "lbk/obsidian_east.png",
 	"researchTime": 80,
 	"tooltip": "Traders +15 % trade gain and +10 % walk speed.",
 	"modifications": [

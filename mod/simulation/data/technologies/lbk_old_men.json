@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "hero_face.png",
+	"icon": "lbk/old_men.png",
 	"researchTime": 80,
 	"tooltip": "Heroes −25 % cost and training time.",
 	"modifications": [

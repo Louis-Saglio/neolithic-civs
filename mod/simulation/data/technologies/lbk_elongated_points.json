@@ -17,7 +17,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "arrow_01.png",
+	"icon": "lbk/elongated_points.png",
 	"researchTime": 60,
 	"tooltip": "Archers +15 % pierce damage.",
 	"modifications": [

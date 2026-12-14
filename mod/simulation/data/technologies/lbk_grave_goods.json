@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "sacrifice.png",
+	"icon": "lbk/grave_goods.png",
 	"researchTime": 80,
 	"tooltip": "Veteran adze-bearers and Elders −15 % cost.",
 	"modifications": [

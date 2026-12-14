@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "mining_stone_02.png",
+	"icon": "lbk/blanks_source.png",
 	"researchTime": 80,
 	"tooltip": "Workers +25 % stone gather rate.",
 	"modifications": [

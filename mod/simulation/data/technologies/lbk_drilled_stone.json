@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "stone_blocks.png",
+	"icon": "lbk/drilled_stone.png",
 	"researchTime": 80,
 	"tooltip": "Unlocks the Disc-mace bearer.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

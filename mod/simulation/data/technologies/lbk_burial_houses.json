@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "hospital.png",
+	"icon": "lbk/burial_houses.png",
 	"researchTime": 60,
 	"tooltip": "Structures (except walls) heal garrisoned units +1 health per second.",
 	"modifications": [

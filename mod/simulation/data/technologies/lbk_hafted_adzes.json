@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
-	"icon": "wood_axe_01.png",
+	"icon": "lbk/hafted_adzes.png",
 	"researchTime": 40,
 	"tooltip": "Workers +25 % wood gather rate.",
 	"modifications": [

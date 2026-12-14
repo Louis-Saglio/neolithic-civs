@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "mining_pickax.png",
+	"icon": "lbk/specialist_knappers.png",
 	"researchTime": 60,
 	"tooltip": "Units −10 % flint cost.",
 	"modifications": [

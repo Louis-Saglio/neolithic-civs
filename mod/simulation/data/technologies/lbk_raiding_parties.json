@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "walk.png",
+	"icon": "lbk/raiding_parties.png",
 	"researchTime": 80,
 	"tooltip": "Champions +10 % walk speed and +15 % capture attack.",
 	"modifications": [

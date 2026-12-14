@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "trade_routes.png",
+	"icon": "lbk/spondylus.png",
 	"researchTime": 60,
 	"tooltip": "Traders +15 % trade gain.",
 	"modifications": [

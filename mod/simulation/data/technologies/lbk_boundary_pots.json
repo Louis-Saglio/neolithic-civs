@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "cartography.png",
+	"icon": "lbk/boundary_pots.png",
 	"researchTime": 60,
 	"tooltip": "See what your allies see.",
 	"modifications": [

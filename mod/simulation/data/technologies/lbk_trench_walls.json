@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "architecture.png",
+	"icon": "lbk/trench_walls.png",
 	"researchTime": 60,
 	"tooltip": "Longhouses +25 % capture points.",
 	"modifications": [

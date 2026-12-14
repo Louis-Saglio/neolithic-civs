@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "battle_axe_02.png",
+	"icon": "lbk/heavy_adze_heads.png",
 	"researchTime": 80,
 	"tooltip": "Melee infantry +15 % hack and crush damage.",
 	"modifications": [

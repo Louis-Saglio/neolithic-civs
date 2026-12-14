@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "amphore.png",
+	"icon": "lbk/sealed_jars.png",
 	"researchTime": 60,
 	"tooltip": "Longhouses and Storage pits give 50 % less loot when destroyed.",
 	"modifications": [

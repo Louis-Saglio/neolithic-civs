@@ -17,7 +17,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "arrow.png",
+	"icon": "lbk/bone_points.png",
 	"researchTime": 60,
 	"tooltip": "Archers −10 flint cost; Bowmen +10 wood cost.",
 	"modifications": [

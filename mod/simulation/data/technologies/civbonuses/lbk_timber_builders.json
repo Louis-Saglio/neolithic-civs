@@ -12,7 +12,7 @@
 			}
 		]
 	},
-	"icon": "wooden_buildings.png",
+	"icon": "lbk/timber_builders.png",
 	"tooltip": "Structures (except the wonder) −15 % build time and −10 % health.",
 	"modifications": [
 		{

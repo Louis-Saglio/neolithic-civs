@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "battle_axe.png",
+	"icon": "lbk/shoe_last_adzes.png",
 	"researchTime": 60,
 	"tooltip": "Melee infantry +15 % hack damage.",
 	"modifications": [

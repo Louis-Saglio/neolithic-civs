@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "healing_rate.png",
+	"icon": "lbk/red_ochre.png",
 	"researchTime": 60,
 	"tooltip": "Elders +20 % heal rate.",
 	"modifications": [

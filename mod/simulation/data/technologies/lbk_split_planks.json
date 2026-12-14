@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "wood_saw_two_man.png",
+	"icon": "lbk/split_planks.png",
 	"researchTime": 80,
 	"tooltip": "Structures −10 % wood cost.",
 	"modifications": [

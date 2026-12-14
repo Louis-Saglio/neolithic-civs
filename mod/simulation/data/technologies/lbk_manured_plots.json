@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "crop_rotation.png",
+	"icon": "lbk/manured_plots.png",
 	"researchTime": 80,
 	"tooltip": "Workers +20 % grain gather rate.",
 	"modifications": [

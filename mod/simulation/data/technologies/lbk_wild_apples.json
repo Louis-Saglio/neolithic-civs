@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
-	"icon": "gather_basket.png",
+	"icon": "lbk/wild_apples.png",
 	"researchTime": 40,
 	"tooltip": "Workers +50 % fruit gather rate.",
 	"modifications": [

@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "grain_harvesting.png",
+	"icon": "lbk/saddle_querns.png",
 	"researchTime": 60,
 	"tooltip": "Workers +20 % grain gather rate.",
 	"modifications": [

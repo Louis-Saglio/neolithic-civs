@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
-	"icon": "wooden_buildings.png",
+	"icon": "lbk/wattle_daub.png",
 	"researchTime": 40,
 	"tooltip": "Longhouses and the Founders' longhouse +20 % health.",
 	"modifications": [

@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
-	"icon": "mining_metal_01.png",
+	"icon": "lbk/residual_loam.png",
 	"researchTime": 40,
 	"tooltip": "Workers +25 % flint gather rate.",
 	"modifications": [

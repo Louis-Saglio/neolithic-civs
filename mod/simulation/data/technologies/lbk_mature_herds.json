@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
-	"icon": "meat.png",
+	"icon": "lbk/mature_herds.png",
 	"researchTime": 80,
 	"tooltip": "Garrisoned Cows +1 food per trickle (2 → 3); Cows +20 % food amount.",
 	"modifications": [

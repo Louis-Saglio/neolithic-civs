@@ -15,7 +15,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "work.png",
+	"icon": "lbk/communal_digging.png",
 	"researchTime": 60,
 	"tooltip": "Ditch and palisade, gates and palisades −25 % build time.",
 	"modifications": [

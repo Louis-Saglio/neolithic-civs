@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
-	"icon": "husbandry.png",
+	"icon": "lbk/dairying.png",
 	"researchTime": 60,
 	"tooltip": "Garrisoned Cows +1 food per trickle (1 → 2).",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
