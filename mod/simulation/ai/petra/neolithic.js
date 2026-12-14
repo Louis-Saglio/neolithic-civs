@@ -1,6 +1,8 @@
 import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
+import { buildKurgans, buildWagonCamp, manageHerd, manageWagons, researchKeyTechs } from
+	"simulation/ai/petra/neolithicHerders.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
@@ -32,6 +34,22 @@ const ROLES = {
 		"structures/{civ}/wonder": "structures/lbk/ritual_enclosure",
 		"units/{civ}/support_trader": "units/lbk/support_trader",
 		"units/{civ}/support_healer_b": "units/lbk/support_healer"
+	},
+	// No field, no storehouse (the Ox wagon), no dock, no tower.
+	"yamn": {
+		"structures/{civ}/civil_centre": "structures/yamn/civil_centre",
+		"structures/{civ}/military_colony": "structures/yamn/wagon_camp",
+		"structures/{civ}/house": "structures/yamn/mat_tent",
+		"structures/{civ}/farmstead": "structures/yamn/stock_pen",
+		"structures/{civ}/corral": "structures/yamn/stock_pen",
+		"structures/{civ}/barracks": "structures/yamn/feasting_ground",
+		"structures/{civ}/forge": "structures/yamn/smiths_hearth",
+		"structures/{civ}/temple": "structures/yamn/kurgan",
+		"structures/{civ}/market": "structures/yamn/exchange_ground",
+		"structures/{civ}/fortress": "structures/yamn/central_place",
+		"structures/{civ}/wonder": "structures/yamn/great_kurgan",
+		"units/{civ}/support_trader": "units/yamn/support_trader",
+		"units/{civ}/support_healer_b": "units/yamn/support_healer"
 	}
 };
 
@@ -49,6 +67,9 @@ const ROLES = {
  *  - flintCamp (optional): the dropsite built beside flint in a secondary
  *    centre's territory;
  *  - ditch: the wall set of the late-phase enclosure and the length of its pieces.
+ *  - herd, wagons, wagonCamp, kurgans, keyTechs: herders without fields whose
+ *    dropsites are wagons (neolithicHerders.js); a ditch may name the
+ *    technology that unlocks it (ditch.tech).
  */
 const CIVS = {
 	"lbk": {
@@ -66,12 +87,64 @@ const CIVS = {
 			"long": ["structures/lbk/ditch_long", 36],
 			"gate": ["structures/lbk/screened_gate", 36]
 		}
+	},
+	"yamn": {
+		"upgrades": {},
+		"soldierTrainers": ["Barracks"],
+		"herd": {
+			"kept": ["units/yamn/cattle", "units/yamn/horse"],
+			"slaughter": "units/yamn/sheep",
+			"horseTech": "yamn_horse_keeping",
+			"pensPerFoodGatherer": 3,
+			"minPopForHerd": 20
+		},
+		"wagons": { "template": "units/yamn/support_wagon", "perGatherers": 6, "max": 6 },
+		"wagonCamp": "structures/yamn/wagon_camp",
+		"kurgans": { "template": "structures/yamn/kurgan", "perPhase": [0, 2, 3] },
+		"keyTechs": [
+			["yamn_milking", 1, 20],
+			["yamn_mat_tilts", 1, 35],
+			["yamn_stockbreeding", 1, 40],
+			["yamn_hide_sacks", 1, 45],
+			["yamn_horse_keeping", 2, 0],
+			["yamn_fortification_ditches", 2, 60],
+			["yamn_soured_milk", 2, 70],
+			["yamn_great_herds", 3, 0],
+			["yamn_mares_milk", 3, 0]
+		],
+		"ditch": {
+			"tech": "yamn_fortification_ditches",
+			"wallSet": "structures/yamn/wallset_ditch",
+			"tower": ["structures/yamn/ditch_end", 6],
+			"long": ["structures/yamn/ditch_long", 36],
+			"gate": ["structures/yamn/causeway", 24]
+		}
 	}
 };
 
 export function isNeolithicCiv(gameState)
 {
 	return gameState.getPlayerCiv() in CIVS;
+}
+
+/**
+ * Whether Petra's expansion may plant the military colony: its search looks
+ * for neutral ground only, so a colony built in own territory only (the
+ * Yamnaya Wagon camp) is placed by the NeolithicManager instead.
+ */
+export function colonyOnNeutralGround(gameState)
+{
+	const template = gameState.getTemplate(gameState.applyCiv("structures/{civ}/military_colony"));
+	return !template || (template.get("BuildRestrictions/Territory") || "").split(/\s+/).includes("neutral");
+}
+
+/**
+ * Classes of phase requirements that the NeolithicManager builds itself
+ * (Petra's own placement cannot): the Yamnaya Wagon camp.
+ */
+export function phaseClassPlacedByNeolithic(gameState, cls)
+{
+	return cls == "WagonCamp" && !!CIVS[gameState.getPlayerCiv()]?.wagonCamp;
 }
 
 /**
@@ -121,7 +194,7 @@ function mainCentre(gameState)
 export function isKeptCattle(gameState, supply)
 {
 	return supply.owner() == PlayerID && supply.hasClass("Kept") &&
-		supply.templateName().indexOf("resource|") == -1;
+		supply.templateName().indexOf("resource|") == -1 && !supply.getMetadata(PlayerID, "slaughter");
 }
 
 /**
@@ -142,6 +215,8 @@ export function NeolithicManager(Config)
 	this.ditchRetry = 0;
 	// Secondary centre ID -> true once a flint camp was planned for it.
 	this.flintCampFor = {};
+	// Herders (neolithicHerders.js): parked wagons registered as dropsites, retry times.
+	this.herders = {};
 }
 
 /**
@@ -156,6 +231,13 @@ NeolithicManager.prototype.adjustConfig = function(gameState)
 	if (!CIVS[gameState.getPlayerCiv()])
 		return;
 	this.Config.Economy.popPhase2 = Math.round(this.Config.Economy.popPhase2 * 0.7);
+	// Without fields, the herd queue (pens' animals) feeds the village: give it
+	// the field queue's weight.
+	if (CIVS[gameState.getPlayerCiv()].herd)
+	{
+		this.Config.priorities.corral = this.Config.priorities.field;
+		gameState.ai.queueManager.changePriority("corral", this.Config.priorities.corral);
+	}
 };
 
 NeolithicManager.prototype.update = function(gameState, queues)
@@ -166,14 +248,24 @@ NeolithicManager.prototype.update = function(gameState, queues)
 	const turn = gameState.ai.playedTurn;
 	if (turn % 3 == 0)
 		this.upgradeHouses(gameState, civ);
-	if (turn % 4 == 1)
+	if (turn % 4 == 1 && civ.cattle)
 		this.manageCattle(gameState, queues, civ);
 	if (turn % 2 == 0)
 		this.manageDogs(gameState);
-	if (turn % 10 == 7)
+	if (turn % 10 == 7 && civ.ditch)
 		this.buildDitch(gameState, civ);
-	if (turn % 10 == 3)
+	if (turn % 10 == 3 && civ.flintCamp)
 		this.buildFlintCamps(gameState, queues, civ);
+	if (turn % 4 == 3 && civ.herd)
+		manageHerd(gameState, queues, civ, this.herders);
+	if (turn % 5 == 2 && civ.wagons)
+		manageWagons(gameState, queues, civ, this.herders);
+	if (turn % 10 == 5 && civ.wagonCamp)
+		buildWagonCamp(gameState, queues, civ, this.herders);
+	if (turn % 10 == 9 && civ.kurgans)
+		buildKurgans(gameState, queues, civ, this.herders);
+	if (turn % 7 == 4 && civ.keyTechs)
+		researchKeyTechs(gameState, queues, civ);
 };
 
 /**
@@ -311,7 +403,7 @@ NeolithicManager.prototype.manageDogs = function(gameState)
 NeolithicManager.prototype.buildDitch = function(gameState, civ)
 {
 	if (this.ditchOrdered || gameState.currentPhase() < 3 || gameState.ai.HQ.saveResources ||
-		gameState.ai.elapsedTime < this.ditchRetry)
+		gameState.ai.elapsedTime < this.ditchRetry || civ.ditch.tech && !gameState.isResearched(civ.ditch.tech))
 		return;
 	// The whole ditch costs about 200 wood and 100 food: only from a surplus.
 	const resources = gameState.getResources();
@@ -455,7 +547,8 @@ NeolithicManager.prototype.Serialize = function()
 		"scoutStep": this.scoutStep,
 		"ditchOrdered": this.ditchOrdered,
 		"ditchRetry": this.ditchRetry,
-		"flintCampFor": this.flintCampFor
+		"flintCampFor": this.flintCampFor,
+		"herders": this.herders
 	};
 };
 

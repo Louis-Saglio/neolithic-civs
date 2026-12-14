@@ -24,7 +24,7 @@ import "simulation/ai/petra/startingStrategy.js";
 import { TradeManager } from "simulation/ai/petra/tradeManager.js";
 import { VictoryManager } from "simulation/ai/petra/victoryManager.js";
 // NEOLITHIC
-import { isNeolithicCiv } from "simulation/ai/petra/neolithic.js";
+import { colonyOnNeutralGround, isNeolithicCiv, phaseClassPlacedByNeolithic } from "simulation/ai/petra/neolithic.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
 /**
@@ -331,6 +331,9 @@ Headquarters.prototype.checkPhaseRequirements = function(gameState, queues)
 	{
 		// Village requirements are met elsewhere by constructing more houses
 		if (entityReq.class == "Village" || entityReq.class == "NotField")
+			continue;
+		// NEOLITHIC: classes whose buildings the NeolithicManager places itself.
+		if (phaseClassPlacedByNeolithic(gameState, entityReq.class))
 			continue;
 		if (gameState.getOwnEntitiesByClass(entityReq.class, true).length >= entityReq.count)
 			continue;
@@ -1577,11 +1580,13 @@ Headquarters.prototype.buildNewBase = function(gameState, queues, resource)
 		hasOwnCC = true;
 		break;
 	}
-	if (hasOwnCC && this.canBuild(gameState, "structures/{civ}/military_colony"))
+	// NEOLITHIC: a colony that cannot stand on neutral ground is not an expansion.
+	const colony = colonyOnNeutralGround(gameState) && this.canBuild(gameState, "structures/{civ}/military_colony");
+	if (hasOwnCC && colony)
 		template = "structures/{civ}/military_colony";
 	else if (this.canBuild(gameState, "structures/{civ}/civil_centre"))
 		template = "structures/{civ}/civil_centre";
-	else if (!hasOwnCC && this.canBuild(gameState, "structures/{civ}/military_colony"))
+	else if (!hasOwnCC && colony)
 		template = "structures/{civ}/military_colony";
 	else
 		return false;
