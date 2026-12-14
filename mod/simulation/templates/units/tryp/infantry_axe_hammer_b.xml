@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Axe-hammer Warrior (section 5): the maceman's attack (its crush damages structures), health +5 %;
-  50 food, 30 wood, 20 stone (a ground stone head).
+  Axe-hammer Warrior (section 5): the axe-hammer warrior of the cores (maceman stats, 50 food,
+  30 wood, 20 stone), health +5 %.
 -->
-<Entity parent="template_unit_infantry_melee_maceman">
+<Entity parent="template_core_infantry_axe_hammer">
   <Builder>
     <Entities datatype="tokens" replace="">
       structures/tryp/settlement_hall
@@ -20,14 +20,6 @@
       structures/tryp/wallset_ditch
     </Entities>
   </Builder>
-  <Cost>
-    <Resources>
-      <food>50</food>
-      <wood>30</wood>
-      <stone>20</stone>
-      <metal>0</metal>
-    </Resources>
-  </Cost>
   <Health>
     <Max>105</Max>
   </Health>
@@ -38,18 +30,6 @@
     <History>A sandstone shaft-hole axe-hammer: the weapon behind the lethal head wounds of Verteba Cave.</History>
     <Icon>units/germ/infantry_axeman.png</Icon>
   </Identity>
-  <Loot>
-    <wood>3</wood>
-    <stone>2</stone>
-    <metal>0</metal>
-  </Loot>
-  <ResourceGatherer>
-    <Rates>
-      <metal.chert>0.5</metal.chert>
-      <metal.obsidian>0.5</metal.obsidian>
-      <metal.radiolarite>0.5</metal.radiolarite>
-    </Rates>
-  </ResourceGatherer>
   <Promotion>
     <Entity>units/tryp/infantry_axe_hammer_a</Entity>
   </Promotion>

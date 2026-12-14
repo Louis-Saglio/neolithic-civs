@@ -1,19 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Healer (section 5, a hypothesis): 100 food, 20 stone (the shared Healer's cost), heal rate 10 % below
-  the parent's. One rank only. Phase 2.
+  Healer (section 5, a hypothesis): the healer of the cores (100 food, 20 stone, heal rate 10 % below
+  vanilla, one rank). Phase 2.
 -->
-<Entity parent="template_unit_support_healer">
-  <Cost>
-    <Resources>
-      <food>100</food>
-      <stone>20</stone>
-      <metal>0</metal>
-    </Resources>
-  </Cost>
-  <Heal>
-    <Health>4.5</Health>
-  </Heal>
+<Entity parent="template_core_support_healer">
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Healer</GenericName>
@@ -23,7 +13,6 @@
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
-  <Promotion disable=""/>
   <VisualActor>
     <Actor>units/neolithic/tryp/worker_male.xml</Actor>
   </VisualActor>

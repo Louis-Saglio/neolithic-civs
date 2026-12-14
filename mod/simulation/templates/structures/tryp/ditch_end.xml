@@ -1,22 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Ditch end (section 4): the joint of the Enclosure Ditch where other walls have towers; no tower,
-  no garrison, no arrows. 6 food.
+  Ditch end (section 4): the joint of the Enclosure Ditch, the ditch end of the cores.
 -->
-<Entity parent="template_structure_defensive_wall_tower">
-  <Capturable disable=""/>
-  <Cost>
-    <Resources>
-      <food>6</food>
-      <wood>0</wood>
-      <stone>0</stone>
-    </Resources>
-  </Cost>
-  <GarrisonHolder disable=""/>
-  <Health>
-    <Max>700</Max>
-    <SpawnEntityOnDeath disable=""/>
-  </Health>
+<Entity parent="template_core_ditch_end">
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Ditch end</GenericName>
@@ -29,24 +15,6 @@
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
-  <Loot>
-    <food>0</food>
-    <wood>0</wood>
-    <stone>0</stone>
-  </Loot>
-  <Footprint>
-    <Square width="10.0" depth="10.0"/>
-    <Height>2.0</Height>
-  </Footprint>
-  <Obstruction>
-    <Static width="6.0" depth="6.0"/>
-  </Obstruction>
-  <StatusBars>
-    <HeightOffset>5</HeightOffset>
-  </StatusBars>
-  <WallPiece>
-    <Length>6.0</Length>
-  </WallPiece>
   <VisualActor>
     <Actor>structures/neolithic/tryp/ditch_end.xml</Actor>
     <FoundationActor>structures/fndn_3x3_tower.xml</FoundationActor>

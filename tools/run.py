@@ -12,6 +12,7 @@ copy's mod/ linked in as `neolithic` plus the test harness mod
     tools/run.py --visual --reveal --speed 2       # watch it (AI against AI, observer)
     tools/run.py --visual --reveal --camera 6      # the camera tours the villages and fights
     tools/run.py --civ athen --minutes 2           # a vanilla civilisation (hidden in game setup)
+    tools/run.py --civ tryp,lbk                    # one civilisation per player, in order
     tools/run.py --validate --minutes 1            # create one entity of every template of the mod first
     tools/run.py --scenario mechanics --human 1 --minutes 1   # check the new code and key mechanics
 
@@ -89,8 +90,9 @@ def build_command(args):
     ]
     if args.biome:
         cmd.append(f"-autostart-biome={args.biome}")
+    civs = args.civ.split(",")
     for player in range(1, args.players + 1):
-        cmd.append(f"-autostart-civ={player}:{args.civ}")
+        cmd.append(f"-autostart-civ={player}:{civs[(player - 1) % len(civs)]}")
         if player != args.human:
             cmd += [f"-autostart-ai={player}:{args.ai}", f"-autostart-aidiff={player}:{args.difficulty}"]
     if args.visual:
@@ -110,15 +112,23 @@ def build_command(args):
     return cmd
 
 
+# Houses by stage, for the summary line: Linear Pottery's longhouse stages; Trypillia's
+# House, Two-storey House and Burnt House Mound.
+HOUSES = {
+    "lbk": [f"structures/lbk/longhouse_stage{stage}" for stage in (1, 2, 3)],
+    "tryp": ["structures/tryp/house", "structures/tryp/house_two_storey", "structures/tryp/burnt_mound"],
+}
+
+
 def summarise(state):
     """One line per report: minute, then per player phase, population, soldiers and fights."""
     parts = [f"min {state['minute']:5.1f}"]
     for p in state["players"]:
-        longhouses = [p["counts"].get(f"structures/lbk/longhouse_stage{stage}", 0) for stage in (1, 2, 3)]
+        houses = [p["counts"].get(template, 0) for template in HOUSES.get(p["civ"], [])]
         parts.append(
-            f"P{p['player']} {p['state'][:3]} {p['phase']:7} pop {p['population']:3}/{p['popLimit']:3} "
+            f"P{p['player']} {p['civ']} {p['state'][:3]} {p['phase']:7} pop {p['population']:3}/{p['popLimit']:3} "
             f"sold {p['soldiers']:3} (in enemy land {p['soldiersInEnemyTerritory']:2}) "
-            f"lh {'/'.join(map(str, longhouses))} "
+            f"houses {'/'.join(map(str, houses))} "
             + (f"herd {p['herd']['head']}/{p['herd']['limit']} " if p.get("herd", {}).get("limit") is not None else "")
             + f"kills {p['enemyUnitsKilled']:3} razed {p['enemyBuildingsDestroyed']:2}"
         )
@@ -132,7 +142,9 @@ def main():
     parser.add_argument("--minutes", type=float, default=30, help="game minutes before the harness ends the game")
     parser.add_argument("--report-every", type=float, default=1, help="game minutes between two reports")
     parser.add_argument("--players", type=int, default=2)
-    parser.add_argument("--civ", default="lbk", help="civilisation of every player")
+    parser.add_argument(
+        "--civ", default="lbk", help="civilisation of every player, or a comma list (one per player, in turn)"
+    )
     parser.add_argument("--ai", default="petra")
     parser.add_argument("--difficulty", type=int, default=3, help="AI difficulty (0 sandbox .. 5 very hard)")
     parser.add_argument("--human", type=int, default=0, help="visual: this player is played by hand (0: none)")
@@ -153,7 +165,7 @@ def main():
     )
     args = parser.parse_args()
 
-    tag = f"{args.map.replace('/', '_')}-{args.civ}-p{args.players}-s{args.size}-seed{args.seed}"
+    tag = f"{args.map.replace('/', '_')}-{args.civ.replace(',', '+')}-p{args.players}-s{args.size}-seed{args.seed}"
     home = SCRATCH / tag
     out = args.out or home / "out"
     prepare_home(home, args)

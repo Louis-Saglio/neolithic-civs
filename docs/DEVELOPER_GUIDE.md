@@ -24,13 +24,13 @@ safely. Back to the [README](../README.md). The design rules behind it are in
 mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
   mod.json                   name, version, dependency on 0ad=0.28.0
   simulation/
-    data/civs/               lbk.json; copies of 0 A.D.'s civs with SelectableInGameSetup false
+    data/civs/               lbk.json, tryp.json, yamn.json; copies of 0 A.D.'s civs with SelectableInGameSetup false
     data/resources/metal.json  Flint: the `metal` resource renamed, with its subtypes
-    data/technologies/       lbk_*.json, phase_*_lbk.json, civbonuses/
-    data/auras/              structures/, units/, teambonuses/ (lbk_*)
+    data/technologies/       <code>_*.json, phase_*_<code>.json, pair_<code>_*.json, civbonuses/
+    data/auras/              structures/, units/, teambonuses/ (<code>_*)
     templates/template_core_*.xml  parents shared by the civilisations (livestock, bowman, axe-hammer warrior, healer, herd dog)
-    templates/structures/lbk/, units/lbk/, special/players/lbk.xml, special/rallypoints/lbk.xml
-    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals)
+    templates/structures/<code>/, units/<code>/, special/players/<code>.xml, special/rallypoints/<code>.xml
+    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range)
     ai/petra/                Petra's files that change, and neolithic.js
   maps/random/rmgen-common/player_neolithic.js   starting animals per civilisation
   art/                       actors, meshes, textures, variants (Woikos models and stand-ins)
@@ -67,6 +67,7 @@ civilisation code (`lbk_`).
 | `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
 | `tools/make_portraits.py [name...]` | Renders the Linear Pottery portraits (technologies, units, structures) with Blender (section Art, Portraits). |
+| `tools/make_trypillia_art.py` | Derives the Cucuteni–Trypillia unit actors from the Linear Pottery ones (other clothes and weapons, same animations), its axe props, rally flag, emblem and minimap frame. |
 
 `npm install` once provides ESLint and 0 A.D.'s plugins; ruff and shellcheck
 come from the system.
@@ -85,6 +86,7 @@ error or warning, or a crash.
 ```sh
 tools/run.py                                          # Petra vs Petra, 30 min, mainland
 tools/run.py --map random/alpine_lakes --seed 3
+tools/run.py --civ tryp,lbk                           # one civilisation per player, in turn
 tools/run.py --validate --minutes 1                   # create every template, research every technology
 tools/run.py --scenario mechanics --human 1 --minutes 1
 tools/run.py --visual --reveal --speed 2 --camera 6   # watch it; the camera tours villages and fights
@@ -138,6 +140,17 @@ so it runs after `player.js`. Maps that choose another animal keep it.
 modifications of ordinary aura files to the owner's matching entities inside
 the owner's territory, checked every `Interval` ms, and removes them from
 entities that leave. The Ritual enclosure uses it.
+
+### Aura ranges (`simulation/components/Auras_Range.js`)
+
+0 A.D. 0.28 reads the radius of a range aura from its aura file only, so no
+technology can widen it. `Auras_Range.js` (loaded after `Auras.js`, in name
+order) passes the radius through the value modifications of the path
+`Auras/<aura name>/Range`, for instance
+`{"value": "Auras/structures/tryp_neighbourhood/Range", "multiply": 1.5}`,
+and rebuilds the auras of an entity whose aura range changes, so that range
+queries and range overlays follow. Cucuteni–Trypillia's *Figurine Sets*,
+*Ritual Vessels* and Keeper of the House Fire use it.
 
 ### Livestock (`templates/template_core_cow.xml`, `template_core_pig.xml`, `components/HerdLimit.js`, `components/UnitAI_KeptAnimals.js`)
 
@@ -404,10 +417,16 @@ herding civilisation without fields:
 
 - **Roles.** Petra asks for buildings by vanilla template name
   (`structures/{civ}/house`); `ROLES` maps them to each civilisation's own.
-- **Per-civilisation facts** (`CIVS`): house upgrades with their cost and
-  phase, the classes of soldier trainers, the kept animal and the class of
-  its trainers, the herd technologies, the flint camp (for a civilisation
-  that has one), the ditch pieces and their lengths.
+- **Per-civilisation facts** (`CIVS`): house upgrades with their cost, phase
+  and technology, the technologies researched as soon as the phase allows,
+  the classes of soldier trainers, the kept animal and the class of its
+  trainers, the herd technologies, the flint camp and where it goes (beside a
+  secondary centre, or at the border toward flint), houses burnt into
+  mounds, the ditch pieces and their lengths; flags for a civic centre that is
+  the market and for houses that are food dropsites.
+- **Phases from the roles.** Petra reads the list of phases from the template
+  `structures/{civ}/civil_centre` at init; `installNeolithicRoles` reads it
+  again through `ROLES`, for a civilisation whose centre has another name.
 - **Attacks without Barracks.** `soldierTrainerCount` replaces Petra's count
   of Barracks; it counts from the population at which Petra would build its
   first Barracks, so that the civic centre does not trigger rushes earlier
@@ -423,8 +442,15 @@ herding civilisation without fields:
   the base, else scouts a widening circle), flint camps beside secondary
   centres for civilisations that have them, and the Phase 3 ditch, from a
   surplus (a straight ditch with a Screened gate toward the nearest enemy
-  centre, on free ground from Petra's obstruction map). Its state is
-  serialised with Petra's.
+  centre, on free ground from Petra's obstruction map). For
+  Cucuteni–Trypillia also: idle Cattle led to graze beside the fields (the
+  manure aura), a first field from population 15 (every House is a food
+  dropsite, so Petra's own trigger for fields comes late), no field cap
+  (the Settlement Hall is the market), *Upper Floors* and *Crucible Casting*
+  researched as soon as possible, a flint camp at the border toward a flint
+  outcrop (population 30, then one per 3 minutes from Phase 2), and in
+  Phase 3 three Houses burnt into mounds, each the House with the most
+  neighbours. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
   the food gatherers, Sheep trained directly at the pens for slaughter, kept

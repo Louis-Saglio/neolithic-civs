@@ -7,7 +7,9 @@ Each civilisation's units, buildings, technologies and looks come from what
 archaeology knows of its culture.
 
 Playable civilisations, against a human or against 0 A.D.'s AI:
-**Linear Pottery** (central Europe, 5500–4900 BC) and the **Yamnaya**
+**Linear Pottery** (central Europe, 5500–4900 BC), **Cucuteni–Trypillia**
+(the forest-steppe between the Carpathians and the Dnieper, 4000–3600 BC),
+house-builders of the largest settlements of their time, and the **Yamnaya**
 (Pontic–Caspian steppe, 3300–2600 BC), herders without fields who live from
 their herds and wagons. The others are at the research and design stage. Many
 models are stand-ins.

@@ -1,6 +1,6 @@
 # User guide
 
-How to install the mod, start a game and play Linear Pottery. Back to the
+How to install the mod, start a game and play each civilisation. Back to the
 [README](../README.md).
 
 ## Install
@@ -93,6 +93,47 @@ soldiers regenerate health.
 The full list of buildings, units, technologies and bonuses, with the
 archaeology behind them, is in [civs/linear-pottery.md](civs/linear-pottery.md).
 
+## Playing Cucuteni–Trypillia
+
+The house-builders of the forest-steppe: a settlement of painted clay houses
+that grows into rings around assembly halls, small cattle that manure the
+fields, houses burnt on purpose into mounds, and a little copper.
+
+**Start.** A Settlement Hall (civic centre and market), 4 Household Workers,
+2 Axe-hammer Warriors, 2 Bowmen, a Dart Thrower and, on random maps, 2 Cattle
+instead of chickens.
+
+**Houses.** A House holds 8 people, takes long to build, and is a food
+dropsite: there is no Farmstead. The farming technologies are researched in
+any House. After *Upper Floors* (Phase 2) a House can be upgraded to a
+Two-storey House: 12 population, and it shoots one arrow per Bowman or Dart
+Thrower inside, up to 4.
+
+**Burning the house.** From Phase 2 a House can be burnt (an upgrade, paid in
+wood). It loses its people and becomes a Burnt House Mound: Houses within
+40 m hold 1 more person, Houses, halls and pens nearby resist capture, and
+Workers build faster near it. The wonder needs three mounds.
+
+**Halls.** The Neighbourhood Hall is barracks and temple in one: it trains
+the soldiers and Healers, and heals those inside. Phase 2 needs 6 Houses and
+a Neighbourhood Hall, Phase 3 16 Houses and 3 Neighbourhood Halls. The Plaza
+Hall (Phase 3) trains the Copper-axe Bearers, 6 per Plaza Hall, and the
+heroes.
+
+**Cattle and trade.** Cattle cost 120 food and grow to 240 while alive,
+giving milk; after *Manuring*, Workers near a Cow gather grain faster, so let
+the herd graze by the fields. One head per 5 population. The Settlement Hall
+barters from the start (at a poorer price until Phase 2), and Ox Sledges
+trade between Settlement Halls and Flint-working Camps. A Flint-working Camp
+built at the edge of the territory pushes the border out toward a flint
+outcrop (at most 3).
+
+**Defend.** No towers and no stone walls: the Enclosure Ditch (food and wood)
+with Causeways, *Palisaded Bank* to double its strength, Two-storey Houses
+full of Bowmen, and houses and halls that are hard to capture.
+
+The full design is in [civs/cucuteni-trypillia.md](civs/cucuteni-trypillia.md).
+
 ## Playing the Yamnaya
 
 The steppe herders: no field, no tower, no woodcutter's camp. Food comes from
@@ -136,7 +177,7 @@ archaeology behind them, is in [civs/yamnaya.md](civs/yamnaya.md).
 
 ## Common problems
 
-- **Linear Pottery is missing from the game setup.** The mod is not enabled:
+- **A civilisation of the mod is missing from the game setup.** The mod is not enabled:
   start with `tools/play.sh`, or enable `neolithic` in Settings > Mod
   selection.
 - **"Incompatible mod" in the mod selection.** The mod is for 0 A.D. 0.28.0

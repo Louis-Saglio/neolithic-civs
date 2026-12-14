@@ -1,21 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Enclosure Ditch, long piece (section 4): a plain ditch and bank, 24 food and 6 wood (the labour of
-  digging), not capturable, no garrison and no turret points; Palisaded Bank doubles its health.
+  Enclosure Ditch, long piece (section 4): the plain ditch and bank of the cores, from Phase 1;
+  Palisaded Bank doubles its health (class Ditch).
 -->
-<Entity parent="template_structure_defensive_wall_long">
-  <Capturable disable=""/>
-  <Cost>
-    <Resources>
-      <food>24</food>
-      <wood>6</wood>
-      <stone>0</stone>
-    </Resources>
-  </Cost>
-  <Health>
-    <Max>1050</Max>
-    <SpawnEntityOnDeath disable=""/>
-  </Health>
+<Entity parent="template_core_ditch_long">
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Enclosure Ditch</GenericName>
@@ -28,23 +16,15 @@
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
-  <Loot>
-    <food>0</food>
-    <wood>0</wood>
-    <stone>0</stone>
-  </Loot>
-  <Footprint>
-    <Square width="39.0" depth="10.0"/>
-    <Height>2.0</Height>
-  </Footprint>
-  <Obstruction>
-    <Static width="36.0" depth="6.0"/>
-  </Obstruction>
-  <StatusBars>
-    <HeightOffset>5</HeightOffset>
-  </StatusBars>
-  <TurretHolder disable=""/>
-  <Upgrade disable=""/>
+  <Upgrade>
+    <Gate>
+      <Entity>structures/tryp/causeway</Entity>
+      <Cost>
+        <food>12</food>
+        <wood>0</wood>
+      </Cost>
+    </Gate>
+  </Upgrade>
   <VisualActor>
     <Actor>structures/neolithic/tryp/ditch_long.xml</Actor>
     <FoundationActor>structures/fndn_9x3_wall.xml</FoundationActor>

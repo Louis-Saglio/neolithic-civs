@@ -4,6 +4,19 @@
 
 ### Added
 
+- Cucuteni–Trypillia, the second playable civilisation: Settlement Hall that
+  is also the market, Houses that are food dropsites and can become
+  Two-storey Houses or be burnt into Burnt House Mounds, Neighbourhood Hall
+  (barracks and temple), Plaza Hall, Potters' Kiln, Flint-working Camp at the
+  border, Enclosure Ditch with Causeways, Great Assembly House as wonder;
+  Household Workers, Axe-hammer Warriors, Bowmen, Dart Throwers, Healers, Ox
+  Sledges, Dugout Canoe, small Cattle that manure the fields, Pigs, the
+  capped Copper-axe Bearer and three heroes; 52 technologies, its bonuses and
+  team bonus. Stand-in art: units derived from the Linear Pottery people,
+  vanilla buildings at unit scale.
+- Technologies can widen the range of an aura (`Auras_Range.js`).
+- Petra plays Cucuteni–Trypillia; `tools/run.py --civ a,b` gives each player
+  its own civilisation.
 - Linear Pottery, the first playable civilisation: Founders' longhouse,
   Longhouses that grow in three stages (housing, byre, grain loft and
   trainer), Daughter hamlets, Stock pen, cows from Phase 1, ditch and
