@@ -282,7 +282,8 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
   `structures/destruction_<size>.xml` (dust and smoke), then its template's
   `Health/SpawnEntityOnDeath` places `rubble/rubble_lbk_<name>`: the burnt
   ruin (charred stumps, the collapsed roof, fallen rafters, fired daub),
-  smoking, which sinks after a while like 0 A.D.'s rubble.
+  smoking, on scorched earth (a decal sized from the ruin's mesh,
+  `structures.main`), which sinks after a while like 0 A.D.'s rubble.
 - **Foundations** show the plan staked out with cord, the post pits dug, some
   posts standing and timber stacked beside.
 

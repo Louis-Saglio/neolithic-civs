@@ -142,6 +142,22 @@ def debris(
     c.height += m * 1.5
 
 
+def scorched(width: float, depth: float, seed: int):
+    """The painter of a ruin's decal: earth blackened by the fire under the burnt heap, grey ash,
+    the scorch fading out irregularly into the terrain."""
+
+    def paint(h: int, w: int) -> tuple[Painted, np.ndarray]:
+        c = canvas(h, w, width, depth, seed=seed, half_x=width * 0.4, half_y=depth * 0.4, sharp=2.2, opacity=0.95)
+        burn = c.noise(2.2, 21)
+        c.rgb = mix(c.rgb, hex_rgb("#2A231C"), (0.45 + 0.45 * burn)[..., None] * (c.alpha[..., None] > 0.05))
+        ashy = smoothstep(0.55, 0.8, c.noise(1.4, 22))
+        c.rgb = mix(c.rgb, hex_rgb("#8A847A"), ashy[..., None] * 0.55)
+        c.height += ashy * 2.0
+        return c.done()
+
+    return paint
+
+
 def stain(c: Canvas, spots: Sequence[tuple[float, float, float]], colour: str, strength: float = 0.6) -> None:
     """A soft coloured stain (dung in a pen, red ochre, wet clay) round (x, y, radius)."""
     zone = np.zeros_like(c.x)

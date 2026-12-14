@@ -506,21 +506,32 @@ def hay(h: int, w: int, seed: int = 291) -> Painted:
 
 
 def charred(h: int, w: int, seed: int = 301) -> Painted:
-    """Burnt oak: black alligator cracking over dark brown, grey ash in the cracks, a few red embers."""
+    """Burnt oak: blocks of charcoal split by alligator cracking, longer across the grain, black cracks,
+    a dull sheen on the blocks, grey ash caught in some cracks, a few red embers."""
     yy, xx = np.mgrid[0:h, 0:w].astype(float)
-    # Irregular cells: the distance to the nearest of scattered seeds, cracks where two seeds tie.
     rng = np.random.RandomState(seed)
-    n = 45
-    sx, sy = rng.uniform(0, w, n), rng.uniform(0, h, n * 1)
+    n = 220
+    sx, sy = rng.uniform(0, w, n), rng.uniform(0, h, n)
     sx = np.concatenate([sx, sx - w, sx + w])  # tile horizontally
     sy = np.concatenate([sy, sy, sy])
-    d = np.sort(np.hypot(xx[..., None] - sx[None, None, :], (yy[..., None] - sy[None, None, :]) * 0.6), axis=-1)
-    crack = smoothstep(4.0, 0.5, d[..., 1] - d[..., 0])
-    rgb = mix(hex_rgb("#17120F"), hex_rgb("#3F3226"), fbm((h, w), beta=1.6, seed=seed + 1, stretch=(6.0, 1.0)) * 0.8)
-    rgb = mix(rgb, hex_rgb("#7E786E"), crack[..., None] * 0.5)
-    ember = smoothstep(0.9, 0.96, fbm((h, w), beta=1.8, seed=seed + 2)) * crack
+    # The two nearest seeds, kept seed by seed (an array over all seeds would take hundreds of MB).
+    d0 = np.full((h, w), 1e9)
+    d1 = np.full((h, w), 1e9)
+    for px, py in zip(sx, sy, strict=True):
+        d = np.hypot((xx - px) * 0.55, yy - py)  # cells longer along x: across the grain
+        d1 = np.minimum(d1, np.maximum(d0, d))
+        d0 = np.minimum(d0, d)
+    edge = d1 - d0
+    crack = smoothstep(1.8, 0.3, edge)
+    grain = fbm((h, w), beta=1.4, seed=seed + 1, stretch=(1.0, 8.0))
+    rgb = mix(hex_rgb("#110D0B"), hex_rgb("#2E241C"), (grain * 0.7 + 0.3 * smoothstep(0.0, 10.0, edge))[..., None])
+    rgb = mix(rgb, hex_rgb("#5A5048"), (smoothstep(3.0, 9.0, edge) * 0.15)[..., None])  # sheen on the blocks
+    rgb = mix(rgb, hex_rgb("#070605"), crack[..., None] * 0.85)
+    ash = crack * smoothstep(0.6, 0.8, fbm((h, w), beta=2.0, seed=seed + 2))
+    rgb = mix(rgb, hex_rgb("#8C877E"), ash[..., None] * 0.7)
+    ember = crack * smoothstep(0.9, 0.96, fbm((h, w), beta=1.8, seed=seed + 3))
     rgb = mix(rgb, hex_rgb("#B0421C"), ember[..., None] * 0.8)
-    return Painted(np.clip(rgb, 0, 1), -crack * 3 + d[..., 0] * 0.05)
+    return Painted(np.clip(rgb, 0, 1), np.minimum(edge, 8.0) * 0.4 - crack * 2.0)
 
 
 def emmer(h: int, w: int, seed: int = 311) -> Painted:

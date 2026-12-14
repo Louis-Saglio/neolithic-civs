@@ -27,6 +27,7 @@ import numpy as np
 from . import lbk_atlas
 from .collada import write_dae
 from .geometry import MeshBuilder
+from .lbk_ground import scorched
 from .texture import Atlas, Painted, save_decal
 
 
@@ -207,15 +208,28 @@ def main(structure: Structure) -> None:
         written = atlas.save(args.out / TEXTURE_DIR, lbk_atlas.NAME, normal_strength=1.6)
         print(f"[art] atlas: {', '.join(str(p) for p in written)}")
     only = set(args.only.split(",")) if args.only else None
+    rubble = {a.mesh: a for a in structure.actors if a.kind == "rubble" and a.ground is None}
+    grounds = list(structure.grounds)
     for stem, build in structure.meshes.items():
         if only and stem not in only:
             continue
         builder = build(atlas)
+        if stem in rubble:
+            # A ruin's decal: scorched earth over the heap's extent, centred on the entity like every decal.
+            lo, hi = builder.bounds()
+            half_x, half_y = max(abs(lo[0]), abs(hi[0])), max(abs(lo[1]), abs(hi[1]))
+            seed = sum(map(ord, stem))
+            ground = Ground(
+                f"{stem}_ground", 2 * half_x + 3.0, 2 * half_y + 3.0, scorched(2 * half_x + 3.0, 2 * half_y + 3.0, seed)
+            )
+            ground.pixels_per_metre = 12.0
+            rubble[stem].ground = ground
+            grounds.append(ground)
         builder.rotate_z(math.pi)  # the engine adds pi to every entity's rotation
         obj = builder.to_blender(stem)
         stats = write_dae(obj, args.out / MESH_DIR / f"{stem}.dae", props=builder.prop_points)
         print(f"[art] {stem}: {stats['vertices']} vertices, {stats['triangles']} triangles")
-    for ground in structure.grounds:
+    for ground in grounds:
         w, h = ground.pixels
         painted, alpha = ground.paint(h, w)
         save_decal(args.out / TEXTURE_DIR, ground.name, painted, alpha, ground.normal_strength)

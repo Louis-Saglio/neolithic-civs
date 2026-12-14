@@ -9,6 +9,7 @@
     <variant frequency="1" name="base">
       <mesh>structural/neolithic/longhouse_great_rubble.dae</mesh>
       <props>
+        <prop actor="props/structures/neolithic/longhouse_great_rubble_ground.xml" attachpoint="root"/>
         <prop actor="particle/smoke_light.xml" attachpoint="smoke"/>
         <prop actor="particle/flame_jav.xml" attachpoint="embers"/>
         <prop actor="particle/smoke_jav.xml" attachpoint="embers"/>

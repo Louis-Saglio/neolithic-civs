@@ -85,6 +85,11 @@ class MeshBuilder:
         """Mark a point where an actor may attach a prop (smoke, flames, a garrison sign)."""
         self.prop_points[name] = np.asarray(at, dtype=np.float64)
 
+    def bounds(self) -> tuple[np.ndarray, np.ndarray]:
+        """Lowest and highest corner of the faces' box."""
+        pts = np.array([p for face in self._faces for p in face.points])
+        return pts.min(axis=0), pts.max(axis=0)
+
     def extend(self, other: MeshBuilder) -> None:
         """Add every face and prop point of another builder."""
         self._faces.extend(other._faces)
