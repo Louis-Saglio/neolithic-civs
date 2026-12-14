@@ -54,6 +54,10 @@ be reconstructed by reasoned hypothesis, as thought experiments.
   within that window (Phase 3 is the culture at its height), not the passage of
   time, and their content comes from the culture's dossier, not from a shared
   menu. Copper exists only for cultures that had it.
+- **Debated is not absent.** What is debated in the literature (Yamnaya riding,
+  for instance) may enter a civilisation, marked as debated in its design; what
+  the sources show absent, or give good reason to think absent, is what stays
+  out. A debated element leaves if later work shows it did not exist.
 - **The same standard for every culture**, wherever and whenever it lived:
   historical fidelity, no more and no less.
 - **Looks are the main difference** from 0 A.D. and the main work: every unit
