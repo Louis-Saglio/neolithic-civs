@@ -70,6 +70,10 @@
       </Requirements>
     </Loft>
   </Upgrade>
+  <UpgradeSteps>
+    <!-- While the loft is added, the actor shows its building site in three steps (UpgradeSteps.js). -->
+    <Steps>3</Steps>
+  </UpgradeSteps>
   <VisualActor>
     <Actor>structures/neolithic/longhouse_stage2.xml</Actor>
     <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>

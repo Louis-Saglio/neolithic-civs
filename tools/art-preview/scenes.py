@@ -459,7 +459,75 @@ def battle(first: str, second: str, terrain: str):
     return items, shots, templates, 2, {"terrain": terrain}
 
 
+UPGRADE_XML = """<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="structures/lbk/longhouse_stage{stage}">
+  <Upgrade>
+    <{choice}>
+      <Time>{time}</Time>
+      <Requirements disable=""/>
+    </{choice}>
+  </Upgrade>
+</Entity>
+"""
+UPGRADE_TIME = 60  # seconds: each of the three steps of the building site lasts 20 s
+
+
+def longhouse_upgrade(terrain: str):
+    """Two Longhouses upgrading at once (stage 1 adds the byre, stage 2 the loft), with the phase requirement
+    lifted and the time set to UPGRADE_TIME: before, at each step of the building site, and after, at the game's
+    zoom and closer. A centre of the same player stands by, or the houses would decay to Gaia (which cancels an
+    upgrade)."""
+    houses = [("byre", 1, "Byre", CENTRE - 16.0), ("loft", 2, "Loft", CENTRE + 16.0)]
+    items, templates = [], {}
+    for tag, stage, choice, z in houses:
+        name = f"art_preview/upgrade_stage{stage}"
+        templates[name] = UPGRADE_XML.format(stage=stage, choice=choice, time=UPGRADE_TIME)
+        items.append({"template": name, "x": CENTRE, "z": z, "angle": math.pi / 2, "player": 1, "tag": tag})
+    items.append(
+        {"template": "structures/lbk/civil_centre", "x": CENTRE - 80.0, "z": CENTRE, "angle": 0.0, "player": 1}
+    )
+    items += [
+        {
+            "template": "units/lbk/support_female_citizen",
+            "x": CENTRE + 22.0 + 2.0 * k,
+            "z": CENTRE,
+            "angle": 3.0,
+            "player": 1,
+        }
+        for k in range(3)
+    ]
+    orders = [
+        {"unit": tag, "type": "upgrade", "template": f"structures/lbk/longhouse_stage{stage + 1}"}
+        for tag, stage, _choice, _z in houses
+    ]
+
+    def round_of(label: str, progress: float, first: dict | None = None) -> list[dict]:
+        """A wide shot once the upgrades have reached `progress` (the director waits for it), then each house."""
+        wide = game_shot(f"{label}_wide", CENTRE, CENTRE, 95.0, settle=1500, yaw=25.0)
+        wide = {**wide, "until": {"tag": "loft", "progress": progress}, **(first or {})}
+        return [
+            wide,
+            game_shot(f"{label}_byre", CENTRE - 11.0, CENTRE - 16.0, 50.0, settle=500, yaw=-35.0),
+            game_shot(f"{label}_loft", CENTRE + 11.0, CENTRE + 16.0, 50.0, settle=500, yaw=35.0),
+        ]
+
+    # Each round of three shots takes about 5.5 s (holds of 1.5 s), a tenth of the upgrade: rounds starting at
+    # 5 %, 40 % and 72 % stay inside the three steps (0-33 %, 33-67 %, 67-100 %); the last waits for the end.
+    shots = [
+        {**game_shot("_warmup", CENTRE, CENTRE, 160.0), "settle": 9000},
+        game_shot("_warmup2", CENTRE, CENTRE, 95.0),
+        *round_of("before", 0.0),
+        *round_of("step1", 0.05, {"orders": orders}),
+        *round_of("step2", 0.4),
+        *round_of("step3", 0.72),
+        *round_of("after", 1.01),
+    ]
+    return items, shots, templates, 1, {"terrain": terrain}
+
+
 SCENES = {
+    "longhouse_upgrade": lambda _n=None: longhouse_upgrade("temperate_grass_04"),
+    "longhouse_upgrade_steppe": lambda _n=None: longhouse_upgrade("steppe_grass_02"),
     "variety_lbk": lambda _n=None: variety("lbk"),
     "variety_tryp": lambda _n=None: variety("tryp"),
     "variety_yamn": lambda _n=None: variety("yamn"),

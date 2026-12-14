@@ -30,7 +30,7 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
     data/auras/              structures/, units/, teambonuses/ (<code>_*)
     templates/template_core_*.xml  parents shared by the civilisations (livestock, bowman, axe-hammer warrior, healer, herd dog)
     templates/structures/<code>/, units/<code>/, special/players/<code>.xml, special/rallypoints/<code>.xml
-    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range)
+    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps)
     ai/petra/                Petra's files that change, and neolithic.js
   maps/random/rmgen-common/player_neolithic.js   starting animals per civilisation
   art/                       actors, meshes, textures, variants (Woikos models and stand-ins)
@@ -181,6 +181,18 @@ order) passes the radius through the value modifications of the path
 and rebuilds the auras of an entity whose aura range changes, so that range
 queries and range overlays follow. Cucuteni–Trypillia's *Figurine Sets*,
 *Ritual Vessels* and Keeper of the House Fire use it.
+
+### Upgrade steps (`simulation/components/UpgradeSteps.js`)
+
+0 A.D.'s `Upgrade` component swaps the entity for its upgraded template when
+the time is up; while it runs it can only switch the actor to one variant
+(its `Variant` element). `UpgradeSteps` shows the progress instead: on each
+`UpgradeProgressUpdate` (posted by `Upgrade` every 250 ms while it runs, and
+once on a cancel) it selects the variant `upgrade_<n>` of the actor, n from 1
+to `Steps` as the progress grows, and `upgrade_none` when no upgrade runs. It
+sets them under the key `upgrade` of the visual actor's selections
+(`SetVariant`), so the animation and the garrison flag keep their own. The
+Longhouse stages 1 and 2 use it with three steps (section Art, Buildings).
 
 ### Livestock (`templates/template_core_cow.xml`, `template_core_pig.xml`, `components/HerdLimit.js`, `components/UnitAI_KeptAnimals.js`)
 
@@ -356,7 +368,8 @@ builds (the building, its foundation, its ruin), the ground decals it paints
 and the actors that assemble them, all generated. The parts shared by the
 buildings are in `neolithic_art/lbk_parts.py` (the longhouse in sections,
 storage pits, woodstacks, fences, shelters, foundations, ruins) and
-`neolithic_art/lbk_ground.py` (decals). Scripts: `lbk_longhouses.py`,
+`neolithic_art/lbk_ground.py` (decals); `neolithic_art/lbk_site.py` builds the
+building site of a Longhouse section. Scripts: `lbk_longhouses.py`,
 `lbk_yards.py` (Storage pits, Carpentry yard, Stone yard, Toolmaker's yard,
 Exchange place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
 `lbk_defences.py` (Ditch and palisade, Corner post, Screened gate),
@@ -410,7 +423,7 @@ Exchange place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure
 
 | Building | Footprint (template) | Model |
 |---|---|---|
-| Longhouse, stages 1 to 3 | 12 × 32 m from stage 1 | 28 m of walls in three sections (byre 8, living 11, loft 9 m), roof 11 m wide, ridge 10 m; stages 1 and 2 stake out the sections to come |
+| Longhouse, stages 1 to 3 | 12 × 32 m from stage 1 | 28 m of walls in three sections (byre 8, living 11, loft 9 m), roof 11 m wide, ridge 10 m; stages 1 and 2 stake out the sections to come; while an upgrade runs, the section it adds is a building site in three steps (`neolithic_art/lbk_site.py`, `UpgradeSteps.js`): the frame of posts, plates and purlins with poles and planks stacked and the clay pits dug; the rafters and the walls half up (boards or wattle), reed bundles and a ladder; the lower half of the roof thatched and the walls closed. It is built in the next stage's geometry, so that the finished stage reads as the site completed |
 | Founders' longhouse | 27 × 33 m | a full longhouse (29 m), wider and taller than the others (ridge 14 m), beside its yard: storage pits, oven, woodstack and trunks, flint and adze rock, a small pen; two poles of 15–16 m with painted hides and shell strings at the yard gate, smoke from the oven |
 | Daughter hamlet | 20 × 22 m | a longhouse of two sections (18 m) beside a palisaded yard with flint |
 | Great longhouse | 16 × 54 m | 48 m of walls, ridge 13 m, a porch on doubled posts before the door, painted hides either side of it, a large hearth |
@@ -431,7 +444,8 @@ Exchange place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure
 
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
 --mesh longhouse_stage3 --out shot.png` renders a mesh with Cycles on the CPU
-(no game, no screen). `tools/art-preview/preview.py <building>` places the
+(no game, no screen); several meshes separated by commas are drawn together
+(`--mesh longhouse_stage1,longhouse_site_byre_2`: a house and its building site). `tools/art-preview/preview.py <building>` places the
 building's real template (owned, so with the player colour; `--bare` shows
 the actor alone) next to vanilla women.
 
@@ -579,6 +593,7 @@ tools/art-preview/preview.py --scene variety_lbk # a row of 12 of every class, t
 tools/art-preview/preview.py --scene classes     # two of every class of each civilisation beside 0 A.D.'s units
 tools/art-preview/preview.py --scene battle_tryp_yamn   # two armies closing in (also battle_lbk_yamn)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
+tools/art-preview/preview.py --scene longhouse_upgrade   # two Longhouses upgrading: before, each step of the site, after
 tools/art-preview/preview.py --row "structures/lbk/storage_pits|" --show-gui --select 0   # selection panel
 tools/art-preview/preview.py --scene-file village.json   # a scene written by a script (below)
 ```

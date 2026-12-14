@@ -535,7 +535,7 @@ exists; `fauna_cattle_bull` is not one.
 |---|---|---|
 | Founders' longhouse | A full three-section longhouse (about 28 m), gabled thatch, wattle-and-daub walls with the line of clay pits along both sides, NW–SE axis, entrance at the SE gable; beside it a yard with storage pits, oven, woodstack, flint and a small pen that show its dropsite roles | `lbk_longhouses.py` |
 | Great longhouse | Over 45 m, three full sections | `lbk_longhouses.py` |
-| Longhouse stages | Stage 1: 10–15 m living section; stage 2: + NW section with full wall trench (byre); stage 3: + SE section with heavy double posts (raised loft); 20–35 m long, 5.5–8 m wide (§3.2) | `lbk_longhouses.py` |
+| Longhouse stages | Stage 1: 10–15 m living section; stage 2: + NW section with full wall trench (byre); stage 3: + SE section with heavy double posts (raised loft); 20–35 m long, 5.5–8 m wide (§3.2). While a section is added, its building site grows in three steps: posts in backfilled pits, then rafters and walls (boards in the trench, or wattle), then thatch and daub; the clay comes from the long pits dug beside the walls (§3.2, borrow pits for the daub); the order of the work, the reed bundles and the ladder are *hypotheses* | `lbk_longhouses.py`, `lbk_site.py` |
 | Daughter hamlet | A small longhouse of two sections with palisaded yard | `lbk_longhouses.py` |
 | Storage pits | Round sealed pits (beehive shape below ground), clay caps, a low shelter, coarse jars | `lbk_yards.py` |
 | Carpentry yard | Oak trunks, split planks, wedges, mauls, charred ends; wood only, no stone | `lbk_yards.py` |

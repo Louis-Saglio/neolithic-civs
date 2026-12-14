@@ -82,6 +82,26 @@ class Actor:
     garrison: bool = True
     ao: bool = False  # set by `main` for buildings: an ambient-occlusion texture <mesh>_ao.png (ao.py)
     groups: list[list[tuple[str, int, list[tuple[str, str]]]]] = field(default_factory=list)  # (name, frequency, props)
+    bake: bool = False  # bake ambient occlusion for a mesh that is not a building (a prop of one)
+    look: str = "base"  # name of the first variant (the actor's own mesh)
+    # Looks drawn at random for each entity (the engine picks one variant of the first group per actor seed):
+    # each replaces `mesh`, `ground` and `props`; the actor's own are the first look.
+    alternatives: list[Alternative] = field(default_factory=list)
+
+    def looks(self) -> list[Alternative]:
+        """Every look of the actor, its own first."""
+        return [Alternative(self.look, self.mesh, self.ground, self.props), *self.alternatives]
+
+
+@dataclass
+class Alternative:
+    """One look of an actor's first group: a variant `name` with its own mesh, decal and props."""
+
+    name: str
+    mesh: str
+    ground: Ground | None = None
+    props: list[tuple[str, str]] = field(default_factory=list)
+    frequency: int = 1
 
 
 @dataclass
@@ -109,18 +129,17 @@ def _props_xml(props: list[tuple[str, str]], indent: str) -> str:
     return "".join(f'{indent}<prop actor="{a}" attachpoint="{p}"/>\n' for a, p in props)
 
 
-def actor_xml(actor: Actor, atlas_name: str = lbk_atlas.NAME) -> str:
+def _look_xml(actor: Actor, look: Alternative, atlas_name: str, frequency: int) -> str:
     textures = (
         f'        <texture file="structural/neolithic/{atlas_name}.png" name="baseTex"/>\n'
         f'        <texture file="structural/neolithic/{atlas_name}_norm.png" name="normTex"/>\n'
         '        <texture file="null_black.dds" name="specTex"/>\n'
     )
     if actor.ao:
-        textures += f'        <texture file="structural/neolithic/{actor.mesh}_ao.png" name="aoTex"/>\n'
-    material = "player_trans_ao_norm_spec.xml" if actor.ao else "player_trans_norm_spec.xml"
-    props = list(actor.props)
-    if actor.ground:
-        props.insert(0, (actor.ground.actor, "root"))
+        textures += f'        <texture file="structural/neolithic/{look.mesh}_ao.png" name="aoTex"/>\n'
+    props = list(look.props)
+    if look.ground:
+        props.insert(0, (look.ground.actor, "root"))
     if actor.kind == "rubble":
         props += [
             ("particle/smoke_light.xml", "smoke"),
@@ -128,6 +147,21 @@ def actor_xml(actor: Actor, atlas_name: str = lbk_atlas.NAME) -> str:
             ("particle/smoke_jav.xml", "embers"),
         ]
     props_block = f"      <props>\n{_props_xml(props, '        ')}      </props>\n" if props else ""
+    return (
+        f'    <variant frequency="{frequency}" name="{look.name}">\n'
+        f"      <mesh>structural/neolithic/{look.mesh}.dae</mesh>\n"
+        f"{props_block}"
+        f"      <textures>\n{textures}      </textures>\n"
+        "    </variant>\n"
+    )
+
+
+def actor_xml(actor: Actor, atlas_name: str = lbk_atlas.NAME) -> str:
+    material = "player_trans_ao_norm_spec.xml" if actor.ao else "player_trans_norm_spec.xml"
+    looks = "".join(
+        _look_xml(actor, look, atlas_name, 1 if k == 0 and not actor.alternatives else look.frequency)
+        for k, look in enumerate(actor.looks())
+    )
     groups = ""
     if actor.kind == "building":
         if actor.garrison:
@@ -174,11 +208,7 @@ def actor_xml(actor: Actor, atlas_name: str = lbk_atlas.NAME) -> str:
         '<actor version="1">\n'
         "  <castshadow/>\n"
         "  <group>\n"
-        '    <variant frequency="1" name="base">\n'
-        f"      <mesh>structural/neolithic/{actor.mesh}.dae</mesh>\n"
-        f"{props_block}"
-        f"      <textures>\n{textures}      </textures>\n"
-        "    </variant>\n"
+        f"{looks}"
         "  </group>\n"
         f"{groups}"
         f"  <material>{material}</material>\n"
@@ -242,11 +272,15 @@ def main(structure: Structure) -> None:
     only = set(args.only.split(",")) if args.only else None
     rubble = {a.mesh: a for a in structure.actors if a.kind == "rubble" and a.ground is None}
     # Finished buildings get their baked ambient occlusion (foundations and ruins are short-lived).
-    baked = {a.mesh for a in structure.actors if a.kind == "building"} if structure.ambient_occlusion else set()
+    baked = (
+        {look.mesh for a in structure.actors if a.kind == "building" or a.bake for look in a.looks()}
+        if structure.ambient_occlusion
+        else set()
+    )
     for a in structure.actors:
         a.ao = a.mesh in baked
     grounds = list(structure.grounds)
-    by_mesh = {a.mesh: a for a in structure.actors}
+    by_mesh = {look.mesh: a for a in structure.actors for look in a.looks()}
     for stem, build in structure.meshes.items():
         if only and stem not in only:
             continue

@@ -9,10 +9,11 @@
  * metres away, looking down `pitch` degrees; `yaw` is in degrees.
  *
  * A shot may carry `orders`, given when the shot starts, to show units at work:
- * {"unit": tag, "type": "gather|attack|repair|walk|construct", "target": tag | undefined,
+ * {"unit": tag, "type": "gather|attack|repair|walk|construct|upgrade", "target": tag | undefined,
  *  "x": .., "z": .., "template": ..}, where tags are the `tag` fields of the scene's items
  * (entity ids follow the items' order, from 150), and `settle` (ms) replacing
- * the default wait before the screenshot.
+ * the default wait before the screenshot; `until` ({"tag", "progress"}) holds the
+ * screenshot until the tagged entity's upgrade has gone that far (1: finished).
  *
  * The scene may also carry `select` (an item index: that entity is selected,
  * so that the selection panel shows it) and `page` (a GUI page opened over the
@@ -68,9 +69,10 @@ var g_NeolithicArtPreview = {
 			this.giveOrders(shot);
 		}
 		this.apply(shot);
-		if (!this.reported && now - this.shotStart > (shot.settle ?? this.settleMs))
+		if (!this.reported && now - this.shotStart > (shot.settle ?? this.settleMs) && !this.waiting(shot))
 		{
 			print("[ARTPREVIEW] shot " + shot.name + "\n");
+			this.reportUpgrades();
 			this.reported = true;
 			this.reportedAt = now;
 		}
@@ -106,6 +108,34 @@ var g_NeolithicArtPreview = {
 		return this.ids[tag];
 	},
 
+	/**
+	 * A shot with `until` ({"tag", "progress"}) waits until the tagged entity's upgrade has reached that
+	 * progress (0 to 1; an entity that is gone has finished, it was replaced by its upgraded template).
+	 */
+	"waiting": function(shot)
+	{
+		if (!shot.until)
+			return false;
+		const state = Engine.GuiInterfaceCall("GetEntityState", this.idOf(shot.until.tag));
+		if (!state)
+			return false;
+		const progress = state.upgrade && state.upgrade.isUpgrading ? state.upgrade.progress : 0;
+		return progress < shot.until.progress;
+	},
+
+	/** Prints the progress of every tagged entity that is upgrading (the upgrade scenes time their shots on it). */
+	"reportUpgrades": function()
+	{
+		for (const item of this.params.items)
+		{
+			if (!item.tag)
+				continue;
+			const state = Engine.GuiInterfaceCall("GetEntityState", this.idOf(item.tag));
+			if (state && state.upgrade && state.upgrade.isUpgrading)
+				print("[ARTPREVIEW] upgrade " + item.tag + " " + state.upgrade.progress.toFixed(2) + "\n");
+		}
+	},
+
 	"giveOrders": function(shot)
 	{
 		for (const order of shot.orders || [])
@@ -116,6 +146,9 @@ var g_NeolithicArtPreview = {
 				cmd.x = order.x;
 				cmd.z = order.z;
 			}
+			else if (order.type == "upgrade")
+				// Starts the upgrade of the item `unit` into `template` (paid by player 1).
+				cmd.template = order.template;
 			else if (order.type == "construct")
 			{
 				// Lays a foundation of `template` (paid by player 1) and sends the unit to build it.

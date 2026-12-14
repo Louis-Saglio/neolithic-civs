@@ -38,7 +38,7 @@ def parse() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
     ap.add_argument("--script", required=True)
-    ap.add_argument("--mesh", required=True)
+    ap.add_argument("--mesh", required=True, help="a mesh of the script, or several separated by commas")
     ap.add_argument("--out", required=True)
     ap.add_argument("--view", default="corner")
     ap.add_argument("--size", default="960x600")
@@ -70,8 +70,11 @@ def main() -> None:
     spec.loader.exec_module(module)
     structure = module.STRUCTURE
     atlas = structure.atlas.new_atlas()
-    builder = structure.meshes[args.mesh](atlas)
-    obj = builder.to_blender(args.mesh)
+    names = args.mesh.split(",")
+    builder = structure.meshes[names[0]](atlas)
+    for name in names[1:]:  # drawn together, as a building and the props at its points
+        builder.extend(structure.meshes[name](atlas))
+    obj = builder.to_blender(names[0])
     obj.data.materials.append(material("atlas", REPO / "mod/art" / TEXTURE_DIR / f"{structure.atlas.NAME}.png"))
     xs = [v.co.x for v in obj.data.vertices]
     ys = [v.co.y for v in obj.data.vertices]

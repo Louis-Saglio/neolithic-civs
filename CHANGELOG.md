@@ -4,6 +4,13 @@
 
 ### Added
 
+- Linear Pottery: a Longhouse that upgrades shows the section it adds as a
+  building site in three steps (the frame of posts and plates; rafters and
+  walls going up; the roof half thatched and the walls closed), with the
+  stores of poles, planks, reed and clay beside it, instead of growing at
+  once when the time is up. A new component, `UpgradeSteps`, selects the
+  actor's variant from the upgrade's progress. The art preview has an
+  `upgrade` order and the scene `longhouse_upgrade`.
 - Rank technologies for the three civilisations: one chain per
   citizen-soldier type, a Phase 2 technology that has it trained at the
   Advanced rank and a Phase 3 one at the Elite rank, priced about as a phase

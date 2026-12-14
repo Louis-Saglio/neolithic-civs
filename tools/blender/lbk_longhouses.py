@@ -16,6 +16,8 @@ import math
 import os
 import sys
 
+import numpy as np
+
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -46,6 +48,7 @@ from neolithic_art.lbk_parts import (
     wattle_fence,
     woodstack,
 )
+from neolithic_art.lbk_site import STEPS, site_section
 from neolithic_art.structures import Actor, Ground, Structure, main
 
 
@@ -95,8 +98,8 @@ def build_stage(stage: int):
         jar(b, atlas, 3.3, dy + half + 0.4, scale=0.8, seed=stage + 1)
         bowl(b, atlas, -2.4, dy + half + 0.9, seed=stage)
         woodstack(b, atlas, Place(house.wall_x + 0.9, dy + 1.0, 0.0), length=3.0, rows=3, radius=0.26, seed=stage)
-        if stage < 3:
-            # Timber waiting for the next section.
+        if stage == 1:
+            # Timber waiting for the next sections.
             plank_stack(b, atlas, Place(2.5, dy + half + 6.0, 0.0), length=4.0, width=0.6, layers=3, seed=stage + 4)
             trunk(
                 b,
@@ -107,6 +110,14 @@ def build_stage(stage: int):
                 seed=stage + 5,
                 charred_end=True,
             )
+        elif stage == 2:
+            # Timber waiting for the loft, stacked behind the byre: the front is the loft's building site.
+            back = dy - half - 2.6
+            plank_stack(b, atlas, Place(3.2, back, math.pi / 2), length=4.0, width=0.6, layers=3, seed=stage + 4)
+            trunk(b, atlas, (-6.0, back - 0.6, 0.42), (0.4, back + 0.2, 0.4), 0.42, seed=stage + 5, charred_end=True)
+        if stage < 3:
+            # Where the next section's building site stands while the upgrade runs (lbk_site.py).
+            b.prop_point("upgrade_site", (0.0, 0.0, 0.0))
         return b
 
     return build
@@ -150,6 +161,55 @@ def paint_stage_ground(stage: int):
             todo = [p for p in house_posts(full) if not any(y0 - 0.1 < p[1] < y1 + 0.1 for y0, y1 in built)]
             ground.postholes(c, todo)
         ground.debris(c, [(4.5, dy + 1.0, 2.0)], colour="#B89A6A", density=0.88)  # wood chips by the woodpile
+        return c.done()
+
+    return paint
+
+
+# ------------------------------------------------------------------ the building site of the next section
+
+NEXT_SECTION = {1: "byre", 2: "loft"}  # what the upgrade of each stage adds
+
+
+def build_site(stage: int, step: int):
+    """The section added by the upgrade of `stage`, at `step` of its construction, in the entity's frame."""
+
+    def build(atlas):
+        b = MeshBuilder()
+        house, dy = stage_house(stage + 1)
+        placed(site_section, 0.0, dy)(b, atlas, house, NEXT_SECTION[stage], step, 900 + 10 * stage)
+        return b
+
+    return build
+
+
+def paint_site_ground(stage: int):
+    """The clay pits of the new section, dug where the next stage's ground has them, wood chips at the end."""
+
+    def paint(h, w):
+        c = ground.canvas(h, w, 20.0, 38.0, seed=300 + stage + 1, half_x=9.0, half_y=17.8, sharp=3.5)
+        c.alpha[:] = 0.0  # the stage's own decal is the ground; this one adds the work
+        house, dy = stage_house(stage + 1)
+        ground.lateral_pits(c, house.wall_x, spans_of(house, dy))
+        _, y0, y1 = next(s for s in house.section_spans() if s[0] == NEXT_SECTION[stage])
+        y0, y1 = y0 + dy, y1 + dy
+        keep = ((c.y > y0 - 0.5) & (c.y < y1 + 0.5)).astype(float)
+        c.alpha *= keep
+        end = y0 - 2.8 if stage == 1 else y1 + 2.8
+        chips = np.zeros_like(c.x)
+        ground.debris(c, [(0.0, end, 4.5), (5.8, end, 2.5)], colour="#B89A6A", density=0.84)
+        zone = np.maximum(0.0, 1.0 - np.hypot(c.x / 7.0, (c.y - end) / 2.6))
+        chips = np.maximum(chips, zone)
+        c.rgb = c.rgb * (1 - 0.15 * chips[..., None])
+        c.alpha = np.maximum(c.alpha, np.clip(chips * 1.6, 0, 0.85))
+        # The trench of the byre's boards, dug along its walls and back end.
+        if NEXT_SECTION[stage] == "byre":
+            wx = house.wall_x
+            along = (np.abs(np.abs(c.x) - wx) < 0.35) & (c.y > y0 - 0.2) & (c.y < y1)
+            across = (np.abs(c.y - y0 - 0.27) < 0.35) & (np.abs(c.x) < wx + 0.2)
+            trench = (along | across).astype(float)
+            c.rgb = c.rgb * (1 - 0.55 * trench[..., None])
+            c.alpha = np.maximum(c.alpha, trench * 0.9)
         return c.done()
 
     return paint
@@ -441,6 +501,12 @@ GROUNDS = {
     "longhouse_founders_ground": Ground("longhouse_founders_ground", 36.0, 40.0, paint_founders_ground),
     "longhouse_hamlet_ground": Ground("longhouse_hamlet_ground", 26.0, 28.0, paint_hamlet_ground),
     "longhouse_great_ground": Ground("longhouse_great_ground", 23.0, 60.0, paint_great_ground, pixels_per_metre=18.0),
+    **{
+        f"longhouse_site_{NEXT_SECTION[s]}_ground": Ground(
+            f"longhouse_site_{NEXT_SECTION[s]}_ground", 20.0, 38.0, paint_site_ground(s), pixels_per_metre=14.0
+        )
+        for s in (1, 2)
+    },
 }
 
 STAGE_LOOKS = [
@@ -449,6 +515,30 @@ STAGE_LOOKS = [
     "byre, living section and grain loft",
 ]
 SMOKE = [("particle/smoke_light.xml", "smoke")]
+
+STEP_LOOKS = [
+    "posts, wall plates, purlins and tie beams up; poles and timber stacked; clay pits dug",
+    "rafters and the lower laths on, the walls going up; reed bundles heaped, a ladder",
+    "the lower half of the roof thatched, the walls closed and daubed low",
+]
+
+
+def site_name(stage: int, step: int) -> str:
+    return f"longhouse_site_{NEXT_SECTION[stage]}_{step}"
+
+
+def upgrade_group(stage: int) -> list[list[tuple[str, int, list[tuple[str, str]]]]]:
+    """The variants UpgradeSteps.js selects while the stage upgrades: none, then the site at each step."""
+    if stage not in NEXT_SECTION:
+        return []
+    return [
+        [("upgrade_none", 1, [])]
+        + [
+            (f"upgrade_{step}", 0, [(f"structures/neolithic/{site_name(stage, step)}.xml", "upgrade_site")])
+            for step in range(1, STEPS + 1)
+        ]
+    ]
+
 
 ACTORS = []
 for s in (1, 2, 3):
@@ -460,6 +550,7 @@ for s in (1, 2, 3):
             props=SMOKE,
             destruction="large",
             comment=f"Longhouse, stage {s}: {STAGE_LOOKS[s - 1]}.",
+            groups=upgrade_group(s),
         ),
         Actor(
             f"longhouse_stage{s}_rubble",
@@ -468,6 +559,21 @@ for s in (1, 2, 3):
             comment=f"Burnt ruin of the Longhouse, stage {s}.",
         ),
     ]
+for s in NEXT_SECTION:
+    for step in range(1, STEPS + 1):
+        ACTORS.append(
+            Actor(
+                site_name(s, step),
+                site_name(s, step),
+                kind="plain",
+                bake=True,
+                ground=GROUNDS[f"longhouse_site_{NEXT_SECTION[s]}_ground"],
+                comment=(
+                    f"Building site of the {NEXT_SECTION[s]} while the Longhouse, stage {s}, upgrades "
+                    f"(step {step} of {STEPS}, UpgradeSteps.js): {STEP_LOOKS[step - 1]}."
+                ),
+            )
+        )
 ACTORS += [
     Actor(
         "fndn_longhouse",
@@ -548,6 +654,7 @@ MESHES = {
     "longhouse_great": build_great,
     "fndn_longhouse_great": build_great_foundation,
     "longhouse_great_rubble": build_great_ruin,
+    **{site_name(s, step): build_site(s, step) for s in NEXT_SECTION for step in range(1, STEPS + 1)},
 }
 
 STRUCTURE = Structure("longhouses", MESHES, ACTORS, list(GROUNDS.values()), ambient_occlusion=True)

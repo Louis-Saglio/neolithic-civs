@@ -29,6 +29,25 @@
     </variant>
   </group>
   <group>
+    <variant name="upgrade_none" frequency="1">
+    </variant>
+    <variant name="upgrade_1">
+      <props>
+        <prop actor="structures/neolithic/longhouse_site_byre_1.xml" attachpoint="upgrade_site"/>
+      </props>
+    </variant>
+    <variant name="upgrade_2">
+      <props>
+        <prop actor="structures/neolithic/longhouse_site_byre_2.xml" attachpoint="upgrade_site"/>
+      </props>
+    </variant>
+    <variant name="upgrade_3">
+      <props>
+        <prop actor="structures/neolithic/longhouse_site_byre_3.xml" attachpoint="upgrade_site"/>
+      </props>
+    </variant>
+  </group>
+  <group>
     <variant name="alive" frequency="1"/>
     <variant file="structures/destruction_large.xml"/>
   </group>

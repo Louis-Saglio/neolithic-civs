@@ -68,6 +68,10 @@
       </Requirements>
     </Byre>
   </Upgrade>
+  <UpgradeSteps>
+    <!-- While the byre is added, the actor shows its building site in three steps (UpgradeSteps.js). -->
+    <Steps>3</Steps>
+  </UpgradeSteps>
   <VisualActor>
     <Actor>structures/neolithic/longhouse_stage1.xml</Actor>
     <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
