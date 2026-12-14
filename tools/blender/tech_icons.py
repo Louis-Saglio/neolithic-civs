@@ -1205,20 +1205,13 @@ def _bowmen_door(p):
         place(vane, (top[0] - 0.01, top[1], top[2] - 0.07), (0, -70, 30 * k))
 
 
-@scene("extended_households", frame={"azimuth": -30, "elevation": 44})
-def _extended_households(p):
-    # A full longhouse and, beside it, the frame of the next household's house going up.
-    ground_block("ground", (1.6, 1.0, 0.06), p["grass"])
-    group(longhouse(p, 1.1, 0.32), loc=(-0.15, 0.18, 0), rot=(0, 0, 0))
-    for k in range(5):
-        x = -0.1 + k * 0.14
-        for y in (-0.28, -0.08):
-            cylinder("frame_post", 0.016, 0.16, p["oak_fresh"], loc=(x + 0.18, y, 0), segments=8)
-    for y in (-0.28, -0.08):
-        tube("plate", [(0.06, y, 0.16), (0.68, y, 0.16)], 0.012, p["oak_fresh"], segments=6)
-    for k in range(5):
-        x = 0.08 + k * 0.14
-        tube("rafter", [(x, -0.33, 0.13), (x, -0.18, 0.3), (x, -0.03, 0.13)], 0.009, p["oak_fresh"], segments=6)
+@scene("extended_households", frame={"azimuth": -18, "elevation": 8, "lens": 80, "crop_bottom": 0.45})
+def _extended_households(_p):
+    # Three generations of one longhouse: an elder, a man and a woman side by side (a household that raised the
+    # next one), seen close as people rather than as a model landscape.
+    actor("units/neolithic/lbk/elder_male.xml", (-1.15, 0.5, 0), heading=14)
+    actor("units/neolithic/lbk/unarmed_male.xml", (0.0, 0.0, 0), heading=0)
+    actor("units/neolithic/lbk/woman.xml", (1.1, 0.45, 0), heading=-14, prefer=("lbk_dress_01",))
 
 
 @scene("wives", frame={"azimuth": -18, "elevation": 30, "roll": -14})
@@ -1290,7 +1283,7 @@ def skull(p, scale=1.0):
 @scene("burial_houses", frame={"azimuth": -20, "elevation": 50})
 def _burial_houses(p):
     # A grave dug beside the wall of a longhouse: a crouched burial lying on its side, a bowl at the head.
-    ground_block("ground", (1.0, 0.8, 0.06), p["grass"])
+    nofit(ground_block("ground", (1.0, 0.8, 0.06), p["grass"]))
     grave = blob("grave", 0.36, p["fill"], seed=1, squash=(1.0, 0.62, 0.05), rough=0.02)
     place(grave, (0.0, -0.08, 0.001))
     group(skull(p, 0.75), loc=(-0.22, -0.02, 0.05), rot=(-80, 0, -70))
@@ -1495,18 +1488,16 @@ def _mixed_herds(_palette):
     actor("fauna/neolithic/pig.xml", (1.2, -1.4, 0), heading=150, prefer=("dark",), scale=1.15)
 
 
-@scene("neighbourhood_herds", frame={"azimuth": -25, "elevation": 50})
+@scene("neighbourhood_herds", frame={"azimuth": -28, "elevation": 22})
 def _neighbourhood_herds(p):
-    # Two fenced yards side by side, one of cattle, one of pigs: neighbourhoods specialised in a herd.
-    ground_block("ground", (12, 6.6, 0.4), p["grass"])
-    yard = material("yard", (110, 86, 58), (84, 64, 44), scale=2, rough=1)
-    for k, x in enumerate((-3, 3)):
-        ring = [(x + 2.7 * math.cos(a), 2.7 * math.sin(a)) for a in [2 * math.pi * i / 26 for i in range(26)]]
-        posts_row(p, ring, 1.1, 0.1, seed=k)
-        cylinder("yard", 2.7, 0.02, yard, loc=(x, 0, 0.0), segments=40)
-    actor("fauna/neolithic/cow.xml", (-3.2, 0.5, 0), heading=30, prefer=("red_brown",), scale=0.85)
-    actor("fauna/neolithic/pig.xml", (2.4, 0.6, 0), heading=20, prefer=("russet",), scale=1.2)
-    actor("fauna/neolithic/pig.xml", (3.6, -0.8, 0), heading=-40, prefer=("russet",), scale=1.2)
+    # Each neighbourhood its own herd: a cow on one side of a wattle hurdle, pigs on the other, seen close.
+    for x in (-1.6, 0.0, 1.6):
+        cylinder("hurdle_post", 0.1, 2.0, p["oak"], loc=(x, 0.0, 0.0), segments=8)
+    for z in (0.6, 1.1, 1.6):
+        tube("rail", [(-1.8, 0.0, z), (1.8, 0.0, z)], 0.07, p["hazel"], segments=8)
+    actor("fauna/neolithic/cow.xml", (-0.4, 1.7, 0), heading=100, prefer=("red_brown",))
+    actor("fauna/neolithic/pig.xml", (0.2, -1.2, 0), heading=70, prefer=("russet",), scale=1.2)
+    actor("fauna/neolithic/pig.xml", (1.6, -1.8, 0), heading=130, prefer=("dark",), scale=1.2)
 
 
 # ======================================================================== Yamnaya
