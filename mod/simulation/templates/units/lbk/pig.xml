@@ -6,5 +6,6 @@
 <Entity parent="template_core_pig">
   <Identity>
     <Classes datatype="tokens">Pig</Classes>
+    <Icon>units/lbk/pig.png</Icon>
   </Identity>
 </Entity>

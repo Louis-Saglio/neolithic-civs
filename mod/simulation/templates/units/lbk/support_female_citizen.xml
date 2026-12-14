@@ -7,7 +7,7 @@
     <Civ>lbk</Civ>
     <GenericName>Woman</GenericName>
     <History>Querns, sickles and hide scrapers: the work of the household.</History>
-    <Icon>units/celt/support_female_citizen.png</Icon>
+    <Icon>units/lbk/support_female_citizen.png</Icon>
   </Identity>
   <Builder>
     <Entities datatype="tokens" replace="">

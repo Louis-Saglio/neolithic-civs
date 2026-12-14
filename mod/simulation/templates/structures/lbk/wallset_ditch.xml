@@ -8,7 +8,7 @@
     <GenericName>Ditch and palisade</GenericName>
     <SpecificName>Ditch and palisade</SpecificName>
     <Tooltip>Close the village inside an interrupted ditch and palisade. Costs wood and food (the labour of digging).</Tooltip>
-    <Icon>structures/palisade_wall.png</Icon>
+    <Icon>structures/lbk/ditch_medium.png</Icon>
   </Identity>
   <WallSet>
     <Templates>

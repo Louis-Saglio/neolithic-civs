@@ -10,6 +10,7 @@
     <SpecificName>Founders' longhouse</SpecificName>
     <Tooltip>Build in own or neutral territory. Territory root. Trains Women, Adze-men, Bowmen, Herd dogs and, from Settlement chamber, the Master carpenter and the Arm-ring bearer; researches the phases and the household technologies.</Tooltip>
     <History>A very long timber house with a yard: the house of the founding household, the first of the hamlet.</History>
+    <Icon>structures/lbk/civil_centre.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_longhouse_founders</SpawnEntityOnDeath>

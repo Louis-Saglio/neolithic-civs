@@ -10,6 +10,7 @@
     <SpecificName>Ditch and palisade</SpecificName>
     <Tooltip>An interrupted V-ditch with an inner palisade.</Tooltip>
     <History>Double ditch and palisade enclosures of the late phase, Vráble and Herxheim.</History>
+    <Icon>structures/lbk/ditch_medium.png</Icon>
   </Identity>
   <Cost>
     <Resources>

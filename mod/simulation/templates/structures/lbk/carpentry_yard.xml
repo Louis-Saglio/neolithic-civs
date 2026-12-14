@@ -8,6 +8,7 @@
     <GenericName>Carpentry yard</GenericName>
     <SpecificName>Carpentry yard</SpecificName>
     <History>Timber stacks, split planks and adze work: the yard where the longhouse posts were dressed.</History>
+    <Icon>structures/lbk/carpentry_yard.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_carpentry_yard</SpawnEntityOnDeath>

@@ -8,7 +8,7 @@
     <GenericName>Corner post</GenericName>
     <SpecificName>Corner post</SpecificName>
     <Tooltip>Joint of the Ditch and palisade. No arrows, no garrison.</Tooltip>
-    <Icon>structures/palisade_wall.png</Icon>
+    <Icon>structures/lbk/corner_post.png</Icon>
   </Identity>
   <Cost>
     <Resources>

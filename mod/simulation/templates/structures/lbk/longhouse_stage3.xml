@@ -11,6 +11,7 @@
     <Tooltip>Housing, food dropsite. Trains Adze-men and Bowmen one at a time, Cows, and Women after Extended households. Shoots 1 arrow per garrisoned Bowman (Bowmen at the door), at most 3.</Tooltip>
     <History>The south-east section with heavy double posts, read as a raised grain loft.</History>
     <Classes datatype="tokens">Byre LonghouseFull DropsiteFood</Classes>
+    <Icon>structures/lbk/longhouse_stage3.png</Icon>
   </Identity>
   <Cost>
     <BuildTime>30</BuildTime>

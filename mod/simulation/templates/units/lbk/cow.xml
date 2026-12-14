@@ -3,4 +3,8 @@
   Cow (docs/civs/linear-pottery.md, section 5): the kept animal of the mod's core, raised in
   the byre of a Longhouse. Dairying adds milk (class Cattle).
 -->
-<Entity parent="template_core_cow"/>
+<Entity parent="template_core_cow">
+  <Identity>
+    <Icon>units/lbk/cow.png</Icon>
+  </Identity>
+</Entity>

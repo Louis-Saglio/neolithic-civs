@@ -8,6 +8,7 @@
     <GenericName>Storage pits</GenericName>
     <SpecificName>Storage pits</SpecificName>
     <History>Sealed beehive-shaped pits under a small shelter, one per house at Vráble.</History>
+    <Icon>structures/lbk/storage_pits.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_storage_pits</SpawnEntityOnDeath>

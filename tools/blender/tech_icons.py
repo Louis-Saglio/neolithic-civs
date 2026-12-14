@@ -516,37 +516,6 @@ def _elongated_points(p):
     place(loose, (0.07, -0.09, 0), (0, 0, 25), 1.0)
 
 
-@scene("sealed_jars", frame={"azimuth": -22, "elevation": 20})
-def _sealed_jars(p):
-    # A storage jar sunk into the house floor, its mouth sealed with clay, shown in section.
-    w, d, h = 0.8, 0.6, 0.5
-    floor = ground_block(
-        "floor",
-        (w, d, h),
-        p["loess"],
-        top_mat=material("floor", (120, 94, 68), (96, 72, 50), scale=9, rough=1, bump=0.4),
-    )
-    y0 = -d / 2
-    hole = lathe("jar_hole", [(0, -0.38), (0.19, -0.37), (0.2, 0.05), (0, 0.05)], p["fill"])
-    hole.location = (0, y0, 0)
-    boolean(floor, hole)
-    for g in [o for o in floor.users_scene[0].objects if o.name.startswith("floor_top")]:
-        boolean(g, hole)
-    parts = jar(p, 0.42, mat=p["clay_fired"])
-    for o in parts:
-        o.location = (o.location.x, o.location.y, o.location.z - 0.37)
-    cut(parts[0], [((0, 0, 0), (0, -1, 0))])
-    for o in parts[1:]:
-        o.hide_render = True
-    group(parts, loc=(0, y0 + 0.002, 0))
-    stores = lathe("stores", [(0, -0.36), (0.1, -0.35), (0.14, -0.3), (0.145, -0.15), (0, -0.14)], p["grain"])
-    cut(stores, [((0, 0, 0), (0, -1, 0))])
-    stores.location = (0, y0 + 0.004, 0)
-    seal = lathe("seal", [(0, 0.06), (0.09, 0.055), (0.115, 0.03), (0.1, 0.0), (0.09, -0.02), (0, -0.02)], p["clay"])
-    cut(seal, [((0, 0, 0), (0, -1, 0))])
-    seal.location = (0, y0 + 0.003, 0)
-
-
 # --------------------------------------------------------------- stone, flint
 
 
@@ -591,27 +560,6 @@ def fluted_core(mat):
         for i in range(n):
             faces.append((j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i))
     return mesh_object("core", verts, [*faces, tuple(range(n))[::-1], tuple(range(5 * n, 6 * n))], mat)
-
-
-@scene("specialist_knappers", frame={"azimuth": -15, "elevation": 40})
-def _specialist_knappers(p):
-    # A prismatic flint core, fluted by the blades taken from it, a fan of long regular blades, an antler punch.
-    place(fluted_core(p["flint"]), (-0.14, 0.06, 0.0))
-    for k in range(6):
-        a = -35 + k * 14
-        b = flint_blade(p, 0.22, 0.03, seed=k)
-        place(
-            b,
-            (0.04 + 0.11 * math.cos(math.radians(a)), -0.06 + 0.11 * math.sin(math.radians(a)), 0.003 + k * 0.002),
-            (0, 0, a),
-        )
-    tube(
-        "punch",
-        [(-0.3, -0.2, 0.02), (-0.18, -0.15, 0.03), (-0.07, -0.13, 0.035)],
-        [0.02, 0.017, 0.011],
-        p["antler"],
-        segments=10,
-    )
 
 
 @scene("producer_settlements", frame={"azimuth": -25, "elevation": 32})
@@ -712,35 +660,6 @@ def _shoe_last_adzes(p):
     for k in range(2):
         parts = hafted_adze(p, blade=shoe_last_blade(p, 0.22, seed=k))
         group(parts, loc=(0.05 * (1 - 2 * k), -0.2 * (1 - 2 * k), 0), rot=(-35, 0, 180 * k))
-
-
-@scene("drilled_stone", frame={"azimuth": -20, "elevation": 25})
-def _drilled_stone(p):
-    # The disc mace head: a polished stone disc drilled through, on its haft, and a second one beside it.
-    def disc(name):
-        d = lathe(
-            name,
-            [
-                (0.012, -0.028),
-                (0.05, -0.026),
-                (0.075, -0.01),
-                (0.078, 0.0),
-                (0.075, 0.01),
-                (0.05, 0.026),
-                (0.012, 0.028),
-                (0.012, -0.028),
-            ],
-            p["serpentinite"],
-            segments=48,
-        )
-        return d
-
-    head = disc("mace_head")
-    place(head, (0, 0, 0.5))
-    shaft = tube("shaft", [(0, 0, -0.1), (0, 0, 0.56)], 0.0115, p["oak"], segments=12)
-    nofit(shaft)
-    loose = disc("disc")
-    place(loose, (0.2, -0.05, 0.43), (70, 0, 20))
 
 
 @scene("bone_points", frame={"azimuth": 0, "elevation": 80})
@@ -912,60 +831,12 @@ def _bark_bags(p):
         place(coil, (0.25, -0.08, 0.008 * (k % 2)))
 
 
-@scene("spindle", frame={"azimuth": -20, "elevation": 25})
-def _spindle(p):
-    # A spindle with its clay whorl and spun thread, and two clay loom weights.
-    tube("spindle", [(0, 0, -0.02), (0, 0, 0.3)], [0.005, 0.004], p["oak"], segments=8)
-    whorl = lathe(
-        "whorl",
-        [(0.006, -0.012), (0.035, -0.01), (0.04, 0.0), (0.03, 0.012), (0.006, 0.014), (0.006, -0.012)],
-        p["clay_fired"],
-        segments=32,
-    )
-    place(whorl, (0, 0, 0.03))
-    spun = lathe(
-        "thread", [(0.004, 0.1), (0.02, 0.12), (0.028, 0.17), (0.02, 0.22), (0.004, 0.24)], p["linen"], segments=24
-    )
-    del spun
-    thread = [(0.03 + 0.01 * math.sin(t * 6), -0.01 * t, 0.17 + 0.2 * t) for t in [i / 12 for i in range(13)]]
-    tube("loose", [(0.02, 0, 0.17), *thread], 0.0015, p["linen"], segments=4)
-    for k, x in enumerate((0.14, 0.24)):
-        weight = lathe(
-            "loom_weight",
-            [(0.012, -0.03), (0.045, -0.028), (0.055, 0.0), (0.045, 0.028), (0.012, 0.03), (0.012, -0.03)],
-            p["clay"],
-            segments=32,
-        )
-        place(weight, (x, 0.06 - k * 0.05, 0.04), (90 if k == 0 else 70, 0, 30 - k * 20))
-
-
 # ------------------------------------------------------------------ food
 
 
 def bowl_contents(radius, height, mat, name="contents"):
     obj = lathe(name, [(0, height), (radius, height)], mat, segments=40)
     return obj
-
-
-@scene("lentils_peas", frame={"azimuth": -20, "elevation": 40})
-def _lentils_peas(p):
-    # A bowl of lentils and peas, and pea pods beside it.
-    parts = kumpf(p, 0.11, rim=120)
-    del parts
-    rng = random.Random(3)
-    for k in range(70):
-        r = 0.092 * math.sqrt(rng.random())
-        a = rng.uniform(0, 2 * math.pi)
-        z = 0.155 + 0.02 * (1 - (r / 0.092) ** 2)
-        if k % 2:
-            seed_obj = blob("pea", 0.011, p["pea"], seed=k, rough=0.05, subdiv=2)
-        else:
-            seed_obj = blob("lentil", 0.011, p["lentil"], seed=k, squash=(1, 1, 0.4), rough=0.02, subdiv=2)
-        place(seed_obj, (r * math.cos(a), r * math.sin(a), z), (rng.uniform(0, 60), rng.uniform(0, 60), 0))
-    lathe("bed", [(0, 0.15), (0.095, 0.145), (0, 0.145)], p["lentil"], segments=32)
-    for k in range(3):
-        pod = blob("pod", 0.05, p["pea"], seed=k, squash=(1.0, 0.25, 0.18), rough=0.04)
-        place(pod, (0.17 + 0.03 * k, -0.1 + 0.06 * k, 0.01), (0, 0, 60 + 20 * k))
 
 
 @scene("wild_apples", frame={"azimuth": -20, "elevation": 42})
@@ -1153,35 +1024,6 @@ def _wattle_daub(p):
     place(lump, (-0.02, -0.04, 0.38))
 
 
-@scene("trench_walls", frame={"azimuth": -25, "elevation": 22})
-def _trench_walls(p):
-    # The section of a continuous bedding trench, the wall posts standing close in it.
-    w, d, h = 0.9, 0.6, 0.45
-    block = ground_block(
-        "ground",
-        (w, d, h),
-        p["loess"],
-        top_mat=material("floor", (120, 94, 68), (96, 72, 50), scale=9, rough=1, bump=0.4),
-    )
-    trench = box("trench", (0.16, d + 0.1, 0.3), p["fill"], loc=(0, 0, -0.14))
-    boolean(block, trench)
-    for g in [o for o in block.users_scene[0].objects if o.name.startswith("ground_top")]:
-        boolean(g, trench)
-    box("trench_fill", (0.16, d, 0.28), p["fill"], loc=(0, 0, -0.15))
-    for k in range(7):
-        y = -d / 2 + 0.05 + k * 0.083
-        cylinder("wall_post", 0.035, 0.75, p["oak"], loc=(0, y, -0.28), segments=12)
-    for row in range(4):
-        z = 0.1 + row * 0.08
-        tube(
-            "rod",
-            [(0.0 + 0.03 * ((k + row) % 2 * 2 - 1), -d / 2 + 0.05 + k * 0.083, z) for k in range(7)],
-            0.01,
-            p["oak_dark"],
-            segments=6,
-        )
-
-
 @scene("timber_builders", frame={"azimuth": -35, "elevation": 20})
 def _timber_builders(p):
     # A timber frame going up: posts, a tie beam, rafters, and an adze in the beam.
@@ -1198,36 +1040,6 @@ def _timber_builders(p):
 
 
 # ----------------------------------------------------------- walls and houses
-
-
-@scene("communal_digging", frame={"azimuth": -30, "elevation": 32})
-def _communal_digging(p):
-    # A ditch being dug: the trench in the loess, the spoil heap, an antler pick, a wooden spade, a basket of earth.
-    w, d, h = 1.0, 0.7, 0.45
-    block = ground_block("ground", (w, d, h), p["loess"], top_mat=p["grass"])
-    trench = prism("trench", [(-0.05, -0.3), (0.05, -0.3), (0.16, 0.06), (-0.16, 0.06)], d + 0.2, p["fill"])
-    place(trench, (-0.1, 0, 0), (90, 0, 0))
-    boolean(block, trench)
-    for g in [o for o in block.users_scene[0].objects if o.name.startswith("ground_top")]:
-        boolean(g, trench)
-    spoil = blob("spoil", 0.2, p["loess_flat"], seed=3, squash=(0.9, 1.6, 0.5), rough=0.2)
-    place(spoil, (0.25, 0.0, 0.0))
-    tube(
-        "antler_pick",
-        [(-0.42, -0.2, 0.05), (-0.25, -0.18, 0.12), (-0.08, -0.22, 0.14)],
-        [0.022, 0.02, 0.012],
-        p["antler"],
-        segments=10,
-    )
-    tine = tube("tine", [(-0.38, -0.2, 0.07), (-0.36, -0.28, 0.02)], [0.016, 0.006], p["antler"], segments=8)
-    del tine
-    blade = prism("spade", ellipse(0.07, 0.045, 20), 0.012, p["oak_fresh"])
-    place(blade, (0.1, -0.3, 0.12), (70, 0, -20))
-    tube("spade_handle", [(0.13, -0.27, 0.19), (0.32, -0.12, 0.55)], 0.012, p["oak"], segments=8)
-    basket = vessel("basket", [(0.0, 0.0), (0.07, 0.0), (0.1, 0.05), (0.11, 0.09)], p["birch_bark"], wall=0.006)
-    place(basket, (0.36, -0.2, 0.0))
-    earth = blob("earth", 0.1, p["loess_flat"], seed=5, squash=(1, 1, 0.5), rough=0.2)
-    place(earth, (0.36, -0.2, 0.08))
 
 
 @scene("baffled_gates", frame={"azimuth": -20, "elevation": 45})
@@ -1468,28 +1280,6 @@ def _broken_figurines(p):
     place(head, (0.16, -0.08, 0.035), (-75, 0, 25))
 
 
-@scene("old_men", frame={"azimuth": -20, "elevation": 30})
-def _old_men(p):
-    # A hearth ringed with stones, and the elders' staffs leaning together over it.
-    for k in range(10):
-        a = 2 * math.pi * k / 10
-        stone = blob("stone", 0.05, p["granite"], seed=k, squash=(1.2, 1, 0.7), rough=0.15)
-        place(stone, (0.18 * math.cos(a), 0.18 * math.sin(a), 0.02))
-    for k in range(4):
-        wood = tube("firewood", [(-0.1, 0, 0.01), (0.1, 0, 0.05)], 0.018, p["charcoal"], segments=8)
-        place(wood, (0, 0, 0.0), (0, 0, 45 * k))
-    for k in range(3):
-        ember = blob("ember", 0.05, p["ember"], seed=k, squash=(1.2, 1, 0.5), rough=0.3)
-        place(ember, (0.04 * math.cos(k * 2), 0.04 * math.sin(k * 2), 0.02))
-    group(flame(p, 0.22), loc=(0, 0, 0.02))
-    for k in range(3):
-        a = math.radians(90 + 120 * k)
-        foot = (0.34 * math.cos(a), 0.34 * math.sin(a), 0.0)
-        top = (0.03 * math.cos(a), 0.03 * math.sin(a), 0.62)
-        tube("staff", [foot, top, (top[0] * 0.2, top[1] * 0.2, 0.7)], 0.012, p["oak_dark"], segments=8)
-    tube("binding", arc_points(0.035, 0, 360, 16, z=0.6), 0.006, p["cord"], segments=5, caps=False)
-
-
 @scene("raiding_parties", frame={"azimuth": -10, "elevation": 35})
 def _raiding_parties(p):
     # A bow, arrows and a burning torch: the raids of the late phase.
@@ -1563,14 +1353,6 @@ def _mixed_herds(_palette):
     actor("fauna/sheep1.xml", (-2.6, -0.6, 0), heading=-30)
     actor("fauna/goat.xml", (2.4, -0.8, 0), heading=50)
     actor("fauna/pig1.xml", (0.3, -1.6, 0), heading=-10)
-
-
-@scene("mature_herds", frame={"azimuth": -40, "elevation": 14})
-def _mature_herds(p):
-    # A grown cow beside a bowl of milk: herds kept for milk as much as for meat.
-    actor(COW[0], (0.0, 0.0, 0), heading=40, prefer=COW[1])
-    group(kumpf(p, 0.45), loc=(1.6, -1.6, 0))
-    cylinder("milk", 0.42, 0.01, p["milk"], loc=(1.6, -1.6, 0.6), segments=40)
 
 
 @scene("neighbourhood_herds", frame={"azimuth": -25, "elevation": 35})

@@ -8,6 +8,7 @@
     <GenericName>Exchange place</GenericName>
     <SpecificName>Exchange place</SpecificName>
     <History>Open ground with racks of flint blades, adze blanks, shell and pots.</History>
+    <Icon>structures/lbk/exchange_place.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_exchange_place</SpawnEntityOnDeath>

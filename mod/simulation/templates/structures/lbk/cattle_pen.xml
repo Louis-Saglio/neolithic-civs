@@ -11,6 +11,7 @@
     <SpecificName>Stock pen</SpecificName>
     <Tooltip>Raise Pigs to slaughter for meat.</Tooltip>
     <History>A wattle or post fence where pigs were fattened for slaughter.</History>
+    <Icon>structures/lbk/cattle_pen.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_cattle_pen</SpawnEntityOnDeath>

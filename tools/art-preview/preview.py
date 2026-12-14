@@ -183,6 +183,7 @@ def install_mods(
     hold_ms: int,
     show_gui: bool,
     templates: dict[str, str] | None = None,
+    extra: dict | None = None,
 ) -> None:
     """Fresh mods folder: a copy of the mod under test + the preview mod with this run's scene."""
     mods = home / ".local/share/0ad/mods"
@@ -197,7 +198,7 @@ def install_mods(
         path.write_text(xml)
     (preview_mod / "simulation/data").mkdir(parents=True, exist_ok=True)
     (preview_mod / "simulation/data/neolithic_art_preview.json").write_text(
-        json.dumps({"items": items, "shots": shots, "holdMs": hold_ms, "showGui": show_gui}, indent=1)
+        json.dumps({"items": items, "shots": shots, "holdMs": hold_ms, "showGui": show_gui, **(extra or {})}, indent=1)
     )
 
 
@@ -252,6 +253,8 @@ def place_window(pid: int, width: int, height: int) -> tuple[int, int, int, int]
         f'hl.dsp.window.float({{ action = "set", {win} }})',
         f"hl.dsp.window.resize({{ x = {width}, y = {height}, {win} }})",
         f"hl.dsp.window.move({{ x = 40, y = 60, {win} }})",
+        f"hl.dsp.focus({{ {win} }})",
+        "hl.dsp.window.bring_to_top()",
     ):
         result = subprocess.run(["hyprctl", "dispatch", call], capture_output=True, text=True, check=False)
         if "ok" not in result.stdout:
@@ -322,6 +325,11 @@ def main() -> int:
         "--hold-ms", type=int, default=1500, help="how long every shot stays up after its screenshot signal"
     )
     ap.add_argument("--show-gui", action="store_true", help="keep the game's interface in the screenshots")
+    ap.add_argument("--select", type=int, help="select the entity of this item (0: the model or the row's first)")
+    ap.add_argument(
+        "--page",
+        help="open this GUI page over the game from the second shot on, e.g. page_structree.xml (implies --show-gui)",
+    )
     ap.add_argument("--bare", action="store_true", help="show the preset's actor, not its building template")
     ap.add_argument("--full-size", action="store_true", help="keep screenshots at the window's size, uncompressed")
     ap.add_argument("--keep-open", action="store_true", help="do not exit after the last shot (kill the game yourself)")
@@ -400,7 +408,8 @@ def main() -> int:
         items, shots, templates, players = scenes.SCENES[args.scene](args.stations)
         name = args.scene
     home = SCRATCH / "home"
-    install_mods(home, items, shots, args.mod, args.hold_ms, args.show_gui, templates)
+    gui_extra = {k: v for k, v in (("select", args.select), ("page", args.page)) if v is not None}
+    install_mods(home, items, shots, args.mod, args.hold_ms, args.show_gui or bool(args.page), templates, gui_extra)
     log_dir = home / ".local/state/0ad/log"
     shutil.rmtree(log_dir, ignore_errors=True)
     args.out.mkdir(parents=True, exist_ok=True)

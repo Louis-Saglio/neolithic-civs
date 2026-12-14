@@ -35,7 +35,7 @@
     <GenericName>Bowman</GenericName>
     <SelectionGroupName>units/lbk/infantry_bow_b</SelectionGroupName>
     <History>A plain self bow and flint or bone arrowheads.</History>
-    <Icon>units/cart/infantry_archer.png</Icon>
+    <Icon>units/lbk/infantry_bow.png</Icon>
   </Identity>
   <Loot>
     <wood>4</wood>

@@ -9,6 +9,7 @@
     <SpecificName>Great longhouse</SpecificName>
     <Tooltip>Trains champions and heroes. Garrison soldiers for additional arrows.</Tooltip>
     <History>A longhouse of 45 m or more, the largest of the culture.</History>
+    <Icon>structures/lbk/great_longhouse.png</Icon>
   </Identity>
   <Cost>
     <Resources>

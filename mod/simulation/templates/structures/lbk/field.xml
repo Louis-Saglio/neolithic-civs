@@ -8,6 +8,7 @@
     <GenericName>Emmer field</GenericName>
     <SpecificName>Emmer field</SpecificName>
     <History>Emmer and einkorn with plots of lentil, pea and flax.</History>
+    <Icon>structures/lbk/field.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/plot_field_temp.xml</Actor>

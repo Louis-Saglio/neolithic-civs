@@ -9,6 +9,7 @@
     <SpecificName>Cemetery</SpecificName>
     <Tooltip>Trains Elders. Garrison units to heal them.</Tooltip>
     <History>A flat-grave cemetery with a small timber shelter; the dead also lay among the houses.</History>
+    <Icon>structures/lbk/cemetery.png</Icon>
   </Identity>
   <Cost>
     <Resources>

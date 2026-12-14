@@ -505,7 +505,8 @@ def load_actor(
             positions.append(transform @ acc)
     else:
         positions = [transform @ p for p in mesh.positions]
-    if mesh.faces:
+    base = (variant.textures.get("baseTex") or "").rsplit("/", 1)[-1]
+    if mesh.faces and not base.startswith("null_"):  # null_white: a helper plane the terrain hides in game
         material = make_material(assets, variant, player)
         obj = _build_object(name_prefix + Path(actor_path).stem, mesh, positions, material)
         if variant.decal and not variant.mesh:

@@ -12,7 +12,7 @@
     <History>A square box of oak planks with notched corners, sunk into the loess.</History>
     <Classes datatype="tokens">-DropsiteFood</Classes>
     <VisibleClasses datatype="tokens">-Farmstead -Village Town Well</VisibleClasses>
-    <Icon>structures/farmstead.png</Icon>
+    <Icon>structures/lbk/well.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>

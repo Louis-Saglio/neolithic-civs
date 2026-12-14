@@ -9,6 +9,7 @@
     <SpecificName>River landing</SpecificName>
     <Tooltip>Build on the shore. Trains Dugout canoes. Fishing and small transport only.</Tooltip>
     <History>A bank with a log jetty and a dugout under construction.</History>
+    <Icon>structures/lbk/river_landing.png</Icon>
   </Identity>
   <Trainer>
     <Entities datatype="tokens" replace="">

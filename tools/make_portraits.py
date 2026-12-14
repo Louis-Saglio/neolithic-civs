@@ -17,11 +17,15 @@ it at the game's size under mod/art/textures/ui/session/portraits/:
 NAME is a technology scene (`flint_sickles`) or a portrait path
 (`units/lbk/infantry_adze.png`); without names, everything. Rendering is
 deterministic (fixed seeds), so a rerun only changes the icons whose scene or
-model changed. Rerun after a model changes. The output is committed.
+model changed. Rerun after a model changes. Each template and technology with a
+portrait then gets its Identity/Icon or `icon` pointed at it (`--icons-only`
+does only that). The output is committed.
 """
 
 import argparse
+import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -32,6 +36,14 @@ from PIL import Image, ImageDraw, ImageFilter
 
 REPO = Path(__file__).resolve().parent.parent
 PORTRAITS = REPO / "mod/art/textures/ui/session/portraits"
+TEMPLATES = REPO / "mod/simulation/templates"
+TECHNOLOGIES = REPO / "mod/simulation/data/technologies"
+# Templates shown with another template's portrait (the ditch lengths and the wall set: the medium ditch).
+SHARED_ICONS = {
+    "structures/lbk/ditch_short": "structures/lbk/ditch_medium.png",
+    "structures/lbk/ditch_long": "structures/lbk/ditch_medium.png",
+    "structures/lbk/wallset_ditch": "structures/lbk/ditch_medium.png",
+}
 BLENDER_SCRIPT = REPO / "tools/blender/render_icons.py"
 
 
@@ -94,13 +106,71 @@ def draw_badge(image, numeral):
     image.paste(plaque, (4, 4), plaque)
 
 
+def set_template_icon(path, icon):
+    """Point a template's Identity/Icon at a portrait (adding the element, or the Identity, if missing)."""
+    text = path.read_text()
+    element = f"<Icon>{icon}</Icon>"
+    if re.search(r"<Icon>[^<]*</Icon>", text):
+        new = re.sub(r"<Icon>[^<]*</Icon>", element, text, count=1)
+    elif "</Identity>" in text:
+        indent = re.search(r"\n(\s*)</Identity>", text).group(1)
+        new = text.replace("</Identity>", f"  {element}\n{indent}</Identity>", 1)
+    elif re.search(r"<Entity[^>]*/>", text):
+        new = re.sub(r"(<Entity[^>]*)/>", rf"\1>\n  <Identity>\n    {element}\n  </Identity>\n</Entity>", text, count=1)
+    else:
+        new = text.replace("</Entity>", f"  <Identity>\n    {element}\n  </Identity>\n</Entity>", 1)
+    if new != text:
+        path.write_text(new)
+        return True
+    return False
+
+
+def set_icons():
+    """Point every Linear Pottery template and technology at its portrait, where one exists."""
+    changed = []
+    for kind in ("units", "structures"):
+        for png in sorted((PORTRAITS / kind / "lbk").glob("*.png")):
+            for stem in (png.stem + "_b", png.stem):
+                template = TEMPLATES / kind / "lbk" / f"{stem}.xml"
+                if template.exists():
+                    if set_template_icon(template, f"{kind}/lbk/{png.name}"):
+                        changed.append(template)
+                    break
+    for template, icon in SHARED_ICONS.items():
+        path = TEMPLATES / f"{template}.xml"
+        if path.exists() and (PORTRAITS / icon).exists() and set_template_icon(path, icon):
+            changed.append(path)
+    for png in sorted((PORTRAITS / "technologies/lbk").glob("*.png")):
+        name = png.stem
+        candidates = [
+            TECHNOLOGIES / f"lbk_{name}.json",
+            TECHNOLOGIES / f"{name}_lbk.json",
+            TECHNOLOGIES / "civbonuses" / f"lbk_{name}.json",
+        ]
+        for tech in candidates:
+            if tech.exists():
+                text = tech.read_text()
+                icon = f"lbk/{png.name}"
+                if json.loads(text).get("icon") != icon:
+                    text = re.sub(r'"icon":\s*"[^"]*"', f'"icon": "{icon}"', text, count=1)
+                    tech.write_text(text)
+                    changed.append(tech)
+                break
+    return changed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("names", nargs="*", help="scenes or portrait paths to render (default: all)")
     parser.add_argument("--blender", default="/usr/sbin/blender")
     parser.add_argument("--zip", default="/usr/share/0ad/data/mods/public/public.zip")
     parser.add_argument("--keep", type=Path, help="keep the transparent renders in this directory")
+    parser.add_argument("--icons-only", action="store_true", help="only point templates and technologies at portraits")
     args = parser.parse_args()
+    if args.icons_only:
+        for path in set_icons():
+            print(f"icon set in {path.relative_to(REPO)}")
+        return
 
     with tempfile.TemporaryDirectory() as tmp:
         renders = args.keep or Path(tmp)
@@ -131,6 +201,8 @@ def main():
             (PORTRAITS / path).parent.mkdir(parents=True, exist_ok=True)
             icon.save(PORTRAITS / path)
         print(f"{len(done)} icons written under {PORTRAITS.relative_to(REPO)}")
+    for path in set_icons():
+        print(f"icon set in {path.relative_to(REPO)}")
 
 
 if __name__ == "__main__":

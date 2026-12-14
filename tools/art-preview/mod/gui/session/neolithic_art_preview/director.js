@@ -13,6 +13,10 @@
  *  "x": .., "z": ..}, where tags are the `tag` fields of the scene's items
  * (entity ids follow the items' order, from 150), and `settle` (ms) replacing
  * the default wait before the screenshot.
+ *
+ * The scene may also carry `select` (an item index: that entity is selected,
+ * so that the selection panel shows it) and `page` (a GUI page opened over the
+ * game when the second shot starts, e.g. the structure tree).
  */
 var g_NeolithicArtPreview = {
 	"params": undefined,
@@ -43,6 +47,11 @@ var g_NeolithicArtPreview = {
 		{
 			if (g_ShowGUI && !this.params.showGui)
 				toggleGUI();
+			if (this.params.select !== undefined)
+			{
+				g_Selection.reset();
+				g_Selection.addList([150 + this.params.select]);
+			}
 			this.shot = 0;
 			this.shotStart = now;
 		}
@@ -65,6 +74,9 @@ var g_NeolithicArtPreview = {
 			++this.shot;
 			this.reported = false;
 			this.shotStart = now;
+			// The page opens from the second shot on, once the window has its final size.
+			if (this.params.page && this.shot == 1)
+				pageLoop(this.params.page, { "civ": g_Players[1].civ });
 			if (this.shot >= shots.length)
 			{
 				print("[ARTPREVIEW] done\n");

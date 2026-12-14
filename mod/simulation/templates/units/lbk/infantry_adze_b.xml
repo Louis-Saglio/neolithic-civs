@@ -45,7 +45,7 @@
     <GenericName>Adze-man</GenericName>
     <SelectionGroupName>units/lbk/infantry_adze_b</SelectionGroupName>
     <History>The hafted shoe-last adze felled the oaks and was the weapon of every man.</History>
-    <Icon>units/germ/infantry_axeman.png</Icon>
+    <Icon>units/lbk/infantry_adze.png</Icon>
   </Identity>
   <Loot>
     <wood>4</wood>

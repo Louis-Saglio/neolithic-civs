@@ -8,6 +8,7 @@
     <GenericName>Toolmaker's yard</GenericName>
     <SpecificName>Toolmaker's yard</SpecificName>
     <History>A knapping floor with long blades and cores, grinding slabs for adzes, blanks of dark green amphibolite.</History>
+    <Icon>structures/lbk/toolmaker.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_toolmaker</SpawnEntityOnDeath>

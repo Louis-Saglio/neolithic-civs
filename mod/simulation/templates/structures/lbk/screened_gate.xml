@@ -9,6 +9,7 @@
     <SpecificName>Screened gate</SpecificName>
     <Tooltip>Gate of the Ditch and palisade. Garrison 5 infantry; 1 arrow, +1 per garrisoned Bowman.</Tooltip>
     <History>A baffled or screened entrance through the ditch.</History>
+    <Icon>structures/lbk/screened_gate.png</Icon>
   </Identity>
   <Attack>
     <Ranged>

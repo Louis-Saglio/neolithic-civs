@@ -9,6 +9,7 @@
     <SpecificName>Deep box well</SpecificName>
     <Tooltip>Workers within 30 m +15 % grain gather rate; structures within 30 m +1 capture points regeneration.</Tooltip>
     <History>Wells 13 to 15 m deep, lined with oak boxes, dug around 5100 BC.</History>
+    <Icon>structures/lbk/well_deep.png</Icon>
   </Identity>
   <Auras datatype="tokens" replace="">
       structures/lbk_deep_well

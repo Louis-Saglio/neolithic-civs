@@ -297,6 +297,7 @@ tools/art-preview/preview.py --row units/britons/citizen_female.xml units/neolit
 tools/art-preview/preview.py --row "units/lbk/infantry_adze_b|" "units/lbk/cow|"   # templates, with a '|'
 tools/art-preview/preview.py --scene work      # real units at work (tools/art-preview/scenes.py)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
+tools/art-preview/preview.py --row "structures/lbk/storage_pits|" --show-gui --select 0   # selection panel
 ```
 
 The first run after a texture change can show placeholder textures (the engine
@@ -334,8 +335,16 @@ tools/make_portraits.py --keep /tmp/renders               # also keep the transp
   skinning by a frame of a `.psa`, player colour from the texture alpha).
   Ranks, the house-trained Woman and the ditch lengths keep their parent's
   icon.
+- After rendering, every template and technology with a portrait gets its
+  `Identity/Icon` or `icon` pointed at it (`--icons-only` does only that); the
+  ditch lengths and the wall set show the medium ditch.
 - Rerun after a model changes; renders are seeded, so unchanged scenes give
   unchanged files.
+- To check them in the game: `tools/art-preview/preview.py --row
+  "structures/lbk/storage_pits|" --show-gui --select 0` shows the selection
+  panel (the portrait and the technology buttons), and `--page
+  page_structree.xml --shots row,row_close` the structure tree from the second
+  shot on.
 
 ## The AI
 

@@ -9,6 +9,7 @@
     <SpecificName>Ritual enclosure</SpecificName>
     <Tooltip>In own territory: Elders +20 % heal rate; soldiers +0.5 health regeneration rate while idle.</Tooltip>
     <History>After Herxheim: a double ring of long pits around an open area, with feasting hearths and deposits of smashed fine pottery.</History>
+    <Icon>structures/lbk/ritual_enclosure.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ritual_enclosure</SpawnEntityOnDeath>
