@@ -130,7 +130,7 @@ camps fill it), field, tower, dock (section 10).
 | **Chief's bowman** | Champion; `template_unit_champion_infantry_archer` | bow, flint arrowheads | 3 | Walled central place | Range +10 %, HP −10 %; cost as Mace-bearer; no copper | §7 (arrowheads); an elite archer is a hypothesis |
 | **Cattle** | Kept animal; the cow of the cores (`gaia/fauna_cattle_cow_trainable`) | — | **1** (vanilla: phase 3) | Stock pen | Cost 150 food, born carrying 150 food and fattening to 300 (2 food per 8 s, 10 min); milk 1 food per 5 s wherever it stands; counts in the herd limit | §5 (cattle 60–66 % of bones at Mikhailovka; milk proteins) |
 | **Horse** | Kept animal; `gaia/fauna_horse_trainable` | — | 2 (tech) | Stock pen | Cost 100 food, 50 s; born carrying 100, fattening to 200 at the cattle's rate; walk speed 5.0 (cattle 2.5); counts in the herd limit; no milk before *Mare's milk*. The herd that keeps up with the wagons and escapes a raid | §5, §8 (horses kept, eaten, milked) |
-| **Sheep** | Slaughter animal; `gaia/fauna_sheep_trainable` | — | 1 | Stock pen | Cost 50 food, 40 s, 100 meat at once; no fattening, no milk; sheep and goat looks of one animal | §5 (sheep/goat 32 % of bones, 65 % of grave sacrifices) |
+| **Sheep** | Slaughter animal; `gaia/fauna_sheep_trainable` | — | 1 | Stock pen | Cost 50 food, 20 s, 100 meat at once; no fattening, no milk; sheep and goat looks of one animal. At 20 s a Stock pen makes 5 food/s gross (2.5 net) and feeds four Herders, about what a pig pen of the farmers feeds |  §5 (sheep/goat 32 % of bones, 65 % of grave sacrifices) |
 | **Heroes** (4) | section 8 | | 3 | Walled central place | | §10 |
 
 10 trained human or working units, 3 animals, 4 heroes.
@@ -482,7 +482,8 @@ and animations, with hide clothing instead of linen and without LBK ornaments.
 Needed in the mod's copy of Petra; the game is not shaped around them.
 
 - **Food without fields**: Petra's economy expects fields. It feeds itself
-  from Sheep trained at the Stock pens for slaughter, berries and game, keeps
+  from Sheep trained at the Stock pens for slaughter (a pen per four food
+  gatherers, Sheep in batches of up to five), berries and game, keeps
   a herd of Cattle (and Horses) up to the herd limit for milk, and slaughters
   grown animals above the herd it keeps.
 - **Wagons as dropsites and dwellings**: Petra trains Ox wagons for its wood,

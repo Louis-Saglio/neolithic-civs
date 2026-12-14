@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Smith's hearth: craft (section 4). 150 wood, 50 stone; health 25 % below the parent's;
-  a Village structure (the parent is a Town one). Weapon, hide, copper and gathering technologies.
+  a Village structure from phase 1 (the parent is a phase 2 Town one). Weapon, hide, copper and
+  gathering technologies.
 -->
 <Entity parent="template_structure_military_forge">
   <Cost>
@@ -25,6 +26,9 @@
     <History>A knapping floor, then a crucible, two-piece moulds and anvil stones: the smiths' kits of Pershin and Lebedi.</History>
     <Icon>structures/blacksmith.png</Icon>
     <VisibleClasses datatype="tokens">-Town Village</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
   </Identity>
   <Loot>
     <wood>30</wood>

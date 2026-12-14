@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Sheep: the slaughter animal (section 5): 50 food, 40 s, 100 meat at once; no fattening, no milk.
+  Sheep: the slaughter animal (section 5): 50 food, 20 s, 100 meat at once; no fattening, no milk.
+  20 s makes one Stock pen feed four Herders (5 food/s gross), as a pig pen of the farmers feeds five.
   One animal with sheep and goat looks. No corral aura.
 -->
 <Entity parent="gaia/fauna_sheep_trainable">
   <Auras disable=""/>
+  <Cost>
+    <BuildTime>20</BuildTime>
+  </Cost>
   <Identity>
     <Civ>yamn</Civ>
     <GenericName>Sheep</GenericName>

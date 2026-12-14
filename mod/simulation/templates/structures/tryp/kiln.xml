@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Potters' Kiln: craft (section 4), the Forge role. Stand-in model: the British blacksmith.
+  Potters' Kiln: craft (section 4), the Forge role, from phase 1 (the parent forge is a phase 2
+  Town structure). Stand-in model: the British blacksmith.
 -->
 <Entity parent="template_structure_military_forge">
   <Identity>
@@ -8,6 +9,10 @@
     <GenericName>Potters' Kiln</GenericName>
     <SpecificName>Potters' Kiln</SpecificName>
     <History>The communal three-channel kiln of Maidanetske; dozens to a hundred kilns stood through the neighbourhoods of a mega-site.</History>
+    <VisibleClasses datatype="tokens">-Town Village</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
   </Identity>
   <Cost>
     <Resources>

@@ -132,7 +132,7 @@ const CIVS = {
 			"kept": ["units/yamn/cattle", "units/yamn/horse"],
 			"slaughter": "units/yamn/sheep",
 			"horseTech": "yamn_horse_keeping",
-			"pensPerFoodGatherer": 3,
+			"pensPerFoodGatherer": 4,
 			"minPopForHerd": 20
 		},
 		"wagons": { "template": "units/yamn/support_wagon", "perGatherers": 6, "max": 6 },

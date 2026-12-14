@@ -126,6 +126,16 @@
 
 ### Fixed
 
+- The Cucuteni–Trypillia Two-storey House takes infantry in, so garrisoned
+  Bowmen and Dart Throwers make it shoot (its garrison was the House's,
+  support units only); its arrows reach 60 m every 3.5 s, as a sentry tower.
+- The Potters' Kiln and the Smith's hearth can be built in Phase 1, as their
+  designs say (they kept the Phase 2 requirement of 0 A.D.'s forge), so the
+  Yamnaya have their gathering and weapon technologies in Phase 1.
+- Yamnaya Sheep train in 20 s instead of 40 s: a Stock pen feeds four
+  Herders instead of two. The mod's Petra builds a Stock pen per four food
+  gatherers (at most three per phase) and trains Sheep in batches of up to
+  five.
 - The mod's Petra no longer orders its kept animals trained in a captured
   building of another civilisation (an engine error).
 

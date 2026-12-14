@@ -83,8 +83,9 @@ export function manageHerd(gameState, queues, civ, state)
 
 	// Pens: one per pensPerFoodGatherer food gatherers, and one per 12 of
 	// population, so that a village whose food gatherers went elsewhere for
-	// want of animals gets its pens all the same.
-	const wantedPens = Math.min(2 + 2 * phase, Math.max(1, Math.ceil(foodGatherers / herd.pensPerFoodGatherer),
+	// want of animals gets its pens all the same; at most 3 per phase reached
+	// (a pen feeds about four gatherers).
+	const wantedPens = Math.min(3 + 3 * phase, Math.max(1, Math.ceil(foodGatherers / herd.pensPerFoodGatherer),
 		Math.ceil(gameState.getPopulation() / 12)));
 	if (pens.length < wantedPens && !queues.field.hasQueuedUnits() &&
 		HQ.canBuild(gameState, "structures/{civ}/corral"))
@@ -111,8 +112,9 @@ export function manageHerd(gameState, queues, civ, state)
 	const price = +gameState.getTemplate(herd.slaughter).get("Cost/Resources/food") || 50;
 	for (let missing = wantedFlock - flock; missing > 0 && food >= price && freePens.length;)
 	{
-		// Batches of two when the food allows: the second animal comes cheaper in time.
-		const batch = Math.min(missing, food >= 2 * price ? 2 : 1);
+		// Batches of up to five when the food allows: each further animal of a
+		// batch comes cheaper in time (BatchTimeModifier).
+		const batch = Math.min(missing, 5, Math.floor(food / price));
 		freePens.shift().train(civCode, herd.slaughter, batch, { "base": builtPens[0].getMetadata(PlayerID, "base") });
 		food -= batch * price;
 		missing -= batch;

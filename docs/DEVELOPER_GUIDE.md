@@ -520,8 +520,10 @@ herding civilisation without fields:
   neighbours. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
-  the food gatherers and to the population (one per 12), Sheep trained
-  directly at the pens for slaughter (as many as the food gatherers, and at
+  the food gatherers (one per four, what a pen feeds) and to the population
+  (one per 12), at most three per phase reached; Sheep trained directly at
+  the pens for slaughter in batches of up to five (as many as the food
+  gatherers, and at
   least two per pen: Petra sends gatherers to food only where there is food
   to gather, so a flock sized on the gatherers alone shrinks with them),
   kept animals through the herd queue as

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Two-storey House (section 4): 12 population, garrison 8; no default arrow, one per garrisoned
-  ranged infantry, at most 4. Same footprint as the House; still a food dropsite.
+  Two-storey House (section 4): 12 population, garrison 8 (infantry as well as the House's support
+  units); no default arrow, one per garrisoned ranged infantry, at most 4, at the sentry tower's
+  range and rate (60 m, 3.5 s). Same footprint as the House; still a food dropsite.
 -->
 <Entity parent="structures/tryp/house">
   <Attack>
@@ -10,9 +11,9 @@
       <Damage>
         <Pierce>8</Pierce>
       </Damage>
-      <MaxRange>50</MaxRange>
+      <MaxRange>60</MaxRange>
       <PrepareTime>400</PrepareTime>
-      <RepeatTime>4000</RepeatTime>
+      <RepeatTime>3500</RepeatTime>
       <Projectile>
         <Speed>100</Speed>
         <Spread>2</Spread>
@@ -37,6 +38,7 @@
   </Cost>
   <GarrisonHolder>
     <Max>8</Max>
+    <List datatype="tokens">Infantry</List>
   </GarrisonHolder>
   <Health>
     <Max>1300</Max>
