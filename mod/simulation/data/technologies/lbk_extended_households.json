@@ -1,6 +1,6 @@
 {
 	"genericName": "Extended households",
-	"description": "Longhouses held extended families: the women of a full house raised the next household.",
+	"description": "Longhouses held extended families: each household raised the next.",
 	"cost": {
 		"food": 200,
 		"wood": 100
@@ -18,6 +18,6 @@
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
 	"icon": "lbk/extended_households.png",
 	"researchTime": 40,
-	"tooltip": "Full Longhouses (stage 3) train Women.",
+	"tooltip": "Longhouses train Women, at every stage.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

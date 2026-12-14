@@ -8,7 +8,7 @@
     <Civ>lbk</Civ>
     <GenericName>Founders' longhouse</GenericName>
     <SpecificName>Founders' longhouse</SpecificName>
-    <Tooltip>Build in own or neutral territory. Territory root. Trains Women, Adze-men, Bowmen and Herd dogs; researches the phases and the household technologies.</Tooltip>
+    <Tooltip>Build in own or neutral territory. Territory root. Trains Women, Adze-men, Bowmen, Herd dogs and, from Settlement chamber, the Master carpenter and the Arm-ring bearer; researches the phases and the household technologies.</Tooltip>
     <History>A very long timber house with a yard: the house of the founding household, the first of the hamlet.</History>
   </Identity>
   <Health>
@@ -40,6 +40,8 @@
       units/lbk/infantry_adze_b
       units/lbk/infantry_bow_b
       units/lbk/herd_dog
+      units/lbk/hero_carpenter
+      units/lbk/hero_armring
     </Entities>
   </Trainer>
   <Researcher>
@@ -49,7 +51,6 @@
       lbk_extended_households
       lbk_wives
       lbk_status_by_age
-      lbk_spindle
     </Technologies>
   </Researcher>
   <VisualActor>

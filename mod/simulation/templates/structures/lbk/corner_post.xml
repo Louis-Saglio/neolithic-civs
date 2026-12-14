@@ -12,8 +12,8 @@
   </Identity>
   <Cost>
     <Resources>
-      <food>24</food>
-      <wood>48</wood>
+      <food>12</food>
+      <wood>24</wood>
       <stone>0</stone>
     </Resources>
   </Cost>

@@ -821,7 +821,7 @@ Worker.prototype.startHunting = function(gameState, position)
 		if (nbGatherers > 0 && supply.resourceSupplyAmount()/(1+nbGatherers) < 30)
 			continue;
 
-		// NEOLITHIC: cattle kept for the garrison trickle are not slaughtered.
+		// NEOLITHIC: live kept animals (Cows giving milk) are not slaughtered.
 		if (isKeptCattle(gameState, supply))
 			continue;
 

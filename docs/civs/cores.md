@@ -111,10 +111,12 @@ ritual monument).
 
 Some mechanics recur across origins without being a core:
 
-- **Herds with dairying** (a pen whose animals give food without being
-  slaughtered): Yamnaya, Linear Pottery, Orkney, Saharan pastoralists. Each
-  design damps it differently (pen counts, animals per pen, late milk
-  technologies); a shared rule would make the four comparable.
+- **Herds with dairying** (animals that give food without being
+  slaughtered): Yamnaya, Linear Pottery, Orkney, Saharan pastoralists. The
+  mod has one rule for them (developer guide, "Livestock"): a kept animal
+  that grows while alive and gives milk wherever it stands, a herd limited to
+  a share of the population, and a slaughter animal beside it; each
+  civilisation changes only the values its design gives.
 - **Houses that are also food dropsites** are reserved to the cultures where
   the house is the identity: Çatal Höyük (the house is the only institution),
   Cucuteni–Trypillia (the house as granary, later burnt) and Linear Pottery

@@ -21,7 +21,7 @@
     <History>A drilled disc-shaped stone mace head was found at Schwanfeld; its use as a weapon of a few is a reading.</History>
     <Icon>units/kush/infantry_maceman.png</Icon>
     <Requirements>
-      <Techs datatype="tokens" replace="">lbk_drilled_stone</Techs>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
     </Requirements>
   </Identity>
   <TrainingRestrictions>

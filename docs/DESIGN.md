@@ -173,3 +173,9 @@ Suggestions not settled yet:
 - Linear Pottery as the first civilisation built, since Woikos' art covers it.
 - Measuring balance with AI self-play: a win matrix of every civilisation
   against every other.
+- More resources: **textile** from sheep and goats (wool, goat hair) and
+  flax, which would give sheep and goats a role of their own beside the kept
+  cow and the slaughter pig; **prestige goods** (rare shells, rare stones) as
+  a currency of exchange between civilisations.
+- Removing territory; the starting building could then be a small house and
+  a store instead of a civic centre.

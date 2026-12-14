@@ -82,6 +82,8 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		"buildingsLost": statistics.buildingsLost.Structure,
 		"researched": Array.from(cmpTechnologyManager.GetResearchedTechs()).filter(tech => !tech.startsWith("phase_village")).length,
 		"gathered": Object.fromEntries(Object.entries(statistics.resourcesGathered).filter(([, amount]) => typeof amount == "number").map(([type, amount]) => [type, Math.round(amount)])),
+		// Animals trained so far, by template (Cows kept, Pigs for slaughter).
+		"animalsTrained": (this.neolithicAnimalsTrained || {})[player] || {},
 		"herd": {
 			"head": herd.head,
 			"limit": QueryPlayerIDInterface(player, IID_EntityLimits)?.GetLimits().Cattle ?? null,
@@ -91,6 +93,20 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		},
 		"counts": counts
 	};
+};
+
+Trigger.prototype.NeolithicHarnessTrained = function(data)
+{
+	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
+	this.neolithicAnimalsTrained ??= {};
+	this.neolithicAnimalsTrained[data.owner] ??= {};
+	const counts = this.neolithicAnimalsTrained[data.owner];
+	for (const entity of data.entities)
+		if (Engine.QueryInterface(entity, IID_Identity)?.HasClass("Animal"))
+		{
+			const template = cmpTemplateManager.GetCurrentTemplateName(entity);
+			counts[template] = (counts[template] || 0) + 1;
+		}
 };
 
 Trigger.prototype.NeolithicHarnessReport = function()
@@ -283,6 +299,7 @@ Trigger.prototype.NeolithicHarnessMechanicsReport = function()
 		cmpTrigger.DoAfterDelay(100, "NeolithicHarnessValidate", { "templates": settings.validate, "keep": settings.keep, "techs": settings.techs });
 	if (settings.scenario == "mechanics")
 		cmpTrigger.DoAfterDelay(500, "NeolithicHarnessMechanicsSetup", {});
+	cmpTrigger.RegisterTrigger("OnTrainingFinished", "NeolithicHarnessTrained", { "enabled": true });
 	cmpTrigger.DoAfterDelay(200, "NeolithicHarnessReport", {});
 	cmpTrigger.DoRepeatedly(settings.reportEvery * 60000, "NeolithicHarnessReport", {}, settings.reportEvery * 60000);
 	if (settings.minutes > 0)

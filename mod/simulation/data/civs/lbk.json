@@ -31,8 +31,8 @@
 		},
 		{
 			"Name": "Cattle first",
-			"History": "Cattle, sheep, goats and pigs were kept from the first settlements.",
-			"Description": "Cows trainable from the Pioneer hamlet in the Cattle pen and in byre Longhouses; their garrison trickle starts at +1 food and grows with Dairying and Mature herds."
+			"History": "Cattle, sheep, goats and pigs were kept from the first settlements; cattle came first, and were milked.",
+			"Description": "Cows from the Pioneer hamlet, raised in the byres of the Longhouses: a Cow grows from 150 to 300 food in 10 minutes and gives 1 food every 5 seconds while alive. One Cow per 5 population, at least 2."
 		},
 		{
 			"Name": "Flint from afar",

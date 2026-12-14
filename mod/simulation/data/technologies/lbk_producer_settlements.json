@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/producer_settlements.png",
 	"researchTime": 60,
-	"tooltip": "Workers +25 % flint gather rate; Flint-mining camps −25 % cost.",
+	"tooltip": "Workers +25 % flint gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/metal.ore",
@@ -35,11 +35,6 @@
 		{
 			"value": "ResourceGatherer/Rates/metal.radiolarite",
 			"multiply": 1.25
-		},
-		{
-			"value": "Cost/Resources/wood",
-			"multiply": 0.75,
-			"affects": "FlintCamp"
 		}
 	],
 	"affects": [

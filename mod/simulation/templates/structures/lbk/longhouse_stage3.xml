@@ -8,7 +8,7 @@
     <Civ>lbk</Civ>
     <GenericName>Longhouse</GenericName>
     <SpecificName>Full longhouse</SpecificName>
-    <Tooltip>Housing, food dropsite. Garrison 2 animals in the byre for a food trickle. Trains Adze-men and Bowmen one at a time, Cows, and Women after Extended households.</Tooltip>
+    <Tooltip>Housing, food dropsite. Trains Adze-men and Bowmen one at a time, Cows, and Women after Extended households. Shoots 1 arrow per garrisoned Bowman (Bowmen at the door), at most 3.</Tooltip>
     <History>The south-east section with heavy double posts, read as a raised grain loft.</History>
     <Classes datatype="tokens">Byre LonghouseFull DropsiteFood</Classes>
   </Identity>
@@ -41,19 +41,11 @@
     <DefaultArrowCount>0</DefaultArrowCount>
     <GarrisonArrowMultiplier>1</GarrisonArrowMultiplier>
     <GarrisonArrowClasses>Archer</GarrisonArrowClasses>
+    <MaxArrowCount>3</MaxArrowCount>
   </BuildingAI>
   <GarrisonHolder>
-    <Max>2</Max>
-    <List datatype="tokens" replace="">Animal</List>
-    <EjectClassesOnDestroy datatype="tokens" replace="">Unit</EjectClassesOnDestroy>
-    <LoadingRange>4</LoadingRange>
+    <Max>6</Max>
   </GarrisonHolder>
-  <ResourceTrickle>
-    <Rates>
-      <food>0</food>
-    </Rates>
-    <Interval>5000</Interval>
-  </ResourceTrickle>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_longhouse_stage3</SpawnEntityOnDeath>
     <Max>1200</Max>
@@ -78,9 +70,9 @@
   <Researcher>
     <Technologies datatype="tokens" replace="">
       lbk_wattle_daub
-      lbk_trench_walls
       lbk_bowmen_door
-      lbk_sealed_jars
+      lbk_dairying
+      lbk_neighbourhood_herds
     </Technologies>
   </Researcher>
   <Trainer>

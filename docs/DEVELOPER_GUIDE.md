@@ -349,8 +349,9 @@ civilisation-specific code:
 - **Roles.** Petra asks for buildings by vanilla template name
   (`structures/{civ}/house`); `ROLES` maps them to each civilisation's own.
 - **Per-civilisation facts** (`CIVS`): house upgrades with their cost and
-  phase, the classes of soldier trainers, the cattle template, the flint camp,
-  the ditch pieces and their lengths.
+  phase, the classes of soldier trainers, the kept animal and the class of
+  its trainers, the herd technologies, the flint camp (for a civilisation
+  that has one), the ditch pieces and their lengths.
 - **Attacks without Barracks.** `soldierTrainerCount` replaces Petra's count
   of Barracks; it counts from the population at which Petra would build its
   first Barracks, so that the civic centre does not trigger rushes earlier
@@ -358,11 +359,14 @@ civilisation-specific code:
 - **Training.** A batch is spread over the free trainers one unit each
   (`queueplanTraining.js`), since the houses have no batch discount.
 - **NeolithicManager**, called each turn after Petra's headquarters: house
-  upgrades (after the phase research, keeping a wood reserve), cattle (a pen
-  early, cows up to the garrison slots, led into pens and byres; `worker.js`
-  hunters skip kept cattle), the dog (hunts near the base, else scouts a
-  widening circle), flint camps beside secondary centres, and the Phase 2
-  ditch (a straight ditch with a Screened gate toward the nearest enemy
+  upgrades (after the phase research, keeping a wood reserve), livestock
+  (Cows trained at idle byres up to the herd limit, never slaughtered:
+  `worker.js` hunters skip live `Kept` animals; the herd technologies once
+  the herd is large enough; a pen at population 20, after which Petra's own
+  corral logic trains Pigs that its gatherers slaughter), the dog (hunts near
+  the base, else scouts a widening circle), flint camps beside secondary
+  centres for civilisations that have them, and the Phase 3 ditch, from a
+  surplus (a straight ditch with a Screened gate toward the nearest enemy
   centre, on free ground from Petra's obstruction map). Its state is
   serialised with Petra's.
 - **Strategy.** Secondary centres are planted by flint (`headquarters.js`),

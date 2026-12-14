@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Cattle pen: livestock (section 4).
+  Stock pen: livestock (section 4). It raises Pigs, the slaughter animal; Cows come from the
+  byres of the Longhouses. It holds no animals and gives no trickle.
 -->
 <Entity parent="template_structure_resource_corral">
+  <GarrisonHolder disable=""/>
   <Identity>
     <Civ>lbk</Civ>
-    <GenericName>Cattle pen</GenericName>
-    <SpecificName>Cattle pen</SpecificName>
-    <Tooltip>Raise Cows (from the Pioneer hamlet), Sheep, Goats and Pigs. Garrison animals to gain a trickle of food.</Tooltip>
-    <History>A wattle or post fence for small cattle, sheep, goats and pigs.</History>
+    <GenericName>Stock pen</GenericName>
+    <SpecificName>Stock pen</SpecificName>
+    <Tooltip>Raise Pigs to slaughter for meat.</Tooltip>
+    <History>A wattle or post fence where pigs were fattened for slaughter.</History>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_cattle_pen</SpawnEntityOnDeath>
@@ -20,20 +22,15 @@
   <Obstruction>
     <Static width="16" depth="16"/>
   </Obstruction>
+  <ResourceTrickle disable=""/>
   <Trainer>
     <Entities datatype="tokens" replace="">
-      units/lbk/cow
-      units/lbk/sheep
-      units/lbk/goat
       units/lbk/pig
     </Entities>
   </Trainer>
   <Researcher>
     <Technologies datatype="tokens" replace="">
       lbk_mixed_herds
-      lbk_dairying
-      lbk_mature_herds
-      lbk_neighbourhood_herds
       lbk_hide_scraping
     </Technologies>
   </Researcher>

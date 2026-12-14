@@ -1,8 +1,9 @@
 {
 	"genericName": "Neighbourhood herds",
-	"description": "The neighbourhoods of Vráble specialised in sheep, pigs or cattle.",
+	"description": "The neighbourhoods of Vráble specialised in sheep, pigs or cattle: herding was shared out among the households.",
 	"cost": {
-		"food": 300
+		"food": 400,
+		"wood": 200
 	},
 	"requirements": {
 		"all": [
@@ -17,16 +18,12 @@
 	"requirementsTooltip": "Unlocked in Agglomeration.",
 	"icon": "lbk/neighbourhood_herds.png",
 	"researchTime": 80,
-	"tooltip": "Sheep and Pigs −20 % cost.",
+	"tooltip": "Herd limit: one Cow per 4 population instead of 5.",
 	"modifications": [
 		{
-			"value": "Cost/Resources/food",
-			"multiply": 0.8
+			"value": "HerdLimit/PopulationPerHead",
+			"add": -1
 		}
-	],
-	"affects": [
-		"Sheep",
-		"Pig"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

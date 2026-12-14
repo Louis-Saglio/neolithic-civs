@@ -19,18 +19,15 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/bone_points.png",
 	"researchTime": 60,
-	"tooltip": "Archers −10 flint cost; Bowmen +10 wood cost.",
+	"tooltip": "Bowmen −10 flint cost.",
 	"modifications": [
 		{
 			"value": "Cost/Resources/metal",
-			"add": -10,
-			"affects": "Archer"
-		},
-		{
-			"value": "Cost/Resources/wood",
-			"add": 10,
-			"affects": "Archer CitizenSoldier"
+			"add": -10
 		}
+	],
+	"affects": [
+		"Archer CitizenSoldier"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

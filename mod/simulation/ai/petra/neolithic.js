@@ -1,8 +1,8 @@
 import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
-import { GarrisonManager } from "simulation/ai/petra/garrisonManager.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
+import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
 
 /**
@@ -40,19 +40,26 @@ const ROLES = {
  *  - upgrades: house template -> [next stage, wood cost, phase required];
  *  - soldierTrainers: classes of the buildings that train citizen soldiers
  *    (the civilisation has no Barracks);
- *  - cattle: the animal kept for its garrison trickle;
- *  - flintCamp: the dropsite built beside flint in a secondary centre's territory;
+ *  - cattle: the kept animal (it grows and gives milk), trained in buildings
+ *    of the class cattleTrainer up to the player's entity limit "Cattle"; the
+ *    slaughter animal comes from Petra's own corral logic;
+ *  - herdTechs: technologies that improve the kept herd, with the herd size
+ *    from which they pay (a number of heads, or "full" when the herd is near
+ *    its limit);
+ *  - flintCamp (optional): the dropsite built beside flint in a secondary
+ *    centre's territory;
  *  - ditch: the wall set of the late-phase enclosure and the length of its pieces.
  */
 const CIVS = {
 	"lbk": {
 		"upgrades": {
-			"structures/lbk/longhouse_stage1": ["structures/lbk/longhouse_stage2", 60, 1],
-			"structures/lbk/longhouse_stage2": ["structures/lbk/longhouse_stage3", 75, 2]
+			"structures/lbk/longhouse_stage1": ["structures/lbk/longhouse_stage2", 50, 1],
+			"structures/lbk/longhouse_stage2": ["structures/lbk/longhouse_stage3", 85, 2]
 		},
 		"soldierTrainers": ["LonghouseFull", "CivCentre", "Fortress"],
 		"cattle": "units/lbk/cow",
-		"flintCamp": "structures/lbk/flint_camp",
+		"cattleTrainer": "Byre",
+		"herdTechs": [["lbk_dairying", 6], ["lbk_neighbourhood_herds", "full"]],
 		"ditch": {
 			"wallSet": "structures/lbk/wallset_ditch",
 			"tower": ["structures/lbk/corner_post", 9],
@@ -107,28 +114,22 @@ function mainCentre(gameState)
 }
 
 /**
- * Whether a food supply is one of our cattle to keep (for the trickle)
- * rather than slaughter: all of them up to the garrison slots of the pens
- * and byres, and the starting ones while the first pen is not built yet.
- * Petra's hunters skip these (worker.js).
+ * Whether a food supply is one of our live kept animals (a Cow that grows and
+ * gives milk): Petra's hunters never slaughter them (worker.js). Carcasses
+ * are fair game.
  */
 export function isKeptCattle(gameState, supply)
 {
-	const civ = CIVS[gameState.getPlayerCiv()];
-	if (!civ || supply.templateName() != civ.cattle || supply.owner() != PlayerID)
-		return false;
-	let slots = 0;
-	for (const holder of gameState.getOwnStructures().filter(filters.byClasses(["Corral", "Byre"])).values())
-		slots += +holder.garrisonMax();
-	const cattle = gameState.getOwnUnits().filter(ent => ent.templateName() == civ.cattle).length;
-	return cattle <= Math.max(slots, 2);
+	return supply.owner() == PlayerID && supply.hasClass("Kept") &&
+		supply.templateName().indexOf("resource|") == -1;
 }
 
 /**
  * Runs the civilisation-specific behaviours: grows the houses through their
- * stages, keeps cattle in pens and byres, sends the dogs to hunt and scout,
- * builds flint camps beside the secondary centres, closes the village
- * behind a ditch in the late phase. Petra's own defence already garrisons
+ * stages, raises cattle up to the herd limit and pigs for slaughter, sends
+ * the dogs to hunt and scout, builds flint camps beside the secondary
+ * centres (civilisations that have them), closes the village behind a ditch
+ * in the late phase. Petra's own defence already garrisons
  * Bowmen in attacked Screened gates (they shoot arrows per Archer inside).
  */
 export function NeolithicManager(Config)
@@ -146,9 +147,9 @@ export function NeolithicManager(Config)
 /**
  * Strategy settings for the mod's civilisations, at the start of a game.
  * Petra waits for a population of popPhase2 before researching Phase 2;
- * Linear Pottery starts without chickens and its stage-3 Longhouses,
- * secondary trainers and flint camps come with Phase 2, so it phases up at
- * 70 % of that population.
+ * Linear Pottery starts without chickens and its stage-3 Longhouses and
+ * secondary trainers come with Phase 2, so it phases up at 70 % of that
+ * population.
  */
 NeolithicManager.prototype.adjustConfig = function(gameState)
 {
@@ -186,8 +187,8 @@ NeolithicManager.prototype.upgradeHouses = function(gameState, civ)
 	if (gameState.ai.HQ.saveResources || gameState.ai.HQ.phasing)
 		return;
 	const phase = gameState.currentPhase();
-	// In Phase 2, the ditch (about 300 wood) comes before the upgrades.
-	const reserve = phase == 1 ? 300 : this.ditchOrdered ? 150 : 450;
+	// In Phase 3, the ditch (about 200 wood) comes before the upgrades.
+	const reserve = phase == 1 ? 300 : phase >= 3 && !this.ditchOrdered ? 450 : 150;
 	const wood = gameState.getResources().wood;
 	const centre = mainCentre(gameState);
 	const now = gameState.ai.elapsedTime;
@@ -219,63 +220,39 @@ NeolithicManager.prototype.upgradeHouses = function(gameState, civ)
 };
 
 /**
- * Cattle from Phase 1: a Cattle pen early, Cows trained up to the garrison
- * slots of the pens and byres, and every loose Cow led into one of them for
- * the trickle. Cows beyond the slots stay outside, where Petra's gatherers
- * slaughter them as any domestic animal.
+ * Livestock. Cows: one at a time at an idle byre, while the herd is under the
+ * player's limit (a share of the population), food is plentiful and the
+ * village has grown past its first houses; they stay in the open, giving milk
+ * and growing, and are never slaughtered. Pigs: one Stock pen once the
+ * village grows, then Petra's own corral logic trains them and its
+ * gatherers slaughter them as any domestic animal. The herd technologies are
+ * researched once the herd is large enough for them to pay.
  */
 NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
 {
-	const pens = gameState.getOwnEntitiesByClass("Corral", true);
-	if (!pens.hasEntities())
+	if (gameState.getPopulation() >= 20 && !gameState.getOwnEntitiesByClass("Corral", true).hasEntities() &&
+		!queues.corral.hasQueuedUnits() && gameState.ai.HQ.canBuild(gameState, "structures/{civ}/corral"))
 	{
-		if (!queues.corral.hasQueuedUnits() && gameState.getPopulation() >= 15 &&
-			gameState.ai.HQ.canBuild(gameState, "structures/{civ}/corral"))
-			queues.corral.addPlan(new ConstructionPlan(gameState, "structures/{civ}/corral"));
+		queues.corral.addPlan(new ConstructionPlan(gameState, "structures/{civ}/corral"));
+		gameState.ai.HQ.needCorral = true;
+	}
+	const limit = gameState.getEntityLimits().Cattle;
+	const count = gameState.getEntityCounts().Cattle || 0;
+	if (civ.herdTechs && !queues.minorTech.hasQueuedUnits())
+	{
+		const available = gameState.findAvailableTech().map(tech => tech[0]);
+		const tech = civ.herdTechs.find(([name, from]) => available.indexOf(name) != -1 &&
+			(from == "full" ? limit >= 20 && count >= 0.8 * limit : count >= from));
+		if (tech)
+			queues.minorTech.addPlan(new ResearchPlan(gameState, tech[0]));
+	}
+	if (limit === undefined || count >= limit || queues.corral.hasQueuedUnits() ||
+		gameState.getResources().food < 300 || gameState.getPopulation() < 20)
 		return;
-	}
-	const free = new Map();
-	let slots = 0;
-	for (const holder of gameState.getOwnStructures().filter(filters.byClasses(["Corral", "Byre"]))
-		.filter(filters.isBuilt()).values())
-	{
-		const max = +holder.garrisonMax();
-		slots += max;
-		if (holder.position() && max > holder.garrisonedSlots())
-			free.set(holder, max - holder.garrisonedSlots());
-	}
-	const cows = gameState.getOwnUnits().filter(ent => ent.templateName() == civ.cattle);
-	for (const cow of cows.values())
-	{
-		// A penned cow stays in for good, like a trader on board a ship: without
-		// this type, Petra's garrison manager warns about an unknown garrison
-		// and turns the cow out of a longhouse under attack.
-		if (cow.getMetadata(PlayerID, "garrisonType") != GarrisonManager.TYPE_TRADE)
-			cow.setMetadata(PlayerID, "garrisonType", GarrisonManager.TYPE_TRADE);
-		if (!cow.position() || !cow.isIdle())
-			continue;
-		let target;
-		let targetDistance = Infinity;
-		for (const [holder, room] of free)
-		{
-			const distance = SquareVectorDistance(cow.position(), holder.position());
-			if (room > 0 && distance < targetDistance)
-			{
-				targetDistance = distance;
-				target = holder;
-			}
-		}
-		if (!target)
-			break;
-		free.set(target, free.get(target) - 1);
-		cow.garrison(target);
-	}
-	const limit = gameState.getEntityLimits().Cattle ?? Infinity;
-	if (queues.corral.hasQueuedUnits() || gameState.getResources().food < 250 || cows.length >= Math.min(slots, limit))
-		return;
-	const pen = pens.filter(filters.isBuilt()).toEntityArray().find(ent => !ent.trainingQueue()?.length);
-	if (pen)
-		queues.corral.addPlan(new TrainingPlan(gameState, civ.cattle, { "trainer": pen.id() }, 1));
+	const byre = gameState.getOwnStructures().filter(filters.byClass(civ.cattleTrainer)).filter(filters.isBuilt())
+		.toEntityArray().find(ent => !ent.trainingQueue()?.length);
+	if (byre)
+		queues.corral.addPlan(new TrainingPlan(gameState, civ.cattle, { "trainer": byre.id() }, 1));
 };
 
 /**
@@ -323,7 +300,7 @@ NeolithicManager.prototype.manageDogs = function(gameState)
 };
 
 /**
- * Ditch and palisade (Phase 2 and later): once the economy can spare it, a
+ * Ditch and palisade (Phase 3): once the economy can spare it, a
  * straight ditch with a Screened gate in the middle, across the way from
  * the civic centre to the nearest enemy centre, 45 to 90 m out where the
  * ground is free:
@@ -333,12 +310,12 @@ NeolithicManager.prototype.manageDogs = function(gameState)
  */
 NeolithicManager.prototype.buildDitch = function(gameState, civ)
 {
-	if (this.ditchOrdered || gameState.currentPhase() < 2 || gameState.ai.HQ.saveResources ||
+	if (this.ditchOrdered || gameState.currentPhase() < 3 || gameState.ai.HQ.saveResources ||
 		gameState.ai.elapsedTime < this.ditchRetry)
 		return;
-	// The whole ditch costs about 300 wood and 150 food.
+	// The whole ditch costs about 200 wood and 100 food: only from a surplus.
 	const resources = gameState.getResources();
-	if (resources.wood < 450 || resources.food < 250)
+	if (resources.wood < 600 || resources.food < 400)
 		return;
 	const centre = mainCentre(gameState);
 	if (!centre)
@@ -436,7 +413,7 @@ NeolithicManager.prototype.buildDitch = function(gameState, civ)
  */
 NeolithicManager.prototype.buildFlintCamps = function(gameState, queues, civ)
 {
-	if (gameState.currentPhase() < 2 || queues.dropsites.hasQueuedUnits() ||
+	if (!civ.flintCamp || gameState.currentPhase() < 2 || queues.dropsites.hasQueuedUnits() ||
 		!gameState.ai.HQ.canBuild(gameState, civ.flintCamp))
 		return;
 	const camps = gameState.getOwnStructures().filter(ent => ent.templateName() == civ.flintCamp).toEntityArray();

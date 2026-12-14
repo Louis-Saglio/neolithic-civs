@@ -6,7 +6,7 @@
 
 - Linear Pottery, the first playable civilisation: Founders' longhouse,
   Longhouses that grow in three stages (housing, byre, grain loft and
-  trainer), Daughter hamlets, Cattle pen with cows from Phase 1, ditch and
+  trainer), Daughter hamlets, Stock pen, cows from Phase 1, ditch and
   palisade with Screened gates, Great longhouse, Ritual enclosure as wonder;
   Women, Herd dog, Adze-men, Bowmen, Elders, Exchange carriers, Dugout canoe,
   three champions and three heroes; its technologies, bonuses and team bonus.
@@ -14,7 +14,7 @@
 - Flint, the resource that takes the place of metal, with its own icons and
   cursors.
 - An AI that plays Linear Pottery: 0 A.D.'s Petra with the changes the
-  civilisation needs (no Barracks, growing houses, cattle, flint hamlets,
+  civilisation needs (no Barracks, growing houses, livestock, flint hamlets,
   ditches, the dog as scout).
 
 ### Changed
@@ -35,8 +35,33 @@
   wherever it stands; the herd is limited to one Cow per 5 population (at
   least 2); gatherers no longer walk on from a carcass to a live Cow. A Pig
   costs 60 food, trains in 30 s and gives 150 meat.
+- Linear Pottery redesigned after a design review: Cows are raised in the
+  byres of the Longhouses and live in the open (no garrison trickle); the
+  Cattle pen becomes the Stock pen and raises Pigs; *Dairying* doubles the
+  milk and *Neighbourhood herds* allows one Cow per 4 population; the
+  Longhouse stages cost 75, +50 and +85 wood for 5, 8 and 10 population and
+  shelter 3, 4 and 6 Support units; every stage trains Women after
+  *Extended households*; *Bowmen at the door* adds Infantry to the full
+  Longhouse's garrison and its arrows stop at 3; *Split planks* is the third
+  wood-rate technology; *Bone points* only removes the flint of the Bowman;
+  the Corner post costs 12 food and 24 wood; the River landing and the
+  Disc-mace bearer need no extra technology (Phase 1 and Phase 3); the
+  Master carpenter and the Arm-ring bearer are also trained at the Founders'
+  longhouse.
+- The mod's Petra plays the new livestock: Cows from the byres up to the
+  herd limit, never slaughtered, the herd technologies, a Stock pen for Pigs;
+  its ditch waits for Phase 3 and a surplus.
 - 0 A.D.'s own civilisations are hidden from game setup and from random
   civilisation choice; scenario maps that use them still load.
+
+### Removed
+
+- Linear Pottery: the Flint-mining camp (the Carpentry yard and the Daughter
+  hamlet already do its work), trainable Sheep and Goats (no role of their
+  own yet), and nine technologies worth less than their price (*Sealed
+  storage jars*, *Trench-bedded walls*, *Lentils and peas*, *Specialist
+  knappers*, *Spindle and loom weights*, *Gathering of the old men*,
+  *Communal digging*, *Drilled stone*, *Mature herds*).
 
 ### Fixed
 

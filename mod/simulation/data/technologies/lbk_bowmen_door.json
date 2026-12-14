@@ -18,12 +18,8 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/bowmen_door.png",
 	"researchTime": 60,
-	"tooltip": "Full Longhouses hold 3 garrisoned infantry and shoot 1 arrow per garrisoned Bowman.",
+	"tooltip": "Full Longhouses take infantry in their garrison and shoot 1 arrow per garrisoned Bowman, at most 3.",
 	"modifications": [
-		{
-			"value": "GarrisonHolder/Max",
-			"add": 3
-		},
 		{
 			"value": "GarrisonHolder/List/_string",
 			"tokens": "Infantry"

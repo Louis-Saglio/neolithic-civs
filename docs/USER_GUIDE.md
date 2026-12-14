@@ -57,28 +57,36 @@ its selection panel:
 | Stage | Adds | Population |
 |---|---|---|
 | 1, living section | housing | 5 |
-| 2, byre section (Phase 1) | holds 2 animals, which give food over time | 7 |
-| 3, grain loft (Phase 2) | food dropsite; trains Adze-men and Bowmen (Women after *Extended households*), one at a time | 10 |
+| 2, byre section (Phase 1) | raises Cows | 8 |
+| 3, grain loft (Phase 2) | food dropsite; trains Adze-men and Bowmen, one at a time | 10 |
+
+After *Extended households*, every Longhouse trains Women. Upgrading is
+cheaper housing than a new Longhouse.
 
 There is no Barracks: every full Longhouse, the Founders' longhouse and the
 Daughter hamlets train soldiers. Many small queues replace batches.
 
-**Cattle.** Cows are trained at the Cattle pen from Phase 1. Put them in the
-pen or in byre Longhouses (select the cows, right-click the building): each
-cow there brings food over time, more after *Dairying* and *Mature herds*.
-Cows outside can be slaughtered for meat.
+**Cattle.** Cows are raised in the byres of the Longhouses from Phase 1. A
+Cow gives milk (food) every few seconds while alive, wherever it stands, and
+grows from 150 to 300 food in 10 minutes: keep it, slaughtering it early
+wastes it. The herd is limited to one Cow per 5 population (the training
+button shows the count and the limit). Workers who finish butchering a
+carcass do not walk on to the live Cows. **Pigs**, from the Stock pen, are
+for slaughter: cheap, fast to raise, 150 meat each.
 
 **Spread.** Daughter hamlets (Phase 2) are cheap secondary centres with a
-small territory. Workers near one gather flint and stone faster; build a
-Flint-mining camp next to the source.
+small territory. Workers near one gather flint and stone faster; the hamlet is
+also their dropsite.
 
 **Defend.** No towers. Ditch and palisade walls (Phase 2), with Screened
 gates that shoot one arrow plus one per Bowman inside; the Great longhouse
 and the centres shoot as usual. *Bowmen at the door* lets full Longhouses
-shoot.
+take Bowmen in and shoot up to 3 arrows.
 
 **Win.** The Great longhouse (Phase 3) trains the champions (Veteran
-adze-bearer, Disc-mace bearer, Raider bowman) and heroes. The Ritual
+adze-bearer, Disc-mace bearer, Raider bowman) and heroes; two of the heroes,
+the Master carpenter and the Arm-ring bearer, also come from the Founders'
+longhouse in Phase 2. The Ritual
 enclosure is the wonder: in your territory, Elders heal faster and idle
 soldiers regenerate health.
 

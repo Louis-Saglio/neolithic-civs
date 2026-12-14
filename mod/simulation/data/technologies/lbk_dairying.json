@@ -2,8 +2,8 @@
 	"genericName": "Dairying",
 	"description": "Milk fats in the pots: cows were milked.",
 	"cost": {
-		"food": 200,
-		"wood": 100
+		"food": 300,
+		"wood": 150
 	},
 	"requirements": {
 		"all": [
@@ -18,6 +18,15 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/dairying.png",
 	"researchTime": 60,
-	"tooltip": "Garrisoned Cows +1 food per trickle (1 → 2).",
+	"tooltip": "Cows +1 milk (2 food every 5 seconds).",
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/food",
+			"add": 1
+		}
+	],
+	"affects": [
+		"Cattle"
+	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

@@ -28,7 +28,6 @@
   <ProductionQueue/>
   <Researcher>
     <Technologies datatype="tokens" replace="">
-      lbk_communal_digging
       lbk_v_ditch
       lbk_baffled_gates
     </Technologies>

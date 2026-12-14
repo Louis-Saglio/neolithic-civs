@@ -46,7 +46,6 @@
   <Researcher>
     <Technologies datatype="tokens" replace="">
       lbk_raiding_parties
-      lbk_old_men
     </Technologies>
   </Researcher>
   <VisualActor>
