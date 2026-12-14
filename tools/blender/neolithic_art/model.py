@@ -127,7 +127,7 @@ def main(model: Model | PropSet) -> None:
     # then shows the front to the south-east).
     builder.rotate_z(math.pi)
     obj = builder.to_blender(model.name)
-    stats = write_dae(obj, args.out / MESH_DIR / f"{model.name}.dae")
+    stats = write_dae(obj, args.out / MESH_DIR / f"{model.name}.dae", props=builder.prop_points)
     print(f"[art] {model.name}: {stats['vertices']} vertices, {stats['triangles']} triangles")
     if not args.no_textures:
         for decal in model.decals:

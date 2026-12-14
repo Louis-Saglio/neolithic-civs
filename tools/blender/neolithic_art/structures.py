@@ -1,0 +1,231 @@
+"""Entry point of the Linear Pottery building scripts: meshes, decals and actors in one run.
+
+A building script (tools/blender/lbk_<name>.py) declares a `Structure` and calls `main`:
+
+    blender -b --factory-startup --python tools/blender/lbk_pits.py -- --out mod/art
+
+A `Structure` lists every mesh the building needs (the finished building, its
+foundation, its ruin) as builders using the shared atlas (`lbk_atlas`), the
+ground decals painted for it, and the actors that put them together. `main`
+paints the shared atlas (unless `--skip-atlas`), builds each mesh, turns it by
+half a turn (the engine draws models at rotation + pi, docs/DEVELOPER_GUIDE.md,
+section Art), writes the COLLADA files, the decal textures and the actor XML.
+Everything written is generated: edit the script, not the output.
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import sys
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from . import lbk_atlas
+from .collada import write_dae
+from .geometry import MeshBuilder
+from .texture import Atlas, Painted, save_decal
+
+
+MESH_DIR = "meshes/structural/neolithic"
+TEXTURE_DIR = "textures/skins/structural/neolithic"
+ACTOR_DIR = "actors/structures/neolithic"
+DECAL_ACTOR_DIR = "actors/props/structures/neolithic"
+
+GARRISON_FLAG = "props/special/common/garrison_flag_generic.xml"
+
+
+@dataclass
+class Ground:
+    """A ground decal: `paint(h_px, w_px)` returns (Painted, opacity); `width` (model X) and `depth`
+    (model Y, the long axis) in metres. Written as `<name>.png` and the actor `props/.../<name>.xml`."""
+
+    name: str
+    width: float
+    depth: float
+    paint: Callable[[int, int], tuple[Painted, np.ndarray]]
+    pixels_per_metre: float = 24.0
+    normal_strength: float = 2.5
+
+    @property
+    def pixels(self) -> tuple[int, int]:
+        def px(m: float) -> int:
+            return int(min(1024, max(64, 2 ** round(math.log2(m * self.pixels_per_metre)))))
+
+        return px(self.width), px(self.depth)
+
+    @property
+    def actor(self) -> str:
+        return f"props/structures/neolithic/{self.name}.xml"
+
+
+@dataclass
+class Actor:
+    """One actor XML under art/actors/structures/neolithic/.
+
+    kind: "building" (alive/death groups, garrison flag), "foundation" (Idle/scaffold groups with dust),
+    "rubble" (smoke and embers of the burnt ruin), "plain" (a mesh and its props, nothing else)."""
+
+    name: str
+    mesh: str
+    kind: str = "building"
+    ground: Ground | None = None
+    comment: str = ""
+    props: list[tuple[str, str]] = field(default_factory=list)  # (actor, attach point)
+    destruction: str = "large"  # structures/destruction_<size>.xml
+    garrison: bool = True
+    variants: list[tuple[str, list[tuple[str, str]]]] = field(default_factory=list)  # extra group: (name, props)
+
+
+@dataclass
+class Structure:
+    name: str
+    meshes: dict[str, Callable[[Atlas], MeshBuilder]]
+    actors: list[Actor]
+    grounds: list[Ground] = field(default_factory=list)
+
+
+def parse_args() -> argparse.Namespace:
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser(description="Build a Linear Pottery building into a mod's art/ tree.")
+    parser.add_argument("--out", type=Path, required=True, help="the mod's art/ directory (e.g. mod/art)")
+    parser.add_argument("--blend", type=Path, help="also save the Blender scene here (for inspection, not committed)")
+    parser.add_argument("--skip-atlas", action="store_true", help="do not repaint the shared atlas")
+    parser.add_argument("--only", help="comma-separated mesh names to build (default: all)")
+    return parser.parse_args(argv)
+
+
+def _props_xml(props: list[tuple[str, str]], indent: str) -> str:
+    return "".join(f'{indent}<prop actor="{a}" attachpoint="{p}"/>\n' for a, p in props)
+
+
+def actor_xml(actor: Actor) -> str:
+    textures = (
+        f'        <texture file="structural/neolithic/{lbk_atlas.NAME}.png" name="baseTex"/>\n'
+        f'        <texture file="structural/neolithic/{lbk_atlas.NAME}_norm.png" name="normTex"/>\n'
+        '        <texture file="null_black.dds" name="specTex"/>\n'
+    )
+    props = list(actor.props)
+    if actor.ground:
+        props.insert(0, (actor.ground.actor, "root"))
+    if actor.kind == "rubble":
+        props += [
+            ("particle/smoke_light.xml", "smoke"),
+            ("particle/flame_jav.xml", "embers"),
+            ("particle/smoke_jav.xml", "embers"),
+        ]
+    props_block = f"      <props>\n{_props_xml(props, '        ')}      </props>\n" if props else ""
+    groups = ""
+    if actor.kind == "building":
+        if actor.garrison:
+            groups += (
+                "  <group>\n"
+                '    <variant name="ungarrisoned" frequency="1"/>\n'
+                '    <variant name="garrisoned">\n'
+                "      <props>\n"
+                f'        <prop actor="{GARRISON_FLAG}" attachpoint="garrisoned" selectable="false"/>\n'
+                "      </props>\n"
+                "    </variant>\n"
+                "  </group>\n"
+            )
+        for name, extra in actor.variants:
+            groups += (
+                "  <group>\n"
+                f'    <variant name="{name}">\n'
+                f"      <props>\n{_props_xml(extra, '        ')}      </props>\n"
+                "    </variant>\n"
+                "  </group>\n"
+            )
+        groups += (
+            "  <group>\n"
+            '    <variant name="alive" frequency="1"/>\n'
+            f'    <variant file="structures/destruction_{actor.destruction}.xml"/>\n'
+            "  </group>\n"
+        )
+    elif actor.kind == "foundation":
+        groups += (
+            "  <group>\n"
+            '    <variant frequency="1" name="Idle"/>\n'
+            '    <variant name="scaffold">\n'
+            "      <props>\n"
+            '        <prop actor="particle/construction_dust.xml" attachpoint="root"/>\n'
+            "      </props>\n"
+            "    </variant>\n"
+            "  </group>\n"
+        )
+    comment = f"<!--\n  {actor.comment}\n  Generated by tools/blender: edit the script, not this file.\n-->\n"
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        f"{comment}"
+        '<actor version="1">\n'
+        "  <castshadow/>\n"
+        "  <group>\n"
+        '    <variant frequency="1" name="base">\n'
+        f"      <mesh>structural/neolithic/{actor.mesh}.dae</mesh>\n"
+        f"{props_block}"
+        f"      <textures>\n{textures}      </textures>\n"
+        "    </variant>\n"
+        "  </group>\n"
+        f"{groups}"
+        "  <material>player_trans_norm_spec.xml</material>\n"
+        "</actor>\n"
+    )
+
+
+def ground_xml(ground: Ground) -> str:
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        f"<!-- Ground decal {ground.name}, {ground.width} x {ground.depth} m. Generated by tools/blender. -->\n"
+        '<actor version="1">\n'
+        "  <group>\n"
+        '    <variant frequency="1" name="Base">\n'
+        f'      <decal angle="0" depth="{ground.depth}" offsetx="0" offsetz="0" width="{ground.width}"/>\n'
+        "      <textures>\n"
+        f'        <texture file="structural/neolithic/{ground.name}.png" name="baseTex"/>\n'
+        f'        <texture file="structural/neolithic/{ground.name}_norm.png" name="normTex"/>\n'
+        '        <texture file="null_black.dds" name="specTex"/>\n'
+        "      </textures>\n"
+        "    </variant>\n"
+        "  </group>\n"
+        "  <material>terrain_norm_spec.xml</material>\n"
+        "</actor>\n"
+    )
+
+
+def main(structure: Structure) -> None:
+    import bpy
+
+    args = parse_args()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    atlas = lbk_atlas.new_atlas()
+    if not args.skip_atlas:
+        lbk_atlas.paint(atlas)
+        written = atlas.save(args.out / TEXTURE_DIR, lbk_atlas.NAME, normal_strength=1.6)
+        print(f"[art] atlas: {', '.join(str(p) for p in written)}")
+    only = set(args.only.split(",")) if args.only else None
+    for stem, build in structure.meshes.items():
+        if only and stem not in only:
+            continue
+        builder = build(atlas)
+        builder.rotate_z(math.pi)  # the engine adds pi to every entity's rotation
+        obj = builder.to_blender(stem)
+        stats = write_dae(obj, args.out / MESH_DIR / f"{stem}.dae", props=builder.prop_points)
+        print(f"[art] {stem}: {stats['vertices']} vertices, {stats['triangles']} triangles")
+    for ground in structure.grounds:
+        w, h = ground.pixels
+        painted, alpha = ground.paint(h, w)
+        save_decal(args.out / TEXTURE_DIR, ground.name, painted, alpha, ground.normal_strength)
+        path = args.out / DECAL_ACTOR_DIR / f"{ground.name}.xml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(ground_xml(ground))
+        print(f"[art] decal {ground.name}: {w}x{h} px")
+    for actor in structure.actors:
+        path = args.out / ACTOR_DIR / f"{actor.name}.xml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(actor_xml(actor))
+        print(f"[art] actor {path.relative_to(args.out)}")
+    if args.blend:
+        bpy.ops.wm.save_as_mainfile(filepath=str(args.blend))

@@ -21,12 +21,12 @@ from .texture import Painted, fbm, hex_rgb, mix, smoothstep
 
 
 # Palette (sampled by eye from LBK reconstructions and 0 A.D.'s thatch).
-STRAW_LIGHT = hex_rgb("#D7BE7A")
-STRAW_MID = hex_rgb("#B39657")
-STRAW_DARK = hex_rgb("#7A6234")
+STRAW_LIGHT = hex_rgb("#E8CF8A")
+STRAW_MID = hex_rgb("#C7A866")
+STRAW_DARK = hex_rgb("#8E713E")
 STRAW_GREY = hex_rgb("#8D8662")
-CLAY_LIGHT = hex_rgb("#CDAE82")
-CLAY_MID = hex_rgb("#B18F63")
+CLAY_LIGHT = hex_rgb("#DABD91")
+CLAY_MID = hex_rgb("#BE9C6E")
 CLAY_DARK = hex_rgb("#8A6B48")
 OAK_LIGHT = hex_rgb("#9A7B52")
 OAK_MID = hex_rgb("#6F5538")
@@ -63,7 +63,7 @@ def thatch(h: int, w: int, seed: int = 1, bundle_rows: int = 6) -> Painted:
     moss = smoothstep(0.72, 0.85, fbm((h, w), beta=3.0, seed=seed + 3)) * smoothstep(0.3, 1.0, phase_global(h, w))
     rgb = mix(rgb, hex_rgb("#6F7440"), moss * 0.45)  # green moss patches, mostly low on the slope
     rgb = mix(rgb, STRAW_MID, 0.15)
-    rgb *= (1.0 - 0.42 * lip)[..., None]  # shadow under each course's lip
+    rgb *= (1.0 - 0.34 * lip)[..., None]  # shadow under each course's lip
     rgb *= (0.78 + 0.3 * phase)[..., None]  # courses lighten towards their lip
     rgb *= (0.9 + 0.2 * fine)[..., None]
     height = -lip * 5.0 + strands * 1.5 + phase * 2.0
@@ -422,3 +422,93 @@ def tanned_hide(h: int, w: int, seed: int = 241) -> Painted:
     edge = smoothstep(0.1, 0.0, np.minimum(np.minimum(xx, w - 1 - xx) / w, np.minimum(yy, h - 1 - yy) / h))
     rgb *= (1 - 0.35 * edge)[..., None]
     return Painted(np.clip(rgb, 0, 1), fur * 1.2 - edge * 2.0)
+
+
+# ------------------------------------------------------------ Linear Pottery yards
+
+
+def spondylus(h: int, w: int, seed: int = 251) -> Painted:
+    """*Spondylus* shell (beads, arm rings, buckles): cream-white with brick-red to orange spiny bands."""
+    yy = np.mgrid[0:h, 0:w][0].astype(float)
+    bands = 0.5 + 0.5 * np.sin(yy / h * math.pi * 7 + 2.0 * fbm((h, w), beta=2.6, seed=seed))
+    rgb = mix(hex_rgb("#E9DFCB"), hex_rgb("#B5502E"), smoothstep(0.55, 0.85, bands) * 0.85)
+    rgb *= (0.88 + 0.2 * fbm((h, w), beta=1.0, seed=seed + 1))[..., None]
+    return Painted(np.clip(rgb, 0, 1), bands * 1.5)
+
+
+def bone(h: int, w: int, seed: int = 261) -> Painted:
+    """Weathered animal bone and antler offcuts: ivory, greyish at the ends, a few dark cracks."""
+    tone = fbm((h, w), beta=2.4, seed=seed, stretch=(6.0, 1.0))
+    cracks = smoothstep(0.025, 0.0, np.abs(fbm((h, w), beta=2.8, seed=seed + 1, stretch=(8.0, 1.0)) - 0.5))
+    rgb = mix(hex_rgb("#B9AC8E"), hex_rgb("#E5DCC4"), np.clip(tone * 1.2, 0, 1))
+    rgb *= (1 - 0.5 * cracks)[..., None]
+    return Painted(np.clip(rgb, 0, 1), tone * 1.2 - cracks * 2)
+
+
+def flint_nodules(h: int, w: int, seed: int = 271) -> Painted:
+    """Flint nodules from the residual loams: a chalky white-buff cortex, broken faces of glossy dark
+    grey-brown flint showing where they were tested or split (cells of the region alternate)."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    cells = 4
+    fy, fx = (yy / h * cells) % 1.0, (xx / w * cells) % 1.0
+    rng = np.random.RandomState(seed)
+    split = rng.uniform(0, 1, (cells + 1, cells + 1))[(yy / h * cells).astype(int), (xx / w * cells).astype(int)]
+    facet = smoothstep(0.35, 0.3, np.hypot(fx - 0.5, fy - 0.5) + (fbm((h, w), beta=2.0, seed=seed + 1) - 0.5) * 0.3)
+    facet *= split > 0.45
+    cortex = mix(hex_rgb("#B9AE93"), hex_rgb("#E2D9C2"), fbm((h, w), beta=2.2, seed=seed + 2))
+    glass = mix(hex_rgb("#2E2A27"), hex_rgb("#6A5D52"), fbm((h, w), beta=1.8, seed=seed + 3, stretch=(1.0, 4.0)))
+    ripples = 0.5 + 0.5 * np.sin(np.hypot(fx - 0.3, fy - 0.7) * 40)
+    glass *= (0.85 + 0.25 * ripples)[..., None]
+    rgb = mix(cortex, glass, facet)
+    return Painted(np.clip(rgb, 0, 1), fbm((h, w), beta=2.0, seed=seed + 4) * 2 - facet * 1.5)
+
+
+def loess(h: int, w: int, seed: int = 281) -> Painted:
+    """Freshly dug loess and loam (spoil heaps, pit caps, ditch banks): pale yellow-brown, crumbly clods."""
+    big = fbm((h, w), beta=3.0, seed=seed)
+    clods = fbm((h, w), beta=1.0, seed=seed + 1)
+    rgb = mix(hex_rgb("#9C7F54"), hex_rgb("#C8AC7A"), np.clip(big * 1.1, 0, 1))
+    rgb = mix(rgb, hex_rgb("#6E5638"), smoothstep(0.62, 0.8, clods) * 0.5)
+    rgb *= (0.88 + 0.22 * clods)[..., None]
+    return Painted(np.clip(rgb, 0, 1), big * 3.0 + clods * 2.0)
+
+
+def hay(h: int, w: int, seed: int = 291) -> Painted:
+    """Loose hay and straw: tangled pale and green-grey stalks in every direction."""
+    a = fbm((h, w), beta=1.3, seed=seed, stretch=(8.0, 1.0))
+    b = fbm((h, w), beta=1.3, seed=seed + 1, stretch=(1.0, 8.0))
+    tangle = np.maximum(a, b)
+    rgb = mix(hex_rgb("#7E6A3C"), hex_rgb("#D2BC7C"), np.clip(tangle * 1.3 - 0.15, 0, 1))
+    rgb = mix(rgb, hex_rgb("#8A8A55"), smoothstep(0.6, 0.85, fbm((h, w), beta=2.6, seed=seed + 2)) * 0.4)
+    return Painted(np.clip(rgb, 0, 1), tangle * 2.5)
+
+
+def charred(h: int, w: int, seed: int = 301) -> Painted:
+    """Burnt oak: black alligator cracking over dark brown, grey ash in the cracks, a few red embers."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    # Irregular cells: the distance to the nearest of scattered seeds, cracks where two seeds tie.
+    rng = np.random.RandomState(seed)
+    n = 45
+    sx, sy = rng.uniform(0, w, n), rng.uniform(0, h, n * 1)
+    sx = np.concatenate([sx, sx - w, sx + w])  # tile horizontally
+    sy = np.concatenate([sy, sy, sy])
+    d = np.sort(np.hypot(xx[..., None] - sx[None, None, :], (yy[..., None] - sy[None, None, :]) * 0.6), axis=-1)
+    crack = smoothstep(4.0, 0.5, d[..., 1] - d[..., 0])
+    rgb = mix(hex_rgb("#17120F"), hex_rgb("#3F3226"), fbm((h, w), beta=1.6, seed=seed + 1, stretch=(6.0, 1.0)) * 0.8)
+    rgb = mix(rgb, hex_rgb("#7E786E"), crack[..., None] * 0.5)
+    ember = smoothstep(0.9, 0.96, fbm((h, w), beta=1.8, seed=seed + 2)) * crack
+    rgb = mix(rgb, hex_rgb("#B0421C"), ember[..., None] * 0.8)
+    return Painted(np.clip(rgb, 0, 1), -crack * 3 + d[..., 0] * 0.05)
+
+
+def emmer(h: int, w: int, seed: int = 311) -> Painted:
+    """Sheaves of emmer and einkorn: golden stalks running up the image (v), awned ears at the top third."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    stalks = fbm((h, w), beta=1.2, seed=seed, stretch=(20.0, 1.0))
+    top = 1 - yy / h  # 1 at the top row
+    ears = smoothstep(0.6, 0.72, top)
+    rgb = mix(hex_rgb("#8B7440"), hex_rgb("#D9C182"), np.clip(stalks * 1.3 - 0.1, 0, 1))
+    beards = 0.5 + 0.5 * np.sin(xx / w * math.pi * 60 + yy / h * 30)
+    rgb = mix(rgb, mix(hex_rgb("#A0773F"), hex_rgb("#C69A55"), beards[..., None]), ears[..., None] * 0.8)
+    rgb *= (0.7 + 0.3 * smoothstep(0.0, 0.3, top))[..., None]  # bound and shaded at the foot
+    return Painted(np.clip(rgb, 0, 1), stalks * 1.5 + ears * beards)

@@ -21,6 +21,7 @@
     <Max>3</Max>
   </GarrisonHolder>
   <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_longhouse_stage1</SpawnEntityOnDeath>
     <Max>800</Max>
   </Health>
   <Loot>
@@ -31,7 +32,7 @@
   </Population>
   <Footprint replace="">
     <Square width="12" depth="32"/>
-    <Height>7.0</Height>
+    <Height>10.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="10" depth="30"/>
@@ -57,6 +58,6 @@
   </Upgrade>
   <VisualActor>
     <Actor>structures/neolithic/longhouse_stage1.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_longhouse_stage1.xml</FoundationActor>
+    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
   </VisualActor>
 </Entity>

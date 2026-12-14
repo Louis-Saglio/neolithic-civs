@@ -55,6 +55,7 @@
     <Interval>5000</Interval>
   </ResourceTrickle>
   <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_longhouse_stage3</SpawnEntityOnDeath>
     <Max>1200</Max>
   </Health>
   <Loot>
@@ -69,7 +70,7 @@
   </ResourceDropsite>
   <Footprint replace="">
     <Square width="12" depth="32"/>
-    <Height>7.0</Height>
+    <Height>10.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="10" depth="30"/>
@@ -93,6 +94,6 @@
   </Trainer>
   <VisualActor>
     <Actor>structures/neolithic/longhouse_stage3.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_longhouse_stage3.xml</FoundationActor>
+    <FoundationActor>structures/neolithic/fndn_longhouse.xml</FoundationActor>
   </VisualActor>
 </Entity>

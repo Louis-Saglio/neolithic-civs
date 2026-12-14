@@ -18,6 +18,7 @@
     </Resources>
   </Cost>
   <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_longhouse_great</SpawnEntityOnDeath>
     <Max>4160</Max>
   </Health>
   <Loot>
@@ -27,7 +28,7 @@
   </Loot>
   <Footprint replace="">
     <Square width="16" depth="54"/>
-    <Height>8.0</Height>
+    <Height>12.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="14" depth="52"/>

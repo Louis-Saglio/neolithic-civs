@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Rebuild every model into mod/art with Blender (headless).
+"""Rebuild the models of tools/blender into mod/art with Blender (headless).
 
-    tools/build_art.py                  # all models
-    tools/build_art.py longhouse pen    # some of them
-    tools/build_art.py --blend-dir /tmp/blends longhouse   # also keep the .blend scenes
+    tools/build_art.py                          # every model
+    tools/build_art.py lbk_longhouses lbk_pits  # some of them
+    tools/build_art.py --blend-dir DIR lbk_pits # also keep the .blend scenes
 
-A model is a script tools/blender/<name>.py that ends with `main(MODEL)`
-(see tools/blender/neolithic_art/model.py). The driver runs
+A model script is a tools/blender/<name>.py that ends with `main(STRUCTURE)`
+(a building and its foundation, ruin, decals and actors, see
+tools/blender/neolithic_art/structures.py) or `main(MODEL)` (one mesh with
+its own atlas, neolithic_art/model.py). The driver runs
 
     blender -b --factory-startup --python tools/blender/<name>.py -- --out mod/art
 
-once per model. Blender is started with a minimal PATH: if a Python virtualenv
-is first on PATH, Blender picks up that interpreter's standard library instead
-of its own and fails with "No module named 'math'".
+once per script. The atlas shared by the buildings is painted by the first
+structure script only (the others get `--skip-atlas`). Blender is started with
+a minimal PATH: if a Python virtualenv is first on PATH, Blender picks up that
+interpreter's standard library instead of its own and fails with "No module
+named 'math'".
 """
 
 import argparse
@@ -26,13 +30,19 @@ REPO = Path(__file__).resolve().parent.parent
 BLENDER_DIR = REPO / "tools" / "blender"
 
 
+def is_model(path: Path) -> bool:
+    text = path.read_text()
+    return "main(MODEL)" in text or "main(STRUCTURE)" in text
+
+
 def models() -> list[str]:
-    """Names of the model scripts: every tools/blender/*.py that calls main()."""
-    return sorted(p.stem for p in BLENDER_DIR.glob("*.py") if "main(MODEL)" in p.read_text())
+    """Names of the model scripts: every tools/blender/*.py that calls main(STRUCTURE) or main(MODEL)."""
+    return sorted(p.stem for p in BLENDER_DIR.glob("*.py") if is_model(p))
 
 
-def build(name: str, out: Path, blend_dir: Path | None) -> None:
+def build(name: str, out: Path, blend_dir: Path | None, extra: list[str]) -> None:
     cmd = ["blender", "-b", "--factory-startup", "--python", str(BLENDER_DIR / f"{name}.py"), "--", "--out", str(out)]
+    cmd += extra
     if blend_dir:
         blend_dir.mkdir(parents=True, exist_ok=True)
         cmd += ["--blend", str(blend_dir / f"{name}.blend")]
@@ -53,8 +63,11 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=REPO / "mod" / "art", help="the mod's art/ directory")
     ap.add_argument("--blend-dir", type=Path, help="also save the Blender scenes here")
     args = ap.parse_args()
+    atlas_painted = False
     for name in args.names or models():
-        build(name, args.out, args.blend_dir)
+        structure = "main(STRUCTURE)" in (BLENDER_DIR / f"{name}.py").read_text()
+        build(name, args.out, args.blend_dir, ["--skip-atlas"] if structure and atlas_painted else [])
+        atlas_painted = atlas_painted or structure
 
 
 if __name__ == "__main__":

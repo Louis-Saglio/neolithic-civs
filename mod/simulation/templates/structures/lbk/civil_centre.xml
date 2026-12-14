@@ -11,6 +11,9 @@
     <Tooltip>Build in own or neutral territory. Territory root. Trains Women, Adze-men, Bowmen and Herd dogs; researches the phases and the household technologies.</Tooltip>
     <History>A very long timber house with a yard: the house of the founding household, the first of the hamlet.</History>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_longhouse_founders</SpawnEntityOnDeath>
+  </Health>
   <Cost>
     <BuildTime>500</BuildTime>
     <Resources>
@@ -20,11 +23,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="14" depth="46"/>
-    <Height>8.0</Height>
+    <Square width="27" depth="33"/>
+    <Height>11.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="12" depth="44"/>
+    <Static width="25" depth="31"/>
   </Obstruction>
   <Loot>
     <wood>80</wood>

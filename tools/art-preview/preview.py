@@ -107,16 +107,54 @@ PRESETS = {
         "shots": ["overview", "corner", "front", "top"],
         "scale": 0.25,
     },
-    "longhouse_frame": {
-        "actor": "structures/neolithic/fndn_longhouse.xml",
-        "units": [(1.0, -15.5), (-6.5, -6.0)],
-        "shots": ["overview", "corner", "front"],
-    },
-    "longhouse": {
-        "actor": "structures/neolithic/longhouse.xml",
-        "units": [(3.2, -14.5), (-6.5, -6.0), (6.5, 8.0)],  # model frame: x right, z along the model Z (front = -z)
-        "shots": ["overview", "front", "corner", "back", "side", "top"],
-    },
+}
+
+
+def _preset(
+    actor: str,
+    scale: float,
+    units: list[tuple[float, float]],
+    shots: list[str] | None = None,
+    template: str | None = None,
+) -> dict:
+    """A building of tools/blender: its actor, its template (placed instead of the bare actor unless --bare),
+    the camera distance factor (1.0 for a 30 m longhouse) and where the scale units stand."""
+    return {
+        "actor": f"structures/neolithic/{actor}.xml",
+        "template": template,
+        "scale": scale,
+        "units": units,
+        "shots": shots or ["overview", "corner", "front", "top"],
+    }
+
+
+PRESETS |= {
+    "longhouse_stage1": _preset(
+        "longhouse_stage1", 1.0, [(2.5, -9.0), (-6.5, 0.0)], None, "structures/lbk/longhouse_stage1"
+    ),
+    "longhouse_stage2": _preset(
+        "longhouse_stage2", 1.0, [(2.5, -9.0), (-6.5, 0.0)], None, "structures/lbk/longhouse_stage2"
+    ),
+    "longhouse_stage3": _preset(
+        "longhouse_stage3",
+        1.0,
+        [(2.5, -16.0), (-6.5, 0.0), (6.5, 8.0)],
+        ["overview", "corner", "front", "back", "side", "top"],
+        "structures/lbk/longhouse_stage3",
+    ),
+    "fndn_longhouse": _preset("fndn_longhouse", 1.0, [(2.5, -16.0), (-6.5, 0.0)]),
+    "longhouse_stage3_rubble": _preset("longhouse_stage3_rubble", 1.0, [(2.5, -16.0), (-6.5, 0.0)]),
+    "longhouse_founders": _preset(
+        "longhouse_founders", 1.15, [(-5.0, -17.0), (3.0, -6.0), (8.0, 4.0)], None, "structures/lbk/civil_centre"
+    ),
+    "fndn_longhouse_founders": _preset("fndn_longhouse_founders", 1.15, [(-5.0, -17.0), (3.0, -6.0)]),
+    "longhouse_founders_rubble": _preset("longhouse_founders_rubble", 1.15, [(-5.0, -17.0), (3.0, -6.0)]),
+    "longhouse_hamlet": _preset(
+        "longhouse_hamlet", 0.85, [(-3.0, -11.0), (4.0, 0.0)], None, "structures/lbk/daughter_hamlet"
+    ),
+    "longhouse_great": _preset(
+        "longhouse_great", 1.6, [(3.0, -27.0), (-8.0, 0.0)], None, "structures/lbk/great_longhouse"
+    ),
 }
 
 
@@ -273,6 +311,7 @@ def main() -> int:
         "--hold-ms", type=int, default=1500, help="how long every shot stays up after its screenshot signal"
     )
     ap.add_argument("--show-gui", action="store_true", help="keep the game's interface in the screenshots")
+    ap.add_argument("--bare", action="store_true", help="show the preset's actor, not its building template")
     ap.add_argument("--full-size", action="store_true", help="keep screenshots at the window's size, uncompressed")
     ap.add_argument("--keep-open", action="store_true", help="do not exit after the last shot (kill the game yourself)")
     args = ap.parse_args()
@@ -296,7 +335,8 @@ def main() -> int:
     def world(x: float, z: float) -> tuple[float, float]:
         return x * math.cos(phi) + z * math.sin(phi), -x * math.sin(phi) + z * math.cos(phi)
 
-    items = [{"template": f"actor|{actor}", "x": c, "z": c, "angle": args.angle, "player": 1}]
+    main_template = preset.get("template") if not args.actor and not args.bare else None
+    items = [{"template": main_template or f"actor|{actor}", "x": c, "z": c, "angle": args.angle, "player": 1}]
     if args.row:
         items = [
             {

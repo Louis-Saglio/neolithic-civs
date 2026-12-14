@@ -19,6 +19,13 @@
 
 ### Changed
 
+- Longhouses modelled anew at the scale of the units (Blender scripts in
+  `tools/blender/`): the three stages of the Longhouse, the Founders'
+  longhouse, the Daughter hamlet and the Great longhouse, each with its
+  foundation and a burnt ruin left when it is destroyed. The Founders'
+  longhouse is a full longhouse beside its yard (storage pits, oven,
+  woodstack, flint, a small pen), 27 × 33 m instead of 14 × 46 m; the
+  Daughter hamlet has a palisaded yard (20 × 22 m).
 - 0 A.D.'s own civilisations are hidden from game setup and from random
   civilisation choice; scenario maps that use them still load.
 

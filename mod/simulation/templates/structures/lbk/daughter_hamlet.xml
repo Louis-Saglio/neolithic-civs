@@ -12,6 +12,9 @@
     <Tooltip>Build in own or neutral territory, away from other centres. Territory root. Trains Women, Adze-men and Bowmen. Producer settlement: workers within 50 m +15 % flint and stone gather rate.</Tooltip>
     <History>A small farm of the settlement chamber, two sections long; planted beside a distant flint source, the mining village.</History>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_longhouse_hamlet</SpawnEntityOnDeath>
+  </Health>
   <Cost>
     <BuildTime>225</BuildTime>
     <Resources>
@@ -21,11 +24,11 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="11" depth="24"/>
-    <Height>7.0</Height>
+    <Square width="20" depth="22"/>
+    <Height>10.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="9" depth="22"/>
+    <Static width="18" depth="20"/>
   </Obstruction>
   <Loot>
     <wood>50</wood>

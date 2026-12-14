@@ -78,6 +78,17 @@ class MeshBuilder:
 
     def __init__(self) -> None:
         self._faces: list[_Face] = []
+        # Named points written as static prop points (`prop-<name>` nodes) for actors' <prop attachpoint>.
+        self.prop_points: dict[str, np.ndarray] = {}
+
+    def prop_point(self, name: str, at: Point) -> None:
+        """Mark a point where an actor may attach a prop (smoke, flames, a garrison sign)."""
+        self.prop_points[name] = np.asarray(at, dtype=np.float64)
+
+    def extend(self, other: MeshBuilder) -> None:
+        """Add every face and prop point of another builder."""
+        self._faces.extend(other._faces)
+        self.prop_points.update(other.prop_points)
 
     # ------------------------------------------------------------------ core
 
@@ -262,6 +273,7 @@ class MeshBuilder:
         for face in self._faces:
             face.points = [rot @ p for p in face.points]
             face.normal = rot @ face.normal
+        self.prop_points = {k: rot @ p for k, p in self.prop_points.items()}
 
     def beam(
         self,
@@ -393,6 +405,7 @@ class MeshBuilder:
         for face in self._faces:
             face.points = [p * factor for p in face.points]
             face.area *= factor**2
+        self.prop_points = {k: p * factor for k, p in self.prop_points.items()}
 
     def swap_yz(self) -> None:
         """Exchange the Y and Z axes (a mirror: faces are re-wound to keep them front-facing).
@@ -407,6 +420,7 @@ class MeshBuilder:
         d = np.asarray(offset, dtype=np.float64)
         for face in self._faces:
             face.points = [p + d for p in face.points]
+        self.prop_points = {k: p + d for k, p in self.prop_points.items()}
 
     # --------------------------------------------------------------- output
 

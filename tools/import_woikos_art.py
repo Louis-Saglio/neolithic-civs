@@ -4,9 +4,10 @@
     tools/import_woikos_art.py WOIKOS_REPO
 
 Woikos (https://github.com/Louis-Saglio/woikos, same author, MIT) made the
-longhouse, granary, palisade, pen, work camp and the Linear Pottery people for
-0 A.D. This script copies those actors and everything they reference (props,
-variants, meshes, textures) from WOIKOS_REPO/mod/art into mod/art, renaming
+granary, palisade, pen, work camp and the Linear Pottery people for 0 A.D.
+(the longhouses are modelled here, tools/blender/lbk_longhouses.py). This
+script copies those actors and everything they reference (props, variants,
+meshes, textures) from WOIKOS_REPO/mod/art into mod/art, renaming
 every `woikos` path component to `neolithic` so that both mods can be
 installed side by side. The axe prop of the wood-cutting variants becomes the
 adze (felling was done with adzes, docs/civs/linear-pottery.md). Variants of resources the mod does not have (Woikos'
@@ -15,8 +16,8 @@ mining animation, for stone (`rock`); the engine asks for `gather_<subtype>`
 and `approach_<subtype>`, so the rock variants are copied for every other
 subtype the units mine here (Flint's subtypes and `ruins`), else miners of
 those stand still. Rerun after the Woikos art changes; then run
-tools/build_meshes.py, which derives the scaled longhouses and the palisade
-walls from the copied meshes.
+tools/build_meshes.py, which derives the palisade walls from the copied
+meshes.
 """
 
 import argparse
@@ -30,8 +31,6 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "mod/art"
 
 ROOT_ACTORS = [
-    "structures/woikos/longhouse.xml",
-    "structures/woikos/fndn_longhouse.xml",
     "structures/woikos/granary.xml",
     "structures/woikos/palisade.xml",
     "structures/woikos/pen.xml",

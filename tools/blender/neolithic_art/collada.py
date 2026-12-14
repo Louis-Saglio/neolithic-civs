@@ -85,9 +85,12 @@ def _float_source(source_id: str, values: np.ndarray, params: str) -> str:
     )
 
 
-def write_dae(obj, path: Path, material: str = "neolithic") -> dict:
+def write_dae(obj, path: Path, material: str = "neolithic", props: dict | None = None) -> dict:
     """Export a Blender mesh object to a COLLADA file the engine can convert.
 
+    `props` maps prop point names to Blender points: each becomes an empty child node
+    `prop-<name>` of the mesh node, which the converter turns into a static prop point
+    (source/collada/PMDConvert.cpp, AddStaticPropPoints) for actors' `<prop attachpoint>`.
     Returns statistics (vertex and triangle counts) for the build log.
     """
     positions, normals, uvs, triangles = mesh_to_arrays(obj)
@@ -99,6 +102,10 @@ def write_dae(obj, path: Path, material: str = "neolithic") -> dict:
     name = escape(obj.name)
     gid = f"{name}-mesh"
     indices = " ".join(map(str, triangles.reshape(-1)))
+    prop_nodes = "".join(
+        f'<node id="prop-{p}" name="prop-{p}"><translate>{x:.4f} {z:.4f} {-y:.4f}</translate></node>'
+        for p, (x, y, z) in sorted((props or {}).items())
+    )
     xml = f"""<?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
 <asset><contributor><authoring_tool>neolithic-civs Blender pipeline (tools/blender)</authoring_tool></contributor><unit meter="1" name="meter"/><up_axis>Y_UP</up_axis></asset>
@@ -111,7 +118,7 @@ def write_dae(obj, path: Path, material: str = "neolithic") -> dict:
 <vertices id="{gid}-vtx"><input semantic="POSITION" source="#{gid}-pos"/></vertices>
 <triangles material="{material}" count="{len(triangles)}"><input semantic="VERTEX" source="#{gid}-vtx" offset="0"/><input semantic="NORMAL" source="#{gid}-nrm" offset="0"/><input semantic="TEXCOORD" source="#{gid}-uv" offset="0" set="0"/><p>{indices}</p></triangles>
 </mesh></geometry></library_geometries>
-<library_visual_scenes><visual_scene id="Scene"><node id="{name}" name="{name}"><instance_geometry url="#{gid}"><bind_material><technique_common><instance_material symbol="{material}" target="#{material}"/></technique_common></bind_material></instance_geometry></node></visual_scene></library_visual_scenes>
+<library_visual_scenes><visual_scene id="Scene"><node id="{name}" name="{name}"><instance_geometry url="#{gid}"><bind_material><technique_common><instance_material symbol="{material}" target="#{material}"/></technique_common></bind_material></instance_geometry>{prop_nodes}</node></visual_scene></library_visual_scenes>
 <scene><instance_visual_scene url="#Scene"/></scene>
 </COLLADA>
 """  # noqa: E501

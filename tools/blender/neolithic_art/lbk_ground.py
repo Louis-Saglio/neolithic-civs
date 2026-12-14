@@ -1,0 +1,162 @@
+"""Ground decals of the Linear Pottery buildings: trampled loess, clay pits, post holes, ash, knapping debris.
+
+A decal is painted on a canvas in the model frame of the building scripts
+(metres, x to the right, y towards the front), which `canvas` maps to the
+image turned by half a turn, as the meshes are on export. Every function adds one kind of mark to
+a `Canvas` and keeps colour, relief and opacity together.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Sequence
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import materials
+from .texture import Painted, fbm, hex_rgb, mix, smoothstep
+
+
+@dataclass
+class Canvas:
+    x: np.ndarray  # (h, w) metres
+    y: np.ndarray
+    rgb: np.ndarray
+    height: np.ndarray
+    alpha: np.ndarray
+    seed: int
+
+    def noise(self, beta: float = 2.5, k: int = 0) -> np.ndarray:
+        return fbm(self.x.shape, beta=beta, seed=self.seed + 17 * k + 5)
+
+    def done(self) -> tuple[Painted, np.ndarray]:
+        return Painted(np.clip(self.rgb, 0, 1), self.height), np.clip(self.alpha, 0, 1)
+
+
+def canvas(
+    h: int,
+    w: int,
+    width: float,
+    depth: float,
+    seed: int,
+    half_x: float | None = None,
+    half_y: float | None = None,
+    opacity: float = 0.92,
+    sharp: float = 2.4,
+) -> Canvas:
+    """Trampled loess over a rounded rectangle of half-sizes (half_x, half_y) (default: 0.45 of the decal)
+    with a ragged border fading into the terrain."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    # The decal is drawn in the entity's frame while meshes are turned by half a turn on export
+    # (structures.main): the canvas is turned the same way, so that its marks fall under the mesh.
+    x = (0.5 - xx / w) * width
+    y = (yy / h - 0.5) * depth
+    half_x = half_x or width * 0.43
+    half_y = half_y or depth * 0.43
+    wobble = fbm((h, w), beta=3.0, seed=seed)
+    d = (np.abs(x) / half_x) ** sharp + (np.abs(y) / half_y) ** sharp + (wobble - 0.5) * 0.55
+    alpha = smoothstep(1.0, 0.55, d) * opacity
+    earth = materials.packed_earth(h, w, seed=seed + 1)
+    rgb = earth.rgb * (0.8 + 0.2 * fbm((h, w), beta=2.0, seed=seed + 2))[..., None]
+    # Paths worn darker towards the middle, grass creeping in at the edge.
+    rgb = mix(
+        rgb,
+        hex_rgb("#6C5A40"),
+        smoothstep(0.9, 0.2, d)[..., None] * 0.25 * fbm((h, w), beta=2.5, seed=seed + 3)[..., None],
+    )
+    rgb = mix(
+        rgb,
+        hex_rgb("#5E6B36"),
+        (smoothstep(0.5, 1.0, d) * smoothstep(0.55, 0.75, fbm((h, w), beta=1.5, seed=seed + 4)))[..., None] * 0.5,
+    )
+    return Canvas(x, y, rgb, earth.height * 0.4, alpha, seed)
+
+
+def pits(c: Canvas, ellipses: Sequence[tuple[float, float, float, float]], depth: float = 9.0) -> None:
+    """Clay or rubbish pits: lumpy chains of dark, damp hollows with a lighter rim of spoil.
+    Each ellipse is (cx, cy, rx, ry)."""
+    pit = np.zeros_like(c.x)
+    wob = c.noise(2.2, 1)
+    for cx, cy, rx, ry in ellipses:
+        dd = ((c.x - cx) / rx) ** 2 + ((c.y - cy) / ry) ** 2 + (wob - 0.5) * 0.5
+        pit = np.maximum(pit, smoothstep(1.0, 0.55, dd))
+    mud = mix(hex_rgb("#4A3826"), hex_rgb("#7A6347"), c.noise(2.5, 2))
+    water = smoothstep(0.85, 1.0, pit) * smoothstep(0.6, 0.75, c.noise(3.0, 3)) * 0.5
+    rim = smoothstep(0.0, 0.5, pit) * smoothstep(1.0, 0.5, pit)
+    c.rgb = mix(c.rgb, mud, pit[..., None])
+    c.rgb = mix(c.rgb, hex_rgb("#3B3A33"), water[..., None])
+    c.rgb = c.rgb * (1 + 0.2 * rim)[..., None]
+    c.height = c.height - pit * depth + rim * 3.0
+    c.alpha = np.maximum(c.alpha, pit)
+
+
+def lateral_pits(
+    c: Canvas, wall_x: float, spans: Sequence[tuple[float, float]], gap: float = 1.2, width: float = 1.5
+) -> None:
+    """The long clay pits dug beside both long walls, one chain per section of the house."""
+    rng = np.random.RandomState(c.seed + 9)
+    ellipses = []
+    for y0, y1 in spans:
+        for side in (-1, 1):
+            n = max(1, round((y1 - y0) / 5))
+            for k in range(n):
+                cy = y0 + (y1 - y0) * (k + 0.5) / n + rng.uniform(-0.8, 0.8)
+                ry = (y1 - y0) / n * rng.uniform(0.38, 0.55)
+                cx = side * (wall_x + gap + width * rng.uniform(0.6, 1.1))
+                ellipses.append((cx, cy, width * rng.uniform(0.7, 1.15), ry))
+    pits(c, ellipses)
+
+
+def postholes(c: Canvas, points: Sequence[tuple[float, float]], radius: float = 0.38) -> None:
+    """Dark round post pits (the plan of a house to come)."""
+    hole = np.zeros_like(c.x)
+    for px, py in points:
+        hole = np.maximum(hole, smoothstep(radius, radius * 0.6, np.hypot(c.x - px, c.y - py)))
+    c.rgb = mix(c.rgb, hex_rgb("#3A2C1F"), hole[..., None] * 0.9)
+    c.height -= hole * 4
+    c.alpha = np.maximum(c.alpha, hole)
+
+
+def ash(c: Canvas, spots: Sequence[tuple[float, float, float]]) -> None:
+    """Grey-black ash and charcoal round fire-places: (x, y, radius)."""
+    a = np.zeros_like(c.x)
+    wob = c.noise(2.0, 4)
+    for hx, hy, hr in spots:
+        d = np.hypot(c.x - hx, c.y - hy) + (wob - 0.5) * hr * 0.6
+        a = np.maximum(a, smoothstep(hr * 1.6, hr * 0.4, d))
+    c.rgb = mix(c.rgb, hex_rgb("#35302A"), a[..., None] * 0.85)
+    c.alpha = np.maximum(c.alpha, a * 0.95)
+
+
+def debris(
+    c: Canvas, spots: Sequence[tuple[float, float, float]], colour: str = "#D9D2C2", density: float = 0.9
+) -> None:
+    """A scatter of small pale chips (knapping debris, wood chips, shell) round (x, y, radius)."""
+    chips = smoothstep(density, density + 0.04, fbm(c.x.shape, beta=0.4, seed=c.seed + 31))
+    zone = np.zeros_like(c.x)
+    for sx, sy, sr in spots:
+        zone = np.maximum(zone, smoothstep(sr, sr * 0.3, np.hypot(c.x - sx, c.y - sy)))
+    m = chips * zone
+    c.rgb = mix(c.rgb, hex_rgb(colour), m[..., None] * 0.85)
+    c.height += m * 1.5
+
+
+def stain(c: Canvas, spots: Sequence[tuple[float, float, float]], colour: str, strength: float = 0.6) -> None:
+    """A soft coloured stain (dung in a pen, red ochre, wet clay) round (x, y, radius)."""
+    zone = np.zeros_like(c.x)
+    wob = c.noise(2.4, 6)
+    for sx, sy, sr in spots:
+        zone = np.maximum(zone, smoothstep(sr, sr * 0.2, np.hypot(c.x - sx, c.y - sy) + (wob - 0.5) * sr * 0.5))
+    c.rgb = mix(c.rgb, hex_rgb(colour), zone[..., None] * strength)
+    c.alpha = np.maximum(c.alpha, zone * 0.9)
+
+
+def furrows(c: Canvas, rect: tuple[float, float, float, float], spacing: float, colour: str = "#5C4630") -> None:
+    """Parallel ridges along Y inside rect (x0, y0, x1, y1): worked soil."""
+    x0, y0, x1, y1 = rect
+    inside = ((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)).astype(float)
+    wave = 0.5 + 0.5 * np.sin((c.x - x0) / spacing * 2 * math.pi + c.noise(3.0, 7) * 1.5)
+    c.rgb = mix(c.rgb, hex_rgb(colour), (inside * (0.5 + 0.4 * wave))[..., None])
+    c.height += inside * wave * 4
+    c.alpha = np.maximum(c.alpha, inside * 0.97)

@@ -55,8 +55,8 @@ civilisation code (`lbk_`).
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every gathering unit actor has the animations of every resource subtype. |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
 | `tools/make_icons.py` | Draws the Flint resource icons, the emblem and its background. |
-| `tools/import_woikos_art.py` | Copies the Woikos models (longhouse, granary, palisade, pen, work camp, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
-| `tools/build_meshes.py` | Scales the longhouse and its foundation frame into its stages and buildings; repeats the palisade into the ditch pieces. |
+| `tools/import_woikos_art.py` | Copies the Woikos models (granary, palisade, pen, work camp, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
+| `tools/build_meshes.py` | Repeats the Woikos palisade into the ditch pieces. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
 | `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
@@ -154,7 +154,8 @@ The pipeline comes from Woikos (same author, MIT).
 ```
 tools/blender/<model>.py  ──blender -b──▶  mod/art/meshes/.../<model>.dae, textures/skins/.../<model>.png
 tools/blender/neolithic_art/               shared kit: mesh builder, painters, atlas, COLLADA writer
-tools/build_art.py [model...]             rebuilds every script that ends with main(MODEL)
+tools/build_art.py [model...]             rebuilds every script that ends with main(MODEL) or main(STRUCTURE)
+tools/blender/render_preview.py            renders one mesh with Cycles beside 3.8 m figures, without the game
 tools/art-preview/preview.py              shows it in 0 A.D. and takes screenshots
 ```
 
@@ -178,6 +179,52 @@ leaves `git status` clean.
   blade points, Y the thickness. They are written in metres and scaled by
   2.24 (`UNITS_PER_METRE`, a 1.72 m person is 3.85 mesh units).
 
+### Buildings
+
+Each Linear Pottery building is a script `tools/blender/lbk_<name>.py`
+that declares a `Structure` (`neolithic_art/structures.py`): the meshes it
+builds (the building, its foundation, its ruin), the ground decals it paints
+and the actors that assemble them, all generated. The parts shared by the
+buildings are in `neolithic_art/lbk_parts.py` (the longhouse in sections,
+storage pits, woodstacks, fences, shelters, foundations, ruins) and
+`neolithic_art/lbk_ground.py` (decals).
+
+- **Scale.** 0 A.D.'s people are about 3.8 m tall in mesh units, 2.2 times a
+  real person. Heights of buildings are 1.5 to 2 times the real ones,
+  footprints close to the vanilla building of the same role, house lengths
+  are kept; things people handle (doors, pots, fences, logs, querns) are
+  scaled like the people, by about 2.2.
+- **One atlas for every building** (`lbk_structures.png`,
+  `neolithic_art/lbk_atlas.py`, 2048 px): thatch, daub, planks, posts,
+  wattle, hides, pottery, flint, shell, grain and the charred wood of ruins,
+  one palette for the village. The player colour is on the painted zigzag
+  band of the daub, the hide door curtains and the hides on racks.
+- **Decals** are painted in the model frame and turned by π like the
+  meshes, so that pits and ash fall under what the mesh puts there.
+- **Prop points** are empty `prop-<name>` nodes of the COLLADA file
+  (`MeshBuilder.prop_point`): `smoke` above the hearth, `garrisoned` for the
+  garrison flag, `smoke` and `embers` on ruins.
+- **Destruction.** A building dies with 0 A.D.'s
+  `structures/destruction_<size>.xml` (dust and smoke), then its template's
+  `Health/SpawnEntityOnDeath` places `rubble/rubble_lbk_<name>`: the burnt
+  ruin (charred stumps, the collapsed roof, fallen rafters, fired daub),
+  smoking, which sinks after a while like 0 A.D.'s rubble.
+- **Foundations** show the plan staked out with cord, the post pits dug, some
+  posts standing and timber stacked beside.
+
+| Building | Footprint (template) | Model |
+|---|---|---|
+| Longhouse, stages 1 to 3 | 12 × 32 m from stage 1 | 28 m of walls in three sections (byre 8, living 11, loft 9 m), roof 11 m wide, ridge 10 m; stages 1 and 2 stake out the sections to come |
+| Founders' longhouse | 27 × 33 m | a full longhouse (29 m) beside its yard: storage pits, oven, woodstack and trunks, flint and adze rock, a small pen |
+| Daughter hamlet | 20 × 22 m | a longhouse of two sections (18 m) beside a palisaded yard with flint |
+| Great longhouse | 16 × 54 m | 48 m of walls, ridge 12 m, a hearth before the door |
+
+`tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
+--mesh longhouse_stage3 --out shot.png` renders a mesh with Cycles on the CPU
+(no game, no screen). `tools/art-preview/preview.py <building>` places the
+building's real template (owned, so with the player colour; `--bare` shows
+the actor alone) next to vanilla women.
+
 ### Previewing
 
 `tools/art-preview/preview.py` copies `mod/` into an isolated HOME next to the
@@ -189,7 +236,7 @@ The copy lets files change while the game runs.
 tools/art-preview/preview.py --row units/britons/citizen_female.xml units/neolithic/lbk/adze_male.xml
 tools/art-preview/preview.py --row "units/lbk/infantry_adze_b|" "units/lbk/cow|"   # templates, with a '|'
 tools/art-preview/preview.py --scene work      # real units at work (tools/art-preview/scenes.py)
-tools/art-preview/preview.py longhouse --shots corner
+tools/art-preview/preview.py longhouse_stage3 --shots corner
 ```
 
 The first run after a texture change can show placeholder textures (the engine
