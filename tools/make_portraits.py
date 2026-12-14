@@ -29,9 +29,10 @@ import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 
 REPO = Path(__file__).resolve().parent.parent
@@ -61,9 +62,16 @@ def backdrop(size):
     return image
 
 
-def compose(render, size):
-    """Lay a transparent render on the backdrop, with a soft shadow so that it reads on the dark."""
+def compose(render, size, saturation=1.0):
+    """Lay a transparent render on the backdrop, with a soft shadow so that it reads on the dark.
+
+    `saturation` scales the colours of the render (technology icons are livelier, like 0 A.D.'s painted ones).
+    """
     render = render.convert("RGBA")
+    if saturation != 1.0:
+        alpha = render.getchannel("A")
+        render = ImageEnhance.Color(render.convert("RGB")).enhance(saturation).convert("RGBA")
+        render.putalpha(alpha)
     shadow = Image.new("RGBA", render.size, (0, 0, 0, 0))
     shadow.putalpha(render.getchannel("A").point(lambda a: int(a * 0.55)))
     shadow = shadow.filter(ImageFilter.GaussianBlur(render.size[0] / 90))
@@ -104,6 +112,51 @@ def draw_badge(image, numeral):
         )
     plaque = plaque.resize((w // scale, h // scale), Image.Resampling.LANCZOS)
     image.paste(plaque, (4, 4), plaque)
+
+
+# 0 A.D. technology icons laid beside the mod's in the contact sheet (`--sheet`).
+SHEET_VANILLA = (
+    "anvil",
+    "amphore",
+    "archery_tradition",
+    "wood_axe_01",
+    "sickle_2",
+    "grain_harvesting",
+    "armor_leather",
+    "arrow_01",
+    "gather_basket",
+    "cornucopia",
+    "breeding_herd",
+    "plow",
+    "wheel",
+    "special_treasure",
+    "battle_axe",
+    "wooden_walls",
+)
+
+
+def contact_sheet(out, zip_path, civs, size=48, cols=12):
+    """Technology icons at `size` px, each row of the mod's icons under a row of 0 A.D.'s, to judge them together."""
+    vanilla = []
+    with zipfile.ZipFile(zip_path) as archive:
+        for name in SHEET_VANILLA:
+            member = f"art/textures/ui/session/portraits/technologies/{name}.png.cached.dds"
+            if member in archive.namelist():
+                with archive.open(member) as f:
+                    vanilla.append(Image.open(f).convert("RGB"))
+    rows = []
+    for civ in civs:
+        icons = [Image.open(f).convert("RGB") for f in sorted((PORTRAITS / "technologies" / civ).glob("*.png"))]
+        for i in range(0, len(icons), cols):
+            rows.append([vanilla[(len(rows) // 2 * cols + k) % len(vanilla)] for k in range(cols)] if vanilla else [])
+            rows.append(icons[i : i + cols])
+    step = size + 4
+    sheet = Image.new("RGB", (cols * step + 4, len(rows) * step + 4), (30, 30, 30))
+    for r, row in enumerate(rows):
+        for c, icon in enumerate(row):
+            sheet.paste(icon.resize((size, size), Image.Resampling.LANCZOS), (4 + c * step, 4 + r * step))
+    sheet.save(out)
+    print(f"contact sheet written to {out}")
 
 
 def set_template_icon(path, icon):
@@ -166,7 +219,15 @@ def main():
     parser.add_argument("--zip", default="/usr/share/0ad/data/mods/public/public.zip")
     parser.add_argument("--keep", type=Path, help="keep the transparent renders in this directory")
     parser.add_argument("--icons-only", action="store_true", help="only point templates and technologies at portraits")
+    parser.add_argument(
+        "--sheet", type=Path, help="only write a contact sheet of the technology icons at 48 px beside 0 A.D.'s"
+    )
+    parser.add_argument("--sheet-size", type=int, default=48)
     args = parser.parse_args()
+    if args.sheet:
+        civs = sorted(d.name for d in (PORTRAITS / "technologies").iterdir() if d.is_dir())
+        contact_sheet(args.sheet, args.zip, civs, args.sheet_size)
+        return
     if args.icons_only:
         for path in set_icons():
             print(f"icon set in {path.relative_to(REPO)}")
@@ -195,7 +256,7 @@ def main():
             sys.stderr.write(result.stderr[-4000:])
             sys.exit("blender failed")
         for path, size, *badge in done:
-            icon = compose(Image.open(renders / path), int(size))
+            icon = compose(Image.open(renders / path), int(size), 1.2 if path.startswith("technologies/") else 1.0)
             if badge:
                 draw_badge(icon, badge[0])
             (PORTRAITS / path).parent.mkdir(parents=True, exist_ok=True)

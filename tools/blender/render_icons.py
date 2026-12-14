@@ -20,6 +20,13 @@ import portrait_scenes
 import tech_icons
 
 
+# Technology icons fill the frame and are lit harder than the portraits, as 0 A.D.'s painted icons are:
+# a stronger key, less fill, a warm back light that outlines pale objects on the dark backdrop.
+TECH_FRAME = {"margin": 0.03}
+TECH_LIGHTS = {"key": 1.25, "fill": 0.45, "rim": 1.2, "kicker": 0.8}
+TECH_LOOK = "Medium High Contrast"
+
+
 def main():
     args = sys.argv[sys.argv.index("--") + 1 :]
     out, zip_path, names = Path(args[0]), args[1], set(args[2:])
@@ -27,7 +34,13 @@ def main():
     tech_icons.ASSETS = assets
     jobs = []
     for name, (build, view) in tech_icons.SCENES.items():
-        jobs.append((f"technologies/lbk/{name}.png", name, build, view, 128))
+        view = {
+            **view,
+            "frame": {**TECH_FRAME, **view.get("frame", {})},
+            "lights": {**TECH_LIGHTS, **view.get("lights", {})},
+            "look": view.get("look", TECH_LOOK),
+        }
+        jobs.append((f"technologies/{view.get('civ', 'lbk')}/{name}.png", name, build, view, 128))
     for path, actor, view, kind, pose in portrait_scenes.portraits(assets):
 
         def build(_palette, a=actor, k=kind, ps=pose):
@@ -44,7 +57,7 @@ def main():
         icon_lib.lights(camera, **view.get("lights", {}))
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        icon_lib.render(target, size=size * 2, samples=view.get("samples", 96))
+        icon_lib.render(target, size=size * 2, samples=view.get("samples", 96), look=view.get("look", "None"))
         print(f"[ICON] {path} {size} {view.get('badge', '')}".rstrip(), flush=True)
 
 

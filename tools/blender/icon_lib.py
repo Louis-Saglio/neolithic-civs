@@ -13,7 +13,7 @@ import random
 import bmesh
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 
 
 # ---------------------------------------------------------------- scene setup
@@ -87,7 +87,8 @@ def material(
 
     kind: "noise" (stone, clay, hide), "wood" (grain along `axis`), "strata"
     (horizontal earth layers: c1 top, c2 bottom), "voronoi" (flaked or cellular
-    surfaces), "flat" (c1 only).
+    surfaces), "streaks" (short c2 dashes on a c1 ground, thin across `axis`: birch-bark lenticels),
+    "flat" (c1 only).
     """
     key = (name, tuple(c1), tuple(c2 or ()), kind, scale, rough, bump)
     if key in _MATERIALS:
@@ -154,6 +155,14 @@ def material(
             links.new(add.outputs["Value"], depth_div.inputs[0])
             depth_div.inputs[1].default_value = -1.0 / depth
             pattern = depth_div.outputs["Value"]
+        elif kind == "streaks":
+            # short dark dashes lying across `axis` on a pale ground (birch bark lenticels): c1 ground, c2 dash
+            stretch = {"X": (2.0, 0.12, 0.12), "Y": (0.12, 2.0, 0.12), "Z": (0.12, 0.12, 2.0)}[axis]
+            mapping.inputs["Scale"].default_value = [s * scale for s in stretch]
+            tex = nodes.new("ShaderNodeTexNoise")
+            tex.inputs["Detail"].default_value = 2.0
+            links.new(mapping.outputs["Vector"], tex.inputs["Vector"])
+            pattern = tex.outputs["Fac"]
         else:
             if kind == "voronoi":
                 tex = nodes.new("ShaderNodeTexVoronoi")
@@ -185,6 +194,9 @@ def material(
             for pos, colour in stops[1:-1]:
                 element = elements.new(pos)
                 element.color = _rgb(colour)
+        elif kind == "streaks":
+            elements[0].position, elements[1].position = 0.6, 0.64
+            elements[0].color, elements[1].color = _rgb(c1), _rgb(c2)
         else:
             half = 0.5 / max(contrast, 0.01)
             elements[0].position, elements[1].position = max(0.0, 0.5 - half / 2), min(1.0, 0.5 + half / 2)
@@ -644,13 +656,15 @@ def _scene_points():
     return points
 
 
-def frame(azimuth=-30.0, elevation=25.0, lens=70.0, margin=0.06, shift=(0.0, 0.0), crop_bottom=0.0):
+def frame(azimuth=-30.0, elevation=25.0, lens=70.0, margin=0.06, shift=(0.0, 0.0), crop_bottom=0.0, roll=0.0):
     """Put a camera looking at every mesh from (azimuth, elevation) degrees and fit them in the frame.
 
     Azimuth 0 looks along +Y (from the -Y side); positive turns the camera to
     the right of the subject. `shift` moves the subject in the frame
     (fractions of the frame, +x right, +y up). `crop_bottom` leaves that fraction
-    of the subject's height, from the ground up, out of the fit (a portrait from the knees up).
+    of the subject's height, from the ground up, out of the fit (a portrait from the knees up). `roll` turns the
+    camera about its view axis (degrees, positive turns the picture clockwise): a long, flat subject then
+    lies on the diagonal of the square frame and fills it.
     """
     scene = bpy.context.scene
     cam_data = bpy.data.cameras.new("camera")
@@ -670,8 +684,8 @@ def frame(azimuth=-30.0, elevation=25.0, lens=70.0, margin=0.06, shift=(0.0, 0.0
     az, el = math.radians(azimuth), math.radians(elevation)
     direction = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     distance = (hi - lo).length * 3
-    rot = direction.to_track_quat("Z", "Y").to_euler()
-    camera.rotation_euler = rot
+    rot = direction.to_track_quat("Z", "Y").to_matrix() @ Matrix.Rotation(math.radians(roll), 3, "Z")
+    camera.rotation_euler = rot.to_euler()
     aspect = scene.render.resolution_x / scene.render.resolution_y
     for _ in range(8):
         camera.location = target + direction * distance
@@ -693,8 +707,11 @@ def frame(azimuth=-30.0, elevation=25.0, lens=70.0, margin=0.06, shift=(0.0, 0.0
     return camera
 
 
-def lights(camera, key=1.0, rim=1.0, fill=1.0, warm=True, sun=0.0):
-    """The shared lighting: a warm key from the upper left, a cool rim behind right, a soft fill."""
+def lights(camera, key=1.0, rim=1.0, fill=1.0, warm=True, sun=0.0, kicker=0.0):
+    """The shared lighting: a warm key from the upper left, a cool rim behind right, a soft fill.
+
+    `kicker`: a warm back light from the upper left that outlines the subject against the dark backdrop.
+    """
     scene = bpy.context.scene
     matrix = camera.matrix_world
     target_dist = camera.location.length
@@ -717,6 +734,8 @@ def lights(camera, key=1.0, rim=1.0, fill=1.0, warm=True, sun=0.0):
     light("key", (-d * 0.8, d * 0.9, -d * 0.35), 650 * key * scale, (1.0, 0.9, 0.78) if warm else (1, 1, 1), d * 0.4)
     light("rim", (d * 1.0, d * 0.6, -d * 1.7), 700 * rim * scale, (0.75, 0.85, 1.0), d * 0.3)
     light("fill", (d * 0.7, -d * 0.2, -d * 0.1), 160 * fill * scale, (0.85, 0.9, 1.0), d * 0.8)
+    if kicker:
+        light("kicker", (-d * 0.9, d * 0.8, -d * 1.8), 700 * kicker * scale, (1.0, 0.8, 0.55), d * 0.3)
     if sun:
         # for scenes with a distant background, which the area lights do not reach
         data = bpy.data.lights.new("sun", "SUN")
@@ -727,8 +746,9 @@ def lights(camera, key=1.0, rim=1.0, fill=1.0, warm=True, sun=0.0):
         obj.rotation_euler = (matrix.to_3x3() @ Vector((-0.8, 0.9, 0.6))).to_track_quat("Z", "Y").to_euler()
 
 
-def render(path, size=256, samples=96):
+def render(path, size=256, samples=96, look="None"):
     scene = bpy.context.scene
+    scene.view_settings.look = look
     scene.render.resolution_x = scene.render.resolution_y = size
     scene.render.resolution_percentage = 100
     scene.cycles.samples = samples

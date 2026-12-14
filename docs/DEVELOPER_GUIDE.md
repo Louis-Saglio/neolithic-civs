@@ -429,6 +429,16 @@ tools/make_portraits.py --keep /tmp/renders               # also keep the transp
   palette, one backdrop, one light rig (a warm key from the upper left, a cool
   rim, a soft fill) and a camera that frames whatever the scene holds, so that
   the icons stay consistent. Herds and people are the game's own actors.
+  Technology icons are lit and graded harder than the portraits, to stand
+  beside 0 A.D.'s painted icons (`TECH_*` in `tools/blender/render_icons.py`:
+  a stronger key, less fill, a warm back light, a contrast look, colours
+  raised by a fifth), and their subject fills the frame: a scene turns the
+  camera about its axis (`roll`) so that a long subject lies on the diagonal,
+  and leaves a background surface (a hide, the loam) out of the fit with
+  `nofit` so that it runs out of the frame.
+- `tools/make_portraits.py --sheet sheet.png` writes a contact sheet of every
+  technology icon at 48 px (`--sheet-size`), each row under a row of 0 A.D.'s
+  icons, the size at which the game shows them.
 - **Unit and structure portraits** follow the template's `VisualActor` through
   its parents (`tools/blender/portrait_scenes.py`): a new model gives a new
   portrait on the next run. `tools/blender/actor_lib.py` reads actors as the

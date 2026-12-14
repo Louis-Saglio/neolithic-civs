@@ -29,7 +29,7 @@ from icon_lib import (
     tube,
     vessel,
 )
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, noise
 
 
 SCENES = {}
@@ -153,10 +153,11 @@ def modifier_bevel_soft(obj):
     return obj
 
 
-def hafted_adze(p, handle=0.42, blade=None, seed=0):
+def hafted_adze(p, handle=0.42, blade=None, seed=0, thick=1.0):
     """A knee-shafted adze: handle along Z, bending at the top into a foot that holds the blade, pointing +Y.
 
-    The blade's edge runs across X, at right angles to the swing: an adze, not an axe.
+    The blade's edge runs across X, at right angles to the swing: an adze, not an axe. `thick` scales the
+    handle's girth (an icon close-up reads better with a stouter haft).
     """
     parts = []
     pts = [
@@ -168,13 +169,14 @@ def hafted_adze(p, handle=0.42, blade=None, seed=0):
         (0, 0.065, handle + 0.045),
         (0, 0.11, handle + 0.05),
     ]
-    parts.append(tube("handle", pts, [0.016, 0.017, 0.017, 0.019, 0.024, 0.026, 0.024], p["oak"], segments=14))
+    radii = [r * thick for r in (0.016, 0.017, 0.017, 0.019, 0.024, 0.026, 0.024)]
+    parts.append(tube("handle", pts, radii, p["oak"], segments=14))
     b = blade or adze_blade(p, length=0.17, width=0.06, height=0.045, seed=seed)
     b.rotation_euler = (0, 0, math.radians(90))
     b.location = (0, 0.17, handle + 0.035)
     parts.append(b)
     for k in range(3):
-        ring = tube("lashing", arc_points(0.03, 0, 360, 16), 0.005, p["hide_dark"], segments=6, caps=False)
+        ring = tube("lashing", arc_points(0.03 * thick, 0, 360, 16), 0.005, p["hide_dark"], segments=6, caps=False)
         ring.rotation_euler = (math.radians(90), 0, 0)
         ring.location = (0, 0.07 + 0.02 * k, handle + 0.045)
         ring.scale = (1, 1, 1.0)
@@ -334,32 +336,32 @@ def posts_row(p, points, height, radius, mat=None, seed=0):
 # -------------------------------------------------------------------- scenes
 
 
-@scene("flint_sickles", frame={"azimuth": 0, "elevation": 55})
+@scene("flint_sickles", frame={"azimuth": 0, "elevation": 60, "roll": -28})
 def _flint_sickles(p):
     # A wooden sickle: a slightly curved haft with flint blade segments set obliquely in its groove, their
     # edges a serrated row; ears of emmer behind it.
     haft = [(-0.32, 0.0, 0), (-0.15, 0.01, 0), (0.0, 0.015, 0), (0.12, 0.025, 0), (0.22, 0.05, 0), (0.3, 0.1, 0)]
-    tube("haft", haft, [0.03, 0.03, 0.028, 0.026, 0.022, 0.016], p["oak"], segments=14)
-    tube("grip", [(-0.32, 0.0, 0), (-0.2, 0.006, 0)], 0.034, p["hide_dark"], segments=12)
-    segment = [(-0.032, -0.012), (0.032, -0.016), (0.03, 0.012), (-0.03, 0.012)]
+    tube("haft", haft, [0.034, 0.034, 0.032, 0.03, 0.026, 0.02], p["oak"], segments=14)
+    tube("grip", [(-0.32, 0.0, 0), (-0.2, 0.006, 0)], 0.038, p["hide_dark"], segments=12)
+    segment = [(-0.034, -0.016), (0.034, -0.02), (0.032, 0.012), (-0.032, 0.012)]
     for k, x in enumerate((-0.1, -0.035, 0.03, 0.095, 0.16)):
-        y = 0.015 + 0.0004 * (x * 100) ** 2 / 10 - 0.032
-        b = lens("segment", segment, 0.009, p["flint"], rings=2, ridge=(0.8, 0.2), seed=k)
+        y = 0.015 + 0.0004 * (x * 100) ** 2 / 10 - 0.036
+        b = lens("segment", segment, 0.01, p["flint"], rings=2, ridge=(0.8, 0.2), seed=k)
         place(b, (x, y, 0.004), (0, 0, -14))
-    for k in range(3):
-        parts = ear(p, length=0.1, seed=k, stem=0.12)
+    for k in range(4):
+        parts = ear(p, length=0.12, seed=k, stem=0.16)
         nofit(*[o for o in parts if o.name.startswith("stem")])
-        group(parts, loc=(0.0 + k * 0.06, 0.13 + k * 0.01, -0.05), rot=(90, 0, 160 + k * 12), scale=1.2)
+        group(parts, loc=(-0.08 + k * 0.07, 0.12 + k * 0.012, -0.05), rot=(90, 0, 160 + k * 10), scale=1.3)
 
 
 @scene("hafted_adzes", frame={"azimuth": 90, "elevation": 8})
 def _hafted_adzes(p):
     # The adze held high, ready to strike; wood chips below.
-    parts = hafted_adze(p)
+    parts = hafted_adze(p, thick=1.7, blade=adze_blade(p, length=0.2, width=0.07, height=0.05, seed=0))
     group(parts, rot=(-40, 0, 0))
     rng = random.Random(3)
     for _k in range(5):
-        chip = prism("chip", ellipse(0.03, 0.013, 10), 0.006, p["oak_fresh"])
+        chip = prism("chip", ellipse(0.035, 0.015, 10), 0.007, p["oak_fresh"])
         place(
             chip,
             (rng.uniform(-0.05, 0.05), rng.uniform(0.05, 0.3), rng.uniform(-0.02, 0.06)),
@@ -367,7 +369,7 @@ def _hafted_adzes(p):
         )
 
 
-@scene("saddle_querns", frame={"azimuth": -20, "elevation": 38})
+@scene("saddle_querns", frame={"azimuth": -20, "elevation": 52, "roll": -22})
 def _saddle_querns(p):
     # A long saddle quern (a slab worn hollow) with its hand stone, grain and flour.
     def saddle(v):
@@ -376,25 +378,25 @@ def _saddle_querns(p):
             z -= 0.03 * (1 - min(abs(x) / 0.28, 1) ** 2) * (1 - min(abs(y) / 0.15, 1) ** 2)
         return (x, y, z)
 
-    slab = blob("quern", 0.3, p["sandstone"], seed=3, squash=(1.0, 0.5, 0.2), rough=0.06, deform=saddle)
+    slab = blob("quern", 0.3, p["sandstone"], seed=3, squash=(1.0, 0.62, 0.22), rough=0.06, deform=saddle)
     cut(slab, [((0, 0, -0.02), (0, 0, -1))])
-    hand = blob("handstone", 0.1, p["granite"], seed=5, squash=(0.6, 1.0, 0.45), rough=0.06)
-    place(hand, (0.04, 0.0, 0.07))
+    hand = blob("handstone", 0.11, p["granite"], seed=5, squash=(0.6, 1.0, 0.5), rough=0.06)
+    place(hand, (0.04, 0.0, 0.08))
     flour = blob(
         "flour",
-        0.07,
-        material("flour", (240, 232, 210), (220, 210, 186), rough=0.95),
+        0.08,
+        material("flour", (244, 238, 220), (222, 212, 188), rough=0.95),
         seed=2,
-        squash=(1.3, 0.9, 0.2),
+        squash=(1.3, 0.9, 0.25),
         rough=0.25,
     )
-    place(flour, (-0.17, 0.0, 0.035))
+    place(flour, (-0.17, 0.0, 0.04))
     rng = random.Random(4)
-    for k in range(45):
-        g = blob("grain", 0.011, p["grain"], seed=k, squash=(1.6, 0.9, 0.8), rough=0.1, subdiv=2)
+    for k in range(60):
+        g = blob("grain", 0.012, p["grain"], seed=k, squash=(1.6, 0.9, 0.8), rough=0.1, subdiv=2)
         place(
             g,
-            (0.2 + rng.uniform(-0.05, 0.05), rng.uniform(-0.07, 0.07), 0.035 + rng.uniform(0, 0.015)),
+            (0.2 + rng.uniform(-0.06, 0.06), rng.uniform(-0.09, 0.09), 0.04 + rng.uniform(0, 0.02)),
             (0, 0, rng.uniform(0, 180)),
         )
 
@@ -448,7 +450,7 @@ def spondylus_valve(p, radius=0.08, seed=0, inside=False):
     return valve
 
 
-@scene("spondylus", frame={"azimuth": 0, "elevation": 50})
+@scene("spondylus", frame={"azimuth": 0, "elevation": 62, "roll": -12})
 def _spondylus(p):
     place(spondylus_valve(p, seed=1), (-0.075, 0.03, 0), (0, 0, 25))
     place(spondylus_valve(p, seed=2), (0.09, 0.06, 0), (0, 0, -30), 0.85)
@@ -507,15 +509,23 @@ def _v_ditch(p):
             o.location.z += 0.06
 
 
-@scene("elongated_points", frame={"azimuth": 0, "elevation": 80})
+@scene("elongated_points", frame={"azimuth": 0, "elevation": 70, "roll": -40})
 def _elongated_points(p):
-    for k, (y, rot) in enumerate([(-0.045, 6), (0.045, -4)]):
-        head = triangle_point(p, 0.075, 0.022, base_notch=0.008, seed=k)
-        parts = arrow(p, head, length=0.34)
-        nofit(*[o for o in parts if o.name.startswith(("shaft", "vane"))])
-        group(parts, loc=(0.12, y, 0), rot=(0, 0, rot))
-    loose = triangle_point(p, 0.075, 0.022, base_notch=0.008, seed=7)
-    place(loose, (0.07, -0.09, 0), (0, 0, 25), 1.0)
+    # Long triangular flint points with a hollow base, finely retouched: three large heads, pale grey flint.
+    pale = material(
+        "flint_pale",
+        (150, 148, 150),
+        (204, 200, 196),
+        kind="voronoi",
+        scale=9,
+        rough=0.35,
+        bump=0.6,
+        specular=0.6,
+        contrast=1.0,
+    )
+    for k, (x, y, rot, s) in enumerate([(-0.05, 0.03, 4, 1.0), (0.0, -0.03, -6, 1.1), (0.06, 0.0, 2, 0.95)]):
+        head = triangle_point(p, 0.12 * s, 0.034 * s, base_notch=0.014 * s, seed=k, mat=pale)
+        place(head, (x, y, 0.0), (0, 0, 90 + rot + (k - 1) * 18))
 
 
 # --------------------------------------------------------------- stone, flint
@@ -523,29 +533,34 @@ def _elongated_points(p):
 
 @scene("adze_rock", frame={"azimuth": -30, "elevation": 22})
 def _adze_rock(p):
-    # A quarried block of amphibolite with fresh green-black fracture faces, spalls and a hammer stone.
-    knapped_stone("block", 0.3, p["amphibolite_rough"], seed=4, squash=(1.2, 0.8, 0.75), cuts=10)
-    for k, (x, y) in enumerate([(0.36, -0.12), (0.3, -0.3), (-0.3, -0.3)]):
-        spall = knapped_stone("spall", 0.08, p["amphibolite"], seed=10 + k, squash=(1.3, 0.8, 0.35), cuts=6)
-        place(spall, (x, y, -0.18), (0, 0, k * 50))
-    hammer = blob("hammer", 0.085, p["granite"], seed=9, squash=(1.2, 1.0, 0.8), rough=0.08)
-    place(hammer, (0.08, -0.36, -0.16))
+    # The quarry face: a big outcrop of dark green amphibolite, a block broken off it with fresh pale faces,
+    # and the hammer stone that split it.
+    outcrop = knapped_stone("outcrop", 0.42, p["amphibolite_rough"], seed=7, squash=(1.3, 0.8, 0.9), cuts=8)
+    place(outcrop, (-0.12, 0.18, 0.05))
+    fresh = material("amphibolite_fresh", (104, 128, 108), (60, 80, 66), scale=30, rough=0.5, bump=0.4)
+    block = knapped_stone("block", 0.2, fresh, seed=4, squash=(1.3, 0.75, 0.7), cuts=10)
+    place(block, (0.22, -0.12, -0.1), (0, 0, 30))
+    for k, (x, y) in enumerate([(0.42, 0.05), (-0.05, -0.24), (0.05, -0.32)]):
+        spall = knapped_stone("spall", 0.07, fresh, seed=10 + k, squash=(1.3, 0.8, 0.35), cuts=6)
+        place(spall, (x, y, -0.2), (0, 0, k * 50))
+    hammer = blob("hammer", 0.09, p["granite"], seed=9, squash=(1.2, 1.0, 0.8), rough=0.08)
+    place(hammer, (-0.24, -0.22, -0.17))
 
 
-@scene("blanks_source", frame={"azimuth": -20, "elevation": 40})
+@scene("blanks_source", frame={"azimuth": -20, "elevation": 48, "roll": -25})
 def _blanks_source(p):
-    # Adze blanks roughed out at the quarry, laid out on the loam beside the hammer stone.
-    ground_block("ground", (0.8, 0.6, 0.06), p["loess_flat"])
-    for k in range(4):
-        b = knapped_stone("blank", 0.11, p["amphibolite_rough"], seed=20 + k, squash=(1.6, 0.45, 0.4), cuts=12)
-        place(b, (-0.24 + k * 0.15, 0.06 - (k % 2) * 0.05, 0.035), (0, 0, 70 + k * 8))
-    finished = adze_blade(p, 0.18, 0.06, 0.045, seed=3)
-    place(finished, (0.0, -0.2, 0.0), (0, 0, 8))
-    hammer = blob("hammer", 0.07, p["granite"], seed=9, squash=(1.2, 1.0, 0.8), rough=0.08)
-    place(hammer, (0.3, -0.18, 0.05))
-    for k in range(6):
-        flake = knapped_stone("flake", 0.025, p["amphibolite"], seed=40 + k, squash=(1.2, 1, 0.3), cuts=5)
-        place(flake, (-0.25 + k * 0.09, -0.08 + (k % 3) * 0.05, 0.005), (0, 0, k * 40))
+    # Rough-outs knapped at the quarry: long, flaked blanks bundled for the way home, the flakes around them.
+    for k in range(3):
+        b = knapped_stone("blank", 0.15, p["amphibolite_rough"], seed=20 + k, squash=(1.7, 0.42, 0.38), cuts=14)
+        place(b, (0.0, -0.11 + k * 0.11, 0.035 + 0.01 * (k == 1)), (0, 0, 4 * (k - 1)))
+    for x in (-0.13, 0.13):
+        band = tube("tie", arc_points(0.085, 0, 360, 24), 0.009, p["cord"], segments=6, caps=False)
+        place(band, (x, 0.0, 0.035), (90, 0, 90), (1.0, 1.0, 2.3))
+    rng = random.Random(6)
+    for k in range(9):
+        flake = knapped_stone("flake", 0.03, p["amphibolite"], seed=40 + k, squash=(1.2, 1, 0.3), cuts=5)
+        a = rng.uniform(0, 2 * math.pi)
+        place(flake, (0.3 * math.cos(a), 0.2 * math.sin(a), -0.02), (0, 0, k * 40))
 
 
 def fluted_core(mat):
@@ -564,91 +579,86 @@ def fluted_core(mat):
     return mesh_object("core", verts, [*faces, tuple(range(n))[::-1], tuple(range(5 * n, 6 * n))], mat)
 
 
-@scene("producer_settlements", frame={"azimuth": -25, "elevation": 32})
+@scene("producer_settlements", frame={"azimuth": -15, "elevation": 42})
 def _producer_settlements(p):
-    # A heap of flint nodules brought from the mines, some split to show the dark flint inside.
-    rng = random.Random(5)
-    positions = [
-        (0, 0.04, 0.09),
-        (-0.17, 0.08, 0.05),
-        (0.16, 0.1, 0.05),
-        (-0.03, -0.1, 0.05),
-        (0.14, -0.06, 0.05),
-        (-0.22, -0.08, 0.04),
-        (0.02, 0.2, 0.05),
-        (-0.06, 0.06, 0.17),
-    ]
-    for k, loc in enumerate(positions):
-        nod = blob(
-            "nodule", rng.uniform(0.07, 0.095), p["cortex"], seed=k, squash=(1.3, 0.9, 0.75), rough=0.3, freq=1.0
-        )
-        place(nod, loc, (0, 0, rng.uniform(0, 360)))
-    for k, (x, y, rz) in enumerate([(0.08, -0.26, 20), (-0.16, -0.27, -30)]):
-        half = blob("split", 0.1, p["cortex"], seed=30 + k, squash=(1.3, 0.9, 0.8), rough=0.3, freq=1.0)
-        cut(
-            half,
-            [((0, 0, 0), (0, 0, 1))],
-            cap=material(
-                "flint_black", (22, 22, 26), (52, 52, 58), kind="voronoi", scale=6, rough=0.2, bump=0.4, contrast=1.0
-            ),
-        )
-        place(half, (x, y, 0.06), (60, 0, rz))
-
-
-@scene("residual_loam", frame={"azimuth": -22, "elevation": 22})
-def _residual_loam(p):
-    # A pit dug into the loam, with flint nodules showing in its section and a heap of them on the edge.
-    w, d, h = 0.9, 0.6, 0.7
-    block = ground_block("ground", (w, d, h), p["loess"], top_mat=p["grass"])
-    hole = lathe("pit", [(0, -0.55), (0.18, -0.54), (0.24, -0.3), (0.26, 0.05), (0, 0.05)], p["fill"])
-    hole.location = (-0.12, -d / 2, 0)
-    boolean(block, hole)
-    for g in [o for o in block.users_scene[0].objects if o.name.startswith("ground_top")]:
-        boolean(g, hole)
-    rng = random.Random(2)
-    for k in range(9):
-        nod = blob("nodule", rng.uniform(0.03, 0.05), p["cortex"], seed=k, squash=(1.3, 1, 0.8), rough=0.35, freq=2.5)
-        x = rng.choice([rng.uniform(-0.42, -0.4), rng.uniform(0.16, 0.42)])
-        place(nod, (x, -d / 2 + 0.01, rng.uniform(-0.6, -0.15)))
-    for k in range(5):
-        nod = blob("nodule", 0.055, p["cortex"], seed=40 + k, squash=(1.3, 1, 0.8), rough=0.35, freq=2.5)
-        place(nod, (0.22 + (k % 3) * 0.08, -0.05 + (k // 3) * 0.1, 0.04 + (k // 3) * 0.04))
-    pick = tube(
-        "antler_pick",
-        [(-0.1, 0.18, 0.02), (0.05, 0.12, 0.05), (0.15, 0.15, 0.04)],
-        [0.02, 0.018, 0.01],
-        p["antler"],
-        segments=10,
+    # What the mining villages sent out: a flint nodule in its white cortex, split to show the dark flint,
+    # a prepared core and a fan of long blades struck from it.
+    flint_black = material(
+        "flint_black", (22, 22, 26), (52, 52, 58), kind="voronoi", scale=6, rough=0.2, bump=0.4, contrast=1.0
     )
-    del pick
-
-
-@scene("obsidian_east", frame={"azimuth": -20, "elevation": 40})
-def _obsidian_east(p):
-    # Glassy black Carpathian obsidian: a fluted blade core and a fan of its blades, on a hide.
-    hide = hide_sheet(p, 0.62, 0.46, seed=2, mat=p["hide"], sag=0.004)
-    place(hide, (0.0, 0.0, -0.005))
-    core = fluted_core(p["obsidian"])
-    place(core, (-0.13, 0.06, 0.0), (0, 0, 0), 1.1)
-    for k in range(5):
-        a = -40 + k * 16
-        b = flint_blade(p, 0.19, 0.03, seed=k, mat=p["obsidian"])
+    nod = blob("nodule", 0.14, p["cortex"], seed=3, squash=(1.2, 0.9, 0.8), rough=0.3, freq=1.0)
+    cut(nod, [((0.0, -0.03, 0), (0.3, -1, 0.2))], cap=flint_black)
+    place(nod, (-0.13, 0.1, 0.1), (0, 0, 10))
+    core = fluted_core(p["flint"])
+    place(core, (0.14, 0.12, 0.0), (0, 0, 0), 1.5)
+    for k in range(6):
+        a = 200 + k * 13
+        b = flint_blade(p, 0.3, 0.042, seed=k)
+        r = 0.12
         place(
             b,
-            (0.06 + 0.1 * math.cos(math.radians(a)), -0.05 + 0.1 * math.sin(math.radians(a)), 0.003 + 0.002 * k),
+            (
+                0.02 + r * math.cos(math.radians(a)) + 0.15,
+                -0.1 + r * math.sin(math.radians(a)) * 0.4,
+                0.004 + 0.004 * k,
+            ),
+            (0, 0, a - 180 + 20),
+        )
+
+
+@scene("residual_loam", frame={"azimuth": -25, "elevation": 40, "roll": -10})
+def _residual_loam(p):
+    # Big flint nodules dug out of red-brown residual loam, some split to show the black flint, the loam
+    # running out of the frame, and the antler pick that dug them.
+    loam = material("residual_loam", (150, 82, 48), (98, 50, 30), scale=8, rough=1.0, bump=0.7)
+    ground = blob("loam", 0.6, loam, seed=11, squash=(1.2, 1.0, 0.12), rough=0.15)
+    cut(ground, [((0, 0, 0), (0, 0, -1))])
+    place(ground, (0, 0, -0.06))
+    nofit(ground)
+    flint_black = material(
+        "flint_black", (22, 22, 26), (52, 52, 58), kind="voronoi", scale=6, rough=0.2, bump=0.4, contrast=1.0
+    )
+    for k, (x, y, rot) in enumerate([(-0.1, 0.06, 20), (0.1, 0.08, -40), (0.0, -0.1, 70), (0.2, -0.08, 10)]):
+        nod = blob("nodule", 0.09, p["cortex"], seed=30 + k, squash=(1.3, 0.9, 0.8), rough=0.3, freq=1.0)
+        if k != 1:
+            cut(nod, [((0, 0, 0), (0, 0, 1))], cap=flint_black)
+        place(nod, (x, y, 0.03 if k != 1 else 0.06), (0 if k == 1 else 70, 0, rot))
+    tube(
+        "antler_pick",
+        [(-0.36, -0.22, 0.02), (-0.18, -0.16, 0.04), (-0.1, -0.06, 0.1)],
+        [0.028, 0.024, 0.013],
+        p["antler"],
+        segments=12,
+    )
+    tube("tine", [(-0.27, -0.19, 0.03), (-0.3, -0.04, 0.05)], [0.017, 0.007], p["antler"], segments=10)
+
+
+@scene("obsidian_east", frame={"azimuth": -20, "elevation": 40, "roll": -12})
+def _obsidian_east(p):
+    # Glassy black Carpathian obsidian, a large fluted blade core and a fan of its blades, on a hide that runs
+    # out of the frame.
+    hide = hide_sheet(p, 0.9, 0.7, seed=2, mat=p["hide"], sag=0.004)
+    place(hide, (0.0, 0.0, -0.005))
+    nofit(hide)
+    core = fluted_core(p["obsidian"])
+    place(core, (-0.1, 0.08, 0.0), (0, 0, 0), 1.6)
+    for k in range(5):
+        a = -55 + k * 15
+        b = flint_blade(p, 0.24, 0.04, seed=k, mat=p["obsidian"])
+        place(
+            b,
+            (0.06 + 0.11 * math.cos(math.radians(a)), -0.06 + 0.11 * math.sin(math.radians(a)), 0.003 + 0.003 * k),
             (0, 0, a),
         )
 
 
-@scene("heavy_adze_heads", frame={"azimuth": -25, "elevation": 35})
+@scene("heavy_adze_heads", frame={"azimuth": -30, "elevation": 34, "roll": -18})
 def _heavy_adze_heads(p):
-    # Two heavy polished adze heads on a sandstone grinding slab.
-    slab = blob("slab", 0.3, p["sandstone"], seed=3, squash=(1.0, 0.7, 0.16), rough=0.06)
-    cut(slab, [((0, 0, 0.02), (0, 0, 1)), ((0, 0, -0.02), (0, 0, -1))])
-    a = adze_blade(p, 0.26, 0.085, 0.06, seed=1)
-    place(a, (-0.02, 0.06, 0.02), (0, 0, 20))
-    b = adze_blade(p, 0.22, 0.06, 0.07, seed=2, mat=p["serpentinite"])
-    place(b, (0.04, -0.1, 0.02), (0, 0, -15))
+    # A heavy polished adze head, broad and glossy, beside an ordinary one: the weight is the point.
+    a = adze_blade(p, 0.36, 0.13, 0.085, seed=1)
+    place(a, (-0.02, 0.04, 0.0), (0, 0, 20))
+    b = adze_blade(p, 0.17, 0.06, 0.04, seed=2, mat=p["amphibolite"])
+    place(b, (0.06, -0.12, 0.0), (0, 0, -20))
 
 
 def shoe_last_blade(p, length=0.2, seed=0):
@@ -656,62 +666,91 @@ def shoe_last_blade(p, length=0.2, seed=0):
     return adze_blade(p, length, 0.038, 0.06, seed=seed)
 
 
-@scene("shoe_last_adzes", frame={"azimuth": 90, "elevation": 8})
+def d_section_blade(p, length=0.3, width=0.05, height=0.08, mat=None):
+    """A shoe-last adze blade built from its cross-sections: flat underneath, a high round back (D section),
+    the back sloping down to the edge at +X, rounded at the butt."""
+    n, m = 24, 18
+    verts, faces = [], []
+    for i in range(m + 1):
+        t = i / m
+        x = -length / 2 + length * t
+        to_edge = (length / 2 - x) / (0.35 * length)
+        h = height * min(1.0, to_edge) ** 0.8 * (0.75 + 0.25 * min(1.0, t * 4)) + 0.002
+        w = width * (0.8 + 0.2 * t) * (0.8 + 0.2 * min(1.0, t * 5))
+        for k in range(n):
+            a = math.pi * k / (n - 1)
+            verts.append((x, w / 2 * math.cos(a), h * math.sin(a) ** 0.8))
+    for i in range(m):
+        for k in range(n - 1):
+            a, b = i * n + k, (i + 1) * n + k
+            faces.append((a, b, b + 1, a + 1))
+        faces.append((i * n + n - 1, (i + 1) * n + n - 1, (i + 1) * n, i * n))
+    faces.append(tuple(range(n)))
+    faces.append(tuple(range(m * n + n - 1, m * n - 1, -1)))
+    obj = mesh_object("shoe_last", verts, faces, mat or p["serpentinite"], smooth=True)
+    return modifier_bevel_soft(obj)
+
+
+@scene("shoe_last_adzes", frame={"azimuth": 50, "elevation": 26, "roll": -24})
 def _shoe_last_adzes(p):
-    # The weapon adze: tall, narrow shoe-last blades of D section, two adzes crossed.
-    for k in range(2):
-        parts = hafted_adze(p, blade=shoe_last_blade(p, 0.22, seed=k))
-        group(parts, loc=(0.05 * (1 - 2 * k), -0.2 * (1 - 2 * k), 0), rot=(-35, 0, 180 * k))
+    # Two shoe-last blades close: long and high-backed like a shoemaker's last, flat underneath, D section.
+    pale = material("shoe_last_stone", (116, 136, 118), (70, 90, 76), scale=14, rough=0.3, bump=0.1, coat=0.4)
+    a = d_section_blade(p, 0.34, 0.06, 0.085, mat=pale)
+    place(a, (0.0, -0.04, 0), (0, 0, 0))
+    b = d_section_blade(p, 0.28, 0.05, 0.07, mat=pale)
+    place(b, (-0.06, 0.08, 0.0), (0, 0, 25))
 
 
-@scene("bone_points", frame={"azimuth": 0, "elevation": 80})
+@scene("bone_points", frame={"azimuth": 0, "elevation": 70, "roll": -35})
 def _bone_points(p):
-    # Slender bone arrowheads, hafted and loose, beside the bone they were cut from.
-    def point(seed):
-        pts = [(0.06, 0), (0.0, 0.007), (-0.05, 0.006), (-0.055, 0.0), (-0.05, -0.006), (0.0, -0.007)]
+    # Slender polished bone points beside the long bone they are cut from.
+    def point(seed, length=0.14):
+        pts = [
+            (length * 0.5, 0),
+            (0.0, 0.011),
+            (-length * 0.4, 0.009),
+            (-length * 0.45, 0.0),
+            (-length * 0.4, -0.009),
+            (0.0, -0.011),
+        ]
         dense = []
         for a, b in zip(pts, pts[1:] + pts[:1], strict=False):
             for k in range(4):
                 t = k / 4
                 dense.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
-        return lens("bone_point", dense, 0.011, p["bone"], rings=3, smooth=True, seed=seed)
+        return lens("bone_point", dense, 0.016, p["bone"], rings=3, smooth=True, seed=seed)
 
-    for k, (y, rot) in enumerate([(-0.045, 6), (0.045, -4)]):
-        head = point(k)
-        parts = arrow(p, head, length=0.34)
-        head.location = (0.05, 0, 0)
-        nofit(*[o for o in parts if o.name.startswith(("shaft", "vane"))])
-        group(parts, loc=(0.12, y, 0), rot=(0, 0, rot))
-    loose = point(5)
-    place(loose, (0.08, -0.11, 0), (0, 0, 20))
-    bone = tube("bone", [(0.0, 0.14, 0), (0.18, 0.12, 0)], [0.014, 0.011], p["bone"], segments=12)
-    for x in (0.0, 0.18):
-        knob = blob("epiphysis", 0.024, p["bone"], seed=int(x * 10), squash=(0.8, 1.2, 0.8), rough=0.15)
-        place(knob, (x, 0.14 - x * 0.11, 0))
-    del bone
+    for k in range(3):
+        place(point(k, 0.15 - 0.012 * k), (0.02 + 0.03 * k, -0.04 + 0.04 * k, 0.0), (0, 0, 8 - 6 * k))
+    tube("bone", [(-0.12, 0.1, 0.0), (0.12, 0.1, 0.0)], [0.017, 0.013], p["bone"], segments=14)
+    for x in (-0.12, 0.12):
+        knob = blob("epiphysis", 0.03, p["bone"], seed=int(x * 100) + 20, squash=(0.8, 1.25, 0.8), rough=0.15)
+        place(knob, (x, 0.1, 0))
+    groove = tube("groove", [(-0.07, 0.083, 0.004), (0.07, 0.083, 0.004)], 0.004, p["dark"], segments=6)
+    del groove
 
 
-@scene("retouched_armatures", frame={"azimuth": 0, "elevation": 80})
+@scene("retouched_armatures", frame={"azimuth": 0, "elevation": 62, "roll": -20})
 def _retouched_armatures(p):
-    # Trapeze armatures, finely retouched, set crosswise at the tip of the shafts (transverse arrowheads).
-    def trapeze(seed):
-        pts = [(0.012, -0.017), (0.012, 0.017), (-0.012, 0.009), (-0.012, -0.009)]
+    # Trapeze armatures of honey flint, finely retouched: one set crosswise at the end of a shaft, two loose.
+    def trapeze(seed, s=1.0):
+        pts = [(0.012 * s, -0.019 * s), (0.012 * s, 0.019 * s), (-0.013 * s, 0.01 * s), (-0.013 * s, -0.01 * s)]
         dense = []
         for a, b in zip(pts, pts[1:] + pts[:1], strict=False):
             for k in range(3):
                 t = k / 3
                 dense.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
-        return lens("trapeze", dense, 0.005, p["flint_honey"], rings=2, ridge=(0.6, 0.75), seed=seed)
+        return lens("trapeze", dense, 0.007 * s, p["flint_honey"], rings=3, ridge=(0.6, 0.75), seed=seed)
 
-    for k, (y, rot) in enumerate([(-0.05, 5), (0.05, -5)]):
-        head = trapeze(k)
-        parts = arrow(p, head, length=0.34)
-        head.location = (0.01, 0, 0)
-        nofit(*[o for o in parts if o.name.startswith(("shaft", "vane"))])
-        group(parts, loc=(0.12, y, 0), rot=(0, 0, rot))
-    for k in range(3):
-        loose = trapeze(10 + k)
-        place(loose, (0.06 + k * 0.045, -0.12, 0), (0, 0, 30 * k), 1.4)
+    head = trapeze(0, 2.2)
+    shaft = tube("shaft", [(-0.3, 0, 0), (0.0, 0, 0)], 0.011, p["oak_fresh"], segments=10)
+    binding = tube("binding", [(-0.06, 0, 0), (-0.005, 0, 0)], 0.014, p["cord"], segments=10)
+    head.location = (0.025, 0, 0)
+    nofit(shaft)
+    group([shaft, binding, head], loc=(0.0, 0.04, 0.0), rot=(0, 0, 0))
+    for k in range(2):
+        loose = trapeze(10 + k, 2.2)
+        place(loose, (-0.03 + k * 0.08, -0.06 - 0.01 * k, 0), (0, 0, 70 + 40 * k))
 
 
 # ------------------------------------------------------------------ hides, cord
@@ -802,35 +841,93 @@ def _hide_wraps(p):
     nofit(parts[0])
 
 
-@scene("thick_hide_wraps", frame={"azimuth": -25, "elevation": 12})
+@scene("thick_hide_wraps", frame={"azimuth": 35, "elevation": 14})
 def _thick_hide_wraps(p):
-    # A wrap of thick, layered hides on its stand, an arrow stopped in it.
+    # A wrap of thick hides in overlapping layers, fur at the collar, cross-laced in front, an arrow stopped in it.
     parts = wrap_torso(p, thick=True)
     nofit(parts[0])
+    fur = material("fur_collar", (150, 118, 82), (70, 52, 36), kind="voronoi", scale=60, rough=1.0, bump=0.9)
+    collar = tube("collar", arc_points(0.13, 0, 360, 40, z=0.49), 0.035, fur, segments=10, caps=False)
+    collar.scale = (1, 0.78, 1)
+    for k in range(3):
+        band = vessel(
+            "layer",
+            [(0.165 + 0.012 * k, 0.02 + 0.11 * k), (0.158 + 0.012 * k, 0.1 + 0.11 * k)],
+            p["hide_dark"] if k % 2 else p["hide"],
+            wall=0.012,
+            segments=40,
+        )
+        band.scale = (1, 0.76, 1)
+    lace_mat = material("lace", (226, 210, 170), kind="flat", rough=0.8)
+    for k in range(5):
+        z = 0.42 - k * 0.07
+        tube("x_lace", [(-0.035, -0.135, z), (0.035, -0.135, z - 0.06)], 0.005, lace_mat, segments=5)
+        tube("x_lace", [(0.035, -0.135, z), (-0.035, -0.135, z - 0.06)], 0.005, lace_mat, segments=5)
     head = triangle_point(p, 0.05, 0.02, seed=3)
     arrow_parts = arrow(p, head, length=0.4)
     nofit(*[o for o in arrow_parts if o.name.startswith(("shaft", "vane"))])
-    group(arrow_parts, loc=(0.03, -0.1, 0.3), rot=(0, -15, 120))
+    group(arrow_parts, loc=(0.06, -0.12, 0.3), rot=(0, -15, 120))
 
 
-@scene("bark_bags", frame={"azimuth": -20, "elevation": 25})
-def _bark_bags(p):
-    # A sewn bark bag with a cord handle, and a coil of bast cord.
-    bag = vessel(
-        "bag",
-        [(0.0, 0.0), (0.1, 0.0), (0.12, 0.02), (0.13, 0.15), (0.12, 0.28), (0.125, 0.3)],
-        p["birch_bark"],
-        wall=0.006,
-        segments=40,
+def bark_bag(p, w=0.24, d=0.13, h=0.3, seed=0):
+    """A folded birch-bark bag: white bark with dark lenticels, a squarish mouth, slightly crushed."""
+    birch = material(
+        "birch_white", (236, 230, 214), (52, 40, 34), kind="streaks", axis="Z", scale=22, rough=0.75, bump=0.3
     )
-    del bag
-    for z in (0.06, 0.24):
-        tube("seam", arc_points(0.128 + 0.004, 0, 360, 40, z=z), 0.004, p["cord"], segments=6, caps=False)
-    handle = [(0.12 * math.cos(math.radians(a)), 0, 0.3 + 0.15 * math.sin(math.radians(a))) for a in range(0, 181, 15)]
-    tube("handle", handle, 0.006, p["cord"], segments=6)
+    rng = random.Random(seed)
+    n, m = 40, 10
+    verts, faces = [], []
+    for i in range(m + 1):
+        t = i / m
+        z = h * t
+        bulge = 1.0 + 0.12 * math.sin(math.pi * t * 0.9) - 0.06 * t
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            c, s = math.cos(a), math.sin(a)
+            x = w / 2 * math.copysign(abs(c) ** 0.45, c) * bulge
+            y = d / 2 * math.copysign(abs(s) ** 0.45, s) * bulge * (0.82 + 0.18 * (1 - t))
+            dent = noise.noise(Vector((x * 9 + seed, y * 9, z * 9))) * 0.012
+            verts.append((x + dent * c, y + dent * s, z + (rng.uniform(-0.004, 0.004) if i == m else 0)))
+    for i in range(m):
+        for k in range(n):
+            a, b = i * n + k, i * n + (k + 1) % n
+            faces.append((a, b, b + n, a + n))
+    faces.append(tuple(reversed(range(n))))
+    bag = mesh_object("bag", verts, faces, birch, smooth=True)
+    solid = bag.modifiers.new("solid", "SOLIDIFY")
+    solid.thickness = 0.006
+    parts = [bag]
+    # the stitched side seam: a cord zigzag down one corner
+    seam = []
+    for j in range(15):
+        z = 0.02 + (h - 0.04) * j / 14
+        seam.append((w / 2 * 1.06 + (0.008 if j % 2 else -0.012), -d * 0.3 + (0.03 if j % 2 else 0.0), z))
+    parts.append(tube("seam", seam, 0.0045, p["cord"], segments=6))
+    # a rim band of bast and a cord handle
+    rim = [
+        (
+            w / 2 * 1.02 * math.copysign(abs(math.cos(a)) ** 0.45, math.cos(a)),
+            d / 2 * 0.86 * math.copysign(abs(math.sin(a)) ** 0.45, math.sin(a)),
+            h - 0.012,
+        )
+        for a in [2 * math.pi * k / 48 for k in range(49)]
+    ]
+    parts.append(tube("rim", rim, 0.008, p["hide_dark"], segments=6, caps=False))
+    handle = [
+        (w * 0.42 * math.cos(math.radians(a)), 0, h + 0.13 * math.sin(math.radians(a))) for a in range(0, 181, 12)
+    ]
+    parts.append(tube("handle", handle, 0.007, p["cord"], segments=6))
+    return parts
+
+
+@scene("bark_bags", frame={"azimuth": -28, "elevation": 22})
+def _bark_bags(p):
+    # A folded birch-bark bag: white bark with dark lenticels, a stitched side seam, a cord handle; a coil of
+    # bast cord beside it.
+    bark_bag(p)
     for k in range(5):
-        coil = tube("coil", arc_points(0.09 - k * 0.012, 0, 360, 32, z=0.012), 0.008, p["cord"], segments=6, caps=False)
-        place(coil, (0.25, -0.08, 0.008 * (k % 2)))
+        coil = tube("coil", arc_points(0.08 - k * 0.011, 0, 360, 32, z=0.012), 0.009, p["cord"], segments=6, caps=False)
+        place(coil, (0.2, -0.12, 0.009 * (k % 2)))
 
 
 # ------------------------------------------------------------------ food
@@ -862,7 +959,7 @@ def _wild_apples(p):
         place(leaf, (0.08 + 0.05 * k, 0.12, 0.15), (10, -20, 40 * k))
 
 
-@scene("dairying", frame={"azimuth": -20, "elevation": 35})
+@scene("dairying", frame={"azimuth": -20, "elevation": 48, "roll": -18})
 def _dairying(p):
     # A bowl of milk and a pierced sieve vessel for curds.
     kumpf(p, 0.12, rim=125)
@@ -880,7 +977,7 @@ def _dairying(p):
             place(hole, (0.2 + r * math.cos(a), -0.08 + r * math.sin(a), z))
 
 
-@scene("manured_plots", frame={"azimuth": -25, "elevation": 30})
+@scene("manured_plots", frame={"azimuth": -25, "elevation": 38})
 def _manured_plots(p):
     # A cut block of a long-lived plot: dark manured soil, rows of emmer, a heap of dung.
     w, d, h = 0.9, 0.7, 0.18
@@ -981,7 +1078,7 @@ def _tusk_tenon(p):
     place(peg, (0.12, 0.0, 0.36), (90, 0, 90))
 
 
-@scene("fire_hollowed", frame={"azimuth": -25, "elevation": 45})
+@scene("fire_hollowed", frame={"azimuth": -25, "elevation": 45, "roll": -25})
 def _fire_hollowed(p):
     # An oak log being hollowed into a dugout: charred inside, embers and flames along the hollow.
     parts = log(p, 1.0, 0.13)
@@ -1026,19 +1123,19 @@ def _wattle_daub(p):
     place(lump, (-0.02, -0.04, 0.38))
 
 
-@scene("timber_builders", frame={"azimuth": -35, "elevation": 20})
+@scene("timber_builders", frame={"azimuth": -35, "elevation": 22})
 def _timber_builders(p):
-    # A timber frame going up: posts, a tie beam, rafters, and an adze in the beam.
-    for x in (-0.35, 0.35):
-        for y in (-0.15, 0.15):
-            tube("post", [(x, y, 0), (x, y, 0.55)], 0.03, p["oak"], segments=12)
-    for y in (-0.15, 0.15):
-        tube("tie", [(-0.42, y, 0.55), (0.42, y, 0.55)], 0.03, p["oak"], segments=12)
-    for x in (-0.35, 0.0, 0.35):
-        tube("rafter", [(x, -0.3, 0.5), (x, 0.0, 0.85), (x, 0.3, 0.5)], 0.02, p["oak_dark"], segments=10)
-    tube("ridge", [(-0.45, 0, 0.85), (0.45, 0, 0.85)], 0.022, p["oak_dark"], segments=10)
-    adze = hafted_adze(p)
-    group(adze, loc=(0.1, -0.16, 0.6), rot=(-120, 0, 0), scale=0.8)
+    # A timber frame going up, thick fresh oak: posts, tie beams, rafters, an adze driven into a beam.
+    for x in (-0.3, 0.3):
+        for y in (-0.14, 0.14):
+            tube("post", [(x, y, 0), (x, y, 0.55)], 0.05, p["oak_fresh"], segments=14)
+    for y in (-0.14, 0.14):
+        tube("tie", [(-0.38, y, 0.57), (0.38, y, 0.57)], 0.045, p["oak_fresh"], segments=14)
+    for x in (-0.3, 0.0, 0.3):
+        tube("rafter", [(x, -0.3, 0.5), (x, 0.0, 0.85), (x, 0.3, 0.5)], 0.032, p["oak"], segments=12)
+    tube("ridge", [(-0.42, 0, 0.85), (0.42, 0, 0.85)], 0.035, p["oak"], segments=12)
+    adze = hafted_adze(p, thick=1.4)
+    group(adze, loc=(0.08, -0.18, 0.62), rot=(-120, 0, 0), scale=0.85)
 
 
 # ----------------------------------------------------------- walls and houses
@@ -1058,35 +1155,30 @@ def _baffled_gates(p):
     path.scale = (1, 1, 0.05)
 
 
-@scene("bowmen_door", frame={"azimuth": -20, "elevation": 12})
+@scene("bowmen_door", frame={"azimuth": -18, "elevation": 10})
 def _bowmen_door(p):
-    # The doorway of a longhouse, a bow and a quiver of arrows standing ready beside it.
-    wall = box("wall", (0.9, 0.08, 0.6), p["daub"], loc=(0.05, 0, 0.3))
-    door = box("door", (0.22, 0.2, 0.44), p["dark"], loc=(0.05, 0, 0.22))
+    # Close on a longhouse doorway: a large pale bow and a quiver of arrows lean across the dark opening.
+    wall = box("wall", (0.9, 0.08, 0.7), p["daub"], loc=(0.0, 0, 0.35))
+    door = box("door", (0.3, 0.2, 0.5), p["dark"], loc=(0.0, 0, 0.25))
     boolean(wall, door)
-    box("void", (0.22, 0.01, 0.44), p["dark"], loc=(0.05, 0.03, 0.22))
-    for x in (-0.08, 0.18):
-        cylinder("jamb", 0.03, 0.62, p["oak"], loc=(x, -0.03, 0))
-    tube("lintel", [(-0.15, -0.04, 0.46), (0.25, -0.04, 0.46)], 0.028, p["oak"], segments=10)
-    box("eaves", (1.0, 0.25, 0.04), p["thatch"], loc=(0.05, -0.08, 0.66), rot=(-25, 0, 0))
-    bow = [(-0.3 + 0.07 * math.sin(math.pi * t), -0.14, 0.0 + 0.66 * t) for t in [i / 16 for i in range(17)]]
-    tube("bow", bow, [0.01 + 0.007 * math.sin(math.pi * i / 16) for i in range(17)], p["oak_dark"], segments=8)
-    tube("string", [bow[0], bow[-1]], 0.0025, p["cord"], segments=4)
-    quiver = vessel("quiver", [(0.0, 0.0), (0.045, 0.0), (0.05, 0.32)], p["hide_dark"], wall=0.004)
-    place(quiver, (-0.2, -0.16, 0.0), (0, -8, 0))
+    box("void", (0.3, 0.01, 0.5), p["dark"], loc=(0.0, 0.03, 0.25))
+    nofit(wall)
+    for x in (-0.17, 0.17):
+        cylinder("jamb", 0.04, 0.6, p["oak_dark"], loc=(x, -0.04, 0))
+    tube("lintel", [(-0.24, -0.05, 0.56), (0.24, -0.05, 0.56)], 0.04, p["oak_dark"], segments=10)
+    bow = [(-0.12 + 0.3 * t + 0.07 * math.sin(math.pi * t), -0.14, 0.03 + 0.6 * t) for t in [i / 16 for i in range(17)]]
+    tube("bow", bow, [0.014 + 0.01 * math.sin(math.pi * i / 16) for i in range(17)], p["oak_fresh"], segments=8)
+    tube("string", [bow[0], bow[-1]], 0.0035, material("string", (236, 226, 200), kind="flat"), segments=4)
+    quiver = vessel("quiver", [(0.0, 0.0), (0.055, 0.0), (0.06, 0.36)], p["hide"], wall=0.004)
+    place(quiver, (0.1, -0.17, 0.0), (0, 14, 0))
     for k in range(4):
-        tube(
-            "arrow",
-            [(-0.2 + 0.012 * (k - 1.5), -0.16, 0.2), (-0.24 + 0.014 * (k - 1.5), -0.16, 0.5)],
-            0.0045,
-            p["oak_fresh"],
-            segments=6,
-        )
-        vane = prism("vane", [(0, 0), (0.08, 0), (0.07, 0.016), (0.01, 0.02)], 0.001, p["feather"])
-        place(vane, (-0.24 + 0.014 * (k - 1.5), -0.16, 0.42), (0, -80, 30 * k))
+        top = (0.1 + 0.1 + 0.014 * (k - 1.5), -0.17, 0.5)
+        tube("arrow", [(0.1 + 0.05 + 0.012 * (k - 1.5), -0.17, 0.25), top], 0.005, p["oak_fresh"], segments=6)
+        vane = prism("vane", [(0, 0), (0.08, 0), (0.07, 0.018), (0.01, 0.022)], 0.001, p["feather"])
+        place(vane, (top[0] - 0.01, top[1], top[2] - 0.07), (0, -70, 30 * k))
 
 
-@scene("extended_households", frame={"azimuth": -30, "elevation": 30})
+@scene("extended_households", frame={"azimuth": -30, "elevation": 44})
 def _extended_households(p):
     # A full longhouse and, beside it, the frame of the next household's house going up.
     ground_block("ground", (1.6, 1.0, 0.06), p["grass"])
@@ -1102,28 +1194,34 @@ def _extended_households(p):
         tube("rafter", [(x, -0.33, 0.13), (x, -0.18, 0.3), (x, -0.03, 0.13)], 0.009, p["oak_fresh"], segments=6)
 
 
-@scene("wives", frame={"azimuth": -15, "elevation": 4, "lens": 35, "crop_bottom": 0.0}, lights={"sun": 1.0})
+@scene("wives", frame={"azimuth": -18, "elevation": 30, "roll": -14})
 def _wives(p):
-    # A woman walking on the path from another village, whose longhouses stand far behind her.
-    actor("units/neolithic/lbk/unarmed_female.xml", (0, 0, 0), heading=-25, animation="walk", frame=0.25)
-    houses = longhouse(p, 24, 7) + longhouse(p, 20, 6.5)
-    group(houses[: len(houses) // 2], loc=(-11, 24, 0), rot=(0, 0, 35))
-    group(houses[len(houses) // 2 :], loc=(12, 34, 0), rot=(0, 0, -30))
-    nofit(*houses)
-    ground = box("ground", (300, 300, 0.2), p["grass"], loc=(0, 100, -0.1))
-    nofit(ground)
-    path = tube(
-        "path",
-        [(-1.0, -8, 0.02), (0.0, 4, 0.02), (-3, 14, 0.02), (-8, 22, 0.02)],
-        1.4,
-        material("path", (170, 140, 96), (140, 110, 74), scale=1),
-        segments=8,
-    )
-    path.scale = (1, 1, 0.02)
-    nofit(path)
+    # Two pots of two village styles, side by side, joined by a Spondylus necklace: women brought their
+    # potting to their husbands' households.
+    group(kumpf(p, 0.13), loc=(-0.15, 0.03, 0))
+    foreign = kumpf(p, 0.12, mat=p["clay_fired"], bands=False, name="foreign")
+    dot = material("notenkopf", (40, 28, 20), kind="flat", rough=0.9)
+    for row in range(2):
+        for k in range(18):
+            a = 2 * math.pi * k / 18
+            z = 0.12 * (0.95 + 0.25 * row)
+            r = math.sqrt(max(0.12**2 - (z - 0.12) ** 2, 0)) * 1.01
+            pit = blob("dot", 0.008, dot, seed=k, squash=(1, 1, 1), rough=0.0, subdiv=1)
+            place(pit, (r * math.cos(a), r * math.sin(a), z))
+            foreign.append(pit)
+    group(foreign, loc=(0.15, -0.02, 0))
+    rng = random.Random(4)
+    pts = [
+        (-0.15 + 0.3 * t, -0.11 - 0.05 * math.sin(math.pi * t), 0.24 - 0.13 * math.sin(math.pi * t))
+        for t in [i / 15 for i in range(16)]
+    ]
+    tube("string", pts, 0.0025, p["cord"], segments=5)
+    for k, pt in enumerate(pts[1:-1]):
+        bead = cylinder("bead", 0.013, 0.012, p["spondylus_white"] if k % 3 else p["spondylus"], segments=12)
+        place(bead, pt, (rng.uniform(-10, 10), 90, 0))
 
 
-@scene("boundary_pots", frame={"azimuth": -20, "elevation": 25})
+@scene("boundary_pots", frame={"azimuth": -20, "elevation": 34, "roll": -10})
 def _boundary_pots(p):
     # A Linear Pottery bowl and a Limburg bowl on either side of a line of boundary stakes.
     group(kumpf(p, 0.11), loc=(-0.2, 0.0, 0))
@@ -1189,46 +1287,48 @@ def _burial_houses(p):
     nofit(*house)
 
 
-@scene("grave_goods", frame={"azimuth": -15, "elevation": 50})
+@scene("grave_goods", frame={"azimuth": -15, "elevation": 60})
 def _grave_goods(p):
-    # Goods laid in an old man's grave: a heavy adze, a bowl, Spondylus beads and buckle, red ochre.
+    # Goods laid in an old man's grave, cut in the pale loess: a heavy adze, a bowl, Spondylus beads and
+    # buckle, red ochre.
+    ground_block("ground", (0.78, 0.6, 0.05), p["loess_flat"])
     grave = blob("grave", 0.3, p["fill"], seed=1, squash=(1.0, 0.7, 0.05), rough=0.02)
     place(grave, (0, 0, 0.0))
-    blade = adze_blade(p, 0.2, 0.065, 0.05, seed=3)
+    blade = adze_blade(p, 0.22, 0.07, 0.05, seed=3)
     place(blade, (-0.09, 0.07, 0.02), (0, 0, 15))
-    group(kumpf(p, 0.075), loc=(0.15, 0.07, 0.005))
+    group(kumpf(p, 0.08), loc=(0.15, 0.07, 0.005))
     for k in range(9):
-        bead = cylinder("bead", 0.013, 0.011, p["spondylus_white"], segments=12)
+        bead = cylinder("bead", 0.015, 0.013, p["spondylus_white"], segments=12)
         a = math.radians(200 + k * 17)
         place(bead, (0.0 + 0.12 * math.cos(a), -0.02 + 0.08 * math.sin(a), 0.025), (0, 90, math.degrees(a)))
-    buckle = tube("buckle", arc_points(0.035, 0, 360, 24), 0.011, p["spondylus_white"], segments=8, caps=False)
+    buckle = tube("buckle", arc_points(0.035, 0, 360, 24), 0.012, p["spondylus_white"], segments=8, caps=False)
     place(buckle, (0.17, -0.1, 0.02), (0, 0, 0), (1.3, 1, 0.8))
     ochre = blob("ochre", 0.09, p["ochre"], seed=2, squash=(1, 0.8, 0.06), rough=0.4)
     place(ochre, (-0.17, -0.1, 0.012))
 
 
-@scene("status_by_age", frame={"azimuth": -20, "elevation": 25})
+@scene("status_by_age", frame={"azimuth": -10, "elevation": 62, "roll": -30})
 def _status_by_age(p):
-    # Three steps, each with richer goods: a bowl; a bowl and an adze; a bowl, an adze and Spondylus.
-    for k in range(3):
-        box(
-            "step",
-            (0.3, 0.3, 0.08 + 0.1 * k),
-            p["sandstone"],
-            loc=(-0.32 + 0.32 * k, 0, (0.08 + 0.1 * k) / 2),
-            bevel=0.01,
-        )
-        top = 0.08 + 0.1 * k
-        group(kumpf(p, 0.055), loc=(-0.32 + 0.32 * k - (0.06 if k else 0), 0.05, top))
-        if k >= 1:
-            blade = adze_blade(p, 0.13, 0.04, 0.03, seed=k)
-            place(blade, (-0.32 + 0.32 * k + 0.06, -0.05, top), (0, 0, 70))
-        if k == 2:
-            ring = tube("arm_ring", arc_points(0.05, 0, 360, 32), 0.01, p["spondylus_white"], segments=8, caps=False)
-            place(ring, (0.32 + 0.0, -0.06, top + 0.06), (70, 0, 0))
+    # Three Spondylus necklaces, each larger and richer than the last: the older, the richer the grave.
+    for n_k, (x, radius, beads, buckle) in enumerate(
+        [(-0.27, 0.05, 9, False), (-0.07, 0.075, 15, False), (0.21, 0.11, 24, True)]
+    ):
+        for k in range(beads):
+            a = math.radians(90 + 360 * (k + 0.5) / beads)
+            mat = p["spondylus"] if (k + n_k) % 4 == 0 else p["spondylus_white"]
+            bead = cylinder("bead", 0.014 + 0.003 * n_k, 0.014, mat, segments=12)
+            place(bead, (x + radius * math.cos(a), radius * 1.2 * math.sin(a), 0.0), (0, 90, math.degrees(a) + 90))
+        if buckle:
+            v = prism(
+                "buckle",
+                [(-0.045, 0.02), (0.0, -0.04), (0.045, 0.02), (0.03, 0.03), (0.0, -0.012), (-0.03, 0.03)][::-1],
+                0.012,
+                p["spondylus_white"],
+            )
+            place(v, (x, -radius * 1.2 - 0.01, 0.006))
 
 
-@scene("red_ochre", frame={"azimuth": -20, "elevation": 40})
+@scene("red_ochre", frame={"azimuth": -20, "elevation": 55, "roll": -15})
 def _red_ochre(p):
     # Lumps of red ochre, the powder ground from them on a stone, and a stained bone spatula.
     slab = blob("slab", 0.22, p["sandstone"], seed=4, squash=(1, 0.8, 0.15), rough=0.05)
@@ -1298,21 +1398,24 @@ def _raiding_parties(p):
     # A bow, arrows and a burning torch: the raids of the late phase.
     bow = [(-0.45 + 0.9 * t, 0.1 * math.sin(math.pi * t), 0.0) for t in [i / 20 for i in range(21)]]
     bow_obj = tube(
-        "bow", bow, [0.011 + 0.01 * math.sin(math.pi * i / 20) for i in range(21)], p["oak_fresh"], segments=8
+        "bow", bow, [0.016 + 0.014 * math.sin(math.pi * i / 20) for i in range(21)], p["oak_fresh"], segments=8
     )
-    string = tube("string", [bow[0], bow[-1]], 0.0025, p["cord"], segments=4)
+    string = tube("string", [bow[0], bow[-1]], 0.0035, p["cord"], segments=4)
     group([bow_obj, string], loc=(0, 0.02, 0), rot=(0, 0, 40))
-    torch = [tube("torch", [(0, 0, -0.2), (0, 0, 0.16)], [0.016, 0.022], p["oak_dark"], segments=10)]
-    head = blob("torch_head", 0.045, p["charcoal"], seed=1, squash=(1, 1, 1.5), rough=0.2)
+    torch = [tube("torch", [(0, 0, -0.2), (0, 0, 0.16)], [0.022, 0.03], p["oak_dark"], segments=10)]
+    head = blob("torch_head", 0.055, p["charcoal"], seed=1, squash=(1, 1, 1.5), rough=0.2)
     place(head, (0, 0, 0.18))
-    fire = flame(p, 0.2)
+    fire = flame(p, 0.24)
     for o in fire:
         o.location.z += 0.2
     group([*torch, head, *fire], loc=(0.12, 0.12, 0.2), rot=(0, 25, 0))
     for k in range(3):
-        head_k = triangle_point(p, 0.06, 0.024, seed=k)
+        head_k = triangle_point(p, 0.07, 0.03, seed=k)
         parts = arrow(p, head_k, length=0.55)
-        group(parts, loc=(0.25, -0.2 + 0.035 * k, -0.02), rot=(0, 0, -35 + 5 * k))
+        for o in parts:
+            if o.name.startswith("shaft"):
+                o.scale = (1.0, 1.6, 1.6)
+        group(parts, loc=(0.25, -0.2 + 0.04 * k, -0.02), rot=(0, 0, -35 + 5 * k))
 
 
 # ---------------------------------------------------------------- phases
@@ -1327,7 +1430,7 @@ def valley(p, w=1.6, d=1.1):
     water.scale = (1, 1, 0.05)
 
 
-@scene("phase_town", frame={"azimuth": -30, "elevation": 30}, badge="II")
+@scene("phase_town", frame={"azimuth": -30, "elevation": 42}, badge="II")
 def _phase_town(p):
     # A settlement chamber: farms spread along a stream, each a longhouse.
     valley(p)
@@ -1335,7 +1438,7 @@ def _phase_town(p):
         group(longhouse(p, 0.7, 0.17, wall=0.1, roof=0.15), loc=(x, y, 0), rot=(0, 0, r + 25))
 
 
-@scene("phase_city", frame={"azimuth": -25, "elevation": 35}, badge="III")
+@scene("phase_city", frame={"azimuth": -25, "elevation": 46}, badge="III")
 def _phase_city(p):
     # An agglomeration: many longhouses closed inside a ditch and palisade.
     ground_block("ground", (1.6, 1.4, 0.08), p["grass"])
@@ -1356,34 +1459,24 @@ def _phase_city(p):
 
 # ------------------------------------------------------------- herds (game actors)
 
-COW = ("fauna/cow.xml", ("beige", "cattle_horned"))
 
-
-@scene("mixed_herds", frame={"azimuth": -30, "elevation": 18})
+@scene("mixed_herds", frame={"azimuth": -30, "elevation": 24})
 def _mixed_herds(_palette):
-    # Cattle, sheep, goats and pigs together: the mixed herd of the first farmers.
-    actor(COW[0], (0.0, 1.5, 0), heading=25, prefer=COW[1])
-    actor("fauna/sheep1.xml", (-2.6, -0.6, 0), heading=-30)
-    actor("fauna/goat.xml", (2.4, -0.8, 0), heading=50)
-    actor("fauna/pig1.xml", (0.3, -1.6, 0), heading=-10)
+    # The village's herd: horned cattle and pigs kept together.
+    actor("fauna/neolithic/cow.xml", (0.3, 1.0, 0), heading=110, prefer=("dark_brown",))
+    actor("fauna/neolithic/pig.xml", (-1.3, -0.9, 0), heading=60, prefer=("russet",), scale=1.15)
+    actor("fauna/neolithic/pig.xml", (1.2, -1.4, 0), heading=150, prefer=("dark",), scale=1.15)
 
 
-@scene("neighbourhood_herds", frame={"azimuth": -25, "elevation": 35})
+@scene("neighbourhood_herds", frame={"azimuth": -25, "elevation": 50})
 def _neighbourhood_herds(p):
-    # Three yards side by side, one of sheep, one of pigs, one of cattle: neighbourhoods specialised in a herd.
-    ground_block("ground", (18, 9, 0.4), p["grass"])
-    for k, x in enumerate((-6, 0, 6)):
-        ring = [(x + 2.6 * math.cos(a), 2.6 * math.sin(a)) for a in [2 * math.pi * i / 22 for i in range(22)]]
-        posts_row(p, ring, 1.3, 0.09, seed=k)
-        box(
-            "yard",
-            (4.6, 4.6, 0.02),
-            material("yard", (128, 104, 72), (104, 82, 56), scale=2, rough=1),
-            loc=(x, 0, 0.01),
-            rot=(0, 0, 45),
-        ).scale = (1, 1, 1)
-    actor("fauna/sheep1.xml", (-6.6, 0.6, 0), heading=-20)
-    actor("fauna/sheep2.xml", (-5.4, -0.8, 0), heading=40)
-    actor("fauna/pig1.xml", (-0.5, 0.5, 0), heading=20)
-    actor("fauna/pig1.xml", (0.7, -0.7, 0), heading=-40)
-    actor(COW[0], (6.0, 0.0, 0), heading=30, prefer=COW[1], scale=0.8)
+    # Two fenced yards side by side, one of cattle, one of pigs: neighbourhoods specialised in a herd.
+    ground_block("ground", (12, 6.6, 0.4), p["grass"])
+    yard = material("yard", (110, 86, 58), (84, 64, 44), scale=2, rough=1)
+    for k, x in enumerate((-3, 3)):
+        ring = [(x + 2.7 * math.cos(a), 2.7 * math.sin(a)) for a in [2 * math.pi * i / 26 for i in range(26)]]
+        posts_row(p, ring, 1.1, 0.1, seed=k)
+        cylinder("yard", 2.7, 0.02, yard, loc=(x, 0, 0.0), segments=40)
+    actor("fauna/neolithic/cow.xml", (-3.2, 0.5, 0), heading=30, prefer=("red_brown",), scale=0.85)
+    actor("fauna/neolithic/pig.xml", (2.4, 0.6, 0), heading=20, prefer=("russet",), scale=1.2)
+    actor("fauna/neolithic/pig.xml", (3.6, -0.8, 0), heading=-40, prefer=("russet",), scale=1.2)
