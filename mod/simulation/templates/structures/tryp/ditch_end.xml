@@ -10,13 +10,13 @@
     <Tooltip>Joint of the Enclosure Ditch. No arrows, no garrison.</Tooltip>
     <History>The rounded end of a ditch segment.</History>
     <Classes datatype="tokens">Ditch</Classes>
-    <Icon>structures/palisade_wall.png</Icon>
+    <Icon>structures/tryp/ditch_end.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
   <VisualActor>
     <Actor>structures/neolithic/tryp/ditch_end.xml</Actor>
-    <FoundationActor>structures/fndn_3x3_tower.xml</FoundationActor>
+    <FoundationActor>structures/neolithic/tryp/fndn_ditch_end.xml</FoundationActor>
   </VisualActor>
 </Entity>

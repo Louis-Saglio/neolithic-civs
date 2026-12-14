@@ -8,7 +8,7 @@
     <GenericName>Enclosure Ditch</GenericName>
     <SpecificName>Enclosure Ditch</SpecificName>
     <Tooltip>Ring the settlement with a ditch and bank, with Causeways as gates. Costs food and wood (the labour of digging).</Tooltip>
-    <Icon>structures/palisade_wall.png</Icon>
+    <Icon>structures/tryp/ditch_medium.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>

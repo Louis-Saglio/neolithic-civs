@@ -8,8 +8,13 @@
     <GenericName>Field</GenericName>
     <SpecificName>Field</SpecificName>
     <History>Emmer, einkorn and barley with plots of pea and bitter vetch, manured by the cattle.</History>
+    <Icon>structures/tryp/field.png</Icon>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_field</SpawnEntityOnDeath>
+  </Health>
   <VisualActor>
-    <Actor>structures/plot_field_temp.xml</Actor>
+    <Actor>structures/neolithic/tryp/field.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_field.xml</FoundationActor>
   </VisualActor>
 </Entity>

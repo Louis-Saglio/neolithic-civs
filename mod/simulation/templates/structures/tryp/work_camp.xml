@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Work Camp (section 4): wood, stone and flint dropsite, as the parent; the wood, stone and flint
-  technologies; trains Flint Miners at the outcrop. Model: the Woikos work camp.
+  technologies; trains Flint Miners at the outcrop. Model: tools/blender/tryp_yards.py.
 -->
 <Entity parent="template_structure_economic_storehouse">
   <Identity>
@@ -9,7 +9,11 @@
     <GenericName>Work Camp</GenericName>
     <SpecificName>Work Camp</SpecificName>
     <History>Timber stacks, split logs and a ground-stone working floor; no storehouse building is known (hypothesis).</History>
+    <Icon>structures/tryp/work_camp.png</Icon>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_work_camp</SpawnEntityOnDeath>
+  </Health>
   <Footprint replace="">
     <Square width="9" depth="9"/>
     <Height>5.0</Height>
@@ -37,7 +41,7 @@
     </Entities>
   </Trainer>
   <VisualActor>
-    <Actor>structures/neolithic/work_camp.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/work_camp.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_work_camp.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -506,19 +506,19 @@ at ×1.5.
 
 | Entity | Look | Size |
 |---|---|---|
-| House | 12.7 × 4.8 m rectangle on a thick clay platform, white/red painted walls, round window opposite the door, reed roof, oven seen through the door, storage jars; two variants | 19 × 8 m; eaves about 4 m, ridge about 7 m |
-| Two-storey House | the same with a timber-framed lower cabin and a daub upper floor (Talianky reconstruction) | 19 × 8 m; ridge about 10 m |
+| House | 12.7 × 4.8 m rectangle on a thick clay platform, white/red painted walls, round window opposite the door, reed roof, storage jars; two variants (with and without horn finials) | 19 × 8 m; walls 16.6 × 6.8 m, 5 m high, ridge 8.8 m |
+| Two-storey House | the same with a timber-framed lower cabin and a daub upper floor (Talianky reconstruction) | 19 × 8 m; ridge 11.6 m |
 | Burnt House Mound | low mound of reddened, vitrified daub fragments with pottery sherds and animal bones; a smouldering variant | 19 × 8 m |
-| Settlement Hall | a large one-storey hall (Maidanetske mega-structure 3): 3.5 m walls of clay over split timber, raised oval fireplace, loom weights and grinding troughs; in a yard with storage jars, a timber stack and flint heap, a small pen, racks of painted pots | hall about 30 × 14 m, ridge 9 m; yard 32 × 28 m |
-| Neighbourhood Hall | a larger version of the House, horned façade | about 26 × 12 m |
-| Plaza Hall | hall at a plaza, internal wall, raised fireplace | about 34 × 16 m |
-| Great Assembly House | daub-and-timber hall at an entrance gap of the ditch, podium, platforms, rows of miniature vessels | 60 × 22 m |
-| Field | emmer, einkorn, barley and pea plots | as vanilla |
-| Cattle Pen | wattle fence near houses, a byre roof | as the Woikos pen |
-| Work Camp | timber stack, split logs, ground-stone working area, a knapping floor with heaps of grey and black Volhynian flint, long blades, cores | as the Woikos work camp |
-| Potters' Kiln | the Maidanetske communal kiln: a clay dome over three channels, a firing pit, stacked painted pots | as a forge |
-| Enclosure Ditch | ditch with an earth bank, segmented pits at the causeways; *Palisaded Bank* shows a timber fence | pieces of 36, 24 and 12 m |
-| River Landing | a few posts on a bank with dugouts pulled up | as a small dock |
+| Settlement Hall | a large one-storey hall (Maidanetske mega-structure 3): 3.5 m walls of clay over split timber, raised oval fireplace, loom weights and grinding troughs; in a yard with storage jars, a timber stack and flint heap, a small pen, racks of painted pots | hall 27 × 13 m, ridge 13.6 m; yard and hall 32 × 28 m |
+| Neighbourhood Hall | a larger version of the House, horned façade | 26 × 12 m; ridge 11 m |
+| Plaza Hall | hall at a plaza, internal wall, raised fireplace (inside, not modelled); an open porch | 34 × 16 m; ridge 12.9 m |
+| Great Assembly House | daub-and-timber hall at an entrance gap of the ditch, podium, platforms, rows of miniature vessels | 60 × 22 m; ridge 17.9 m |
+| Field | emmer, einkorn, barley and pea plots, a strip of flax, dung heaped at the edge | as vanilla (28 × 28 m) |
+| Cattle Pen | wattle fence near houses, a byre roof against a painted wall | 13 × 13 m |
+| Work Camp | timber stack, split logs, ground-stone working area, a knapping floor with heaps of grey and black Volhynian flint, under a lean-to | 9 × 9 m |
+| Potters' Kiln | the Maidanetske communal kiln: a clay dome over three channels, a firing pit, stacked painted pots, a drying shelter | 20 × 20 m; dome 4.6 m high |
+| Enclosure Ditch | ditch with an earth bank, segmented pits at the causeways | pieces of 36, 24 and 12 m; bank 2.4 m high |
+| River Landing | a few posts on a bank with dugouts pulled up, mooring posts in the water | 22 × 22 m |
 | Household Worker | plant-fibre tabby tunics or dresses in undyed flax tones, some with a red band, leather footwear, copper beads and small copper plates sewn on clothes on some (all clothing is an extrapolation, §4, §12) | `tryp/worker_male`, `worker_female` |
 | Axe-hammer Warrior | red-brown tunics or flax under broad red bands (the red of the painted pottery, *hypothesis*), bearded; a sandstone shaft-hole axe-hammer; the elite in a tunic painted with running spirals | `tryp/axe_hammer_b`, `_a`, `_e` |
 | Dart Thrower | bare, red body-line painting on the arms and legs (the figurines, §4), a bag of flint-tipped darts | `tryp/dart_b`, `_a`, `_e` |
@@ -533,6 +533,29 @@ at ×1.5.
 | Dugout Canoe | small log boat | |
 | Cattle, Pig | small-bodied cattle (scale about 0.85) | |
 | Heroes | Speaker with a stone mace and a long tunic painted with spirals; Axe-bearer with copper hammer-axe and copper ornaments; Keeper in a painted dress with a staff (torch and figurine not modelled); each a mantle in the owner's colour | `tryp/hero_speaker`, `hero_axe_bearer`, `hero_keeper` |
+
+**Modelling choices** (the models: [DEVELOPER_GUIDE](../DEVELOPER_GUIDE.md#buildings)).
+Every hall is the house writ large, as Chapman reads the assembly houses
+(§3.3): same platform, walls and roof, larger, with horn finials at both
+gables. The following are *hypotheses* of the models, beyond the dossier:
+
+- the reed roof (§3.2: the experiments') and its ridge sealed with red clay
+  (clay cornices are attested, a clay ridge is not);
+- the painting of the gables with chevrons and of a frieze of red and black
+  triangles under the eaves, from the walls' lines and triangles (§3.2) and
+  the pottery's bands (§6);
+- one House in two with horn finials (the house models show them on some
+  façades, §3.2); horned posts at the Causeway;
+- the porches of the Plaza Hall and the Great Assembly House, the poles with
+  painted hides before the halls (the owner's colour seen from afar), the
+  podiums of miniature vessels before the Great Assembly House (21 such
+  vessels were found inside, §3.3);
+- the Kiln's long dome over three flues (§3.1 names a three-channel kiln, not
+  its shape) and its drying shelter; the Work Camp's lean-to; mooring posts
+  and dugouts at the River Landing (boats are not attested, §8);
+- a ladder to the upper storey (its access is unknown);
+- *Palisaded Bank* changes the ditch's health only: no fence is drawn, since
+  an actor cannot follow a technology.
 
 Each person draws one of several garments of the class, a hair style and colour,
 and the class's options (copper beads, a pouch); ranks add a hide over the

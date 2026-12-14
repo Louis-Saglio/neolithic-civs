@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Great assembly house: the burnt ruin left by a destroyed Cucuteni-Trypillia building (art from tools/blender). -->
+<Entity parent="template_rubble">
+  <VisualActor>
+    <Actor>structures/neolithic/tryp/great_assembly_house_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

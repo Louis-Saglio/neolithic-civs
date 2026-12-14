@@ -42,6 +42,7 @@
   </GarrisonHolder>
   <Health>
     <Max>1300</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_house_two_storey</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>tryp</Civ>
@@ -49,6 +50,7 @@
     <SpecificName>Two-storey House</SpecificName>
     <Tooltip>Housing and food dropsite. Garrison ranged infantry to shoot arrows (at most 4).</Tooltip>
     <History>A timber-framed lower cabin under a daub upper floor, as on the painted clay house models; whether full storeys stood is disputed.</History>
+    <Icon>structures/tryp/house_two_storey.png</Icon>
   </Identity>
   <Loot>
     <wood>40</wood>
@@ -69,8 +71,11 @@
       </Requirements>
     </Burn>
   </Upgrade>
+  <Footprint>
+    <Height>11.6</Height>
+  </Footprint>
   <VisualActor>
-    <Actor>structures/germans/house.xml</Actor>
-    <FoundationActor>structures/fndn_2x5.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/house_two_storey.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_house.xml</FoundationActor>
   </VisualActor>
 </Entity>

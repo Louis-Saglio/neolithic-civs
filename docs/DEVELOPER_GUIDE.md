@@ -69,7 +69,7 @@ civilisation code (`lbk_`).
 | `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
 | `tools/make_tip_images.py [name...]` | Makes the loading-screen tip images: one in-game screenshot per tip, from scenes of the mod's own entities (section Loading-screen tips). |
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
-| `tools/make_portraits.py [name...]` | Renders the portraits (Linear Pottery technologies, units and structures; Trypillia and Yamnaya technologies, people and vehicles) with Blender (section Art, Portraits). |
+| `tools/make_portraits.py [name...]` | Renders the portraits (Linear Pottery technologies, units and structures; Trypillia and Yamnaya technologies, people and vehicles; Trypillia structures) with Blender (section Art, Portraits). |
 | `tools/render_lineup.py OUT.png --variety CIV` | Renders rows of units as the game's camera sees them with Blender, each person's looks drawn at random as the engine does (section Art, Previewing). |
 | `tools/make_trypillia_art.py` | Writes the Cucuteni–Trypillia axe props, rally flag, emblem and minimap frame. |
 | `tools/make_yamnaya_art.py` | Writes the Yamnaya Mounted herder (0 A.D.'s horse, a rider in hide). |
@@ -300,8 +300,7 @@ name, the entities laid round a station of one map (people, buildings, animals,
 orders to gather, heal or fight) and the camera. It starts the art preview once
 per category, under the screen lock (`flock <lock> tools/make_tip_images.py`),
 and writes the PNGs. Scenes show the models of the day: run it again after a
-building or unit gets its real art (Cucuteni–Trypillia and Yamnaya buildings
-are still stand-ins), and look at every image before committing.
+building or unit gets new art, and look at every image before committing.
 
 To add a tip: write its text file, list it in `tipfiles.json` under a category,
 add a scene of the same name to `make_tip_images.py` and run it for that name.
@@ -471,6 +470,44 @@ under `actors/structures/neolithic/yamn/`, their ruins `rubble/rubble_yamn_<name
 | Walled central place | 30 × 30 m | an earth platform (the hill shelf) ringed by a dry-stone wall 4.2 m high with a gate under ox skulls, two houses on dry-stone footings under reed roofs, a hearth, a standard |
 | Carved stela | circle, radius 2.5 m | a limestone slab 5.6 m high carved in relief (face, necklace, arms, belt, an axe and a mace), ochre in the carving, in a cairn with an offering pot |
 | Kurgan, Great kurgan | circles, radius 13.5 and 25 m | mounds of sods ringed by fieldstones and a ditch, the great one with smaller mounds at its foot; the ruin is the mound cut open by a trench, the grave's roof burnt |
+
+Cucuteni–Trypillia's buildings are the scripts `tools/blender/tryp_houses.py`
+(House, Two-storey House, Burnt House Mound), `tryp_halls.py` (Settlement
+Hall, Neighbourhood Hall, Plaza Hall, Great Assembly House), `tryp_yards.py`
+(Potters' Kiln, Work Camp, Cattle Pen, River Landing, Field) and
+`tryp_defences.py` (Enclosure Ditch, ditch end, Causeway), on an atlas of
+their own (`neolithic_art/tryp_atlas.py`, `tryp_structures.png`), laid out
+like Linear Pottery's so that `lbk_parts` works on it: white lime plaster
+painted with red-ochre and black lines and triangles (a red plinth, beam
+marks, a frieze of triangles under the eaves; the owner's colour on a band
+under the frieze and at the foot of the painted gables), golden reed thatch,
+a ridge sealed with red clay, the clay platform (fired edge, red floor),
+painted pottery, burnt daub; their decals are the darker black earth of the
+forest-steppe. A village of Trypillia thus reads apart from one of Linear
+Pottery by its white walls, red ridges and platforms against grey timber and
+grey-brown thatch. The parts of the house (platform, painted walls and gables,
+door, round window, horn finials, two storeys, the burnt heap) are in
+`neolithic_art/tryp_parts.py`; every hall is a `TrypHouse` writ large, as the
+archaeology reads the assembly houses. Their actors are under
+`actors/structures/neolithic/tryp/`, their ruins `rubble/rubble_tryp_<name>`.
+
+| Trypillia building | Footprint (template) | Model |
+|---|---|---|
+| House | 8 × 19 m | walls of 16.6 × 6.8 m, 5 m high on a clay platform 0.6 m high that runs on before the door as a threshold, ridge 8.8 m; a door ajar in a red frame at the front gable, the round window in the back gable, two windows a side framed in red; one House in two has cattle-horn finials on its gable (a prop at `horns`, variants `horned`, `plain`); jars by the door, a woodstack |
+| Two-storey House | 8 × 19 m | a cabin of oak boards between posts under a clay floor whose joists show, a painted daub upper storey, horn finials, a ladder to the upper floor; ridge 11.6 m |
+| Burnt House Mound | 8 × 19 m | the platform under a heap of fired daub 2.4 m high (orange, black, glassy), charred stumps, cattle skulls and bowls of the later rites on it, smoke |
+| Settlement Hall | 28 × 32 m | a hall of 13 × 27 m (ridge 13.6 m, horned gables) on the west; on the east its yard: storage jars, two grinding troughs, an oven, timber stacks, flint and sandstone, a shelter with racks of painted pots, a small pen, a pole of 14 m with a painted hide |
+| Neighbourhood Hall | 12 × 26 m | a hall of 22.4 m (ridge 11 m), horned gables, two poles with painted hides at the threshold, a binocular vessel by the door |
+| Plaza Hall | 16 × 34 m | a hall of 13 × 26 m (ridge 12.9 m) whose roof runs on over an open porch of 5 m on red-plastered posts, its gable painted and horned; benches and jars under it, two poles with hides |
+| Great Assembly House | 22 × 60 m | a hall of 19 × 48 m (ridge 17.9 m) on a platform 1 m high, a porch of 6 m on three pairs of red posts, horn finials of 4 m, before it two clay podiums with rows of miniature vessels, a hearth and two poles of 18 m |
+| Potters' Kiln | 20 × 20 m | a long dome of fired clay over three flues (9 × 6 m, 4.6 m high), fire in its three stoke-holes, the firing pit (decal); a drying shelter with racks of painted pots, pots stacked to dry, clay, firewood, wasters |
+| Work Camp | 9 × 9 m | a lean-to, a timber stack and split logs, sandstone blocks and a grinding trough, a heap of grey Volhynian flint, a seat |
+| Cattle Pen | 13 × 13 m | a wattle fence round a yard of 11 m with a gap for a gate, a thatched byre against a painted daub wall, hay, a trough |
+| River Landing | 22 × 22 m | two rows of mooring posts out into the water (the front), two dugouts afloat, two pulled up on the bank, a fish rack, a net, a shelter, a pole with a painted hide |
+| Field | 28 × 28 m | emmer and einkorn (barley has no card texture of its own: einkorn stands for it) on two plots, a plot of peas, a strip of flax: Linear Pottery's crop cards (`lbk_crop.Plot`) laid out as `tryp/field_crop`; dung heaped at the edge, no fence |
+| Enclosure Ditch | 39, 27, 15 × 10 m | the ditch 4 m wide on the outer side (decal, stopping 1.4 m short of the ends), a bank of black earth grown with turf 2.4 m high on the inner side; ruin: the bank slumped |
+| Causeway | 27 × 10 m | an undug strip of 8 m between two lines of segmented pits (Maidanetske), the bank's ends rounded, a post with cattle horns either side |
+| Ditch end | 8 × 10 m | a short bank with rounded ends |
 
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
 --mesh longhouse_stage3 --out shot.png` renders a mesh with Cycles on the CPU
@@ -669,7 +706,7 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 |---|---|---|
 | Technologies | a small modelled scene per technology, `tools/blender/tech_icons.py`; a scene of another civilisation is registered as `<civ>/<name>` (`yamn/plank_wheels`) | `technologies/<civ>/<name>.png`, 128 px; the technology (`<civ>_<name>.json` or `<name>_<civ>.json`) gets `icon` `<civ>/<name>.png` |
 | Units | the actor of `units/lbk/<template>`: people as busts, each at its own moment of an animation and angle (`BUSTS` in `tools/blender/portrait_scenes.py`), animals and the dugout whole | `units/lbk/<template>.png`, 256 px |
-| Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
+| Structures | the actor of `structures/lbk/<template>`, and of `structures/tryp/<template>` (`STRUCTURE_CIVS` in `tools/blender/portrait_scenes.py`: civilisations whose buildings are all modelled), three-quarter view from the front left | `structures/<civ>/<template>.png`, 256 px |
 | Units of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py`, framed as its entry says: vehicles (the Yamnaya wagons, the Trypillia sledges) from behind with the team beyond, people as busts (`BUSTS`, keyed by `<civ>/<template>` or by template), animals and riders whole | `units/<civ>/<template>.png` (without the rank suffix `_b`), 256 px |
 | Structures of other civilisations | the actor of each template of `EXTRA_STRUCTURES` in `tools/blender/portrait_scenes.py`, in the view of the Linear Pottery structures; or a modelled scene registered with `structure(name, civ)` in `tools/blender/tech_icons.py` (the Yamnaya Great kurgan and Exchange ground), lit like the technology icons | `structures/<civ>/<template>.png`, 256 px |
 | Map resources | a scene registered with `gaia_portrait(name)` in `tools/blender/tech_icons.py`: the flint mine (the actor of `gaia/ore/temperate_small`) | `gaia/<name>.png`, 256 px, over 0 A.D.'s portrait of the same path |

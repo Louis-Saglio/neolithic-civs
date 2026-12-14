@@ -38,6 +38,17 @@
   ochre-red hide with the copper club, the Chief of Utyevka in a pale fleece
   coat with gold hair rings and a copper axe, the Smith of Pershin
   bare-armed and sooty in a leather apron, with a stone hammer and a mould.
+- Cucuteni–Trypillia's buildings modelled from the archaeology, in place of
+  0 A.D.'s stand-ins: white-plastered houses on clay platforms painted with
+  red and black lines and triangles, reed roofs with red clay ridges, a
+  round window and horn finials; the Two-storey House (a timber cabin under
+  a daub storey), the Burnt House Mound (fired daub, cattle skulls); the
+  Settlement Hall and its yard, the Neighbourhood and Plaza Halls, the Great
+  Assembly House (the Nebelivka mega-structure, 60 m); the Potters' Kiln
+  (three flues under a clay dome), Work Camp, Cattle Pen, River Landing,
+  Field, and the Enclosure Ditch with its Causeway of segmented pits. Each
+  has its foundation, burnt ruin and portrait, on an atlas of its own
+  (`tools/blender/tryp_*.py`).
 - Linear Pottery: the Stone yard, a Phase 1 dropsite for stone and flint
   (100 wood, the vanilla storehouse's size): heaps of flint nodules and adze
   rock, querns being shaped, a lifting tripod; it holds the flint and stone

@@ -13,6 +13,7 @@
     <History>A large one-storey hall of clay over split timber, for joint decisions, surplus storage and feasts, in a yard of storage jars, grinding troughs, timber and flint.</History>
     <Classes datatype="tokens">Barter Hall SettlementHall</Classes>
     <VisibleClasses datatype="tokens">Market Trade</VisibleClasses>
+    <Icon>structures/tryp/settlement_hall.png</Icon>
   </Identity>
   <Cost>
     <Resources>
@@ -23,6 +24,7 @@
   </Cost>
   <Health>
     <Max>2700</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_settlement_hall</SpawnEntityOnDeath>
   </Health>
   <Loot>
     <wood>80</wood>
@@ -35,7 +37,7 @@
   </Market>
   <Footprint replace="">
     <Square width="28" depth="32"/>
-    <Height>9.0</Height>
+    <Height>13.6</Height>
   </Footprint>
   <Obstruction>
     <Static width="26" depth="30"/>
@@ -74,7 +76,7 @@
     structures/tryp_radial_streets
   </Auras>
   <VisualActor>
-    <Actor>structures/germans/civic_centre.xml</Actor>
-    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/settlement_hall.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_settlement_hall.xml</FoundationActor>
   </VisualActor>
 </Entity>

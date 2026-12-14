@@ -10,13 +10,13 @@
     <Tooltip>The gate of the Enclosure Ditch: lets own and allied units through; can be locked.</Tooltip>
     <History>An undug strip between two ditch segments, the way into the enclosure.</History>
     <Classes datatype="tokens">Ditch</Classes>
-    <Icon>structures/wooden_gate.png</Icon>
+    <Icon>structures/tryp/causeway.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
   <VisualActor>
     <Actor>structures/neolithic/tryp/causeway.xml</Actor>
-    <FoundationActor>structures/fndn_6x3_wall.xml</FoundationActor>
+    <FoundationActor>structures/neolithic/tryp/fndn_causeway.xml</FoundationActor>
   </VisualActor>
 </Entity>

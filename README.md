@@ -11,8 +11,9 @@ Playable civilisations, against a human or against 0 A.D.'s AI:
 (the forest-steppe between the Carpathians and the Dnieper, 4000–3600 BC),
 house-builders of the largest settlements of their time, and the **Yamnaya**
 (Pontic–Caspian steppe, 3300–2600 BC), herders without fields who live from
-their herds and wagons. The others are at the research and design stage. Many
-models are stand-ins.
+their herds and wagons. The others are at the research and design stage. The
+buildings of the three are the mod's own models; some animals are still
+0 A.D.'s.
 
 ## Quick start
 

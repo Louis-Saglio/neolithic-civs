@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  River Landing (section 4, a hypothesis): trains Dugout Canoes. Stand-in model: the Celtic dock.
+  River Landing (section 4, a hypothesis): trains Dugout Canoes.
 -->
 <Entity parent="template_structure_military_dock">
   <Identity>
@@ -12,7 +12,11 @@
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
+    <Icon>structures/tryp/river_landing.png</Icon>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_river_landing</SpawnEntityOnDeath>
+  </Health>
   <Cost>
     <Resources>
       <wood>100</wood>
@@ -29,7 +33,7 @@
     <Height>8.0</Height>
   </Footprint>
   <VisualActor>
-    <Actor>structures/celts/dock.xml</Actor>
-    <FoundationActor>structures/fndn_4x4_dock.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/river_landing.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_river_landing.xml</FoundationActor>
   </VisualActor>
 </Entity>

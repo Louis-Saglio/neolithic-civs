@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Plaza Hall: elite building (section 4). Health 30 % below the parent's, no default arrow; each Plaza
-  Hall raises the Copper-axe Bearer limit by 6 (special/players/tryp.xml). Stand-in model: the Germanic
-  great hall.
+  Hall raises the Copper-axe Bearer limit by 6 (special/players/tryp.xml).
 -->
 <Entity parent="template_structure_military_fortress">
   <BuildingAI>
@@ -17,6 +16,7 @@
   </Cost>
   <Health>
     <Max>3640</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_plaza_hall</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>tryp</Civ>
@@ -25,6 +25,7 @@
     <Tooltip>Trains Copper-axe Bearers (6 per Plaza Hall) and heroes. Garrison soldiers for arrows.</Tooltip>
     <History>A hall of some 500 m2 on the main plaza; such central buildings grew from about 3800 BC as decisions centralised.</History>
     <Classes datatype="tokens">Hall PlazaHall</Classes>
+    <Icon>structures/tryp/plaza_hall.png</Icon>
   </Identity>
   <Loot>
     <wood>60</wood>
@@ -33,7 +34,7 @@
   </Loot>
   <Footprint replace="">
     <Square width="16" depth="34"/>
-    <Height>10.0</Height>
+    <Height>12.9</Height>
   </Footprint>
   <Obstruction>
     <Static width="14" depth="32"/>
@@ -54,8 +55,8 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/germans/great_hall.xml</Actor>
-    <FoundationActor>structures/fndn_4x8.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/plaza_hall.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_plaza_hall.xml</FoundationActor>
   </VisualActor>
   <!-- The fort of the wall set: random maps that wall the players in place it as a piece of the ring (its short side in the line, the hall running inside); the in-game wall placer needs every piece of a set to have a WallPiece. -->
   <WallPiece>

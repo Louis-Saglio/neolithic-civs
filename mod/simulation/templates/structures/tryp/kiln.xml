@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Potters' Kiln: craft (section 4), the Forge role, from phase 1 (the parent forge is a phase 2
-  Town structure). Stand-in model: the British blacksmith.
+  Town structure). Model: the communal kiln of Maidanetske.
 -->
 <Entity parent="template_structure_military_forge">
   <Identity>
@@ -13,7 +13,11 @@
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
+    <Icon>structures/tryp/kiln.png</Icon>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_kiln</SpawnEntityOnDeath>
+  </Health>
   <Cost>
     <Resources>
       <wood>180</wood>
@@ -37,13 +41,13 @@
   </Researcher>
   <Footprint>
     <Square width="20" depth="20"/>
-    <Height>10.0</Height>
+    <Height>8.5</Height>
   </Footprint>
   <Obstruction>
     <Static width="18" depth="18"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/britons/blacksmith.xml</Actor>
-    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/kiln.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_kiln.xml</FoundationActor>
   </VisualActor>
 </Entity>

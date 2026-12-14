@@ -11,13 +11,16 @@
     <Tooltip>A ditch and bank. Costs food and wood (the labour of digging).</Tooltip>
     <History>A perimeter ditch and bank, as at Nebelivka; Maidanetske was ringed by segmented pits with causeways between them.</History>
     <Classes datatype="tokens">Ditch</Classes>
-    <Icon>structures/palisade_wall.png</Icon>
+    <Icon>structures/tryp/ditch_medium.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_ditch_short</SpawnEntityOnDeath>
+  </Health>
   <VisualActor>
     <Actor>structures/neolithic/tryp/ditch_short.xml</Actor>
-    <FoundationActor>structures/fndn_9x3_wall.xml</FoundationActor>
+    <FoundationActor>structures/neolithic/tryp/fndn_ditch_short.xml</FoundationActor>
   </VisualActor>
 </Entity>

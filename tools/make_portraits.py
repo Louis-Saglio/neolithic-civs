@@ -49,6 +49,9 @@ SHARED_ICONS = {
     "structures/lbk/ditch_short": "structures/lbk/ditch_medium.png",
     "structures/lbk/ditch_long": "structures/lbk/ditch_medium.png",
     "structures/lbk/wallset_ditch": "structures/lbk/ditch_medium.png",
+    "structures/tryp/ditch_short": "structures/tryp/ditch_medium.png",
+    "structures/tryp/ditch_long": "structures/tryp/ditch_medium.png",
+    "structures/tryp/wallset_ditch": "structures/tryp/ditch_medium.png",
 }
 BLENDER_SCRIPT = REPO / "tools/blender/render_icons.py"
 

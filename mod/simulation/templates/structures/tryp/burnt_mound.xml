@@ -32,7 +32,7 @@
     <History>Houses were burnt on purpose at the end of their life, with far more timber than they took to build; about one burning in eleven left a low mound of vitrified daub that stayed a landmark.</History>
     <Classes datatype="tokens">BurntHouse</Classes>
     <VisibleClasses datatype="tokens">Village</VisibleClasses>
-    <Icon>structures/hall.png</Icon>
+    <Icon>structures/tryp/burnt_mound.png</Icon>
   </Identity>
   <Footprint replace="">
     <Square width="8" depth="19"/>
@@ -55,7 +55,7 @@
   </TerritoryInfluence>
   <VisualActor>
     <Actor>structures/neolithic/tryp/burnt_mound.xml</Actor>
-    <FoundationActor>structures/fndn_2x5.xml</FoundationActor>
+    <FoundationActor>structures/neolithic/tryp/fndn_house.xml</FoundationActor>
   </VisualActor>
   <Vision>
     <Range>20</Range>

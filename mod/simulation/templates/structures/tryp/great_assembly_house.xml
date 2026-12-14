@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Great Assembly House: the wonder (section 9). Requires phase 3 and three Burnt House Mounds.
-  Global aura: Houses +2 population, structures +20 % capture points. Stand-in model: the British wonder.
+  Global aura: Houses +2 population, structures +20 % capture points.
 -->
 <Entity parent="template_structure_wonder">
   <Auras datatype="tokens">
@@ -15,6 +15,9 @@
       <metal>700</metal>
     </Resources>
   </Cost>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_great_assembly_house</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Great Assembly House</GenericName>
@@ -32,6 +35,7 @@
       </All>
       <Tooltip>Requires the Mega-site phase and three Burnt House Mounds.</Tooltip>
     </Requirements>
+    <Icon>structures/tryp/great_assembly_house.png</Icon>
   </Identity>
   <Loot>
     <food>80</food>
@@ -41,13 +45,13 @@
   </Loot>
   <Footprint replace="">
     <Square width="22" depth="60"/>
-    <Height>16.0</Height>
+    <Height>17.9</Height>
   </Footprint>
   <Obstruction>
     <Static width="20" depth="58"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/britons/wonder.xml</Actor>
-    <FoundationActor>structures/fndn_9x15.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/great_assembly_house.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_great_assembly_house.xml</FoundationActor>
   </VisualActor>
 </Entity>

@@ -26,7 +26,13 @@ SHARED = {
     "structures/lbk/ditch_long",
     "structures/lbk/wallset_ditch",
     "structures/lbk/flint_camp",
+    "structures/tryp/ditch_short",
+    "structures/tryp/ditch_long",
+    "structures/tryp/wallset_ditch",
 }
+# Civilisations whose structures are all modelled in this repository: each gets its structure portraits from
+# its actors, as Linear Pottery's (the units of the others are listed in EXTRA).
+STRUCTURE_CIVS = ("tryp",)
 
 # Templates of other civilisations given a portrait here (models made in this repository), with how each is
 # framed: vehicles from behind, people as busts (BUSTS, keyed by "<civ>/<stem>" or by stem), animals and
@@ -209,6 +215,16 @@ def portraits(assets):
         actor = template_actor(assets, name)
         if actor:
             out.append((f"{name}.png", actor, STRUCTURE_VIEW, "structures", ("idle", 0.0)))
+    for civ in STRUCTURE_CIVS:
+        for f in sorted((TEMPLATES / "structures" / civ).glob("*.xml")):
+            name = f"structures/{civ}/{f.stem}"
+            actor = template_actor(assets, name)
+            if name in SHARED or not actor or not actor.startswith("structures/neolithic/"):
+                continue
+            parent = template_parent(assets, name)
+            if parent and parent.startswith(f"structures/{civ}/") and template_actor(assets, parent) == actor:
+                continue
+            out.append((f"structures/{civ}/{f.stem}.png", actor, STRUCTURE_VIEW, "structures", ("idle", 0.0)))
     for name, framing in EXTRA.items():
         actor = template_actor(assets, name)
         if not actor:

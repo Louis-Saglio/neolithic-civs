@@ -3,7 +3,6 @@
   Neighbourhood Hall (section 4): military training and worship in one hall (class Temple, the
   temple's garrison healing); keeps the barracks' experience trickle. Aura Neighbourhood (50 m, not
   stacking): Houses +25 % capture points; Radial Streets and Neighbourhood Autonomy add their auras.
-  Stand-in model: the Germanic great hall.
 -->
 <Entity parent="template_structure_military_barracks">
   <Auras datatype="tokens">
@@ -21,6 +20,9 @@
     <BuffHeal>3</BuffHeal>
     <List datatype="tokens" replace="">Support Infantry</List>
   </GarrisonHolder>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_neighbourhood_hall</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Neighbourhood Hall</GenericName>
@@ -29,6 +31,7 @@
     <History>An assembly house of a neighbourhood, 120 to 475 m2: joint decisions, feasts and rites; the Ukrainian school calls them temples.</History>
     <Classes datatype="tokens">Hall NeighbourhoodHall</Classes>
     <VisibleClasses datatype="tokens">Temple</VisibleClasses>
+    <Icon>structures/tryp/neighbourhood_hall.png</Icon>
   </Identity>
   <Loot>
     <wood>30</wood>
@@ -36,7 +39,7 @@
   </Loot>
   <Footprint replace="">
     <Square width="12" depth="26"/>
-    <Height>10.0</Height>
+    <Height>11.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="10" depth="24"/>
@@ -62,7 +65,7 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/germans/great_hall.xml</Actor>
-    <FoundationActor>structures/fndn_3x7.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/neighbourhood_hall.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_neighbourhood_hall.xml</FoundationActor>
   </VisualActor>
 </Entity>

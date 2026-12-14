@@ -12,6 +12,7 @@
     <Tooltip>Housing and food dropsite. Researches the farming technologies. Can be upgraded to a Two-storey House or burnt into a mound.</Tooltip>
     <History>A rectangular house on a clay platform, its walls painted white and red; grain kept in jars on the ledges, an oven by the door.</History>
     <Classes datatype="tokens">DropsiteFood TrypHouse</Classes>
+    <Icon>structures/tryp/house.png</Icon>
   </Identity>
   <Cost>
     <BuildTime>40</BuildTime>
@@ -27,6 +28,7 @@
   </GarrisonHolder>
   <Health>
     <Max>1000</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_house</SpawnEntityOnDeath>
   </Health>
   <Loot>
     <wood>24</wood>
@@ -40,7 +42,7 @@
   </ResourceDropsite>
   <Footprint replace="">
     <Square width="8" depth="19"/>
-    <Height>7.0</Height>
+    <Height>8.8</Height>
   </Footprint>
   <Obstruction>
     <Static width="6" depth="17"/>
@@ -92,7 +94,7 @@
     </Burn>
   </Upgrade>
   <VisualActor>
-    <Actor>structures/celts/longhouse.xml</Actor>
-    <FoundationActor>structures/fndn_2x5.xml</FoundationActor>
+    <Actor>structures/neolithic/tryp/house.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_house.xml</FoundationActor>
   </VisualActor>
 </Entity>
