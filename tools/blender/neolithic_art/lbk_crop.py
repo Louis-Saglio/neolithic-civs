@@ -8,7 +8,8 @@ material `basic_trans_wind_norm_spec.xml`: the cards sway in the wind), attached
 field at its `crop` prop point.
 
 Texture regions (u, v in [0, 1] of the texture, v = 0 at the bottom):
-- emmer: stalks of straw gold, bearded ears on the top third (u 0-1, v 0.5-1);
+- emmer: a solid stand of straw on the lower half, free stalks of straw gold with bearded ears above
+  (u 0-1, v 0.5-1);
 - pulses: low leafy tufts of peas and lentils (u 0-0.5, v 0-0.5);
 - flax: thin blue-green stems with sparse blue flowers (u 0.5-1, v 0-0.5).
 """
@@ -92,9 +93,21 @@ def paint() -> tuple[np.ndarray, np.ndarray]:
     half = SIZE // 2
     rgb = np.zeros((SIZE, SIZE, 3))
     alpha = np.zeros((SIZE, SIZE))
-    straw, straw_tip, ear = hex_rgb("#A88F55"), hex_rgb("#D8C07E"), hex_rgb("#E3CC8A")
+    straw, straw_tip, ear = hex_rgb("#7E602B"), hex_rgb("#A8833E"), hex_rgb("#B28D47")
     e_rgb, e_a = _stalks(half, SIZE, 1, 260, straw, straw_tip, 0.3, ear)
-    rgb[:half], alpha[:half] = e_rgb, e_a
+    # The lower part of the emmer strip is solid (a dense stand of straw): with holes all the way down the
+    # mipmaps average the alpha to 0.3-0.9 and the cards go see-through with distance, showing the soil.
+    # Only the ears stand free against the sky, above a ragged top edge.
+    yy = np.arange(half)[:, None] * np.ones((1, SIZE))
+    up = 1.0 - yy / half
+    rng = np.random.RandomState(4)
+    edge = 0.5 + 0.08 * np.interp(np.arange(SIZE), np.linspace(0, SIZE, 33), rng.uniform(-1, 1, 33))[None, :]
+    solid = smoothstep(edge + 0.03, edge - 0.03, up)
+    streaks = np.interp(np.arange(SIZE), np.linspace(0, SIZE, 129), rng.uniform(0.0, 1.0, 129))[None, :]
+    # Cards lit from straight above take the full sun: the straw is painted darker than it looks.
+    base = mix(hex_rgb("#4E391B"), hex_rgb("#86672F"), (0.3 + 0.5 * streaks + 0.2 * up)[..., None])
+    e_rgb = np.where(e_a[..., None] > 0.5, e_rgb, base)
+    rgb[:half], alpha[:half] = e_rgb, np.maximum(e_a, solid)
     p_rgb, p_a = _tufts(half, half, 2)
     rgb[half:, :half], alpha[half:, :half] = p_rgb, p_a
     f_rgb, f_a = _stalks(half, half, 3, 120, hex_rgb("#506B3E"), hex_rgb("#7C9563"), 0.0, ear, flowers=0.35)
@@ -117,7 +130,7 @@ def save(directory: Path) -> None:
         ]
         / 255
     )
-    fill = np.where(weight > 0.01, blurred / np.maximum(weight, 0.01), hex_rgb("#A88F55"))
+    fill = np.where(weight > 0.01, blurred / np.maximum(weight, 0.01), hex_rgb("#7E602B"))
     out = np.where(alpha[..., None] > 0.02, rgb, np.clip(fill, 0, 1))
     rgba = np.concatenate([out, alpha[..., None]], axis=-1)
     directory.mkdir(parents=True, exist_ok=True)
@@ -140,8 +153,8 @@ def card(b: MeshBuilder, p0, p1, height: float, uv, lean: float = 0.0) -> None:
     quad = [(x0, y0, 0.0), (x1, y1, 0.0), (x1 + nx, y1 + ny, height), (x0 + nx, y0 + ny, height)]
     u0, v0, u1, v1 = uv
     uvs = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
-    b.polygon(quad, uvs)
-    b.polygon(quad[::-1], uvs[::-1])
+    b.polygon(quad, uvs, up_normals=True)
+    b.polygon(quad[::-1], uvs[::-1], up_normals=True)
 
 
 def crop(

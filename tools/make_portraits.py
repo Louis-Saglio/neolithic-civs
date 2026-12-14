@@ -10,7 +10,8 @@ it at the game's size under mod/art/textures/ui/session/portraits/:
 
     technologies/<civ>/<name>.png       128 x 128
     units/lbk/<template>.png            256 x 256
-    structures/lbk/<template>.png       256 x 256
+    structures/<civ>/<template>.png     256 x 256 (other civilisations: modelled scenes,
+                                        `structure()` in tech_icons.py)
 
     tools/make_portraits.py [--blender /usr/sbin/blender] [--keep DIR] [NAME ...]
 

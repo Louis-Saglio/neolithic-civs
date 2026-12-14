@@ -59,6 +59,7 @@ def build_kurgan(atlas):
     stone_ring(b, atlas, KURGAN_R + 1.4, 18, 0.9, seed=2010)
     # Offerings at the foot: a hearth for the funeral feast is a prop point.
     b.prop_point("hearth", (0.0, -KURGAN_R - 3.0, 0.2))
+    b.prop_point("garrisoned", (2.6, -KURGAN_R - 2.2, 0.0))  # the actor's garrison flag, beside the hearth
     return b
 
 
@@ -107,6 +108,7 @@ def build_great_kurgan(atlas):
     for k, (x, y, r, hh) in enumerate(SATELLITES):
         dome(b, atlas, "earth", x, y, r, r, hh, seed=2250 + k, lump=0.06, sides=14, stacks=4)
     b.prop_point("hearth", (0.0, -GREAT_R - 4.0, 0.2))
+    b.prop_point("garrisoned", (3.0, -GREAT_R - 3.0, 0.0))
     return b
 
 

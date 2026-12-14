@@ -307,8 +307,12 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
   (`neolithic_art/ao.py`); the actor passes it as `aoTex` with
   `player_trans_ao_norm_spec.xml`, which darkens the ambient light under
   eaves, at wall feet and between stacked things. Bakes are cached by a hash
-  of the mesh (`neolithic_art/ao_cache.json`): an unchanged mesh is not
-  baked again.
+  of the mesh, its unwrap and the texture written
+  (`neolithic_art/ao_cache.json`): an unchanged mesh is not baked again.
+  The map is floored at 0.35: the shader multiplies the ambient light by
+  it, and a dark daub under a deep eave would otherwise turn black. Only
+  the baked mesh and the ground occlude during a bake (a structure script
+  builds all its meshes in one scene at the same origin).
 - **Decals** are painted in the model frame and turned by π like the
   meshes, so that pits and ash fall under what the mesh puts there.
 - **Prop points** are empty `prop-<name>` nodes of the COLLADA file
@@ -342,7 +346,7 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
 | Ditch and palisade | 39, 26, 14 × 12 m | weathered split oak stakes 6.4 m high, touching, bound by withies; behind them a bank of the ditch's spoil 2.5 m high, where the turret points stand (template Z −1.4 and −2.5: negative Z is the bank's side); the V-ditch on the outer side (decal) and a low spoil heap on its lip; the ditch stops 1.6 m short of each end, so that joints are causeways |
 | Corner post | 12 × 12 m | a closed ring of stakes as tall as the wall round an earth platform, a post of 10.5 m with a hide in the owner's colour |
 | Screened gate | 39 × 12 m | the palisade turned outwards on both sides of a 12 m passage into wings 7 m long (crab-claw, with their own obstructions `WingLeft`/`WingRight`), the gate posts at their tips; two wattle hurdles, a prop at the `leaves` point that the gate's `gate_opening`/`gate_closing` animations swap (a variant's prop replaces the others at its point, so not at `root`, which holds the decal) |
-| Emmer field | 28 × 28 m | rows of emmer to a person's chest, tufts of peas and lentils, a strip of blue-flowered flax: alpha-tested cards swaying in the wind, with their own texture and actor (`field_crop`, `neolithic_art/lbk_crop.py`); a low fence |
+| Emmer field | 28 × 28 m | rows of emmer to a person's chest, tufts of peas and lentils, a strip of blue-flowered flax: alpha-tested cards swaying in the wind, with their own texture and actor (`field_crop`, `neolithic_art/lbk_crop.py`), every card vertex with the normal straight up (both faces take the same light at any rotation) and the lower half of the emmer strip solid (no see-through at a distance); a low fence |
 | River landing | 22 × 22 m | a log jetty of 6 × 14 m on posts towards the water (the front: the engine checks that a dock's front is in water), a dugout moored to it, a pole with a painted hide, a dugout being hollowed by fire on the bank, a fish rack, a net drying, paddles |
 
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
@@ -461,6 +465,7 @@ portraits, at the game's sizes, under `mod/art/textures/ui/session/portraits/`:
 | Units | the actor of `units/lbk/<template>`: people as busts, each at its own moment of an animation and angle (`BUSTS` in `tools/blender/portrait_scenes.py`), animals and the dugout whole | `units/lbk/<template>.png`, 256 px |
 | Structures | the actor of `structures/lbk/<template>`, three-quarter view from the front left | `structures/lbk/<template>.png`, 256 px |
 | Vehicles of other civilisations | the actor of each template of `EXTRA` in `tools/blender/portrait_scenes.py` (the Yamnaya wagons, the Trypillia ox sledge), seen from behind the vehicle with its team beyond | `units/<civ>/<template>.png`, 256 px |
+| Structures of other civilisations | a modelled scene registered with `structure(name, civ)` in `tools/blender/tech_icons.py` (the Yamnaya Carved stela, Great kurgan, Exchange ground, Smith's hearth), lit like the technology icons | `structures/<civ>/<template>.png`, 256 px |
 
 ```sh
 tools/make_portraits.py                                  # everything (about two minutes)

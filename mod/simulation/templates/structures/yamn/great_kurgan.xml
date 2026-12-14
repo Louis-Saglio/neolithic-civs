@@ -24,7 +24,7 @@
     <GenericName>Great kurgan</GenericName>
     <SpecificName>Great kurgan</SpecificName>
     <History>A class 1 mound, 50 m and more across (Utyevka I reaches 110 m), ringed by a ditch and a circle of stones, with a dismantled wagon at the centre of its grave.</History>
-    <Icon>structures/wonder.png</Icon>
+    <Icon>structures/yamn/great_kurgan.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="42.0" depth="42.0"/>

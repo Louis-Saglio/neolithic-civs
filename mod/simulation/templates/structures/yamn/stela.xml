@@ -36,7 +36,7 @@
     <SpecificName>Carved stela</SpecificName>
     <Tooltip>Build within 30 m of a Kurgan. At most 5. Soldiers within 40 m +1 capture attack and +10 % melee attack.</Tooltip>
     <History>A stone slab with a face, a belt, hair down the back, a bow, a mace and axes in relief, set up before it was reused to cover a grave.</History>
-    <Icon>structures/statue.png</Icon>
+    <Icon>structures/yamn/stela.png</Icon>
     <VisibleClasses datatype="tokens">Monument</VisibleClasses>
     <Requirements>
       <Techs datatype="tokens">yamn_carved_stelae</Techs>

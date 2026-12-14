@@ -59,6 +59,18 @@ def scene(name, civ=None, **view):
     return register
 
 
+def structure(name, civ, **view):
+    """Register a modelled structure portrait (for buildings shown with a 0 A.D. model, or whose model alone
+    reads poorly at icon size): rendered to `structures/<civ>/<name>.png` at 256 px, with the technology
+    icons' lighting, and set as the Icon of `structures/<civ>/<name>.xml`."""
+
+    def register(fn):
+        SCENES[f"structures/{civ}/{name}"] = (fn, view)
+        return fn
+
+    return register
+
+
 # ---------------------------------------------------------------- shared props
 
 
@@ -3583,3 +3595,91 @@ def _tryp_joint_decisions(p):
     actor("units/neolithic/tryp/elder_male.xml", (0.0, 1.7, 0), heading=0)
     actor("units/neolithic/tryp/elder_female.xml", (-1.7, 0.4, 0), heading=-70)
     actor("units/neolithic/tryp/elder_male.xml", (1.7, 0.3, 0), heading=70)
+
+
+# ---------------------------------------------------------------- Yamnaya structure portraits
+
+
+@structure("stela", "yamn", frame={"azimuth": -24, "elevation": 14})
+def _yamn_stela_portrait(p):
+    # The Carved stela: the anthropomorphic stone of the technology icon, with an offering pot and red ochre
+    # at its foot (a marble bust was the 0 A.D. leftover).
+    _yamn_carved_stelae(p)
+    group(yamn_pot(p, 0.16), loc=(0.3, -0.16, 0))
+    ochre = blob("ochre", 0.12, p["ochre"], seed=7, squash=(1.3, 0.8, 0.05), rough=0.2)
+    place(ochre, (-0.12, -0.2, 0.0))
+
+
+@structure("great_kurgan", "yamn", frame={"azimuth": -30, "elevation": 26})
+def _yamn_great_kurgan_portrait(p):
+    # The Great kurgan: a class 1 mound in its ring of standing stones and ditch, two smaller mounds at its
+    # foot, a stela facing the viewer.
+    g = ground_block("ground", (3.4, 3.4, 0.1), p["grass"])
+    nofit(g)
+    kurgan(p, 1.0, 0.55, seed=21)
+    for k, (x, y, r, h) in enumerate([(-1.05, -0.85, 0.28, 0.12), (1.05, -0.8, 0.22, 0.1)]):
+        place(kurgan(p, r, h, seed=30 + k), (x, y, 0))
+    ditch = tube("ditch", arc_points(1.32, 0, 360, 96, z=0.0), 0.08, p["fill"], segments=10, caps=False)
+    ditch.scale = (1, 1, 0.12)
+    rng = random.Random(9)
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        s = knapped_stone("stone", 0.085, p["granite"], seed=k, squash=(0.6, 0.4, 1.4), cuts=6)
+        place(s, (1.15 * math.cos(a), 1.15 * math.sin(a), 0.07), (rng.uniform(-8, 8), 0, math.degrees(a)))
+    slab = prism("stela", [(-0.07, 0), (0.07, 0), (0.075, 0.26), (0.0, 0.31), (-0.075, 0.26)][::-1], 0.04, p["granite"])
+    place(slab, (0.0, -1.0, 0), (90, 0, 0))
+
+
+@structure("exchange_ground", "yamn", frame={"azimuth": -20, "elevation": 42})
+def _yamn_exchange_ground_portrait(p):
+    # The Exchange ground: goods laid out on hides between the herders' camp and the visitors (pots of
+    # soured milk, a bundle of hides, copper rings), a wagon wheel for the herders who came by wagon.
+    dark_hide = material("dark_hide", (104, 70, 44), (64, 42, 28), scale=5, rough=0.85, bump=0.2)
+    for k, (x, y, rot) in enumerate([(-0.32, 0.0, 8), (0.3, 0.05, -12)]):
+        hide = hide_sheet(p, 0.55, 0.42, seed=10 + k, sag=0.004, mat=dark_hide if k == 0 else None)
+        place(hide, (x, y, -0.005), (0, 0, rot))
+    group(yamn_pot(p, 0.24), loc=(-0.42, 0.1, 0))
+    group(yamn_pot(p, 0.17), loc=(-0.22, -0.08, 0))
+    for k in range(3):
+        roll = cylinder("hide_roll", 0.05, 0.36, p["hide"], loc=(0.3, 0.18 - 0.09 * k, 0.05), rot=(0, 90, 6 * k))
+        del roll
+    ring_mat = copper_mat()
+    for k in range(3):
+        ring = tube("ring", arc_points(0.045, 0, 330, 20, z=0.0), 0.007, ring_mat, segments=6)
+        place(ring, (0.22 + 0.1 * k, -0.12, 0.01))
+    wheel = plank_wheel(p, radius=0.26, thickness=0.05, seed=4)
+    group(wheel if isinstance(wheel, list) else [wheel], loc=(0.62, 0.38, 0.26), rot=(0, 0, -30))
+
+
+@structure("smiths_hearth", "yamn", frame={"azimuth": -22, "elevation": 30})
+def _yamn_smiths_hearth_portrait(p):
+    # The Smith's hearth: a stone-lined pit of glowing charcoal with a crucible in it, the open stone mould of
+    # an axe beside it, a blowpipe of reed, a copper awl and ore.
+    rng = random.Random(3)
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        s = knapped_stone("hearth_stone", 0.07, p["granite"], seed=40 + k, squash=(1.0, 0.8, 0.6), cuts=6)
+        place(s, (0.26 * math.cos(a), 0.26 * math.sin(a), 0.02), (0, 0, rng.uniform(0, 180)))
+    charcoal = blob("charcoal", 0.23, p["fill"], seed=2, squash=(1.0, 1.0, 0.12), rough=0.3, freq=5)
+    place(charcoal, (0, 0, 0.0))
+    for k in range(7):
+        a = 2 * math.pi * k / 7 + rng.uniform(-0.3, 0.3)
+        ember = blob("ember", 0.04, p["ember"], seed=50 + k, squash=(1.0, 0.8, 0.5), rough=0.3)
+        place(ember, (0.14 * math.cos(a), 0.14 * math.sin(a), 0.02))
+    crucible = vessel("crucible", [(0.0, 0.0), (0.05, 0.0), (0.075, 0.04), (0.08, 0.08)], p["clay_dark"], wall=0.01)
+    place(crucible, (0.0, 0.0, 0.03))
+    melt = cylinder("melt", 0.068, 0.004, p["ember"], loc=(0.0, 0.0, 0.098), segments=32)
+    del melt
+    for part in flame(p, 0.18, seed=5):
+        place(part, (part.location.x - 0.1, part.location.y + 0.08, part.location.z + 0.02))
+    mould = box("mould", (0.2, 0.28, 0.06), p["sandstone"], loc=(0.42, -0.12, 0.03), bevel=0.01)
+    hollow = prism("hollow", [(-0.035, -0.1), (0.035, -0.1), (0.055, 0.09), (-0.055, 0.09)], 0.04, p["dark"])
+    place(hollow, (0.42, -0.12, 0.065))
+    boolean(mould, hollow)
+    axe = prism("axe", [(-0.03, -0.09), (0.03, -0.09), (0.05, 0.08), (-0.05, 0.08)], 0.02, copper_mat())
+    place(axe, (0.15, -0.36, 0.0), (0, 0, 30))
+    tube("blowpipe", [(-0.5, -0.3, 0.02), (-0.2, -0.12, 0.06)], 0.012, p["hazel"], segments=8)
+    malachite = material("malachite", (54, 150, 100), (20, 80, 56), scale=20, rough=0.4, bump=0.5)
+    for k in range(4):
+        ore = knapped_stone("ore", 0.04, malachite, seed=60 + k, cuts=5)
+        place(ore, (-0.4 + 0.07 * k, 0.25 + 0.03 * (k % 2), 0.02))

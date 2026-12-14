@@ -9,9 +9,11 @@ material `player_trans_ao_norm_spec.xml`, whose shader multiplies the ambient li
 by it (shaders/glsl/common/shading.h).
 
 A bake takes tens of seconds, so it is cached: `ao_cache.json` (next to this file)
-keeps a hash of each mesh and of the bake settings, and a mesh whose hash and
-texture are unchanged keeps its texture. The unwrap is redone every time (it is
-deterministic and the COLLADA file needs it).
+keeps a hash of each mesh, its unwrap and the bake settings, plus a hash of the
+texture written; a mesh whose hash and texture are unchanged keeps its texture.
+The unwrap is redone every time (it is deterministic and the COLLADA file needs
+it). Every other object of the scene is hidden during a bake: a structure script
+builds all its meshes in one scene, at the same origin.
 """
 
 from __future__ import annotations
@@ -26,12 +28,15 @@ import numpy as np
 
 CACHE = Path(__file__).with_name("ao_cache.json")
 SETTINGS = {
-    "version": 3,
+    "version": 5,
     "samples": 64,
     "distance": 4.0,
     "margin": 8,
     "ground": True,
-    "contrast": 1.15,
+    "contrast": 1.0,
+    # Lowest value written: the engine multiplies the ambient light by the map, and a dark texture (daub under
+    # the eaves, the palisade's inner face) times a deep occlusion turns black.
+    "floor": 0.35,
     "blur": 1.0,  # px: occlusion is smooth, the bake's noise is not (and compresses badly)
     "levels": 32,  # grey levels kept: the PNG stays a third of the size, no banding shows in game
 }
@@ -43,11 +48,19 @@ def _mesh_hash(obj) -> str:
     mesh.vertices.foreach_get("co", co)
     loops = np.empty(len(mesh.loops), dtype=np.int64)
     mesh.loops.foreach_get("vertex_index", loops)
+    # The unwrap too: a texture baked for another layout of the same mesh puts other faces' shading on the roof.
+    uv = np.empty(len(mesh.loops) * 2)
+    mesh.uv_layers["ao"].data.foreach_get("uv", uv)
     h = hashlib.sha256()
     h.update(np.round(co, 4).tobytes())
     h.update(loops.tobytes())
+    h.update(np.round(uv, 4).tobytes())
     h.update(json.dumps(SETTINGS, sort_keys=True).encode())
     return h.hexdigest()[:24]
+
+
+def _file_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
 def unwrap(obj) -> None:
@@ -75,7 +88,7 @@ def bake(obj, path: Path, size: int) -> bool:
     unwrap(obj)
     digest = _mesh_hash(obj)
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-    if path.exists() and cache.get(path.stem) == digest:
+    if path.exists() and cache.get(path.stem) == f"{digest}:{_file_hash(path)}":
         return False
 
     scene = bpy.context.scene
@@ -118,7 +131,12 @@ def bake(obj, path: Path, size: int) -> bool:
             vert.co += offset
     bm.to_mesh(target.data)
     bm.free()
-    obj.hide_render = True
+    # Only the building and the ground may occlude: a structure script builds all its meshes in one scene, at
+    # the same origin, and the roof of the Longhouse's stage 1 standing inside the stage 2 bake stained its
+    # roof with black shards wherever the two thatch surfaces cross.
+    hidden = [o for o in scene.objects if o not in (target, ground) and not o.hide_render]
+    for o in hidden:
+        o.hide_render = True
 
     image = bpy.data.images.new(f"{path.stem}_bake", size, size, alpha=False, float_buffer=True)
     material = bpy.data.materials.new(f"{path.stem}_bake")
@@ -140,6 +158,7 @@ def bake(obj, path: Path, size: int) -> bool:
     image.pixels.foreach_get(pixels)
     ao = pixels.reshape(size, size, 4)[::-1, :, 0]  # Blender rows run upwards
     ao = np.clip(ao, 0.0, 1.0) ** SETTINGS["contrast"]
+    ao = SETTINGS["floor"] + (1.0 - SETTINGS["floor"]) * ao
     from PIL import Image, ImageFilter
 
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -148,9 +167,13 @@ def bake(obj, path: Path, size: int) -> bool:
     grey = grey.point(lambda v: v // step * step + step // 2)
     grey.convert("RGB").save(path, optimize=True)
 
-    obj.hide_render = False
+    for o in hidden:
+        o.hide_render = False
     bpy.data.objects.remove(target)
     bpy.data.objects.remove(ground)
-    cache[path.stem] = digest
+    # The texture's own hash is kept too: a map written by another run (an older mesh, a parallel build) no
+    # longer matches and is baked again.
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    cache[path.stem] = f"{digest}:{_file_hash(path)}"
     CACHE.write_text(json.dumps(dict(sorted(cache.items())), indent=1) + "\n")
     return True

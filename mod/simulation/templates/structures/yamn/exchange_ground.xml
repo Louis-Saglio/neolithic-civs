@@ -18,7 +18,7 @@
     <SpecificName>Exchange ground</SpecificName>
     <Tooltip>Barter; trains Trade wagons; exchange technologies.</Tooltip>
     <History>A meeting place at a river crossing of the Dnieper or the Don; its form is a hypothesis.</History>
-    <Icon>structures/market.png</Icon>
+    <Icon>structures/yamn/exchange_ground.png</Icon>
   </Identity>
   <Trainer>
     <Entities datatype="tokens" replace="">

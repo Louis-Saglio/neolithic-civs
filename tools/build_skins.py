@@ -17,8 +17,8 @@ art is CC-BY-SA 3.0, and so are these derivatives.
 
 Texture conventions (shaders/glsl/model_common.fs): alpha 0 = tinted with the
 owner's colour. Vanilla paints a whole tunic that way. Here the clothes are
-undyed linen and tanned hide, and only a woven hem band, a sash or a mantle is
-player-coloured.
+undyed linen and tanned hide, and only a woven hem band, a sash, a hip wrap or a
+mantle's dyed part is player-coloured, with folds painted in greys under the colour.
 
 Skins (clothing is not preserved from the LBK: linen or bast and hide are the
 dossier's hypothesis, docs/research/linear-pottery.md section 4.2):
@@ -27,23 +27,23 @@ dossier's hypothesis, docs/research/linear-pottery.md section 4.2):
 |---|---|---|---|
 | lbk_tunic_NN | germ/tunic_legwraps_01_0N | m_tunic_short | grey-beige linen tunic |
 | lbk_tunic_ochre_NN | the same | m_tunic_short | the tunic with ochre chevrons on the chest |
-| lbk_leather_NN | the same | m_tunic_short | a tunic of brown leather |
-| lbk_vest_NN | gaul/pants_basic_01 | m_pants | bare arms, a sleeveless hide vest |
+| lbk_leather_NN | the same | m_tunic_short | a tunic of brown leather, a broad dyed hem and a sash |
+| lbk_vest_NN | gaul/pants_basic_01 | m_pants | bare arms, a sleeveless hide vest, a dyed hip wrap |
 | lbk_vest_ochre_NN | the same | m_pants | the vest, ochre stripes on the arms |
-| lbk_raider_NN | the same | m_pants | bare torso painted with ochre stripes |
+| lbk_raider_NN | the same | m_pants | bare torso painted with ochre stripes, a dyed hip wrap |
 | lbk_dress_NN | germ/dress_female_01_01 | f_dress | linen dress, hide belt and pouch |
 
 Every man wears hide leggings, bast or hide bindings, a plain twisted hide belt
-(vanilla's studded buckle read as metal) and a player-coloured hem or sash.
+(vanilla's studded buckle read as metal) and a player-coloured hem, sash or hip wrap.
 
 Mantles (units/neolithic/lbk/capes/*, vanilla's skinned capes re-skinned):
 
 | skin | cape mesh | look |
 |---|---|---|
-| lbk_cape_wrap | cape_hd_cav | tanned hide over the shoulders and back (ranks) |
-| lbk_cape_wolf | cape_hd_medium | grey wolf skin, player-coloured edge (Veteran) |
-| lbk_cape_fur | cape_hd_medium | brown fur, player-coloured edge (Disc-mace bearer) |
-| lbk_cape_hero | cape_hd_ragged | hide painted in the owner's colour, ochre chevrons, fur collar |
+| lbk_cape_wrap | cape_hd_cav | tanned hide over the shoulders and back, player-coloured edge (ranks) |
+| lbk_cape_wolf | cape_hd_medium | grey wolf skin, wide player-coloured lining (Veteran) |
+| lbk_cape_fur | cape_hd_medium | brown fur, wide player-coloured lining (Disc-mace bearer) |
+| lbk_cape_hero | cape_hd_ragged | hide, its lower half dyed in the owner's colour, ochre chevrons, fur collar |
 | lbk_cape_elder(_f) | cape_hd_medium, f_cape_medium | old grey hide, player-coloured edge |
 
 Faces with red ochre (props/head/neolithic/ochre_<face>.png): the vanilla face
@@ -72,10 +72,12 @@ GAME_ZIP = Path("/usr/share/0ad/data/mods/public/public.zip")
 # up the image's rows): the short tunic's skirt ends at row 224 of the body block; the dress's lower
 # skirt lives in the top-left block (rows 0-63, left half), where vanilla itself paints a trim.
 TUNIC_HEM = (slice(210, 224), slice(0, 256))
+LEATHER_HEM_ROWS = slice(194, 224)
 DRESS_HEM = (slice(36, 50), slice(0, 124))
 # The male layout: belt rows, the leggings, bindings and shoes of the top strip, the arms.
 BELT_ROWS = slice(166, 192)
 SASH_ROWS = slice(160, 177)
+HIP_WRAP_ROWS = slice(160, 214)  # waist (2.65) to upper thigh (1.95) on the 3.8 m body
 LEGGINGS = (slice(0, 64), slice(0, 40))
 BINDINGS = (slice(0, 64), slice(40, 82))
 SHOES = (slice(0, 64), slice(82, 128))
@@ -160,6 +162,16 @@ def hem_band(rgba: np.ndarray, band: tuple[slice, slice]) -> None:
     rows, cols = band
     rgba[rows, cols, :3] = np.clip(luminance(rgba[rows, cols, :3])[..., None] * 0.35 + 0.65, 0, 1)
     rgba[rows, cols, 3] = 0.0
+
+
+def dyed(rgba: np.ndarray, mask: np.ndarray, seed: int, low: float = 0.6) -> None:
+    """Make `mask` player-coloured cloth (alpha 0) with folds and weave in greys from `low` to 1: the engine
+    multiplies the owner's colour by these greys, and an even white renders as flat plastic."""
+    folds = noise(mask.shape, seed, cells=(8, 20), stretch=(6, 1))  # vertical folds: few cells down the rows
+    weave = noise(mask.shape, seed + 1, cells=(60, 110))
+    grey = low + (1 - low) * np.clip(0.75 * folds + 0.25 * weave, 0, 1)
+    rgba[mask, :3] = grey[mask][:, None]
+    rgba[mask, 3] = 0.0
 
 
 def save(rgba: np.ndarray, directory: Path, name: str) -> None:
@@ -272,6 +284,10 @@ def tunic_base(n: int, cloth_colour, contrast: float = 0.5, leather: bool = Fals
     rgb = cord_belt(rgb, BELT_ROWS, img[..., 3], tuple(np.array(LEATHER[n - 1]) * 0.85))
     rgba = np.concatenate([rgb, np.ones_like(img[..., :1])], axis=-1)
     hem_band(rgba, TUNIC_HEM)
+    if leather:
+        # The champions' leather tunic: a broad dyed hem and a sash, colour mass for the battle.
+        dyed(rgba, region(cloth.shape, LEATHER_HEM_ROWS), 60 + n)
+        dyed(rgba, region(cloth.shape, SASH_ROWS), 64 + n)
     return rgba
 
 
@@ -311,9 +327,9 @@ def pants_base(n: int, vest: bool, seed: int) -> np.ndarray:
         edge = texture_maps.grow(~cut, 2) & cut & region(shape, slice(64, 140))
         rgb[edge] *= 0.6
     rgba = np.concatenate([rgb, np.ones_like(img[..., :1])], axis=-1)
-    rows = SASH_ROWS
-    rgba[rows, :, :3] = np.clip(luminance(rgba[rows, :, :3])[..., None] * 0.3 + 0.62, 0, 1)
-    rgba[rows, :, 3] = 0.0
+    # A broad hip wrap in the owner's colour, from the waist to mid-thigh: a sash alone is too thin to tell
+    # the sides apart in a battle.
+    dyed(rgba, region(shape, HIP_WRAP_ROWS), seed + 4)
     return rgba
 
 
@@ -384,12 +400,11 @@ def cape(name: str, mesh: str, paint) -> None:
     save(rgba, CAPES_OUT, name)
 
 
-def with_edge(rgb, height, alpha_edge: float, edge_colour=(0.8, 0.8, 0.8)) -> np.ndarray:
-    """RGBA from a pelt or hide, the hem band (below `alpha_edge` of the height) player-coloured."""
+def with_edge(rgb, height, alpha_edge: float, seed: int = 300) -> np.ndarray:
+    """RGBA from a pelt or hide, the hem band (below `alpha_edge` of the height) a player-coloured lining
+    with folds."""
     rgba = np.concatenate([rgb, np.ones((*rgb.shape[:2], 1))], axis=-1)
-    edge = height < alpha_edge
-    rgba[edge, :3] = np.array(edge_colour) * (0.9 + 0.1 * luminance(rgb[edge]))[:, None]
-    rgba[edge, 3] = 0.0
+    dyed(rgba, height < alpha_edge, seed)
     return rgba
 
 
@@ -397,20 +412,22 @@ def mantles() -> None:
     def wrap(height, covered):  # noqa: ARG001 (one signature for every painter)
         hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), (0.46, 0.33, 0.21), 201, 0.3)
         hide *= (0.75 + 0.25 * np.clip(height * 3, 0, 1))[..., None]  # the hem darker
-        return np.concatenate([hide, np.ones((*height.shape, 1))], axis=-1)
+        return with_edge(hide, height, 0.12, seed=301)  # a dyed edge: the ranks' colour seen from behind
 
     def wolf(height, covered):  # noqa: ARG001 (one signature for every painter)
         rgb = fur(height.shape, 210, (0.16, 0.15, 0.14), (0.62, 0.58, 0.52))
-        return with_edge(rgb, height, 0.1)
+        return with_edge(rgb, height, 0.24, seed=302)  # a wide lining: the champions' colour mass
 
     def brown(height, covered):  # noqa: ARG001 (one signature for every painter)
         rgb = fur(height.shape, 220, (0.13, 0.08, 0.05), (0.52, 0.36, 0.22), spots=0.35)
-        return with_edge(rgb, height, 0.1)
+        return with_edge(rgb, height, 0.24, seed=303)
 
     def hero(height, covered):
         # A hide painted in the owner's colour (alpha 0), with a collar of dark fur and a hide edge.
-        hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), (0.8, 0.78, 0.74), 230, 0.25)
-        rgba = np.concatenate([hide, np.zeros((*height.shape, 1))], axis=-1)
+        # The lower part dyed (with folds, not a flat fill), the upper part the hide's own colour.
+        hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), (0.52, 0.4, 0.28), 230, 0.25)
+        rgba = np.concatenate([hide, np.ones((*height.shape, 1))], axis=-1)
+        dyed(rgba, height < 0.5, 304)
         collar = height > 0.86
         pelt = fur(height.shape, 231, (0.08, 0.06, 0.05), (0.36, 0.28, 0.2))
         rgba[collar, :3] = pelt[collar]
@@ -430,7 +447,7 @@ def mantles() -> None:
 
     def elder(height, covered):  # noqa: ARG001 (one signature for every painter)
         hide = hide_grain(np.zeros((*height.shape, 3)), np.ones(height.shape, bool), (0.42, 0.37, 0.3), 240, 0.3)
-        return with_edge(hide, height, 0.08)
+        return with_edge(hide, height, 0.08, seed=305)
 
     cape("lbk_cape_wrap", "cape_hd_cav", wrap)
     cape("lbk_cape_wolf", "cape_hd_medium", wolf)

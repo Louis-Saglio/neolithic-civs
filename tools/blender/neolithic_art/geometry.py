@@ -71,6 +71,7 @@ class _Face:
     smooth: Hashable | None  # faces sharing a smoothing key share vertex normals
     normal: np.ndarray = field(default_factory=lambda: np.zeros(3))
     area: float = 0.0
+    up_normals: bool = False  # vertex normals straight up (+Z), as vegetation cards have
 
 
 class MeshBuilder:
@@ -103,12 +104,16 @@ class MeshBuilder:
         uvs: Sequence[tuple[float, float]],
         smooth: Hashable | None = None,
         outward_from: Point | None = None,
+        up_normals: bool = False,
     ) -> None:
         """Add one convex polygon.
 
         If `outward_from` is given the winding is flipped when needed so that
         the face normal points away from that point (convenient for closed
         convex solids). `smooth` is a key: faces sharing it get averaged normals.
+        `up_normals` gives every corner the normal +Z (Z is up in authoring and stays
+        so under `rotate_z`): both faces of a card then take the same light at any
+        rotation, as the vertical cards of 0 A.D.'s own crops and grass do.
         """
         pts = [np.asarray(p, dtype=np.float64) for p in points]
         uv = list(uvs)
@@ -132,7 +137,7 @@ class MeshBuilder:
             pts.reverse()
             uv.reverse()
             normal = -normal
-        self._faces.append(_Face(pts, uv, smooth, normal, area))
+        self._faces.append(_Face(pts, uv, smooth, normal, area, up_normals))
 
     def quad(self, a: Point, b: Point, c: Point, d: Point, uv: UVRect, **kwargs) -> None:
         """A quad a-b-c-d (CCW from outside); the UV rect maps a→(u0,v0), b→(u1,v0), c→(u1,v1), d→(u0,v1)."""
@@ -461,7 +466,9 @@ class MeshBuilder:
                     vert_ids[k] = len(verts)
                     verts.append(tuple(p))
                 ids.append(vert_ids[k])
-                if face.smooth is not None:
+                if face.up_normals:
+                    n = np.array([0.0, 0.0, 1.0])
+                elif face.smooth is not None:
                     n = accum[(k, face.smooth)]
                     n = n / (np.linalg.norm(n) or 1.0)
                 else:
