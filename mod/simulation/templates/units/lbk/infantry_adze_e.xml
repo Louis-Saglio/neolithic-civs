@@ -5,6 +5,6 @@
   </Identity>
   <Promotion disable=""/>
   <VisualActor>
-    <Actor>units/neolithic/lbk/adze_male.xml</Actor>
+    <Actor>units/neolithic/lbk/adze_e.xml</Actor>
   </VisualActor>
 </Entity>

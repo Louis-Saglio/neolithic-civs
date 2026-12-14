@@ -15,6 +15,6 @@
     <Icon>units/germ/hero_teutobod.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/lbk/bow_male.xml</Actor>
+    <Actor>units/neolithic/lbk/hero_raid_leader.xml</Actor>
   </VisualActor>
 </Entity>

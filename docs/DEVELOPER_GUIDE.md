@@ -53,12 +53,17 @@ civilisation code (`lbk_`).
 | `tools/play.sh [--quick]` | Starts 0 A.D. with the mod (`--quick`: autostart against Petra). |
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
-| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every gathering unit actor has the animations of every resource subtype. |
+| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every Linear Pottery unit's actor has an animation for each action its template allows (gather and approach per resource subtype, attack per type, build, heal, walk, run, death). |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
 | `tools/make_icons.py` | Draws the Flint resource icons, the emblem and its background. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (granary, palisade, pen, work camp, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/build_meshes.py` | Repeats the Woikos palisade into the ditch pieces. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
+| `tools/build_skins.py` | Re-dyes 0 A.D.'s citizen textures into the Linear Pottery clothes (linen, hide) and faces (ochre). |
+| `tools/build_actors.py` | Writes the actors and variants of the Linear Pottery people: one actor per unit and rank, an animation and a tool for every action; the dugout and its crew. |
+| `tools/build_fauna.py` | Scales and recolours 0 A.D.'s animals into the herd dog and the small livestock of the first farmers. |
+| `tools/build_animations.py` | Makes new animations by editing the keyframes of 0 A.D.'s (reaping with the sickle). |
+| `tools/pyrogenesis_files.py` | Reads and writes the engine's `.pmd` meshes and `.psa` animations (used by the tools above). |
 | `tools/build_art.py [model...]` | Runs the Blender model scripts of `tools/blender/` headless into `mod/art` (section Art). |
 | `tools/art-preview/preview.py` | Shows actors, rows of units or units at work (`--scene`) in a game window and screenshots them (section Art). |
 | `tools/make_portraits.py [name...]` | Renders the Linear Pottery portraits (technologies, units, structures) with Blender (section Art, Portraits). |
@@ -255,7 +260,9 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure).
   meshes, so that pits and ash fall under what the mesh puts there.
 - **Prop points** are empty `prop-<name>` nodes of the COLLADA file
   (`MeshBuilder.prop_point`): `smoke` above the hearth, `garrisoned` for the
-  garrison flag, `smoke` and `embers` on ruins.
+  garrison flag, `smoke` and `embers` on ruins. The converter turns these
+  nodes from `Y_UP` to Z-up like the mesh, their rotation included, so the
+  writer gives each node the opposite turn: a prop stands upright.
 - **Destruction.** A building dies with 0 A.D.'s
   `structures/destruction_<size>.xml` (dust and smoke), then its template's
   `Health/SpawnEntityOnDeath` places `rubble/rubble_lbk_<name>`: the burnt
@@ -285,6 +292,31 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure).
 building's real template (owned, so with the player colour; `--bare` shows
 the actor alone) next to vanilla women.
 
+### People and animals
+
+People are 0 A.D.'s skeletal citizens re-dressed, so every vanilla animation
+keeps working: textures from `tools/build_skins.py`, heads, worn ornaments and
+hand-held tools (`tools/blender/lbk_tools.py`, one atlas) put together by
+`tools/build_actors.py`, whose docstring has the table of looks (rank and role
+read from the *Spondylus* necklace, the shell buckle, ochre, the heavier adze,
+the heroes' own props). The engine picks an actor's variant by the name of
+what the unit does (`gather_<subtype>`, `approach_<subtype>`, `carry_<type>`,
+`attack_<type>`, `build`, `heal`, `death`...); each such variant gives the
+animation and replaces what the hands hold.
+
+The engine loads a `.psa` animation or a `.pmd` mesh directly when no
+`.dae` of the same name exists. A `.psa` stores each bone's transform in model
+space, frame by frame (`CSkeletonAnimDef::BuildBoneMatrices` uses a key
+alone), so:
+
+- a smaller animal is a vanilla mesh and its animations with every position
+  multiplied by one factor (`tools/build_fauna.py`); walk and run speeds are
+  divided by it;
+- a new pose turns a limb's bones about its joint in every frame
+  (`tools/build_animations.py`, bone names from `art/skeletons/biped.xml`).
+
+Both write only the derived files; the sources stay in `public.zip`.
+
 ### Previewing
 
 `tools/art-preview/preview.py` copies `mod/` into an isolated HOME next to the
@@ -295,14 +327,19 @@ The copy lets files change while the game runs.
 ```sh
 tools/art-preview/preview.py --row units/britons/citizen_female.xml units/neolithic/lbk/adze_male.xml
 tools/art-preview/preview.py --row "units/lbk/infantry_adze_b|" "units/lbk/cow|"   # templates, with a '|'
-tools/art-preview/preview.py --scene work      # real units at work (tools/art-preview/scenes.py)
+tools/art-preview/preview.py --scene work_woman  # real units at work (tools/art-preview/scenes.py)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
 tools/art-preview/preview.py --row "structures/lbk/storage_pits|" --show-gui --select 0   # selection panel
 ```
 
 The first run after a texture change can show placeholder textures (the engine
 converts PNGs in the background): run it twice. The camera pivot stays on the
-ground; the scenes shift it along the view so that people are framed.
+ground; the scenes and the row shots (`portrait`, `bust`, `row_close`) put it
+beyond the people, on the line of sight through their chests. The game's unit
+silhouettes are turned off, so units behind a bush or a rock keep their colours.
+A scene lays a foundation with a `construct` command, as a player does: a
+foundation placed by the map has no final template and the engine fails to
+draw its construction preview.
 
 ### Portraits
 

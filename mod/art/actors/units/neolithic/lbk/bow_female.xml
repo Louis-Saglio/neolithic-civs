@@ -6,8 +6,8 @@
       <mesh>skeletal/new/f_dress.dae</mesh>
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/female.xml"/>
-        <prop attachpoint="weapon_bow" actor="props/units/neolithic/bow.xml"/>
         <prop attachpoint="back" actor="props/units/neolithic/quiver_back.xml"/>
+        <prop attachpoint="weapon_bow" actor="props/units/neolithic/bow.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/weapons/arrow_back.xml"/>
       </props>
       <textures>
@@ -38,39 +38,38 @@
     <variant file="neolithic/biped/carry_food_female.xml"/>
     <variant file="neolithic/biped/carry_wood_female.xml"/>
     <variant file="neolithic/biped/carry_stone_female.xml"/>
+    <variant file="neolithic/biped/carry_metal_female.xml"/>
     <variant file="neolithic/biped/carry_meat_female.xml"/>
-    <variant file="neolithic/biped/approach_tree.xml"/>
-    <variant file="neolithic/biped/approach_grain.xml"/>
+    <variant file="neolithic/biped/approach_tree_adze.xml"/>
+    <variant file="neolithic/biped/approach_grain_sickle.xml"/>
     <variant file="neolithic/biped/approach_rock.xml"/>
+    <variant file="neolithic/biped/approach_ruins.xml"/>
     <variant file="neolithic/biped/approach_ore.xml"/>
     <variant file="neolithic/biped/approach_chert.xml"/>
     <variant file="neolithic/biped/approach_obsidian.xml"/>
     <variant file="neolithic/biped/approach_radiolarite.xml"/>
-    <variant file="neolithic/biped/approach_ruins.xml"/>
     <variant file="neolithic/biped/approach_meat.xml"/>
-    <variant file="biped/approach_fruit.xml"/>
-    <variant file="biped/approach_praise.xml"/>
+    <variant file="neolithic/biped/approach_fruit.xml"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>
     <variant file="biped/attack_capture.xml"/>
     <variant file="neolithic/biped/attack_melee_knife.xml"/>
-    <variant file="biped/attack_ranged_archer.xml"/>
+    <variant file="neolithic/biped/attack_ranged_bow.xml"/>
     <variant file="neolithic/biped/attack_slaughter.xml"/>
-    <variant file="neolithic/biped/gather_tree.xml"/>
-    <variant file="neolithic/biped/gather_grain.xml"/>
-    <variant file="neolithic/biped/gather_rock.xml"/>
-    <variant file="neolithic/biped/gather_ore.xml"/>
-    <variant file="neolithic/biped/gather_chert.xml"/>
-    <variant file="neolithic/biped/gather_obsidian.xml"/>
-    <variant file="neolithic/biped/gather_radiolarite.xml"/>
-    <variant file="neolithic/biped/gather_ruins.xml"/>
+    <variant file="neolithic/biped/gather_tree_adze_female.xml"/>
+    <variant file="neolithic/biped/gather_grain_sickle_female.xml"/>
+    <variant file="neolithic/biped/gather_rock_female.xml"/>
+    <variant file="neolithic/biped/gather_ruins_female.xml"/>
+    <variant file="neolithic/biped/gather_ore_female.xml"/>
+    <variant file="neolithic/biped/gather_chert_female.xml"/>
+    <variant file="neolithic/biped/gather_obsidian_female.xml"/>
+    <variant file="neolithic/biped/gather_radiolarite_female.xml"/>
     <variant file="neolithic/biped/gather_meat.xml"/>
-    <variant file="biped/female_gather_fruit.xml"/>
-    <variant file="biped/gather_praise.xml"/>
-    <variant file="biped/female_build.xml"/>
-    <variant file="biped/female_build_farm.xml"/>
-    <variant file="biped/death_infantry.xml"/>
+    <variant file="neolithic/biped/gather_fruit_female.xml"/>
+    <variant file="neolithic/biped/build_female.xml"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
   </group>
   <material>player_trans_norm_spec.xml</material>
 </actor>

@@ -16,6 +16,6 @@
     <WalkSpeed op="mul">1.1</WalkSpeed>
   </UnitMotion>
   <VisualActor>
-    <Actor>units/neolithic/lbk/bow_male.xml</Actor>
+    <Actor>units/neolithic/lbk/champion_bow.xml</Actor>
   </VisualActor>
 </Entity>

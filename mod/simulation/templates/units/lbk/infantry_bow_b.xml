@@ -52,6 +52,6 @@
     <Entity>units/lbk/infantry_bow_a</Entity>
   </Promotion>
   <VisualActor>
-    <Actor>units/neolithic/lbk/bow_male.xml</Actor>
+    <Actor>units/neolithic/lbk/bow_b.xml</Actor>
   </VisualActor>
 </Entity>

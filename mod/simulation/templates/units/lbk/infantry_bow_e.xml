@@ -5,6 +5,6 @@
   </Identity>
   <Promotion disable=""/>
   <VisualActor>
-    <Actor>units/neolithic/lbk/bow_male.xml</Actor>
+    <Actor>units/neolithic/lbk/bow_e.xml</Actor>
   </VisualActor>
 </Entity>

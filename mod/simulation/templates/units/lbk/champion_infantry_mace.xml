@@ -28,6 +28,6 @@
     <Category>DiscMace</Category>
   </TrainingRestrictions>
   <VisualActor>
-    <Actor>units/neolithic/lbk/adze_male.xml</Actor>
+    <Actor>units/neolithic/lbk/champion_mace.xml</Actor>
   </VisualActor>
 </Entity>

@@ -103,7 +103,10 @@ def write_dae(obj, path: Path, material: str = "neolithic", props: dict | None =
     gid = f"{name}-mesh"
     indices = " ".join(map(str, triangles.reshape(-1)))
     prop_nodes = "".join(
-        f'<node id="prop-{p}" name="prop-{p}"><translate>{x:.4f} {z:.4f} {-y:.4f}</translate></node>'
+        f'<node id="prop-{p}" name="prop-{p}"><translate>{x:.4f} {z:.4f} {-y:.4f}</translate>'
+        # The converter turns every node from Y-up to Z-up, its rotation too: undo that, or a prop stands
+        # on its back (a person lies down).
+        "<rotate>1 0 0 -90</rotate></node>"
         for p, (x, y, z) in sorted((props or {}).items())
     )
     xml = f"""<?xml version="1.0" encoding="utf-8"?>

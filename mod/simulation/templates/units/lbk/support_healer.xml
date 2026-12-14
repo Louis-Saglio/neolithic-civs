@@ -22,9 +22,10 @@
     <Tooltip>Heal units. Soldiers within 15 m need 10 % less experience to promote.</Tooltip>
     <History>An older man or woman: status came with age. Healing is a hypothesis.</History>
     <Icon>units/celt/support_healer.png</Icon>
+    <Phenotype datatype="tokens">female male</Phenotype>
   </Identity>
   <Promotion disable=""/>
   <VisualActor>
-    <Actor>units/neolithic/lbk/unarmed_male.xml</Actor>
+    <Actor>units/neolithic/lbk/elder_{phenotype}.xml</Actor>
   </VisualActor>
 </Entity>

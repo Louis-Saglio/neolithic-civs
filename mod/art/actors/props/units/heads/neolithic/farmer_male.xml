@@ -7,32 +7,32 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="face-a">
+    <variant frequency="1" name="face-celt_a">
       <textures>
         <texture file="props/head/celt_a.dds" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="face-b">
+    <variant frequency="1" name="face-celt_b">
       <textures>
         <texture file="props/head/celt_b.dds" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="face-c">
+    <variant frequency="1" name="face-celt_c">
       <textures>
         <texture file="props/head/celt_c.dds" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="face-d">
+    <variant frequency="1" name="face-celt_d">
       <textures>
         <texture file="props/head/celt_d.dds" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="face-g">
+    <variant frequency="1" name="face-celt_g">
       <textures>
         <texture file="props/head/celt_g.dds" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="face-j">
+    <variant frequency="1" name="face-celt_j">
       <textures>
         <texture file="props/head/celt_j.dds" name="baseTex"/>
       </textures>

@@ -8,4 +8,7 @@
     <Classes datatype="tokens">Pig</Classes>
     <Icon>units/lbk/pig.png</Icon>
   </Identity>
+  <VisualActor>
+    <Actor>fauna/neolithic/pig.xml</Actor>
+  </VisualActor>
 </Entity>

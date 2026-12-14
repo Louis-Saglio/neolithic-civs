@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Horned">
+      <animations>
+        <animation file="neolithic/cow/bovidae_idle_a.dae" name="Idle" speed="80" id="idle1"/>
+        <animation file="neolithic/cow/bovidae_idle_b.dae" name="Idle" speed="80" id="idle2"/>
+        <animation file="neolithic/cow/bovidae_idle_c.dae" name="Idle" speed="80" id="idle3"/>
+        <animation file="neolithic/cow/bovidae_idle_d.dae" name="Idle" speed="80" id="idle4"/>
+        <animation file="neolithic/cow/bovidae_attack.dae" name="attack_melee" speed="100"/>
+        <animation file="neolithic/cow/bovidae_walk_relax.dae" name="Walk" speed="65"/>
+        <animation file="neolithic/cow/bovidae_run.dae" name="Run" speed="9"/>
+      </animations>
+      <mesh>skeletal/neolithic/cow.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="red_brown">
+      <textures>
+        <texture file="skeletal/neolithic/cow_red_brown.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="dark_brown">
+      <textures>
+        <texture file="skeletal/neolithic/cow_dark_brown.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="black">
+      <textures>
+        <texture file="skeletal/neolithic/cow_black.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="100" name="Idle"/>
+    <variant frequency="0" name="feeding">
+      <animations>
+        <animation file="neolithic/cow/bovidae_feeding.dae" name="Idle" speed="80"/>
+      </animations>
+    </variant>
+    <variant frequency="0" name="death">
+      <animations>
+        <animation file="neolithic/cow/bovidae_death_a.dae" name="Death" speed="90" id="death1"/>
+        <animation file="neolithic/cow/bovidae_death_b.dae" name="Death" speed="90" id="death2"/>
+      </animations>
+      <props>
+        <prop actor="props/units/blood_01.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>no_trans_norm_spec.xml</material>
+</actor>

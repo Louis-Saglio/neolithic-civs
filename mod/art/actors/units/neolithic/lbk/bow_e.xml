@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/m_tunic_short.dae</mesh>
+      <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/ochre_male.xml"/>
+        <prop attachpoint="back" actor="props/units/neolithic/quiver_back.xml"/>
+        <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
+        <prop attachpoint="fauld" actor="props/units/neolithic/buckle.xml"/>
+        <prop attachpoint="weapon_bow" actor="props/units/neolithic/bow.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/weapons/arrow_back.xml"/>
+      </props>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="lbk_tunic_01">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_02">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_02.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_03">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/base_archer_relax.xml"/>
+    <variant file="neolithic/biped/carry_food_male.xml"/>
+    <variant file="neolithic/biped/carry_wood_male.xml"/>
+    <variant file="neolithic/biped/carry_stone_male.xml"/>
+    <variant file="neolithic/biped/carry_metal_male.xml"/>
+    <variant file="neolithic/biped/carry_meat_male.xml"/>
+    <variant file="neolithic/biped/approach_tree_adze.xml"/>
+    <variant file="neolithic/biped/approach_grain_sickle.xml"/>
+    <variant file="neolithic/biped/approach_rock.xml"/>
+    <variant file="neolithic/biped/approach_ruins.xml"/>
+    <variant file="neolithic/biped/approach_ore.xml"/>
+    <variant file="neolithic/biped/approach_chert.xml"/>
+    <variant file="neolithic/biped/approach_obsidian.xml"/>
+    <variant file="neolithic/biped/approach_radiolarite.xml"/>
+    <variant file="neolithic/biped/approach_meat.xml"/>
+    <variant file="neolithic/biped/approach_fruit.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/attack_capture.xml"/>
+    <variant file="neolithic/biped/attack_melee_knife.xml"/>
+    <variant file="neolithic/biped/attack_ranged_bow.xml"/>
+    <variant file="neolithic/biped/attack_slaughter.xml"/>
+    <variant file="neolithic/biped/gather_tree_adze_male.xml"/>
+    <variant file="neolithic/biped/gather_grain_sickle_male.xml"/>
+    <variant file="neolithic/biped/gather_rock_male.xml"/>
+    <variant file="neolithic/biped/gather_ruins_male.xml"/>
+    <variant file="neolithic/biped/gather_ore_male.xml"/>
+    <variant file="neolithic/biped/gather_chert_male.xml"/>
+    <variant file="neolithic/biped/gather_obsidian_male.xml"/>
+    <variant file="neolithic/biped/gather_radiolarite_male.xml"/>
+    <variant file="neolithic/biped/gather_meat.xml"/>
+    <variant file="neolithic/biped/gather_fruit_male.xml"/>
+    <variant file="neolithic/biped/build_male.xml"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

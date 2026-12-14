@@ -34,6 +34,6 @@
     <Range>36</Range>
   </Vision>
   <VisualActor>
-    <Actor>units/britons/war_dog_mastiff_b.xml</Actor>
+    <Actor>fauna/neolithic/herd_dog.xml</Actor>
   </VisualActor>
 </Entity>

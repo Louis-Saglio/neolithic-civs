@@ -18,6 +18,6 @@
     </Requirements>
   </Identity>
   <VisualActor>
-    <Actor>units/neolithic/lbk/adze_male.xml</Actor>
+    <Actor>units/neolithic/lbk/hero_carpenter.xml</Actor>
   </VisualActor>
 </Entity>

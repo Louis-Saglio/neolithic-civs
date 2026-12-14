@@ -12,9 +12,11 @@ Reports, against the installed public.zip plus mod/:
   - every actor named by a template (VisualActor/Actor, FoundationActor) that does not exist
   - every playable civilisation without its rally point template and flag actor
     (special/rallypoint asks for props/special/common/<civ>_waypoint_flag.xml)
-  - every unit actor of mod/ that gathers without the gather_<subtype> and
-    approach_<subtype> variants of every resource subtype but fish (the engine
-    plays no animation for a missing one: the unit stands still while it works)
+  - every variant file, prop actor, mesh, texture and animation file that an
+    actor or variant of mod/ names and that does not exist
+  - every action a unit template of mod/ can do without its animation in the
+    unit's actor (see `required_animations`): the engine then plays the idle
+    animation, so a unit that gathers, builds, heals or fights stands still
   - every XML file of mod/ and of the harness with a double hyphen inside a comment
 A missing cursor crashes the game in SDL minutes in; a missing icon or actor
 only logs an error; an XML comment with a double hyphen makes the whole file
@@ -24,6 +26,7 @@ fail to load. Exit code 1 when something is missing or broken.
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -33,24 +36,194 @@ MOD = REPO / "mod"
 ZIP = "/usr/share/0ad/data/mods/public/public.zip"
 
 
+class Files:
+    """The mod's files over 0 A.D.'s public mod (by path under the mod root)."""
+
+    def __init__(self) -> None:
+        self.archive = zipfile.ZipFile(ZIP)
+        self.vanilla = {n.removesuffix(".cached.dds") for n in self.archive.namelist()}
+        self.cached = set(self.archive.namelist())
+        self.mod = {str(p.relative_to(MOD)) for p in MOD.rglob("*")}
+
+    def exists(self, path: str) -> bool:
+        return path in self.vanilla or path in self.mod
+
+    def read(self, path: str) -> str:
+        return (MOD / path).read_text() if path in self.mod else self.archive.read(path).decode()
+
+    def model_exists(self, path: str) -> bool:
+        """A mesh or animation: its COLLADA source, or the binary the engine loads when there is none."""
+        stem = path.rsplit(".", 1)[0]
+        return any(
+            p in self.mod or p in self.cached
+            for p in (path, f"{stem}.pmd", f"{stem}.psa", f"{path}.cached.pmd", f"{path}.cached.psa")
+        )
+
+
+# --------------------------------------------------------------------------- templates
+
+
+def merge(base: ET.Element, layer: ET.Element) -> None:
+    """Apply a template layer as CParamNode::ApplyLayer does, for the parts this check reads."""
+    for child in layer:
+        if "disable" in child.attrib:
+            for old in base.findall(child.tag):
+                base.remove(old)
+            continue
+        existing = base.find(child.tag)
+        if existing is None or "replace" in child.attrib:
+            if existing is not None:
+                base.remove(existing)
+            base.append(ET.fromstring(ET.tostring(child)))
+            continue
+        if child.text and child.text.strip():
+            existing.text = child.text
+        merge(existing, child)
+
+
+def template(files: Files, name: str, depth: int = 0) -> ET.Element:
+    """The merged template `name` (parents, and `a|b` layers: b, then a over it)."""
+    if depth > 30:
+        raise RecursionError(name)
+    if "|" in name:
+        layer, rest = name.split("|", 1)
+        root = template(files, rest, depth + 1)
+        merge(root, template(files, layer, depth + 1))
+        return root
+    # Looked for in special/filter/, then mixins/, then the root (CTemplateLoader::LoadTemplateFile).
+    candidates = [f"simulation/templates/{d}{name}.xml" for d in ("special/filter/", "mixins/", "")]
+    own = ET.fromstring(files.read(next(c for c in candidates if files.exists(c))))
+    parent = own.get("parent")
+    root = template(files, parent, depth + 1) if parent else ET.Element("Entity")
+    merge(root, own)
+    return root
+
+
+def required_animations(entity: ET.Element) -> dict[str, str]:
+    """Animation names a unit is asked to play, each with the reason (UnitAI, Attack, ResourceGatherer...)."""
+    need = {}
+    if entity.find("UnitAI") is None:
+        return need
+    for name in ("idle", "walk", "run"):
+        need[name] = "UnitAI"
+    if entity.find("Health") is not None:
+        need["death"] = "Health"
+    for attack in entity.findall("Attack/*"):
+        need[f"attack_{attack.tag.lower()}"] = f"Attack/{attack.tag}"
+    for component, name in (
+        ("Builder", "build"),
+        ("Heal", "heal"),
+        ("Promotion", "promotion"),
+        ("TreasureCollector", "collecting_treasure"),
+    ):
+        if entity.find(component) is not None:
+            need[name] = component
+    for rate in entity.findall("ResourceGatherer/Rates/*"):
+        generic, _, specific = rate.tag.partition(".")
+        need[f"gather_{specific}"] = f"ResourceGatherer {rate.tag}"
+        if specific != "fish":
+            need[f"approach_{specific}"] = f"ResourceGatherer {rate.tag}"
+            carry = "carry_meat" if specific == "meat" else f"carry_{generic}"
+            need[carry] = f"ResourceGatherer {rate.tag}"
+    return need
+
+
+# --------------------------------------------------------------------------- actors
+
+
+def actor_contents(files: Files, actor: str, missing: list[str]) -> tuple[set[str], set[str], bool]:
+    """(animation names, variant names, has any animation) of an actor, following variant files;
+    reports every file it names that does not exist."""
+    animations: set[str] = set()
+    variants: set[str] = set()
+    seen: set[str] = set()
+
+    def visit(path: str, origin: str) -> None:
+        if path in seen:
+            return
+        seen.add(path)
+        if not files.exists(path):
+            missing.append(f"{path} ({origin})")
+            return
+        text = files.read(path)
+        animations.update(n.lower() for n in re.findall(r'<animation[^>]*\bname="([^"]+)"', text))
+        variants.update(n.lower() for n in re.findall(r'<variant[^>]*\bname="([^"]+)"', text))
+        for file in re.findall(r'<variant[^>]*\bfile="([^"]+)"', text):
+            visit(f"art/variants/{file}", path)
+        if path in files.mod:  # only the mod's own files are checked for what they name
+            for prop in re.findall(r'<prop[^>]*\bactor="([^"]+)"', text):
+                if prop and not files.exists(f"art/actors/{prop}"):
+                    missing.append(f"prop actor {prop} ({path})")
+            for mesh in re.findall(r"<mesh>([^<]+)</mesh>", text):
+                if not files.model_exists(f"art/meshes/{mesh}"):
+                    missing.append(f"mesh {mesh} ({path})")
+            for texture in re.findall(r'<texture[^>]*\bfile="([^"]+)"', text):
+                if not files.exists(f"art/textures/skins/{texture}"):
+                    missing.append(f"texture {texture} ({path})")
+            for anim in re.findall(r'<animation[^>]*\bfile="([^"]+)"', text):
+                if not files.model_exists(f"art/animation/{anim}"):
+                    missing.append(f"animation {anim} ({path})")
+
+    visit(f"art/actors/{actor}", "template")
+    return animations, variants, bool(animations)
+
+
+# Civilisations whose units must have an animation for every action (the others use stand-in actors).
+ANIMATED_CIVS = ("lbk",)
+
+
+def check_units(files: Files, missing: list[str]) -> None:
+    for path in sorted((MOD / "simulation/templates").rglob("*.xml")):
+        name = str(path.relative_to(MOD / "simulation/templates").with_suffix(""))
+        if not name.startswith(tuple(f"units/{civ}/" for civ in ANIMATED_CIVS)):
+            continue
+        entity = template(files, name)
+        actor = entity.findtext("VisualActor/Actor")
+        need = required_animations(entity)
+        if not actor or not need:
+            continue
+        phenotypes = (entity.findtext("Identity/Phenotype") or "default").split()
+        for phenotype in phenotypes:
+            resolved = actor.replace("{phenotype}", phenotype)
+            if "{" in resolved or not files.exists(f"art/actors/{resolved}"):
+                continue
+            animations, variants, animated = actor_contents(files, resolved, missing)
+            if not animated:
+                continue  # a static model (a boat): nothing to animate
+            for anim, reason in sorted(need.items()):
+                if anim.startswith(("approach_", "carry_")):
+                    found = anim in variants
+                else:
+                    found = anim in animations or (anim.startswith("gather_") and anim in variants)
+                if not found:
+                    missing.append(f"animation {anim} for {reason} ({name}: {resolved})")
+
+
+def check_mod_actors(files: Files, missing: list[str]) -> None:
+    """Every file named by the mod's own actors and variants, used by a template or not."""
+    for path in sorted((MOD / "art/actors").rglob("*.xml")):
+        actor_contents(files, str(path.relative_to(MOD / "art/actors")), missing)
+    for path in sorted((MOD / "art/variants").rglob("*.xml")):
+        text = path.read_text()
+        for anim in re.findall(r'<animation[^>]*\bfile="([^"]+)"', text):
+            if not files.model_exists(f"art/animation/{anim}"):
+                missing.append(f"animation {anim} ({path.relative_to(MOD)})")
+        for prop in re.findall(r'<prop[^>]*\bactor="([^"]+)"', text):
+            if prop and not files.exists(f"art/actors/{prop}"):
+                missing.append(f"prop actor {prop} ({path.relative_to(MOD)})")
+
+
 def main() -> int:
-    archive = zipfile.ZipFile(ZIP)
-    vanilla = {n.removesuffix(".cached.dds") for n in archive.namelist()}
-    mod = {str(p.relative_to(MOD)) for p in MOD.rglob("*")}
-
-    def exists(path: str) -> bool:
-        return path in vanilla or path in mod
-
-    def read(path: str) -> str:
-        return (MOD / path).read_text() if path in mod else archive.read(path).decode()
+    files = Files()
+    exists, read = files.exists, files.read
 
     resources = {}
-    for name in sorted(n for n in vanilla if re.fullmatch(r"simulation/data/resources/\w+\.json", n)):
+    for name in sorted(n for n in files.vanilla if re.fullmatch(r"simulation/data/resources/\w+\.json", n)):
         resources[name] = json.loads(read(name))
     for f in (MOD / "simulation/data/resources").glob("*.json"):
         resources[str(f.relative_to(MOD))] = json.loads(f.read_text())
 
-    missing = []
+    missing: list[str] = []
     for f in sorted((MOD / "simulation/data/civs").glob("*.json")):
         civ = json.loads(f.read_text())
         if civ.get("SelectableInGameSetup") is False:
@@ -60,22 +233,6 @@ def main() -> int:
             missing.append(f"rally point template special/rallypoints/{code}.xml ({f.name})")
         if not exists(f"art/actors/props/special/common/{code}_waypoint_flag.xml"):
             missing.append(f"rally point flag actor props/special/common/{code}_waypoint_flag.xml ({f.name})")
-
-    subtypes = {sub for res in resources.values() for sub in res.get("subtypes", {})} - {"fish"}
-    for f in sorted((MOD / "art/actors/units").rglob("*.xml")):
-        text = f.read_text()
-        names = set(re.findall(r'<variant[^>]*\bname="([^"]+)"', text))
-        for file in re.findall(r'<variant[^>]*\bfile="([^"]+)"', text):
-            if exists(f"art/variants/{file}"):
-                names |= set(re.findall(r'<variant[^>]*\bname="([^"]+)"', read(f"art/variants/{file}")))
-            else:
-                missing.append(f"variant {file} ({f.relative_to(MOD)})")
-        if not any(n.startswith("gather_") for n in names):
-            continue
-        for sub in sorted(subtypes):
-            for kind in ("gather", "approach"):
-                if f"{kind}_{sub}" not in names:
-                    missing.append(f"animation variant {kind}_{sub} ({f.relative_to(MOD)})")
 
     for f in sorted((MOD / "simulation/data/resources").glob("*.json")):
         res = json.loads(f.read_text())
@@ -106,12 +263,19 @@ def main() -> int:
         if icon and not exists(icon):
             missing.append(f"aura icon {icon} ({f.relative_to(MOD)})")
 
+    check_mod_actors(files, missing)
+    check_units(files, missing)
+
     for f in sorted([*MOD.rglob("*.xml"), *(REPO / "tools/harness/mod").rglob("*.xml")]):
         for comment in re.findall(r"<!--(.*?)-->", f.read_text(), re.DOTALL):
             if "--" in comment:
                 missing.append(f"double hyphen in an XML comment ({f.relative_to(REPO)})")
 
-    print("\n".join(missing) or "check_assets: all cursors, icons and actors present, XML comments valid")
+    missing = list(dict.fromkeys(missing))
+    print(
+        "\n".join(missing)
+        or "check_assets: all cursors, icons, actors, art files and unit animations present, XML comments valid"
+    )
     return 1 if missing else 0
 
 

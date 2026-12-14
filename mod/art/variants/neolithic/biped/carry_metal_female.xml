@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="carry_metal">
+  <animations>
+    <animation file="biped/gatherer/idle_carry_ore_f.dae" name="Idle" speed="25"/>
+    <animation file="biped/gatherer/carry_ore_f.dae" name="Walk" speed="25"/>
+    <animation file="biped/gatherer/carry_ore_f.dae" name="Run" speed="25"/>
+  </animations>
+  <props>
+    <prop attachpoint="weapon_R" actor="props/units/neolithic/shuttle_flint.xml"/>
+    <prop attachpoint="weapon_L"/>
+    <prop attachpoint="weapon_bow"/>
+    <prop attachpoint="shield"/>
+    <prop attachpoint="shield_arm"/>
+    <prop attachpoint="ammo"/>
+  </props>
+</variant>

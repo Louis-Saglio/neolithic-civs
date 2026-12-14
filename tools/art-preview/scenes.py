@@ -19,6 +19,7 @@ from dataclasses import dataclass
 
 
 CENTRE = 256.0
+CHEST = 2.4  # metres above the ground the camera aims at
 SPACING = 40.0  # metres between stations: a station is out of the others' view
 
 DUMMY = """<?xml version="1.0" encoding="utf-8"?>
@@ -36,12 +37,36 @@ WOUNDED = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 
-def template_xml(parent: str) -> str:
+# A sheep that neither flees nor roams and dies at the first blow: the hunter soon butchers it.
+PREY_XML = """<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="gaia/fauna_sheep">
+  <UnitAI><DefaultStance>passive-defensive</DefaultStance></UnitAI>
+  <UnitMotion><WalkSpeed op="mul">0.01</WalkSpeed></UnitMotion>
+  <Health><Max>2</Max></Health>
+</Entity>
+"""
+
+
+SITE_XML = """<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="{parent}">
+  <BuildRestrictions><Territory>own neutral</Territory></BuildRestrictions>
+</Entity>
+"""
+
+
+def template_xml(parent: str, gatherer: bool) -> str:
+    # A small load (10, at the game's own rates of 0.35 to 1.1 a second): the first shot shows the work and
+    # the late one, 20 to 30 s in, the full load carried.
+    small_load = (
+        "  <ResourceGatherer><Capacities><food>10</food><wood>10</wood><stone>10</stone><metal>10</metal>"
+        "</Capacities></ResourceGatherer>\n"
+        if gatherer
+        else ""
+    )
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <Entity parent="{parent}">
   <Health><Max>1000000</Max></Health>
-  <ResourceGatherer><BaseSpeed>4</BaseSpeed></ResourceGatherer>
-</Entity>
+{small_load}</Entity>
 """
 
 
@@ -50,18 +75,19 @@ class Station:
     """One unit, what it works on, and how to look at it."""
 
     template: str  # the unit's template (units/lbk/...)
-    order: str  # gather | attack | repair | heal | walk
+    order: str  # gather | attack | repair | heal | walk (repair of a "foundation|..." target lays it first)
     target: str | None = None  # template of the thing it works on, or None
     offset: tuple[float, float] = (3.0, 0.0)  # the target's offset from the unit (x, z), metres
     name: str = ""  # shot name prefix
     settle: int = 6000
-    zoom: float = 12.0
-    pitch: float = 20.0
-    yaw: float = 0.0
+    zoom: float = 7.5  # distance from the camera to the subject
+    pitch: float = 25.0
+    yaw: float = 20.0  # from the unit's side: the unit stands left of its target
     late: int | None = None  # a second shot this many ms later (carrying what was gathered)
     walk_to: tuple[float, float] | None = None
     foe: bool = False  # a dummy of player 2 as the target
     wounded: bool = False  # a wounded ally of player 1 as the target
+    look: tuple[float, float] | None = None  # where to look, from the unit (default: halfway to the target)
 
 
 def build(
@@ -92,8 +118,8 @@ def build(
     )
     for i, st in enumerate(stations):
         stem = st.template.split("/")[-1]
-        template = f"art_preview/{stem}"
-        templates[template] = template_xml(st.template)
+        template = f"art_preview/{stem}_{st.order}"
+        templates[template] = template_xml(st.template, st.order == "gather")
         x = first_x + i * spacing
         unit_tag = f"u{i}"
         # Facing the camera (which looks along +Z): rotation pi.
@@ -115,7 +141,13 @@ def build(
                     "tag": target_tag,
                 }
             )
+        elif st.target and st.target.startswith("foundation|"):
+            # A foundation is laid by a `construct` command (the director's), not placed by the map: only the
+            # command gives it the template it becomes (Foundation.InitialiseConstruction).
+            pass
         elif st.target:
+            if st.target == PREY:
+                templates[PREY] = PREY_XML
             target_tag = f"t{i}"
             items.append(
                 {
@@ -128,23 +160,39 @@ def build(
                 }
             )
         order: dict = {"unit": unit_tag, "type": st.order}
+        if st.target and st.target.startswith("foundation|"):
+            # The preview map has no civil centre, hence no territory: the copy may stand on neutral ground.
+            building = st.target.removeprefix("foundation|")
+            site = f"art_preview/{building.split('/')[-1]}_site"
+            templates[site] = SITE_XML.format(parent=building)
+            order.update(
+                {
+                    "type": "construct",
+                    "template": site,
+                    "x": x + st.offset[0],
+                    "z": z + st.offset[1],
+                }
+            )
         if target_tag:
             order["target"] = target_tag
         if st.order == "walk":
             wx, wz = st.walk_to or (x + 12.0, z)
             order.update({"x": wx, "z": wz})
+        # Look at the middle between the unit and what it works on, at chest height (people are 3.85 tall in
+        # the game's units). The engine keeps the camera's pivot on the ground: the pivot is put beyond the
+        # subject, on the line of sight that crosses the chest, and the zoom is the camera's distance to it.
         mid = ((x + (x + st.offset[0] if target_tag else x)) / 2, z + (st.offset[1] / 2 if target_tag else 0))
-        # The engine keeps the camera's pivot on the ground, so a person (1.7 m) would stand with the feet at
-        # the centre of the picture: push the pivot away along the view direction to bring the torso there.
-        shift = 0.12 * st.zoom
-        yaw = math.radians(st.yaw)
+        if st.look:
+            mid = (x + st.look[0], z + st.look[1])
+        pitch, yaw = math.radians(st.pitch), math.radians(st.yaw)
+        beyond = CHEST / math.tan(pitch)
         base = {
-            "x": mid[0] + shift * math.sin(yaw),
-            "z": mid[1] + shift * math.cos(yaw),
+            "x": mid[0] + beyond * math.sin(yaw),
+            "z": mid[1] + beyond * math.cos(yaw),
             "height": 0.0,
             "yaw": st.yaw,
             "pitch": st.pitch,
-            "zoom": st.zoom,
+            "zoom": st.zoom + CHEST / math.sin(pitch),
         }
         shots.append({**base, "name": f"{st.name or st.order}_{stem}", "orders": [order], "settle": st.settle})
         if st.late:
@@ -159,30 +207,30 @@ TREE, BUSH, ROCK, FLINT = (
     "gaia/rock/temperate_small",
     "gaia/ore/temperate_small",
 )
-FIELD, FOUNDATION, PREY = "structures/lbk/field", "foundation|structures/lbk/storage_pits", "gaia/fauna_sheep"
+FIELD, FOUNDATION, PREY = "structures/lbk/field", "foundation|structures/lbk/storage_pits", "art_preview/prey"
 
 
 def work(worker: str) -> list[Station]:
     """Every kind of work of one gatherer, one station each: gather, then carry back (the late shot)."""
     return [
-        Station(worker, "gather", TREE, name="tree", late=8000, settle=5000),
-        Station(worker, "gather", BUSH, (2.5, 0.0), name="fruit", late=8000, settle=5000),
-        Station(worker, "gather", ROCK, (3.0, 0.0), name="stone", late=8000, settle=5000, pitch=30),
-        Station(worker, "gather", FLINT, (3.0, 0.0), name="flint", late=8000, settle=5000, pitch=30),
-        Station(worker, "gather", FIELD, (0.0, 14.0), name="grain", late=8000, settle=6000, zoom=14, pitch=30, yaw=90),
-        Station(worker, "gather", PREY, (3.0, 0.0), name="meat", late=10000, settle=7000),
-        Station(worker, "repair", FOUNDATION, (5.0, 0.0), name="build", settle=5000, zoom=16),
+        Station(worker, "gather", TREE, (2.0, 2.5), name="tree", late=22000, settle=5000),
+        Station(worker, "gather", BUSH, (2.0, 2.5), name="fruit", late=22000, settle=5000),
+        Station(worker, "gather", ROCK, (2.5, 3.0), name="stone", late=22000, settle=5000),
+        Station(worker, "gather", FLINT, (2.5, 3.0), name="flint", late=22000, settle=5000),
+        Station(worker, "gather", FIELD, (0.0, 14.0), name="grain", late=22000, settle=6000, yaw=90, look=(0.0, 4.5)),
+        Station(worker, "gather", PREY, (3.0, 0.0), name="meat", late=18000, settle=7000),
+        Station(worker, "repair", FOUNDATION, (6.0, 0.0), name="build", settle=5000, look=(1.0, 0.0)),
     ]
 
 
 def fight(soldier: str, ranged: bool) -> Station:
     if ranged:
-        return Station(soldier, "attack", offset=(0.0, 14.0), foe=True, name="fight", settle=4000, zoom=16, yaw=90)
-    return Station(soldier, "attack", offset=(1.4, 0.0), foe=True, name="fight", settle=4000, zoom=9)
+        return Station(soldier, "attack", offset=(0.0, 14.0), foe=True, name="fight", settle=4000, yaw=90, look=(0, 0))
+    return Station(soldier, "attack", offset=(2.0, 0.0), foe=True, name="fight", settle=4000, zoom=9)
 
 
 def walk(unit: str, x: float) -> Station:
-    return Station(unit, "walk", name="walk", settle=2500, zoom=9, yaw=90, walk_to=(x, CENTRE - 14.0))
+    return Station(unit, "walk", name="walk", settle=2500, yaw=90, walk_to=(x, CENTRE - 14.0), look=(2.0, -3.0))
 
 
 SCENES = {
@@ -206,7 +254,11 @@ SCENES = {
         n,
     ),
     "heal": lambda n=None: build(
-        [Station(U + "support_healer", "heal", offset=(2.0, 0.0), wounded=True, name="heal", settle=4000, zoom=9)], n
+        [
+            Station(U + "support_healer", "heal", offset=(2.5, 0.0), wounded=True, name="heal", settle=4000, zoom=9),
+            Station(U + "support_healer", "heal", offset=(2.5, 0.0), wounded=True, name="heal2", settle=4000, zoom=9),
+        ],
+        n,
     ),
     "walk": lambda n=None: build(
         [

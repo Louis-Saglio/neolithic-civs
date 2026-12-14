@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Dog">
+      <animations>
+        <animation file="neolithic/herd_dog/wolf_walk.dae" name="Walk" speed="96"/>
+        <animation file="neolithic/herd_dog/wolf_run.dae" name="Run" speed="13"/>
+        <animation file="neolithic/herd_dog/wolf_attack_01.dae" name="attack_melee" speed="165" id="attack1"/>
+        <animation file="neolithic/herd_dog/wolf_attack_02.dae" name="attack_melee" speed="165" id="attack2"/>
+        <animation file="neolithic/herd_dog/wolf_idle_01.dae" name="Idle" speed="100" id="idle1"/>
+        <animation file="neolithic/herd_dog/wolf_idle_02.dae" name="Idle" speed="100" id="idle2"/>
+        <animation file="neolithic/herd_dog/wolf_idle_03.dae" name="Idle" speed="100" id="idle3"/>
+      </animations>
+      <mesh>skeletal/neolithic/herd_dog.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="ginger">
+      <textures>
+        <texture file="skeletal/neolithic/herd_dog_ginger.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="black_tan">
+      <textures>
+        <texture file="skeletal/neolithic/herd_dog_black_tan.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="brown">
+      <textures>
+        <texture file="skeletal/neolithic/herd_dog_brown.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="100" name="Idle"/>
+    <variant frequency="0" name="death">
+      <animations>
+        <animation file="neolithic/herd_dog/wolf_death_01.dae" name="Death" speed="100" id="death1"/>
+        <animation file="neolithic/herd_dog/wolf_death_02.dae" name="Death" speed="100" id="death2"/>
+      </animations>
+      <props>
+        <prop actor="props/units/blood_01.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

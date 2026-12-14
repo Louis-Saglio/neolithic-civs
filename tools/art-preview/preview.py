@@ -63,9 +63,13 @@ SHOTS = {
     "corner": {"relative": True, "yaw": 35, "pitch": 28, "zoom": 45, "look_at": (0, -4, 2)},
     "top": {"yaw": 0, "pitch": 80, "zoom": 60, "look_at": (0, 0, 0)},
     # Rows of people (--row): the camera looks along +Z at figures facing it; `zoom` is the row's width times 1.2.
-    "row": {"yaw": 0, "pitch": 8, "zoom": 12, "look_at": (0, 0, 1.0)},
-    "row_close": {"yaw": 0, "pitch": 4, "zoom": 8, "look_at": (0, 0, 1.2)},
-    "row_back": {"yaw": 180, "pitch": 4, "zoom": 8, "look_at": (0, 0, 1.2)},
+    # People are about 3.85 m tall in the game's units (2.24 times life size). The camera pivot stays on the
+    # ground, so these shots look at a ground point beyond the row, on the line of sight through the chests.
+    "row": {"yaw": 0, "pitch": 15, "zoom": 24, "look_at": (0, 9.5, 0)},
+    "row_close": {"yaw": 0, "pitch": 15, "zoom": 19, "look_at": (0, 9.5, 0)},
+    "portrait": {"yaw": 0, "pitch": 15, "zoom": 15, "look_at": (0, 9.5, 0)},
+    "row_back": {"yaw": 180, "pitch": 15, "zoom": 19, "look_at": (0, -9.5, 0)},
+    "bust": {"yaw": 0, "pitch": 10, "zoom": 23, "look_at": (0, 18.7, 0)},
 }
 
 # Per-model presets: actor, where the scale units stand (x, z relative to the model) and default shots.
@@ -397,7 +401,7 @@ def main() -> int:
         wx, wz = wx * k, wz * k
         zoom = s["zoom"] * k
         if args.row and shot == "row":
-            zoom = max(7.0, 1.3 * args.spacing * len(args.row))
+            zoom = max(19.0, 9.5 + 1.1 * args.spacing * len(args.row))
         shots.append(
             {"name": shot, "x": c + wx, "z": c + wz, "height": ly * k, "yaw": yaw, "pitch": s["pitch"], "zoom": zoom}
         )
@@ -440,6 +444,7 @@ def main() -> int:
         "-conf=view.rotate.x.min:5",
         "-conf=view.rotate.x.max:89",
         "-conf=hidpi:false",
+        "-conf=silhouettes:false",  # else units behind a bush or a rock show as flat player colour
     ]
     print("[preview]", " ".join(cmd))
     game = subprocess.Popen(cmd, env=isolated_env(home), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

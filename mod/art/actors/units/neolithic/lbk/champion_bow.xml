@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/m_tunic_short.dae</mesh>
+      <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/ochre_male.xml"/>
+        <prop attachpoint="back" actor="props/units/neolithic/quiver_back.xml"/>
+        <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
+        <prop attachpoint="weapon_bow" actor="props/units/neolithic/bow.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/weapons/arrow_back.xml"/>
+      </props>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="lbk_tunic_01">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_02">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_02.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="lbk_tunic_03">
+      <textures>
+        <texture file="skeletal/neolithic/lbk_tunic_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/base_archer_relax.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/attack_capture.xml"/>
+    <variant file="neolithic/biped/attack_ranged_bow.xml"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

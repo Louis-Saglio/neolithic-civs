@@ -13,17 +13,17 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="Face-01">
+    <variant frequency="1" name="face-celt_fem_b">
       <textures>
         <texture file="props/head/celt_fem_b.dds" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="Face-02">
+    <variant frequency="1" name="face-celt_fem_boudicca_1">
       <textures>
         <texture file="props/head/celt_fem_boudicca_1.dds" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="Face-03">
+    <variant frequency="1" name="face-celt_fem_c">
       <textures>
         <texture file="props/head/celt_fem_c.dds" name="baseTex"/>
       </textures>

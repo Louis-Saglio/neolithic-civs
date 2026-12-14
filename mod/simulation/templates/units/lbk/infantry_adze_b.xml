@@ -65,6 +65,6 @@
     <Entity>units/lbk/infantry_adze_a</Entity>
   </Promotion>
   <VisualActor>
-    <Actor>units/neolithic/lbk/adze_male.xml</Actor>
+    <Actor>units/neolithic/lbk/adze_b.xml</Actor>
   </VisualActor>
 </Entity>

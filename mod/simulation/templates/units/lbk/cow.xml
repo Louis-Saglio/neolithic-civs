@@ -7,4 +7,7 @@
   <Identity>
     <Icon>units/lbk/cow.png</Icon>
   </Identity>
+  <VisualActor>
+    <Actor>fauna/neolithic/cow.xml</Actor>
+  </VisualActor>
 </Entity>

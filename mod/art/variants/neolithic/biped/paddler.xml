@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="Base">
+  <animations>
+    <animation file="biped/fisher/gaul_idle_a.dae" name="Idle" speed="35" id="idle1"/>
+    <animation file="biped/fisher/gaul_idle_b.dae" name="Idle" speed="35" id="idle2"/>
+    <animation file="biped/fisher/gaul_move.dae" name="Walk" speed="8" id="walk1"/>
+    <animation file="biped/fisher/gaul_move.dae" name="Run" speed="8" id="run1"/>
+    <animation file="biped/fisher/gaul_gather_fish.dae" name="gather_fish" speed="120"/>
+  </animations>
+  <props>
+    <prop attachpoint="weapon_R" actor="props/units/neolithic/paddle.xml"/>
+    <prop attachpoint="weapon_L"/>
+    <prop attachpoint="weapon_bow"/>
+    <prop attachpoint="shield"/>
+    <prop attachpoint="shield_arm"/>
+    <prop attachpoint="ammo"/>
+  </props>
+</variant>

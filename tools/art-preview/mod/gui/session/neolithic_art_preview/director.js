@@ -9,8 +9,8 @@
  * metres away, looking down `pitch` degrees; `yaw` is in degrees.
  *
  * A shot may carry `orders`, given when the shot starts, to show units at work:
- * {"unit": tag, "type": "gather|attack|repair|walk", "target": tag | undefined,
- *  "x": .., "z": ..}, where tags are the `tag` fields of the scene's items
+ * {"unit": tag, "type": "gather|attack|repair|walk|construct", "target": tag | undefined,
+ *  "x": .., "z": .., "template": ..}, where tags are the `tag` fields of the scene's items
  * (entity ids follow the items' order, from 150), and `settle` (ms) replacing
  * the default wait before the screenshot.
  *
@@ -108,6 +108,14 @@ var g_NeolithicArtPreview = {
 			{
 				cmd.x = order.x;
 				cmd.z = order.z;
+			}
+			else if (order.type == "construct")
+			{
+				// Lays a foundation of `template` (paid by player 1) and sends the unit to build it.
+				Object.assign(cmd, {
+					"template": order.template, "x": order.x, "z": order.z, "angle": 0, "actorSeed": 1,
+					"autorepair": true, "autocontinue": false
+				});
 			}
 			else
 			{

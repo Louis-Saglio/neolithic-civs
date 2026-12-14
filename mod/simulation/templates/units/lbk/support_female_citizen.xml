@@ -38,6 +38,6 @@
     </Rates>
   </ResourceGatherer>
   <VisualActor>
-    <Actor>units/neolithic/lbk/unarmed_female.xml</Actor>
+    <Actor>units/neolithic/lbk/woman.xml</Actor>
   </VisualActor>
 </Entity>
