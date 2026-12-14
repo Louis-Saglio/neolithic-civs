@@ -47,8 +47,7 @@ Mantles (units/neolithic/lbk/capes/*, vanilla's skinned capes re-skinned):
 | lbk_cape_elder(_f) | cape_hd_medium, f_cape_medium | old grey hide, player-coloured edge |
 
 Faces with red ochre (props/head/neolithic/ochre_<face>.png): the vanilla face
-with stripes of dark iron-oxide red where the Celtic fanatic's face
-(celt_fanatic) carries its woad. Ochre is attested in LBK graves; on the
+with three short strokes of dark iron-oxide red down each cheek. Ochre is attested in LBK graves; on the
 living it is a hypothesis (docs/civs/linear-pottery.md, section 14).
 """
 
@@ -461,21 +460,23 @@ def mantles() -> None:
 
 
 def ochre_mask() -> np.ndarray:
-    """Where the face paint goes: the bluish woad of vanilla's Celtic fanatic, on the face block only,
-    broken into three stripes across the brow, the eyes and the cheeks."""
-    fanatic = load_vanilla("props/head/celt_fanatic.dds")
-    bluish = (fanatic[..., 2] - fanatic[..., 0]) > -0.03
-    h, w = bluish.shape
-    face = np.zeros_like(bluish)
-    face[int(h * 0.12) : int(h * 0.66), : int(w * 0.45)] = True
-    mask = (bluish & face).astype(np.float64)
-    rows = np.arange(h)[:, None] / h
-    stripes = np.clip(np.cos((rows - 0.12) / 0.54 * 3 * 2 * np.pi) * 1.6 + 0.2, 0, 1)
-    mask = mask * stripes
-    for _ in range(2):  # soften the edges: a 3x3 box blur, twice
-        padded = np.pad(mask, 1, mode="edge")
-        mask = sum(padded[i : i + h, j : j + w] for i in range(3) for j in range(3)) / 9
-    return np.clip(mask * 1.2, 0, 1)
+    """Where the face paint goes: three short strokes of ochre down the cheek, under the eye, on skin
+    only (alpha 1 of the vanilla face; alpha 0 is the hair). Bands across the brow and the eyes read
+    as a white mask between red stripes."""
+    face = load_vanilla("props/head/celt_a.dds")
+    h, w = face.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
+    rows, cols = yy / h, xx / w
+    mask = np.zeros((h, w))
+    for k, c in enumerate((0.13, 0.22, 0.31)):
+        top, bottom = 0.44 + 0.02 * k, 0.6 - 0.02 * abs(k - 1)
+        centre = c - 0.05 * (rows - top) / (bottom - top)  # slanting a little towards the mouth
+        on = (rows > top) & (rows < bottom) & (np.abs(cols - centre) < 0.022)
+        mask = np.maximum(mask, on.astype(np.float64))
+    mask *= face[..., 3] > 0.5
+    padded = np.pad(mask, 1, mode="edge")  # soften the edges: one 3x3 box blur
+    mask = sum(padded[i : i + h, j : j + w] for i in range(3) for j in range(3)) / 9
+    return np.clip(mask * 1.5, 0, 1)
 
 
 def ochre_face(face: str, mask: np.ndarray) -> None:
@@ -485,7 +486,7 @@ def ochre_face(face: str, mask: np.ndarray) -> None:
         mask = np.asarray(resized, dtype=np.float64) / 255
     lum = luminance(img[..., :3])[..., None]
     paint = np.clip(OCHRE[None, None, :] * (0.7 + 0.6 * lum), 0, 1)
-    opacity = 0.6 * mask[..., None]
+    opacity = 0.75 * mask[..., None]
     rgb = img[..., :3] * (1 - opacity) + paint * opacity
     save(np.concatenate([rgb, img[..., 3:]], axis=-1), FACES_OUT, f"ochre_{face}")
 

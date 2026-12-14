@@ -26,9 +26,9 @@
         <texture file="skeletal/neolithic/herd_dog_black_tan.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="2" name="grey">
+    <variant frequency="2" name="brown">
       <textures>
-        <texture file="skeletal/neolithic/herd_dog_grey.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/herd_dog_brown.png" name="baseTex"/>
       </textures>
     </variant>
   </group>

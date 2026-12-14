@@ -17,7 +17,7 @@ and dark, mapped onto a dark-to-light ramp of the new coat.
 
 | actor (fauna/neolithic/) | from | scale | look |
 |---|---|---|---|
-| herd_dog | wolfhound (0 A.D.'s dog) | 0.7 | medium dog (about 50 cm at the withers), ginger, black-and-tan or grey |
+| herd_dog | wolfhound (0 A.D.'s dog) | 0.7 | medium dog (about 50 cm at the withers), ginger, black-and-tan or brown |
 | cow | cattle_female_a (horned) | 0.92 | fawn, red-brown or near-black, no Holstein patches |
 | pig | pig | 1.0 | dark, bristly, boar-coloured, not pink, a dark crest along the back |
 
@@ -302,7 +302,7 @@ BOVIDAE_DEATH = [Anim(Q + "bovidae_death_a", "Death", 90, "death1"), Anim(Q + "b
 # Coats spread in value, so that a herd reads as several animals from the game's camera.
 CATTLE_COATS = [
     Coat("fawn", "skeletal/animal_cattle_beige.png", (0.26, 0.16, 0.09), (0.8, 0.6, 0.4), 0.9, 2),
-    Coat("red_brown", "skeletal/animal_cattle_beige.png", (0.14, 0.06, 0.035), (0.72, 0.4, 0.23), 1.1, 3),
+    Coat("red_brown", "skeletal/animal_cattle_beige.png", (0.14, 0.07, 0.045), (0.66, 0.42, 0.28), 1.1, 3),
     Coat("black", "skeletal/animal_cattle_beige.png", (0.03, 0.025, 0.022), (0.3, 0.22, 0.16), 1.3, 2),
 ]
 
@@ -324,7 +324,7 @@ SPECIES = [
         [
             Coat("ginger", "skeletal/brit/wolfhound.png", (0.2, 0.1, 0.04), (0.92, 0.72, 0.46), 0.8, 3),
             Coat("black_tan", "skeletal/brit/wolfhound.png", (0.03, 0.025, 0.022), (0.42, 0.28, 0.16), 1.8, 2),
-            Coat("grey", "skeletal/brit/wolfhound.png", (0.09, 0.085, 0.08), (0.6, 0.56, 0.5), 1.0, 2),
+            Coat("brown", "skeletal/brit/wolfhound.png", (0.1, 0.06, 0.035), (0.62, 0.45, 0.3), 1.0, 2),
         ],
         material="player_trans_norm_spec.xml",
         death=[Anim(Q + "wolfhound_death", "Death", 100)],

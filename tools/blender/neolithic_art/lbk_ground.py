@@ -80,20 +80,38 @@ def canvas(
 
 def pits(c: Canvas, ellipses: Sequence[tuple[float, float, float, float]], depth: float = 9.0) -> None:
     """Clay or rubbish pits: lumpy chains of dark, damp hollows with a lighter rim of spoil.
-    Each ellipse is (cx, cy, rx, ry)."""
+    Each ellipse is (cx, cy, rx, ry).
+
+    The depth is painted, as a hollow reads from above only by its light: the floor darkest in the
+    middle, a shadowed crescent under one lip, the far wall lit, and the spoil thrown out on the lit
+    side as a pale, low heap. The outline is ragged (two scales of noise)."""
     pit = np.zeros_like(c.x)
-    wob = c.noise(2.2, 1)
+    shade = np.ones_like(c.x)
+    spoil = np.zeros_like(c.x)
+    wob = c.noise(2.2, 1) - 0.5 + 1.0 * (c.noise(1.3, 4) - 0.5)
     for cx, cy, rx, ry in ellipses:
-        dd = ((c.x - cx) / rx) ** 2 + ((c.y - cy) / ry) ** 2 + (wob - 0.5) * 0.5
-        pit = np.maximum(pit, smoothstep(1.0, 0.55, dd))
+        u, v = (c.x - cx) / rx, (c.y - cy) / ry
+        dd = u**2 + v**2 + wob * 0.6
+        w = smoothstep(1.0, 0.55, dd)
+        r = np.sqrt(np.clip(dd, 0, None))
+        side = np.clip(v / np.maximum(np.hypot(u, v), 1e-3), -1, 1)  # +1: the shadowed lip, -1: the lit wall
+        floor = 0.62 + 0.38 * smoothstep(0.0, 0.9, r)
+        lip = 1 - 0.6 * smoothstep(0.45, 0.95, r) * np.clip(side, 0, 1)
+        lit = 1 + 0.45 * smoothstep(0.4, 0.95, r) * np.clip(-side, 0, 1)
+        shade = shade * (1 + (floor * lip * lit - 1) * w)
+        out = smoothstep(1.0, 1.15, r) * smoothstep(1.9, 1.25, r) * np.clip(-side, 0, 1) ** 1.5
+        spoil = np.maximum(spoil, out)
+        pit = np.maximum(pit, w)
+    spoil *= 1 - pit
     mud = mix(hex_rgb("#4A3826"), hex_rgb("#7A6347"), c.noise(2.5, 2))
     water = smoothstep(0.85, 1.0, pit) * smoothstep(0.6, 0.75, c.noise(3.0, 3)) * 0.5
     rim = smoothstep(0.0, 0.5, pit) * smoothstep(1.0, 0.5, pit)
     c.rgb = mix(c.rgb, mud, pit[..., None])
     c.rgb = mix(c.rgb, hex_rgb("#3B3A33"), water[..., None])
-    c.rgb = c.rgb * (1 + 0.2 * rim)[..., None]
-    c.height = c.height - pit * depth + rim * 3.0
-    c.alpha = np.maximum(c.alpha, pit)
+    c.rgb = c.rgb * (1 + 0.2 * rim)[..., None] * shade[..., None]
+    c.rgb = mix(c.rgb, hex_rgb("#9C8462") * (0.85 + 0.3 * c.noise(2.0, 5))[..., None], (spoil * 0.7)[..., None])
+    c.height = c.height - pit * depth + rim * 3.0 + spoil * 2.5
+    c.alpha = np.maximum(c.alpha, np.maximum(pit, spoil * 0.8))
 
 
 def lateral_pits(
@@ -106,10 +124,19 @@ def lateral_pits(
         for side in (-1, 1):
             n = max(1, round((y1 - y0) / 5))
             for k in range(n):
-                cy = y0 + (y1 - y0) * (k + 0.5) / n + rng.uniform(-0.8, 0.8)
-                ry = (y1 - y0) / n * rng.uniform(0.38, 0.55)
-                cx = side * (wall_x + gap + width * rng.uniform(0.6, 1.1))
-                ellipses.append((cx, cy, width * rng.uniform(0.7, 1.15), ry))
+                cy = y0 + (y1 - y0) * (k + 0.5) / n + rng.uniform(-1.2, 1.2)
+                ry = (y1 - y0) / n * rng.uniform(0.25, 0.6)
+                cx = side * (wall_x + gap + width * rng.uniform(0.5, 1.3))
+                ellipses.append((cx, cy, width * rng.uniform(0.55, 1.3), ry))
+                if rng.uniform() < 0.4:  # a smaller pit cut beside it: pits were dug and redug
+                    ellipses.append(
+                        (
+                            cx + side * width * rng.uniform(0.3, 0.9),
+                            cy + ry * rng.uniform(-1.0, 1.0),
+                            width * 0.5,
+                            ry * 0.45,
+                        )
+                    )
     pits(c, ellipses)
 
 
