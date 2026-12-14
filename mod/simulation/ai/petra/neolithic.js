@@ -134,7 +134,6 @@ const CIVS = {
 		},
 		"wagons": { "template": "units/yamn/support_wagon", "perGatherers": 6, "max": 6 },
 		"wagonCamp": "structures/yamn/wagon_camp",
-		"phasePopulation": [0.25, 0.25],
 		"kurgans": { "template": "structures/yamn/kurgan", "perPhase": [0, 2, 3] },
 		"earlyForge": 20,
 		"keyTechs": [
@@ -325,8 +324,10 @@ export function NeolithicManager(Config)
  * for workPhase3 workers before Phase 3. Linear Pottery starts without
  * chickens and its stage-3 Longhouses and secondary trainers come with
  * Phase 2, so it phases up at 70 % of that population; a civilisation's
- * phasePopulation factors (herders without fields grow slowly before their
- * horses, wagon housing and milk technologies of Phase 2) replace these.
+ * phasePopulation factors replace these. The Yamnaya use Linear Pottery's:
+ * at a quarter of the population (minute 6-7) Petra saved for the phase
+ * for 7 to 17 minutes, through the opponent's first attacks, with its
+ * research queue served first (prioritisePhase).
  */
 NeolithicManager.prototype.adjustConfig = function(gameState)
 {
@@ -501,7 +502,11 @@ export function planKeptAnimal(gameState, queues, template, cls)
 	if (!trainers.length)
 		return;
 	const price = +gameState.getTemplate(template).get("Cost/Resources/food") || 150;
-	if (gameState.getResources().food >= price + 400)
+	// Not while the phase research waits for its resources: an order given
+	// here bypasses Petra's accounts, so it spent the food saved for a
+	// phase that costs 500 food whenever the stores reached the price + 400
+	// (the Yamnaya saved for Phase 2 for 7 to 17 minutes).
+	if (!savingForPhase(gameState) && gameState.getResources().food >= price + 400)
 	{
 		trainers[0].train(gameState.getPlayerCiv(), template, 1, { "base": trainers[0].getMetadata(PlayerID, "base") });
 		return;

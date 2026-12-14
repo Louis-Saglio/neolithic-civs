@@ -545,7 +545,9 @@ herding civilisation without fields:
   herd limit, at the trainers of the player's own civilisation; the queue
   weighs a quarter of the field queue in Phase 1, where workers repay their
   price faster, and as much as the field queue later; food piled up beyond
-  400 more than an animal's price trains one directly; live `Kept` animals
+  400 more than an animal's price trains one directly, except while the
+  phase research waits for its resources (such an order bypasses Petra's
+  accounts and spent the food saved for the phase); live `Kept` animals
   are not slaughtered, since `worker.js` hunters skip them, except that a
   full herd has one grown animal at a time marked for slaughter every 40 s
   so that a young one takes its place (Cattle only: a Horse has a limit
@@ -578,8 +580,11 @@ herding civilisation without fields:
   slaughter, one standing per two food gatherers and at least one per pen
   (Petra sends gatherers to food only where there is food to gather, so a
   flock sized on the gatherers alone shrinks with them; more standing
-  animals hold food the village needs for workers), in batches of up to
-  five when the stores hold 400 food, else one or two; kept animals through the herd queue as
+  animals hold food the village needs for workers); the Sheep the food
+  gatherers need now (one per three, at least two) are paid from the
+  stores, the rest of the flock only from food that no queue has set aside
+  (orders given directly bypass Petra's accounts), in batches of up to five
+  when 400 such food is there, else one or two; kept animals through the herd queue as
   above (once horses are kept, a Horse for two head of Cattle, or whenever
   the cattle herd is full, up to the Horses' own limit; each animal's limit
   is the entity limit of its training category), young ones
@@ -598,7 +603,10 @@ herding civilisation without fields:
 - **Strategy.** Secondary centres are planted by flint (`headquarters.js`),
   and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`); a
   `CIVS` entry's `phasePopulation` replaces the factors of the Phase 2
-  population and the Phase 3 workers (Yamnaya: 0.25 and 0.25). Petra stops
+  population and the Phase 3 workers (Cucuteni–Trypillia: 0.55 and 1).
+  Petra serves its phase research first from the moment it decides to
+  phase up, so an early phase-up starves the soldiers through the
+  opponent's first attacks. Petra stops
   training workers in Phase 1 once it reaches its Phase 2 population; a
   civilisation that phases up earlier keeps training up to the 70 % mark
   (`boomPhase1`) while the phase waits for its buildings and resources.

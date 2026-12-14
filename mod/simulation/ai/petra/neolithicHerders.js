@@ -114,15 +114,27 @@ export function manageHerd(gameState, queues, civ, state)
 	// would hold food that the village needs for workers and soldiers.
 	const wantedFlock = Math.min(4 * builtPens.length + 2,
 		Math.max(4, Math.ceil(foodGatherers / 2), builtPens.length));
+	// The animals the food gatherers need now (one per three) are paid from
+	// the stores; the rest of the flock only from food that no queue has
+	// set aside. Orders given here bypass Petra's accounts: paid from the
+	// whole stores, the batches spent the food saved for the phase, the
+	// soldiers and the workers, which then waited for minutes.
+	const neededFlock = Math.min(wantedFlock, Math.max(2, Math.ceil(foodGatherers / 3)));
+	let spare = gameState.ai.queueManager.getAvailableResources(gameState).food;
 	const price = +gameState.getTemplate(herd.slaughter).get("Cost/Resources/food") || 50;
 	for (let missing = wantedFlock - flock; missing > 0 && food >= price && freePens.length;)
 	{
-		// Batches of up to five when the stores hold food to spare (each further
+		const needed = Math.max(0, neededFlock - (wantedFlock - missing));
+		// Batches of up to five when the unreserved food allows (each further
 		// animal of a batch comes cheaper in time, BatchTimeModifier), else one
-		// or two, so that the workers' training is not starved.
-		const batch = Math.min(missing, food >= 400 ? 5 : 2, Math.floor(food / price));
+		// or two.
+		const batch = Math.min(missing, Math.max(Math.min(needed, 2), spare >= 400 ? 5 : Math.min(2, Math.floor(spare / price))),
+			Math.floor(food / price));
+		if (batch <= 0)
+			break;
 		freePens.shift().train(civCode, herd.slaughter, batch, { "base": builtPens[0].getMetadata(PlayerID, "base") });
 		food -= batch * price;
+		spare -= batch * price;
 		missing -= batch;
 	}
 

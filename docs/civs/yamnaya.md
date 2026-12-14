@@ -489,8 +489,9 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
 
 - **Food without fields**: Petra's economy expects fields. It feeds itself
   from Sheep trained at the Stock pens for slaughter (a pen per four food
-  gatherers, one standing Sheep per two food gatherers, in batches of up
-  to five when food is to spare), berries and game, keeps
+  gatherers, one standing Sheep per two food gatherers, those beyond what
+  the gatherers need now only from food no other plan has set aside),
+  berries and game, keeps
   a herd of Cattle up to the herd limit for milk and Horses up to theirs (a
   Horse for two head of Cattle), and slaughters grown Cattle of a full herd
   so that young ones replace them.
@@ -506,7 +507,9 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
   technologies.
 - **Phase 3** requires a Wagon camp and two Kurgans: Petra builds the Kurgans
   in Phase 2 (two, a third in Phase 3).
-- **Slow growth**: without fields the population grows slowly; Petra phases
-  up at a lower population than for a farming civilisation.
+- **Phase 2 timing**: Petra phases up at the farming civilisations'
+  population. Phasing up at a quarter of it (minute 6–7) keeps Petra saving
+  for the phase for 7 to 17 minutes, through the opponent's first attacks,
+  with too few soldiers to hold them.
 - **No towers**: Petra's defence relies on the Valley camp, the Walled central
   place, archers and garrisoned kurgans.

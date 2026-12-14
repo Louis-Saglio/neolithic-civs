@@ -166,6 +166,12 @@
   the Ox Sledge has 150 health (160).
 - The Cucuteni–Trypillia Dugout Canoe uses the mod's dugout model (the
   stand-in carried a sail).
+- The mod's Petra phases the Yamnaya up at the farming civilisations'
+  population instead of a quarter of it, which kept it saving for Phase 2
+  through its opponent's first attacks; its direct orders for Sheep beyond
+  what the food gatherers need, and for kept animals while a phase waits for
+  its resources, no longer spend food set aside for other plans. The
+  Yamnaya now hold their own against Linear Pottery.
 
 ### Removed
 
