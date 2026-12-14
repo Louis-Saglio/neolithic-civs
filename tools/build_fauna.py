@@ -17,9 +17,17 @@ and dark, mapped onto a dark-to-light ramp of the new coat.
 
 | actor (fauna/neolithic/) | from | scale | look |
 |---|---|---|---|
-| herd_dog | wolf | 0.78 | medium dog (about 50 cm at the withers), three coats, player-coloured cord at the neck |
-| cow | cattle_female_a (horned) | 0.92 | red-brown, dark brown or black-brown, no Holstein patches |
-| pig | pig | 1.0 | dark, bristly, boar-coloured, not pink |
+| herd_dog | wolfhound (0 A.D.'s dog) | 0.7 | medium dog (about 50 cm at the withers), ginger, black-and-tan or grey |
+| cow | cattle_female_a (horned) | 0.92 | fawn, red-brown or near-black, no Holstein patches |
+| pig | pig | 1.0 | dark, bristly, boar-coloured, not pink, a dark crest along the back |
+
+The dog sits and lies down when idle (its own skeleton and animations) and has
+a thin player-coloured cord at the neck. Cows have darker legs and
+fore-quarters, a pale muzzle and back line, pale horns with dark tips.
+
+Coat markings are painted by where each texel lies on the body (tools/texture_maps.py:
+the bind-pose position of every texel, from the mesh's triangles): legs, fore-quarters,
+muzzle, horns, the line of the back.
 
 Sizes and coats are hypotheses (no withers heights or coat colours in the
 dossier): domestic animals of the early Neolithic were smaller than their wild
@@ -31,11 +39,13 @@ files are written (CC-BY-SA 3.0, like 0 A.D.'s art).
 
 import io
 import zipfile
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 import pyrogenesis_files as pf
+import texture_maps
 from PIL import Image
 
 
@@ -75,7 +85,8 @@ class Species:
     feeding: list[Anim] = field(default_factory=list)
     dead_texture: str | None = None
     keep_alpha: bool = True  # keep the vanilla alpha (player colour where vanilla has it)
-    collar: bool = False  # a player-coloured band round the neck
+    collar: float = 0.0  # half width (mesh units) of a player-coloured band round the neck; 0: none
+    markings: Callable[[texture_maps.TexelMap, np.ndarray], np.ndarray] | None = None  # (texels, rgb) -> rgb
 
 
 def read_texture(path: str) -> np.ndarray:
@@ -101,30 +112,15 @@ def save_png(rgba: np.ndarray, path: Path) -> None:
     Image.fromarray((np.clip(rgba, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA").save(path, optimize=True)
 
 
-def collar_mask(model: pf.Model, size: tuple[int, int]) -> np.ndarray:
-    """Texels of the faces round the neck: the slab of the body just behind the head
-    (the head is the end of the body that carries the highest point, the ears)."""
+def collar_mask(model: pf.Model, texels: texture_maps.TexelMap, half_width: float) -> np.ndarray:
+    """Texels of a thin band round the neck, just behind the head (the head is the end of the body
+    that carries the highest point, the ears)."""
     pos = model.positions
     head_z = pos[np.argmax(pos[:, 1]), 2]
     tail_z = pos[:, 2].max() if head_z < 0 else pos[:, 2].min()
     neck_z = head_z + (tail_z - head_z) * 0.17
-    h, w = size
-    mask = np.zeros((h, w))
-    yy, xx = np.mgrid[0:h, 0:w]
-    for face in model.faces:
-        centre = pos[face].mean(axis=0)
-        if abs(centre[2] - neck_z) > 0.07 or centre[1] < pos[:, 1].max() * 0.45:
-            continue
-        uv = model.uvs[face, 0]
-        px, py = uv[:, 0] * w, (1 - uv[:, 1]) * h  # texture rows run down from V = 1
-        (x0, y0), (x1, y1), (x2, y2) = zip(px, py, strict=True)
-        det = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
-        if abs(det) < 1e-9:
-            continue
-        a = ((y1 - y2) * (xx - x2) + (x2 - x1) * (yy - y2)) / det
-        b = ((y2 - y0) * (xx - x2) + (x0 - x2) * (yy - y2)) / det
-        mask[(a >= -0.02) & (b >= -0.02) & (a + b <= 1.02)] = 1
-    return mask
+    y, z = texels.position[..., 1], texels.position[..., 2]
+    return texels.covered & (np.abs(z - neck_z) < half_width) & (y > pos[:, 1].max() * 0.55)
 
 
 def scaled_mesh(model: pf.Model, scale: float) -> pf.Model:
@@ -172,15 +168,21 @@ def build(species: Species) -> None:
             out.write_bytes(pf.write_psa(anim))
 
     first_mesh = pf.read_pmd(pf.vanilla(f"art/meshes/{next(iter(species.meshes.values()))}.dae"))
+    texels = None
     coat_rows = []
     for coat in species.coats:
         texture = coat.source
         if coat.dark is not None:
             rgba = recolour(read_texture(coat.source), coat)
+            if texels is None or texels.covered.shape != rgba.shape[:2]:
+                texels = texture_maps.position_map(first_mesh, rgba.shape[:2])
+            if species.markings:
+                marked = species.markings(texels, rgba[..., :3])
+                rgba[..., :3] = np.where(texels.covered[..., None], marked, rgba[..., :3])
             if not species.keep_alpha:
                 rgba[..., 3] = 1.0
             if species.collar:
-                mask = collar_mask(first_mesh, rgba.shape[:2])
+                mask = collar_mask(first_mesh, texels, species.collar)
                 rgba[..., :3] = np.where(mask[..., None] > 0, 0.85, rgba[..., :3])
                 rgba[..., 3] = np.where(mask > 0, 0.0, rgba[..., 3])
             texture = f"skeletal/neolithic/{species.name}_{coat.name}.png"
@@ -238,6 +240,53 @@ def build(species: Species) -> None:
     print(f"[fauna] {species.name}")
 
 
+def ramp(v: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    """0 below lo, 1 above hi (or the reverse if lo > hi), smooth in between."""
+    t = np.clip((v - lo) / (hi - lo), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def blend(rgb: np.ndarray, colour, amount: np.ndarray) -> np.ndarray:
+    return rgb * (1 - amount[..., None]) + np.asarray(colour) * amount[..., None]
+
+
+def cow_markings(t: texture_maps.TexelMap, rgb: np.ndarray) -> np.ndarray:
+    """Darker legs and fore-quarters (the neck and shoulders of wild-type cattle), a paler line along
+    the back, a pale ring round the muzzle, pale horns with dark tips. Head towards -Z, horns at
+    about z -2.8, x +-0.3, the muzzle beyond z -3.3, the back's top near y 3.3."""
+    x, y, z = t.position[..., 0], t.position[..., 1], t.position[..., 2]
+    lum = rgb @ np.array([0.299, 0.587, 0.114])
+    out = rgb * (1 - 0.45 * ramp(y, 1.5, 0.9))[..., None]  # legs
+    out = out * (1 - 0.3 * ramp(z, -0.5, -1.8) * ramp(y, 1.0, 1.6))[..., None]  # neck and shoulders
+    back = ramp(np.abs(x), 0.16, 0.05) * ramp(y, 2.85, 3.15) * ramp(z, -2.0, -1.6) * ramp(z, 1.7, 1.3)
+    out = blend(out, np.clip(rgb * 1.6 + 0.08, 0, 1), 0.55 * back)
+    head = z < -2.35
+    muzzle = ramp(z, -3.2, -3.42) * (y < 2.6)
+    out = blend(out, (0.66, 0.6, 0.52), 0.6 * muzzle)
+    horn = head & (np.abs(x) > 0.2) & (y > 2.95)
+    tip = ramp(np.abs(x), 0.3, 0.38)
+    horn_colour = np.array((0.86, 0.8, 0.66)) * (0.75 + 0.35 * lum[..., None])
+    out = np.where(horn[..., None], blend(horn_colour, (0.12, 0.1, 0.08), tip), out)
+    return np.clip(out, 0, 1)
+
+
+def pig_markings(t: texture_maps.TexelMap, rgb: np.ndarray) -> np.ndarray:
+    """A dark crest of bristles along the back (pigs of the time were close to wild boar)."""
+    x, y = t.position[..., 0], t.position[..., 1]
+    crest = ramp(np.abs(x), 0.12, 0.04) * ramp(y, 1.4, 1.55)
+    return rgb * (1 - 0.55 * crest)[..., None]
+
+
+def dog_markings(t: texture_maps.TexelMap, rgb: np.ndarray) -> np.ndarray:
+    """A paler muzzle, chest and belly, darker back: the usual pattern of a dog's coat."""
+    x, y, z = t.position[..., 0], t.position[..., 1], t.position[..., 2]
+    out = rgb * (1 - 0.25 * ramp(np.abs(x), 0.2, 0.05) * ramp(y, 1.8, 2.1) * ramp(z, -1.0, -0.6))[..., None]
+    pale = ramp(z, -1.6, -1.78) * ramp(y, 2.45, 2.25) + ramp(y, 1.4, 1.1) * ramp(y, 0.7, 0.95) * ramp(
+        np.abs(x), 0.2, 0.08
+    )
+    return np.clip(blend(out, np.clip(rgb * 1.35 + 0.1, 0, 1), 0.6 * np.clip(pale, 0, 1)), 0, 1)
+
+
 Q = "quadraped/"
 BOVIDAE = [
     Anim(Q + "bovidae_idle_a", "Idle", 80, "idle1"),
@@ -250,35 +299,38 @@ BOVIDAE = [
 ]
 BOVIDAE_FEEDING = [Anim(Q + "bovidae_feeding", "Idle", 80)]
 BOVIDAE_DEATH = [Anim(Q + "bovidae_death_a", "Death", 90, "death1"), Anim(Q + "bovidae_death_b", "Death", 90, "death2")]
+# Coats spread in value, so that a herd reads as several animals from the game's camera.
 CATTLE_COATS = [
-    Coat("red_brown", "skeletal/animal_cattle_beige.png", (0.16, 0.07, 0.04), (0.74, 0.44, 0.27), 1.1, 3),
-    Coat("dark_brown", "skeletal/animal_cattle_beige.png", (0.08, 0.05, 0.035), (0.52, 0.37, 0.25), 1.0, 2),
-    Coat("black", "skeletal/animal_cattle_beige.png", (0.035, 0.03, 0.028), (0.4, 0.3, 0.22), 1.3, 1),
+    Coat("fawn", "skeletal/animal_cattle_beige.png", (0.26, 0.16, 0.09), (0.8, 0.6, 0.4), 0.9, 2),
+    Coat("red_brown", "skeletal/animal_cattle_beige.png", (0.14, 0.06, 0.035), (0.72, 0.4, 0.23), 1.1, 3),
+    Coat("black", "skeletal/animal_cattle_beige.png", (0.03, 0.025, 0.022), (0.3, 0.22, 0.16), 1.3, 2),
 ]
 
 SPECIES = [
     Species(
         "herd_dog",
-        {"Dog": "skeletal/wolf"},
-        0.78,
+        {"Dog": "skeletal/wolfhound"},
+        0.7,
         [
-            Anim(Q + "wolf_walk", "Walk", 75, movement=True),
-            Anim(Q + "wolf_run", "Run", 10, movement=True),
-            Anim(Q + "wolf_attack_01", "attack_melee", 165, "attack1"),
-            Anim(Q + "wolf_attack_02", "attack_melee", 165, "attack2"),
-            Anim(Q + "wolf_idle_01", "Idle", 100, "idle1"),
-            Anim(Q + "wolf_idle_02", "Idle", 100, "idle2"),
-            Anim(Q + "wolf_idle_03", "Idle", 100, "idle3"),
+            # 0 A.D.'s dog has one gait: its walk serves for running too (as in its own actor).
+            Anim(Q + "wolfhound_walk", "Walk", 10, movement=True),
+            Anim(Q + "wolfhound_walk", "Run", 10, movement=True),
+            Anim(Q + "wolfhound_attack", "attack_melee", 100),
+            Anim(Q + "wolfhound_idle1", "Idle", 100, "idle1"),
+            Anim(Q + "wolfhound_idle_long", "Idle", 100, "idle2"),
+            Anim(Q + "wolfhound_idle_sit", "Idle", 100, "idle3"),
+            Anim(Q + "wolfhound_idle_laydown", "Idle", 100, "idle4"),
         ],
         [
-            Coat("ginger", "skeletal/animal_wolf_grey.png", (0.2, 0.1, 0.04), (0.92, 0.74, 0.5), 0.8, 3),
-            Coat("black_tan", "skeletal/animal_wolf_grey.png", (0.04, 0.035, 0.03), (0.78, 0.55, 0.32), 1.6, 2),
-            Coat("brown", "skeletal/animal_wolf_grey.png", (0.12, 0.08, 0.05), (0.68, 0.55, 0.42), 0.9, 2),
+            Coat("ginger", "skeletal/brit/wolfhound.png", (0.2, 0.1, 0.04), (0.92, 0.72, 0.46), 0.8, 3),
+            Coat("black_tan", "skeletal/brit/wolfhound.png", (0.03, 0.025, 0.022), (0.42, 0.28, 0.16), 1.8, 2),
+            Coat("grey", "skeletal/brit/wolfhound.png", (0.09, 0.085, 0.08), (0.6, 0.56, 0.5), 1.0, 2),
         ],
         material="player_trans_norm_spec.xml",
-        death=[Anim(Q + "wolf_death_01", "Death", 100, "death1"), Anim(Q + "wolf_death_02", "Death", 100, "death2")],
+        death=[Anim(Q + "wolfhound_death", "Death", 100)],
         keep_alpha=False,
-        collar=True,
+        collar=0.03,
+        markings=dog_markings,
     ),
     Species(
         "cow",
@@ -288,6 +340,7 @@ SPECIES = [
         CATTLE_COATS,
         death=BOVIDAE_DEATH,
         feeding=BOVIDAE_FEEDING,
+        markings=cow_markings,
     ),
     Species(
         "pig",
@@ -309,6 +362,7 @@ SPECIES = [
         death=[Anim(Q + "animal_pig_death_01", "Death", 50)],
         feeding=[Anim(Q + "animal_pig_feeding_01", "Idle", 60), Anim(Q + "animal_pig_idle_01", "Idle", 10)],
         dead_texture="skeletal/animal_pig_dead.png",
+        markings=pig_markings,
     ),
 ]
 

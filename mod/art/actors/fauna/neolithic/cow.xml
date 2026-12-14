@@ -16,17 +16,17 @@
     </variant>
   </group>
   <group>
+    <variant frequency="2" name="fawn">
+      <textures>
+        <texture file="skeletal/neolithic/cow_fawn.png" name="baseTex"/>
+      </textures>
+    </variant>
     <variant frequency="3" name="red_brown">
       <textures>
         <texture file="skeletal/neolithic/cow_red_brown.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="2" name="dark_brown">
-      <textures>
-        <texture file="skeletal/neolithic/cow_dark_brown.png" name="baseTex"/>
-      </textures>
-    </variant>
-    <variant frequency="1" name="black">
+    <variant frequency="2" name="black">
       <textures>
         <texture file="skeletal/neolithic/cow_black.png" name="baseTex"/>
       </textures>
