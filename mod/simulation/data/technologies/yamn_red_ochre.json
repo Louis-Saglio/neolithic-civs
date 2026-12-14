@@ -1,0 +1,34 @@
+{
+	"genericName": "Red ochre",
+	"description": "The dead were laid on their backs, knees raised, strewn with red ochre.",
+	"cost": {
+		"food": 150,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "healing_rate.png",
+	"researchTime": 40,
+	"tooltip": "Ritual elders +20 % heal rate; Kurgans heal garrisoned units +1 health per second.",
+	"modifications": [
+		{
+			"value": "Heal/Health",
+			"multiply": 1.2,
+			"affects": "Healer"
+		},
+		{
+			"value": "GarrisonHolder/BuffHeal",
+			"add": 1,
+			"affects": "Kurgan"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,23 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Civilian",
+		"Kept"
+	],
+	"modifications": [
+		{
+			"value": "ResourceGatherer/BaseSpeed",
+			"multiply": 1.15,
+			"affects": "Civilian"
+		},
+		{
+			"value": "ResourceTrickle/Rates/food",
+			"multiply": 1.1,
+			"affects": "Kept"
+		}
+	],
+	"auraName": "Elder woman of Peschany",
+	"auraDescription": "Herders within 40 m +15 % gather rate; Cattle and Horses within 40 m +10 % milk.",
+	"overlayIcon": "art/textures/ui/session/auras/heal.png"
+}

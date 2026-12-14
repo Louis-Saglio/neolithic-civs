@@ -1,0 +1,29 @@
+{
+	"genericName": "Great herds",
+	"description": "At least 1,627 head of cattle are counted among the bones of Mikhailovka.",
+	"cost": {
+		"food": 600,
+		"wood": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place.",
+	"icon": "breeding_herd.png",
+	"researchTime": 80,
+	"tooltip": "Herd limit one head per 2 population (from 2.5).",
+	"modifications": [
+		{
+			"value": "HerdLimit/PopulationPerHead",
+			"add": -0.5
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

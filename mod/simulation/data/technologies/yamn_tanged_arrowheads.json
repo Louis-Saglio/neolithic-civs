@@ -1,0 +1,35 @@
+{
+	"genericName": "Tanged arrowheads",
+	"description": "Tanged variants of the flint arrowheads.",
+	"cost": {
+		"food": 300,
+		"metal": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "yamn_concave_arrowheads"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round. Requires Concave-based arrowheads.",
+	"icon": "arrow_02.png",
+	"researchTime": 60,
+	"tooltip": "Archers and Chief's bowmen +15 % pierce attack.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Archer"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

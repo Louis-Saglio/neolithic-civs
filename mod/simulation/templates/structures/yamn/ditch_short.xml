@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ditch and bank, short piece (section 4): the plain ditch of the cores; never palisaded.
+-->
+<Entity parent="template_core_ditch_short">
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Ditch and bank</GenericName>
+    <SpecificName>Ditch and bank</SpecificName>
+    <Tooltip>A ditch with the spoil heaped into a bank behind it. Blocks walking, not arrows.</Tooltip>
+    <History>Ditches at Mikhailovka and Samsonovka.</History>
+    <Icon>structures/palisade_wall.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">yamn_fortification_ditches</Techs>
+    </Requirements>
+  </Identity>
+  <VisualActor>
+    <Actor>structures/neolithic/ditch_short.xml</Actor>
+  </VisualActor>
+</Entity>

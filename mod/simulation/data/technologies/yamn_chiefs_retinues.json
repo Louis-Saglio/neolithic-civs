@@ -1,0 +1,32 @@
+{
+	"genericName": "Chiefs' retinues",
+	"description": "A ranked society with chiefs; their retinues are a hypothesis.",
+	"cost": {
+		"food": 500,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place.",
+	"icon": "standard.png",
+	"researchTime": 80,
+	"tooltip": "Champions −15 % training time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.85
+		}
+	],
+	"affects": [
+		"Champion"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

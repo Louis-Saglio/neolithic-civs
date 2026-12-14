@@ -119,7 +119,7 @@ camps fill it), field, tower, dock (section 10).
 |---|---|---|---|---|---|---|
 | **Herder** | Support worker; `template_unit_support_civilian` (men and women) | flint knife | 1 | Valley camp, Wagon camp, Ox wagon (after *Wagon households*) | Meat gather ×1.25; other rates as parent. +10 % health (civ bonus) | §5; §12 (division of labour unknown, so both sexes do the same work) |
 | **Ox wagon** | Mobile dropsite; `template_unit_support_wagon` | — | 1 | Valley camp, Wagon camp | Four solid plank wheels; cost 75 food (the ox team), 60 wood (vanilla Germans 25 food 50 wood); 1 pop; walk speed 4.5 (parent 5.0, already the slowest unit); HP as parent. Dropsite for every resource. *Painted mat tilts* turns every Ox wagon into a Tilt wagon: +5 pop | §6, §8 (wagons; oxen are a hypothesis) |
-| **Trade wagon** | Trader; `template_unit_support_trader` | — | 2 | Exchange ground | Speed −20 %, gain per trip +25 %, HP +50 %. Carries hides, metal and ornaments | §5 (exchange), §8; trade by wagon is a hypothesis |
+| **Trade wagon** | Trader; `template_unit_support_trader` | — | 2 | Exchange ground | Cost 100 food, 80 wood (the parent's flint paid in wagon wood); speed −20 %, gain per trip +25 %, HP +50 %. Carries hides, metal and ornaments | §5 (exchange), §8; trade by wagon is a hypothesis |
 | **Archer** | Ranged citizen-soldier; the bowman of the cores (50 food, 40 wood, 10 flint, archer stats) | self bow, triangular concave-based flint arrowheads | 1 | Valley camp, Wagon camp, Feasting ground | The main soldier | §7 (97 arrowheads in North Pontic graves), §11 (bow present, bows not preserved) |
 | **Axe-hammer warrior** | Melee citizen-soldier; the axe-hammer warrior of the cores (maceman stats, 50 food, 30 wood, 20 stone) | drilled stone axe-hammer or ground flint axe-adze | 1 | Valley camp, Feasting ground | The civilisation's building breaker | §6, §7 (axe-hammers read as weapons) |
 | **Dart thrower** | Skirmisher citizen-soldier; `template_unit_infantry_ranged_javelineer` | hand-thrown darts with large flint bifacial heads | 2 | Feasting ground | Cost 50 food, 40 wood, 15 flint; HP −10 %, speed +5 %; fills the fast harassment role | §7 (24 dart heads among the large bifaces); throwing by hand is a hypothesis |
@@ -168,19 +168,19 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 |---|---|---|---|
 | Milking | 1 | Cattle milk +25 % (1.25 food per 5 s) | §5 (milk proteins in 15 of 16 EBA individuals) |
 | Stockbreeding | 1 | Animals −25 % training time (vanilla `gather_animals_stockbreeding`) | §5 |
-| Herding dogs | 1 | Cattle, Horses and Sheep within 20 m of a Herd dog +25 % walk speed; Herd dogs +2 hack resistance | §5 (dogs); herding use hypothesis |
+| Herding dogs | 1 | Domestic animals within 20 m of a Herd dog +25 % walk speed; Herd dogs +2 hack resistance | §5 (dogs); herding use hypothesis |
 | Hide sacks | 1 | Workers +5 capacity for every resource (pattern: `gather_wicker_baskets`) | §4 (hides from the herds); sacks hypothesis |
 | Horse keeping | 2 | Horses trainable at the pen | §5, §8 |
 | Soured milk and cheese | 2 | Cattle milk +20 % (1.5 food per 5 s with *Milking*) | §5 (processed products likely because lactase persistence was rare) |
 | Mare's milk | 3 | Horses give milk, 1.5 food per 5 s | §5 (horse milk proteins, Krivyanskiy 9) |
-| Great herds | 3 | Herd limit one head per 2 population (from 2.5), at least 2 more | §3 (≥1627 cattle at Mikhailovka) |
+| Great herds | 3 | Herd limit one head per 2 population (from 2.5) | §3 (≥1627 cattle at Mikhailovka) |
 
 ### Feasting ground
 
 | Technology | Ph | Effect | Basis |
 |---|---|---|---|
 | Hunting on the steppe | 1 | Citizen-soldiers +25 % meat gather rate; Archers +10 % vision | §5 (hunting a complementary source, Kaiser) |
-| Chiefs' feasts | 2 | Batch training −20 % time (pattern: `barracks_batch_training`) | §2, §3 (Anthony's sponsored feasts) |
+| Chiefs' feasts | 2 | Faster batch training at the Feasting ground (vanilla `barracks_batch_training`: batch time exponent −0.1) | §2, §3 (Anthony's sponsored feasts) |
 | Feasts for outside guests | 3 | Citizen-soldiers −15 % food cost | §3 (bone deposit read as feasting for guests) |
 
 ### Smith's hearth
@@ -209,7 +209,7 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 
 | Technology | Ph | Effect | Basis |
 |---|---|---|---|
-| Red ochre | 1 | Ritual elders +20 % heal rate; Kurgans +1 capture regeneration | §4, §9 |
+| Red ochre | 1 | Ritual elders +20 % heal rate; Kurgans heal garrisoned units +1 HP/s | §4, §9 |
 | Reused ancestral mounds | 2 | Kurgans −30 % build time | §9 (Revova 3, reuse of Eneolithic mounds) |
 | Cromlechs and ditches | 2 | Kurgan territory radius +25 % | §9 (ditches, stone circles, retaining walls) |
 | Carved stelae | 2 | Unlocks the Carved stela | §9 (attribution caution) |
@@ -221,7 +221,7 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 | Technology | Ph | Effect | Basis |
 |---|---|---|---|
 | Caucasian exchange | 2 | Trade gain +15 %; required by *Porphyrite maces* and *Arsenical copper* | §5 (Maikop/Novosvobodnaya contact, imports) |
-| Silver hair rings | 3 | Barter fees −10 %; heroes +10 % aura range | §4, §5 (silver rings in 42 graves, same silver as Usatovo) |
+| Silver hair rings | 3 | Barter fees −10 % (buy prices −5 %, sell prices +5 %) | §4, §5 (silver rings in 42 graves, same silver as Usatovo) |
 | Wagon convoys | 3 | Trade wagons +25 % HP and +10 % speed | §8; hypothesis on use |
 
 ### Walled central place

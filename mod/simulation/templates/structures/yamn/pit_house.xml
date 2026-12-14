@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pit-house: large housing (section 4). 120 wood; health 10 % above the parent's;
+  at most 120 m from a Valley camp.
+-->
+<Entity parent="template_structure_civic_house_big">
+  <BuildRestrictions>
+    <Distance>
+      <FromClass>ValleyCamp</FromClass>
+      <MaxDistance>120</MaxDistance>
+    </Distance>
+  </BuildRestrictions>
+  <Cost>
+    <Resources>
+      <wood>120</wood>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="12.0" depth="14.0"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Health>
+    <Max>1320</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Pit-house</GenericName>
+    <SpecificName>Pit-house</SpecificName>
+    <Tooltip>+10 population. Build within 120 m of a Valley camp.</Tooltip>
+    <History>A sunken floor behind a low earth bank under a timber and reed roof, as at Mikhailovka II.</History>
+    <Icon>structures/house.png</Icon>
+    <Classes datatype="tokens">PitHouse</Classes>
+  </Identity>
+  <Loot>
+    <wood>24</wood>
+  </Loot>
+  <Obstruction>
+    <Static width="10.0" depth="12.0"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer disable=""/>
+  <VisualActor>
+    <Actor>structures/germans/house.xml</Actor>
+    <FoundationActor>structures/fndn_4x4.xml</FoundationActor>
+  </VisualActor>
+</Entity>

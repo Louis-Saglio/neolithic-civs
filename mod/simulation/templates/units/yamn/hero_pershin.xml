@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Smith of Pershin: hero (section 8). Attack 30 % below the parent's; auras at 30 m: Smith's hearths research faster and cheaper; Copper-axe warriors and Mace-bearers +1 hack and pierce resistance.
+-->
+<Entity parent="template_unit_hero_infantry_maceman">
+  <Auras datatype="tokens">
+      units/yamn_pershin
+      units/yamn_pershin_armour
+    </Auras>
+  <Attack>
+    <Melee>
+      <AttackName>Smith's hammer</AttackName>
+      <Damage>
+        <Crush>19.6</Crush>
+      </Damage>
+    </Melee>
+  </Attack>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>The Smith of Pershin</GenericName>
+    <SpecificName>The Smith of Pershin</SpecificName>
+    <Tooltip>Hero. Weak fighter. Smith's hearths within 30 m −30 % research time and −20 % research cost. Copper-axe warriors and Mace-bearers within 30 m +1 hack and pierce resistance.</Tooltip>
+    <History>A man buried with a two-piece mould for a sleeved axe, Orenburg region, about 2900 to 2700 BC.</History>
+    <Icon>units/germ/hero_lugius.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/mace_male.xml</Actor>
+  </VisualActor>
+</Entity>

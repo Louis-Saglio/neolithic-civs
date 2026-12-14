@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cattle: the kept animal of the cores (template_core_cow; section 5).
+-->
+<Entity parent="template_core_cow">
+  <Identity>
+    <Civ>yamn</Civ>
+    <History>Cattle are 60 to 66 % of the bones at Mikhailovka; milk proteins in the dental calculus of 15 of 16 individuals.</History>
+  </Identity>
+</Entity>

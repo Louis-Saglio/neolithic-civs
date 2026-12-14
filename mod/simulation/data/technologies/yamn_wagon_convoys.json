@@ -1,0 +1,36 @@
+{
+	"genericName": "Wagon convoys",
+	"description": "Exchange is attested, its means are not: a hypothesis.",
+	"cost": {
+		"food": 400,
+		"wood": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place.",
+	"icon": "trade_caravan.png",
+	"researchTime": 80,
+	"tooltip": "Trade wagons +25 % health and +10 % walk speed.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25
+		},
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Trader"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

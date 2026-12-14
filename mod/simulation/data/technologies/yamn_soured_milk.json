@@ -1,0 +1,32 @@
+{
+	"genericName": "Soured milk and cheese",
+	"description": "Few adults could digest fresh milk: soured milk, yoghurt and cheese are likely.",
+	"cost": {
+		"food": 400,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "cornucopia.png",
+	"researchTime": 60,
+	"tooltip": "Cattle +20 % milk (1.25 → 1.5 food per 5 s with Milking).",
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/food",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Cattle"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

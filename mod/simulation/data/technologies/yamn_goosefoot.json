@@ -1,0 +1,31 @@
+{
+	"genericName": "Goosefoot and amaranth",
+	"description": "Pollen of goosefoot and amaranth on Yamnaya grave floors: wild plants gathered and eaten (Anthony's proposal).",
+	"cost": {
+		"food": 100,
+		"wood": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "gather_basket.png",
+	"researchTime": 40,
+	"tooltip": "Herders +20 % fruit gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.fruit",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Civilian"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

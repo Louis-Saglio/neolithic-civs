@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kurgan: worship (section 4, bonus 4). Rooted territory of the temple's radius; heals garrisoned units;
+  vision +25 %; cannot be captured; a Village structure from phase 1. Limit 2, +1 per Valley camp,
+  +1 per Wagon camp (player template). Build time 20 % above the parent's.
+-->
+<Entity parent="template_structure_civic_temple">
+  <Auras datatype="tokens">
+      structures/yamn_ancestor_cult
+    </Auras>
+  <BuildRestrictions>
+    <Category>Kurgan</Category>
+  </BuildRestrictions>
+  <Capturable disable=""/>
+  <Cost>
+    <BuildTime>240</BuildTime>
+    <Resources>
+      <food>150</food>
+      <wood>100</wood>
+      <stone>100</stone>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Circle radius="12.0"/>
+    <Height>5.0</Height>
+  </Footprint>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Kurgan</GenericName>
+    <SpecificName>Kurgan</SpecificName>
+    <Tooltip>Territory root: keeps its territory when cut off. Heals garrisoned units. Trains Ritual elders. At most 2, plus 1 per Valley camp and per Wagon camp.</Tooltip>
+    <History>A burial mound of turf over a timber-roofed pit, the dead strewn with red ochre; later ringed by a ditch and a circle of stones.</History>
+    <Icon>structures/temple.png</Icon>
+    <Classes datatype="tokens">Kurgan</Classes>
+    <VisibleClasses datatype="tokens">-Town Village</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <food>30</food>
+    <wood>20</wood>
+    <stone>20</stone>
+  </Loot>
+  <Obstruction>
+    <Static width="20.0" depth="20.0"/>
+  </Obstruction>
+  <TerritoryInfluence>
+    <Root>true</Root>
+  </TerritoryInfluence>
+  <TerritoryDecay disable=""/>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/yamn/support_healer
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      yamn_red_ochre
+      yamn_reused_mounds
+      yamn_cromlechs
+      yamn_carved_stelae
+      yamn_plateau_kurgans
+      yamn_ancestor_cult
+    </Technologies>
+  </Researcher>
+  <Vision>
+    <Range>50</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>props/special/eyecandy/standing_stones.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

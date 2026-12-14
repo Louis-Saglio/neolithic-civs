@@ -1,0 +1,23 @@
+{
+	"genericName": "Ancestor cult",
+	"description": "A cult of the ancestors at the mounds (Anthony's hypothesis).",
+	"cost": {
+		"food": 500,
+		"stone": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place.",
+	"icon": "sacrifice.png",
+	"researchTime": 80,
+	"tooltip": "Units within 30 m of a Kurgan +10 % attack.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

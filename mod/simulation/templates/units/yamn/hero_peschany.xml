@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Elder woman of Peschany IV: hero healer (section 8). Aura 40 m: Herders +15 % gather rate; Cattle and Horses +10 % milk.
+-->
+<Entity parent="template_unit_hero_healer">
+  <Auras datatype="tokens">
+      units/yamn_peschany
+    </Auras>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>The Elder woman of Peschany IV</GenericName>
+    <SpecificName>The Elder woman of Peschany IV</SpecificName>
+    <Tooltip>Hero. Heals units. Herders within 40 m +15 % gather rate; Cattle and Horses within 40 m +10 % milk.</Tooltip>
+    <History>An elderly woman with a bone spiral hair ring of one and a half coils, in a kurgan cemetery where a whole family was buried (Sal-Manych, 2900 to 2700 BC).</History>
+    <Icon>units/kush/hero_amanirenas.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/herder_female.xml</Actor>
+  </VisualActor>
+</Entity>

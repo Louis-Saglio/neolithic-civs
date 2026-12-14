@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Feasting ground: military training (section 4). 150 wood, 100 food; health 40 % below the parent's; garrison 5.
+-->
+<Entity parent="template_structure_military_barracks">
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <wood>150</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="22.0" depth="22.0"/>
+    <Height>5.0</Height>
+  </Footprint>
+  <GarrisonHolder>
+    <Max>5</Max>
+  </GarrisonHolder>
+  <Health>
+    <Max>1200</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Feasting ground</GenericName>
+    <SpecificName>Feasting ground</SpecificName>
+    <Tooltip>Trains Archers, Axe-hammer warriors and Dart throwers; feasting and hunting technologies.</Tooltip>
+    <History>Hearths, spits and a heap of cattle bones: Anthony reads the Mikhailovka bone deposit as feasts. The structure is a hypothesis.</History>
+    <Icon>structures/barracks.png</Icon>
+  </Identity>
+  <Loot>
+    <food>20</food>
+    <wood>30</wood>
+    <stone>0</stone>
+  </Loot>
+  <Obstruction>
+    <Static width="18.0" depth="18.0"/>
+  </Obstruction>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/yamn/infantry_bow_b
+      units/yamn/infantry_axe_hammer_b
+      units/yamn/infantry_dart_b
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      yamn_hunting_steppe
+      yamn_chiefs_feasts
+      yamn_guest_feasts
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/germans/barracks.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
+</Entity>

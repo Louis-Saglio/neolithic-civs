@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Herder born in a Tilt wagon (Wagon households, section 6).
+-->
+<Entity parent="units/yamn/support_herder">
+  <Cost>
+    <BuildTime>15</BuildTime>
+  </Cost>
+  <Identity>
+    <Requirements>
+      <Techs datatype="tokens">yamn_wagon_households</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

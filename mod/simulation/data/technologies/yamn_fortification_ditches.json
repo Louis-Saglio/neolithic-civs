@@ -1,0 +1,23 @@
+{
+	"genericName": "Fortification ditches",
+	"description": "Ditches closed the camps of Mikhailovka and Samsonovka.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "wooden_walls.png",
+	"researchTime": 60,
+	"tooltip": "Unlocks the Ditch and bank.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

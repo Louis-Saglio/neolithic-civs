@@ -1,0 +1,35 @@
+{
+	"genericName": "Porphyrite maces",
+	"description": "Mace heads of dark-green porphyrite from the North Caucasus, in Kalmykia.",
+	"cost": {
+		"food": 300,
+		"stone": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "yamn_caucasian_exchange"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round. Requires Caucasian exchange.",
+	"icon": "battle_axe_02.png",
+	"researchTime": 60,
+	"tooltip": "Axe-hammer warriors and Mace-bearers +15 % crush attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Maceman"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

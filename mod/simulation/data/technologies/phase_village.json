@@ -16,7 +16,8 @@
 		"sele": "Kōmē",
 		"spart": "Kōmā",
 		"lbk": "Pioneer hamlet",
-		"tryp": "Village"
+		"tryp": "Village",
+		"yamn": "Valley camp"
 	},
 	"autoResearch": true,
 	"icon": "village_phase.png"

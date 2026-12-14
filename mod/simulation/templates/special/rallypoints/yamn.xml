@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rally point marker of the Yamnaya (RallyPointRenderer asks for special/rallypoints/{civ}).
+-->
+<Entity parent="special/rallypoint">
+  <Identity>
+    <Civ>yamn</Civ>
+  </Identity>
+</Entity>

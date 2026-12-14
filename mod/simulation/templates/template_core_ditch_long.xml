@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ditch and bank, long piece: 24 food, 6 wood, health 1050.
+  Plain ditch shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
+  not capturable, no garrison, no arrows; damage follows the wall parent.
+-->
+<Entity parent="template_structure_defensive_wall_long">
+  <Capturable disable=""/>
+  <Cost>
+    <Resources>
+      <food>24</food>
+      <wood>6</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Footprint>
+    <Square width="39" depth="10"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Health>
+    <Max>1050</Max>
+  </Health>
+  <Loot>
+    <wood>3</wood>
+    <stone>0</stone>
+  </Loot>
+  <Obstruction>
+    <Static width="36" depth="8"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>6.0</HeightOffset>
+  </StatusBars>
+</Entity>

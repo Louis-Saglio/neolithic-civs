@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Causeway (section 4): the opening of the Ditch and bank, its gate. No garrison, no arrows.
+-->
+<Entity parent="template_core_causeway">
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Causeway</GenericName>
+    <SpecificName>Causeway</SpecificName>
+    <Tooltip>Opening of the Ditch and bank: lets own and allied units through; can be locked.</Tooltip>
+    <History>A causeway of undug ground across the ditch.</History>
+    <Icon>structures/wooden_gate.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">yamn_fortification_ditches</Techs>
+    </Requirements>
+  </Identity>
+  <VisualActor>
+    <Actor>structures/germans/wooden_wall_gate.xml</Actor>
+  </VisualActor>
+</Entity>

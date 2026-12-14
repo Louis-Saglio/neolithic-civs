@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ditch and bank wall set (section 4), after Fortification ditches.
+-->
+<Entity parent="template_wallset">
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Ditch and bank</GenericName>
+    <SpecificName>Ditch and bank</SpecificName>
+    <Tooltip>Close the camp behind a ditch and bank. Costs food (the labour of digging) and a little wood.</Tooltip>
+    <Icon>structures/palisade_wall.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">yamn_fortification_ditches</Techs>
+    </Requirements>
+  </Identity>
+  <WallSet>
+    <Templates>
+      <Tower>structures/yamn/ditch_end</Tower>
+      <Gate>structures/yamn/causeway</Gate>
+      <WallLong>structures/yamn/ditch_long</WallLong>
+      <WallMedium>structures/yamn/ditch_medium</WallMedium>
+      <WallShort>structures/yamn/ditch_short</WallShort>
+      <Fort>structures/yamn/central_place</Fort>
+    </Templates>
+    <MaxTowerOverlap>0.80</MaxTowerOverlap>
+    <MinTowerOverlap>0.05</MinTowerOverlap>
+  </WallSet>
+</Entity>

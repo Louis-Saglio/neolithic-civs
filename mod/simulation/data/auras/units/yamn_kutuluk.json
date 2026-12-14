@@ -1,0 +1,24 @@
+{
+	"type": "range",
+	"radius": 30,
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15
+		}
+	],
+	"auraName": "Mace-bearer of Kutuluk",
+	"auraDescription": "Soldiers within 30 m +15 % melee attack.",
+	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png"
+}

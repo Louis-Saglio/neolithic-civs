@@ -1,0 +1,20 @@
+{
+	"type": "range",
+	"radius": 30,
+	"affects": [
+		"Champion Melee"
+	],
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1
+		}
+	],
+	"auraName": "Smith's work",
+	"auraDescription": "Copper-axe warriors and Mace-bearers within 30 m +1 hack and pierce resistance.",
+	"overlayIcon": "art/textures/ui/session/auras/health_bonus.png"
+}

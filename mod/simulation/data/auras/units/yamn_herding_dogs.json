@@ -1,0 +1,17 @@
+{
+	"type": "range",
+	"radius": 20,
+	"affects": [
+		"Domestic"
+	],
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.25
+		}
+	],
+	"requiredTechnology": "yamn_herding_dogs",
+	"auraName": "Herding dogs",
+	"auraDescription": "Animals within 20 m +25 % walk speed.",
+	"overlayIcon": "art/textures/ui/session/auras/speed_bonus.png"
+}

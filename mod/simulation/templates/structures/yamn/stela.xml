@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Carved stela: aura monument (section 4), as the vanilla Germanic totem. At most 30 m from a Kurgan;
+  limit 5 (Monument); aura 40 m: soldiers +1 capture attack and +10 % melee attack.
+-->
+<Entity parent="template_structure">
+  <Auras datatype="tokens">
+    structures/yamn_stela
+  </Auras>
+  <BuildRestrictions>
+    <Category>Monument</Category>
+    <Distance>
+      <FromClass>Kurgan</FromClass>
+      <MaxDistance>30</MaxDistance>
+    </Distance>
+  </BuildRestrictions>
+  <Capturable disable=""/>
+  <Cost>
+    <BuildTime>60</BuildTime>
+    <Resources>
+      <food>50</food>
+      <stone>100</stone>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Circle radius="2.5"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Health>
+    <Max>800</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_2x2</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Carved stela</GenericName>
+    <SpecificName>Carved stela</SpecificName>
+    <Tooltip>Build within 30 m of a Kurgan. At most 5. Soldiers within 40 m +1 capture attack and +10 % melee attack.</Tooltip>
+    <History>A stone slab with a face, a belt, hair down the back, a bow, a mace and axes in relief, set up before it was reused to cover a grave.</History>
+    <Icon>structures/statue.png</Icon>
+    <VisibleClasses datatype="tokens">Monument</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens">yamn_carved_stelae</Techs>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <stone>20</stone>
+  </Loot>
+  <Obstruction>
+    <Static width="3.0" depth="3.0"/>
+  </Obstruction>
+  <ProductionQueue disable=""/>
+  <RallyPoint disable=""/>
+  <Researcher disable=""/>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>8</Hack>
+        <Pierce>20</Pierce>
+        <Crush>2</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <Sound>
+    <SoundGroups>
+      <select>interface/select/building/sel_iber_monument.xml</select>
+      <constructed>interface/complete/building/complete_iber_monument.xml</constructed>
+    </SoundGroups>
+  </Sound>
+  <StatusBars>
+    <BarWidth>4.0</BarWidth>
+    <BarHeight>0.5</BarHeight>
+    <HeightOffset>8.0</HeightOffset>
+  </StatusBars>
+  <TerritoryDecay disable=""/>
+  <Trainer disable=""/>
+  <VisualActor>
+    <Actor>structures/germans/cult_statue.xml</Actor>
+    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

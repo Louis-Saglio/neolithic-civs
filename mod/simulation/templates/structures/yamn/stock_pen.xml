@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stock pen: livestock and food dropsite (section 4). Health 20 % below the parent's; takes 6 animals in
+  as shelter, which gives nothing (the animals carry no corral aura). Model: the Woikos pen.
+-->
+<Entity parent="template_structure_resource_corral">
+  <Footprint replace="">
+    <Square width="13" depth="13"/>
+    <Height>4.0</Height>
+  </Footprint>
+  <GarrisonHolder>
+    <Max>6</Max>
+  </GarrisonHolder>
+  <Health>
+    <Max>400</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Stock pen</GenericName>
+    <SpecificName>Stock pen</SpecificName>
+    <Tooltip>Food dropsite. Raises Sheep, Cattle, Horses and Herd dogs. Animals inside are sheltered from raids.</Tooltip>
+    <History>Wattle and post fences for cattle and sheep; the herds grazed in the open.</History>
+    <Classes datatype="tokens">DropsiteFood</Classes>
+    <VisibleClasses datatype="tokens">Dropsite</VisibleClasses>
+  </Identity>
+  <Obstruction>
+    <Static width="11" depth="11"/>
+  </Obstruction>
+  <ResourceDropsite>
+    <Types>food</Types>
+    <Sharable>true</Sharable>
+  </ResourceDropsite>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/yamn/sheep
+      units/yamn/cattle
+      units/yamn/horse
+      units/yamn/herd_dog
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      yamn_milking
+      yamn_stockbreeding
+      yamn_herding_dogs
+      yamn_hide_sacks
+      yamn_horse_keeping
+      yamn_soured_milk
+      yamn_mares_milk
+      yamn_great_herds
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/neolithic/pen.xml</Actor>
+  </VisualActor>
+</Entity>

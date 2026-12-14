@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Horse: a second kept animal (section 5). From the cow of the cores: 100 food, 50 s, born carrying 100 food
+  and fattening to 200 at the cow's rate; walk speed 5.0; counts in the herd limit (category Cattle);
+  no milk before Mare's milk (its milk rate starts at 0). Class Horse instead of Cattle.
+-->
+<Entity parent="template_core_cow">
+  <Cost>
+    <BuildTime>50</BuildTime>
+    <Resources>
+      <food>100</food>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="3.0" depth="6.0"/>
+    <Height>4.0</Height>
+  </Footprint>
+  <Health>
+    <Max>100</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Horse</GenericName>
+    <SpecificName>Equus caballus</SpecificName>
+    <Classes datatype="tokens">-Cattle Horse</Classes>
+    <Tooltip>Kept animal: grows from 100 to 200 food in 400 s; walks twice as fast as cattle. Gives milk after Mare's milk. Slaughtering it early wastes it.</Tooltip>
+    <History>Horses were kept, eaten and milked: horse milk proteins at Krivyanskiy 9. Riding is disputed.</History>
+    <Icon>gaia/fauna_horse.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">yamn_horse_keeping</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceSupply>
+    <Initial>100</Initial>
+    <Max>200</Max>
+  </ResourceSupply>
+  <ResourceTrickle>
+    <Rates>
+      <food>0</food>
+    </Rates>
+  </ResourceTrickle>
+  <Sound>
+    <SoundGroups>
+      <select>actor/fauna/animal/horse_select.xml</select>
+      <order_walk>actor/fauna/animal/horse_order.xml</order_walk>
+      <death>actor/fauna/animal/horse_death.xml</death>
+      <trained>actor/fauna/animal/horse_trained.xml</trained>
+    </SoundGroups>
+  </Sound>
+  <StatusBars>
+    <HeightOffset>5.0</HeightOffset>
+  </StatusBars>
+  <UnitMotion>
+    <WalkSpeed>5.0</WalkSpeed>
+    <Acceleration>12.0</Acceleration>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>fauna/horse_brown.xml</Actor>
+  </VisualActor>
+</Entity>

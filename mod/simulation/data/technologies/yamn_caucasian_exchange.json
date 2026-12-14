@@ -1,0 +1,32 @@
+{
+	"genericName": "Caucasian exchange",
+	"description": "Contacts with the Maikop and Novosvobodnaya cultures of the North Caucasus: arsenical metal, porphyrite.",
+	"cost": {
+		"food": 300,
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "trade_routes.png",
+	"researchTime": 60,
+	"tooltip": "Trade wagons +15 % gain per trip. Required by Porphyrite maces and Arsenical copper.",
+	"modifications": [
+		{
+			"value": "Trader/GainMultiplier",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Trader"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Yamnaya player: the herd limit (Cattle and Horses, one head per 2.5 population, at least 4),
+  the Kurgan limit (2, +1 per Valley camp, +1 per Wagon camp) and the Walled central place limit (1).
+-->
+<Entity parent="template_player">
+  <EntityLimits>
+    <Limits>
+      <Cattle>4</Cattle>
+      <CentralPlace>1</CentralPlace>
+      <Kurgan>2</Kurgan>
+    </Limits>
+    <LimitChangers>
+      <Kurgan>
+        <ValleyCamp>1</ValleyCamp>
+        <WagonCamp>1</WagonCamp>
+      </Kurgan>
+    </LimitChangers>
+  </EntityLimits>
+  <HerdLimit>
+    <Category>Cattle</Category>
+    <PopulationPerHead>2.5</PopulationPerHead>
+    <Min>4</Min>
+    <Interval>2000</Interval>
+  </HerdLimit>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Yamnaya</GenericName>
+    <History>Herders of the Pontic-Caspian steppe, 3300 to 2600 BC, named after their pit graves under burial mounds. They lived from cattle, sheep and horses, with almost no crops, moved with their herds in ox wagons between valley and plateau pastures, and cast copper daggers and axes. At their height a few stone-walled camps rose in the west, and great kurgans over the graves of chiefs.</History>
+    <Icon>emblems/emblem_yamn.png</Icon>
+  </Identity>
+</Entity>

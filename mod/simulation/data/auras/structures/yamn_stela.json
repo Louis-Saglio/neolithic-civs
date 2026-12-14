@@ -1,0 +1,28 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "Attack/Capture/Capture",
+			"add": 1
+		},
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.1
+		}
+	],
+	"auraName": "Carved stela",
+	"auraDescription": "Soldiers within 40 m +1 capture attack and +10 % melee attack.",
+	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png"
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sheep: the slaughter animal (section 5): 50 food, 40 s, 100 meat at once; no fattening, no milk.
+  One animal with sheep and goat looks. No corral aura.
+-->
+<Entity parent="gaia/fauna_sheep_trainable">
+  <Auras disable=""/>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Sheep</GenericName>
+    <Tooltip>Raised for slaughter: kill it to gather meat quickly.</Tooltip>
+    <History>Sheep and goats are 32 % of the bones at Mikhailovka and 65 % of the animals sacrificed in graves.</History>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+  <VisualActor>
+    <Actor>fauna/neolithic/yamn_sheep.xml</Actor>
+  </VisualActor>
+</Entity>

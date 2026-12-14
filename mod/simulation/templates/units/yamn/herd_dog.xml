@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Herd dog: the herd dog of the cores (section 5), trained at the Stock pen.
+-->
+<Entity parent="template_core_herd_dog">
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Herd dog</GenericName>
+    <Tooltip>Scout. Cannot attack Structures; cannot capture.</Tooltip>
+    <History>Dogs were sacrificed in the graves; their use for herding and scouting is a hypothesis.</History>
+    <Icon>units/brit/wolfhound.png</Icon>
+    <VisibleClasses datatype="tokens">Scout</VisibleClasses>
+  </Identity>
+  <Auras datatype="tokens">
+    units/yamn_herding_dogs
+  </Auras>
+</Entity>

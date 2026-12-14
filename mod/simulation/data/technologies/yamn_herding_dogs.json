@@ -1,0 +1,31 @@
+{
+	"genericName": "Herding dogs",
+	"description": "Dogs are among the animals sacrificed in the graves; herding with them is a hypothesis.",
+	"cost": {
+		"food": 100,
+		"wood": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "meat.png",
+	"researchTime": 40,
+	"tooltip": "Herd dogs +2 hack resistance. Animals within 20 m of a Herd dog +25 % walk speed.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 2
+		}
+	],
+	"affects": [
+		"Dog"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

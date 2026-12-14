@@ -1,0 +1,47 @@
+{
+	"genericName": "Hammerstones and drills",
+	"description": "Hammerstones, drills and piercers.",
+	"cost": {
+		"food": 250,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "yamn_bifacial_knapping"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round. Requires Bifacial knapping.",
+	"icon": "mining_metal_02.png",
+	"researchTime": 60,
+	"tooltip": "Workers +15 % flint gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 1.15
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.chert",
+			"multiply": 1.15
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.obsidian",
+			"multiply": 1.15
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.radiolarite",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

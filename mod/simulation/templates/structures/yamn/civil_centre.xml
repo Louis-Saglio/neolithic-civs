@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Valley camp: the civic centre of the Yamnaya (docs/civs/yamnaya.md, section 4).
+  Health 25 % below the parent's; class ValleyCamp (Kurgan limit, Pit-house distance, Stone foundations).
+-->
+<Entity parent="template_structure_civic_civil_centre">
+  <Cost>
+    <Resources>
+      <wood>250</wood>
+      <stone>150</stone>
+      <metal>100</metal>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Circle radius="16.0"/>
+    <Height>7.0</Height>
+  </Footprint>
+  <Health>
+    <Max>2250</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Valley camp</GenericName>
+    <SpecificName>Valley camp</SpecificName>
+    <Tooltip>Build in own or neutral territory. Territory root. Trains Herders, Archers, Axe-hammer warriors and Ox wagons; researches the phases, the wagon and the ditch technologies.</Tooltip>
+    <History>A camp of mat tents and pit-houses round a hearth, on a river terrace: Mikhailovka, Repin.</History>
+    <Icon>structures/military_settlement.png</Icon>
+    <Classes datatype="tokens">ValleyCamp</Classes>
+  </Identity>
+  <Loot>
+    <wood>40</wood>
+    <stone>25</stone>
+    <metal>15</metal>
+  </Loot>
+  <Obstruction>
+    <Static width="26" depth="26"/>
+  </Obstruction>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/yamn/support_herder
+      units/yamn/infantry_bow_b
+      units/yamn/infantry_axe_hammer_b
+      units/yamn/support_wagon
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      phase_town_{civ}
+      phase_city_{civ}
+      yamn_goosefoot
+      yamn_plank_wheels
+      yamn_mat_tilts
+      yamn_ox_teams
+      yamn_wagon_households
+      yamn_fortification_ditches
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/germans/encampment.xml</Actor>
+    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+  </VisualActor>
+</Entity>

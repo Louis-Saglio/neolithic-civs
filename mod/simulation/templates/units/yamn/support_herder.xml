@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Herder: the support worker, men and women (docs/civs/yamnaya.md, section 5): meat gather rate +25 %.
+  Health +10 % comes with the civilisation bonus Tall and robust.
+-->
+<Entity parent="template_unit_support_civilian">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/yamn/civil_centre
+      structures/yamn/wagon_camp
+      structures/yamn/mat_tent
+      structures/yamn/pit_house
+      structures/yamn/stock_pen
+      structures/yamn/feasting_ground
+      structures/yamn/smiths_hearth
+      structures/yamn/exchange_ground
+      structures/yamn/kurgan
+      structures/yamn/stela
+      structures/yamn/central_place
+      structures/yamn/great_kurgan
+      structures/yamn/wallset_ditch
+    </Entities>
+  </Builder>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Herder</GenericName>
+    <History>Herders of cattle, sheep and horses, men and women alike: the division of labour is unknown. A flint knife and a crook.</History>
+    <Icon>units/celt/support_civilian.png</Icon>
+    <SelectionGroupName>units/yamn/support_herder</SelectionGroupName>
+  </Identity>
+  <ResourceGatherer>
+    <Rates>
+      <food.meat>1.25</food.meat>
+      <metal.chert>0.35</metal.chert>
+      <metal.obsidian>0.35</metal.obsidian>
+      <metal.radiolarite>0.35</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/herder_{phenotype}.xml</Actor>
+  </VisualActor>
+</Entity>

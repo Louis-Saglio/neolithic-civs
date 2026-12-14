@@ -1,0 +1,23 @@
+{
+	"genericName": "Wagon households",
+	"description": "The eastern Yamnaya spent much of their lives in wagons (Anthony).",
+	"cost": {
+		"food": 300,
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "handcart_empty.png",
+	"researchTime": 60,
+	"tooltip": "Tilt wagons train Herders.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

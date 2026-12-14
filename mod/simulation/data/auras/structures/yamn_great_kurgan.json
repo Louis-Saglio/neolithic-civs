@@ -1,0 +1,14 @@
+{
+	"type": "global",
+	"affects": [
+		"Kurgan"
+	],
+	"modifications": [
+		{
+			"value": "GarrisonHolder/BuffHeal",
+			"multiply": 1.2
+		}
+	],
+	"auraName": "Great kurgan",
+	"auraDescription": "Kurgans +20 % heal rate."
+}

@@ -1,0 +1,23 @@
+{
+	"genericName": "Horse keeping",
+	"description": "Horses were kept and eaten: 12 % of the bones at Mikhailovka, 55 % at Repin.",
+	"cost": {
+		"food": 300,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "husbandry_horses.png",
+	"researchTime": 60,
+	"tooltip": "Horses can be raised at the Stock pen.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

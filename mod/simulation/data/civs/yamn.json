@@ -1,0 +1,124 @@
+{
+	"Code": "yamn",
+	"Culture": "yamn",
+	"Music": [
+		{
+			"File": "Highland_Mist.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Mountain_Idyll.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "As_Seasons_Change.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Celtica.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Whistler.ogg",
+			"Type": "peace"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Herders, not farmers",
+			"History": "Dairy and meat from cattle, sheep and horses, with almost no crop farming.",
+			"Description": "No field. Cattle from the Valley camp phase; Cattle and Horses grow fatter as they live and give milk wherever they graze, one head per 2.5 population. Sheep are the slaughter animal. Stock pens are food dropsites."
+		},
+		{
+			"Name": "Wagon dwellers",
+			"History": "Four-wheeled wagons with solid plank wheels; in the east, people spent much of their lives in them.",
+			"Description": "The Ox wagon is a mobile dropsite for every resource and, with Painted mat tilts, houses 5."
+		},
+		{
+			"Name": "Tall and robust",
+			"History": "The Volga Yamnaya were very tall and robust.",
+			"Description": "Herders and citizen-soldiers +10 % health."
+		},
+		{
+			"Name": "Ancestors' mounds",
+			"History": "Kurgans spread over the steppe from the Danube to the Ural.",
+			"Description": "Kurgans root their own territory and heal garrisoned units."
+		}
+	],
+	"WallSets": [
+		"structures/yamn/wallset_ditch"
+	],
+	"StartEntities": [
+		{
+			"Template": "structures/yamn/civil_centre"
+		},
+		{
+			"Template": "units/yamn/support_herder",
+			"Count": 4
+		},
+		{
+			"Template": "units/yamn/infantry_axe_hammer_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/yamn/infantry_bow_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/yamn/support_wagon"
+		},
+		{
+			"Template": "units/yamn/herd_dog"
+		}
+	],
+	"StartingAnimal": {
+		"Template": "units/yamn/sheep",
+		"Count": 3
+	},
+	"AINames": [
+		"People of the Ochre Grave",
+		"Wagon folk of the Don",
+		"Herders of the Manych",
+		"Clan of the Copper Club",
+		"Mound builders of the Volga",
+		"Riders of no horse",
+		"Camp of the Ingul",
+		"Grey steppe kin"
+	],
+	"SkirmishReplacements": {
+		"skirmish/units/default_infantry_melee_b": "units/yamn/infantry_axe_hammer_b",
+		"skirmish/units/default_infantry_ranged_b": "units/yamn/infantry_bow_b",
+		"skirmish/units/default_cavalry": "units/yamn/herd_dog",
+		"skirmish/units/default_support_female_citizen": "units/yamn/support_herder",
+		"skirmish/units/default_support_civilian": "units/yamn/support_herder",
+		"skirmish/units/special_starting_unit": "units/yamn/support_wagon",
+		"skirmish/units/default_ship_arrow": "",
+		"skirmish/units/default_ship_scout": "",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/structures/default_house_5": "structures/yamn/mat_tent",
+		"skirmish/structures/default_house_10": "structures/yamn/pit_house",
+		"skirmish/structures/default_farmstead": "structures/yamn/stock_pen",
+		"skirmish/structures/default_storehouse": "",
+		"skirmish/structures/default_field": "",
+		"skirmish/structures/default_corral": "structures/yamn/stock_pen",
+		"skirmish/structures/default_dock": "",
+		"skirmish/structures/default_forge": "structures/yamn/smiths_hearth",
+		"skirmish/structures/default_market": "structures/yamn/exchange_ground",
+		"skirmish/structures/default_temple": "structures/yamn/kurgan",
+		"skirmish/structures/default_fortress": "structures/yamn/central_place",
+		"skirmish/structures/default_wonder": "structures/yamn/great_kurgan",
+		"skirmish/structures/default_barracks": "structures/yamn/feasting_ground",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_stable": "",
+		"skirmish/structures/default_arsenal": "",
+		"skirmish/structures/default_defense_tower": "",
+		"skirmish/structures/default_sentry_tower": "",
+		"skirmish/structures/default_outpost": "",
+		"skirmish/structures/default_wall_tower": "structures/yamn/ditch_end",
+		"skirmish/structures/default_wall_gate": "structures/yamn/causeway",
+		"skirmish/structures/default_wall_long": "structures/yamn/ditch_long",
+		"skirmish/structures/default_wall_medium": "structures/yamn/ditch_medium",
+		"skirmish/structures/default_wall_short": "structures/yamn/ditch_short"
+	},
+	"SelectableInGameSetup": true
+}

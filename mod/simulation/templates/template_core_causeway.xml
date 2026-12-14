@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Causeway: the opening of a plain ditch (its gate), 12 food, no garrison, no arrows,
+  health 875 (35 % of the parent's, as the long piece).
+  Shared by the civilisations of the mod (docs/civs/cores.md, "Shared items").
+-->
+<Entity parent="template_structure_defensive_wall_gate">
+  <Capturable disable=""/>
+  <Cost>
+    <Resources>
+      <food>12</food>
+      <wood>0</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Footprint>
+    <Square width="27.0" depth="10.0"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Health>
+    <Max>875</Max>
+  </Health>
+  <Loot>
+    <wood>0</wood>
+    <stone>0</stone>
+  </Loot>
+  <Obstruction>
+    <Obstructions>
+      <Right width="8" depth="8" x="8" z="0"/>
+      <Left width="8" depth="8" x="-8" z="0"/>
+      <Door width="8" depth="8" x="0" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>6.0</HeightOffset>
+  </StatusBars>
+  <WallPiece>
+    <Length>24</Length>
+  </WallPiece>
+</Entity>

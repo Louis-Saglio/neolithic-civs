@@ -1,0 +1,54 @@
+{
+	"genericName": "Central place",
+	"specificName": {
+		"yamn": "Central place"
+	},
+	"description": "Late Yamnaya: a stone-walled hill camp, rich chiefs' graves, mare's milk, arsenical copper, great kurgans.",
+	"cost": {
+		"food": 300,
+		"stone": 600,
+		"metal": 600
+	},
+	"requirements": {
+		"all": [
+			{
+				"entity": {
+					"class": "WagonCamp",
+					"number": 1
+				}
+			},
+			{
+				"entity": {
+					"class": "Kurgan",
+					"number": 2
+				}
+			}
+		]
+	},
+	"requirementsTooltip": "Requires one Wagon camp and two Kurgans.",
+	"supersedes": "phase_town_yamn",
+	"replaces": [
+		"phase_city"
+	],
+	"icon": "city_phase.png",
+	"researchTime": 60,
+	"tooltip": "Advance to City Phase, which unlocks more entities and technologies. Civic Centers +25% territory influence radius. Structures +20% damage and +1 capture points regeneration rate for garrisoned units.",
+	"modifications": [
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"add": 1,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25,
+			"affects": "CivCentre"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_phase.xml"
+}

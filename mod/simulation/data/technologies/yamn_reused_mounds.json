@@ -1,0 +1,32 @@
+{
+	"genericName": "Reused ancestral mounds",
+	"description": "New graves cut into older mounds, as at Revova 3.",
+	"cost": {
+		"food": 250,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "architecture.png",
+	"researchTime": 60,
+	"tooltip": "Kurgans −30 % build time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.7
+		}
+	],
+	"affects": [
+		"Kurgan"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

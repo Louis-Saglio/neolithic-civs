@@ -1,0 +1,35 @@
+{
+	"genericName": "Copper awls and chisels",
+	"description": "Copper awls and chisels in the graves.",
+	"cost": {
+		"food": 250,
+		"wood": 250
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "yamn_smelting"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round. Requires Smelting and bivalve moulds.",
+	"icon": "work.png",
+	"researchTime": 60,
+	"tooltip": "Workers +15 % build rate.",
+	"modifications": [
+		{
+			"value": "Builder/Rate",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

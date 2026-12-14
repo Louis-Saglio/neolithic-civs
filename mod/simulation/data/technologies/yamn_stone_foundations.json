@@ -1,0 +1,34 @@
+{
+	"genericName": "Stone foundations",
+	"description": "Houses on stone foundations at Mikhailovka III.",
+	"cost": {
+		"wood": 300,
+		"stone": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place.",
+	"icon": "masonry_rubble.png",
+	"researchTime": 80,
+	"tooltip": "Pit-houses, Valley camps and the Walled central place +25 % health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"PitHouse",
+		"ValleyCamp",
+		"CentralPlace"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

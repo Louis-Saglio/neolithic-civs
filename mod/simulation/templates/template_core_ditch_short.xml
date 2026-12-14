@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ditch and bank, short piece: one third of the long piece.
+  Plain ditch shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
+  not capturable, no garrison, no arrows; damage follows the wall parent.
+-->
+<Entity parent="template_structure_defensive_wall_short">
+  <Capturable disable=""/>
+  <Cost>
+    <Resources>
+      <food>8</food>
+      <wood>2</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Footprint>
+    <Square width="15" depth="10"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Health>
+    <Max>350</Max>
+  </Health>
+  <Loot>
+    <wood>1</wood>
+    <stone>0</stone>
+  </Loot>
+  <Obstruction>
+    <Static width="12" depth="8"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>6.0</HeightOffset>
+  </StatusBars>
+</Entity>

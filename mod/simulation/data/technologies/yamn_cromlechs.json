@@ -1,0 +1,32 @@
+{
+	"genericName": "Cromlechs and ditches",
+	"description": "Mounds ringed by ditches, stone circles and retaining walls.",
+	"cost": {
+		"food": 300,
+		"stone": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "crenelations.png",
+	"researchTime": 60,
+	"tooltip": "Kurgans +25 % territory radius.",
+	"modifications": [
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Kurgan"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

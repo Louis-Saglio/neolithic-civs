@@ -1,0 +1,61 @@
+{
+	"genericName": "Arsenical copper",
+	"description": "Arsenic-bearing copper, mostly imported from the North Caucasus; no tin bronze is reported.",
+	"cost": {
+		"food": 600,
+		"stone": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_smelting"
+			},
+			{
+				"tech": "yamn_caucasian_exchange"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place. Requires Smelting and bivalve moulds, Caucasian exchange.",
+	"icon": "metal_pot.png",
+	"researchTime": 80,
+	"tooltip": "Champions +10 % attack and +1 hack resistance; melee citizen-soldiers +1 hack attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "Champion"
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "Champion"
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.1,
+			"affects": "Champion"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1,
+			"affects": "Champion"
+		},
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1,
+			"affects": "Champion"
+		},
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"add": 1,
+			"affects": "CitizenSoldier Melee"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

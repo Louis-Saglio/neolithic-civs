@@ -1,0 +1,23 @@
+{
+	"genericName": "Carved stelae",
+	"description": "At least 300 anthropomorphic stelae, set up before they were reused to cover graves; their attribution to the Yamnaya alone is not secure.",
+	"cost": {
+		"food": 200,
+		"stone": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "statue_face_stone.png",
+	"researchTime": 60,
+	"tooltip": "Unlocks the Carved stela.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

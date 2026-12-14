@@ -1,0 +1,15 @@
+{
+	"type": "range",
+	"radius": 60,
+	"affects": [
+		"Kept"
+	],
+	"modifications": [
+		{
+			"value": "ResourceSupply/Change/Growth/Value",
+			"add": 1
+		}
+	],
+	"auraName": "Summer pasture",
+	"auraDescription": "Cattle and Horses within 60 m fatten 50 % faster."
+}

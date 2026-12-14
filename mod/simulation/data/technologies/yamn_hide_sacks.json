@@ -1,0 +1,43 @@
+{
+	"genericName": "Hide sacks",
+	"description": "Hides from the herds; sacks are a hypothesis.",
+	"cost": {
+		"food": 100,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "gather_basket_empty.png",
+	"researchTime": 40,
+	"tooltip": "Workers +5 capacity for every resource.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Capacities/food",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/wood",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/stone",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/metal",
+			"add": 5
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

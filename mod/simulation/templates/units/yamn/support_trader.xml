@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Trade wagon: trader (section 5). 100 food, 80 wood; walk speed 20 % below the parent's, gain per trip +25 %,
+  health +50 %.
+-->
+<Entity parent="template_unit_support_trader">
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <wood>80</wood>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>150</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Trade wagon</GenericName>
+    <SpecificName>Trade wagon</SpecificName>
+    <History>Hides, metal and ornaments carried by wagon; trade by wagon is a hypothesis.</History>
+    <Icon>units/germ/support_wagon.png</Icon>
+  </Identity>
+  <Trader>
+    <GainMultiplier>0.9375</GainMultiplier>
+  </Trader>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.8</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>structures/germans/wagon.xml</Actor>
+  </VisualActor>
+</Entity>

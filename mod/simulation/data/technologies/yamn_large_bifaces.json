@@ -1,0 +1,35 @@
+{
+	"genericName": "Large flint bifaces",
+	"description": "Knife-daggers and 24 dart heads among the large bifaces.",
+	"cost": {
+		"food": 300,
+		"metal": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "javelin_thong.png",
+	"researchTime": 60,
+	"tooltip": "Dart throwers +20 % pierce attack; Herders +1 hack attack.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Javelineer"
+		},
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"add": 1,
+			"affects": "Civilian"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

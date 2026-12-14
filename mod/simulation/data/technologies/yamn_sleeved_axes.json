@@ -1,0 +1,43 @@
+{
+	"genericName": "Sleeved copper axes",
+	"description": "Single-bladed sleeved shaft-hole axes cast in two-piece moulds.",
+	"cost": {
+		"food": 500,
+		"stone": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_smelting"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place. Requires Smelting and bivalve moulds.",
+	"icon": "wood_axe_03.png",
+	"researchTime": 80,
+	"tooltip": "Axe-hammer warriors +10 % hack attack; Copper-axe warriors +15 % hack attack; Workers +10 % wood gather rate.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "CitizenSoldier Maceman"
+		},
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15,
+			"affects": "Champion Axeman"
+		},
+		{
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.1,
+			"affects": "Worker"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mace-bearer: champion (section 5). Crush +20 %; 80 food, 60 wood, 40 stone, 40 flint.
+-->
+<Entity parent="template_unit_champion_infantry_maceman">
+  <Attack>
+    <Melee>
+      <AttackName>Copper club</AttackName>
+      <Damage>
+        <Crush>16.8</Crush>
+      </Damage>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>80</food>
+      <wood>60</wood>
+      <stone>40</stone>
+      <metal>40</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Mace-bearer</GenericName>
+    <History>A copper club like the one of Kutuluk I (48.7 cm), or a dark-green porphyrite mace head from the Caucasus.</History>
+    <Icon>units/kush/infantry_maceman.png</Icon>
+  </Identity>
+  <Loot>
+    <stone>4</stone>
+    <metal>4</metal>
+  </Loot>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/mace_male.xml</Actor>
+  </VisualActor>
+</Entity>

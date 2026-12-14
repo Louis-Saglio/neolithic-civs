@@ -1,0 +1,39 @@
+{
+	"genericName": "Drilled axe-hammers",
+	"description": "Polished stone axe-hammers drilled for the haft, read as weapons.",
+	"cost": {
+		"food": 150,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "battle_axe.png",
+	"researchTime": 40,
+	"tooltip": "Melee citizen-soldiers +15 % attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"CitizenSoldier Melee"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

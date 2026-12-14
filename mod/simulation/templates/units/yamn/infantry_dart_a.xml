@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="units/yamn/infantry_dart_b">
+  <Identity>
+    <Rank>Advanced</Rank>
+  </Identity>
+  <Promotion>
+    <Entity>units/yamn/infantry_dart_e</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/dart_male.xml</Actor>
+  </VisualActor>
+</Entity>

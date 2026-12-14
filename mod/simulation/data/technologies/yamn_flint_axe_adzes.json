@@ -1,0 +1,31 @@
+{
+	"genericName": "Ground flint axe-adzes",
+	"description": "Ground flint axe-adzes in the tool kits.",
+	"cost": {
+		"food": 100,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "wood_axe_01.png",
+	"researchTime": 40,
+	"tooltip": "Workers +15 % wood gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,35 @@
+{
+	"genericName": "Hide garments",
+	"description": "Hides from the herds; the clothing itself is not preserved.",
+	"cost": {
+		"food": 200,
+		"wood": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "armor_leather.png",
+	"researchTime": 40,
+	"tooltip": "Citizen-soldiers +1 hack and +1 pierce resistance.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1
+		}
+	],
+	"affects": [
+		"CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

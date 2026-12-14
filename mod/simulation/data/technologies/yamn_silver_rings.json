@@ -1,0 +1,57 @@
+{
+	"genericName": "Silver hair rings",
+	"description": "Silver hair rings in 42 graves, of the same silver as at Usatovo.",
+	"cost": {
+		"food": 400,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place.",
+	"icon": "coins.png",
+	"researchTime": 80,
+	"tooltip": "Barter: buy prices −5 % and sell prices +5 % (fees −10 %).",
+	"modifications": [
+		{
+			"value": "Player/BarterMultiplier/Buy/food",
+			"multiply": 0.95
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/wood",
+			"multiply": 0.95
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/stone",
+			"multiply": 0.95
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/metal",
+			"multiply": 0.95
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/food",
+			"multiply": 1.05
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/wood",
+			"multiply": 1.05
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/stone",
+			"multiply": 1.05
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/metal",
+			"multiply": 1.05
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

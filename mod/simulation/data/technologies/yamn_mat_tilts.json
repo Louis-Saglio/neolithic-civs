@@ -1,0 +1,31 @@
+{
+	"genericName": "Painted mat tilts",
+	"description": "Reed mats painted red, white and black covered the wagons.",
+	"cost": {
+		"food": 150,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "population.png",
+	"researchTime": 40,
+	"tooltip": "Every Ox wagon becomes a Tilt wagon: +5 population.",
+	"modifications": [
+		{
+			"value": "Promotion/RequiredXp",
+			"replace": 0
+		}
+	],
+	"affects": [
+		"Wagon"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

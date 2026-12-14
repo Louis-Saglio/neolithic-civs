@@ -1,0 +1,15 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Structure"
+	],
+	"modifications": [
+		{
+			"value": "Trainer/TrainCostMultiplier/food",
+			"multiply": 0.85
+		}
+	],
+	"auraName": "Chief of Utyevka",
+	"auraDescription": "Structures within 40 m train units at −15 % food cost."
+}

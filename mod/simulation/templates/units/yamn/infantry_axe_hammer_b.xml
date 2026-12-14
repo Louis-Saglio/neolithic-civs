@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Axe-hammer warrior: the axe-hammer warrior of the cores (section 5), the civilisation's building breaker.
+-->
+<Entity parent="template_core_infantry_axe_hammer">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/yamn/civil_centre
+      structures/yamn/wagon_camp
+      structures/yamn/mat_tent
+      structures/yamn/pit_house
+      structures/yamn/stock_pen
+      structures/yamn/feasting_ground
+      structures/yamn/smiths_hearth
+      structures/yamn/exchange_ground
+      structures/yamn/kurgan
+      structures/yamn/stela
+      structures/yamn/central_place
+      structures/yamn/great_kurgan
+      structures/yamn/wallset_ditch
+    </Entities>
+  </Builder>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Axe-hammer warrior</GenericName>
+    <History>A polished, drilled stone axe-hammer, or a ground flint axe-adze.</History>
+    <Icon>units/germ/infantry_clubman.png</Icon>
+    <SelectionGroupName>units/yamn/infantry_axe_hammer_b</SelectionGroupName>
+  </Identity>
+  <Attack>
+    <Melee>
+      <AttackName>Axe-hammer</AttackName>
+    </Melee>
+  </Attack>
+  <Promotion>
+    <Entity>units/yamn/infantry_axe_hammer_a</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/axe_hammer_male.xml</Actor>
+  </VisualActor>
+</Entity>

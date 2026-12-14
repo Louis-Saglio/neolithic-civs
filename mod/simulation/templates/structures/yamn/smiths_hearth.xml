@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Smith's hearth: craft (section 4). 150 wood, 50 stone; health 25 % below the parent's;
+  a Village structure (the parent is a Town one). Weapon, hide, copper and gathering technologies.
+-->
+<Entity parent="template_structure_military_forge">
+  <Cost>
+    <Resources>
+      <wood>150</wood>
+      <stone>50</stone>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="16.0" depth="16.0"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Health>
+    <Max>1500</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Smith's hearth</GenericName>
+    <SpecificName>Smith's hearth</SpecificName>
+    <Tooltip>Weapon, hide, copper and gathering technologies.</Tooltip>
+    <History>A knapping floor, then a crucible, two-piece moulds and anvil stones: the smiths' kits of Pershin and Lebedi.</History>
+    <Icon>structures/blacksmith.png</Icon>
+    <VisibleClasses datatype="tokens">-Town Village</VisibleClasses>
+  </Identity>
+  <Loot>
+    <wood>30</wood>
+    <stone>10</stone>
+  </Loot>
+  <Obstruction>
+    <Static width="13.0" depth="13.0"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      yamn_flint_axe_adzes
+      yamn_bifacial_knapping
+      yamn_concave_arrowheads
+      yamn_drilled_axe_hammers
+      yamn_hide_garments
+      yamn_drawknives
+      yamn_hammerstones
+      yamn_kargaly_ore
+      yamn_tanged_arrowheads
+      yamn_large_bifaces
+      yamn_porphyrite_maces
+      yamn_layered_hides
+      yamn_smelting
+      yamn_copper_awls
+      yamn_copper_daggers
+      yamn_sleeved_axes
+      yamn_arsenical_copper
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/germans/blacksmith.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

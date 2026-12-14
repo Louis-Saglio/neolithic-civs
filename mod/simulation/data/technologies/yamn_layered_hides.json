@@ -1,0 +1,39 @@
+{
+	"genericName": "Layered hides and furs",
+	"description": "Hides and furs worn in layers; a hypothesis. No third level.",
+	"cost": {
+		"food": 400,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "yamn_hide_garments"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round. Requires Hide garments.",
+	"icon": "armor_leather_ax.png",
+	"researchTime": 60,
+	"tooltip": "Citizen-soldiers +1 hack and +1 pierce resistance.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1
+		}
+	],
+	"affects": [
+		"CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

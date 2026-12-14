@@ -1,0 +1,37 @@
+{
+	"type": "range",
+	"radius": 30,
+	"affects": [
+		"Unit"
+	],
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1
+		}
+	],
+	"requiredTechnology": "yamn_ancestor_cult",
+	"auraName": "Ancestor cult",
+	"auraDescription": "Units within 30 m +10 % attack.",
+	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png"
+}

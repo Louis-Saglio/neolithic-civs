@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  End of the Ditch and bank (section 4): the joint of the wall set, a plain bank end.
+-->
+<Entity parent="template_core_ditch_end">
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Ditch end</GenericName>
+    <SpecificName>Ditch end</SpecificName>
+    <Tooltip>Joint of the Ditch and bank. No arrows, no garrison.</Tooltip>
+    <Icon>structures/palisade_wall.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">yamn_fortification_ditches</Techs>
+    </Requirements>
+  </Identity>
+  <VisualActor>
+    <Actor>structures/neolithic/ditch_post.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mat tent: housing (section 4). 40 wood and 25 food (hides); build time 40 % and health 50 % below the parent's.
+-->
+<Entity parent="template_structure_civic_house">
+  <Cost>
+    <BuildTime>18</BuildTime>
+    <Resources>
+      <food>25</food>
+      <wood>40</wood>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Circle radius="5.0"/>
+    <Height>5.0</Height>
+  </Footprint>
+  <Health>
+    <Max>400</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Mat tent</GenericName>
+    <SpecificName>Mat tent</SpecificName>
+    <Tooltip>+5 population.</Tooltip>
+    <History>A light frame covered with reed mats and hides; its shape is a hypothesis.</History>
+    <Icon>structures/house.png</Icon>
+  </Identity>
+  <Loot>
+    <food>5</food>
+    <wood>8</wood>
+  </Loot>
+  <Obstruction>
+    <Static width="7.0" depth="7.0"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Trainer disable=""/>
+  <VisualActor>
+    <Actor>structures/tent_kush.xml</Actor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,35 @@
+{
+	"genericName": "Mare's milk",
+	"description": "Horse milk proteins in two individuals of Krivyanskiy 9, on the lower Don.",
+	"cost": {
+		"food": 600,
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_horse_keeping"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Central place. Requires Horse keeping.",
+	"icon": "horse_trainer.png",
+	"researchTime": 80,
+	"tooltip": "Horses give milk: 1.5 food per 5 s.",
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/food",
+			"add": 1.5
+		}
+	],
+	"affects": [
+		"Horse"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

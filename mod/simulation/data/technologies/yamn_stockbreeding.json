@@ -1,0 +1,30 @@
+{
+	"genericName": "Stockbreeding",
+	"description": "Herds of cattle, sheep and horses bred in the river valleys.",
+	"cost": {
+		"food": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "breeding_herd.png",
+	"researchTime": 40,
+	"tooltip": "Domestic animals −25 % training time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.75
+		}
+	],
+	"affects": [
+		"Domestic"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

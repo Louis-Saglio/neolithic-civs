@@ -1,0 +1,38 @@
+{
+	"genericName": "Tanged copper daggers",
+	"description": "Tanged copper daggers, among the commonest metal objects of the graves.",
+	"cost": {
+		"food": 300,
+		"stone": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "yamn_smelting"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round. Requires Smelting and bivalve moulds.",
+	"icon": "sword_01.png",
+	"researchTime": 60,
+	"tooltip": "Melee citizen-soldiers +1 hack attack; champions +10 % hack attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"add": 1,
+			"affects": "CitizenSoldier Melee"
+		},
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1,
+			"affects": "Champion"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

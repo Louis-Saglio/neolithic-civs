@@ -1,0 +1,28 @@
+{
+	"genericName": "Tall and robust",
+	"autoResearch": true,
+	"description": "The Volga Yamnaya were very tall and robust.",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "wrestling_01.png",
+	"tooltip": "Herders and citizen-soldiers +10 % health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Civilian",
+		"CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

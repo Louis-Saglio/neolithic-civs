@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Great kurgan: the wonder (section 9). Build time 20 % above the parent's; aura: Kurgans +20 % heal rate.
+-->
+<Entity parent="template_structure_wonder">
+  <Auras datatype="tokens">
+    structures/yamn_great_kurgan
+  </Auras>
+  <Cost>
+    <BuildTime>1200</BuildTime>
+    <Resources>
+      <food>1500</food>
+      <wood>500</wood>
+      <stone>1200</stone>
+      <metal>300</metal>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Circle radius="25.0"/>
+    <Height>9.0</Height>
+  </Footprint>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Great kurgan</GenericName>
+    <SpecificName>Great kurgan</SpecificName>
+    <History>A class 1 mound, 50 m and more across (Utyevka I reaches 110 m), ringed by a ditch and a circle of stones, with a dismantled wagon at the centre of its grave.</History>
+    <Icon>structures/wonder.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="42.0" depth="42.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/germans/wonder.xml</Actor>
+  </VisualActor>
+</Entity>

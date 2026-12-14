@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ritual elder: the healer of the cores (section 5), men and women, trained at the Kurgan from phase 1.
+-->
+<Entity parent="template_core_support_healer">
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Ritual elder</GenericName>
+    <Tooltip>Heals units.</Tooltip>
+    <History>Red ochre strewn on the dead and their graves; the healer role is a hypothesis.</History>
+    <Icon>units/celt/support_healer.png</Icon>
+    <Phenotype datatype="tokens" replace="">
+      female
+      male
+    </Phenotype>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/yamn/herder_{phenotype}.xml</Actor>
+  </VisualActor>
+</Entity>

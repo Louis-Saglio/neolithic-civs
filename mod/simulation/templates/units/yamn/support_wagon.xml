@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ox wagon: mobile dropsite for every resource (section 5, bonus 2). 75 food (the ox team), 60 wood;
+  walk speed 4.5. Painted mat tilts sets the promotion threshold to 0: every Ox wagon becomes a Tilt wagon.
+-->
+<Entity parent="template_unit_support_wagon">
+  <Cost>
+    <Resources>
+      <food>75</food>
+      <wood>60</wood>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Ox wagon</GenericName>
+    <SpecificName>Ox wagon</SpecificName>
+    <Tooltip>Mobile dropsite for all resources. With Painted mat tilts: +5 population.</Tooltip>
+    <History>Four solid wheels of two or three planks doweled together, a box seat on struts, a pair of oxen on a pole (oxen are inferred).</History>
+    <Icon>units/germ/support_wagon.png</Icon>
+  </Identity>
+  <Promotion>
+    <Entity>units/yamn/support_wagon_tilt</Entity>
+    <RequiredXp>5000</RequiredXp>
+  </Promotion>
+  <UnitMotion>
+    <WalkSpeed>4.5</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>structures/germans/wagon.xml</Actor>
+  </VisualActor>
+</Entity>

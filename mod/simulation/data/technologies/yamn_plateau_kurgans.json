@@ -1,0 +1,36 @@
+{
+	"genericName": "Plateau kurgans",
+	"description": "Summer kurgan groups on the plateaus above the valleys.",
+	"cost": {
+		"food": 250,
+		"stone": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"icon": "sentries.png",
+	"researchTime": 60,
+	"tooltip": "Kurgans +30 % vision and +20 % health.",
+	"modifications": [
+		{
+			"value": "Vision/Range",
+			"multiply": 1.3
+		},
+		{
+			"value": "Health/Max",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Kurgan"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

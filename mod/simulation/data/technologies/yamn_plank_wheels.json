@@ -1,0 +1,35 @@
+{
+	"genericName": "Doweled plank wheels",
+	"description": "Solid wheels of two or three planks doweled together.",
+	"cost": {
+		"food": 100,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "yamn"
+			}
+		]
+	},
+	"icon": "wheel.png",
+	"researchTime": 40,
+	"tooltip": "Ox wagons and Tilt wagons −25 % training time and +20 % health.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.75
+		},
+		{
+			"value": "Health/Max",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Wagon"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

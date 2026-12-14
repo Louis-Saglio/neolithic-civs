@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tilt wagon: the Ox wagon under a tilt of painted reed mats (Painted mat tilts, section 6): +5 population;
+  trains Herders after Wagon households.
+-->
+<Entity parent="units/yamn/support_wagon">
+  <Population>
+    <Bonus>5</Bonus>
+  </Population>
+  <ProductionQueue/>
+  <Promotion disable=""/>
+  <Identity>
+    <GenericName>Tilt wagon</GenericName>
+    <SpecificName>Tilt wagon</SpecificName>
+    <Tooltip>Mobile dropsite for all resources. +5 population. Trains Herders after Wagon households.</Tooltip>
+    <History>Painted reed mats as wagon tilts: the eastern Yamnaya spent much of their lives in wagons (Anthony).</History>
+    <Icon>units/germ/support_wagon_covered.png</Icon>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens">
+      units/yamn/support_herder_wagon
+    </Entities>
+  </Trainer>
+  <VisualActor>
+    <Actor>structures/germans/wagon_house.xml</Actor>
+  </VisualActor>
+</Entity>

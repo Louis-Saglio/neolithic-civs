@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Walled central place: elite (section 4). Limit 1; 200 wood, 500 stone, 100 food; health 15 % below the parent's;
+  territory root; its dry-stone wall is part of the model.
+-->
+<Entity parent="template_structure_military_fortress">
+  <BuildRestrictions>
+    <Category>CentralPlace</Category>
+  </BuildRestrictions>
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <wood>200</wood>
+      <stone>500</stone>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>4420</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Walled central place</GenericName>
+    <SpecificName>Walled central place</SpecificName>
+    <Tooltip>At most one. Territory root. Trains champions and heroes.</Tooltip>
+    <History>Stone-founded buildings inside a dry-stone wall on a hill shelf: Mikhailovka III.</History>
+    <Icon>structures/fortress.png</Icon>
+    <Classes datatype="tokens">CentralPlace</Classes>
+  </Identity>
+  <TerritoryInfluence>
+    <Root>true</Root>
+  </TerritoryInfluence>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/yamn/champion_mace
+      units/yamn/champion_copper_axe
+      units/yamn/champion_bow
+      units/yamn/hero_kutuluk
+      units/yamn/hero_utyevka
+      units/yamn/hero_pershin
+      units/yamn/hero_peschany
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      yamn_stone_foundations
+      yamn_chiefs_retinues
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/germans/fortress.xml</Actor>
+  </VisualActor>
+</Entity>

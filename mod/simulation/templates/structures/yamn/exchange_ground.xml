@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Exchange ground: market (section 4). 200 wood, 100 food; health 30 % below the parent's.
+-->
+<Entity parent="template_structure_economic_market">
+  <Cost>
+    <Resources>
+      <food>100</food>
+      <wood>200</wood>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>1050</Max>
+  </Health>
+  <Identity>
+    <Civ>yamn</Civ>
+    <GenericName>Exchange ground</GenericName>
+    <SpecificName>Exchange ground</SpecificName>
+    <Tooltip>Barter; trains Trade wagons; exchange technologies.</Tooltip>
+    <History>A meeting place at a river crossing of the Dnieper or the Don; its form is a hypothesis.</History>
+    <Icon>structures/market.png</Icon>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/yamn/support_trader
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      yamn_caucasian_exchange
+      yamn_silver_rings
+      yamn_wagon_convoys
+    </Technologies>
+  </Researcher>
+  <VisualActor>
+    <Actor>structures/germans/market.xml</Actor>
+  </VisualActor>
+</Entity>
