@@ -5,10 +5,14 @@
 		"food": 200,
 		"wood": 300
 	},
+	"supersedes": "tryp_serrated_sickles",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_serrated_sickles"
 			},
 			{
 				"tech": "tryp_ox_traction"
@@ -18,7 +22,7 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site Requires Ox Traction.",
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Ox Traction and Long Serrated Sickle Blades.",
 	"icon": "tryp/ox_ard.png",
 	"researchTime": 80,
 	"tooltip": "Workers +10 % grain gather rate.",

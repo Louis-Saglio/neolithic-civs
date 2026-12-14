@@ -6,6 +6,7 @@
   <Auras datatype="tokens">
       units/lbk_carpenter_builders
       units/lbk_carpenter_structures
+      -units/ram_garrison
     </Auras>
   <Identity>
     <Civ>lbk</Civ>

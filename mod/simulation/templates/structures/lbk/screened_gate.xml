@@ -8,7 +8,7 @@
     <Civ>lbk</Civ>
     <GenericName>Screened gate</GenericName>
     <SpecificName>Screened gate</SpecificName>
-    <Tooltip>Gate of the Ditch and palisade. Garrison 5 infantry; 1 arrow, +1 per garrisoned Bowman.</Tooltip>
+    <Tooltip>Gate of the Ditch and palisade. Garrison 5 infantry inside: 1 arrow, +1 per garrisoned Bowman. Bowmen can also stand on its bank.</Tooltip>
     <History>A baffled or screened entrance through the ditch.</History>
     <Icon>structures/lbk/screened_gate.png</Icon>
   </Identity>

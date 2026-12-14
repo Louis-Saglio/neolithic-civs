@@ -8,14 +8,14 @@
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_town"
+				"tech": "phase_city"
 			},
 			{
 				"civ": "lbk"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"requirementsTooltip": "Unlocked in Agglomeration.",
 	"icon": "lbk/bowmen_door.png",
 	"researchTime": 60,
 	"tooltip": "Full Longhouses take infantry in their garrison and shoot 1 arrow per garrisoned Bowman, at most 3.",

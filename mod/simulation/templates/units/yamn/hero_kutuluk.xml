@@ -5,6 +5,7 @@
 <Entity parent="template_unit_hero_infantry_maceman">
   <Auras datatype="tokens">
       units/yamn_kutuluk
+      -units/ram_garrison
     </Auras>
   <Attack>
     <Melee>

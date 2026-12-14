@@ -17,6 +17,10 @@ Reports, against the installed public.zip plus mod/:
   - every action a unit template of mod/ can do without its animation in the
     unit's actor (see `required_animations`): the engine then plays the idle
     animation, so a unit that gathers, builds, heals or fights stands still
+  - every prop point that a mod actor attaches to on one of the mod's static
+    meshes and that the mesh lacks (an engine error once the variant shows)
+  - every piece of a mod wall set, its fort included, without a WallPiece
+    (an error of the in-game wall placer)
   - every XML file of mod/ and of the harness with a double hyphen inside a comment
 A missing cursor crashes the game in SDL minutes in; a missing icon or actor
 only logs an error; an XML comment with a double hyphen makes the whole file
@@ -213,6 +217,51 @@ def check_mod_actors(files: Files, missing: list[str]) -> None:
                 missing.append(f"prop actor {prop} ({path.relative_to(MOD)})")
 
 
+def check_prop_points(missing: list[str]) -> None:
+    """Every prop point a mod actor attaches to on one of the mod's static COLLADA meshes exists in it.
+
+    Skinned meshes (people, animals, wagons) take their points from the skeleton and are not checked;
+    a missing point on a building only shows as an engine error once the variant is used (a garrison,
+    a ruin)."""
+    for path in sorted((MOD / "art/actors").rglob("*.xml")):
+        text = path.read_text()
+        for variant in re.findall(r"<variant\b.*?</variant>", text, re.DOTALL):
+            meshes = re.findall(r"<mesh>([^<]+)</mesh>", variant)
+            points = set(re.findall(r'<prop[^>]*\battachpoint="([^"]+)"', variant)) - {"root"}
+            if not points:
+                continue
+            for mesh in meshes or re.findall(r"<mesh>([^<]+)</mesh>", text)[:1]:
+                dae = MOD / "art/meshes" / mesh
+                if dae.suffix != ".dae" or not dae.exists():
+                    continue
+                collada = dae.read_text()
+                if "<library_controllers" in collada:
+                    continue
+                for point in sorted(points):
+                    if f'name="prop-{point}"' not in collada and f'name="prop_{point}"' not in collada:
+                        missing.append(f"prop point {point} in {mesh} ({path.relative_to(MOD)})")
+
+
+def check_wall_sets(files: Files, missing: list[str]) -> None:
+    """Every piece of a mod wall set, its fort included, has a WallPiece.
+
+    The in-game wall placer reads every template of the set (the fort defaults to
+    structures/<civ>/fortress, globalscripts/Templates.js) and logs an error for one without it; random
+    maps that wall the players in fail to load if the fort does not exist."""
+    for path in sorted((MOD / "simulation/templates").rglob("wallset_*.xml")):
+        name = str(path.relative_to(MOD / "simulation/templates").with_suffix(""))
+        entity = template(files, name)
+        pieces = {piece.tag: (piece.text or "").strip() for piece in entity.findall("WallSet/Templates/*")}
+        pieces.setdefault("Fort", f"structures/{entity.findtext('Identity/Civ')}/fortress")
+        for role, piece in sorted(pieces.items()):
+            if role == "curves" or not piece:
+                continue
+            if not files.exists(f"simulation/templates/{piece}.xml"):
+                missing.append(f"wall set piece {role} {piece} ({name})")
+            elif template(files, piece).find("WallPiece") is None:
+                missing.append(f"WallPiece in {piece}, the {role} of {name}")
+
+
 def main() -> int:
     files = Files()
     exists, read = files.exists, files.read
@@ -265,6 +314,8 @@ def main() -> int:
 
     check_mod_actors(files, missing)
     check_units(files, missing)
+    check_prop_points(missing)
+    check_wall_sets(files, missing)
 
     for f in sorted([*MOD.rglob("*.xml"), *(REPO / "tools/harness/mod").rglob("*.xml")]):
         for comment in re.findall(r"<!--(.*?)-->", f.read_text(), re.DOTALL):

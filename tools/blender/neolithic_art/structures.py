@@ -202,6 +202,26 @@ def ground_xml(ground: Ground) -> str:
     )
 
 
+def add_actor_prop_points(builder, actor: Actor | None) -> None:
+    """Give a mesh the prop points its generated actor attaches to and the script did not place.
+
+    A building's actor shows the garrison flag at `garrisoned`, a ruin's smoke and embers at `smoke` and
+    `embers`; the engine logs an error for each point the mesh lacks. Scripts place them where they fit
+    (beside a door, on the heap); a mesh without them gets one at a corner of its front (garrison) or at
+    the centre of its extent (ruin)."""
+    if actor is None:
+        return
+    lo, hi = builder.bounds()
+    if actor.kind == "building" and actor.garrison and "garrisoned" not in builder.prop_points:
+        builder.prop_point("garrisoned", (hi[0] - 1.0, hi[1] - 1.0, 0.0))
+    if actor.kind == "rubble":
+        centre = ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2)
+        if "smoke" not in builder.prop_points:
+            builder.prop_point("smoke", (centre[0], centre[1], hi[2]))
+        if "embers" not in builder.prop_points:
+            builder.prop_point("embers", (centre[0] + (hi[0] - lo[0]) * 0.2, centre[1], hi[2] * 0.6))
+
+
 def main(structure: Structure) -> None:
     import bpy
 
@@ -219,10 +239,12 @@ def main(structure: Structure) -> None:
     for a in structure.actors:
         a.ao = a.mesh in baked
     grounds = list(structure.grounds)
+    by_mesh = {a.mesh: a for a in structure.actors}
     for stem, build in structure.meshes.items():
         if only and stem not in only:
             continue
         builder = build(atlas)
+        add_actor_prop_points(builder, by_mesh.get(stem))
         if stem in rubble:
             # A ruin's decal: scorched earth over the heap's extent, centred on the entity like every decal.
             lo, hi = builder.bounds()

@@ -5,17 +5,21 @@
 		"food": 300,
 		"wood": 250
 	},
+	"supersedes": "tryp_long_blade_cores",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
 			},
 			{
+				"tech": "tryp_long_blade_cores"
+			},
+			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site.",
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Prepared Long-blade Cores.",
 	"icon": "tryp/flint_mines.png",
 	"researchTime": 80,
 	"tooltip": "Workers +25 % flint gather rate.",

@@ -5,17 +5,21 @@
 		"wood": 500,
 		"stone": 150
 	},
+	"supersedes": "lbk_wedges_mauls",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
 			},
 			{
+				"tech": "lbk_wedges_mauls"
+			},
+			{
 				"civ": "lbk"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"requirementsTooltip": "Unlocked in Agglomeration. Requires Wedges and mauls.",
 	"icon": "lbk/split_planks.png",
 	"researchTime": 80,
 	"tooltip": "Workers +25 % wood gather rate.",

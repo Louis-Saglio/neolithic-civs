@@ -5,17 +5,21 @@
 		"food": 250,
 		"wood": 150
 	},
+	"supersedes": "tryp_volhynian_flint",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_town"
 			},
 			{
+				"tech": "tryp_volhynian_flint"
+			},
+			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"requirementsTooltip": "Unlocked in Ringed Settlement. Requires Volhynian Flint.",
 	"icon": "tryp/long_blade_cores.png",
 	"researchTime": 60,
 	"tooltip": "Workers +20 % flint gather rate.",

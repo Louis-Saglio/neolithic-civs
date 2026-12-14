@@ -5,6 +5,7 @@
 		"food": 250,
 		"wood": 150
 	},
+	"supersedes": "yamn_flint_axe_adzes",
 	"requirements": {
 		"all": [
 			{

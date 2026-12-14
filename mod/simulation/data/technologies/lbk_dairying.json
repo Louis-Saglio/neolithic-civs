@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/dairying.png",
 	"researchTime": 60,
-	"tooltip": "Cows +0.5 milk (1.5 food every 5 seconds).",
+	"tooltip": "Cows +0.5 milk (2.5 food every 5 seconds).",
 	"modifications": [
 		{
 			"value": "ResourceTrickle/Rates/food",

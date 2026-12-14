@@ -17,6 +17,7 @@
       units/lbk_armring_trade
       units/lbk_armring_barter
       units/lbk_armring_workers
+      -units/ram_garrison
     </Auras>
   <Identity>
     <Civ>lbk</Civ>

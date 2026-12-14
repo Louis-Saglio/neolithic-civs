@@ -8,7 +8,7 @@
     <Civ>lbk</Civ>
     <GenericName>Ditch and palisade</GenericName>
     <SpecificName>Ditch and palisade</SpecificName>
-    <Tooltip>An interrupted V-ditch with an inner palisade.</Tooltip>
+    <Tooltip>An interrupted V-ditch with an inner palisade. Too short to hold men on its bank.</Tooltip>
     <History>Double ditch and palisade enclosures of the late phase, Vráble and Herxheim.</History>
     <Icon>structures/lbk/ditch_medium.png</Icon>
   </Identity>

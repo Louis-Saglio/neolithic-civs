@@ -5,6 +5,7 @@
   Flint subtypes (chert, obsidian, radiolarite) gathered at the parent's flint rate.
 -->
 <Entity parent="template_unit_infantry_ranged_archer">
+  <Auras disable=""/>
   <Cost>
     <Resources>
       <food>50</food>

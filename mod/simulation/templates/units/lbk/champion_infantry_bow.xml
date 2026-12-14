@@ -3,6 +3,7 @@
   Raider bowman: champion (section 5). Walk speed +10 %, health 10 % below the parent's.
 -->
 <Entity parent="template_unit_champion_infantry_archer">
+  <Auras disable=""/>
   <Health>
     <Max>108</Max>
   </Health>

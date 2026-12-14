@@ -10,6 +10,7 @@
       <AttackName>Darts</AttackName>
     </Ranged>
   </Attack>
+  <Auras disable=""/>
   <Cost>
     <Resources>
       <food>50</food>

@@ -54,7 +54,7 @@ civilisation code (`lbk_`).
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
-| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death). |
+| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death). |
 | `tools/build_cursors.py` | Tints 0 A.D.'s stone cursors into the Flint gather and return cursors. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/make_hide_skins.py` | Recolours the Linear Pottery clothing textures into the Yamnaya hide clothing. |
@@ -99,8 +99,10 @@ tools/run.py --visual --reveal --speed 2 --camera 6   # watch it; the camera tou
 every technology of the mod for player 1 at the start: a schema error, a
 missing file or a bad modification shows in one run. `--scenario mechanics`
 places a Ritual enclosure, a full Longhouse, Elders inside and outside the
-territory, a herd of Cows and Pigs, some slaughtered and butchered, and prints
-what the engine computes (a Cow's growth and milk, carcasses, whether
+territory, a herd of Cows and Pigs, some slaughtered and butchered, one Pig
+slaughtered far from any butcher, and prints
+what the engine computes (a Cow's growth and milk, carcasses, a carcass
+rotting, whether
 butchers walk on to live Cows or to the next Pig, the herd limit, heal rates,
 regeneration, structure health, barter price). Each report line also gives
 each player's herd: head, limit, food on the hoof, milk per second and milk
@@ -181,15 +183,18 @@ changed only where its design says so.
 
 - **Kept animal** (`template_core_cow`): born carrying 150 food, it grows to
   300 while alive (`ResourceSupply/Initial` and a `Change` with `State`
-  `alive`, 2 food every 8 s), and gives 1 food every 5 s to its owner wherever
+  `alive`, 2 food every 8 s), and gives 2 food every 5 s to its owner wherever
   it stands (`ResourceTrickle` on the unit; no building, no garrison). Its
   carcass keeps the amount reached, and neither grows nor gives (the corpse
-  has no Health and no ResourceTrickle). Classes `Cattle` and `Kept`;
+  has no Health and no ResourceTrickle); it rots while nobody butchers it,
+  1 food every 2 s until it is gone (a `Change` named `Rotting` with `State`
+  `dead notGathered`: 0 A.D. destroys a supply that reaches 0). Classes `Cattle` and `Kept`;
   training category `Cattle`. A bonus to growth changes
   `ResourceSupply/Change/Growth/Value` (+1 is +50 %), never the `Interval`:
   a running timer keeps its interval. A bonus to milk changes
   `ResourceTrickle/Rates/food`.
-- **Slaughter animal** (`template_core_pig`): 60 food, 30 s, 150 meat at
+- **Slaughter animal** (`template_core_pig`, and the Yamnaya Sheep): its
+  carcass rots as the kept animal's. 60 food, 30 s, 150 meat at
   once, no growth, no milk.
 - **HerdLimit** (component of the player entity): every `Interval` ms, sets
   the `EntityLimits` limit of `Category` to the population divided by
@@ -317,7 +322,9 @@ place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure),
   meshes, so that pits and ash fall under what the mesh puts there.
 - **Prop points** are empty `prop-<name>` nodes of the COLLADA file
   (`MeshBuilder.prop_point`): `smoke` above the hearth, `garrisoned` for the
-  garrison flag, `smoke` and `embers` on ruins. The converter turns these
+  garrison flag, `smoke` and `embers` on ruins; a building or ruin whose
+  script places none gets them from `structures.main` (a corner of the front,
+  the centre of the heap). The converter turns these
   nodes from `Y_UP` to Z-up like the mesh, their rotation included, so the
   writer gives each node the opposite turn: a prop stands upright.
 - **Destruction.** A building dies with 0 A.D.'s

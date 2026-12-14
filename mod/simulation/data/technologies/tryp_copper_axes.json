@@ -5,17 +5,21 @@
 		"food": 300,
 		"metal": 200
 	},
+	"supersedes": "tryp_wedge_split",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
 			},
 			{
+				"tech": "tryp_wedge_split"
+			},
+			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site.",
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Wedge-split Timber.",
 	"icon": "tryp/copper_axes.png",
 	"researchTime": 80,
 	"tooltip": "Workers +15 % wood gather rate.",

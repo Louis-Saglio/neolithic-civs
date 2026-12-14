@@ -49,4 +49,9 @@
   <VisualActor>
     <Actor>structures/germans/fortress.xml</Actor>
   </VisualActor>
+  <!-- The fort of the wall set: random maps that wall the players in place it as a piece of the ring (as the vanilla fortress of the same footprint); the in-game wall placer needs every piece of a set to have a WallPiece. -->
+  <WallPiece>
+    <Length>28.0</Length>
+    <Indent>9.0</Indent>
+  </WallPiece>
 </Entity>

@@ -5,17 +5,21 @@
 		"food": 200,
 		"wood": 400
 	},
+	"supersedes": "lbk_saddle_querns",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
 			},
 			{
+				"tech": "lbk_saddle_querns"
+			},
+			{
 				"civ": "lbk"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"requirementsTooltip": "Unlocked in Agglomeration. Requires Saddle querns.",
 	"icon": "lbk/manured_plots.png",
 	"researchTime": 80,
 	"tooltip": "Workers +20 % grain gather rate.",

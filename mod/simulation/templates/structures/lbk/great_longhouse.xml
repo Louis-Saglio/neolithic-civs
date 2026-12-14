@@ -53,4 +53,9 @@
     <Actor>structures/neolithic/longhouse_great.xml</Actor>
     <FoundationActor>structures/neolithic/fndn_longhouse_great.xml</FoundationActor>
   </VisualActor>
+  <!-- The fort of the wall set: random maps that wall the players in place it as a piece of the ring (its gable end in the line, the house running inside); the in-game wall placer needs every piece of a set to have a WallPiece. -->
+  <WallPiece>
+    <Length>16.0</Length>
+    <Indent>21.0</Indent>
+  </WallPiece>
 </Entity>

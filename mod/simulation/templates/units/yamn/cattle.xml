@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Cattle: the kept animal of the cores (template_core_cow; section 5).
+  Cattle: the kept animal of the cores (template_core_cow; section 5), with the milk of the first
+  design (1 food every 5 s): the herds are the whole food economy of the Yamnaya, so their milk is
+  tuned on its own (Milking, Soured milk and cheese).
 -->
 <Entity parent="template_core_cow">
   <Identity>
     <Civ>yamn</Civ>
     <History>Cattle are 60 to 66 % of the bones at Mikhailovka; milk proteins in the dental calculus of 15 of 16 individuals.</History>
   </Identity>
+  <ResourceTrickle>
+    <Rates>
+      <food>1</food>
+    </Rates>
+  </ResourceTrickle>
 </Entity>

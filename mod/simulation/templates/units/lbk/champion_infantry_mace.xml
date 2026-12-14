@@ -14,6 +14,7 @@
       </Damage>
     </Melee>
   </Attack>
+  <Auras disable=""/>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Disc-mace bearer</GenericName>

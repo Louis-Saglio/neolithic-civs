@@ -12,6 +12,7 @@
       </Damage>
     </Melee>
   </Attack>
+  <Auras disable=""/>
   <Builder>
     <Entities datatype="tokens" replace="">
       structures/lbk/civil_centre
@@ -28,7 +29,6 @@
       structures/lbk/river_landing
       structures/lbk/great_longhouse
       structures/lbk/ritual_enclosure
-      structures/wallset_palisade
       structures/lbk/wallset_ditch
     </Entities>
   </Builder>

@@ -6,6 +6,7 @@
   <Auras datatype="tokens">
       units/yamn_utyevka
       units/yamn_utyevka_builders
+      -units/ram_garrison
     </Auras>
   <Identity>
     <Civ>yamn</Civ>

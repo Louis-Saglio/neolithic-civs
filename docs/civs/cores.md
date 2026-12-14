@@ -95,9 +95,9 @@ changes only names, looks and what its design lists.
 | Healer | 100 food, 20 stone; heal rate −10 %; one rank | Linear Pottery (Elder, with an aura), Cucuteni–Trypillia, Yamnaya (Ritual elder) |
 | Herd dog | 40 food, 1 population; attack −60 %, health −30 %, vision +20 %, no limit | Linear Pottery, Yamnaya |
 | Draught trader | 100 food, 80 wood; walk speed −20 %, trade gain +25 %, health 150 | Cucuteni–Trypillia (Ox Sledge), Yamnaya (Trade wagon) |
-| Kept animal (`template_core_cow`) | 150 food; born carrying 150 food, grows to 300 in 10 minutes, milk 1 food per 5 s; herd limited by population (developer guide, "Livestock") | Linear Pottery (Cow), Cucuteni–Trypillia (Cattle: cost and food ×0.8), Yamnaya (Cattle; Horse, a second kept animal) |
+| Kept animal (`template_core_cow`) | 150 food; born carrying 150 food, grows to 300 in 10 minutes, milk 2 food per 5 s (0.4 food/s: below a worker on a field, but without taking anyone's work); the carcass rots while nobody butchers it (1 food every 2 s); herd limited by population (developer guide, "Livestock") | Linear Pottery (Cow), Cucuteni–Trypillia (Cattle: cost and food ×0.8), Yamnaya (Cattle with milk 1 food per 5 s, tuned with its own technologies; Horse, a second kept animal) |
 | Slaughter animal (`template_core_pig`) | 60 food, 30 s, 150 meat at once | Linear Pottery, Cucuteni–Trypillia (Pig) |
-| First dairy technology | milk +0.5 (1 → 1.5 food per 5 s), 200 food, 100 wood; the phase is the design's | Linear Pottery (*Dairying*, Phase 2), Cucuteni–Trypillia (*Milking*, Phase 2), Yamnaya (*Milking*, Phase 1; *Soured milk and cheese* adds 20 % in Phase 2) |
+| First dairy technology | milk +0.5 (2 → 2.5 food per 5 s; Yamnaya 1 → 1.5), 200 food, 100 wood; the phase is the design's | Linear Pottery (*Dairying*, Phase 2), Cucuteni–Trypillia (*Milking*, Phase 2), Yamnaya (*Milking*, Phase 1; *Soured milk and cheese* adds 20 % in Phase 2) |
 | Plain ditch | long piece 24 food, 6 wood, health 1050, not capturable, no garrison, no arrows; medium and short pieces in proportion; **Causeway** (its gate) 12 food, no garrison, no arrows; plain ends, no tower | Cucuteni–Trypillia (Enclosure Ditch), Yamnaya (Ditch and bank) |
 
 The axe-hammer warrior's hack is raised above the maceman's so that the melee

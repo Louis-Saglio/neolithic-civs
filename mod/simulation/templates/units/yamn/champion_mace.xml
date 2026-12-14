@@ -11,6 +11,7 @@
       </Damage>
     </Melee>
   </Attack>
+  <Auras disable=""/>
   <Cost>
     <Resources>
       <food>80</food>

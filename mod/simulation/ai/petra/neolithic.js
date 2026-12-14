@@ -107,8 +107,8 @@ const ROLE_HEALER = "neolithicHealer";
 const CIVS = {
 	"lbk": {
 		"upgrades": {
-			"structures/lbk/longhouse_stage1": ["structures/lbk/longhouse_stage2", 50, 1],
-			"structures/lbk/longhouse_stage2": ["structures/lbk/longhouse_stage3", 85, 2]
+			"structures/lbk/longhouse_stage1": ["structures/lbk/longhouse_stage2", 50, 2],
+			"structures/lbk/longhouse_stage2": ["structures/lbk/longhouse_stage3", 85, 3]
 		},
 		"soldierTrainers": ["LonghouseFull", "CivCentre", "Fortress"],
 		"cattle": "units/lbk/cow",

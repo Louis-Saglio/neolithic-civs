@@ -6,6 +6,7 @@
   <Auras datatype="tokens">
       units/lbk_raid_leader
       units/lbk_raid_leader_capture
+      -units/ram_garrison
     </Auras>
   <Identity>
     <Civ>lbk</Civ>

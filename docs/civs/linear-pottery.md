@@ -40,7 +40,7 @@ itself inside ditches and palisades, and its champions are raiders.
 
 | Phase | Name | Content | Basis |
 |---|---|---|---|
-| 1 (`phase_village`) | **Pioneer hamlet** | A few longhouses by a stream on loess, cattle and fields, palisade. The earliest LBK (c. 5500–5300 BC): small houses of one or two sections, sheep, goats and cattle from the start. | §1, §3.1, §3.2, §5.2 |
+| 1 (`phase_village`) | **Pioneer hamlet** | A few longhouses by a stream on loess, cattle and fields. The earliest LBK (c. 5500–5300 BC): small houses of one or two sections, sheep, goats and cattle from the start. | §1, §3.1, §3.2, §5.2 |
 | 2 (`phase_town`) | **Settlement chamber** | A cluster of farms and daughter hamlets in one valley; full three-section longhouses, timber-lined wells, exchange of flint, adze rock and shell; cemetery. Flomborn to middle LBK (c. 5300–5150 BC). Requires 5 Village structures, cost 500 food, 500 wood (vanilla). | §3.1, §3.4, §5.3, §9.1 |
 | 3 (`phase_city`) | **Agglomeration** | The large village of the Younger LBK (Vráble, 313 houses in three neighbourhoods; Langweiler 8), deep wells, double ditch and palisade enclosures, Great longhouse, raids; the Herxheim ritual enclosure as wonder. c. 5150–4950 BC. Requires 3 Town structures; cost 750 wood, 500 flint, 200 stone instead of vanilla 750 stone, 750 flint (timber society, stone used only for querns and adzes). | §3.1, §3.5, §7, §9.2, §10 |
 
@@ -62,9 +62,9 @@ civic centre territory ×1.25) are kept.
 
 | Building | Role (vanilla parent) | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
-| **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Herd dog, from Phase 2 the Master carpenter and the Arm-ring bearer; phase techs, household techs | A full longhouse beside a yard (pits, woodstack, small pen) that shows its dropsite roles, 27 × 33 m (vanilla centre 32 × 32). Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health as parent (Timber builders: −10 %); pop bonus 20 as vanilla. The two starting Cows stand in its yard. | §3.2 |
+| **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Herd dog, Cow, from Phase 2 the Master carpenter and the Arm-ring bearer; phase techs, household techs | A full longhouse beside a yard (pits, woodstack, small pen) that shows its dropsite roles, 27 × 33 m (vanilla centre 32 × 32). Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health as parent (Timber builders: −10 %); pop bonus 20 as vanilla. Its byre is the only one in Phase 1 (class `Byre`); the two starting Cows stand in its yard. | §3.2 |
 | **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. Producer settlement aura (civ bonus): workers within 50 m +15 % flint and stone rate. The settlement chamber of up to forty sites in one valley; planted beside a distant flint source, the mining village. | §3.1, §1, §5.3 |
-| **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | Woman (after *Extended households*); from stage 2 Cow; stage 3 Adze-man, Bowman; herd and house techs | See below: grows by sections; the byre raises the cattle; the full house is also a food dropsite and a trainer. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
+| **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | Woman (after *Extended households*); from stage 2 (Phase 2) Cow; stage 3 (Phase 3) Adze-man, Bowman; herd and house techs | See below: grows by sections; the byre raises the cattle; the full house is also a food dropsite and a trainer. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
 | **Storage pits** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming and gathering techs | A cluster of sealed beehive pits under a small shelter. As parent. | §3.3, §5.3 |
 | **Carpentry yard** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | wood, stone and flint techs | Timber stacks, split planks, adze work. As parent. | §3.4, §6.4 |
 | **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. As parent. | §5.1 |
@@ -73,9 +73,8 @@ civic centre territory ×1.25) are kept.
 | **Cemetery** | Worship (`template_structure_civic_temple`) | 2 | Elder healer; rite techs | A flat-grave cemetery with a small timber shelter; heals garrisoned units as the vanilla temple. Cost 200 wood, 100 stone (vanilla 300 stone); health −30 %. | §9.1 |
 | **Exchange place** | Exchange (`template_structure_economic_market`) | 2 | Exchange carrier; exchange techs | Barter and trade as vanilla; open ground with racks, no stalls. | §5.3, §9.4 |
 | **Timber-lined well** | Unique economic (`template_structure_economic_farmstead` stripped of its dropsite) | 2 | upgrade to *Deep box well* | Non-stackable aura: Emmer fields within 30 m +10 % grain rate. Minimum 60 m between wells. Cost 150 wood, 50 stone. | §3.4, §5.1 |
-| **Palisade** | Defence (`template_structure_defensive_palisade`) | 1 | — | As parent. | §3.5 |
-| **Ditch and palisade** (long, medium, short) | Defence (`template_structure_defensive_wall_long`, `_medium`, `_short`) | 2 | ditch techs | An interrupted V-ditch with an inner palisade. Stone cost replaced by the same amount of wood plus half of it in food (the labour of digging); health −30 % vs vanilla walls; the wall-tower joints are **Corner posts** (`template_structure_defensive_wall_tower`) with no arrows and no garrison, health −50 %, cost 12 food, 24 wood. | §3.5 |
-| **Screened gate** | Gate (`template_structure_defensive_wall_gate`) | 2 | — | Baffled or screened entrance. Garrison 5 infantry, 1 default arrow + 1 per garrisoned Bowman (the only arrow-shooting defence besides the civic centres and the Great longhouse). | §3.5 |
+| **Ditch and palisade** (long, medium, short) | Defence (`template_structure_defensive_wall_long`, `_medium`, `_short`) | 2 | ditch techs | An interrupted V-ditch with an inner palisade. Stone cost replaced by the same amount of wood plus half of it in food (the labour of digging); health −30 % vs vanilla walls; the wall-tower joints are **Corner posts** (`template_structure_defensive_wall_tower`) with no arrows and no garrison, health −50 %, cost 12 food, 24 wood. Bowmen (any unit that can occupy a turret, the ranged infantry) stand on the bank of the long and medium pieces and shoot from it. No Phase 1 wall: 0 A.D.'s plain palisade is not built, the ditch is the civilisation's only wall. | §3.5 |
+| **Screened gate** | Gate (`template_structure_defensive_wall_gate`) | 2 | — | Baffled or screened entrance. Garrison 5 infantry, 1 default arrow + 1 per garrisoned Bowman (the only arrow-shooting defence besides the civic centres and the Great longhouse); Bowmen can also stand on its bank. | §3.5 |
 | **Great longhouse** | Elite (`template_structure_military_fortress`) | 3 | Veteran adze-bearer, Disc-mace bearer, Raider bowman, heroes; raid techs | A longhouse of 45 m or more. Cost 700 wood, 150 stone, 150 flint (vanilla 300 wood, 600 stone); health −20 %. | §3.2 (largest houses), *hypothesis* (function) |
 | **River landing** | Water (`template_structure_military_dock`) | 1 | Dugout canoe | Only fishing and a small transport; no warship. | *hypothesis* (§8) |
 | **Ritual enclosure** | Wonder (`template_structure_wonder`) | 3 | — | Section 9. | §9.2, §7.2 |
@@ -86,8 +85,8 @@ is a template):
 | Stage | Name | Phase | Cost | Population | Health | Garrison | Function | Basis |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Longhouse, living section | 1 | 75 wood, 30 s | 5 | 800 | 3 | housing; trains Women after *Extended households* | §3.2 (smaller buildings with one module [39]) |
-| 2 | + byre section | 1 | +50 wood, 20 s | 8 | 1000 | 4 | raises Cows (the only trainer of Cows) | §3.2 (north-west section read as winter stall) |
-| 3 | + grain loft | 2 | +85 wood, 30 s | 10 | 1200 | 6; Infantry after *Bowmen at the door* | food dropsite; trains Adze-man and Bowman; shoots 1 arrow per garrisoned Bowman, at most 3 | §3.2 (south-east section read as raised grain loft), §3.3 |
+| 2 | + byre section | 2 | +50 wood, 20 s | 8 | 1000 | 4 | raises Cows (as the Founders' longhouse) | §3.2 (north-west section read as winter stall) |
+| 3 | + grain loft | 3 | +85 wood, 30 s | 10 | 1200 | 6; Infantry after *Bowmen at the door* | food dropsite; trains Adze-man and Bowman; shoots 1 arrow per garrisoned Bowman, at most 3 | §3.2 (south-east section read as raised grain loft), §3.3 |
 
 Every stage garrisons Support units as the vanilla house, trains one unit at a
 time (`BatchTimeModifier` 1.0, no batch discount) and researches the house and
@@ -97,7 +96,8 @@ longhouse costs 210 wood for 10 population, against 150 for the vanilla big
 house: the extra 60 wood pays for the byre, the dropsite and the training
 queue. Each upgrade houses more cheaply than a new house (stage 2: 16.7 wood
 per population added, stage 1: 15 plus a builder and new ground), so a village
-grows by upgrading in place. The three-part reading is the usual one, but a
+grows by upgrading in place. A house grows one section per phase: none in
+Phase 1, the byre in Phase 2, the loft in Phase 3. The three-part reading is the usual one, but a
 phosphate study found no functional difference between sections (§3.2); this
 is noted in section 13.
 
@@ -123,7 +123,7 @@ Rates and stats are relative to the parent; "as parent" means unchanged.
 | **Master carpenter** | Hero (`template_unit_hero_infantry_axeman`) | adze | 2 | Founders' longhouse, Great longhouse | Section 8. | §3.4, §6.4 |
 | **Arm-ring bearer of Vedrovice** | Hero (`template_unit_hero_infantry_axeman`) | light flat adze | 2 | as above | Section 8. | §4.3, §5.3 |
 | **Raid leader** | Hero (`template_unit_hero_infantry_archer`) | bow | 3 | Great longhouse | Section 8. | §7 |
-| **Cow** | Kept animal (the mod's core cow, `gaia/fauna_cattle_cow_trainable`) | — | 1 (vanilla 3) | Longhouse with byre | Cost 150 food, 60 s, as parent. Born carrying 150 food, it grows to 300 in 10 minutes while alive and gives 1 food every 5 s (milk) wherever it stands, with no building. Its carcass keeps what it carried. One Cow per 5 population, at least 2 (section 7). | §5.2 |
+| **Cow** | Kept animal (the mod's core cow, `gaia/fauna_cattle_cow_trainable`) | — | 1 (vanilla 3) | Founders' longhouse, Longhouse with byre | Cost 150 food, 60 s, as parent. Born carrying 150 food, it grows to 300 in 10 minutes while alive and gives 2 food every 5 s (milk) wherever it stands, with no building. Its carcass keeps what it carried and rots while nobody butchers it (1 food every 2 s). One Cow per 5 population, at least 2 (section 7). | §5.2 |
 | **Pig** | Slaughter animal (the mod's core pig, `gaia/fauna_pig_trainable`) | — | 1 (vanilla 2) | Stock pen | Cost 60 food, 30 s, 150 meat at once (parent 75 food, 50 s). | §5.2; kept for slaughter *hypothesis* |
 
 Count: 13 trainable units and heroes plus 2 livestock. Sheep and goats are
@@ -154,8 +154,8 @@ Vanilla analogues are named so that templates can be copied.
 | # | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|
 | 6 | **Wattle and daub** | 1 | 150 W | Longhouses and Founders' longhouse +20 % health. | §3.2 (clay pits for daub) |
-| 7 | **Bowmen at the door** | 2 | 200 W, 100 Fl | Full Longhouses take Infantry in their garrison and shoot 1 arrow per garrisoned Bowman, at most 3 (`BuildingAI`, no default arrow). | *hypothesis* (compensates the missing tower) |
-| 8 | **Dairying** | 2 | 200 F, 100 W | Cows +0.5 milk (1.5 food every 5 s): the value and price of the first dairy technology of every civilisation of the mod ([cores.md](cores.md#shared-items)). | §5.2 (milk fats in pots), §6.2 |
+| 7 | **Bowmen at the door** | 3 | 200 W, 100 Fl | Full Longhouses take Infantry in their garrison and shoot 1 arrow per garrisoned Bowman, at most 3 (`BuildingAI`, no default arrow). | *hypothesis* (compensates the missing tower) |
+| 8 | **Dairying** | 2 | 200 F, 100 W | Cows +0.5 milk (2.5 food every 5 s): the value and price of the first dairy technology of every civilisation of the mod ([cores.md](cores.md#shared-items)). | §5.2 (milk fats in pots), §6.2 |
 | 9 | **Neighbourhood herds** | 3 | 400 F, 200 W | Herd limit one Cow per 4 population instead of 5. | §5.2 (Vráble neighbourhoods specialised in sheep, pigs, cattle) |
 
 (The byre and grain-loft upgrades are listed in section 4 and not counted here.)
@@ -190,6 +190,10 @@ Vanilla analogues are named so that templates can be copied.
 | 23 | **Producer settlements** | 2 | 400 F, 150 W | Flint rate ×1.25. | §5.3 |
 | 24 | **Adze-rock quarries** | 1 | 200 F, 100 W | Stone rate ×1.25. | §5.3 (amphibolite, Jistebsko) |
 | 25 | **Blanks at the source** | 3 | 400 F, 200 W | Stone rate ×1.25. | §5.3, §6.4 (adze blanks at Wange) |
+
+Each gathering line is a chain, as vanilla's: a level requires the one before
+(wood 18 → 19 → 20, flint 22 → 23, stone 24 → 25, grain 10 → 11 → 12) and
+takes its place in the building's panel (`supersedes`).
 
 ### Toolmaker's yard
 
@@ -261,20 +265,25 @@ towers, siege, ships beyond fishing, cavalry,
    Damping: the health loss makes buildings easier to raze by adze-men and maces
    of others.
 2. **Cattle first** (§5.2). Cows are trainable from Phase 1 (vanilla: Phase 3),
-   in the byres of the Longhouses; the civilisation starts with two. The rules
+   at the Founders' longhouse, and from Phase 2 in the byres of the
+   Longhouses; the civilisation starts with two. The rules
    are the mod's livestock core: a Cow is born carrying 150 food and grows to
-   300 in 10 minutes while alive, and gives 1 food every 5 s (milk) wherever it
+   300 in 10 minutes while alive, and gives 2 food every 5 s (milk) wherever it
    stands, with no building and no garrison; *Dairying* adds half (the first
    dairy technology of every civilisation of the mod gives +0.5). The
    herd is limited to one Cow per 5 population, at least 2 (one per 4 with
    *Neighbourhood herds*). Slaughtering a Cow early wastes it: killed at birth
    it returns its price for the work of butchering it, and milk repays it in
-   750 s (500 s with *Dairying*), so a Cow is kept. Damping: the limit follows
+   375 s (300 s with *Dairying*), so a Cow is kept. A Cow gives less food than
+   a Woman on a field (0.4 food/s, 0.5 with *Dairying*, against about 0.45 in
+   Phase 1 and 0.9 with every grain technology and the deep well) but takes
+   nobody's work. Damping: the limit follows
    the population, so the herd grows with the village and never alone (at 200
-   population, 40 Cows give 8 food/s, 12 with *Dairying*, about a tenth of
-   the population's work on fields); a Cow costs no population but a Phase 1
+   population, 40 Cows give 16 food/s, 20 with *Dairying*, the work of about
+   twenty Women on equipped fields); a Cow costs no population but a Phase 1
    Woman on a field repays in 155 s, so Cows are a poor early boom; the herd
-   grazes in the open, 300 food a head for a raider to kill and butcher. A
+   grazes in the open, 300 food a head for a raider to kill and butcher, and
+   a carcass left unbutchered rots away (1 food every 2 s). A
    lower limit (after losses) refuses new Cows and kills none. Pigs are the
    slaughter animal: 60 food for 150 meat at once, from the Stock pen.
 3. **Flint from afar** (§5.3). Barter buy price of flint ×0.85
@@ -333,7 +342,7 @@ smashed fine pottery, grinding stones, animal bones and human remains.
 
 | Role | Status | Compensation |
 |---|---|---|
-| Military training (`Barracks`) | **None.** No military building is attested. | Every full Longhouse (stage 3) and every centre trains Adze-men and Bowmen, one at a time without batch discount. More trainers, slower batches. |
+| Military training (`Barracks`) | **None.** No military building is attested. | Every full Longhouse (stage 3, Phase 3) and every centre trains Adze-men and Bowmen, one at a time without batch discount. More trainers, slower batches. |
 | Archery range, stable | None | No cavalry in the mod; Bowmen from houses. |
 | Defence tower | **None.** No tower or lookout is attested (§3.5). | Screened gates shoot; *Bowmen at the door* lets full longhouses shoot up to 3 arrows; Great longhouse and centres shoot as vanilla. |
 | Fortress | Filled by the **Great longhouse** (*hypothesis* on its function). | — |
@@ -465,7 +474,7 @@ exists; `fauna_cattle_bull` is not one.
 | Cemetery | Flat graves (no mounds), a few marker posts, a timber shelter | `lbk_sacred.py` |
 | Exchange place | Open ground with racks of flint blades, adze blanks, shell, pots | `lbk_yards.py` |
 | Timber-lined well | Square box of oak planks with notched corners, rising above a clay ring, a pole and a bark bucket (§3.4) | `lbk_pen_wells.py` |
-| Palisade / Ditch and palisade | Posts; V-ditch with interrupted causeways and an inner palisade; Screened gate with an offset or crab-claw entrance (§3.5) | `lbk_defences.py` |
+| Ditch and palisade | Posts; V-ditch with interrupted causeways and an inner palisade; Screened gate with an offset or crab-claw entrance (§3.5) | `lbk_defences.py` |
 | River landing | Bank with a log jetty, dugout under construction (*hypothesis*) | `lbk_field_landing.py` |
 | Ritual enclosure | Two rings of connected long pits, feasting hearths, heaps of smashed decorated pottery, grinding stones, animal bones, skull caps (§9.2) | `lbk_sacred.py` |
 | Pottery everywhere | Round-bottomed three-quarter-spherical bowls (*Kümpfe*) with incised bands of curved lines, spirals, meanders and later stroke ornament; plain coarse jars (§6.2). Surface colour not documented: earthy brown-grey (*hypothesis*) | props |
@@ -491,8 +500,9 @@ exists; `fauna_cattle_bull` is not one.
    bodies); same standard as any culture, but the owner may prefer the well.
 2. **Longhouse as dropsite and trainer.** Strong merge of roles; needs testing
    against vanilla-style civilisations (Phase 2 timing, territory coverage).
-3. **Herd values.** Milk every 5 s, growth over 10 minutes and one Cow per 5
-   population are tuning values. In Petra self-play the herd reaches 10–20 %
+3. **Herd values.** Milk of 2 food every 5 s, growth over 10 minutes and one
+   Cow per 5 population are tuning values; if the herd proves too strong late,
+   the limit goes down rather than the milk of a head. In Petra self-play the herd reaches 10–20 %
    of the population and milk 10–20 % of the food by minute 30; a human
    player may push it further.
 4. **East or west.** Arrowheads (28a/28b) let the player choose; violence and
@@ -532,7 +542,8 @@ shaped to suit the AI.
 - **Longhouse growth.** Petra builds houses by class; it must upgrade
   Longhouses to stages 2 and 3, and use stage-3 Longhouses as food dropsites
   and trainers.
-- **Cattle.** Petra must train Cows in the byres up to the herd limit, never
+- **Cattle.** Petra must train Cows at the Founders' longhouse and in the
+  byres up to the herd limit, never
   slaughter a growing Cow (a full herd replaces its grown Cows by young
   ones), research the herd technologies once the herd is large enough, and
   build a Stock pen for Pigs, which its gatherers slaughter as any domestic

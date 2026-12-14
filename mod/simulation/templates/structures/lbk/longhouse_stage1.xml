@@ -2,13 +2,14 @@
 <!--
   Longhouse, stage 1 (section 4). The footprint is the full house plot at every stage
   (the yard of the Hofplatz layout), so that the upgrades never collide with neighbours.
+  The house grows one section per phase: the byre in Settlement chamber, the loft in Agglomeration.
 -->
 <Entity parent="template_structure_civic_house_big">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Longhouse</GenericName>
     <SpecificName>Longhouse, living section</SpecificName>
-    <Tooltip>Housing. Trains Women after Extended households. Grows by upgrade: a byre (stage 2) and a grain loft (stage 3, Settlement chamber).</Tooltip>
+    <Tooltip>Housing. Trains Women after Extended households. Grows by upgrade: a byre (stage 2, Settlement chamber) and a grain loft (stage 3, Agglomeration).</Tooltip>
     <History>A timber house of posts and wattle and daub; it grows section by section with the household.</History>
     <Icon>structures/lbk/longhouse_stage1.png</Icon>
   </Identity>
@@ -60,6 +61,9 @@
         <wood>50</wood>
       </Cost>
       <Time>20</Time>
+      <Requirements>
+        <Techs datatype="tokens">phase_town</Techs>
+      </Requirements>
     </Byre>
   </Upgrade>
   <VisualActor>

@@ -6,6 +6,7 @@
   <Auras datatype="tokens">
       units/yamn_pershin
       units/yamn_pershin_armour
+      -units/ram_garrison
     </Auras>
   <Attack>
     <Melee>

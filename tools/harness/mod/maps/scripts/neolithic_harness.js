@@ -180,8 +180,9 @@ Trigger.prototype.NeolithicHarnessValidate = function(data)
  * It places a Ritual enclosure, a full Longhouse, an Elder inside and one
  * outside the territory, a herd of four Cows (one slaughtered and butchered
  * by two Women, one slaughtered and left) and two Pigs (one slaughtered and
- * butchered by two Women), and prints what the engine computes for them
- * (the herd after 50 seconds).
+ * butchered by two Women, one slaughtered alone far from every butcher, which
+ * rots), and prints what the engine computes for them (the herd after 50
+ * seconds).
  */
 Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 {
@@ -214,10 +215,13 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 	point = at(-25, -25);
 	const pigs = [0, 1].map(i => spawn("units/lbk/pig", point.x + 5 * i, point.y));
 	const pigWomen = [0, 1].map(i => spawn("units/lbk/support_female_citizen", point.x + 2 * i, point.y - 4));
-	// Slaughtered at birth: cows[0] for the butchers, cows[1] left alone; pigs[0] for the butchers.
-	for (const animal of [cows[0], cows[1], pigs[0]])
+	// More than 64 m from both groups, so that no butcher walks on to its carcass.
+	point = at(0, 100);
+	const lonePig = spawn("units/lbk/pig", point.x, point.y);
+	// Slaughtered at birth: cows[0] for the butchers, cows[1] left alone; pigs[0] for the butchers; the lone pig rots.
+	for (const animal of [cows[0], cows[1], pigs[0], lonePig])
 		Engine.QueryInterface(animal, IID_Health).Kill();
-	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen };
+	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen, "lonePigAt": point };
 	this.DoAfterDelay(1000, "NeolithicHarnessMechanicsButcher", {});
 	this.DoAfterDelay(5000, "NeolithicHarnessMechanicsEarly", {});
 	this.DoAfterDelay(50000, "NeolithicHarnessMechanicsReport", {});
@@ -236,7 +240,10 @@ Trigger.prototype.NeolithicHarnessMechanicsButcher = function()
 	const pigCarcasses = of("units/lbk/pig");
 	m.cowCarcass = cowCarcasses[0];
 	m.leftCarcass = cowCarcasses[1];
-	m.pigCarcass = pigCarcasses[0];
+	const distance = ent => Engine.QueryInterface(ent, IID_Position).GetPosition2D().distanceTo(m.lonePigAt);
+	m.lonePigCarcass = pigCarcasses.find(ent => distance(ent) < 5);
+	m.pigCarcass = pigCarcasses.find(ent => ent != m.lonePigCarcass);
+	m.lonePigAtDeath = m.lonePigCarcass && Engine.QueryInterface(m.lonePigCarcass, IID_ResourceSupply).GetCurrentAmount();
 	m.leftCarcassAmount = m.leftCarcass && Engine.QueryInterface(m.leftCarcass, IID_ResourceSupply).GetCurrentAmount();
 	// Small carcasses, so that the butchers finish within the scenario.
 	for (const [carcass, women] of [[m.cowCarcass, m.cowWomen], [m.pigCarcass, m.pigWomen]])
@@ -278,6 +285,8 @@ Trigger.prototype.NeolithicHarnessMechanicsReport = function()
 		"leftCarcassAtDeath": m.leftCarcassAmount,
 		"leftCarcassNow": m.leftCarcass && Engine.QueryInterface(m.leftCarcass, IID_ResourceSupply)?.GetCurrentAmount(),
 		"leftCarcassTrickle": m.leftCarcass && !!Engine.QueryInterface(m.leftCarcass, IID_ResourceTrickle),
+		"rottingCarcassAtDeath": m.lonePigAtDeath,
+		"rottingCarcassNow": m.lonePigCarcass && Engine.QueryInterface(m.lonePigCarcass, IID_ResourceSupply)?.GetCurrentAmount(),
 		"liveCowsKept": [m.cows[2], m.cows[3]].filter(alive).length,
 		"cowButchersOnLiveCows": m.cowWomen.filter(woman => [m.cows[2], m.cows[3]].indexOf(target(woman)) != -1).length,
 		"pigButchersMovedOn": !alive(m.pigs[1]) || m.pigWomen.some(woman => target(woman) == m.pigs[1]),

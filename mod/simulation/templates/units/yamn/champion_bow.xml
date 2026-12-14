@@ -8,6 +8,7 @@
       <MaxRange>66</MaxRange>
     </Ranged>
   </Attack>
+  <Auras disable=""/>
   <Health>
     <Max>108</Max>
   </Health>

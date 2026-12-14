@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Slaughter animal, shared by the civilisations of the mod (docs/DEVELOPER_GUIDE.md, "Livestock"):
-  60 food, 30 s, 150 meat at once; it never grows and gives nothing alive.
+  60 food, 30 s, 150 meat at once; it never grows and gives nothing alive. Its carcass rots while
+  nobody butchers it: 1 food every 2 s, until it is gone.
 -->
 <Entity parent="gaia/fauna_pig_trainable">
   <Auras disable=""/>
@@ -17,4 +18,13 @@
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
+  <ResourceSupply>
+    <Change>
+      <Rotting>
+        <State>dead notGathered</State>
+        <Value>-1</Value>
+        <Interval>2000</Interval>
+      </Rotting>
+    </Change>
+  </ResourceSupply>
 </Entity>

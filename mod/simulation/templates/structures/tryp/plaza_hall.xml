@@ -56,4 +56,9 @@
     <Actor>structures/germans/great_hall.xml</Actor>
     <FoundationActor>structures/fndn_4x8.xml</FoundationActor>
   </VisualActor>
+  <!-- The fort of the wall set: random maps that wall the players in place it as a piece of the ring (its short side in the line, the hall running inside); the in-game wall placer needs every piece of a set to have a WallPiece. -->
+  <WallPiece>
+    <Length>16.0</Length>
+    <Indent>11.0</Indent>
+  </WallPiece>
 </Entity>

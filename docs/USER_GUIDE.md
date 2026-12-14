@@ -57,31 +57,35 @@ its selection panel:
 | Stage | Adds | Population |
 |---|---|---|
 | 1, living section | housing | 5 |
-| 2, byre section (Phase 1) | raises Cows | 8 |
-| 3, grain loft (Phase 2) | food dropsite; trains Adze-men and Bowmen, one at a time | 10 |
+| 2, byre section (Phase 2) | raises Cows | 8 |
+| 3, grain loft (Phase 3) | food dropsite; trains Adze-men and Bowmen, one at a time | 10 |
 
 After *Extended households*, every Longhouse trains Women. Upgrading is
 cheaper housing than a new Longhouse.
 
-There is no Barracks: every full Longhouse, the Founders' longhouse and the
-Daughter hamlets train soldiers. Many small queues replace batches.
+There is no Barracks: the Founders' longhouse, the Daughter hamlets and, in
+Phase 3, every full Longhouse train soldiers. Many small queues replace batches.
 
-**Cattle.** Cows are raised in the byres of the Longhouses from Phase 1. A
-Cow gives milk (food) every few seconds while alive, wherever it stands, and
+**Cattle.** Cows are raised at the Founders' longhouse from Phase 1, and in
+the byres of the Longhouses from Phase 2. A
+Cow gives milk (2 food every 5 seconds) while alive, wherever it stands, and
 grows from 150 to 300 food in 10 minutes: keep it, slaughtering it early
 wastes it. The herd is limited to one Cow per 5 population (the training
 button shows the count and the limit). Workers who finish butchering a
-carcass do not walk on to the live Cows. **Pigs**, from the Stock pen, are
-for slaughter: cheap, fast to raise, 150 meat each.
+carcass do not walk on to the live Cows. A carcass nobody butchers rots away.
+**Pigs**, from the Stock pen, are for slaughter: cheap, fast to raise, 150
+meat each.
 
 **Spread.** Daughter hamlets (Phase 2) are cheap secondary centres with a
 small territory. Workers near one gather flint and stone faster; the hamlet is
 also their dropsite.
 
-**Defend.** No towers. Ditch and palisade walls (Phase 2), with Screened
-gates that shoot one arrow plus one per Bowman inside; the Great longhouse
-and the centres shoot as usual. *Bowmen at the door* lets full Longhouses
-take Bowmen in and shoot up to 3 arrows.
+**Defend.** No towers and no Phase 1 wall. Ditch and palisade walls
+(Phase 2), with Screened gates that shoot one arrow plus one per Bowman
+inside; Bowmen (not Adze-men or Women) can also stand on the bank of the long
+and medium pieces and of the gates, and shoot from there. The Great longhouse
+and the centres shoot as usual. *Bowmen at the door* (Phase 3) lets full
+Longhouses take Bowmen in and shoot up to 3 arrows.
 
 **Win.** The Great longhouse (Phase 3) trains the champions (Veteran
 adze-bearer, Disc-mace bearer, Raider bowman) and heroes; two of the heroes,

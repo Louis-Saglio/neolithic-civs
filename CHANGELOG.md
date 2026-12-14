@@ -57,6 +57,22 @@
 
 ### Changed
 
+- Linear Pottery houses grow one section per phase: the byre in Phase 2, the
+  grain loft in Phase 3; the Founders' longhouse trains Cows from Phase 1, so
+  that cattle still come first. *Bowmen at the door* moves to Phase 3, with
+  the loft.
+- Milk: a kept animal gives 2 food every 5 s (was 1), 2.5 with the first dairy
+  technology; Yamnaya Cattle keep 1 food every 5 s and their own dairy
+  technologies.
+- Carcasses of kept and slaughter animals (Cows, Cattle, Horses, Pigs, Sheep)
+  rot while nobody butchers them, 1 food every 2 s, until they are gone.
+- Gathering technologies form chains, as vanilla's: each level requires the
+  one before and takes its place in the panel (Linear Pottery wood, grain,
+  flint and stone; Cucuteni–Trypillia wood, grain and flint; Yamnaya wood and
+  flint).
+- Linear Pottery no longer builds 0 A.D.'s plain palisade; the Ditch and
+  palisade is its only wall, and its tooltips say that only Bowmen stand on
+  the bank.
 - Linear Pottery buildings: the yards rise to 8–10 m and each has a tall
   feature of its own (sheaf rack, split oak trunk and plank rack, haft rack,
   goods poles); the Founders' longhouse is the village's landmark (ridge
@@ -188,6 +204,14 @@
 
 ### Fixed
 
+- Units no longer show 0 A.D.'s *Battering Team* aura: the mod has no rams.
+- Missing prop points: the burnt Emmer field (smoke, embers) and the garrison
+  flag of the Storage pits, Carpentry yard, Toolmaker's yard, Exchange place,
+  Stock pen, Cemetery, Ritual enclosure and River landing; `check_assets.py`
+  now checks prop points.
+- Wall placement no longer logs an error for the wall set's fort: the Great
+  longhouse, the Plaza Hall and the Walled central place have a `WallPiece`;
+  `check_assets.py` checks every piece of a wall set.
 - Linear Pottery unit portraits show the owner's colour on the clothes; it
   rendered black.
 - The Cucuteni–Trypillia Two-storey House takes infantry in, so garrisoned

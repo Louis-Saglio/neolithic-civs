@@ -2,8 +2,9 @@
 <!--
   Kept cattle, shared by the civilisations of the mod (docs/DEVELOPER_GUIDE.md, "Livestock").
   Born carrying 150 food, it grows by 2 food every 8 s up to 300 (10 minutes) while alive,
-  and gives 1 food every 5 s to its owner wherever it stands (milk), with no building and no garrison.
-  Its carcass keeps the amount reached and neither grows nor gives milk.
+  and gives 2 food every 5 s to its owner wherever it stands (milk), with no building and no garrison.
+  Its carcass keeps the amount reached, neither grows nor gives milk, and rots while nobody
+  butchers it: 1 food every 2 s, until it is gone.
   The herd is capped by the player's HerdLimit through the category Cattle (at least the
   player's EntityLimits must list it); the class Kept keeps gatherers from walking on to it
   after a carcass (UnitAI_KeptAnimals.js).
@@ -27,11 +28,16 @@
         <Value>2</Value>
         <Interval>8000</Interval>
       </Growth>
+      <Rotting>
+        <State>dead notGathered</State>
+        <Value>-1</Value>
+        <Interval>2000</Interval>
+      </Rotting>
     </Change>
   </ResourceSupply>
   <ResourceTrickle>
     <Rates>
-      <food>1</food>
+      <food>2</food>
     </Rates>
     <Interval>5000</Interval>
   </ResourceTrickle>

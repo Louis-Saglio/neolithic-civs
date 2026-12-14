@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Longhouse, stage 2: living section and byre (section 4), the only trainer of Cows.
+  Longhouse, stage 2 (Settlement chamber): living section and byre (section 4); trains Cows, as the
+  Founders' longhouse does.
   Its cost is the sum paid for stage 1 and the upgrade.
 -->
 <Entity parent="template_structure_civic_house_big">
@@ -8,7 +9,7 @@
     <Civ>lbk</Civ>
     <GenericName>Longhouse</GenericName>
     <SpecificName>Longhouse with byre</SpecificName>
-    <Tooltip>Housing. Raises Cows (one per 5 population), and Women after Extended households. Upgrade to stage 3 (grain loft) in Settlement chamber.</Tooltip>
+    <Tooltip>Housing. Raises Cows (one per 5 population), and Women after Extended households. Upgrade to stage 3 (grain loft) in Agglomeration.</Tooltip>
     <History>The north-west section with a full wall trench, read as a winter stall.</History>
     <Classes datatype="tokens">Byre</Classes>
     <Icon>structures/lbk/longhouse_stage2.png</Icon>
@@ -63,7 +64,7 @@
       </Cost>
       <Time>30</Time>
       <Requirements>
-        <Techs datatype="tokens">phase_town</Techs>
+        <Techs datatype="tokens">phase_city</Techs>
       </Requirements>
     </Loft>
   </Upgrade>

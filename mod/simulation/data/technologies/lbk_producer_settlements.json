@@ -5,17 +5,21 @@
 		"food": 400,
 		"wood": 150
 	},
+	"supersedes": "lbk_residual_loam",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_town"
 			},
 			{
+				"tech": "lbk_residual_loam"
+			},
+			{
 				"civ": "lbk"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"requirementsTooltip": "Unlocked in Settlement chamber. Requires Residual-loam pits.",
 	"icon": "lbk/producer_settlements.png",
 	"researchTime": 60,
 	"tooltip": "Workers +25 % flint gather rate.",

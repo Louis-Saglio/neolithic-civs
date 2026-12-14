@@ -128,7 +128,7 @@ resistance and building speed nearby, and the wonder's requirement.
 | **Healer** | Healer (the healer of the cores, `template_core_support_healer`, from `template_unit_support_healer`) | — | 2 | Neighbourhood Hall | Cost 100 food, 20 stone (parent 100 food, 30 metal); heal rate −10 % | no healing practice attested; inflammatory lesions at Kosenivka (§4) — *hypothesis* |
 | **Ox Sledge** | Trader (the draught trader of the cores, `template_core_trader_draught`, from `template_unit_support_trader`) | — | 2, *Ox Traction* | Settlement Hall | Pulled by two oxen; cost 100 food, 80 wood (vanilla 100 food, 80 metal); walk speed −20 %, trade gain +25 % (the income of a vanilla trader), health 150 (+50 %). Trade pays between two Settlement Halls at least 200 m apart or with an ally's market (the gain grows with the square of the distance) | traction pathologies on cattle bones, sledge models with ox heads; cattle-drawn sledges proposed for salt (§8); wheel absent as practice (§11) |
 | **Dugout Canoe** | Fishing boat (`template_unit_ship_fishing`) | — | 2 | River Landing | Health −30 %; carries 5 people; Linear Pottery's canoe and model (a log boat, no sail) | river fishing (§5.2); boat type not attested — *hypothesis* |
-| **Cattle** | Kept animal (`template_core_cow`) | — | 1 | Cattle Pen | Small-bodied: cost 120 food; born carrying 120 food, grows by 2 food every 8 s to 240 (8 minutes); alive, gives 1 food per 5 s wherever it stands (milk); with *Manuring*, carries the manure aura; the herd is limited to one head per 5 population, at least 2 | cattle the most abundant species, small, for milk, meat, traction; manure "much more important than meat" (§5.2) |
+| **Cattle** | Kept animal (`template_core_cow`) | — | 1 | Cattle Pen | Small-bodied: cost 120 food; born carrying 120 food, grows by 2 food every 8 s to 240 (8 minutes); alive, gives 2 food per 5 s wherever it stands (milk); its carcass rots while nobody butchers it (1 food every 2 s); with *Manuring*, carries the manure aura; the herd is limited to one head per 5 population, at least 2 | cattle the most abundant species, small, for milk, meat, traction; manure "much more important than meat" (§5.2) |
 | **Pig** | Slaughter animal (`template_core_pig`) | — | 1 | Cattle Pen; Houses (*Household Pigs*) | Cost 60 food, 30 s; carries 150 meat at once; does not grow | pigs fed on household waste (§5.2) |
 | **Speaker of the Assembly** | Hero (`template_unit_hero_infantry_maceman`) | stone mace | 3 | Plaza Hall | see section 8 | archetype |
 | **Axe-bearer** | Hero (`template_unit_hero_infantry_axeman`) | copper hammer-axe | 3 | Plaza Hall | see section 8 | archetype |
@@ -193,6 +193,13 @@ Grain chain: 1.20 × 1.20 (sickles) × 1.15 (manure) × 1.10 (ard) = 1.82
 House, from the first, is a food dropsite beside the fields (Linear Pottery's
 full longhouse is one too, from its third stage), not the rate.
 
+Each gathering line is a chain, as vanilla's: a level requires the one before
+and takes its place in the building's panel (`supersedes`): grain *Flint
+Sickle Inserts* → *Long Serrated Sickle Blades* → *Ox-drawn Ard* (which also
+requires *Ox Traction*), wood *Polished Stone Axes* → *Wedge-split Timber* →
+*Copper Axes and Adzes*, flint *Volhynian Flint* → *Prepared Long-blade Cores*
+→ *Flint Mines*.
+
 ### Neighbourhood Hall
 
 | Technology | Phase | Cost | Effect | Basis |
@@ -244,7 +251,7 @@ feasting technology for it is not needed.
 |---|---|---|---|---|
 | Intensive Cattle Keeping (`gather_animals_stockbreeding`) | 1 | 100 food | Cattle and Pigs −25 % train time | intensive household cattle keeping at Maidanetske (§5.2) |
 | Manuring | 2 | 250 food, 100 wood | each Cattle carries an aura (25 m, not stacking): Workers +15 % grain gather | manuring "on a scale tied to livestock"; manure "much more important than meat" (§5.1, §5.2) |
-| Milking | 2 | 200 food, 100 wood | Cattle milk +0.5 (1.5 food per 5 s) | cattle for milk (§5.2) |
+| Milking | 2 | 200 food, 100 wood | Cattle milk +0.5 (2.5 food per 5 s) | cattle for milk (§5.2) |
 
 With *Manuring* the herd stands among the fields, visible and raidable, and the
 same animal is worth something different in each of the two close

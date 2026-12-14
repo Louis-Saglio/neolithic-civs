@@ -5,17 +5,21 @@
 		"wood": 300,
 		"stone": 100
 	},
+	"supersedes": "lbk_hafted_adzes",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_town"
 			},
 			{
+				"tech": "lbk_hafted_adzes"
+			},
+			{
 				"civ": "lbk"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"requirementsTooltip": "Unlocked in Settlement chamber. Requires Hafted adzes.",
 	"icon": "lbk/wedges_mauls.png",
 	"researchTime": 60,
 	"tooltip": "Workers +25 % wood gather rate.",
