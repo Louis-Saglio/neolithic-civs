@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Hide garments.",
-	"icon": "armor_leather_ax.png",
+	"icon": "yamn/layered_hides.png",
 	"researchTime": 60,
 	"tooltip": "Citizen-soldiers +1 hack and +1 pierce resistance.",
 	"modifications": [

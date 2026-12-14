@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "special_treasure.png",
+	"icon": "tryp/ritual_vessels.png",
 	"researchTime": 80,
 	"tooltip": "Remembered House aura range +50 % (60 m).",
 	"modifications": [

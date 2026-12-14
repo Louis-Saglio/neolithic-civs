@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Smelting and bivalve moulds.",
-	"icon": "work.png",
+	"icon": "yamn/copper_awls.png",
 	"researchTime": 60,
 	"tooltip": "Workers +15 % build rate.",
 	"modifications": [

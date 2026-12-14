@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "arrow_01.png",
+	"icon": "yamn/concave_arrowheads.png",
 	"researchTime": 40,
 	"tooltip": "Archers and Chief's bowmen +15 % pierce attack.",
 	"modifications": [

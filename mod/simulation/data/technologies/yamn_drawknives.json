@@ -19,7 +19,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Ground flint axe-adzes.",
-	"icon": "wood_axe_02.png",
+	"icon": "yamn/drawknives.png",
 	"researchTime": 60,
 	"tooltip": "Workers +25 % wood gather rate.",
 	"modifications": [

@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "special_treasure.png",
+	"icon": "tryp/copper_hoards.png",
 	"researchTime": 80,
 	"tooltip": "Copper-axe Bearers −20 % training time and −20 flint.",
 	"modifications": [

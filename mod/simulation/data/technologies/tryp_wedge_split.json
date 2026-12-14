@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "wood_axe_02.png",
+	"icon": "tryp/wedge_split.png",
 	"researchTime": 60,
 	"tooltip": "Workers +15 % wood gather rate.",
 	"modifications": [

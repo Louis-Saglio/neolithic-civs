@@ -30,7 +30,7 @@
 	"replaces": [
 		"phase_city"
 	],
-	"icon": "city_phase.png",
+	"icon": "yamn/phase_city.png",
 	"researchTime": 60,
 	"tooltip": "Advance to City Phase, which unlocks more entities and technologies. Civic Centers +25% territory influence radius. Structures +20% damage and +1 capture points regeneration rate for garrisoned units.",
 	"modifications": [

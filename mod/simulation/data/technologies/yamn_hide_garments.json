@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "armor_leather.png",
+	"icon": "yamn/hide_garments.png",
 	"researchTime": 40,
 	"tooltip": "Citizen-soldiers +1 hack and +1 pierce resistance.",
 	"modifications": [

@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site.",
-	"icon": "wood_axe_03.png",
+	"icon": "tryp/copper_axes.png",
 	"researchTime": 80,
 	"tooltip": "Workers +15 % wood gather rate.",
 	"modifications": [

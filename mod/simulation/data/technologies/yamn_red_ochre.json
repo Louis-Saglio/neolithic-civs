@@ -15,7 +15,7 @@
 			}
 		]
 	},
-	"icon": "healing_rate.png",
+	"icon": "yamn/red_ochre.png",
 	"researchTime": 40,
 	"tooltip": "Ritual elders +20 % heal rate; Kurgans heal garrisoned units +1 health per second.",
 	"modifications": [

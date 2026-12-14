@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
-	"icon": "cauldron.png",
+	"icon": "tryp/deposition_rites.png",
 	"researchTime": 60,
 	"tooltip": "House upgrades −30 % wood: burning a House (and adding an upper floor).",
 	"modifications": [

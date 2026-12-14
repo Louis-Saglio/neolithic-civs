@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Village.",
-	"icon": "wood_axe_01.png",
+	"icon": "tryp/polished_axes.png",
 	"researchTime": 40,
 	"tooltip": "Workers +15 % wood gather rate.",
 	"modifications": [
