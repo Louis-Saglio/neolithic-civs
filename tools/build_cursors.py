@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mouse cursors for stone and flint, drawn from the mod's own resource icons.
+"""Mouse cursors for stone, flint and shellfish, drawn from the mod's own resource icons.
 
     tools/build_cursors.py                     # writes mod/art/textures/cursors/*.png and .txt
     tools/build_cursors.py --sheet sheet.png   # also a contact sheet beside 0 A.D.'s cursors
@@ -25,6 +25,7 @@ Files named as 0 A.D.'s (`action-gather-rock`, `-ore`, `-ruins`,
     action-gather-ore, action-return-metal           the Flint icon
     action-gather-chert, -obsidian, -radiolarite     the Flint icon in the colour of that stone
     action-gather-ruins                              Stone and Flint together (one subtype name for both resources)
+    action-gather-shellfish                          0 A.D.'s fish cursor (the food subtype of the Cardial cockle beds)
 """
 
 import argparse
@@ -59,6 +60,8 @@ CURSOR_SOURCES = {
     "action-gather-obsidian": ("metal", OBSIDIAN),
     "action-gather-radiolarite": ("metal", RADIOLARITE),
     "action-gather-ruins": ("stone+metal", None),
+    # Shellfish (the Cardial cockle beds), a food subtype of the mod: 0 A.D.'s fish cursor.
+    "action-gather-shellfish": ("vanilla:action-gather-fish", None),
 }
 
 # Vanilla cursors shown above the mod's on the contact sheet.
@@ -154,6 +157,12 @@ def main() -> None:
         tip = arrow(z)
         hotspot = z.read(f"{CURSORS}{ARROW_SOURCE}.txt")
         for name, (source, colour) in CURSOR_SOURCES.items():
+            if source.startswith("vanilla:"):
+                vanilla = source.removeprefix("vanilla:")
+                vanilla_cursor(z, vanilla).save(OUT / f"{name}.png")
+                (OUT / f"{name}.txt").write_bytes(z.read(f"{CURSORS}{vanilla}.txt"))
+                print(f"wrote {OUT / name}.png")
+                continue
             image = picture(source, colour)
             image.alpha_composite(tip)
             image.save(OUT / f"{name}.png")

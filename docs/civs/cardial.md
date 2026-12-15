@@ -26,7 +26,8 @@ phase, and few elite units.
 
 **Strengths:** fast, cheap spread across the map and along the coast; an
 efficient dispersed economy (cheap Storage pits wherever the plots are, food
-also dropped at camps and rock shelters, fish, small flocks everywhere); naval
+also dropped at camps and rock shelters, shellfish and fish, small flocks
+everywhere); naval
 mobility for raids and landings; cheap archers; low flint needs.
 
 **Weaknesses:** fragile buildings (no stone architecture, §11); no towers, no
@@ -63,6 +64,7 @@ aggregation at Mas d'Is (§3).
 | Herding dog | 1 | in place of vanilla's starting cavalry scout (dogs at every well-sampled site, §5) |
 | Goat | 4 | on random maps, in place of the chickens of 0 A.D.'s maps, as every civilisation of the mod starts with its own animals (chickens are not of the period); sheep and goats are the first flocks (§5). Four Goats give the milk and the food on the hoof of Linear Pottery's two starting Cows |
 | Fishing canoe | 1 | on maps with water 2 m deep within 80 m of the Hamlet, afloat at the nearest such water (*hypothesis*: a gameplay gift that marks the identity from minute one, open question 1) |
+| Cockle bed | up to 4 | Gaia shellfish beds in the shallows within 100 m of the Hamlet, where the shore is that close (open question 8); only Household women gather them |
 
 ## 4. Buildings
 
@@ -99,7 +101,7 @@ its limit counts only the camps still standing.
 
 | # | Name | Role and vanilla parent | Weapon | Phase | Trained at | What sets it apart | Basis |
 |---|---|---|---|---|---|---|---|
-| 1 | **Household woman** | Support worker; `template_unit_support_female_citizen` | — (digging stick, sickle) | 1 | Hamlet, Pioneer camp, Oval house (after *Family farms*) | Fruit gather +20 %; otherwise as parent | §5 (wild fruit can outnumber crops at early sites) |
+| 1 | **Household woman** | Support worker; `template_unit_support_female_citizen` | — (digging stick, sickle) | 1 | Hamlet, Pioneer camp, Oval house (after *Family farms*) | Fruit gather +20 %; gathers *Cockle beds* (a shore food supply with its own subtype, `food.shellfish`, so fruit bonuses do not apply to it; her rate is vanilla's fruit rate, 1); otherwise as parent | §5 (wild fruit can outnumber crops at early sites; cockles over 80 % of molluscs at Cabecicos Negros) |
 | 2 | **Herding dog** | Scout; the herd dog of the cores (`template_core_herd_dog`: 40 food, attack −60 %, health −30 %, vision +20 %) | bite | 1 | Hurdle fold | The scout that replaces cavalry | §5 (dogs at every site; two sizes at La Marmotta, analogy) |
 | 3 | **Ritual healer** | Healer; the healer of the cores (`template_core_support_healer`: 100 food, 20 stone, heal rate −10 %) | — | 2 | Cave sanctuary | Men and women; red-ochre marks | §9 (ochre with burials, raptor-bone "flutes", ritual caves); healing role *hypothesis* |
 | 4 | **Basket carrier** | Land trader; `template_unit_support_trader` | — | 2 | Exchange ground | Cost −25 % (75 food, 60 flint); gain −20 %; walk −5 %; carries a load on the back | §8 (no pack animal or wheel; people carrying loads, *hypothesis*) |
@@ -253,6 +255,7 @@ cost flint, axes stone. The panel shows nine buttons.
 |---|---|---|---|---|
 | **Hollowing by fire** | 1 | 100 wood | Canoes train −20 % time | §8 (hulls hollowed by burning, then adzed) |
 | **Paddles and steering oars** | 1 | 100 food, 100 wood | Canoes walk +10 % | §8 (oak paddles at La Draga; possible oars or rudders at La Marmotta) |
+| **Cockle beds** | 1 | 100 food | Household women shellfish gather +25 % | §5 (cockles and *Glycymeris*) |
 | **Transverse reinforcements** | 2 | 200 wood | Canoes health +25 % | §8 (ribs left in the trunk in Canoes 1, 3, 5) |
 | **Leapfrog voyaging** | 2 | 200 food, 200 wood | Long dugouts garrison +2, canoes vision +20 % | §8 (300 km per generation in coastal hops [3]) |
 | **Fishing from canoes** | 2 | 200 food, 150 wood | Fishing canoes gather +20 % | §5 (fish; gear not reported, *hypothesis* on how) |
@@ -272,11 +275,11 @@ cost flint, axes stone. The panel shows nine buttons.
 |---|---|---|---|---|
 | **Gathering feasts** | 3 | 1000 food, 500 wood | Population cap +10 % | §3 (ditches as "an element of social aggregation") |
 
-**Total: 64 technologies** (6 at the Hamlet with the two phases, 3, 7, 5, 4,
-1, 3, 5, 13, 7, 6, 3, 1), and one civilisation bonus researched at the start
+**Total: 65 technologies** (6 at the Hamlet with the two phases, 3, 7, 5, 4,
+1, 3, 5, 13, 7, 7, 3, 1), and one civilisation bonus researched at the start
 (*Little flint, carried far*, section 7). Panels: Hamlet 5 buttons (the
 phases and the clothing chain share theirs), Work camp 5, Bowyer's shelter 9,
-Knapping workshop 6, Canoe landing 6, the others fewer.
+Knapping workshop 6, Canoe landing 7, the others fewer.
 
 ## 7. Civilisation bonuses
 
@@ -291,7 +294,8 @@ Knapping workshop 6, Canoe landing 6, the others fewer.
    often the civilisation with the most Centres at minute 15 wins).
 2. **People of the shore.** Canoes are cheaper than their parents (about
    −20 %, set in section 5), and the Canoe landing is available from phase 1
-   at −50 wood; Long dugouts carry domestic animals. Basis: §5, §8. *Damping:*
+   at −50 wood; Long dugouts carry domestic animals; Household women gather
+   Cockle beds. Basis: §5, §8. *Damping:*
    canoes are frail and lightly armed (−20 % to −30 % health or attack), and
    the bonus is worth nothing on dry maps (open question 1).
 3. **A pit by every hamlet.** Storage pits, the food dropsite and farming
@@ -387,8 +391,8 @@ Saddle querns are near-core but attested for the Cardial only at La Marmotta
 (Italian), so no quern technology here. **Unique to the Cardial in this
 selection:** Canoe landing in phase 1 with three canoes, the Long dugout
 carrying livestock, Pioneer camps from phase 1 and their upgrade to Hamlet,
-the Rock shelter in neutral territory, the Cave sanctuary, the Platform hut on
-the shore, the Gathering Ditches, island-obsidian exchange. **Lacks, compared
+the Rock shelter in neutral territory, the Cave sanctuary, Cockle beds, the
+Platform hut on the shore, the Gathering Ditches, island-obsidian exchange. **Lacks, compared
 with siblings:** draught cattle and copper (Cucuteni only); megaliths and
 stone houses (Orkney); towers and fortress-like enclosures.
 
@@ -468,6 +472,9 @@ reported).
     many were kept for milk rather than meat is not.
 22. **Spear bearer as the guard** — spears are attested (§7); a slow,
     sturdy anti-raider role is a game form.
+23. **Cockle beds** as a map resource — shellfish attested (§5); a gatherable
+    bed placed by the shore near the first Hamlet is a game form, with its
+    own `food.shellfish` subtype.
 
 ## 14. Art notes
 
@@ -570,6 +577,7 @@ model to make.
 | Gathering Ditches | Linear Pottery Ritual enclosure (`structures/neolithic/ritual_enclosure.xml`) | two rings of pits and spoil |
 | Fishing canoe, Long dugout, Trade canoe | the Linear Pottery dugout with its paddlers (`structures/neolithic/dugout.xml`) | a dugout |
 | Goat | the Yamnaya sheep and goat (`fauna/neolithic/yamn_sheep.xml`) | the mod's goat looks |
+| Cockle bed | 0 A.D.'s small shore stones (`geology/shoreline_small.xml`) | stones in the shallows; the model to make is a sandy bed strewn with ribbed shells |
 | Ruins | the ruins of the stand-in's civilisation (`rubble/rubble_<civ>_<name>`) | |
 | Portraits of buildings and technologies | the stand-in's portrait; technologies borrow the icon of the nearest Linear Pottery, Cucuteni–Trypillia or Yamnaya technology | |
 
@@ -596,10 +604,11 @@ model to make.
    Centres at minute 15 does not decide the game.
 7. **Phase 2 requirement** counting Pioneer camps and Rock shelters as
    Village structures could make the Town phase too fast; check timing.
-8. **Cockle beds.** Household women gathering cockles on the shore (§5:
-   cockles and *Glycymeris* over 80 % of the molluscs at Cabecicos Negros)
-   need a new food subtype and a map entity that 0 A.D.'s random maps do not
-   place; left for a later version with the map scripts to place it.
+8. **Cockle beds on the maps.** 0 A.D.'s maps place no shellfish, so the
+   Cardial player gets up to four Cockle beds on the shore within 100 m of the
+   first Hamlet at the start (shallow water 0.2 to 1.2 m deep), and none
+   elsewhere. Placing them along every shore of a map would need the map
+   scripts.
 
 ### AI adaptations
 
@@ -620,6 +629,10 @@ suit the AI.
 - **Flocks.** Goats are the kept herd (planned up to the herd limit like the
   other civilisations' cows), Sheep the slaughter animal of Petra's own
   corral logic, Cattle in phase 2 up to their own limit.
+- **Cockle beds.** Petra's gatherers look for food near the dropsites and
+  fields first, and the beds lie farther out on the shore: the mod's Petra
+  sends up to three food-gathering Household women to each bed in own
+  territory.
 - **Boats.** The Long dugout is a warship by class, so Petra's naval
   manager uses it as its transport; Fishing canoes fish as vanilla ones.
 - **Palisade.** The Phase 3 enclosure line of the other civilisations

@@ -19,6 +19,11 @@
   palisade line). New components: `PhaseLimit` (an entity limit set by the
   phase reached) and `StartingShip` (a boat afloat near the first centre at
   the start).
+- Cardial Cockle beds: a food subtype of the mod, `shellfish`, gathered only
+  by the Cardial Household women from beds that a new player component,
+  `ShoreBeds`, puts in the shallows near the first Hamlet (0 A.D.'s maps
+  place no shellfish); the *Cockle beds* technology at the Canoe landing,
+  and Petra sends its women there.
 - Voices of the mod's own: the people of the three civilisations no longer
   answer in 0 A.D.'s Ancient Greek. `tools/build_voices.py` plays 0 A.D.'s
   Latin, Persian and Napatan recordings backwards (words of no known

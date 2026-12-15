@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Household woman: the support worker (docs/civs/cardial.md, section 5): fruit gather rate +20 %.
+  Household woman: the support worker (docs/civs/cardial.md, section 5): fruit gather rate +20 %; she
+  alone gathers the Cockle beds (food.shellfish, the fruit rate of 0 A.D.'s women).
 -->
 <Entity parent="template_unit_support_female_citizen">
   <Builder>
@@ -35,6 +36,7 @@
   <ResourceGatherer>
     <Rates>
       <food.fruit>1.2</food.fruit>
+      <food.shellfish>1</food.shellfish>
       <metal.chert>0.35</metal.chert>
       <metal.obsidian>0.35</metal.obsidian>
       <metal.radiolarite>0.35</metal.radiolarite>

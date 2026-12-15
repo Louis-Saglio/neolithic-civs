@@ -240,8 +240,9 @@ Farmers who travel by sea: cheap, scattered hamlets that spread fast along
 the coast and inland, a light army of bowmen, few strong buildings.
 
 **Start.** A Hamlet (civic centre), 4 Household women, 2 Yew bowmen, 2 Spear
-bearers, a Herding dog, on random maps 4 Goats instead of chickens, and a
-Fishing canoe afloat when the Hamlet stands within 80 m of deep water.
+bearers, a Herding dog, on random maps 4 Goats instead of chickens, and,
+when the Hamlet stands near the sea or a lake, a Fishing canoe afloat and up
+to four Cockle beds in the shallows.
 
 **Spread.** The **Pioneer camp** (150 wood, 100 food) is a small secondary
 centre from Phase 1, in own or neutral territory, 80 m from other centres:
@@ -256,7 +257,8 @@ inside (until *Transhumant herding*); it takes food, houses 3 and raises
 Sheep and Goats.
 
 **Food.** Hoed plots (four gatherers), Storage pits that cost only 50 wood,
-fish from the Canoe landing (from Phase 1), and the flocks of the Hurdle
+fish from the Canoe landing (from Phase 1), Cockle beds that only Household
+women gather (they grow back as berry bushes do), and the flocks of the Hurdle
 fold: **Goats** (75 food) are kept for milk and grow from 75 to 150 food,
 one head per 2.5 population; **Sheep** (54 food) are slaughtered for 150
 meat; **Cattle** (Phase 2, 165 food) are kept as the other civilisations'

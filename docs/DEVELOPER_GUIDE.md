@@ -24,17 +24,18 @@ safely. Back to the [README](../README.md). The design rules behind it are in
 mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
   mod.json                   name, version, dependency on 0ad=0.28.0
   simulation/
-    data/civs/               lbk.json, tryp.json, yamn.json; copies of 0 A.D.'s civs with SelectableInGameSetup false
+    data/civs/               lbk.json, tryp.json, yamn.json, card.json; copies of 0 A.D.'s civs with SelectableInGameSetup false
     data/resources/metal.json  Flint: the `metal` resource renamed, with its subtypes
+    data/resources/food.json   0 A.D.'s food with the subtype `shellfish` (Cardial Cockle beds)
     data/technologies/       <code>_*.json, phase_*_<code>.json, pair_<code>_*.json, civbonuses/
     data/auras/              structures/, units/, teambonuses/ (<code>_*)
     templates/template_core_*.xml  parents shared by the civilisations (livestock, bowman, axe-hammer warrior, healer, herd dog)
     templates/structures/<code>/, units/<code>/, special/players/<code>.xml, special/rallypoints/<code>.xml
-    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps)
+    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps, PhaseLimit, StartingShip, ShoreBeds)
     ai/petra/                Petra's files that change, and neolithic.js
   maps/random/rmgen-common/player_neolithic.js   starting animals per civilisation
   art/                       actors, meshes, textures, variants (Woikos models and stand-ins)
-  gui/common/resources/      Flint subtype icons
+  gui/common/resources/      Flint and shellfish subtype icons
   gui/reference/structree/   structure tree fix: each technology of a wall set once
   gui/reference/tips/        loading-screen and "Tips and Tricks" tips: tipfiles.json and texts/ (the mod's own tips)
     (art/textures/ui/tips/   their images)
@@ -58,7 +59,7 @@ civilisation code (`lbk_`).
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia, Yamnaya and Cardial (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every building of these civilisations has at most ten research buttons, the number 0 A.D.'s research panel draws (a technology that supersedes another of the list shares its button; the panel drops the rest silently); every loading-screen tip names only the mod's own text and image (512 x 512). |
-| `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
+| `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path, and copies 0 A.D.'s fish cursor for shellfish; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
@@ -223,6 +224,22 @@ from `MinDistance` to `MaxDistance` m (every 4 m, 24 angles) where the water is
 start): no boat. It works on every map, random or scenario, since it runs in
 the simulation once the map's entities exist; a random-map hook would run
 before some maps dig their water. The Cardial start with a Fishing canoe.
+
+### Shore beds (`simulation/components/ShoreBeds.js`, `food.shellfish`)
+
+A component of the player entity that puts up to `Count` Gaia entities
+(`Template`) in the shallows near the first civic centre 400 ms into the
+game: on rings from `MinDistance` to `MaxDistance` m (every 3 m, 48 angles),
+where the water is `MinDepth` to `MaxDepth` deep (people walk in up to 2 m),
+`Spacing` m apart, each where its obstruction fits (`CheckFoundation`). The
+Cardial get four Cockle beds (`gaia/shellfish/cockle_bed`), the fruit bush's
+supply with the mod's food subtype `shellfish`
+(`simulation/data/resources/food.json`); only units with a
+`food.shellfish` rate gather it, so the other civilisations' workers leave
+it alone. The subtype has its GUI icon (`gui/common/resources/`), its cursor
+(0 A.D.'s fish cursor, `tools/build_cursors.py`) and the `gather_shellfish`
+and `approach_shellfish` variants of the people who gather it
+(`shellfish=True` in `tools/build_actors.py`).
 
 ### Livestock (`templates/template_core_cow.xml`, `template_core_pig.xml`, `components/HerdLimit.js`, `components/UnitAI_KeptAnimals.js`)
 
@@ -948,8 +965,11 @@ their own:
   the category, by wood and then by flint, at the spot Petra's search for a
   new base chooses; Petra's own expansion waits for Phase 2), camps upgraded into Hamlets in Phase
   2 (as a house upgrade, its cost in stone and flint), Cattle beside the
-  Goats up to their own limit (`moreKept`), and the Phase 3 enclosure line
-  built with the Hurdle palisade. Its state is serialised with Petra's.
+  Goats up to their own limit (`moreKept`), up to three food-gathering
+  Household women sent to each Cockle bed in own territory (`shellfish`:
+  Petra's gatherers look near their dropsites and fields first and left the
+  beds on the shore alone), and the Phase 3 enclosure line built with the
+  Hurdle palisade. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
   the food gatherers (one per four) and to the population (one per 12), at

@@ -73,6 +73,7 @@
     <variant file="neolithic/biped/approach_radiolarite.xml"/>
     <variant file="neolithic/biped/approach_meat.xml"/>
     <variant file="neolithic/biped/approach_fruit.xml"/>
+    <variant file="neolithic/biped/approach_shellfish.xml"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>
@@ -89,6 +90,7 @@
     <variant file="neolithic/biped/gather_radiolarite_female.xml"/>
     <variant file="neolithic/biped/gather_meat.xml"/>
     <variant file="neolithic/biped/gather_fruit_female.xml"/>
+    <variant file="neolithic/biped/gather_shellfish_female.xml"/>
     <variant file="neolithic/biped/build_female.xml"/>
     <variant file="neolithic/biped/collecting_treasure.xml"/>
     <variant file="neolithic/biped/death.xml"/>

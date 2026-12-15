@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cockle bed: shellfish on a sandy shore, gathered by hand (docs/civs/cardial.md, sections 5 and 15).
+  The fruit bush's supply, with the mod's subtype food.shellfish: only units with that gather rate (the
+  Cardial Household women) can take it, and it grows back as a bush does. No map places it: the Cardial
+  player's ShoreBeds component puts a few on the shore near the first Hamlet. Stand-in model: 0 A.D.'s
+  small shore stones.
+-->
+<Entity parent="template_gaia_fruit">
+  <Identity>
+    <GenericName>Shellfish</GenericName>
+    <SpecificName>Cockle bed</SpecificName>
+    <Tooltip>Gather shellfish for food (Cardial Household women).</Tooltip>
+    <History>Cockles and dog cockles make more than 80 % of the shellfish eaten at Cabecicos Negros.</History>
+    <Icon>gaia/flora_bush_berry.png</Icon>
+  </Identity>
+  <Minimap>
+    <Color r="214" g="200" b="170"/>
+  </Minimap>
+  <Obstruction>
+    <Static width="2.0" depth="2.0"/>
+  </Obstruction>
+  <ResourceSupply>
+    <Max>200</Max>
+    <Type>food.shellfish</Type>
+    <MaxGatherers>5</MaxGatherers>
+  </ResourceSupply>
+  <VisualActor>
+    <Actor>geology/shoreline_small.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,5 +1,6 @@
 import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
+import { isSupplyFull } from "simulation/ai/petra/entityExtend.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
 import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons, prioritisePhase,
 	researchKeyTechs } from "simulation/ai/petra/neolithicHerders.js";
@@ -125,7 +126,9 @@ const ROLES = {
  *  - moreKept (optional): [template, trainer class] of other kept animals,
  *    each up to the entity limit of its own training category;
  *  - pioneers (optional): secondary centres planted from Phase 1, up to the
- *    player's entity limit of their category (plantPioneers).
+ *    player's entity limit of their category (plantPioneers);
+ *  - shellfish (optional): food gatherers of that class sent to the shellfish
+ *    beds in own territory, so many per bed (gatherShellfish).
  */
 /** Petra role (unit metadata) of the Healers the NeolithicManager trains and leads. */
 const ROLE_HEALER = "neolithicHealer";
@@ -246,6 +249,7 @@ const CIVS = {
 			["card_bows_of_standing", 3, 0]
 		],
 		"pioneers": { "category": "PioneerCamp", "minPop": 20, "popPerCamp": 15, "resources": ["wood", "metal"] },
+		"shellfish": { "class": "FemaleCitizen", "perBed": 3 },
 		"ditch": {
 			"wallSet": "structures/card/wallset_palisade",
 			"tower": ["structures/card/palisade_tower", 3],
@@ -544,6 +548,46 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		manGates(gameState, this.units);
 	if (turn % 10 == 4 && civ.pioneers)
 		this.plantPioneers(gameState, queues, civ);
+	if (turn % 6 == 5 && civ.shellfish)
+		this.gatherShellfish(gameState, civ);
+};
+
+/**
+ * Shellfish beds (the Cardial Cockle beds): Petra's gatherers look for food
+ * near their dropsites and fields first, and the beds lie on the shore
+ * farther out, so they were left alone. Food gatherers of the class that
+ * can gather shellfish are sent to the beds in own territory, up to perBed
+ * on each; they keep Petra's food role and come back to it when a bed is
+ * empty.
+ */
+NeolithicManager.prototype.gatherShellfish = function(gameState, civ)
+{
+	const territory = gameState.ai.HQ.territoryMap;
+	const beds = gameState.getResourceSupplies("food").toEntityArray().filter(ent =>
+		ent.resourceSupplyType()?.specific == "shellfish" && ent.position() &&
+		territory.getOwner(ent.position()) == PlayerID && !isSupplyFull(gameState, ent));
+	if (!beds.length)
+		return;
+	const onBeds = new Set(beds.map(bed => bed.id()));
+	const gatherers = gameState.getOwnUnits().filter(filters.byClass(civ.shellfish.class)).toEntityArray()
+		.filter(ent => ent.position() && ent.getMetadata(PlayerID, "gather-type") == "food" &&
+			ent.unitAIState() == "INDIVIDUAL.GATHER.GATHERING" &&
+			!onBeds.has(ent.unitAIOrderData()?.[0]?.target));
+	for (const bed of beds)
+	{
+		let missing = civ.shellfish.perBed - bed.resourceSupplyNumGatherers();
+		while (missing-- > 0 && gatherers.length)
+		{
+			let best = 0;
+			for (let i = 1; i < gatherers.length; ++i)
+				if (SquareVectorDistance(gatherers[i].position(), bed.position()) <
+					SquareVectorDistance(gatherers[best].position(), bed.position()))
+					best = i;
+			const [gatherer] = gatherers.splice(best, 1);
+			gatherer.setMetadata(PlayerID, "supply", bed.id());
+			gatherer.gather(bed);
+		}
+	}
 };
 
 /**

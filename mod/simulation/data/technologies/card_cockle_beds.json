@@ -1,0 +1,30 @@
+{
+	"genericName": "Cockle beds",
+	"description": "Cockles and dog cockles make more than 80 % of the shellfish eaten at Cabecicos Negros.",
+	"cost": {
+		"food": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/fire_hollowed.png",
+	"researchTime": 40,
+	"tooltip": "Household women +25 % shellfish gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.shellfish",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"FemaleCitizen"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

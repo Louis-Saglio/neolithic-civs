@@ -437,6 +437,15 @@ def write_variants() -> list[str]:
                     {"back": "props/units/shuttle_basket_back.xml"},
                 ),
             )
+        # Shellfish (Cardial cockle beds): picked by hand into a basket on the back, bent as for fruit.
+        put(
+            f"gather_shellfish_{sex}",
+            variant(
+                "gather_shellfish",
+                [animation(f"biped/gatherer/gather_fruit_{SEX_LETTER[sex]}.dae", "gather_shellfish", 100, sound=0.0)],
+                {"back": "props/units/shuttle_basket_back.xml"},
+            ),
+        )
         # Stone: broken with a hammerstone; flint: dug out with the antler pick. Same swing.
         for subtypes, tool in ((BROKEN_STONE, hammer), (MINED_FLINT, pick)):
             for sub in subtypes:
@@ -474,6 +483,17 @@ def write_variants() -> list[str]:
                         *walk("biped/citizen/walk_relax_m.dae"),
                     ],
                     {"weapon_R": knife},
+                ),
+            )
+            put(
+                "approach_shellfish",
+                variant(
+                    "approach_shellfish",
+                    [
+                        animation("biped/gatherer/idle_carry_grain_m.dae", "Idle", 20),
+                        *walk("biped/citizen/walk_relax_m.dae"),
+                    ],
+                    {"back": "props/units/shuttle_basket_back.xml"},
                 ),
             )
             put(
@@ -824,6 +844,7 @@ class Person:
     ranged: bool = False
     attack: str = ""  # a vanilla attack variant file, for a thrown weapon
     gatherer: bool = False
+    shellfish: bool = False  # also gathers shellfish (the Cardial cockle beds)
     builder: bool = False
     capture: bool = True
 
@@ -1493,6 +1514,7 @@ PEOPLE |= {
         "female",
         "female",
         "female",
+        shellfish=True,
         skins=series("card_dress", 5),
         adze="adze_flat",
         melee="knife",
@@ -1774,6 +1796,9 @@ def behaviour(p: Person, pattern: str) -> tuple[list[str], list[str]]:
         actions += [v(f"gather_grain_sickle_{sex}")]
         actions += [v(f"gather_{sub}_{sex}") for sub in (*BROKEN_STONE, *MINED_FLINT)]
         actions += [v("gather_meat"), v(f"gather_fruit_{sex}")]
+        if p.shellfish:
+            movement += [v("approach_shellfish")]
+            actions += [v(f"gather_shellfish_{sex}")]
     if p.builder:
         actions.append(v(f"build_{p.sex}"))
     actions += [v("collecting_treasure"), v("death")]
