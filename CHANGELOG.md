@@ -465,6 +465,10 @@
 
 ### Fixed
 
+- Dugouts (Linear Pottery, Cardial): the crew paddles while the boat moves,
+  the two paddlers on alternate sides, rest their paddles when it stops and
+  cast a net when it fishes; they held the paddle oddly at rest, did not
+  move under way and stabbed a fish spear through a net-casting motion.
 - Women healers (and the healing heroines but the Keeper of Figurines, who
   holds one) no longer stand and walk with an empty left hand raised before
   the chest: 0 A.D.'s female healer pose is made to hold something.

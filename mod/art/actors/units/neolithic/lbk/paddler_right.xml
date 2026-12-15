@@ -46,11 +46,10 @@
     </variant>
   </group>
   <group>
-    <variant file="neolithic/biped/paddler.xml"/>
+    <variant file="neolithic/biped/paddler_right.xml"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>
-    <variant file="neolithic/biped/paddler_fishing.xml"/>
   </group>
   <material>player_trans_norm_spec.xml</material>
 </actor>

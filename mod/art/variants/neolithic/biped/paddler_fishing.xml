@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <variant name="gather_fish">
   <animations>
-    <animation file="biped/fisher/gaul_gather_fish.dae" name="gather_fish" speed="120"/>
+    <animation file="biped/fisher/hele_gather_fish.dae" name="gather_fish" speed="120"/>
   </animations>
   <props>
-    <prop attachpoint="weapon_R" actor="props/units/neolithic/leister.xml"/>
+    <prop attachpoint="weapon_R" actor="props/units/tools/fishing_net_hele.xml"/>
     <prop attachpoint="weapon_L"/>
     <prop attachpoint="weapon_bow"/>
     <prop attachpoint="shield"/>

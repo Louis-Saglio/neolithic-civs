@@ -148,6 +148,7 @@ PROPS = [
     "flint_bag",
     "staff",
     "paddle",
+    "paddle_row",
     "leister",
     "quiver_back",
     "pack",
@@ -1875,45 +1876,56 @@ def write_units() -> None:
 
 
 def write_boat_crew() -> None:
-    """The dugout's crew (actor structures/neolithic/dugout.xml): a farmer with a paddle, in vanilla's
-    fisherman poses (the Gaulish fishing boat's), who fishes with a leister when the boat gathers fish."""
-    paddle, leister = TOOL.format("paddle"), TOOL.format("leister")
-    xml_file(
-        VARIANTS / "paddler.xml",
-        variant(
-            "Base",
-            [
-                animation("biped/fisher/gaul_idle_a.dae", "Idle", 35, id="idle1"),
-                animation("biped/fisher/gaul_idle_b.dae", "Idle", 35, id="idle2"),
-                animation("biped/fisher/gaul_move.dae", "Walk", 8, id="walk1"),
-                animation("biped/fisher/gaul_move.dae", "Run", 8, id="run1"),
-                animation("biped/fisher/gaul_gather_fish.dae", "gather_fish", 120),
-            ],
-            {"weapon_R": paddle},
-        ),
-    )
+    """The dugout's crew (actor structures/neolithic/dugout.xml): two farmers kneeling in the hollow, in 0 A.D.'s
+    Han fisherman's poses, who paddle on alternate sides as two people in a canoe do: the bow paddler on the
+    left (the paddle in the left hand, vanilla's animations), the stern paddler on the right (their mirror,
+    tools/build_paddling.py). When the boat gathers fish, the bow paddler casts a net (vanilla's fisherman's
+    cast and net: fishing gear is not reported, a net is a hypothesis; cords are found)."""
+    paddle = TOOL.format("paddle_row")
+    for side, hand, other, suffix in (
+        ("left", "weapon_L", "weapon_R", ""),
+        ("right", "weapon_R", "weapon_L", "_right"),
+    ):
+        folder = "biped/fisher" if side == "left" else "neolithic/paddler"
+        xml_file(
+            VARIANTS / f"paddler_{side}.xml",
+            variant(
+                "Base",
+                [
+                    *(animation(f"{folder}/han_idle_0{k}{suffix}.dae", "Idle", 35, id=f"idle{k}") for k in (1, 2, 3)),
+                    animation(f"{folder}/han_move{suffix}.dae", "Walk", 8, id="walk1"),
+                    animation(f"{folder}/han_move{suffix}.dae", "Run", 8, id="run1"),
+                ],
+                {hand: paddle, other: ""},
+            ),
+        )
     xml_file(
         VARIANTS / "paddler_fishing.xml",
         variant(
             "gather_fish",
-            [animation("biped/fisher/gaul_gather_fish.dae", "gather_fish", 120)],
-            {"weapon_R": leister},
+            [animation("biped/fisher/hele_gather_fish.dae", "gather_fish", 120)],
+            {"weapon_R": "props/units/tools/fishing_net_hele.xml", "weapon_L": ""},
         ),
     )
     mesh, _ = LOOKS["male"]
-    xml_file(
-        UNITS / "lbk/paddler.xml",
-        '<actor version="1">\n  <castshadow/>\n'
-        f"  <group>\n    <variant>\n      <mesh>{mesh}</mesh>\n      <props>\n"
-        f"        {prop('head', HEAD.format('farmer_male'))}\n      </props>\n{NORMAL_SPEC}    </variant>\n  </group>\n"
-        + skin_group(PEOPLE["lbk/unarmed_male"])
-        + f'  <group>\n    <variant file="{VARIANT.format("paddler")}"/>\n  </group>\n'
-        + '  <group>\n    <variant frequency="1" name="Idle"/>\n'
-        + f'    <variant file="{VARIANT.format("paddler_fishing")}"/>\n  </group>\n'
-        + "  <material>player_trans_norm_spec.xml</material>\n</actor>\n",
-    )
+    for side in ("left", "right"):
+        fishing = f'    <variant file="{VARIANT.format("paddler_fishing")}"/>\n' if side == "left" else ""
+        xml_file(
+            UNITS / f"lbk/paddler_{side}.xml",
+            '<actor version="1">\n  <castshadow/>\n'
+            f"  <group>\n    <variant>\n      <mesh>{mesh}</mesh>\n      <props>\n"
+            f"        {prop('head', HEAD.format('farmer_male'))}\n      </props>\n"
+            f"{NORMAL_SPEC}    </variant>\n  </group>\n"
+            + skin_group(PEOPLE["lbk/unarmed_male"])
+            + f'  <group>\n    <variant file="{VARIANT.format(f"paddler_{side}")}"/>\n  </group>\n'
+            + '  <group>\n    <variant frequency="1" name="Idle"/>\n'
+            + fishing
+            + "  </group>\n"
+            + "  <material>player_trans_norm_spec.xml</material>\n</actor>\n",
+        )
     crew = "".join(
-        f"        {prop(point, 'units/neolithic/lbk/paddler.xml')}\n" for point in ("paddler_front", "paddler_back")
+        f"        {prop(point, f'units/neolithic/lbk/paddler_{side}.xml')}\n"
+        for point, side in (("paddler_front", "left"), ("paddler_back", "right"))
     )
     fish = f"        {prop('catch', 'props/fauna/fish_captured.xml')}\n"
     xml_file(

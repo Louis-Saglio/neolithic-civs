@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="Base">
+  <animations>
+    <animation file="biped/fisher/han_idle_01.dae" name="Idle" speed="35" id="idle1"/>
+    <animation file="biped/fisher/han_idle_02.dae" name="Idle" speed="35" id="idle2"/>
+    <animation file="biped/fisher/han_idle_03.dae" name="Idle" speed="35" id="idle3"/>
+    <animation file="biped/fisher/han_move.dae" name="Walk" speed="8" id="walk1"/>
+    <animation file="biped/fisher/han_move.dae" name="Run" speed="8" id="run1"/>
+  </animations>
+  <props>
+    <prop attachpoint="weapon_R"/>
+    <prop attachpoint="weapon_L" actor="props/units/neolithic/paddle_row.xml"/>
+    <prop attachpoint="weapon_bow"/>
+    <prop attachpoint="shield"/>
+    <prop attachpoint="shield_arm"/>
+    <prop attachpoint="ammo"/>
+  </props>
+</variant>

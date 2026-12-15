@@ -6,8 +6,8 @@
     <variant frequency="1" name="Dugout">
       <mesh>structural/neolithic/dugout.dae</mesh>
       <props>
-        <prop attachpoint="paddler_front" actor="units/neolithic/lbk/paddler.xml"/>
-        <prop attachpoint="paddler_back" actor="units/neolithic/lbk/paddler.xml"/>
+        <prop attachpoint="paddler_front" actor="units/neolithic/lbk/paddler_left.xml"/>
+        <prop attachpoint="paddler_back" actor="units/neolithic/lbk/paddler_right.xml"/>
       </props>
       <textures>
         <texture file="structural/neolithic/dugout.png" name="baseTex"/>

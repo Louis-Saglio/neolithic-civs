@@ -27,6 +27,7 @@ the actors of `art/actors/props/units/neolithic/` (tools/build_actors.py):
 | flint_bag      | the flint miner's hide bag of nodules                            | back          |
 | staff          | hazel walking staff                                              | weapon_R      |
 | paddle         | oak paddle with a leaf-shaped blade                              | weapon_R      |
+| paddle_row     | the paddle as the paddling fishermen hold it, longer              | weapon_L/_R   |
 | leister        | fish spear with three bone points                                | weapon_R      |
 | (bow)          | elm self-bow, 1.4 m, string on the +Y side: skinned by tools/build_bow.py | weapon_bow |
 | quiver_back    | bark/leather quiver with fletched arrows                         | back          |
@@ -558,6 +559,24 @@ def paddle(atlas: Atlas) -> MeshBuilder:
         8,
         atlas.uv("oak"),
         up=(0, 1, 0),
+        cap=atlas.uv("oak", 0.2, 0.2, 0.8, 0.8),
+    )
+    return b
+
+
+def paddle_row(atlas: Atlas) -> MeshBuilder:
+    """The paddle held as 0 A.D.'s paddling fishermen hold theirs (props/units/row.xml, in the left hand):
+    the grip 0.55 m above the hand, a long loom, the leaf blade below, its flat across the hand (along Y).
+    Longer than `paddle` so that the blade reaches the water from the dugout's floor."""
+    b = MeshBuilder()
+    haft(b, atlas, [(0, 0, -0.95), (0, 0, 0.0), (0, 0, 0.55)], [0.018, 0.018, 0.02], seed=18, region="oak")
+    blade = [(0, 0, -0.95), (0, 0, -1.15), (0, 0, -1.4), (0, 0, -1.62), (0, 0, -1.72)]
+    b.tube(
+        blade,
+        [(0.03, 0.012), (0.07, 0.01), (0.08, 0.009), (0.065, 0.008), (0.02, 0.006)],
+        8,
+        atlas.uv("oak"),
+        up=(1, 0, 0),
         cap=atlas.uv("oak", 0.2, 0.2, 0.8, 0.8),
     )
     return b
@@ -1530,6 +1549,7 @@ MODEL = PropSet(
         "flint_bag": flint_bag,
         "staff": staff,
         "paddle": paddle,
+        "paddle_row": paddle_row,
         "leister": leister,
         "quiver_back": quiver_back,
         "pack": pack,
