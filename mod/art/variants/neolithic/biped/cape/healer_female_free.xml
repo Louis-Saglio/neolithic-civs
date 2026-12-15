@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="Base" frequency="1" file="biped/base_healer.xml">
+  <animations>
+    <animation file="biped/citizen/healing_f.dae" name="Heal" speed="100"/>
+    <animation file="biped/citizen/idle_relax_f.dae" name="Idle" speed="60"/>
+    <animation file="biped/citizen/idle_relax_f.dae" name="Idle" speed="62"/>
+    <animation file="biped/citizen/idle_relax_f.dae" name="Idle" speed="64"/>
+    <animation file="biped/citizen/walk_relax_f.dae" name="Walk" speed="25"/>
+    <animation file="biped/citizen/walk_relax_f.dae" name="Walk" speed="23"/>
+  </animations>
+</variant>

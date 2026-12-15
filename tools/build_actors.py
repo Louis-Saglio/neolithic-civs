@@ -661,6 +661,22 @@ def write_variants() -> list[str]:
             frequency=1,
         ),
     )
+    # A woman healing with a staff and nothing in her left hand: 0 A.D.'s female healer idles and walks with
+    # the left hand raised before the chest, made to hold something; here the hands hang (its heal is kept).
+    put(
+        "healer_female_free",
+        variant(
+            "Base",
+            [
+                animation("biped/citizen/healing_f.dae", "Heal", 100),
+                *(animation("biped/citizen/idle_relax_f.dae", "Idle", speed) for speed in (60, 62, 64)),
+                *(animation("biped/citizen/walk_relax_f.dae", "Walk", speed) for speed in (25, 23)),
+            ],
+            None,
+            parent="biped/base_healer.xml",
+            frequency=1,
+        ),
+    )
     # The Dagger bearer stands ready, the dagger held forward (vanilla's swordsman without a shield): a
     # dagger hanging at the thigh does not show from the game's camera.
     put(
@@ -872,6 +888,7 @@ MOVEMENT = {
     "archer_female": "biped/base_archer_relax_fem.xml",
     "healer_male": "biped/base_healer_male.xml",
     "healer_female": "biped/base_healer_female.xml",
+    "healer_female_free": "neolithic/biped/healer_female_free.xml",
     "trader": "biped/base_trader.xml",
     "spear": "neolithic/biped/spear_relax.xml",
     "ready": "neolithic/biped/dagger_ready.xml",
@@ -902,6 +919,8 @@ def sometimes(*choices) -> tuple:
 
 
 def person(sex: str, head: str, movement: str, **kwargs) -> Person:
+    if movement == "healer_female" and "weapon_L" not in kwargs.get("held", {}):
+        movement = "healer_female_free"  # nothing to hold up in the left hand
     return Person(sex, head, MOVEMENT[movement], **kwargs)
 
 
