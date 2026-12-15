@@ -186,6 +186,8 @@
 
 ### Changed
 
+- Run reports list the units gathering by resource subtype, the losses by
+  class and the price of the units lost and killed.
 - What still came from 0 A.D. is the mod's own, or listed with its reason in
   `docs/DEVELOPER_GUIDE.md` ("What is borrowed from 0 A.D."). Trypillia and
   Yamnaya cattle and the Trypillia pig were 0 A.D.'s modern breeds (a

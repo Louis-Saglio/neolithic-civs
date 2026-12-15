@@ -86,11 +86,13 @@ come from the system.
 the user's 0 A.D. settings are never touched. The harness mod
 (`tools/harness/mod`) adds a trigger script through the autostart arguments;
 it prints one `[NEOLITHIC] {json}` line per report (per player: phase,
-population, soldiers and soldiers in enemy territory, kills, losses, razed
+population, soldiers and soldiers in enemy territory, kills, losses (also
+by class, `unitsLostBy`, and the price of the units lost and killed), razed
 and captured buildings, gathered resources, a count of entities by template,
 and under `usage` what the units other than citizen soldiers and animals do:
 their order states, the resource they last carried, the units inside a
-holder that moves; under `dropsites` the resource supplies within 40 m of
+holder that moves; under `gathering` the units of every kind gathering, by
+the resource subtype they last carried; under `dropsites` the resource supplies within 40 m of
 each dropsite other than a centre, and under `drops` the dropsite nearest to
 each unit gathering that takes what it carries) and ends the game after `--minutes`. The run exits non-zero on any engine
 error or warning, or a crash. An engine error dialog (a failed assertion)

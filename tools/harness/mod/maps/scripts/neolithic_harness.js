@@ -1,7 +1,8 @@
 /**
  * Neolithic harness: every few game minutes, prints the state of each player
  * as one "[NEOLITHIC] {json}" line on stdout (phase, population, entities by
- * template, what the non-soldier units do, soldiers inside enemy territory,
+ * template, what the non-soldier units do, the units gathering by resource
+ * subtype, soldiers inside enemy territory,
  * combat statistics, what lies around each dropsite and where gatherers
  * drop, the rank technologies and the soldiers trained at a higher rank);
  * ends the
@@ -28,6 +29,8 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 	// Built dropsites and units gathering, for the dropsite summary below.
 	const dropsites = [];
 	const gatherers = [];
+	// Units of every kind gathering, by the resource subtype they last carried.
+	const gatheringBy = {};
 	for (const entity of cmpRangeManager.GetEntitiesByPlayer(player))
 	{
 		const template = cmpTemplateManager.GetCurrentTemplateName(entity);
@@ -53,6 +56,11 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		const lastCarried = gathering && Engine.QueryInterface(entity, IID_ResourceGatherer)?.GetLastCarriedType();
 		if (lastCarried && cmpPlace?.IsInWorld())
 			gatherers.push({ "name": name, "type": lastCarried.generic, "at": cmpPlace.GetPosition2D() });
+		if (lastCarried)
+		{
+			const key = lastCarried.generic + "." + lastCarried.specific;
+			gatheringBy[key] = (gatheringBy[key] || 0) + 1;
+		}
 		// What the units other than citizen soldiers and animals do (specialists, dogs, wagons, riders):
 		// their order states, the resource they last carried, the units inside a holder that moves.
 		const cmpUnitAI = Engine.QueryInterface(entity, IID_UnitAI);
@@ -149,6 +157,10 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		// Only "trained" keeps a total; the other counters are per class ("Unit", "Structure").
 		"enemyUnitsKilled": statistics.enemyUnitsKilled.Unit,
 		"unitsLost": statistics.unitsLost.Unit,
+		// Losses by tracked class, and the price of the units lost and killed.
+		"unitsLostBy": Object.fromEntries(Object.entries(statistics.unitsLost).filter(([cls, count]) => cls != "total" && count)),
+		"unitsLostValue": Math.round(statistics.unitsLostValue),
+		"enemyUnitsKilledValue": Math.round(statistics.enemyUnitsKilledValue),
 		"enemyBuildingsDestroyed": statistics.enemyBuildingsDestroyed.Structure,
 		"enemyBuildingsCaptured": statistics.buildingsCaptured.Structure,
 		"buildingsLost": statistics.buildingsLost.Structure,
@@ -172,6 +184,7 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		},
 		"counts": counts,
 		"usage": usage,
+		"gathering": gatheringBy,
 		"dropsites": around,
 		"drops": drops
 	};
