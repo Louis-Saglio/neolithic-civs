@@ -13,7 +13,7 @@ from pathlib import Path
 
 import actor_lib
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 
 REPO = Path(__file__).resolve().parent.parent.parent
@@ -220,6 +220,31 @@ def template_actor(assets, name):
     return None
 
 
+def template_phenotypes(assets, name):
+    """The template's phenotypes, following its parents (the first that lists any)."""
+    seen = 0
+    while name and seen < 20:
+        root = _read_template(assets, name)
+        if root is None:
+            return []
+        phenotypes = (root.findtext("Identity/Phenotype") or "").split()
+        if phenotypes:
+            return phenotypes
+        name = root.get("parent")
+        if name and "|" in name:
+            name = name.split("|")[-1]
+        seen += 1
+    return []
+
+
+def couple(assets, name, actor):
+    """A unit both female and male shows a couple, as 0 A.D.'s citizens do: (female actor, male actor)."""
+    phenotypes = template_phenotypes(assets, name)
+    if "female" in phenotypes and "male" in phenotypes and actor.endswith("_female.xml"):
+        return (actor, actor[: -len("_female.xml")] + "_male.xml")
+    return actor
+
+
 def portraits(assets):
     """[(icon path under portraits/, actor, view, kind, (animation, frame))] for every template with a portrait."""
     out = []
@@ -276,7 +301,7 @@ def portraits(assets):
             out.append(
                 (
                     icon,
-                    actor,
+                    couple(assets, name, actor),
                     {**UNIT_VIEW, "azimuth": azimuth, "elevation": elevation},
                     "units",
                     (anim, frame, depth, reach),
@@ -285,7 +310,25 @@ def portraits(assets):
     return out
 
 
+# A couple's two people: the woman on the left and in front, the man half a step behind her shoulder.
+COUPLE_PLACES = (Vector((-0.42, -0.12, 0.0)), Vector((0.42, 0.2, 0.0)))
+
+
 def build(assets, actor, kind, pose=("idle", 0.0)):
+    if isinstance(actor, tuple):
+        people = []
+        for one, place in zip(actor, COUPLE_PLACES, strict=True):
+            objects = _load(assets, one, kind, pose[:2])
+            for obj in objects:
+                obj.matrix_world = Matrix.Translation(place) @ obj.matrix_world
+            people.append(objects)
+        if len(pose) > 2:
+            bust(
+                [obj for objects in people for obj in objects],
+                *pose[2:],
+                heads=[o[1] if len(o) > 1 else o[0] for o in people],
+            )
+        return [obj for objects in people for obj in objects]
     objects = _load(assets, actor, kind, pose[:2])
     for obj in objects:
         if obj.get("decal"):
@@ -295,21 +338,26 @@ def build(assets, actor, kind, pose=("idle", 0.0)):
     return objects
 
 
-def bust(objects, depth, reach):
+def bust(objects, depth, reach, heads=None):
     """Frame a person's head and shoulders: the camera fits a vertex-only helper (it renders nothing)
     spanning every surface point from `depth` below the top of the head to just above it, within
-    `reach` of the head sideways; the meshes themselves are left out of the fit."""
-    head = objects[1] if len(objects) > 1 else objects[0]  # the body, then its first prop, the head
-    head_points = [head.matrix_world @ v.co for v in head.data.vertices]
-    top = max(p.z for p in head_points)
-    centre = sum(head_points, Vector()) / len(head_points)
+    `reach` of the head sideways; the meshes themselves are left out of the fit. `heads`: the heads of
+    several people framed together (a couple), each with its own reach."""
+    heads = heads or [objects[1] if len(objects) > 1 else objects[0]]  # the body, then its first prop, the head
+    centres = []
+    tops = []
+    for head in heads:
+        head_points = [head.matrix_world @ v.co for v in head.data.vertices]
+        tops.extend(p.z for p in head_points)
+        centres.append(sum(head_points, Vector()) / len(head_points))
+    top = max(tops)
     lo, hi = top - depth, top + 0.12
     points = []
     for obj in objects:
         obj["nofit"] = True
         for v in obj.data.vertices:
             p = obj.matrix_world @ v.co
-            if lo <= p.z <= hi and (p.xy - centre.xy).length <= reach:
+            if lo <= p.z <= hi and any((p.xy - centre.xy).length <= reach for centre in centres):
                 points.append(p)
     xs, ys, zs = [p.x for p in points], [p.y for p in points], [p.z for p in points]
     corners = [(x, y, z) for x in (min(xs), max(xs)) for y in (min(ys), max(ys)) for z in (min(zs), max(zs))]

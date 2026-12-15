@@ -31,8 +31,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import numpy as np
+from neolithic_art import field_looks as fl
+from neolithic_art import lbk_crop, tryp_atlas
 from neolithic_art import lbk_ground as ground
-from neolithic_art import tryp_atlas
 from neolithic_art import tryp_parts as tp
 from neolithic_art.camps import Place, _blob
 from neolithic_art.geometry import MeshBuilder
@@ -51,7 +52,7 @@ from neolithic_art.lbk_parts import (
     wattle_fence,
     woodstack,
 )
-from neolithic_art.structures import Actor, Ground, Structure, main
+from neolithic_art.structures import Actor, Alternative, Ground, Structure, main
 from neolithic_art.texture import hex_rgb, mix, smoothstep
 
 
@@ -496,6 +497,96 @@ def paint_field_ground(h, w):
     return c.done()
 
 
+# The other looks of the Field, one drawn at random for each (field_looks): barley with bitter vetch, pulses
+# on manured soil, emmer half reaped, stubble burnt after the harvest (dossier 4: chief crops emmer, einkorn,
+# barley, pea, bitter vetch, flax; manuring; stubble-burning implied by charred straw and chaff).
+def dress_barley(b, atlas):
+    for k, (x, y) in enumerate([(-13.2, -8.0), (13.2, 5.0)]):
+        dome(b, atlas, "dark", x, y, 1.2, 1.6, 0.8, seed=1970 + k, lump=0.2, sides=10, stacks=3)
+    for k, (sx, sy) in enumerate([(-13.4, -13.4), (13.4, -13.4), (13.4, 13.4), (-13.4, 13.4)]):
+        stake(b, atlas, sx, sy, 2.6, 0.14, seed=1975 + k)
+    tp.painted_jar(b, atlas, 1.2, 4.2, scale=0.6, seed=1979)
+
+
+def dress_pulses(b, atlas):
+    # Dung spread from the pens: low heaps along the plot, a basket and a hoe on the path.
+    for k, (x, y) in enumerate([(-6.0, -13.2), (0.0, -13.3), (6.0, -13.2), (-13.3, 2.0)]):
+        dome(b, atlas, "dark", x, y, 1.0, 1.3, 0.55, seed=1980 + k, lump=0.25, sides=9, stacks=3)
+    wattle_fence(b, atlas, [(-13.4, 13.4), (13.4, 13.4), (13.4, -4.0)], height=1.5, seed=1985)
+    log(b, atlas, (-4.0, 0.5, 0.08), (-1.6, 0.8, 0.12), 0.05, seed=1986)
+    log(b, atlas, (-1.8, 0.7, 0.12), (-1.3, 0.8, 0.32), 0.08, region="bone", seed=1987)  # antler hoe
+
+
+def dress_reaped(b, atlas):
+    for k, (sx, sy) in enumerate([(-13.4, -13.4), (13.4, -13.4), (13.4, 13.4), (-13.4, 13.4)]):
+        stake(b, atlas, sx, sy, 2.6, 0.14, seed=1990 + k)
+    tp.painted_jar(b, atlas, 2.0, 0.8, scale=0.6, seed=1994)
+    log(b, atlas, (-1.4, 0.9, 0.08), (0.8, 1.1, 0.1), 0.05, seed=1995)  # a sickle's haft left on the edge
+
+
+def dress_burnt(b, atlas):
+    for k, (sx, sy) in enumerate([(-13.4, -13.4), (13.4, -13.4), (13.4, 13.4), (-13.4, 13.4)]):
+        stake(b, atlas, sx, sy, 2.6, 0.14, seed=2000 + k)
+    for k, (x, y) in enumerate([(-13.0, -9.6), (-13.2, -3.0)]):  # straw raked off the plot before the fire
+        hay_heap(b, atlas, x, y, 1.2, seed=2005 + k)
+    dome(b, atlas, "dark", -13.2, 8.0, 1.2, 1.6, 0.8, seed=2008, lump=0.2, sides=10, stacks=3)
+
+
+REAPED_STOOKS = ((-8.4, -8.2), (-2.2, -9.6), (4.2, -7.6), (9.4, -9.8), (-5.6, -3.6), (0.8, -4.4), (6.6, -3.2))
+FIELD_LOOKS = [
+    fl.Look(
+        "barley",
+        [
+            lbk_crop.Plot("einkorn", (-12.0, -12.0, 12.0, 3.0), 1.25, 0.75, "x"),  # barley: einkorn's texture
+            lbk_crop.Plot("pulses", (-12.0, 5.0, 12.0, 12.0), 0.75, 0.95, "y", jitter=0.15),  # bitter vetch
+        ],
+        "#3E3024",
+        [(-12.6, 3.0, 12.6, 5.0)],
+        dress_barley,
+        "barley in rows across, a strip of bitter vetch, dung at the edge",
+        2010,
+    ),
+    fl.Look(
+        "pulses",
+        [
+            lbk_crop.Plot("pulses", (-12.0, -12.0, 12.0, -0.4), 0.85, 1.0, "y"),
+            lbk_crop.Plot("emmer", (-12.0, 1.6, 12.0, 12.0), CROP, 0.8, "x"),
+        ],
+        "#2E241B",
+        [(-12.6, -0.4, 12.6, 1.6)],
+        dress_pulses,
+        "peas on dark manured soil, a plot of emmer behind a wattle fence",
+        2020,
+    ),
+    fl.Look(
+        "reaped",
+        [
+            lbk_crop.Plot("emmer", (-12.0, 1.4, 12.0, 12.0), CROP, 0.8, "x"),
+            lbk_crop.Plot("stubble", (-12.0, -12.0, 12.0, -0.4), 0.4, 0.55, "x"),
+            lbk_crop.Plot("stooks", (-12.0, -12.0, 12.0, -0.4), 2.3, spots=REAPED_STOOKS),
+        ],
+        "#3A2E22",
+        [],
+        dress_reaped,
+        "emmer half reaped: stubble set with stooks of sheaves, the rest standing",
+        2030,
+    ),
+    fl.Look(
+        "burnt",
+        [
+            lbk_crop.Plot("einkorn", (-12.0, 2.0, 12.0, 12.0), 1.2, 0.75, "y"),
+            lbk_crop.Plot("stubble", (-12.0, -12.0, -1.0, 0.4), 0.35, 0.6, "x"),
+        ],
+        "#3A2E22",
+        [(-12.6, 0.4, 12.6, 2.0)],
+        dress_burnt,
+        "stubble burnt after the harvest, einkorn still standing",
+        2040,
+        burnt=[(-1.0, -12.0, 12.0, 0.4)],
+    ),
+]
+
+
 def build_field_foundation(atlas):
     b = MeshBuilder()
     for k, (sx, sy) in enumerate([(-HALF, -HALF), (HALF, -HALF), (HALF, HALF), (-HALF, HALF)]):
@@ -539,10 +630,21 @@ GROUNDS = {
     "tryp_field_ground": Ground(
         "tryp_field_ground", 30.0, 30.0, paint_field_ground, pixels_per_metre=34.0, normal_strength=3.0
     ),
+    **{
+        f"tryp_field_{look.name}_ground": Ground(
+            f"tryp_field_{look.name}_ground",
+            30.0,
+            30.0,
+            fl.painter(look, tp.canvas, 30.0, HALF, tint=(0.8, 0.74, 0.7)),
+            pixels_per_metre=17.0,
+            normal_strength=3.0,
+        )
+        for look in FIELD_LOOKS
+    },
 }
 
 
-def building(name, comment, props=(), destruction="medium", garrison=True, rubble=True):
+def building(name, comment, props=(), destruction="medium", garrison=True, rubble=True, alternatives=(), look="base"):
     stem = f"tryp_{name}"
     actors = [
         Actor(
@@ -553,6 +655,8 @@ def building(name, comment, props=(), destruction="medium", garrison=True, rubbl
             destruction=destruction,
             garrison=garrison,
             comment=comment,
+            look=look,
+            alternatives=list(alternatives),
         ),
         Actor(
             f"tryp/fndn_{name}",
@@ -596,9 +700,20 @@ ACTORS = [
     ),
     *building(
         "field",
-        "Field: emmer, einkorn and barley, peas and a strip of flax; dung heaped at the edge.",
+        "Field, one of five looks drawn at random for each field: emmer, einkorn and barley, peas and a strip of "
+        "flax, dung heaped at the edge; " + "; ".join(look.comment for look in FIELD_LOOKS) + ".",
         props=[("structures/neolithic/tryp/field_crop.xml", "crop")],
         garrison=False,
+        look="mixed",
+        alternatives=[
+            Alternative(
+                look.name,
+                f"tryp_field_{look.name}",
+                GROUNDS[f"tryp_field_{look.name}_ground"],
+                [(f"structures/neolithic/tryp/field_crop_{look.name}.xml", "crop")],
+            )
+            for look in FIELD_LOOKS
+        ],
     ),
 ]
 
@@ -616,6 +731,7 @@ MESHES = {
     "fndn_tryp_river_landing": build_landing_foundation,
     "tryp_river_landing_rubble": build_landing_ruin,
     "tryp_field": build_field,
+    **{f"tryp_field_{look.name}": fl.builder(look) for look in FIELD_LOOKS},
     "fndn_tryp_field": build_field_foundation,
     "tryp_field_rubble": build_field_ruin,
 }
@@ -643,6 +759,7 @@ def build_crop() -> None:
     (out / ACTOR_DIR / "tryp" / "field_crop.xml").write_text(
         lbk_crop.actor_xml("tryp_field_crop", "the Cucuteni-Trypillia Field")
     )
+    fl.crop_actors(out, "tryp", "tryp_field_crop", FIELD_LOOKS, "a Cucuteni-Trypillia Field")
 
 
 if __name__ == "__main__":

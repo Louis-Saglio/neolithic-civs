@@ -27,7 +27,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from neolithic_art import card_atlas
+from neolithic_art import card_atlas, lbk_crop
+from neolithic_art import field_looks as fl
 from neolithic_art import lbk_ground as ground
 from neolithic_art.camps import Place, _blob
 from neolithic_art.card_parts import (
@@ -44,7 +45,7 @@ from neolithic_art.card_parts import (
 )
 from neolithic_art.geometry import MeshBuilder, smooth_noise
 from neolithic_art.lbk_parts import dome, hanging_hide, log, ruin, sheaf, stake, stones, woodstack
-from neolithic_art.structures import Actor, Ground, Structure, main
+from neolithic_art.structures import Actor, Alternative, Ground, Structure, main
 from neolithic_art.texture import hex_rgb, mix, smoothstep
 
 
@@ -197,6 +198,82 @@ def paint_field_ground(h, w):
     return c.done()
 
 
+# The other looks of the Hoed plot, one drawn at random for each (field_looks): naked barley with peas, naked
+# wheat half reaped, a plot left fallow with a bed of lentils (dossier 5: naked wheat the main cereal, naked
+# six-row barley a staple, pea the most frequent pulse with lentil and grass pea, flax).
+def dress_barley(b, atlas):
+    for k, (x, y, r) in enumerate(CLEARED[:2]):
+        stones(b, atlas, x, y, r, 12, 0.34, "stones", seed=3570 + k, height=0.9)
+    for k, (sx, sy) in enumerate([(-HALF, -HALF), (HALF, -HALF), (HALF, HALF), (-HALF, HALF)]):
+        stake(b, atlas, sx, sy, 2.4, 0.12, seed=3575 + k)
+    coiled_basket(b, atlas, 1.6, 1.0, radius=0.45, seed=3579)
+
+
+def dress_reaped(b, atlas):
+    for k, (x, y, r) in enumerate(CLEARED[2:]):
+        stones(b, atlas, x, y, r, 12, 0.34, "stones", seed=3580 + k, height=0.9)
+    for k, (sx, sy) in enumerate([(-HALF, -HALF), (HALF, -HALF), (HALF, HALF), (-HALF, HALF)]):
+        stake(b, atlas, sx, sy, 2.4, 0.12, seed=3585 + k)
+    coiled_basket(b, atlas, -1.8, 1.0, radius=0.45, seed=3589)
+    log(b, atlas, (0.2, 0.8, 0.08), (2.2, 1.1, 0.1), 0.05, seed=3590)  # a sickle's haft left on the edge
+
+
+def dress_fallow(b, atlas):
+    for k, (x, y, r) in enumerate(CLEARED):
+        stones(b, atlas, x, y, r * 1.2, 14, 0.36, "stones", seed=3595 + k, height=1.0)
+    for k in range(2):  # boxwood digging sticks stuck in the soil
+        b.beam(
+            (-2.0 + 0.5 * k, -1.0, 0.0),
+            (-1.7 + 0.6 * k, -1.2, 2.4),
+            0.05,
+            5,
+            atlas.uv("planks", 0.0, 0.0, 0.1, 1.0),
+            cap=atlas.uv("log_ends"),
+        )
+
+
+CARD_STOOKS = ((-7.4, -7.6), (-2.0, -8.4), (3.6, -7.0), (8.0, -8.6), (-4.6, -3.4), (1.0, -4.0), (6.2, -3.6))
+FIELD_LOOKS = [
+    fl.Look(
+        "barley",
+        [
+            lbk_crop.Plot("einkorn", (-10.2, -10.2, 10.2, 2.4), 1.2, 0.75, "x"),  # barley: einkorn's texture
+            lbk_crop.Plot("pulses", (-10.2, 4.0, 10.2, 10.2), 0.8, 0.9, None, jitter=0.15),
+        ],
+        "#4A2E20",
+        [(-10.8, 2.4, 10.8, 4.0)],
+        dress_barley,
+        "naked barley in rows across, a bed of peas",
+        3600,
+    ),
+    fl.Look(
+        "reaped",
+        [
+            lbk_crop.Plot("emmer", (-10.2, 1.2, 10.2, 10.2), CROP, 0.8, "x"),  # naked wheat: emmer's texture
+            lbk_crop.Plot("stubble", (-10.2, -10.2, 10.2, -0.4), 0.4, 0.55, "x"),
+            lbk_crop.Plot("stooks", (-10.2, -10.2, 10.2, -0.4), 2.2, spots=CARD_STOOKS),
+        ],
+        "#52342A",
+        [],
+        dress_reaped,
+        "naked wheat half reaped: stubble set with stooks, the rest standing",
+        3610,
+    ),
+    fl.Look(
+        "fallow",
+        [
+            lbk_crop.Plot("weeds", (-10.2, -10.2, 10.2, 3.0), 1.0, 0.9, None, jitter=0.45, gaps=0.35),
+            lbk_crop.Plot("pulses", (-10.2, 4.6, 10.2, 10.2), 0.75, 0.95, "y", jitter=0.15),  # lentils
+        ],
+        "#5A3A2A",
+        [(-10.8, 3.0, 10.8, 4.6)],
+        dress_fallow,
+        "a plot left fallow, gone to weeds, beside a bed of lentils",
+        3620,
+    ),
+]
+
+
 def build_field_foundation(atlas):
     b = MeshBuilder()
     for k, (sx, sy) in enumerate([(-HALF, -HALF), (HALF, -HALF), (HALF, HALF), (-HALF, HALF)]):
@@ -251,6 +328,7 @@ def build_crop() -> None:
     (out / ACTOR_DIR / "card" / "field_crop.xml").write_text(
         lbk_crop.actor_xml("card_field_crop", "the Cardial Hoed plot")
     )
+    fl.crop_actors(out, "card", "card_field_crop", FIELD_LOOKS, "a Cardial Hoed plot")
 
 
 # ------------------------------------------------------------------ Cockle bed (Gaia, radius 3 m)
@@ -338,6 +416,16 @@ GROUNDS = {
         "card_canoe_landing_ground", 24.0, 24.0, paint_landing_ground, pixels_per_metre=20.0
     ),
     "card_field_ground": Ground("card_field_ground", 25.0, 25.0, paint_field_ground, pixels_per_metre=20.0),
+    **{
+        f"card_field_{look.name}_ground": Ground(
+            f"card_field_{look.name}_ground",
+            25.0,
+            25.0,
+            fl.painter(look, canvas, 25.0, HALF, tint=(0.78, 0.56, 0.46)),
+            pixels_per_metre=17.0,
+        )
+        for look in FIELD_LOOKS
+    },
     "card_cockle_bed_ground": Ground("card_cockle_bed_ground", 8.0, 8.0, paint_cockle_ground),
 }
 
@@ -369,8 +457,21 @@ ACTORS = [
         ground=GROUNDS["card_field_ground"],
         destruction="medium",
         garrison=False,
-        comment="Hoed plot of the Cardial: small beds of emmer, naked wheat, barley, peas and flax, cleared stones.",
+        comment=(
+            "Hoed plot of the Cardial, one of four looks drawn at random for each plot: small beds of emmer, naked "
+            "wheat, barley, peas and flax, cleared stones; " + "; ".join(look.comment for look in FIELD_LOOKS) + "."
+        ),
         props=[("structures/neolithic/card/field_crop.xml", "crop")],
+        look="beds",
+        alternatives=[
+            Alternative(
+                look.name,
+                f"card_field_{look.name}",
+                GROUNDS[f"card_field_{look.name}_ground"],
+                [(f"structures/neolithic/card/field_crop_{look.name}.xml", "crop")],
+            )
+            for look in FIELD_LOOKS
+        ],
     ),
     Actor(
         "card/fndn_field",
@@ -395,6 +496,7 @@ MESHES = {
     "card_fndn_canoe_landing": build_landing_foundation,
     "card_canoe_landing_rubble": build_landing_ruin,
     "card_field": build_field,
+    **{f"card_field_{look.name}": fl.builder(look) for look in FIELD_LOOKS},
     "card_fndn_field": build_field_foundation,
     "card_field_rubble": build_field_ruin,
     "card_cockle_bed": build_cockle_bed,
