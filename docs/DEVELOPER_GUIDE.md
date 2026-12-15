@@ -307,7 +307,8 @@ An image is 512 x 512 pixels, as 0 A.D.'s: the picture is the top 512 x 384
 (the frame is 4:3), the rest is transparent. They are screenshots of the game,
 made by `tools/make_tip_images.py`: its `SCENES` give, for each tip of the same
 name, the entities laid round a station of one map (people, buildings, animals,
-orders to gather, heal or fight) and the camera. It starts the art preview once
+orders to gather, heal or fight, and orders given in a shot without a picture
+before it: an animal killed, then left) and the camera. It starts the art preview once
 per category, under the screen lock (`flock <lock> tools/make_tip_images.py`),
 and writes the PNGs. Scenes show the models of the day: run it again after a
 building or unit gets new art, and look at every image before committing.
@@ -723,6 +724,7 @@ tools/art-preview/preview.py --scene hafted      # hafted tools at rest, strikin
 tools/art-preview/preview.py --scene variety_lbk # a row of 12 of every class, then the ranks (variety_tryp, variety_yamn)
 tools/art-preview/preview.py --scene classes     # two of every class of each civilisation beside 0 A.D.'s units
 tools/art-preview/preview.py --scene battle_tryp_yamn   # two armies closing in (also battle_lbk_yamn)
+tools/art-preview/preview.py --scene village_yamn_steppe   # every building and the people of a civilisation (village_<civ>_<temperate|steppe>)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
 tools/art-preview/preview.py --scene longhouse_upgrade   # two Longhouses upgrading: before, each step of the site, after
 tools/art-preview/preview.py --scene fields      # twelve fields side by side and 0 A.D.'s (also fields_steppe)
@@ -738,8 +740,12 @@ level, about 3 m under a `landHeight` of 3, they make a shore for docks).
 `hideTerritory: true` hides the coloured territory borders. The preview takes
 a screenshot only while the game's window is the focused one, as it was when the
 screenshot started and when it ended (the screenshot is a region of the screen,
-and a window of someone else in front would be in it), and keeps the mouse cursor
-outside the window; the director clears the hover highlight of entities.
+and a window of someone else in front would be in it). It places the window
+inside the part of the screen that bars, docks and notification columns leave
+free (Hyprland's layers): a window partly off the screen came out with a black
+band, one under the notification column with a notification over it. It keeps
+the mouse cursor outside the window where it can; the director clears the
+hover highlight of entities.
 Tagged items come first in the list: the director finds them by their index,
 and some vanilla entities (walls) create others when placed. Walls in neutral
 territory decay to Gaia and throw off the men on them: put a civic centre in

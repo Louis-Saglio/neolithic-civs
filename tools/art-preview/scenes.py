@@ -560,6 +560,67 @@ def fields(terrain: str, columns: int = 4, rows: int = 3):
     return items, shots, {}, 1, {"terrain": terrain, "hideTerritory": True}
 
 
+def footprint(template: str) -> tuple[float, float]:
+    """(width, depth) in metres of a structure's footprint, its template merged with its parents."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    import check_assets
+
+    entity = check_assets.template(check_assets.Files(), template)
+    square = entity.find("Footprint/Square")
+    if square is not None:
+        return float(square.get("width")), float(square.get("depth"))
+    radius = float(entity.find("Footprint/Circle").get("radius"))
+    return 2 * radius, 2 * radius
+
+
+def village(civ: str, terrain: str):
+    """Every building of a civilisation laid out in rows, the largest first (wall sets aside; the river
+    landing on dry land), and its people in front: two of each class, the soldiers in their three ranks.
+    Shots at the default game zoom over the whole, then a closer one along each row of buildings."""
+    from pathlib import Path
+
+    folder = Path(__file__).resolve().parent.parent.parent / "mod/simulation/templates/structures" / civ
+    names = [f"structures/{civ}/{p.stem}" for p in sorted(folder.glob("*.xml")) if not p.stem.startswith("wallset")]
+    sizes = sorted(((footprint(n), n) for n in names), key=lambda s: -s[0][0] * s[0][1])
+    items, shots, templates = [], [], {}
+    rows, row, width = [], [], 0.0
+    for (w, d), name in sizes:
+        if row and width + w > 190.0:
+            rows.append(row)
+            row, width = [], 0.0
+        row.append((w, d, name))
+        width += w + 8.0
+    rows.append(row)
+    z = CENTRE - 60.0
+    row_z = []
+    for row in rows:
+        depth = max(d for _w, d, _n in row)
+        total = sum(w + 8.0 for w, _d, _n in row) - 8.0
+        x = CENTRE - total / 2
+        for w, _d, name in row:
+            items.append({"template": name, "x": x + w / 2, "z": z + depth / 2, "angle": math.pi, "player": 1})
+            x += w + 8.0
+        row_z.append(z + depth / 2)
+        z += depth + 10.0
+    people = [f"units/{civ}/{t}" for t in CLASSES[civ] for _ in range(2)]
+    people += [f"units/{civ}/{t}_{rank}" for t in RANKED[civ] for rank in "bae"]
+    for i, template in enumerate(people):
+        still = f"art_preview/still_{template.replace('/', '_')}"
+        templates[still] = STILL.format(parent=template)
+        x = CENTRE + ((i % 25) - 12) * 2.6
+        items.append({"template": still, "x": x, "z": z + 6.0 + (i // 25) * 3.0, "angle": math.pi, "player": 1})
+    shots.append({**game_shot("_warmup", CENTRE, CENTRE, 200.0), "settle": 12000})
+    shots.append(game_shot("village", CENTRE, (CENTRE - 60.0 + z) / 2, 150.0, settle=4000))
+    for k, rz in enumerate(row_z):
+        shots.append(game_shot(f"row{k}_left", CENTRE - 50.0, rz - 4.0, 75.0))
+        shots.append(game_shot(f"row{k}_right", CENTRE + 50.0, rz - 4.0, 75.0))
+    shots.append(game_shot("people", CENTRE, z + 6.0, 50.0))
+    return items, shots, templates, 1, {"terrain": terrain}
+
+
 SCENES = {
     "longhouse_upgrade": lambda _n=None: longhouse_upgrade("temperate_grass_04"),
     "longhouse_upgrade_steppe": lambda _n=None: longhouse_upgrade("steppe_grass_02"),
@@ -569,6 +630,11 @@ SCENES = {
     "variety_tryp": lambda _n=None: variety("tryp"),
     "variety_yamn": lambda _n=None: variety("yamn"),
     "classes": lambda _n=None: classes(),
+    **{
+        f"village_{civ}_{ground}": (lambda _n=None, c=civ, g=terrain: village(c, g))
+        for civ in ("lbk", "tryp", "yamn")
+        for ground, terrain in (("temperate", "temperate_grass_04"), ("steppe", "steppe_grass_02"))
+    },
     "battle_lbk_yamn": lambda _n=None: battle("lbk", "yamn", "temperate_grass_04"),
     "battle_tryp_yamn": lambda _n=None: battle("tryp", "yamn", "steppe_grass_02"),
     "work_woman": lambda n=None: build(work(U + "support_female_citizen"), n),

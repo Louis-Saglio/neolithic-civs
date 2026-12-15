@@ -18,6 +18,8 @@
   (0 A.D.'s Kushite mace before).
 - Rally point flags: a hide banner painted with the civilisation's emblem on
   0 A.D.'s pole (0 A.D.'s banners showed Celtic and Iberian emblems).
+- The art preview films a whole village and its people at game zoom:
+  `--scene village_<civ>_<temperate|steppe>`.
 - Linear Pottery: a Longhouse that upgrades shows the section it adds as a
   building site in three steps (the frame of posts and plates; rafters and
   walls going up; the roof half thatched and the walls closed), with the
@@ -157,6 +159,8 @@
   dagger are drawn larger, to read at game zoom.
 - Linear Pottery Stone yard: the adze-rock heap is blocky dark green stone
   (it read flat and bluish close up).
+- Tip images showing Yamnaya buildings are re-rendered with their models;
+  the "rotting meat" tip shows a carcass left where it fell.
 - The loading screen quotes archaeologists instead of 0 A.D.'s ancient
   authors: twenty sentences from the sources of the research dossiers
   (Linear Pottery wells, adzes and graves; the Trypillia mega-sites, houses
@@ -352,6 +356,10 @@
 
 ### Fixed
 
+- Art preview: the black band on the right of some screenshots was the
+  window placed partly off the screen (beside the cursor); the window now
+  stays inside the screen area that the bar, dock and notification column
+  leave free, so no notification lands in a shot either.
 - Every technology can be clicked: 0 A.D.'s research panel draws ten
   buttons and silently dropped the rest, so a human player could never
   research the copper technologies of the Trypillia Potters' Kiln (12

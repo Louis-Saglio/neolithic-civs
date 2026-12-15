@@ -80,8 +80,13 @@ class Scene:
     yaw: float = 0.0
     pitch: float = 28.0
     zoom: float = 40.0
-    orders: list[tuple[str, str, str]] = field(default_factory=list)  # (unit tag, type, target tag)
+    # (unit tag, type, target): the target is an item's tag, or for "walk" an (x, z) offset from the station.
+    orders: list[tuple[str, str, str | tuple[float, float]]] = field(default_factory=list)
     settle: int = 3000
+    # Orders given in a shot without a picture before the scene's own, and how long it lasts (ms): what has
+    # happened by the time of the picture (an animal killed, then left).
+    before: list[tuple[str, str, str | tuple[float, float]]] = field(default_factory=list)
+    before_settle: int = 10000
     terrain: str = "temperate_grass_04"
     players: int = 1
 
@@ -147,20 +152,26 @@ SCENES: dict[str, Scene] = {
         zoom=38,
     ),
     "rotting_meat": Scene(
+        # A carcass left where it fell: bowmen shoot a cow (of the second player, so that they may), then walk
+        # off out of the picture and nobody butchers it. The cow beyond is alive.
         [
-            person(unit(LBK, "cow"), 0, 5, "c1", 1.0),
-            person(unit(LBK, "support_female_citizen"), -3, 0, "w1", 0.4),
-            person(unit(LBK, "infantry_adze_b"), 1, 0, "w2", 0.2),
-            person(unit(LBK, "support_female_citizen"), 4, 1, "w3", -0.3),
-            person(unit(LBK, "cow"), 9, 9, None, 2.0),
-            Item(structure(LBK, "storage_pits"), -10, 22, FACING),
+            Item(unit(LBK, "cow"), 0, 5, 1.0, 2, "c1"),
+            person(unit(LBK, "infantry_bow_b"), -22, -4, "b1", 1.2),
+            person(unit(LBK, "infantry_bow_b"), -23, -1, "b2", 1.2),
+            person(unit(LBK, "infantry_bow_b"), -24, 2, "b3", 1.2),
+            person(unit(LBK, "infantry_bow_b"), -22, 5, "b4", 1.2),
+            person(unit(LBK, "cow"), 9, 13, None, 2.0),
+            Item(structure(LBK, "storage_pits"), -6, 24, FACING),
         ],
-        look=(0, 4),
-        yaw=60,
+        look=(0, 6),
+        yaw=25,
         pitch=30,
-        zoom=11,
-        orders=[("w1", "gather", "c1"), ("w2", "gather", "c1"), ("w3", "gather", "c1")],
-        settle=14000,
+        zoom=13,
+        before=[(b, "attack", "c1") for b in ("b1", "b2", "b3", "b4")],
+        before_settle=14000,
+        orders=[(b, "walk", (-45.0, -30.0 + 3 * k)) for k, b in enumerate(("b1", "b2", "b3", "b4"))],
+        settle=9000,
+        players=2,
     ),
     "slaughter_animals": Scene(
         [
@@ -496,8 +507,29 @@ def build(names: list[str]) -> dict:
                     **({"tag": tag} if tag else {}),
                 }
             )
-        orders = [{"unit": tags[unit], "type": kind, "target": tags[target]} for unit, kind, target in scene.orders]
+
+        def order(unit: str, kind: str, target, ox=ox, oz=oz, turn=turn, tags=tags) -> dict:
+            if isinstance(target, tuple):
+                wx, wz = place(ox, oz, turn, *target)
+                return {"unit": tags[unit], "type": kind, "x": wx, "z": wz}
+            return {"unit": tags[unit], "type": kind, "target": tags[target]}
+
+        orders = [order(*o) for o in scene.orders]
         x, z = place(ox, oz, turn, *scene.look)
+        if scene.before:
+            shots.append(
+                {
+                    "name": f"_{name}_before",
+                    "x": x,
+                    "z": z,
+                    "height": scene.height,
+                    "yaw": scene.yaw + math.degrees(turn),
+                    "pitch": scene.pitch,
+                    "zoom": scene.zoom,
+                    "orders": [order(*o) for o in scene.before],
+                    "settle": scene.before_settle,
+                }
+            )
         shots.append(
             {
                 "name": name,

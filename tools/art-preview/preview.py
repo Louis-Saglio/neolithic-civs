@@ -267,18 +267,77 @@ def raise_window(pid: int) -> bool:
     return False
 
 
+def black_band(path: Path) -> bool:
+    """Whether the screenshot has a black band along its right or bottom edge: part of the window lay off
+    the screen (see `free_area`)."""
+    from PIL import Image
+
+    image = Image.open(path).convert("L")
+    w, h = image.size
+    for box in ((w - max(4, w // 25), 0, w, h), (0, h - max(4, h // 25), w, h)):
+        strip = image.crop(box)
+        if sum(strip.histogram()[:3]) >= 0.99 * strip.width * strip.height:
+            return True
+    return False
+
+
+def free_area() -> tuple[int, int, int, int]:
+    """(left, top, right, bottom) of the focused monitor, in layout coordinates, less the bars, docks and
+    notification columns drawn over windows (Hyprland layers on the top and overlay levels that span an
+    edge). A window placed partly off the screen came out with a black band; one under the notification
+    column could have a notification over it."""
+
+    def hyprctl(what: str):
+        return json.loads(subprocess.run(["hyprctl", what, "-j"], capture_output=True, text=True, check=False).stdout)
+
+    monitors = hyprctl("monitors")
+    mon = next((m for m in monitors if m.get("focused")), monitors[0])
+    scale = mon.get("scale", 1.0) or 1.0
+    x0, y0 = mon["x"], mon["y"]
+    left, top = x0, y0
+    right, bottom = x0 + round(mon["width"] / scale), y0 + round(mon["height"] / scale)
+    width, height = right - left, bottom - top
+    layers = hyprctl("layers")
+    for level, surfaces in layers.get(mon["name"], {}).get("levels", {}).items():
+        if level not in ("2", "3"):
+            continue
+        for s in surfaces:
+            lx, ly, lw, lh = s["x"] - x0, s["y"] - y0, s["w"], s["h"]
+            if lw <= 1 or lh <= 1 or (lw >= width and lh >= height):
+                continue
+            if lw >= width / 2 and ly == 0:
+                top = max(top, y0 + lh)
+            elif lw >= width / 2 and ly + lh >= height:
+                bottom = min(bottom, y0 + ly)
+            elif lh >= height / 2 and lx + lw >= width:
+                right = min(right, x0 + lx)
+            elif lh >= height / 2 and lx == 0:
+                left = max(left, x0 + lw)
+    return left, top, right, bottom
+
+
 def away_from_cursor(width: int, height: int) -> tuple[int, int]:
-    """A position for the window that leaves the mouse cursor outside it: an entity under the cursor
-    is drawn highlighted (health bar, selection outline) in the screenshot."""
+    """A position for the window inside the free area of the screen (`free_area`) that leaves the mouse
+    cursor outside it: an entity under the cursor is drawn highlighted (health bar, selection outline) in
+    the screenshot. Without such a corner, the one farthest from the cursor."""
+    try:
+        left, top, right, bottom = free_area()
+    except (ValueError, KeyError, StopIteration, IndexError):
+        left, top, right, bottom = 0, 0, width + 80, height + 120
+    xs = (left + 10, max(left + 10, right - width - 10))
+    ys = (top + 10, max(top + 10, bottom - height - 10))
+    corners = [(x, y) for y in ys for x in xs]
+    if right - left < width or bottom - top < height:
+        print(f"[preview] the window ({width} x {height}) does not fit the free screen area", file=sys.stderr)
     out = subprocess.run(["hyprctl", "cursorpos"], capture_output=True, text=True, check=False).stdout
     try:
         cx, cy = (float(v) for v in out.replace(",", " ").split()[:2])
     except ValueError:
-        return 40, 60
-    for x, y in ((40, 60), (1240, 60), (40, 480), (1240, 480)):
+        return corners[0]
+    for x, y in corners:
         if not (x - 20 <= cx <= x + width + 20 and y - 20 <= cy <= y + height + 20):
             return x, y
-    return 40, 60
+    return max(corners, key=lambda c: abs(c[0] + width / 2 - cx) + abs(c[1] + height / 2 - cy))
 
 
 def place_window(pid: int, width: int, height: int) -> tuple[int, int, int, int] | None:
@@ -547,6 +606,8 @@ def main() -> int:
                         client = find_client(game.pid)
                         in_front = bool(client) and (*client["at"], *client["size"]) == geo and is_active(game.pid)
                     if in_front:
+                        if black_band(target):
+                            print(f"[preview] black band on {m.group(1)}: window off the screen", file=sys.stderr)
                         break
                 else:
                     target.unlink(missing_ok=True)
