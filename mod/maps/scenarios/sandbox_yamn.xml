@@ -1,0 +1,3213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scenario version="7">
+	<Environment>
+		<SkySet>sunny</SkySet>
+		<SunColor r="1.0" g="0.93" b="0.8"/>
+		<SunElevation angle="0.68"/>
+		<SunRotation angle="-0.9"/>
+		<AmbientColor r="0.42" g="0.45" b="0.5"/>
+		<Fog>
+			<FogFactor>0.0015</FogFactor>
+			<FogThickness>0.2</FogThickness>
+			<FogColor r="0.8" g="0.82" b="0.85"/>
+		</Fog>
+		<Water>
+			<WaterBody>
+				<Type>lake</Type>
+				<Color r="0.3" g="0.35" b="0.7"/>
+				<Tint r="0.28" g="0.3" b="0.59"/>
+				<Height>17.0</Height>
+				<Waviness>3</Waviness>
+				<Murkiness>0.6</Murkiness>
+				<WindAngle>0</WindAngle>
+			</WaterBody>
+		</Water>
+		<Postproc>
+			<Brightness>0</Brightness>
+			<Contrast>1</Contrast>
+			<Saturation>1</Saturation>
+			<Bloom>0.15</Bloom>
+			<PostEffect>hdr</PostEffect>
+		</Postproc>
+	</Environment>
+	<Camera>
+		<Position x="384.0" y="70.0" z="378.5"/>
+		<Rotation angle="0"/>
+		<Declination angle="0.610865"/>
+	</Camera>
+	<ScriptSettings><![CDATA[
+{
+  "CircularMap": false,
+  "Description": "Every building and every unit of Yamnaya, with 100,000 of each resource, to try them out. No victory condition.",
+  "Keywords": [
+    "demo"
+  ],
+  "LockTeams": false,
+  "Name": "Sandbox - Yamnaya",
+  "PlayerData": [
+    null,
+    {
+      "Civ": "yamn",
+      "Color": {
+        "r": 46,
+        "g": 92,
+        "b": 230
+      },
+      "Name": "Yamnaya",
+      "Resources": {
+        "food": 100000,
+        "wood": 100000,
+        "stone": 100000,
+        "metal": 100000
+      },
+      "StartingCamera": {
+        "Position": {
+          "x": 384.0,
+          "y": 20.0,
+          "z": 448.5
+        },
+        "Rotation": {
+          "x": 35,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "Team": -1
+    }
+  ],
+  "RevealMap": false,
+  "VictoryConditions": [],
+  "Preview": "sandbox_yamn.png"
+}
+]]></ScriptSettings>
+	<Entities>
+		<Entity uid="10">
+			<Template>structures/yamn/kurgan</Template>
+			<Player>1</Player>
+			<Position x="282.00" z="530.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="11">
+			<Template>structures/yamn/feasting_ground</Template>
+			<Player>1</Player>
+			<Position x="316.50" z="530.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="12">
+			<Template>structures/yamn/ditch_long</Template>
+			<Player>1</Player>
+			<Position x="357.00" z="530.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="13">
+			<Template>structures/yamn/causeway</Template>
+			<Player>1</Player>
+			<Position x="400.00" z="530.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="14">
+			<Template>structures/yamn/ditch_medium</Template>
+			<Player>1</Player>
+			<Position x="437.00" z="530.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="15">
+			<Template>structures/yamn/smiths_hearth</Template>
+			<Player>1</Player>
+			<Position x="468.50" z="530.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="16">
+			<Template>structures/yamn/stock_pen</Template>
+			<Player>1</Player>
+			<Position x="493.00" z="530.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="17">
+			<Template>structures/yamn/central_place</Template>
+			<Player>1</Player>
+			<Position x="286.50" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="18">
+			<Template>structures/yamn/wagon_camp</Template>
+			<Player>1</Player>
+			<Position x="331.50" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="19">
+			<Template>structures/yamn/civil_centre</Template>
+			<Player>1</Player>
+			<Position x="377.50" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="20">
+			<Template>structures/yamn/great_kurgan</Template>
+			<Player>1</Player>
+			<Position x="428.50" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="21">
+			<Template>structures/yamn/exchange_ground</Template>
+			<Player>1</Player>
+			<Position x="480.00" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="22">
+			<Template>structures/yamn/pit_house</Template>
+			<Player>1</Player>
+			<Position x="345.00" z="436.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="23">
+			<Template>structures/yamn/ditch_short</Template>
+			<Player>1</Player>
+			<Position x="368.50" z="436.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="24">
+			<Template>structures/yamn/mat_tent</Template>
+			<Player>1</Player>
+			<Position x="391.00" z="436.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="25">
+			<Template>structures/yamn/ditch_end</Template>
+			<Player>1</Player>
+			<Position x="410.00" z="436.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="26">
+			<Template>structures/yamn/stela</Template>
+			<Player>1</Player>
+			<Position x="426.50" z="436.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="27">
+			<Template>units/yamn/hero_kutuluk</Template>
+			<Player>1</Player>
+			<Position x="375.00" z="405.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="28">
+			<Template>units/yamn/hero_pershin</Template>
+			<Player>1</Player>
+			<Position x="381.00" z="405.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="29">
+			<Template>units/yamn/hero_peschany</Template>
+			<Player>1</Player>
+			<Position x="387.00" z="405.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="30">
+			<Template>units/yamn/hero_utyevka</Template>
+			<Player>1</Player>
+			<Position x="393.00" z="405.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="31">
+			<Template>units/yamn/champion_copper_axe</Template>
+			<Player>1</Player>
+			<Position x="378.00" z="392.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="32">
+			<Template>units/yamn/champion_dagger</Template>
+			<Player>1</Player>
+			<Position x="384.00" z="392.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="33">
+			<Template>units/yamn/champion_mace</Template>
+			<Player>1</Player>
+			<Position x="390.00" z="392.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="34">
+			<Template>units/yamn/cavalry_herder</Template>
+			<Player>1</Player>
+			<Position x="348.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="35">
+			<Template>units/yamn/infantry_axe_hammer_a</Template>
+			<Player>1</Player>
+			<Position x="354.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="36">
+			<Template>units/yamn/infantry_axe_hammer_b</Template>
+			<Player>1</Player>
+			<Position x="360.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="37">
+			<Template>units/yamn/infantry_axe_hammer_e</Template>
+			<Player>1</Player>
+			<Position x="366.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="38">
+			<Template>units/yamn/infantry_bow_a</Template>
+			<Player>1</Player>
+			<Position x="372.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="39">
+			<Template>units/yamn/infantry_bow_b</Template>
+			<Player>1</Player>
+			<Position x="378.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="40">
+			<Template>units/yamn/infantry_bow_e</Template>
+			<Player>1</Player>
+			<Position x="384.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="41">
+			<Template>units/yamn/infantry_dart_a</Template>
+			<Player>1</Player>
+			<Position x="390.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="42">
+			<Template>units/yamn/infantry_dart_b</Template>
+			<Player>1</Player>
+			<Position x="396.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="43">
+			<Template>units/yamn/infantry_dart_e</Template>
+			<Player>1</Player>
+			<Position x="402.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="44">
+			<Template>units/yamn/infantry_staff_a</Template>
+			<Player>1</Player>
+			<Position x="408.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="45">
+			<Template>units/yamn/infantry_staff_b</Template>
+			<Player>1</Player>
+			<Position x="414.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="46">
+			<Template>units/yamn/infantry_staff_e</Template>
+			<Player>1</Player>
+			<Position x="420.00" z="378.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="47">
+			<Template>units/yamn/cattle</Template>
+			<Player>1</Player>
+			<Position x="373.50" z="362.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="48">
+			<Template>units/yamn/herd_dog</Template>
+			<Player>1</Player>
+			<Position x="378.50" z="362.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="49">
+			<Template>units/yamn/horse</Template>
+			<Player>1</Player>
+			<Position x="384.00" z="362.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="50">
+			<Template>units/yamn/pack_dog</Template>
+			<Player>1</Player>
+			<Position x="389.50" z="362.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="51">
+			<Template>units/yamn/sheep</Template>
+			<Player>1</Player>
+			<Position x="394.50" z="362.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="52">
+			<Template>units/yamn/support_healer</Template>
+			<Player>1</Player>
+			<Position x="360.00" z="342.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="53">
+			<Template>units/yamn/support_herder</Template>
+			<Player>1</Player>
+			<Position x="366.00" z="342.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="54">
+			<Template>units/yamn/support_herder_wagon</Template>
+			<Player>1</Player>
+			<Position x="372.00" z="342.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="55">
+			<Template>units/yamn/support_shelter_wagon</Template>
+			<Player>1</Player>
+			<Position x="380.00" z="342.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="56">
+			<Template>units/yamn/support_trader</Template>
+			<Player>1</Player>
+			<Position x="388.00" z="342.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="57">
+			<Template>units/yamn/support_wagon</Template>
+			<Player>1</Player>
+			<Position x="396.00" z="342.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="58">
+			<Template>units/yamn/support_wagon_tilt</Template>
+			<Player>1</Player>
+			<Position x="406.00" z="342.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="59">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="40.30" z="242.93"/>
+			<Orientation y="2.7920"/>
+		</Entity>
+		<Entity uid="60">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="37.65" z="248.89"/>
+			<Orientation y="5.3162"/>
+		</Entity>
+		<Entity uid="61">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="39.07" z="260.36"/>
+			<Orientation y="4.8554"/>
+		</Entity>
+		<Entity uid="62">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="42.27" z="271.31"/>
+			<Orientation y="5.4335"/>
+		</Entity>
+		<Entity uid="63">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="40.26" z="285.71"/>
+			<Orientation y="5.3441"/>
+		</Entity>
+		<Entity uid="64">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="42.95" z="294.97"/>
+			<Orientation y="2.4182"/>
+		</Entity>
+		<Entity uid="65">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="42.07" z="305.90"/>
+			<Orientation y="1.3549"/>
+		</Entity>
+		<Entity uid="66">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="41.91" z="318.27"/>
+			<Orientation y="2.9764"/>
+		</Entity>
+		<Entity uid="67">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="39.08" z="330.82"/>
+			<Orientation y="5.0196"/>
+		</Entity>
+		<Entity uid="68">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="39.97" z="339.20"/>
+			<Orientation y="1.7883"/>
+		</Entity>
+		<Entity uid="69">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="38.24" z="348.35"/>
+			<Orientation y="1.8093"/>
+		</Entity>
+		<Entity uid="70">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="39.91" z="363.78"/>
+			<Orientation y="5.3310"/>
+		</Entity>
+		<Entity uid="71">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="41.47" z="369.67"/>
+			<Orientation y="0.2822"/>
+		</Entity>
+		<Entity uid="72">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="37.64" z="385.65"/>
+			<Orientation y="3.2824"/>
+		</Entity>
+		<Entity uid="73">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="40.43" z="395.07"/>
+			<Orientation y="1.6343"/>
+		</Entity>
+		<Entity uid="74">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="37.68" z="402.70"/>
+			<Orientation y="1.9870"/>
+		</Entity>
+		<Entity uid="75">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="38.03" z="413.78"/>
+			<Orientation y="5.8092"/>
+		</Entity>
+		<Entity uid="76">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="40.32" z="428.84"/>
+			<Orientation y="3.8038"/>
+		</Entity>
+		<Entity uid="77">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="42.48" z="436.33"/>
+			<Orientation y="2.5614"/>
+		</Entity>
+		<Entity uid="78">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="40.56" z="451.71"/>
+			<Orientation y="0.5720"/>
+		</Entity>
+		<Entity uid="79">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="40.88" z="460.12"/>
+			<Orientation y="5.7168"/>
+		</Entity>
+		<Entity uid="80">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="37.87" z="473.52"/>
+			<Orientation y="3.2913"/>
+		</Entity>
+		<Entity uid="81">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="40.97" z="483.92"/>
+			<Orientation y="6.2362"/>
+		</Entity>
+		<Entity uid="82">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="38.36" z="492.06"/>
+			<Orientation y="5.3600"/>
+		</Entity>
+		<Entity uid="83">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="38.14" z="505.87"/>
+			<Orientation y="2.5944"/>
+		</Entity>
+		<Entity uid="84">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="42.08" z="517.94"/>
+			<Orientation y="1.6502"/>
+		</Entity>
+		<Entity uid="85">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="38.78" z="523.90"/>
+			<Orientation y="5.8286"/>
+		</Entity>
+		<Entity uid="86">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="37.57" z="538.06"/>
+			<Orientation y="2.7313"/>
+		</Entity>
+		<Entity uid="87">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="41.29" z="545.34"/>
+			<Orientation y="1.4745"/>
+		</Entity>
+		<Entity uid="88">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="42.77" z="556.24"/>
+			<Orientation y="6.0046"/>
+		</Entity>
+		<Entity uid="89">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="42.90" z="567.86"/>
+			<Orientation y="3.4541"/>
+		</Entity>
+		<Entity uid="90">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="53.08" z="238.71"/>
+			<Orientation y="0.6445"/>
+		</Entity>
+		<Entity uid="91">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="51.50" z="252.80"/>
+			<Orientation y="0.5680"/>
+		</Entity>
+		<Entity uid="92">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="53.92" z="261.61"/>
+			<Orientation y="4.5141"/>
+		</Entity>
+		<Entity uid="93">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="50.02" z="274.16"/>
+			<Orientation y="6.0808"/>
+		</Entity>
+		<Entity uid="94">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="53.74" z="281.49"/>
+			<Orientation y="3.1960"/>
+		</Entity>
+		<Entity uid="95">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="51.35" z="293.38"/>
+			<Orientation y="0.2779"/>
+		</Entity>
+		<Entity uid="96">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="51.15" z="303.18"/>
+			<Orientation y="2.1897"/>
+		</Entity>
+		<Entity uid="97">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="53.19" z="317.89"/>
+			<Orientation y="0.9969"/>
+		</Entity>
+		<Entity uid="98">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="51.53" z="329.36"/>
+			<Orientation y="0.2114"/>
+		</Entity>
+		<Entity uid="99">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="53.21" z="339.51"/>
+			<Orientation y="2.4987"/>
+		</Entity>
+		<Entity uid="100">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="51.99" z="347.13"/>
+			<Orientation y="0.8661"/>
+		</Entity>
+		<Entity uid="101">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="52.97" z="360.02"/>
+			<Orientation y="1.2778"/>
+		</Entity>
+		<Entity uid="102">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="50.03" z="371.88"/>
+			<Orientation y="3.9423"/>
+		</Entity>
+		<Entity uid="103">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="49.38" z="383.48"/>
+			<Orientation y="3.2125"/>
+		</Entity>
+		<Entity uid="104">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="52.49" z="395.68"/>
+			<Orientation y="2.7403"/>
+		</Entity>
+		<Entity uid="105">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="49.85" z="404.47"/>
+			<Orientation y="2.8329"/>
+		</Entity>
+		<Entity uid="106">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="48.64" z="418.36"/>
+			<Orientation y="6.2488"/>
+		</Entity>
+		<Entity uid="107">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="53.95" z="424.92"/>
+			<Orientation y="1.0652"/>
+		</Entity>
+		<Entity uid="108">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="53.02" z="439.70"/>
+			<Orientation y="1.7038"/>
+		</Entity>
+		<Entity uid="109">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="50.36" z="448.79"/>
+			<Orientation y="1.5449"/>
+		</Entity>
+		<Entity uid="110">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="53.06" z="462.21"/>
+			<Orientation y="1.0272"/>
+		</Entity>
+		<Entity uid="111">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="50.27" z="472.92"/>
+			<Orientation y="2.3461"/>
+		</Entity>
+		<Entity uid="112">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="49.72" z="482.08"/>
+			<Orientation y="2.3319"/>
+		</Entity>
+		<Entity uid="113">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="53.00" z="495.27"/>
+			<Orientation y="3.6325"/>
+		</Entity>
+		<Entity uid="114">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="53.26" z="501.80"/>
+			<Orientation y="4.5840"/>
+		</Entity>
+		<Entity uid="115">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="51.66" z="512.70"/>
+			<Orientation y="0.6764"/>
+		</Entity>
+		<Entity uid="116">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="48.53" z="524.54"/>
+			<Orientation y="0.4940"/>
+		</Entity>
+		<Entity uid="117">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="50.06" z="538.34"/>
+			<Orientation y="5.6823"/>
+		</Entity>
+		<Entity uid="118">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="50.98" z="545.97"/>
+			<Orientation y="0.2531"/>
+		</Entity>
+		<Entity uid="119">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="53.98" z="559.33"/>
+			<Orientation y="0.1545"/>
+		</Entity>
+		<Entity uid="120">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="53.05" z="570.30"/>
+			<Orientation y="2.7502"/>
+		</Entity>
+		<Entity uid="121">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="62.82" z="238.50"/>
+			<Orientation y="4.4356"/>
+		</Entity>
+		<Entity uid="122">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="63.04" z="249.48"/>
+			<Orientation y="4.6249"/>
+		</Entity>
+		<Entity uid="123">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="63.00" z="261.42"/>
+			<Orientation y="3.3977"/>
+		</Entity>
+		<Entity uid="124">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="60.97" z="271.61"/>
+			<Orientation y="0.4631"/>
+		</Entity>
+		<Entity uid="125">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="60.85" z="282.81"/>
+			<Orientation y="4.6315"/>
+		</Entity>
+		<Entity uid="126">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="62.05" z="295.88"/>
+			<Orientation y="5.1804"/>
+		</Entity>
+		<Entity uid="127">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="61.00" z="307.88"/>
+			<Orientation y="2.2467"/>
+		</Entity>
+		<Entity uid="128">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="61.39" z="315.03"/>
+			<Orientation y="3.9429"/>
+		</Entity>
+		<Entity uid="129">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="59.60" z="329.54"/>
+			<Orientation y="3.5774"/>
+		</Entity>
+		<Entity uid="130">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="59.37" z="337.75"/>
+			<Orientation y="2.9438"/>
+		</Entity>
+		<Entity uid="131">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="59.48" z="352.11"/>
+			<Orientation y="2.3581"/>
+		</Entity>
+		<Entity uid="132">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="63.59" z="358.55"/>
+			<Orientation y="2.1361"/>
+		</Entity>
+		<Entity uid="133">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="64.92" z="372.11"/>
+			<Orientation y="5.3264"/>
+		</Entity>
+		<Entity uid="134">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="63.33" z="383.67"/>
+			<Orientation y="0.8430"/>
+		</Entity>
+		<Entity uid="135">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="64.01" z="395.30"/>
+			<Orientation y="0.3083"/>
+		</Entity>
+		<Entity uid="136">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="64.10" z="407.53"/>
+			<Orientation y="1.7693"/>
+		</Entity>
+		<Entity uid="137">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="63.72" z="418.99"/>
+			<Orientation y="1.1863"/>
+		</Entity>
+		<Entity uid="138">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="64.13" z="425.09"/>
+			<Orientation y="5.3109"/>
+		</Entity>
+		<Entity uid="139">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="59.81" z="435.53"/>
+			<Orientation y="4.8926"/>
+		</Entity>
+		<Entity uid="140">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="59.77" z="446.38"/>
+			<Orientation y="1.1833"/>
+		</Entity>
+		<Entity uid="141">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="64.36" z="460.80"/>
+			<Orientation y="6.2102"/>
+		</Entity>
+		<Entity uid="142">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="64.42" z="473.18"/>
+			<Orientation y="2.1638"/>
+		</Entity>
+		<Entity uid="143">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="63.12" z="482.40"/>
+			<Orientation y="1.3428"/>
+		</Entity>
+		<Entity uid="144">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="61.16" z="492.67"/>
+			<Orientation y="0.6469"/>
+		</Entity>
+		<Entity uid="145">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="59.29" z="506.06"/>
+			<Orientation y="5.8340"/>
+		</Entity>
+		<Entity uid="146">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="60.11" z="515.53"/>
+			<Orientation y="1.2961"/>
+		</Entity>
+		<Entity uid="147">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="60.48" z="528.43"/>
+			<Orientation y="6.2347"/>
+		</Entity>
+		<Entity uid="148">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="62.05" z="539.65"/>
+			<Orientation y="3.0542"/>
+		</Entity>
+		<Entity uid="149">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="59.48" z="548.08"/>
+			<Orientation y="4.9279"/>
+		</Entity>
+		<Entity uid="150">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="60.37" z="556.32"/>
+			<Orientation y="1.2848"/>
+		</Entity>
+		<Entity uid="151">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="60.95" z="570.31"/>
+			<Orientation y="1.0533"/>
+		</Entity>
+		<Entity uid="152">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="70.52" z="237.19"/>
+			<Orientation y="3.7515"/>
+		</Entity>
+		<Entity uid="153">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="72.58" z="251.91"/>
+			<Orientation y="4.4257"/>
+		</Entity>
+		<Entity uid="154">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="73.02" z="263.02"/>
+			<Orientation y="3.6566"/>
+		</Entity>
+		<Entity uid="155">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="72.16" z="274.99"/>
+			<Orientation y="3.0451"/>
+		</Entity>
+		<Entity uid="156">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="73.18" z="281.76"/>
+			<Orientation y="0.6268"/>
+		</Entity>
+		<Entity uid="157">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="73.44" z="297.62"/>
+			<Orientation y="0.8403"/>
+		</Entity>
+		<Entity uid="158">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="72.73" z="307.52"/>
+			<Orientation y="0.6503"/>
+		</Entity>
+		<Entity uid="159">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="74.73" z="319.21"/>
+			<Orientation y="2.8827"/>
+		</Entity>
+		<Entity uid="160">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="75.39" z="327.32"/>
+			<Orientation y="1.5004"/>
+		</Entity>
+		<Entity uid="161">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="72.66" z="336.84"/>
+			<Orientation y="5.2233"/>
+		</Entity>
+		<Entity uid="162">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="73.60" z="349.30"/>
+			<Orientation y="2.8921"/>
+		</Entity>
+		<Entity uid="163">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="71.09" z="360.87"/>
+			<Orientation y="5.9491"/>
+		</Entity>
+		<Entity uid="164">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="74.57" z="370.19"/>
+			<Orientation y="0.3931"/>
+		</Entity>
+		<Entity uid="165">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="70.15" z="385.87"/>
+			<Orientation y="4.3961"/>
+		</Entity>
+		<Entity uid="166">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="75.52" z="392.30"/>
+			<Orientation y="2.6168"/>
+		</Entity>
+		<Entity uid="167">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="70.74" z="405.16"/>
+			<Orientation y="2.5979"/>
+		</Entity>
+		<Entity uid="168">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="71.70" z="417.23"/>
+			<Orientation y="4.6788"/>
+		</Entity>
+		<Entity uid="169">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="73.64" z="428.30"/>
+			<Orientation y="1.2666"/>
+		</Entity>
+		<Entity uid="170">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="73.23" z="435.29"/>
+			<Orientation y="0.3285"/>
+		</Entity>
+		<Entity uid="171">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="73.43" z="447.41"/>
+			<Orientation y="2.9866"/>
+		</Entity>
+		<Entity uid="172">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="71.86" z="459.17"/>
+			<Orientation y="0.2983"/>
+		</Entity>
+		<Entity uid="173">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="72.38" z="470.92"/>
+			<Orientation y="4.8808"/>
+		</Entity>
+		<Entity uid="174">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="75.47" z="483.16"/>
+			<Orientation y="1.2486"/>
+		</Entity>
+		<Entity uid="175">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="71.17" z="495.37"/>
+			<Orientation y="3.6471"/>
+		</Entity>
+		<Entity uid="176">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="70.04" z="501.10"/>
+			<Orientation y="0.6102"/>
+		</Entity>
+		<Entity uid="177">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="71.91" z="514.56"/>
+			<Orientation y="2.8254"/>
+		</Entity>
+		<Entity uid="178">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="74.11" z="523.91"/>
+			<Orientation y="1.2070"/>
+		</Entity>
+		<Entity uid="179">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="73.55" z="536.26"/>
+			<Orientation y="6.2783"/>
+		</Entity>
+		<Entity uid="180">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="70.24" z="545.54"/>
+			<Orientation y="3.4294"/>
+		</Entity>
+		<Entity uid="181">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="71.79" z="560.57"/>
+			<Orientation y="5.6154"/>
+		</Entity>
+		<Entity uid="182">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="72.96" z="567.52"/>
+			<Orientation y="5.6353"/>
+		</Entity>
+		<Entity uid="183">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="84.51" z="237.98"/>
+			<Orientation y="0.6493"/>
+		</Entity>
+		<Entity uid="184">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="85.55" z="250.23"/>
+			<Orientation y="1.0611"/>
+		</Entity>
+		<Entity uid="185">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="84.69" z="263.66"/>
+			<Orientation y="1.5601"/>
+		</Entity>
+		<Entity uid="186">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="84.55" z="275.04"/>
+			<Orientation y="4.5578"/>
+		</Entity>
+		<Entity uid="187">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="86.75" z="284.87"/>
+			<Orientation y="0.2556"/>
+		</Entity>
+		<Entity uid="188">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="82.58" z="293.39"/>
+			<Orientation y="5.6801"/>
+		</Entity>
+		<Entity uid="189">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="83.38" z="307.14"/>
+			<Orientation y="5.1889"/>
+		</Entity>
+		<Entity uid="190">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="85.38" z="319.06"/>
+			<Orientation y="0.8017"/>
+		</Entity>
+		<Entity uid="191">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="84.65" z="325.40"/>
+			<Orientation y="5.0753"/>
+		</Entity>
+		<Entity uid="192">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="86.37" z="338.06"/>
+			<Orientation y="3.6695"/>
+		</Entity>
+		<Entity uid="193">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="81.26" z="351.55"/>
+			<Orientation y="0.5896"/>
+		</Entity>
+		<Entity uid="194">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="83.53" z="359.99"/>
+			<Orientation y="3.1761"/>
+		</Entity>
+		<Entity uid="195">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="86.50" z="370.24"/>
+			<Orientation y="1.8353"/>
+		</Entity>
+		<Entity uid="196">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="81.51" z="381.45"/>
+			<Orientation y="1.6872"/>
+		</Entity>
+		<Entity uid="197">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="85.17" z="394.73"/>
+			<Orientation y="0.0832"/>
+		</Entity>
+		<Entity uid="198">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="81.65" z="402.70"/>
+			<Orientation y="3.5576"/>
+		</Entity>
+		<Entity uid="199">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="85.59" z="417.32"/>
+			<Orientation y="5.6502"/>
+		</Entity>
+		<Entity uid="200">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="83.24" z="427.86"/>
+			<Orientation y="3.5081"/>
+		</Entity>
+		<Entity uid="201">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="83.80" z="438.89"/>
+			<Orientation y="3.5680"/>
+		</Entity>
+		<Entity uid="202">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="84.94" z="448.75"/>
+			<Orientation y="4.1921"/>
+		</Entity>
+		<Entity uid="203">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="85.54" z="461.74"/>
+			<Orientation y="6.1269"/>
+		</Entity>
+		<Entity uid="204">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="84.67" z="472.27"/>
+			<Orientation y="1.8684"/>
+		</Entity>
+		<Entity uid="205">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="81.09" z="480.31"/>
+			<Orientation y="0.2861"/>
+		</Entity>
+		<Entity uid="206">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="86.88" z="494.32"/>
+			<Orientation y="5.1822"/>
+		</Entity>
+		<Entity uid="207">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="82.75" z="501.50"/>
+			<Orientation y="1.0475"/>
+		</Entity>
+		<Entity uid="208">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="85.93" z="517.17"/>
+			<Orientation y="2.4966"/>
+		</Entity>
+		<Entity uid="209">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="83.13" z="524.22"/>
+			<Orientation y="4.9152"/>
+		</Entity>
+		<Entity uid="210">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="83.60" z="539.20"/>
+			<Orientation y="4.6797"/>
+		</Entity>
+		<Entity uid="211">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="86.59" z="547.39"/>
+			<Orientation y="6.0070"/>
+		</Entity>
+		<Entity uid="212">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="82.37" z="558.61"/>
+			<Orientation y="5.1693"/>
+		</Entity>
+		<Entity uid="213">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="82.51" z="572.22"/>
+			<Orientation y="0.2063"/>
+		</Entity>
+		<Entity uid="214">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="97.95" z="237.80"/>
+			<Orientation y="0.3446"/>
+		</Entity>
+		<Entity uid="215">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="96.97" z="253.14"/>
+			<Orientation y="1.3226"/>
+		</Entity>
+		<Entity uid="216">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="95.11" z="260.03"/>
+			<Orientation y="0.1697"/>
+		</Entity>
+		<Entity uid="217">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="93.55" z="271.41"/>
+			<Orientation y="2.6916"/>
+		</Entity>
+		<Entity uid="218">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="92.60" z="283.17"/>
+			<Orientation y="2.6066"/>
+		</Entity>
+		<Entity uid="219">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="92.65" z="297.48"/>
+			<Orientation y="3.3120"/>
+		</Entity>
+		<Entity uid="220">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="96.87" z="306.43"/>
+			<Orientation y="3.9321"/>
+		</Entity>
+		<Entity uid="221">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="94.99" z="315.34"/>
+			<Orientation y="5.5224"/>
+		</Entity>
+		<Entity uid="222">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="95.17" z="328.15"/>
+			<Orientation y="6.0661"/>
+		</Entity>
+		<Entity uid="223">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="92.47" z="336.63"/>
+			<Orientation y="6.0956"/>
+		</Entity>
+		<Entity uid="224">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="95.11" z="351.12"/>
+			<Orientation y="5.9702"/>
+		</Entity>
+		<Entity uid="225">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="95.50" z="362.14"/>
+			<Orientation y="0.6618"/>
+		</Entity>
+		<Entity uid="226">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="96.93" z="369.31"/>
+			<Orientation y="3.6129"/>
+		</Entity>
+		<Entity uid="227">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="93.93" z="381.44"/>
+			<Orientation y="3.0863"/>
+		</Entity>
+		<Entity uid="228">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="94.05" z="394.42"/>
+			<Orientation y="4.8095"/>
+		</Entity>
+		<Entity uid="229">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="93.55" z="407.84"/>
+			<Orientation y="2.5971"/>
+		</Entity>
+		<Entity uid="230">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="93.31" z="414.58"/>
+			<Orientation y="5.0936"/>
+		</Entity>
+		<Entity uid="231">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="95.66" z="429.33"/>
+			<Orientation y="5.0974"/>
+		</Entity>
+		<Entity uid="232">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="93.50" z="435.18"/>
+			<Orientation y="4.0657"/>
+		</Entity>
+		<Entity uid="233">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="92.77" z="450.21"/>
+			<Orientation y="0.7146"/>
+		</Entity>
+		<Entity uid="234">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="95.85" z="457.36"/>
+			<Orientation y="0.5613"/>
+		</Entity>
+		<Entity uid="235">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="97.43" z="471.32"/>
+			<Orientation y="5.9430"/>
+		</Entity>
+		<Entity uid="236">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="92.35" z="479.37"/>
+			<Orientation y="2.6485"/>
+		</Entity>
+		<Entity uid="237">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="94.32" z="495.98"/>
+			<Orientation y="5.0366"/>
+		</Entity>
+		<Entity uid="238">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="95.14" z="504.97"/>
+			<Orientation y="2.3057"/>
+		</Entity>
+		<Entity uid="239">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="94.57" z="517.09"/>
+			<Orientation y="4.8065"/>
+		</Entity>
+		<Entity uid="240">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="97.88" z="526.31"/>
+			<Orientation y="2.9733"/>
+		</Entity>
+		<Entity uid="241">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="96.84" z="534.66"/>
+			<Orientation y="5.6374"/>
+		</Entity>
+		<Entity uid="242">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="93.06" z="550.10"/>
+			<Orientation y="5.8546"/>
+		</Entity>
+		<Entity uid="243">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="97.93" z="559.65"/>
+			<Orientation y="5.9487"/>
+		</Entity>
+		<Entity uid="244">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="94.53" z="571.99"/>
+			<Orientation y="1.6358"/>
+		</Entity>
+		<Entity uid="245">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="105.09" z="242.68"/>
+			<Orientation y="0.6782"/>
+		</Entity>
+		<Entity uid="246">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="106.53" z="253.97"/>
+			<Orientation y="5.3601"/>
+		</Entity>
+		<Entity uid="247">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="108.10" z="263.09"/>
+			<Orientation y="2.4805"/>
+		</Entity>
+		<Entity uid="248">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="104.84" z="271.34"/>
+			<Orientation y="6.2164"/>
+		</Entity>
+		<Entity uid="249">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="108.33" z="284.75"/>
+			<Orientation y="2.7383"/>
+		</Entity>
+		<Entity uid="250">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="106.00" z="294.39"/>
+			<Orientation y="5.0885"/>
+		</Entity>
+		<Entity uid="251">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="105.04" z="307.24"/>
+			<Orientation y="1.1178"/>
+		</Entity>
+		<Entity uid="252">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="107.76" z="319.78"/>
+			<Orientation y="1.7488"/>
+		</Entity>
+		<Entity uid="253">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="108.22" z="325.07"/>
+			<Orientation y="5.7221"/>
+		</Entity>
+		<Entity uid="254">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="106.06" z="340.76"/>
+			<Orientation y="5.0277"/>
+		</Entity>
+		<Entity uid="255">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="106.47" z="347.16"/>
+			<Orientation y="4.3390"/>
+		</Entity>
+		<Entity uid="256">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="106.93" z="362.32"/>
+			<Orientation y="0.2714"/>
+		</Entity>
+		<Entity uid="257">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="107.13" z="371.55"/>
+			<Orientation y="5.7242"/>
+		</Entity>
+		<Entity uid="258">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="107.96" z="382.32"/>
+			<Orientation y="5.3965"/>
+		</Entity>
+		<Entity uid="259">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="106.99" z="393.60"/>
+			<Orientation y="4.0467"/>
+		</Entity>
+		<Entity uid="260">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="106.44" z="405.57"/>
+			<Orientation y="6.2560"/>
+		</Entity>
+		<Entity uid="261">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="104.53" z="415.70"/>
+			<Orientation y="5.3309"/>
+		</Entity>
+		<Entity uid="262">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="107.57" z="428.92"/>
+			<Orientation y="0.0924"/>
+		</Entity>
+		<Entity uid="263">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="104.38" z="437.51"/>
+			<Orientation y="1.5642"/>
+		</Entity>
+		<Entity uid="264">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="107.25" z="450.33"/>
+			<Orientation y="0.4766"/>
+		</Entity>
+		<Entity uid="265">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="103.35" z="459.83"/>
+			<Orientation y="5.9426"/>
+		</Entity>
+		<Entity uid="266">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="104.80" z="468.74"/>
+			<Orientation y="0.2299"/>
+		</Entity>
+		<Entity uid="267">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="108.21" z="483.67"/>
+			<Orientation y="5.3991"/>
+		</Entity>
+		<Entity uid="268">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="103.45" z="495.44"/>
+			<Orientation y="3.1824"/>
+		</Entity>
+		<Entity uid="269">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="108.58" z="502.61"/>
+			<Orientation y="6.1408"/>
+		</Entity>
+		<Entity uid="270">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="104.97" z="514.62"/>
+			<Orientation y="1.6981"/>
+		</Entity>
+		<Entity uid="271">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="106.16" z="525.17"/>
+			<Orientation y="5.3433"/>
+		</Entity>
+		<Entity uid="272">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="107.58" z="534.72"/>
+			<Orientation y="0.1469"/>
+		</Entity>
+		<Entity uid="273">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="105.91" z="548.72"/>
+			<Orientation y="5.4438"/>
+		</Entity>
+		<Entity uid="274">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="105.00" z="559.18"/>
+			<Orientation y="5.1014"/>
+		</Entity>
+		<Entity uid="275">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="103.02" z="572.27"/>
+			<Orientation y="4.5141"/>
+		</Entity>
+		<Entity uid="276">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="116.92" z="239.08"/>
+			<Orientation y="3.0999"/>
+		</Entity>
+		<Entity uid="277">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="115.47" z="251.37"/>
+			<Orientation y="1.3613"/>
+		</Entity>
+		<Entity uid="278">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="116.16" z="259.13"/>
+			<Orientation y="0.8419"/>
+		</Entity>
+		<Entity uid="279">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="119.70" z="273.92"/>
+			<Orientation y="2.6709"/>
+		</Entity>
+		<Entity uid="280">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="117.87" z="282.90"/>
+			<Orientation y="2.3343"/>
+		</Entity>
+		<Entity uid="281">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="117.22" z="292.70"/>
+			<Orientation y="1.4268"/>
+		</Entity>
+		<Entity uid="282">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="118.46" z="305.96"/>
+			<Orientation y="2.3428"/>
+		</Entity>
+		<Entity uid="283">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="115.76" z="318.82"/>
+			<Orientation y="2.4467"/>
+		</Entity>
+		<Entity uid="284">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="117.85" z="329.52"/>
+			<Orientation y="4.4818"/>
+		</Entity>
+		<Entity uid="285">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="119.10" z="336.94"/>
+			<Orientation y="4.1912"/>
+		</Entity>
+		<Entity uid="286">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="118.37" z="350.43"/>
+			<Orientation y="5.7510"/>
+		</Entity>
+		<Entity uid="287">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="119.45" z="362.57"/>
+			<Orientation y="0.3125"/>
+		</Entity>
+		<Entity uid="288">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="118.64" z="369.94"/>
+			<Orientation y="3.8201"/>
+		</Entity>
+		<Entity uid="289">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="115.33" z="382.28"/>
+			<Orientation y="2.8216"/>
+		</Entity>
+		<Entity uid="290">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="117.91" z="391.06"/>
+			<Orientation y="1.5166"/>
+		</Entity>
+		<Entity uid="291">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="118.47" z="405.49"/>
+			<Orientation y="6.0179"/>
+		</Entity>
+		<Entity uid="292">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="114.50" z="418.15"/>
+			<Orientation y="5.7223"/>
+		</Entity>
+		<Entity uid="293">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="115.94" z="427.43"/>
+			<Orientation y="1.3241"/>
+		</Entity>
+		<Entity uid="294">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="118.22" z="435.31"/>
+			<Orientation y="4.1122"/>
+		</Entity>
+		<Entity uid="295">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="117.23" z="446.92"/>
+			<Orientation y="1.7916"/>
+		</Entity>
+		<Entity uid="296">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="119.78" z="458.14"/>
+			<Orientation y="1.9434"/>
+		</Entity>
+		<Entity uid="297">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="119.16" z="472.12"/>
+			<Orientation y="3.8246"/>
+		</Entity>
+		<Entity uid="298">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="119.82" z="484.94"/>
+			<Orientation y="1.0651"/>
+		</Entity>
+		<Entity uid="299">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="114.48" z="493.51"/>
+			<Orientation y="1.6418"/>
+		</Entity>
+		<Entity uid="300">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="115.60" z="502.58"/>
+			<Orientation y="1.6391"/>
+		</Entity>
+		<Entity uid="301">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="115.31" z="515.44"/>
+			<Orientation y="5.6171"/>
+		</Entity>
+		<Entity uid="302">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="115.94" z="526.15"/>
+			<Orientation y="1.6189"/>
+		</Entity>
+		<Entity uid="303">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="115.83" z="538.15"/>
+			<Orientation y="1.8599"/>
+		</Entity>
+		<Entity uid="304">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="116.51" z="547.16"/>
+			<Orientation y="0.9094"/>
+		</Entity>
+		<Entity uid="305">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="116.59" z="561.17"/>
+			<Orientation y="4.5639"/>
+		</Entity>
+		<Entity uid="306">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="116.73" z="571.33"/>
+			<Orientation y="5.7781"/>
+		</Entity>
+		<Entity uid="307">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="130.10" z="237.34"/>
+			<Orientation y="6.2591"/>
+		</Entity>
+		<Entity uid="308">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="129.73" z="253.44"/>
+			<Orientation y="4.7346"/>
+		</Entity>
+		<Entity uid="309">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="128.67" z="261.32"/>
+			<Orientation y="2.1114"/>
+		</Entity>
+		<Entity uid="310">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="127.39" z="271.68"/>
+			<Orientation y="1.7037"/>
+		</Entity>
+		<Entity uid="311">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="126.54" z="281.70"/>
+			<Orientation y="1.6196"/>
+		</Entity>
+		<Entity uid="312">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="129.92" z="294.37"/>
+			<Orientation y="1.7878"/>
+		</Entity>
+		<Entity uid="313">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="130.24" z="307.03"/>
+			<Orientation y="5.6989"/>
+		</Entity>
+		<Entity uid="314">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="130.19" z="314.16"/>
+			<Orientation y="3.9660"/>
+		</Entity>
+		<Entity uid="315">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="128.35" z="327.64"/>
+			<Orientation y="0.6010"/>
+		</Entity>
+		<Entity uid="316">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="126.51" z="340.17"/>
+			<Orientation y="0.8400"/>
+		</Entity>
+		<Entity uid="317">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="127.27" z="350.36"/>
+			<Orientation y="1.0371"/>
+		</Entity>
+		<Entity uid="318">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="130.67" z="361.08"/>
+			<Orientation y="5.8248"/>
+		</Entity>
+		<Entity uid="319">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="130.97" z="372.11"/>
+			<Orientation y="3.4340"/>
+		</Entity>
+		<Entity uid="320">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="127.77" z="385.05"/>
+			<Orientation y="4.6731"/>
+		</Entity>
+		<Entity uid="321">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="130.86" z="391.30"/>
+			<Orientation y="5.2747"/>
+		</Entity>
+		<Entity uid="322">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="130.23" z="405.67"/>
+			<Orientation y="1.5895"/>
+		</Entity>
+		<Entity uid="323">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="126.45" z="415.36"/>
+			<Orientation y="0.0954"/>
+		</Entity>
+		<Entity uid="324">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="129.36" z="427.87"/>
+			<Orientation y="4.4161"/>
+		</Entity>
+		<Entity uid="325">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="125.09" z="439.05"/>
+			<Orientation y="5.8118"/>
+		</Entity>
+		<Entity uid="326">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="130.13" z="447.11"/>
+			<Orientation y="3.6360"/>
+		</Entity>
+		<Entity uid="327">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="128.03" z="460.68"/>
+			<Orientation y="3.4103"/>
+		</Entity>
+		<Entity uid="328">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="128.20" z="473.54"/>
+			<Orientation y="0.5397"/>
+		</Entity>
+		<Entity uid="329">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="126.30" z="482.33"/>
+			<Orientation y="4.5762"/>
+		</Entity>
+		<Entity uid="330">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="129.06" z="495.10"/>
+			<Orientation y="5.7639"/>
+		</Entity>
+		<Entity uid="331">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="126.18" z="502.13"/>
+			<Orientation y="3.7786"/>
+		</Entity>
+		<Entity uid="332">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="125.44" z="515.02"/>
+			<Orientation y="2.1811"/>
+		</Entity>
+		<Entity uid="333">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="128.88" z="524.21"/>
+			<Orientation y="2.9518"/>
+		</Entity>
+		<Entity uid="334">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="126.47" z="535.49"/>
+			<Orientation y="6.1943"/>
+		</Entity>
+		<Entity uid="335">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="130.32" z="550.92"/>
+			<Orientation y="6.2464"/>
+		</Entity>
+		<Entity uid="336">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="129.98" z="561.53"/>
+			<Orientation y="5.8757"/>
+		</Entity>
+		<Entity uid="337">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="126.57" z="567.29"/>
+			<Orientation y="2.0716"/>
+		</Entity>
+		<Entity uid="338">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="140.00" z="239.49"/>
+			<Orientation y="5.5643"/>
+		</Entity>
+		<Entity uid="339">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="138.30" z="253.72"/>
+			<Orientation y="5.1587"/>
+		</Entity>
+		<Entity uid="340">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="136.99" z="259.01"/>
+			<Orientation y="2.0937"/>
+		</Entity>
+		<Entity uid="341">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="138.86" z="274.23"/>
+			<Orientation y="3.1988"/>
+		</Entity>
+		<Entity uid="342">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="137.88" z="285.84"/>
+			<Orientation y="2.6076"/>
+		</Entity>
+		<Entity uid="343">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="140.12" z="297.75"/>
+			<Orientation y="0.1209"/>
+		</Entity>
+		<Entity uid="344">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="138.02" z="305.75"/>
+			<Orientation y="5.5069"/>
+		</Entity>
+		<Entity uid="345">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="139.54" z="317.22"/>
+			<Orientation y="3.8656"/>
+		</Entity>
+		<Entity uid="346">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="136.41" z="327.71"/>
+			<Orientation y="2.4562"/>
+		</Entity>
+		<Entity uid="347">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="140.41" z="337.51"/>
+			<Orientation y="6.2271"/>
+		</Entity>
+		<Entity uid="348">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="138.09" z="352.70"/>
+			<Orientation y="5.9598"/>
+		</Entity>
+		<Entity uid="349">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="141.67" z="358.49"/>
+			<Orientation y="5.3663"/>
+		</Entity>
+		<Entity uid="350">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="141.80" z="373.15"/>
+			<Orientation y="1.0210"/>
+		</Entity>
+		<Entity uid="351">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="137.20" z="382.55"/>
+			<Orientation y="5.5769"/>
+		</Entity>
+		<Entity uid="352">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="140.79" z="396.03"/>
+			<Orientation y="4.5538"/>
+		</Entity>
+		<Entity uid="353">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="138.57" z="406.67"/>
+			<Orientation y="6.1588"/>
+		</Entity>
+		<Entity uid="354">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="141.76" z="418.54"/>
+			<Orientation y="0.7170"/>
+		</Entity>
+		<Entity uid="355">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="137.24" z="428.02"/>
+			<Orientation y="3.7288"/>
+		</Entity>
+		<Entity uid="356">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="138.78" z="435.93"/>
+			<Orientation y="4.3143"/>
+		</Entity>
+		<Entity uid="357">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="137.75" z="451.51"/>
+			<Orientation y="1.4120"/>
+		</Entity>
+		<Entity uid="358">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="137.85" z="458.36"/>
+			<Orientation y="0.5564"/>
+		</Entity>
+		<Entity uid="359">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="136.89" z="473.26"/>
+			<Orientation y="3.3300"/>
+		</Entity>
+		<Entity uid="360">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="141.58" z="481.84"/>
+			<Orientation y="3.4205"/>
+		</Entity>
+		<Entity uid="361">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="141.56" z="494.70"/>
+			<Orientation y="1.4756"/>
+		</Entity>
+		<Entity uid="362">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="139.12" z="505.73"/>
+			<Orientation y="0.3852"/>
+		</Entity>
+		<Entity uid="363">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="139.94" z="515.71"/>
+			<Orientation y="2.8394"/>
+		</Entity>
+		<Entity uid="364">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="140.93" z="528.56"/>
+			<Orientation y="1.6558"/>
+		</Entity>
+		<Entity uid="365">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="139.91" z="538.23"/>
+			<Orientation y="1.0464"/>
+		</Entity>
+		<Entity uid="366">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="136.76" z="548.19"/>
+			<Orientation y="1.3788"/>
+		</Entity>
+		<Entity uid="367">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="138.85" z="561.98"/>
+			<Orientation y="3.6703"/>
+		</Entity>
+		<Entity uid="368">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="141.48" z="567.31"/>
+			<Orientation y="6.1521"/>
+		</Entity>
+		<Entity uid="369">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="147.65" z="238.10"/>
+			<Orientation y="0.7281"/>
+		</Entity>
+		<Entity uid="370">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="150.83" z="248.03"/>
+			<Orientation y="5.4727"/>
+		</Entity>
+		<Entity uid="371">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="152.59" z="262.94"/>
+			<Orientation y="4.5001"/>
+		</Entity>
+		<Entity uid="372">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="152.20" z="273.13"/>
+			<Orientation y="3.2403"/>
+		</Entity>
+		<Entity uid="373">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="152.95" z="282.95"/>
+			<Orientation y="1.3232"/>
+		</Entity>
+		<Entity uid="374">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="149.54" z="292.34"/>
+			<Orientation y="5.7508"/>
+		</Entity>
+		<Entity uid="375">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="152.35" z="304.56"/>
+			<Orientation y="2.9518"/>
+		</Entity>
+		<Entity uid="376">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="150.89" z="317.49"/>
+			<Orientation y="2.2676"/>
+		</Entity>
+		<Entity uid="377">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="150.21" z="329.74"/>
+			<Orientation y="5.4153"/>
+		</Entity>
+		<Entity uid="378">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="149.40" z="341.58"/>
+			<Orientation y="1.7010"/>
+		</Entity>
+		<Entity uid="379">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="152.55" z="352.37"/>
+			<Orientation y="3.9829"/>
+		</Entity>
+		<Entity uid="380">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="150.20" z="359.49"/>
+			<Orientation y="2.6333"/>
+		</Entity>
+		<Entity uid="381">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="150.57" z="370.47"/>
+			<Orientation y="0.0178"/>
+		</Entity>
+		<Entity uid="382">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="147.45" z="380.78"/>
+			<Orientation y="1.1790"/>
+		</Entity>
+		<Entity uid="383">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="152.62" z="392.22"/>
+			<Orientation y="3.9184"/>
+		</Entity>
+		<Entity uid="384">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="152.51" z="406.80"/>
+			<Orientation y="0.7756"/>
+		</Entity>
+		<Entity uid="385">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="147.53" z="414.06"/>
+			<Orientation y="0.2755"/>
+		</Entity>
+		<Entity uid="386">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="148.52" z="429.33"/>
+			<Orientation y="3.6000"/>
+		</Entity>
+		<Entity uid="387">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="148.80" z="437.92"/>
+			<Orientation y="6.0129"/>
+		</Entity>
+		<Entity uid="388">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="151.10" z="449.66"/>
+			<Orientation y="4.3304"/>
+		</Entity>
+		<Entity uid="389">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="151.00" z="460.22"/>
+			<Orientation y="6.0669"/>
+		</Entity>
+		<Entity uid="390">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="150.87" z="469.71"/>
+			<Orientation y="1.7579"/>
+		</Entity>
+		<Entity uid="391">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="152.68" z="479.36"/>
+			<Orientation y="3.9980"/>
+		</Entity>
+		<Entity uid="392">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="148.70" z="495.96"/>
+			<Orientation y="3.1133"/>
+		</Entity>
+		<Entity uid="393">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="147.60" z="504.91"/>
+			<Orientation y="5.2038"/>
+		</Entity>
+		<Entity uid="394">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="149.53" z="516.26"/>
+			<Orientation y="4.3450"/>
+		</Entity>
+		<Entity uid="395">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="150.85" z="527.50"/>
+			<Orientation y="5.2138"/>
+		</Entity>
+		<Entity uid="396">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="151.77" z="534.36"/>
+			<Orientation y="0.7461"/>
+		</Entity>
+		<Entity uid="397">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="149.90" z="548.46"/>
+			<Orientation y="0.6385"/>
+		</Entity>
+		<Entity uid="398">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="152.07" z="560.31"/>
+			<Orientation y="2.2811"/>
+		</Entity>
+		<Entity uid="399">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="149.66" z="572.59"/>
+			<Orientation y="0.1488"/>
+		</Entity>
+		<Entity uid="400">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="160.44" z="239.67"/>
+			<Orientation y="5.4106"/>
+		</Entity>
+		<Entity uid="401">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="161.60" z="253.58"/>
+			<Orientation y="3.1243"/>
+		</Entity>
+		<Entity uid="402">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="160.04" z="261.06"/>
+			<Orientation y="5.3202"/>
+		</Entity>
+		<Entity uid="403">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="158.66" z="272.23"/>
+			<Orientation y="1.6117"/>
+		</Entity>
+		<Entity uid="404">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="163.11" z="285.90"/>
+			<Orientation y="0.0425"/>
+		</Entity>
+		<Entity uid="405">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="158.52" z="294.51"/>
+			<Orientation y="4.1421"/>
+		</Entity>
+		<Entity uid="406">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="161.28" z="303.66"/>
+			<Orientation y="3.8992"/>
+		</Entity>
+		<Entity uid="407">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="162.13" z="316.16"/>
+			<Orientation y="3.2341"/>
+		</Entity>
+		<Entity uid="408">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="163.59" z="326.50"/>
+			<Orientation y="4.7489"/>
+		</Entity>
+		<Entity uid="409">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="163.70" z="336.61"/>
+			<Orientation y="2.0968"/>
+		</Entity>
+		<Entity uid="410">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="162.04" z="350.59"/>
+			<Orientation y="5.3677"/>
+		</Entity>
+		<Entity uid="411">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="158.48" z="362.40"/>
+			<Orientation y="4.2370"/>
+		</Entity>
+		<Entity uid="412">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="159.82" z="369.01"/>
+			<Orientation y="2.7136"/>
+		</Entity>
+		<Entity uid="413">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="159.75" z="382.83"/>
+			<Orientation y="3.1858"/>
+		</Entity>
+		<Entity uid="414">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="163.98" z="391.75"/>
+			<Orientation y="5.5417"/>
+		</Entity>
+		<Entity uid="415">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="160.49" z="402.74"/>
+			<Orientation y="3.2270"/>
+		</Entity>
+		<Entity uid="416">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="161.62" z="414.30"/>
+			<Orientation y="2.8154"/>
+		</Entity>
+		<Entity uid="417">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="162.34" z="427.22"/>
+			<Orientation y="3.6394"/>
+		</Entity>
+		<Entity uid="418">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="158.99" z="436.71"/>
+			<Orientation y="4.7047"/>
+		</Entity>
+		<Entity uid="419">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="162.23" z="447.29"/>
+			<Orientation y="2.7038"/>
+		</Entity>
+		<Entity uid="420">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="162.57" z="460.83"/>
+			<Orientation y="5.9687"/>
+		</Entity>
+		<Entity uid="421">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="161.17" z="472.34"/>
+			<Orientation y="3.0661"/>
+		</Entity>
+		<Entity uid="422">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="159.57" z="479.04"/>
+			<Orientation y="1.4779"/>
+		</Entity>
+		<Entity uid="423">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="161.03" z="495.98"/>
+			<Orientation y="0.3337"/>
+		</Entity>
+		<Entity uid="424">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="159.74" z="503.26"/>
+			<Orientation y="4.3329"/>
+		</Entity>
+		<Entity uid="425">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="161.18" z="516.49"/>
+			<Orientation y="5.1336"/>
+		</Entity>
+		<Entity uid="426">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="163.09" z="525.94"/>
+			<Orientation y="2.1187"/>
+		</Entity>
+		<Entity uid="427">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="160.39" z="536.85"/>
+			<Orientation y="6.0622"/>
+		</Entity>
+		<Entity uid="428">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="162.22" z="545.78"/>
+			<Orientation y="5.0359"/>
+		</Entity>
+		<Entity uid="429">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="162.43" z="558.25"/>
+			<Orientation y="2.8933"/>
+		</Entity>
+		<Entity uid="430">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="161.92" z="572.17"/>
+			<Orientation y="6.1695"/>
+		</Entity>
+		<Entity uid="431">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="172.34" z="241.61"/>
+			<Orientation y="1.0434"/>
+		</Entity>
+		<Entity uid="432">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="171.24" z="249.40"/>
+			<Orientation y="0.4480"/>
+		</Entity>
+		<Entity uid="433">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="172.05" z="260.79"/>
+			<Orientation y="4.9285"/>
+		</Entity>
+		<Entity uid="434">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="169.17" z="270.64"/>
+			<Orientation y="1.3253"/>
+		</Entity>
+		<Entity uid="435">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="173.79" z="283.56"/>
+			<Orientation y="2.9662"/>
+		</Entity>
+		<Entity uid="436">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="169.12" z="294.16"/>
+			<Orientation y="1.3057"/>
+		</Entity>
+		<Entity uid="437">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="172.46" z="307.19"/>
+			<Orientation y="2.6329"/>
+		</Entity>
+		<Entity uid="438">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="170.72" z="318.71"/>
+			<Orientation y="0.1491"/>
+		</Entity>
+		<Entity uid="439">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="170.49" z="327.14"/>
+			<Orientation y="0.7317"/>
+		</Entity>
+		<Entity uid="440">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="171.02" z="336.60"/>
+			<Orientation y="0.9991"/>
+		</Entity>
+		<Entity uid="441">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="169.32" z="351.72"/>
+			<Orientation y="2.0656"/>
+		</Entity>
+		<Entity uid="442">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="169.88" z="359.82"/>
+			<Orientation y="5.7170"/>
+		</Entity>
+		<Entity uid="443">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="173.21" z="370.72"/>
+			<Orientation y="5.1915"/>
+		</Entity>
+		<Entity uid="444">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="169.52" z="382.77"/>
+			<Orientation y="1.4693"/>
+		</Entity>
+		<Entity uid="445">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="169.37" z="394.76"/>
+			<Orientation y="2.7800"/>
+		</Entity>
+		<Entity uid="446">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="172.62" z="402.13"/>
+			<Orientation y="0.1213"/>
+		</Entity>
+		<Entity uid="447">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="170.53" z="416.14"/>
+			<Orientation y="2.5477"/>
+		</Entity>
+		<Entity uid="448">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="170.92" z="426.38"/>
+			<Orientation y="5.3602"/>
+		</Entity>
+		<Entity uid="449">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="173.65" z="440.27"/>
+			<Orientation y="4.5229"/>
+		</Entity>
+		<Entity uid="450">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="172.67" z="448.49"/>
+			<Orientation y="3.4682"/>
+		</Entity>
+		<Entity uid="451">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="171.99" z="458.49"/>
+			<Orientation y="3.4898"/>
+		</Entity>
+		<Entity uid="452">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="172.56" z="471.01"/>
+			<Orientation y="1.6627"/>
+		</Entity>
+		<Entity uid="453">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="170.81" z="481.77"/>
+			<Orientation y="4.9914"/>
+		</Entity>
+		<Entity uid="454">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="171.20" z="495.26"/>
+			<Orientation y="2.5227"/>
+		</Entity>
+		<Entity uid="455">
+			<Template>gaia/tree/euro_birch</Template>
+			<Player>0</Player>
+			<Position x="170.19" z="502.96"/>
+			<Orientation y="4.8664"/>
+		</Entity>
+		<Entity uid="456">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="174.97" z="515.51"/>
+			<Orientation y="5.7314"/>
+		</Entity>
+		<Entity uid="457">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="170.00" z="527.62"/>
+			<Orientation y="6.0567"/>
+		</Entity>
+		<Entity uid="458">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="169.97" z="539.57"/>
+			<Orientation y="3.2806"/>
+		</Entity>
+		<Entity uid="459">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="173.25" z="547.78"/>
+			<Orientation y="4.6948"/>
+		</Entity>
+		<Entity uid="460">
+			<Template>gaia/tree/poplar</Template>
+			<Player>0</Player>
+			<Position x="170.49" z="560.71"/>
+			<Orientation y="4.8821"/>
+		</Entity>
+		<Entity uid="461">
+			<Template>gaia/tree/poplar_lombardy</Template>
+			<Player>0</Player>
+			<Position x="170.89" z="570.87"/>
+			<Orientation y="2.0569"/>
+		</Entity>
+		<Entity uid="462">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="225.19" z="79.02"/>
+			<Orientation y="4.1471"/>
+		</Entity>
+		<Entity uid="463">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="82.63" z="96.80"/>
+			<Orientation y="3.6273"/>
+		</Entity>
+		<Entity uid="464">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="81.10" z="145.08"/>
+			<Orientation y="2.4186"/>
+		</Entity>
+		<Entity uid="465">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="512.06" z="128.36"/>
+			<Orientation y="2.6002"/>
+		</Entity>
+		<Entity uid="466">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="367.23" z="171.50"/>
+			<Orientation y="3.9278"/>
+		</Entity>
+		<Entity uid="467">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="75.88" z="46.90"/>
+			<Orientation y="4.5134"/>
+		</Entity>
+		<Entity uid="468">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="390.73" z="188.26"/>
+			<Orientation y="0.0021"/>
+		</Entity>
+		<Entity uid="469">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="552.43" z="128.55"/>
+			<Orientation y="5.6053"/>
+		</Entity>
+		<Entity uid="470">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="133.03" z="137.02"/>
+			<Orientation y="1.9065"/>
+		</Entity>
+		<Entity uid="471">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="564.63" z="191.83"/>
+			<Orientation y="1.3517"/>
+		</Entity>
+		<Entity uid="472">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="657.65" z="157.85"/>
+			<Orientation y="6.1667"/>
+		</Entity>
+		<Entity uid="473">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="381.28" z="157.03"/>
+			<Orientation y="2.8595"/>
+		</Entity>
+		<Entity uid="474">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="115.43" z="84.88"/>
+			<Orientation y="0.5871"/>
+		</Entity>
+		<Entity uid="475">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="192.59" z="120.11"/>
+			<Orientation y="4.6953"/>
+		</Entity>
+		<Entity uid="476">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="387.42" z="48.29"/>
+			<Orientation y="0.6426"/>
+		</Entity>
+		<Entity uid="477">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="705.50" z="196.21"/>
+			<Orientation y="0.7539"/>
+		</Entity>
+		<Entity uid="478">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="374.76" z="169.53"/>
+			<Orientation y="5.7344"/>
+		</Entity>
+		<Entity uid="479">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="163.04" z="76.38"/>
+			<Orientation y="3.3464"/>
+		</Entity>
+		<Entity uid="480">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="539.03" z="105.51"/>
+			<Orientation y="5.3177"/>
+		</Entity>
+		<Entity uid="481">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="324.00" z="138.27"/>
+			<Orientation y="1.8464"/>
+		</Entity>
+		<Entity uid="482">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="703.34" z="41.09"/>
+			<Orientation y="4.5532"/>
+		</Entity>
+		<Entity uid="483">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="123.63" z="90.89"/>
+			<Orientation y="0.9392"/>
+		</Entity>
+		<Entity uid="484">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="525.04" z="85.93"/>
+			<Orientation y="2.6384"/>
+		</Entity>
+		<Entity uid="485">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="411.85" z="140.99"/>
+			<Orientation y="5.7442"/>
+		</Entity>
+		<Entity uid="486">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="532.37" z="104.75"/>
+			<Orientation y="3.2139"/>
+		</Entity>
+		<Entity uid="487">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="177.37" z="114.53"/>
+			<Orientation y="3.3551"/>
+		</Entity>
+		<Entity uid="488">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="648.32" z="190.07"/>
+			<Orientation y="1.9808"/>
+		</Entity>
+		<Entity uid="489">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="302.78" z="83.70"/>
+			<Orientation y="5.2506"/>
+		</Entity>
+		<Entity uid="490">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="270.11" z="41.69"/>
+			<Orientation y="0.6479"/>
+		</Entity>
+		<Entity uid="491">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="204.56" z="195.69"/>
+			<Orientation y="1.4743"/>
+		</Entity>
+		<Entity uid="492">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="470.64" z="69.76"/>
+			<Orientation y="1.4041"/>
+		</Entity>
+		<Entity uid="493">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="582.46" z="62.60"/>
+			<Orientation y="3.8308"/>
+		</Entity>
+		<Entity uid="494">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="625.02" z="66.96"/>
+			<Orientation y="1.2039"/>
+		</Entity>
+		<Entity uid="495">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="43.25" z="78.32"/>
+			<Orientation y="2.9065"/>
+		</Entity>
+		<Entity uid="496">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="501.11" z="135.00"/>
+			<Orientation y="5.4498"/>
+		</Entity>
+		<Entity uid="497">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="593.08" z="150.91"/>
+			<Orientation y="5.2140"/>
+		</Entity>
+		<Entity uid="498">
+			<Template>gaia/tree/bush_steppe_01</Template>
+			<Player>0</Player>
+			<Position x="548.61" z="97.33"/>
+			<Orientation y="4.8884"/>
+		</Entity>
+		<Entity uid="499">
+			<Template>gaia/tree/bush_steppe_03</Template>
+			<Player>0</Player>
+			<Position x="656.61" z="120.30"/>
+			<Orientation y="3.4619"/>
+		</Entity>
+		<Entity uid="500">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="671.02" z="75.59"/>
+			<Orientation y="4.8754"/>
+		</Entity>
+		<Entity uid="501">
+			<Template>gaia/tree/bush_steppe_02</Template>
+			<Player>0</Player>
+			<Position x="185.10" z="184.37"/>
+			<Orientation y="1.5490"/>
+		</Entity>
+		<Entity uid="502">
+			<Template>gaia/rock/alpine_large</Template>
+			<Player>0</Player>
+			<Position x="650.00" z="520.00"/>
+			<Orientation y="3.9703"/>
+		</Entity>
+		<Entity uid="503">
+			<Template>gaia/ore/temperate_large</Template>
+			<Player>0</Player>
+			<Position x="680.00" z="450.00"/>
+			<Orientation y="3.6812"/>
+		</Entity>
+		<Entity uid="504">
+			<Template>gaia/rock/alpine_large</Template>
+			<Player>0</Player>
+			<Position x="650.00" z="360.00"/>
+			<Orientation y="1.9911"/>
+		</Entity>
+		<Entity uid="505">
+			<Template>gaia/ore/temperate_large</Template>
+			<Player>0</Player>
+			<Position x="680.00" z="290.00"/>
+			<Orientation y="4.1645"/>
+		</Entity>
+		<Entity uid="506">
+			<Template>gaia/fruit/berry_03</Template>
+			<Player>0</Player>
+			<Position x="580.00" z="560.00"/>
+			<Orientation y="0.0326"/>
+		</Entity>
+		<Entity uid="507">
+			<Template>gaia/fruit/berry_03</Template>
+			<Player>0</Player>
+			<Position x="587.00" z="560.00"/>
+			<Orientation y="0.0817"/>
+		</Entity>
+		<Entity uid="508">
+			<Template>gaia/fruit/berry_03</Template>
+			<Player>0</Player>
+			<Position x="594.00" z="560.00"/>
+			<Orientation y="3.7391"/>
+		</Entity>
+		<Entity uid="509">
+			<Template>gaia/fruit/berry_03</Template>
+			<Player>0</Player>
+			<Position x="580.00" z="553.00"/>
+			<Orientation y="5.3476"/>
+		</Entity>
+		<Entity uid="510">
+			<Template>gaia/fruit/berry_03</Template>
+			<Player>0</Player>
+			<Position x="587.00" z="553.00"/>
+			<Orientation y="3.4400"/>
+		</Entity>
+		<Entity uid="511">
+			<Template>gaia/fruit/berry_03</Template>
+			<Player>0</Player>
+			<Position x="594.00" z="553.00"/>
+			<Orientation y="0.5376"/>
+		</Entity>
+		<Entity uid="512">
+			<Template>gaia/fauna_horse</Template>
+			<Player>0</Player>
+			<Position x="669.02" z="233.01"/>
+			<Orientation y="4.0407"/>
+		</Entity>
+		<Entity uid="513">
+			<Template>gaia/fauna_horse</Template>
+			<Player>0</Player>
+			<Position x="633.20" z="152.75"/>
+			<Orientation y="5.1258"/>
+		</Entity>
+		<Entity uid="514">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="682.04" z="191.08"/>
+			<Orientation y="0.8441"/>
+		</Entity>
+		<Entity uid="515">
+			<Template>gaia/fauna_horse</Template>
+			<Player>0</Player>
+			<Position x="719.84" z="134.51"/>
+			<Orientation y="0.0473"/>
+		</Entity>
+		<Entity uid="516">
+			<Template>gaia/fauna_horse</Template>
+			<Player>0</Player>
+			<Position x="706.37" z="149.95"/>
+			<Orientation y="6.2749"/>
+		</Entity>
+		<Entity uid="517">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="593.29" z="122.09"/>
+			<Orientation y="1.4742"/>
+		</Entity>
+		<Entity uid="518">
+			<Template>gaia/fauna_horse</Template>
+			<Player>0</Player>
+			<Position x="701.43" z="163.58"/>
+			<Orientation y="0.4078"/>
+		</Entity>
+		<Entity uid="519">
+			<Template>gaia/fauna_horse</Template>
+			<Player>0</Player>
+			<Position x="642.47" z="217.97"/>
+			<Orientation y="4.4792"/>
+		</Entity>
+		<Entity uid="520">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="670.05" z="142.94"/>
+			<Orientation y="1.3536"/>
+		</Entity>
+		<Entity uid="521">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="116.63" z="697.10"/>
+			<Orientation y="2.7780"/>
+		</Entity>
+		<Entity uid="522">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="185.71" z="697.26"/>
+			<Orientation y="5.6040"/>
+		</Entity>
+		<Entity uid="523">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="229.75" z="688.84"/>
+			<Orientation y="1.9252"/>
+		</Entity>
+		<Entity uid="524">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="300.77" z="706.89"/>
+			<Orientation y="3.6255"/>
+		</Entity>
+		<Entity uid="525">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="358.28" z="690.03"/>
+			<Orientation y="5.7380"/>
+		</Entity>
+		<Entity uid="526">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="402.52" z="729.69"/>
+			<Orientation y="5.3317"/>
+		</Entity>
+		<Entity uid="527">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="467.63" z="718.72"/>
+			<Orientation y="1.1215"/>
+		</Entity>
+		<Entity uid="528">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="526.88" z="683.53"/>
+			<Orientation y="0.4085"/>
+		</Entity>
+		<Entity uid="529">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="577.73" z="688.60"/>
+			<Orientation y="5.9778"/>
+		</Entity>
+		<Entity uid="530">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="644.61" z="682.24"/>
+			<Orientation y="1.4482"/>
+		</Entity>
+	</Entities>
+	<Paths/>
+</Scenario>

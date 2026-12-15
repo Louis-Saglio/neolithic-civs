@@ -1,0 +1,3237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scenario version="7">
+	<Environment>
+		<SkySet>sunny</SkySet>
+		<SunColor r="1.0" g="0.93" b="0.8"/>
+		<SunElevation angle="0.68"/>
+		<SunRotation angle="-0.9"/>
+		<AmbientColor r="0.42" g="0.45" b="0.5"/>
+		<Fog>
+			<FogFactor>0.0015</FogFactor>
+			<FogThickness>0.2</FogThickness>
+			<FogColor r="0.8" g="0.82" b="0.85"/>
+		</Fog>
+		<Water>
+			<WaterBody>
+				<Type>ocean</Type>
+				<Color r="0.3" g="0.35" b="0.7"/>
+				<Tint r="0.28" g="0.3" b="0.59"/>
+				<Height>17.0</Height>
+				<Waviness>3</Waviness>
+				<Murkiness>0.6</Murkiness>
+				<WindAngle>0</WindAngle>
+			</WaterBody>
+		</Water>
+		<Postproc>
+			<Brightness>0</Brightness>
+			<Contrast>1</Contrast>
+			<Saturation>1</Saturation>
+			<Bloom>0.15</Bloom>
+			<PostEffect>hdr</PostEffect>
+		</Postproc>
+	</Environment>
+	<Camera>
+		<Position x="384.0" y="70.0" z="383.5"/>
+		<Rotation angle="0"/>
+		<Declination angle="0.610865"/>
+	</Camera>
+	<ScriptSettings><![CDATA[
+{
+  "CircularMap": false,
+  "Description": "Every building and every unit of Cardial, with 100,000 of each resource, to try them out. No victory condition.",
+  "Keywords": [
+    "demo"
+  ],
+  "LockTeams": false,
+  "Name": "Sandbox - Cardial",
+  "PlayerData": [
+    null,
+    {
+      "Civ": "card",
+      "Color": {
+        "r": 46,
+        "g": 92,
+        "b": 230
+      },
+      "Name": "Cardial",
+      "Resources": {
+        "food": 100000,
+        "wood": 100000,
+        "stone": 100000,
+        "metal": 100000
+      },
+      "StartingCamera": {
+        "Position": {
+          "x": 384.0,
+          "y": 20.0,
+          "z": 453.5
+        },
+        "Rotation": {
+          "x": 35,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "Team": -1
+    }
+  ],
+  "RevealMap": false,
+  "VictoryConditions": [],
+  "Preview": "sandbox_card.png"
+}
+]]></ScriptSettings>
+	<Entities>
+		<Entity uid="10">
+			<Template>structures/card/clay_pits</Template>
+			<Player>1</Player>
+			<Position x="280.00" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="11">
+			<Template>structures/card/fold</Template>
+			<Player>1</Player>
+			<Position x="308.00" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="12">
+			<Template>structures/card/knapping_workshop</Template>
+			<Player>1</Player>
+			<Position x="335.00" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="13">
+			<Template>structures/card/bowyer</Template>
+			<Player>1</Player>
+			<Position x="360.50" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="14">
+			<Template>structures/card/rock_shelter</Template>
+			<Player>1</Player>
+			<Position x="384.50" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="15">
+			<Template>structures/card/pioneer_camp</Template>
+			<Player>1</Player>
+			<Position x="407.00" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="16">
+			<Template>structures/card/platform_hut</Template>
+			<Player>1</Player>
+			<Position x="428.00" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="17">
+			<Template>structures/card/lookout</Template>
+			<Player>1</Player>
+			<Position x="449.00" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="18">
+			<Template>structures/card/storage_pits</Template>
+			<Player>1</Player>
+			<Position x="471.00" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="19">
+			<Template>structures/card/house</Template>
+			<Player>1</Player>
+			<Position x="492.00" z="521.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="20">
+			<Template>structures/card/cave_sanctuary</Template>
+			<Player>1</Player>
+			<Position x="306.50" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="21">
+			<Template>structures/card/exchange_ground</Template>
+			<Player>1</Player>
+			<Position x="340.50" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="22">
+			<Template>structures/card/civil_centre</Template>
+			<Player>1</Player>
+			<Position x="376.00" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="23">
+			<Template>structures/card/wonder</Template>
+			<Player>1</Player>
+			<Position x="419.50" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="24">
+			<Template>structures/card/field</Template>
+			<Player>1</Player>
+			<Position x="461.50" z="480.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="25">
+			<Template>structures/card/work_camp</Template>
+			<Player>1</Player>
+			<Position x="334.00" z="443.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="26">
+			<Template>structures/card/palisade_gate</Template>
+			<Player>1</Player>
+			<Position x="356.00" z="443.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="27">
+			<Template>structures/card/palisade_long</Template>
+			<Player>1</Player>
+			<Position x="381.00" z="443.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="28">
+			<Template>structures/card/palisade_medium</Template>
+			<Player>1</Player>
+			<Position x="403.50" z="443.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="29">
+			<Template>structures/card/palisade_tower</Template>
+			<Player>1</Player>
+			<Position x="421.00" z="443.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="30">
+			<Template>structures/card/palisade_short</Template>
+			<Player>1</Player>
+			<Position x="436.00" z="443.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="31">
+			<Template>structures/card/canoe_landing</Template>
+			<Player>1</Player>
+			<Position x="384.00" z="599.00"/>
+			<Orientation y="0.0000"/>
+		</Entity>
+		<Entity uid="32">
+			<Template>units/card/hero_draga_archer</Template>
+			<Player>1</Player>
+			<Position x="378.00" z="415.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="33">
+			<Template>units/card/hero_elder_sarsa</Template>
+			<Player>1</Player>
+			<Position x="384.00" z="415.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="34">
+			<Template>units/card/hero_voyage_leader</Template>
+			<Player>1</Player>
+			<Position x="390.00" z="415.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="35">
+			<Template>units/card/champion_bow</Template>
+			<Player>1</Player>
+			<Position x="381.00" z="402.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="36">
+			<Template>units/card/champion_spear</Template>
+			<Player>1</Player>
+			<Position x="387.00" z="402.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="37">
+			<Template>units/card/infantry_axe_a</Template>
+			<Player>1</Player>
+			<Position x="351.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="38">
+			<Template>units/card/infantry_axe_b</Template>
+			<Player>1</Player>
+			<Position x="357.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="39">
+			<Template>units/card/infantry_axe_e</Template>
+			<Player>1</Player>
+			<Position x="363.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="40">
+			<Template>units/card/infantry_bow_a</Template>
+			<Player>1</Player>
+			<Position x="369.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="41">
+			<Template>units/card/infantry_bow_b</Template>
+			<Player>1</Player>
+			<Position x="375.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="42">
+			<Template>units/card/infantry_bow_e</Template>
+			<Player>1</Player>
+			<Position x="381.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="43">
+			<Template>units/card/infantry_javelin_a</Template>
+			<Player>1</Player>
+			<Position x="387.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="44">
+			<Template>units/card/infantry_javelin_b</Template>
+			<Player>1</Player>
+			<Position x="393.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="45">
+			<Template>units/card/infantry_javelin_e</Template>
+			<Player>1</Player>
+			<Position x="399.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="46">
+			<Template>units/card/infantry_spear_a</Template>
+			<Player>1</Player>
+			<Position x="405.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="47">
+			<Template>units/card/infantry_spear_b</Template>
+			<Player>1</Player>
+			<Position x="411.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="48">
+			<Template>units/card/infantry_spear_e</Template>
+			<Player>1</Player>
+			<Position x="417.00" z="389.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="49">
+			<Template>units/card/cattle</Template>
+			<Player>1</Player>
+			<Position x="376.50" z="376.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="50">
+			<Template>units/card/goat</Template>
+			<Player>1</Player>
+			<Position x="381.50" z="376.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="51">
+			<Template>units/card/herd_dog</Template>
+			<Player>1</Player>
+			<Position x="386.50" z="376.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="52">
+			<Template>units/card/sheep</Template>
+			<Player>1</Player>
+			<Position x="391.50" z="376.00"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="53">
+			<Template>units/card/support_female_citizen</Template>
+			<Player>1</Player>
+			<Position x="378.00" z="362.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="54">
+			<Template>units/card/support_healer</Template>
+			<Player>1</Player>
+			<Position x="384.00" z="362.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="55">
+			<Template>units/card/support_trader</Template>
+			<Player>1</Player>
+			<Position x="390.00" z="362.50"/>
+			<Orientation y="3.1416"/>
+		</Entity>
+		<Entity uid="56">
+			<Template>units/card/ship_dugout</Template>
+			<Player>1</Player>
+			<Position x="364.00" z="639.00"/>
+			<Orientation y="0.0000"/>
+		</Entity>
+		<Entity uid="57">
+			<Template>units/card/ship_fishing</Template>
+			<Player>1</Player>
+			<Position x="384.00" z="639.00"/>
+			<Orientation y="0.0000"/>
+		</Entity>
+		<Entity uid="58">
+			<Template>units/card/ship_merchant</Template>
+			<Player>1</Player>
+			<Position x="404.00" z="639.00"/>
+			<Orientation y="0.0000"/>
+		</Entity>
+		<Entity uid="59">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="41.58" z="239.84"/>
+			<Orientation y="3.3936"/>
+		</Entity>
+		<Entity uid="60">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="41.52" z="249.96"/>
+			<Orientation y="0.3776"/>
+		</Entity>
+		<Entity uid="61">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="40.81" z="263.16"/>
+			<Orientation y="4.8968"/>
+		</Entity>
+		<Entity uid="62">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="38.30" z="273.16"/>
+			<Orientation y="1.1353"/>
+		</Entity>
+		<Entity uid="63">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="39.27" z="284.75"/>
+			<Orientation y="2.5660"/>
+		</Entity>
+		<Entity uid="64">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="41.03" z="292.69"/>
+			<Orientation y="3.3102"/>
+		</Entity>
+		<Entity uid="65">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="38.35" z="303.11"/>
+			<Orientation y="1.9431"/>
+		</Entity>
+		<Entity uid="66">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="37.78" z="317.91"/>
+			<Orientation y="5.7758"/>
+		</Entity>
+		<Entity uid="67">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="39.91" z="328.39"/>
+			<Orientation y="3.2606"/>
+		</Entity>
+		<Entity uid="68">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="39.09" z="336.28"/>
+			<Orientation y="1.9855"/>
+		</Entity>
+		<Entity uid="69">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="41.18" z="347.69"/>
+			<Orientation y="5.4202"/>
+		</Entity>
+		<Entity uid="70">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="39.33" z="359.43"/>
+			<Orientation y="1.2377"/>
+		</Entity>
+		<Entity uid="71">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="38.11" z="371.51"/>
+			<Orientation y="0.2219"/>
+		</Entity>
+		<Entity uid="72">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="41.01" z="384.72"/>
+			<Orientation y="0.2940"/>
+		</Entity>
+		<Entity uid="73">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="38.31" z="394.12"/>
+			<Orientation y="5.3951"/>
+		</Entity>
+		<Entity uid="74">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="38.92" z="402.66"/>
+			<Orientation y="0.8849"/>
+		</Entity>
+		<Entity uid="75">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="40.67" z="418.41"/>
+			<Orientation y="0.5716"/>
+		</Entity>
+		<Entity uid="76">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="38.60" z="425.58"/>
+			<Orientation y="2.0769"/>
+		</Entity>
+		<Entity uid="77">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="42.40" z="435.33"/>
+			<Orientation y="1.6838"/>
+		</Entity>
+		<Entity uid="78">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="41.63" z="451.38"/>
+			<Orientation y="0.3426"/>
+		</Entity>
+		<Entity uid="79">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="38.20" z="459.85"/>
+			<Orientation y="0.2581"/>
+		</Entity>
+		<Entity uid="80">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="41.53" z="468.74"/>
+			<Orientation y="5.9635"/>
+		</Entity>
+		<Entity uid="81">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="42.27" z="482.40"/>
+			<Orientation y="5.3635"/>
+		</Entity>
+		<Entity uid="82">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="42.39" z="494.45"/>
+			<Orientation y="3.5812"/>
+		</Entity>
+		<Entity uid="83">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="40.21" z="502.93"/>
+			<Orientation y="0.6796"/>
+		</Entity>
+		<Entity uid="84">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="39.93" z="515.72"/>
+			<Orientation y="4.7913"/>
+		</Entity>
+		<Entity uid="85">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="41.90" z="524.20"/>
+			<Orientation y="6.0538"/>
+		</Entity>
+		<Entity uid="86">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="42.37" z="538.83"/>
+			<Orientation y="0.7475"/>
+		</Entity>
+		<Entity uid="87">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="40.10" z="546.51"/>
+			<Orientation y="5.7893"/>
+		</Entity>
+		<Entity uid="88">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="42.50" z="559.79"/>
+			<Orientation y="5.5603"/>
+		</Entity>
+		<Entity uid="89">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="42.14" z="572.38"/>
+			<Orientation y="4.1135"/>
+		</Entity>
+		<Entity uid="90">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="49.28" z="242.25"/>
+			<Orientation y="5.1450"/>
+		</Entity>
+		<Entity uid="91">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="52.48" z="249.82"/>
+			<Orientation y="0.1801"/>
+		</Entity>
+		<Entity uid="92">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="49.78" z="262.32"/>
+			<Orientation y="1.1082"/>
+		</Entity>
+		<Entity uid="93">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="49.26" z="273.87"/>
+			<Orientation y="2.6749"/>
+		</Entity>
+		<Entity uid="94">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="48.60" z="282.53"/>
+			<Orientation y="2.2307"/>
+		</Entity>
+		<Entity uid="95">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="50.36" z="295.20"/>
+			<Orientation y="0.8028"/>
+		</Entity>
+		<Entity uid="96">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="50.17" z="304.49"/>
+			<Orientation y="0.6303"/>
+		</Entity>
+		<Entity uid="97">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="50.79" z="316.35"/>
+			<Orientation y="3.5452"/>
+		</Entity>
+		<Entity uid="98">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="51.92" z="325.22"/>
+			<Orientation y="5.7565"/>
+		</Entity>
+		<Entity uid="99">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="51.78" z="339.63"/>
+			<Orientation y="3.8507"/>
+		</Entity>
+		<Entity uid="100">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="49.47" z="349.09"/>
+			<Orientation y="5.1851"/>
+		</Entity>
+		<Entity uid="101">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="49.65" z="358.58"/>
+			<Orientation y="1.0216"/>
+		</Entity>
+		<Entity uid="102">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="53.09" z="371.22"/>
+			<Orientation y="2.7573"/>
+		</Entity>
+		<Entity uid="103">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="49.58" z="382.43"/>
+			<Orientation y="3.4013"/>
+		</Entity>
+		<Entity uid="104">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="53.43" z="394.93"/>
+			<Orientation y="4.3545"/>
+		</Entity>
+		<Entity uid="105">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="51.60" z="404.84"/>
+			<Orientation y="4.3295"/>
+		</Entity>
+		<Entity uid="106">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="49.37" z="414.90"/>
+			<Orientation y="3.0674"/>
+		</Entity>
+		<Entity uid="107">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="51.32" z="427.21"/>
+			<Orientation y="3.6172"/>
+		</Entity>
+		<Entity uid="108">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="52.43" z="438.01"/>
+			<Orientation y="6.2432"/>
+		</Entity>
+		<Entity uid="109">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="53.26" z="448.90"/>
+			<Orientation y="5.6190"/>
+		</Entity>
+		<Entity uid="110">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="50.27" z="457.11"/>
+			<Orientation y="3.6257"/>
+		</Entity>
+		<Entity uid="111">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="53.11" z="472.39"/>
+			<Orientation y="0.1126"/>
+		</Entity>
+		<Entity uid="112">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="48.82" z="483.06"/>
+			<Orientation y="1.8379"/>
+		</Entity>
+		<Entity uid="113">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="50.79" z="491.98"/>
+			<Orientation y="3.9275"/>
+		</Entity>
+		<Entity uid="114">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="50.38" z="503.41"/>
+			<Orientation y="4.1151"/>
+		</Entity>
+		<Entity uid="115">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="53.50" z="513.43"/>
+			<Orientation y="5.7586"/>
+		</Entity>
+		<Entity uid="116">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="50.35" z="524.10"/>
+			<Orientation y="0.9279"/>
+		</Entity>
+		<Entity uid="117">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="50.34" z="534.68"/>
+			<Orientation y="1.8777"/>
+		</Entity>
+		<Entity uid="118">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="50.58" z="550.10"/>
+			<Orientation y="5.6611"/>
+		</Entity>
+		<Entity uid="119">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="50.75" z="557.80"/>
+			<Orientation y="4.3036"/>
+		</Entity>
+		<Entity uid="120">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="49.65" z="568.33"/>
+			<Orientation y="4.9999"/>
+		</Entity>
+		<Entity uid="121">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="62.20" z="238.42"/>
+			<Orientation y="5.4840"/>
+		</Entity>
+		<Entity uid="122">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="59.56" z="248.57"/>
+			<Orientation y="5.4867"/>
+		</Entity>
+		<Entity uid="123">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="62.29" z="262.22"/>
+			<Orientation y="0.7971"/>
+		</Entity>
+		<Entity uid="124">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="61.76" z="270.60"/>
+			<Orientation y="5.8962"/>
+		</Entity>
+		<Entity uid="125">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="61.29" z="283.91"/>
+			<Orientation y="1.7633"/>
+		</Entity>
+		<Entity uid="126">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="61.63" z="296.78"/>
+			<Orientation y="2.7243"/>
+		</Entity>
+		<Entity uid="127">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="59.61" z="303.95"/>
+			<Orientation y="4.4910"/>
+		</Entity>
+		<Entity uid="128">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="59.02" z="317.90"/>
+			<Orientation y="1.1550"/>
+		</Entity>
+		<Entity uid="129">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="64.63" z="330.65"/>
+			<Orientation y="5.9815"/>
+		</Entity>
+		<Entity uid="130">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="62.94" z="338.28"/>
+			<Orientation y="3.1108"/>
+		</Entity>
+		<Entity uid="131">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="61.06" z="351.82"/>
+			<Orientation y="4.9758"/>
+		</Entity>
+		<Entity uid="132">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="62.86" z="359.55"/>
+			<Orientation y="3.0892"/>
+		</Entity>
+		<Entity uid="133">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="63.13" z="373.74"/>
+			<Orientation y="4.2908"/>
+		</Entity>
+		<Entity uid="134">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="59.56" z="381.42"/>
+			<Orientation y="3.8455"/>
+		</Entity>
+		<Entity uid="135">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="59.34" z="391.88"/>
+			<Orientation y="0.6100"/>
+		</Entity>
+		<Entity uid="136">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="62.24" z="403.79"/>
+			<Orientation y="1.7453"/>
+		</Entity>
+		<Entity uid="137">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="60.74" z="414.29"/>
+			<Orientation y="5.2499"/>
+		</Entity>
+		<Entity uid="138">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="62.38" z="427.75"/>
+			<Orientation y="4.7312"/>
+		</Entity>
+		<Entity uid="139">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="60.31" z="435.43"/>
+			<Orientation y="3.3528"/>
+		</Entity>
+		<Entity uid="140">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="62.73" z="450.80"/>
+			<Orientation y="3.2351"/>
+		</Entity>
+		<Entity uid="141">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="63.53" z="457.15"/>
+			<Orientation y="4.4237"/>
+		</Entity>
+		<Entity uid="142">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="63.26" z="473.83"/>
+			<Orientation y="2.1516"/>
+		</Entity>
+		<Entity uid="143">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="61.96" z="479.70"/>
+			<Orientation y="6.1711"/>
+		</Entity>
+		<Entity uid="144">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="62.95" z="492.33"/>
+			<Orientation y="6.2031"/>
+		</Entity>
+		<Entity uid="145">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="60.02" z="502.01"/>
+			<Orientation y="1.8452"/>
+		</Entity>
+		<Entity uid="146">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="63.40" z="512.94"/>
+			<Orientation y="0.2392"/>
+		</Entity>
+		<Entity uid="147">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="62.61" z="524.34"/>
+			<Orientation y="5.2899"/>
+		</Entity>
+		<Entity uid="148">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="61.12" z="538.68"/>
+			<Orientation y="4.6206"/>
+		</Entity>
+		<Entity uid="149">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="61.41" z="545.12"/>
+			<Orientation y="4.1750"/>
+		</Entity>
+		<Entity uid="150">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="62.36" z="559.48"/>
+			<Orientation y="4.1276"/>
+		</Entity>
+		<Entity uid="151">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="59.11" z="567.10"/>
+			<Orientation y="2.8711"/>
+		</Entity>
+		<Entity uid="152">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="74.31" z="240.58"/>
+			<Orientation y="1.7180"/>
+		</Entity>
+		<Entity uid="153">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="74.44" z="249.22"/>
+			<Orientation y="0.4306"/>
+		</Entity>
+		<Entity uid="154">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="74.71" z="259.95"/>
+			<Orientation y="5.7071"/>
+		</Entity>
+		<Entity uid="155">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="72.59" z="273.76"/>
+			<Orientation y="3.5159"/>
+		</Entity>
+		<Entity uid="156">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="73.59" z="282.04"/>
+			<Orientation y="4.6425"/>
+		</Entity>
+		<Entity uid="157">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="75.57" z="294.51"/>
+			<Orientation y="5.6132"/>
+		</Entity>
+		<Entity uid="158">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="75.32" z="305.24"/>
+			<Orientation y="2.3539"/>
+		</Entity>
+		<Entity uid="159">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="70.65" z="315.86"/>
+			<Orientation y="5.0611"/>
+		</Entity>
+		<Entity uid="160">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="72.08" z="327.52"/>
+			<Orientation y="4.8277"/>
+		</Entity>
+		<Entity uid="161">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="75.31" z="336.84"/>
+			<Orientation y="6.2525"/>
+		</Entity>
+		<Entity uid="162">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="70.58" z="349.60"/>
+			<Orientation y="1.4300"/>
+		</Entity>
+		<Entity uid="163">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="75.71" z="358.02"/>
+			<Orientation y="6.0867"/>
+		</Entity>
+		<Entity uid="164">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="74.67" z="370.25"/>
+			<Orientation y="4.7678"/>
+		</Entity>
+		<Entity uid="165">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="75.13" z="381.52"/>
+			<Orientation y="2.1779"/>
+		</Entity>
+		<Entity uid="166">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="71.52" z="396.52"/>
+			<Orientation y="5.6469"/>
+		</Entity>
+		<Entity uid="167">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="72.28" z="406.05"/>
+			<Orientation y="5.6707"/>
+		</Entity>
+		<Entity uid="168">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="74.61" z="417.24"/>
+			<Orientation y="1.1291"/>
+		</Entity>
+		<Entity uid="169">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="70.41" z="429.61"/>
+			<Orientation y="1.2795"/>
+		</Entity>
+		<Entity uid="170">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="73.66" z="436.77"/>
+			<Orientation y="6.2582"/>
+		</Entity>
+		<Entity uid="171">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="70.20" z="451.84"/>
+			<Orientation y="5.6322"/>
+		</Entity>
+		<Entity uid="172">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="73.83" z="460.93"/>
+			<Orientation y="1.5250"/>
+		</Entity>
+		<Entity uid="173">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="71.05" z="472.66"/>
+			<Orientation y="2.5994"/>
+		</Entity>
+		<Entity uid="174">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="72.46" z="482.59"/>
+			<Orientation y="4.8330"/>
+		</Entity>
+		<Entity uid="175">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="71.99" z="495.76"/>
+			<Orientation y="5.5947"/>
+		</Entity>
+		<Entity uid="176">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="71.69" z="506.76"/>
+			<Orientation y="1.2725"/>
+		</Entity>
+		<Entity uid="177">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="73.39" z="516.40"/>
+			<Orientation y="2.1504"/>
+		</Entity>
+		<Entity uid="178">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="70.45" z="526.41"/>
+			<Orientation y="2.5914"/>
+		</Entity>
+		<Entity uid="179">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="72.76" z="536.75"/>
+			<Orientation y="5.4031"/>
+		</Entity>
+		<Entity uid="180">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="73.08" z="549.48"/>
+			<Orientation y="5.2901"/>
+		</Entity>
+		<Entity uid="181">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="74.95" z="556.62"/>
+			<Orientation y="3.9328"/>
+		</Entity>
+		<Entity uid="182">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="73.63" z="570.37"/>
+			<Orientation y="2.0499"/>
+		</Entity>
+		<Entity uid="183">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="85.20" z="241.35"/>
+			<Orientation y="3.5712"/>
+		</Entity>
+		<Entity uid="184">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="83.58" z="250.28"/>
+			<Orientation y="0.1317"/>
+		</Entity>
+		<Entity uid="185">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="84.03" z="260.97"/>
+			<Orientation y="2.7023"/>
+		</Entity>
+		<Entity uid="186">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="85.41" z="270.56"/>
+			<Orientation y="1.6977"/>
+		</Entity>
+		<Entity uid="187">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="86.32" z="284.11"/>
+			<Orientation y="4.0071"/>
+		</Entity>
+		<Entity uid="188">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="85.27" z="292.40"/>
+			<Orientation y="4.1961"/>
+		</Entity>
+		<Entity uid="189">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="83.56" z="308.83"/>
+			<Orientation y="0.5700"/>
+		</Entity>
+		<Entity uid="190">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="84.02" z="314.32"/>
+			<Orientation y="4.2753"/>
+		</Entity>
+		<Entity uid="191">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="86.06" z="330.10"/>
+			<Orientation y="5.1495"/>
+		</Entity>
+		<Entity uid="192">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="84.95" z="338.35"/>
+			<Orientation y="4.4068"/>
+		</Entity>
+		<Entity uid="193">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="82.81" z="347.47"/>
+			<Orientation y="0.0020"/>
+		</Entity>
+		<Entity uid="194">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="83.91" z="362.74"/>
+			<Orientation y="4.3394"/>
+		</Entity>
+		<Entity uid="195">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="86.74" z="374.58"/>
+			<Orientation y="2.2413"/>
+		</Entity>
+		<Entity uid="196">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="81.05" z="381.85"/>
+			<Orientation y="3.3684"/>
+		</Entity>
+		<Entity uid="197">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="86.27" z="396.07"/>
+			<Orientation y="0.0219"/>
+		</Entity>
+		<Entity uid="198">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="81.59" z="406.77"/>
+			<Orientation y="4.0650"/>
+		</Entity>
+		<Entity uid="199">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="85.68" z="418.14"/>
+			<Orientation y="0.4702"/>
+		</Entity>
+		<Entity uid="200">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="83.20" z="427.88"/>
+			<Orientation y="1.5932"/>
+		</Entity>
+		<Entity uid="201">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="81.62" z="438.38"/>
+			<Orientation y="2.0749"/>
+		</Entity>
+		<Entity uid="202">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="82.21" z="449.56"/>
+			<Orientation y="4.5808"/>
+		</Entity>
+		<Entity uid="203">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="81.58" z="457.77"/>
+			<Orientation y="5.2039"/>
+		</Entity>
+		<Entity uid="204">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="82.37" z="473.48"/>
+			<Orientation y="0.6162"/>
+		</Entity>
+		<Entity uid="205">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="86.99" z="479.56"/>
+			<Orientation y="5.3526"/>
+		</Entity>
+		<Entity uid="206">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="85.56" z="493.53"/>
+			<Orientation y="0.1263"/>
+		</Entity>
+		<Entity uid="207">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="86.03" z="501.53"/>
+			<Orientation y="3.1436"/>
+		</Entity>
+		<Entity uid="208">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="84.04" z="515.65"/>
+			<Orientation y="2.5428"/>
+		</Entity>
+		<Entity uid="209">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="86.55" z="526.43"/>
+			<Orientation y="5.5130"/>
+		</Entity>
+		<Entity uid="210">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="83.96" z="539.51"/>
+			<Orientation y="3.0081"/>
+		</Entity>
+		<Entity uid="211">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="83.06" z="549.72"/>
+			<Orientation y="2.2800"/>
+		</Entity>
+		<Entity uid="212">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="85.51" z="556.60"/>
+			<Orientation y="0.5683"/>
+		</Entity>
+		<Entity uid="213">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="86.80" z="568.40"/>
+			<Orientation y="0.5926"/>
+		</Entity>
+		<Entity uid="214">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="94.96" z="240.05"/>
+			<Orientation y="1.8395"/>
+		</Entity>
+		<Entity uid="215">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="93.07" z="249.09"/>
+			<Orientation y="3.2241"/>
+		</Entity>
+		<Entity uid="216">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="93.38" z="261.96"/>
+			<Orientation y="4.0969"/>
+		</Entity>
+		<Entity uid="217">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="96.08" z="272.21"/>
+			<Orientation y="2.9991"/>
+		</Entity>
+		<Entity uid="218">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="94.42" z="286.99"/>
+			<Orientation y="5.7276"/>
+		</Entity>
+		<Entity uid="219">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="92.35" z="294.83"/>
+			<Orientation y="5.2127"/>
+		</Entity>
+		<Entity uid="220">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="96.38" z="304.15"/>
+			<Orientation y="4.4923"/>
+		</Entity>
+		<Entity uid="221">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="92.95" z="319.11"/>
+			<Orientation y="0.8849"/>
+		</Entity>
+		<Entity uid="222">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="92.64" z="328.80"/>
+			<Orientation y="2.3958"/>
+		</Entity>
+		<Entity uid="223">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="94.07" z="338.72"/>
+			<Orientation y="5.7448"/>
+		</Entity>
+		<Entity uid="224">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="97.74" z="348.24"/>
+			<Orientation y="5.4546"/>
+		</Entity>
+		<Entity uid="225">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="97.59" z="360.69"/>
+			<Orientation y="3.7960"/>
+		</Entity>
+		<Entity uid="226">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="95.17" z="374.89"/>
+			<Orientation y="0.0319"/>
+		</Entity>
+		<Entity uid="227">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="92.88" z="385.20"/>
+			<Orientation y="0.7227"/>
+		</Entity>
+		<Entity uid="228">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="92.82" z="393.13"/>
+			<Orientation y="2.0075"/>
+		</Entity>
+		<Entity uid="229">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="96.54" z="406.07"/>
+			<Orientation y="2.2923"/>
+		</Entity>
+		<Entity uid="230">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="92.69" z="418.42"/>
+			<Orientation y="3.2739"/>
+		</Entity>
+		<Entity uid="231">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="96.59" z="428.51"/>
+			<Orientation y="3.0567"/>
+		</Entity>
+		<Entity uid="232">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="96.84" z="436.03"/>
+			<Orientation y="1.6390"/>
+		</Entity>
+		<Entity uid="233">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="92.31" z="446.85"/>
+			<Orientation y="4.5577"/>
+		</Entity>
+		<Entity uid="234">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="94.74" z="460.89"/>
+			<Orientation y="2.2502"/>
+		</Entity>
+		<Entity uid="235">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="93.09" z="468.64"/>
+			<Orientation y="1.5672"/>
+		</Entity>
+		<Entity uid="236">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="94.91" z="482.62"/>
+			<Orientation y="0.9372"/>
+		</Entity>
+		<Entity uid="237">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="96.45" z="492.74"/>
+			<Orientation y="1.1770"/>
+		</Entity>
+		<Entity uid="238">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="97.77" z="501.75"/>
+			<Orientation y="1.7840"/>
+		</Entity>
+		<Entity uid="239">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="93.22" z="516.23"/>
+			<Orientation y="6.1602"/>
+		</Entity>
+		<Entity uid="240">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="93.51" z="528.59"/>
+			<Orientation y="6.1248"/>
+		</Entity>
+		<Entity uid="241">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="95.87" z="538.40"/>
+			<Orientation y="4.9300"/>
+		</Entity>
+		<Entity uid="242">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="95.40" z="545.29"/>
+			<Orientation y="2.3581"/>
+		</Entity>
+		<Entity uid="243">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="97.48" z="559.01"/>
+			<Orientation y="2.9035"/>
+		</Entity>
+		<Entity uid="244">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="97.11" z="571.91"/>
+			<Orientation y="1.1894"/>
+		</Entity>
+		<Entity uid="245">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="107.08" z="241.76"/>
+			<Orientation y="1.4743"/>
+		</Entity>
+		<Entity uid="246">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="108.81" z="249.65"/>
+			<Orientation y="6.2396"/>
+		</Entity>
+		<Entity uid="247">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="104.68" z="261.26"/>
+			<Orientation y="3.1165"/>
+		</Entity>
+		<Entity uid="248">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="106.28" z="273.71"/>
+			<Orientation y="3.2728"/>
+		</Entity>
+		<Entity uid="249">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="107.93" z="282.01"/>
+			<Orientation y="1.5495"/>
+		</Entity>
+		<Entity uid="250">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="103.10" z="293.44"/>
+			<Orientation y="5.0783"/>
+		</Entity>
+		<Entity uid="251">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="105.20" z="304.36"/>
+			<Orientation y="2.0485"/>
+		</Entity>
+		<Entity uid="252">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="105.66" z="319.21"/>
+			<Orientation y="0.4015"/>
+		</Entity>
+		<Entity uid="253">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="107.64" z="329.67"/>
+			<Orientation y="3.1143"/>
+		</Entity>
+		<Entity uid="254">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="103.47" z="341.94"/>
+			<Orientation y="2.2720"/>
+		</Entity>
+		<Entity uid="255">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="104.46" z="351.43"/>
+			<Orientation y="3.3760"/>
+		</Entity>
+		<Entity uid="256">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="105.05" z="358.06"/>
+			<Orientation y="1.5396"/>
+		</Entity>
+		<Entity uid="257">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="108.94" z="369.72"/>
+			<Orientation y="3.9589"/>
+		</Entity>
+		<Entity uid="258">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="108.18" z="381.06"/>
+			<Orientation y="2.1632"/>
+		</Entity>
+		<Entity uid="259">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="107.95" z="396.88"/>
+			<Orientation y="0.5815"/>
+		</Entity>
+		<Entity uid="260">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="106.50" z="404.87"/>
+			<Orientation y="4.3350"/>
+		</Entity>
+		<Entity uid="261">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="107.29" z="417.57"/>
+			<Orientation y="5.6265"/>
+		</Entity>
+		<Entity uid="262">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="103.11" z="429.78"/>
+			<Orientation y="4.4809"/>
+		</Entity>
+		<Entity uid="263">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="106.12" z="437.81"/>
+			<Orientation y="0.4815"/>
+		</Entity>
+		<Entity uid="264">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="108.98" z="451.10"/>
+			<Orientation y="4.1639"/>
+		</Entity>
+		<Entity uid="265">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="104.19" z="462.49"/>
+			<Orientation y="2.4618"/>
+		</Entity>
+		<Entity uid="266">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="103.30" z="470.04"/>
+			<Orientation y="1.0893"/>
+		</Entity>
+		<Entity uid="267">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="108.14" z="483.66"/>
+			<Orientation y="0.7270"/>
+		</Entity>
+		<Entity uid="268">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="107.53" z="493.23"/>
+			<Orientation y="5.1060"/>
+		</Entity>
+		<Entity uid="269">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="107.63" z="505.74"/>
+			<Orientation y="6.0420"/>
+		</Entity>
+		<Entity uid="270">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="103.10" z="512.72"/>
+			<Orientation y="1.4699"/>
+		</Entity>
+		<Entity uid="271">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="106.24" z="523.48"/>
+			<Orientation y="3.8264"/>
+		</Entity>
+		<Entity uid="272">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="103.29" z="538.53"/>
+			<Orientation y="2.6658"/>
+		</Entity>
+		<Entity uid="273">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="107.40" z="548.93"/>
+			<Orientation y="5.3430"/>
+		</Entity>
+		<Entity uid="274">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="104.42" z="557.82"/>
+			<Orientation y="5.9654"/>
+		</Entity>
+		<Entity uid="275">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="108.86" z="569.76"/>
+			<Orientation y="2.7750"/>
+		</Entity>
+		<Entity uid="276">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="117.30" z="242.31"/>
+			<Orientation y="3.0323"/>
+		</Entity>
+		<Entity uid="277">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="117.86" z="249.52"/>
+			<Orientation y="2.1682"/>
+		</Entity>
+		<Entity uid="278">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="114.01" z="260.75"/>
+			<Orientation y="5.0964"/>
+		</Entity>
+		<Entity uid="279">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="119.02" z="274.71"/>
+			<Orientation y="2.7602"/>
+		</Entity>
+		<Entity uid="280">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="114.15" z="281.22"/>
+			<Orientation y="4.7344"/>
+		</Entity>
+		<Entity uid="281">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="116.44" z="295.01"/>
+			<Orientation y="5.7449"/>
+		</Entity>
+		<Entity uid="282">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="116.96" z="308.81"/>
+			<Orientation y="3.3459"/>
+		</Entity>
+		<Entity uid="283">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="114.19" z="315.37"/>
+			<Orientation y="6.0547"/>
+		</Entity>
+		<Entity uid="284">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="114.55" z="326.23"/>
+			<Orientation y="4.4393"/>
+		</Entity>
+		<Entity uid="285">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="114.37" z="341.48"/>
+			<Orientation y="5.8717"/>
+		</Entity>
+		<Entity uid="286">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="115.53" z="350.58"/>
+			<Orientation y="3.5490"/>
+		</Entity>
+		<Entity uid="287">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="115.49" z="360.07"/>
+			<Orientation y="3.5765"/>
+		</Entity>
+		<Entity uid="288">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="115.18" z="369.83"/>
+			<Orientation y="4.0597"/>
+		</Entity>
+		<Entity uid="289">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="119.45" z="382.21"/>
+			<Orientation y="4.9364"/>
+		</Entity>
+		<Entity uid="290">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="115.28" z="393.79"/>
+			<Orientation y="2.1431"/>
+		</Entity>
+		<Entity uid="291">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="117.98" z="406.70"/>
+			<Orientation y="3.7414"/>
+		</Entity>
+		<Entity uid="292">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="114.98" z="414.69"/>
+			<Orientation y="0.2238"/>
+		</Entity>
+		<Entity uid="293">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="114.57" z="427.67"/>
+			<Orientation y="2.6136"/>
+		</Entity>
+		<Entity uid="294">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="115.06" z="436.85"/>
+			<Orientation y="1.6162"/>
+		</Entity>
+		<Entity uid="295">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="114.47" z="447.98"/>
+			<Orientation y="0.4084"/>
+		</Entity>
+		<Entity uid="296">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="116.29" z="458.60"/>
+			<Orientation y="3.7467"/>
+		</Entity>
+		<Entity uid="297">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="117.37" z="470.62"/>
+			<Orientation y="2.7635"/>
+		</Entity>
+		<Entity uid="298">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="114.14" z="480.34"/>
+			<Orientation y="5.5760"/>
+		</Entity>
+		<Entity uid="299">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="115.62" z="495.80"/>
+			<Orientation y="1.9880"/>
+		</Entity>
+		<Entity uid="300">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="114.97" z="503.23"/>
+			<Orientation y="2.6044"/>
+		</Entity>
+		<Entity uid="301">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="119.47" z="517.37"/>
+			<Orientation y="4.8084"/>
+		</Entity>
+		<Entity uid="302">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="115.59" z="528.30"/>
+			<Orientation y="2.9677"/>
+		</Entity>
+		<Entity uid="303">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="115.46" z="535.81"/>
+			<Orientation y="4.9716"/>
+		</Entity>
+		<Entity uid="304">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="119.24" z="547.99"/>
+			<Orientation y="0.6721"/>
+		</Entity>
+		<Entity uid="305">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="118.31" z="559.85"/>
+			<Orientation y="0.7046"/>
+		</Entity>
+		<Entity uid="306">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="114.95" z="571.54"/>
+			<Orientation y="2.6992"/>
+		</Entity>
+		<Entity uid="307">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="130.98" z="238.65"/>
+			<Orientation y="2.8065"/>
+		</Entity>
+		<Entity uid="308">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="129.78" z="253.25"/>
+			<Orientation y="4.9820"/>
+		</Entity>
+		<Entity uid="309">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="130.43" z="262.24"/>
+			<Orientation y="0.9700"/>
+		</Entity>
+		<Entity uid="310">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="126.10" z="275.08"/>
+			<Orientation y="2.3876"/>
+		</Entity>
+		<Entity uid="311">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="127.81" z="282.50"/>
+			<Orientation y="5.6905"/>
+		</Entity>
+		<Entity uid="312">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="130.86" z="294.03"/>
+			<Orientation y="5.9404"/>
+		</Entity>
+		<Entity uid="313">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="125.26" z="306.47"/>
+			<Orientation y="3.9868"/>
+		</Entity>
+		<Entity uid="314">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="127.66" z="314.98"/>
+			<Orientation y="5.6806"/>
+		</Entity>
+		<Entity uid="315">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="126.53" z="326.64"/>
+			<Orientation y="4.5607"/>
+		</Entity>
+		<Entity uid="316">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="128.01" z="341.07"/>
+			<Orientation y="5.9898"/>
+		</Entity>
+		<Entity uid="317">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="125.05" z="351.66"/>
+			<Orientation y="1.2726"/>
+		</Entity>
+		<Entity uid="318">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="126.10" z="359.35"/>
+			<Orientation y="5.9890"/>
+		</Entity>
+		<Entity uid="319">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="127.04" z="372.05"/>
+			<Orientation y="2.9949"/>
+		</Entity>
+		<Entity uid="320">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="126.70" z="383.94"/>
+			<Orientation y="5.0506"/>
+		</Entity>
+		<Entity uid="321">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="125.30" z="393.90"/>
+			<Orientation y="6.2705"/>
+		</Entity>
+		<Entity uid="322">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="130.62" z="407.19"/>
+			<Orientation y="1.2321"/>
+		</Entity>
+		<Entity uid="323">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="125.89" z="417.04"/>
+			<Orientation y="4.9651"/>
+		</Entity>
+		<Entity uid="324">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="125.79" z="428.99"/>
+			<Orientation y="4.4545"/>
+		</Entity>
+		<Entity uid="325">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="130.85" z="436.95"/>
+			<Orientation y="5.3540"/>
+		</Entity>
+		<Entity uid="326">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="126.16" z="449.25"/>
+			<Orientation y="3.5052"/>
+		</Entity>
+		<Entity uid="327">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="125.43" z="459.14"/>
+			<Orientation y="4.6954"/>
+		</Entity>
+		<Entity uid="328">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="129.62" z="468.67"/>
+			<Orientation y="3.8811"/>
+		</Entity>
+		<Entity uid="329">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="127.34" z="482.54"/>
+			<Orientation y="4.7184"/>
+		</Entity>
+		<Entity uid="330">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="127.68" z="490.28"/>
+			<Orientation y="5.0016"/>
+		</Entity>
+		<Entity uid="331">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="130.18" z="503.62"/>
+			<Orientation y="5.4645"/>
+		</Entity>
+		<Entity uid="332">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="127.25" z="512.87"/>
+			<Orientation y="1.6272"/>
+		</Entity>
+		<Entity uid="333">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="129.50" z="524.61"/>
+			<Orientation y="0.2030"/>
+		</Entity>
+		<Entity uid="334">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="130.47" z="538.23"/>
+			<Orientation y="3.2740"/>
+		</Entity>
+		<Entity uid="335">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="127.79" z="546.91"/>
+			<Orientation y="2.6498"/>
+		</Entity>
+		<Entity uid="336">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="128.58" z="558.63"/>
+			<Orientation y="0.0904"/>
+		</Entity>
+		<Entity uid="337">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="128.61" z="567.45"/>
+			<Orientation y="1.0064"/>
+		</Entity>
+		<Entity uid="338">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="140.06" z="241.80"/>
+			<Orientation y="4.9644"/>
+		</Entity>
+		<Entity uid="339">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="141.17" z="252.55"/>
+			<Orientation y="0.5527"/>
+		</Entity>
+		<Entity uid="340">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="141.98" z="264.89"/>
+			<Orientation y="5.0651"/>
+		</Entity>
+		<Entity uid="341">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="138.36" z="273.46"/>
+			<Orientation y="3.7423"/>
+		</Entity>
+		<Entity uid="342">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="137.85" z="286.24"/>
+			<Orientation y="2.7837"/>
+		</Entity>
+		<Entity uid="343">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="141.23" z="293.54"/>
+			<Orientation y="5.9757"/>
+		</Entity>
+		<Entity uid="344">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="137.39" z="303.60"/>
+			<Orientation y="4.7837"/>
+		</Entity>
+		<Entity uid="345">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="136.96" z="315.61"/>
+			<Orientation y="0.2006"/>
+		</Entity>
+		<Entity uid="346">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="137.06" z="330.17"/>
+			<Orientation y="5.6974"/>
+		</Entity>
+		<Entity uid="347">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="137.12" z="339.84"/>
+			<Orientation y="1.4844"/>
+		</Entity>
+		<Entity uid="348">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="141.12" z="351.42"/>
+			<Orientation y="0.1719"/>
+		</Entity>
+		<Entity uid="349">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="137.44" z="359.93"/>
+			<Orientation y="0.5880"/>
+		</Entity>
+		<Entity uid="350">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="137.56" z="374.72"/>
+			<Orientation y="3.3323"/>
+		</Entity>
+		<Entity uid="351">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="138.31" z="382.16"/>
+			<Orientation y="0.5789"/>
+		</Entity>
+		<Entity uid="352">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="136.77" z="393.70"/>
+			<Orientation y="0.4663"/>
+		</Entity>
+		<Entity uid="353">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="137.89" z="403.69"/>
+			<Orientation y="5.9693"/>
+		</Entity>
+		<Entity uid="354">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="140.17" z="416.64"/>
+			<Orientation y="1.6767"/>
+		</Entity>
+		<Entity uid="355">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="137.44" z="427.41"/>
+			<Orientation y="2.4662"/>
+		</Entity>
+		<Entity uid="356">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="139.21" z="436.44"/>
+			<Orientation y="2.2216"/>
+		</Entity>
+		<Entity uid="357">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="139.74" z="450.85"/>
+			<Orientation y="0.4261"/>
+		</Entity>
+		<Entity uid="358">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="139.83" z="462.33"/>
+			<Orientation y="0.2526"/>
+		</Entity>
+		<Entity uid="359">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="136.06" z="472.34"/>
+			<Orientation y="6.1988"/>
+		</Entity>
+		<Entity uid="360">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="136.55" z="482.47"/>
+			<Orientation y="3.0964"/>
+		</Entity>
+		<Entity uid="361">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="140.57" z="495.97"/>
+			<Orientation y="0.9506"/>
+		</Entity>
+		<Entity uid="362">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="140.44" z="501.50"/>
+			<Orientation y="6.2186"/>
+		</Entity>
+		<Entity uid="363">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="139.35" z="517.19"/>
+			<Orientation y="5.2725"/>
+		</Entity>
+		<Entity uid="364">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="137.84" z="528.22"/>
+			<Orientation y="3.7843"/>
+		</Entity>
+		<Entity uid="365">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="140.89" z="536.27"/>
+			<Orientation y="1.1719"/>
+		</Entity>
+		<Entity uid="366">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="139.85" z="550.13"/>
+			<Orientation y="2.6369"/>
+		</Entity>
+		<Entity uid="367">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="136.33" z="561.10"/>
+			<Orientation y="3.7304"/>
+		</Entity>
+		<Entity uid="368">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="137.86" z="569.23"/>
+			<Orientation y="1.6449"/>
+		</Entity>
+		<Entity uid="369">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="148.97" z="241.54"/>
+			<Orientation y="0.4321"/>
+		</Entity>
+		<Entity uid="370">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="151.96" z="252.27"/>
+			<Orientation y="3.0447"/>
+		</Entity>
+		<Entity uid="371">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="150.28" z="261.92"/>
+			<Orientation y="1.4327"/>
+		</Entity>
+		<Entity uid="372">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="147.57" z="274.05"/>
+			<Orientation y="3.1110"/>
+		</Entity>
+		<Entity uid="373">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="150.57" z="284.03"/>
+			<Orientation y="2.0241"/>
+		</Entity>
+		<Entity uid="374">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="150.17" z="296.30"/>
+			<Orientation y="3.3353"/>
+		</Entity>
+		<Entity uid="375">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="148.52" z="305.21"/>
+			<Orientation y="2.9781"/>
+		</Entity>
+		<Entity uid="376">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="147.20" z="314.15"/>
+			<Orientation y="5.5695"/>
+		</Entity>
+		<Entity uid="377">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="147.56" z="330.60"/>
+			<Orientation y="4.0848"/>
+		</Entity>
+		<Entity uid="378">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="148.65" z="337.18"/>
+			<Orientation y="4.4467"/>
+		</Entity>
+		<Entity uid="379">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="147.65" z="352.02"/>
+			<Orientation y="0.9219"/>
+		</Entity>
+		<Entity uid="380">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="152.79" z="363.26"/>
+			<Orientation y="4.5958"/>
+		</Entity>
+		<Entity uid="381">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="152.58" z="371.88"/>
+			<Orientation y="1.2383"/>
+		</Entity>
+		<Entity uid="382">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="152.00" z="385.92"/>
+			<Orientation y="1.4085"/>
+		</Entity>
+		<Entity uid="383">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="147.83" z="395.29"/>
+			<Orientation y="1.6580"/>
+		</Entity>
+		<Entity uid="384">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="149.26" z="406.95"/>
+			<Orientation y="3.7216"/>
+		</Entity>
+		<Entity uid="385">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="147.40" z="414.99"/>
+			<Orientation y="3.3934"/>
+		</Entity>
+		<Entity uid="386">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="150.27" z="424.60"/>
+			<Orientation y="5.3717"/>
+		</Entity>
+		<Entity uid="387">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="150.14" z="440.88"/>
+			<Orientation y="2.6073"/>
+		</Entity>
+		<Entity uid="388">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="152.12" z="449.32"/>
+			<Orientation y="5.3320"/>
+		</Entity>
+		<Entity uid="389">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="149.23" z="459.08"/>
+			<Orientation y="5.0943"/>
+		</Entity>
+		<Entity uid="390">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="150.42" z="468.21"/>
+			<Orientation y="2.2381"/>
+		</Entity>
+		<Entity uid="391">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="147.38" z="482.74"/>
+			<Orientation y="6.2344"/>
+		</Entity>
+		<Entity uid="392">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="151.60" z="494.13"/>
+			<Orientation y="0.5806"/>
+		</Entity>
+		<Entity uid="393">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="151.46" z="502.93"/>
+			<Orientation y="0.7363"/>
+		</Entity>
+		<Entity uid="394">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="147.03" z="516.41"/>
+			<Orientation y="0.3889"/>
+		</Entity>
+		<Entity uid="395">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="149.45" z="528.25"/>
+			<Orientation y="0.1198"/>
+		</Entity>
+		<Entity uid="396">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="148.33" z="534.49"/>
+			<Orientation y="4.2751"/>
+		</Entity>
+		<Entity uid="397">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="147.54" z="546.35"/>
+			<Orientation y="2.1767"/>
+		</Entity>
+		<Entity uid="398">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="149.18" z="560.00"/>
+			<Orientation y="0.4325"/>
+		</Entity>
+		<Entity uid="399">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="151.22" z="568.13"/>
+			<Orientation y="1.8780"/>
+		</Entity>
+		<Entity uid="400">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="158.06" z="237.92"/>
+			<Orientation y="4.9920"/>
+		</Entity>
+		<Entity uid="401">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="160.39" z="251.61"/>
+			<Orientation y="1.7621"/>
+		</Entity>
+		<Entity uid="402">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="161.19" z="264.38"/>
+			<Orientation y="0.1593"/>
+		</Entity>
+		<Entity uid="403">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="158.51" z="275.94"/>
+			<Orientation y="6.2473"/>
+		</Entity>
+		<Entity uid="404">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="161.45" z="286.15"/>
+			<Orientation y="0.0880"/>
+		</Entity>
+		<Entity uid="405">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="161.19" z="295.54"/>
+			<Orientation y="3.2906"/>
+		</Entity>
+		<Entity uid="406">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="162.48" z="307.54"/>
+			<Orientation y="1.4127"/>
+		</Entity>
+		<Entity uid="407">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="160.32" z="318.99"/>
+			<Orientation y="1.3924"/>
+		</Entity>
+		<Entity uid="408">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="163.16" z="326.01"/>
+			<Orientation y="2.9488"/>
+		</Entity>
+		<Entity uid="409">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="161.71" z="336.85"/>
+			<Orientation y="1.0519"/>
+		</Entity>
+		<Entity uid="410">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="162.75" z="347.03"/>
+			<Orientation y="0.7502"/>
+		</Entity>
+		<Entity uid="411">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="159.30" z="362.55"/>
+			<Orientation y="4.9529"/>
+		</Entity>
+		<Entity uid="412">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="163.58" z="371.81"/>
+			<Orientation y="3.5708"/>
+		</Entity>
+		<Entity uid="413">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="163.83" z="381.93"/>
+			<Orientation y="5.6053"/>
+		</Entity>
+		<Entity uid="414">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="161.91" z="393.62"/>
+			<Orientation y="0.1336"/>
+		</Entity>
+		<Entity uid="415">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="162.95" z="404.98"/>
+			<Orientation y="3.0142"/>
+		</Entity>
+		<Entity uid="416">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="162.91" z="413.20"/>
+			<Orientation y="2.8514"/>
+		</Entity>
+		<Entity uid="417">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="161.40" z="427.46"/>
+			<Orientation y="5.1538"/>
+		</Entity>
+		<Entity uid="418">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="162.96" z="435.86"/>
+			<Orientation y="0.9712"/>
+		</Entity>
+		<Entity uid="419">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="162.74" z="451.92"/>
+			<Orientation y="3.1291"/>
+		</Entity>
+		<Entity uid="420">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="159.15" z="459.95"/>
+			<Orientation y="4.5420"/>
+		</Entity>
+		<Entity uid="421">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="160.19" z="471.74"/>
+			<Orientation y="2.4790"/>
+		</Entity>
+		<Entity uid="422">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="162.05" z="480.74"/>
+			<Orientation y="2.1666"/>
+		</Entity>
+		<Entity uid="423">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="161.19" z="492.14"/>
+			<Orientation y="0.9000"/>
+		</Entity>
+		<Entity uid="424">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="159.90" z="504.27"/>
+			<Orientation y="4.9708"/>
+		</Entity>
+		<Entity uid="425">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="163.23" z="515.22"/>
+			<Orientation y="1.4109"/>
+		</Entity>
+		<Entity uid="426">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="163.45" z="526.74"/>
+			<Orientation y="4.2935"/>
+		</Entity>
+		<Entity uid="427">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="161.58" z="537.29"/>
+			<Orientation y="2.8167"/>
+		</Entity>
+		<Entity uid="428">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="159.07" z="546.97"/>
+			<Orientation y="5.8059"/>
+		</Entity>
+		<Entity uid="429">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="158.77" z="559.87"/>
+			<Orientation y="5.7903"/>
+		</Entity>
+		<Entity uid="430">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="160.87" z="567.96"/>
+			<Orientation y="3.6968"/>
+		</Entity>
+		<Entity uid="431">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="171.54" z="237.96"/>
+			<Orientation y="5.0164"/>
+		</Entity>
+		<Entity uid="432">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="169.15" z="248.47"/>
+			<Orientation y="3.8092"/>
+		</Entity>
+		<Entity uid="433">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="169.17" z="263.26"/>
+			<Orientation y="1.7890"/>
+		</Entity>
+		<Entity uid="434">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="171.02" z="272.97"/>
+			<Orientation y="2.2964"/>
+		</Entity>
+		<Entity uid="435">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="170.00" z="282.32"/>
+			<Orientation y="1.0424"/>
+		</Entity>
+		<Entity uid="436">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="173.35" z="294.67"/>
+			<Orientation y="0.6518"/>
+		</Entity>
+		<Entity uid="437">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="171.02" z="304.29"/>
+			<Orientation y="5.5578"/>
+		</Entity>
+		<Entity uid="438">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="173.89" z="315.49"/>
+			<Orientation y="4.7328"/>
+		</Entity>
+		<Entity uid="439">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="170.53" z="327.18"/>
+			<Orientation y="5.4752"/>
+		</Entity>
+		<Entity uid="440">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="171.09" z="339.62"/>
+			<Orientation y="2.7535"/>
+		</Entity>
+		<Entity uid="441">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="169.30" z="352.57"/>
+			<Orientation y="4.3384"/>
+		</Entity>
+		<Entity uid="442">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="172.72" z="361.78"/>
+			<Orientation y="3.9290"/>
+		</Entity>
+		<Entity uid="443">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="173.43" z="373.38"/>
+			<Orientation y="6.2510"/>
+		</Entity>
+		<Entity uid="444">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="174.28" z="384.60"/>
+			<Orientation y="5.5337"/>
+		</Entity>
+		<Entity uid="445">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="174.72" z="391.03"/>
+			<Orientation y="0.2689"/>
+		</Entity>
+		<Entity uid="446">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="174.04" z="407.62"/>
+			<Orientation y="6.1930"/>
+		</Entity>
+		<Entity uid="447">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="172.98" z="416.90"/>
+			<Orientation y="5.6030"/>
+		</Entity>
+		<Entity uid="448">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="174.49" z="424.50"/>
+			<Orientation y="4.3107"/>
+		</Entity>
+		<Entity uid="449">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="173.42" z="437.07"/>
+			<Orientation y="2.5307"/>
+		</Entity>
+		<Entity uid="450">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="170.55" z="451.19"/>
+			<Orientation y="0.7753"/>
+		</Entity>
+		<Entity uid="451">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="172.99" z="458.87"/>
+			<Orientation y="4.0394"/>
+		</Entity>
+		<Entity uid="452">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="174.85" z="472.37"/>
+			<Orientation y="2.9394"/>
+		</Entity>
+		<Entity uid="453">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="171.75" z="483.45"/>
+			<Orientation y="5.6533"/>
+		</Entity>
+		<Entity uid="454">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="169.50" z="494.50"/>
+			<Orientation y="5.7487"/>
+		</Entity>
+		<Entity uid="455">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="173.08" z="505.06"/>
+			<Orientation y="3.8773"/>
+		</Entity>
+		<Entity uid="456">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="170.38" z="517.79"/>
+			<Orientation y="6.0047"/>
+		</Entity>
+		<Entity uid="457">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="173.86" z="525.58"/>
+			<Orientation y="1.9283"/>
+		</Entity>
+		<Entity uid="458">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="169.80" z="537.07"/>
+			<Orientation y="6.0358"/>
+		</Entity>
+		<Entity uid="459">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="172.74" z="548.70"/>
+			<Orientation y="5.5478"/>
+		</Entity>
+		<Entity uid="460">
+			<Template>gaia/tree/carob</Template>
+			<Player>0</Player>
+			<Position x="170.99" z="561.05"/>
+			<Orientation y="3.1459"/>
+		</Entity>
+		<Entity uid="461">
+			<Template>gaia/tree/aleppo_pine</Template>
+			<Player>0</Player>
+			<Position x="173.50" z="567.69"/>
+			<Orientation y="5.6972"/>
+		</Entity>
+		<Entity uid="462">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="598.53" z="126.24"/>
+			<Orientation y="5.4330"/>
+		</Entity>
+		<Entity uid="463">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="569.99" z="108.10"/>
+			<Orientation y="3.3268"/>
+		</Entity>
+		<Entity uid="464">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="559.33" z="151.21"/>
+			<Orientation y="1.2927"/>
+		</Entity>
+		<Entity uid="465">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="578.43" z="152.62"/>
+			<Orientation y="1.7260"/>
+		</Entity>
+		<Entity uid="466">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="331.82" z="72.49"/>
+			<Orientation y="0.9308"/>
+		</Entity>
+		<Entity uid="467">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="587.94" z="162.80"/>
+			<Orientation y="0.6913"/>
+		</Entity>
+		<Entity uid="468">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="177.47" z="108.86"/>
+			<Orientation y="4.7959"/>
+		</Entity>
+		<Entity uid="469">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="703.28" z="103.79"/>
+			<Orientation y="2.2841"/>
+		</Entity>
+		<Entity uid="470">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="368.01" z="198.78"/>
+			<Orientation y="4.4945"/>
+		</Entity>
+		<Entity uid="471">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="622.23" z="91.62"/>
+			<Orientation y="2.2309"/>
+		</Entity>
+		<Entity uid="472">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="622.23" z="91.56"/>
+			<Orientation y="5.8621"/>
+		</Entity>
+		<Entity uid="473">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="163.52" z="83.57"/>
+			<Orientation y="0.5372"/>
+		</Entity>
+		<Entity uid="474">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="86.67" z="197.57"/>
+			<Orientation y="1.3977"/>
+		</Entity>
+		<Entity uid="475">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="236.94" z="54.82"/>
+			<Orientation y="1.1604"/>
+		</Entity>
+		<Entity uid="476">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="253.57" z="188.49"/>
+			<Orientation y="0.5887"/>
+		</Entity>
+		<Entity uid="477">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="475.56" z="111.05"/>
+			<Orientation y="6.0314"/>
+		</Entity>
+		<Entity uid="478">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="66.72" z="130.54"/>
+			<Orientation y="4.3306"/>
+		</Entity>
+		<Entity uid="479">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="341.70" z="41.33"/>
+			<Orientation y="3.4077"/>
+		</Entity>
+		<Entity uid="480">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="560.64" z="55.42"/>
+			<Orientation y="4.8075"/>
+		</Entity>
+		<Entity uid="481">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="335.36" z="113.43"/>
+			<Orientation y="1.0693"/>
+		</Entity>
+		<Entity uid="482">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="103.00" z="110.97"/>
+			<Orientation y="6.0317"/>
+		</Entity>
+		<Entity uid="483">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="279.08" z="74.95"/>
+			<Orientation y="5.9140"/>
+		</Entity>
+		<Entity uid="484">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="668.68" z="44.12"/>
+			<Orientation y="2.4843"/>
+		</Entity>
+		<Entity uid="485">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="113.23" z="157.33"/>
+			<Orientation y="4.2616"/>
+		</Entity>
+		<Entity uid="486">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="281.76" z="79.88"/>
+			<Orientation y="4.3125"/>
+		</Entity>
+		<Entity uid="487">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="590.69" z="41.11"/>
+			<Orientation y="3.4163"/>
+		</Entity>
+		<Entity uid="488">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="230.62" z="104.16"/>
+			<Orientation y="4.2492"/>
+		</Entity>
+		<Entity uid="489">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="121.20" z="152.49"/>
+			<Orientation y="0.6316"/>
+		</Entity>
+		<Entity uid="490">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="213.50" z="146.88"/>
+			<Orientation y="2.7718"/>
+		</Entity>
+		<Entity uid="491">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="191.16" z="52.54"/>
+			<Orientation y="4.1773"/>
+		</Entity>
+		<Entity uid="492">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="152.65" z="120.12"/>
+			<Orientation y="1.7842"/>
+		</Entity>
+		<Entity uid="493">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="118.46" z="166.92"/>
+			<Orientation y="3.0287"/>
+		</Entity>
+		<Entity uid="494">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="707.53" z="185.34"/>
+			<Orientation y="0.2645"/>
+		</Entity>
+		<Entity uid="495">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="368.19" z="73.70"/>
+			<Orientation y="5.8732"/>
+		</Entity>
+		<Entity uid="496">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="271.38" z="104.61"/>
+			<Orientation y="3.0527"/>
+		</Entity>
+		<Entity uid="497">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="260.71" z="187.43"/>
+			<Orientation y="3.4725"/>
+		</Entity>
+		<Entity uid="498">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="446.61" z="120.56"/>
+			<Orientation y="1.5674"/>
+		</Entity>
+		<Entity uid="499">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="619.05" z="161.74"/>
+			<Orientation y="0.2882"/>
+		</Entity>
+		<Entity uid="500">
+			<Template>gaia/tree/bush_mediterranean</Template>
+			<Player>0</Player>
+			<Position x="652.70" z="175.62"/>
+			<Orientation y="1.1464"/>
+		</Entity>
+		<Entity uid="501">
+			<Template>gaia/tree/oak_holly</Template>
+			<Player>0</Player>
+			<Position x="656.46" z="125.35"/>
+			<Orientation y="2.4671"/>
+		</Entity>
+		<Entity uid="502">
+			<Template>gaia/rock/mediterranean_large</Template>
+			<Player>0</Player>
+			<Position x="650.00" z="520.00"/>
+			<Orientation y="0.8540"/>
+		</Entity>
+		<Entity uid="503">
+			<Template>gaia/ore/mediterranean_large</Template>
+			<Player>0</Player>
+			<Position x="680.00" z="450.00"/>
+			<Orientation y="2.6174"/>
+		</Entity>
+		<Entity uid="504">
+			<Template>gaia/rock/mediterranean_large</Template>
+			<Player>0</Player>
+			<Position x="650.00" z="360.00"/>
+			<Orientation y="4.4103"/>
+		</Entity>
+		<Entity uid="505">
+			<Template>gaia/ore/mediterranean_large</Template>
+			<Player>0</Player>
+			<Position x="680.00" z="290.00"/>
+			<Orientation y="3.9726"/>
+		</Entity>
+		<Entity uid="506">
+			<Template>gaia/fruit/berry_04</Template>
+			<Player>0</Player>
+			<Position x="580.00" z="560.00"/>
+			<Orientation y="3.4305"/>
+		</Entity>
+		<Entity uid="507">
+			<Template>gaia/fruit/berry_04</Template>
+			<Player>0</Player>
+			<Position x="587.00" z="560.00"/>
+			<Orientation y="1.3248"/>
+		</Entity>
+		<Entity uid="508">
+			<Template>gaia/fruit/berry_04</Template>
+			<Player>0</Player>
+			<Position x="594.00" z="560.00"/>
+			<Orientation y="5.3724"/>
+		</Entity>
+		<Entity uid="509">
+			<Template>gaia/fruit/berry_04</Template>
+			<Player>0</Player>
+			<Position x="580.00" z="553.00"/>
+			<Orientation y="3.6181"/>
+		</Entity>
+		<Entity uid="510">
+			<Template>gaia/fruit/berry_04</Template>
+			<Player>0</Player>
+			<Position x="587.00" z="553.00"/>
+			<Orientation y="5.1317"/>
+		</Entity>
+		<Entity uid="511">
+			<Template>gaia/fruit/berry_04</Template>
+			<Player>0</Player>
+			<Position x="594.00" z="553.00"/>
+			<Orientation y="3.4051"/>
+		</Entity>
+		<Entity uid="512">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="635.91" z="208.85"/>
+			<Orientation y="3.3775"/>
+		</Entity>
+		<Entity uid="513">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="642.73" z="179.90"/>
+			<Orientation y="2.5157"/>
+		</Entity>
+		<Entity uid="514">
+			<Template>gaia/fauna_boar</Template>
+			<Player>0</Player>
+			<Position x="636.01" z="196.14"/>
+			<Orientation y="1.1025"/>
+		</Entity>
+		<Entity uid="515">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="645.57" z="214.00"/>
+			<Orientation y="2.9861"/>
+		</Entity>
+		<Entity uid="516">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="623.59" z="184.13"/>
+			<Orientation y="1.8142"/>
+		</Entity>
+		<Entity uid="517">
+			<Template>gaia/fauna_boar</Template>
+			<Player>0</Player>
+			<Position x="673.02" z="140.11"/>
+			<Orientation y="1.1315"/>
+		</Entity>
+		<Entity uid="518">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="601.04" z="189.80"/>
+			<Orientation y="4.3861"/>
+		</Entity>
+		<Entity uid="519">
+			<Template>gaia/fauna_deer</Template>
+			<Player>0</Player>
+			<Position x="619.29" z="163.62"/>
+			<Orientation y="4.5178"/>
+		</Entity>
+		<Entity uid="520">
+			<Template>gaia/fauna_boar</Template>
+			<Player>0</Player>
+			<Position x="601.97" z="235.75"/>
+			<Orientation y="5.4538"/>
+		</Entity>
+		<Entity uid="521">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="123.27" z="692.77"/>
+			<Orientation y="2.8865"/>
+		</Entity>
+		<Entity uid="522">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="179.07" z="684.14"/>
+			<Orientation y="0.1370"/>
+		</Entity>
+		<Entity uid="523">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="227.33" z="703.78"/>
+			<Orientation y="4.8453"/>
+		</Entity>
+		<Entity uid="524">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="300.22" z="684.87"/>
+			<Orientation y="4.6056"/>
+		</Entity>
+		<Entity uid="525">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="342.05" z="701.69"/>
+			<Orientation y="1.0569"/>
+		</Entity>
+		<Entity uid="526">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="417.43" z="696.18"/>
+			<Orientation y="4.4792"/>
+		</Entity>
+		<Entity uid="527">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="465.87" z="706.40"/>
+			<Orientation y="0.8271"/>
+		</Entity>
+		<Entity uid="528">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="518.98" z="733.60"/>
+			<Orientation y="0.7441"/>
+		</Entity>
+		<Entity uid="529">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="586.03" z="692.37"/>
+			<Orientation y="3.9577"/>
+		</Entity>
+		<Entity uid="530">
+			<Template>gaia/fish/generic</Template>
+			<Player>0</Player>
+			<Position x="635.15" z="727.17"/>
+			<Orientation y="3.4170"/>
+		</Entity>
+		<Entity uid="531">
+			<Template>gaia/shellfish/cockle_bed</Template>
+			<Player>0</Player>
+			<Position x="470.00" z="603.00"/>
+			<Orientation y="0.0000"/>
+		</Entity>
+		<Entity uid="532">
+			<Template>gaia/shellfish/cockle_bed</Template>
+			<Player>0</Player>
+			<Position x="484.00" z="603.00"/>
+			<Orientation y="0.0000"/>
+		</Entity>
+		<Entity uid="533">
+			<Template>gaia/shellfish/cockle_bed</Template>
+			<Player>0</Player>
+			<Position x="498.00" z="603.00"/>
+			<Orientation y="0.0000"/>
+		</Entity>
+		<Entity uid="534">
+			<Template>gaia/shellfish/cockle_bed</Template>
+			<Player>0</Player>
+			<Position x="512.00" z="603.00"/>
+			<Orientation y="0.0000"/>
+		</Entity>
+	</Entities>
+	<Paths/>
+</Scenario>

@@ -35,6 +35,19 @@ The mod can also be enabled from 0 A.D.'s Settings > Mod selection
 (`neolithic`); `tools/play.sh` does it without changing the saved mod
 selection.
 
+### Sandbox maps
+
+Each civilisation has a sandbox map to try it out: in the game setup, Map
+type "Scenario", filter "Demo Maps", then "Sandbox - Linear Pottery",
+"Sandbox - Cucuteni-Trypillia", "Sandbox - Yamnaya" or "Sandbox - Cardial".
+The player has one of every building and one of every unit of the
+civilisation (every soldier at each of its three ranks), 100,000 of each
+resource and no opponent; the game has no victory condition. The buildings
+stand in rows around the civic centre, the people in front of them, the
+landings and boats on the lake to the north; a forest lies to the west,
+stone and flint to the east. Phases, technologies and building limits apply
+as in a match: the stores pay for the phases.
+
 ## Flint
 
 Flint takes the place of metal: the fourth resource, shown with a flint

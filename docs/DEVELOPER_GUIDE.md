@@ -34,6 +34,7 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
     components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps, PhaseLimit, StartingShip, ShoreBeds)
     ai/petra/                Petra's files that change, and neolithic.js
   maps/random/rmgen-common/player_neolithic.js   starting animals per civilisation
+  maps/scenarios/sandbox_<code>.xml, .pmp      the sandbox maps (tools/make_demo_maps.py)
   art/                       actors, meshes, textures, variants (Woikos models and stand-ins)
   gui/common/resources/      Flint and shellfish subtype icons
   gui/reference/structree/   structure tree fix: each technology of a wall set once
@@ -62,6 +63,7 @@ civilisation code (`lbk_`).
 | `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path, and copies 0 A.D.'s fish cursor for shellfish; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
+| `tools/make_demo_maps.py [civ...]` | Writes the sandbox maps (`mod/maps/scenarios/sandbox_<code>.xml` and `.pmp`, keyword `demo`): one of every building and every unit of a civilisation (house versions and wall sets aside) for player 1, with 100 000 of each resource and no victory condition, on a flat map with a lake to the north, a forest, mines, game and fish in the civilisation's landscape. `--preview CIV SHOT` makes the map's preview (`art/textures/ui/session/icons/mappreview/sandbox_<code>.png`) from a 1600 x 900 screenshot of the game. Rerun after a building or unit is added or removed. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
 | `tools/build_skins.py [name...]` | Re-dyes 0 A.D.'s citizen textures into the clothes of the playable civilisations (linen, flax, hide, fur, paint), their mantles and the ochre faces. |
 | `tools/build_actors.py` | Writes the actors and variants of the people of the playable civilisations: one actor per unit and rank, its looks drawn at random for each person, an animation and a tool for every action; the heads; the dugout and its crew. |

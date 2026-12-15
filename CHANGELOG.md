@@ -4,6 +4,12 @@
 
 ### Added
 
+- Sandbox maps, one per civilisation (Scenario, "Demo Maps": "Sandbox -
+  Linear Pottery" and the others): one of every building and every unit of
+  the civilisation, 100,000 of each resource, no opponent and no victory
+  condition, by a lake with a forest, mines, game and fish. Written by
+  `tools/make_demo_maps.py`.
+
 - A fourth playable civilisation, the **Cardial** (western Mediterranean,
   5600–5000 BC; `docs/civs/cardial.md`): Pioneer camps from Phase 1 whose
   limit grows with the phases and that upgrade into Hamlets, Rock shelters
