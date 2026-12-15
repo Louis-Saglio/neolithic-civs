@@ -245,10 +245,10 @@ const CIVS = {
 		"moreKept": [["units/card/cattle", "Fold"]],
 		"herdTechs": [["card_flocks", 4], ["card_goat_milk", 6]],
 		"keyTechs": [
-			["card_family_farms", 1, 30],
+			["card_family_farms", 1, 15],
 			["card_bows_of_standing", 3, 0]
 		],
-		"pioneers": { "category": "PioneerCamp", "minPop": 20, "popPerCamp": 15, "resources": ["wood", "metal"] },
+		"pioneers": { "category": "PioneerCamp", "minPop": 35, "popPerCamp": 15, "resources": ["wood", "metal"] },
 		"shellfish": { "class": "FemaleCitizen", "perBed": 3 },
 		"ditch": {
 			"wallSet": "structures/card/wallset_palisade",

@@ -622,7 +622,7 @@ suit the AI.
   Exchange ground the market, the Canoe landing the dock, the Gathering
   Ditches the wonder; no fortress.
 - **Pioneer camps from phase 1.** Petra founds colonies late, by
-  population. The mod's Petra plants a Pioneer camp from a population of 20
+  population. The mod's Petra plants a Pioneer camp from a population of 35
   (plus 15 for each camp standing), by wood and then by flint, up to the
   phase's limit, and upgrades camps to Hamlets in phase 2 when stone and
   flint allow.

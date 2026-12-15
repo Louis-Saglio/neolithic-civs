@@ -961,7 +961,7 @@ their own:
   researched as soon as possible, and in Phase 3 three Houses burnt into mounds, each the House with the most
   neighbours. For the Cardial also: Pioneer camps from Phase 1
   (`plantPioneers`, a `CIVS` entry's `pioneers`: one camp once the population
-  reaches 20, plus 15 for each camp standing, up to the player's limit of
+  reaches 35, plus 15 for each camp standing, up to the player's limit of
   the category, by wood and then by flint, at the spot Petra's search for a
   new base chooses; Petra's own expansion waits for Phase 2), camps upgraded into Hamlets in Phase
   2 (as a house upgrade, its cost in stone and flint), Cattle beside the
