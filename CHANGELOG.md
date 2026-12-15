@@ -200,6 +200,9 @@
 
 ### Changed
 
+- Field workers spread over the field and move about it while they work,
+  instead of standing in a knot at the corner nearest the dropsite; the
+  harvest is unchanged.
 - Carcasses rot faster and wild ones rot too: every dead animal stays whole
   for a minute, then loses 5 food a second while nobody butchers it (kept
   and slaughter animals lost 1 food every 2 s from the death, wild game

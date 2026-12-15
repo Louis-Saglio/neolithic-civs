@@ -199,6 +199,18 @@ and rebuilds the auras of an entity whose aura range changes, so that range
 queries and range overlays follow. Cucuteni–Trypillia's *Figurine Sets*,
 *Ritual Vessels* and Keeper of the House Fire use it.
 
+### Field workers (`simulation/components/UnitAI_Fields.js`)
+
+A worker who comes to a field (class `Field`) walks to a point drawn at
+random inside it (2 m from its edges), and every 8 to 16 s of work walks up to
+7 m to another point inside it, instead of standing at the edge nearest the
+dropsite with all the others. 0 A.D.'s gathering timer keeps running during
+these walks (a point inside the field is in gathering range), so nothing is
+lost: grain gathered in 12-minute mirror games (4 seeds per civilisation)
+moved by -5 % to +2 %, within the noise. The file changes the `APPROACHING`
+and `GATHERING` states of 0 A.D.'s UnitAI and builds its state machine again;
+the walk shows the walking animation (0 A.D. plays it only over `idle`).
+
 ### Ditch side (`simulation/components/DitchFront.js`)
 
 The ditch pieces of Linear Pottery, Cucuteni–Trypillia and the Yamnaya have
