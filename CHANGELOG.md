@@ -318,6 +318,14 @@
 
 ### Fixed
 
+- Every technology can be clicked: 0 A.D.'s research panel draws ten
+  buttons and silently dropped the rest, so a human player could never
+  research the copper technologies of the Trypillia Potters' Kiln (12
+  listed) and of the Yamnaya Smith's hearth (15). The Trypillia stone axe and
+  flint point technologies moved to the Work Camp; the Yamnaya arrowheads
+  to the Feasting ground, the hide garments to the Valley camp and the
+  Porphyrite maces to the Exchange ground. `tools/check_assets.py` fails on
+  a building with more than ten research buttons.
 - `tools/run.py --validate` no longer hangs about one run in three: its grid
   of one entity per template ran from player 1's civic centre towards the map
   centre and, with the new templates, past the far edge when the centre stood

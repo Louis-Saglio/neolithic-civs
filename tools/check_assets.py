@@ -22,6 +22,8 @@ Reports, against the installed public.zip plus mod/:
   - every piece of a mod wall set, its fort included, without a WallPiece
     (an error of the in-game wall placer)
   - every map entity holding flint (0 A.D.'s metal; ruins aside) whose actor is not the mod's flint mine
+  - every building of a playable civilisation with more research buttons than the research panel
+    holds (ten; a technology that supersedes another of the list shares its button)
   - every loading-screen tip (mod/gui/reference/tips/tipfiles.json) that names a text or an image
     that is not the mod's own (a tip of 0 A.D. shows content the mod does not have), whose image is
     not 512 x 512 with the picture in its top 512 x 384 pixels, or whose title is not in capitals;
@@ -288,6 +290,64 @@ def check_flint_mines(files: Files, missing: list[str]) -> None:
             missing.append(f"flint mine actor {actor} for {name} (tools/blender/flint_mines.py)")
 
 
+# Buttons of 0 A.D.'s research panel (gui/session/selection_panels.js, Research.getMaxNumberOfItems):
+# one row of ten; the bottom row only holds the second technology of a pair.
+RESEARCH_PANEL_BUTTONS = 10
+
+
+def civ_allows(requirements: dict | None, civ: str) -> bool:
+    """Whether a technology's requirements let `civ` research it at all
+    (globalscripts/Technologies.js InterpretTechRequirements, civ and notciv only)."""
+    if not requirements:
+        return True
+    (op, value), *_ = requirements.items()
+    if op == "civ":
+        return value == civ
+    if op == "notciv":
+        return value != civ
+    if op == "all":
+        return all(civ_allows(r, civ) for r in value)
+    if op == "any":
+        return any(civ_allows(r, civ) for r in value)
+    return True
+
+
+def research_buttons(files: Files, technologies: str, civ: str) -> list[str]:
+    """The technologies of a Researcher list that take a button of their own, as
+    Researcher.GetTechnologiesList orders them: {civ} resolved, other civilisations' technologies dropped,
+    and a technology that supersedes another of the list shown in its place."""
+    listed = []
+    for name in technologies.split():
+        resolved = name.replace("{civ}", civ)
+        if not files.exists(f"simulation/data/technologies/{resolved}.json"):
+            resolved = name.replace("{civ}", "generic")
+        path = f"simulation/data/technologies/{resolved}.json"
+        tech = json.loads(files.read(path)) if files.exists(path) else {}
+        if civ_allows(tech.get("requirements"), civ):
+            listed.append((resolved, tech.get("supersedes")))
+    names = {name for name, _ in listed}
+    return [name for name, supersedes in listed if supersedes not in names]
+
+
+def check_research_panels(files: Files, missing: list[str]) -> None:
+    """Every building of the playable civilisations shows all its technologies in the research panel.
+
+    The panel draws the first RESEARCH_PANEL_BUTTONS entries of the list and drops the rest silently:
+    a human player could never research them."""
+    for path in sorted((MOD / "simulation/templates/structures").rglob("*.xml")):
+        name = str(path.relative_to(MOD / "simulation/templates").with_suffix(""))
+        civ = name.split("/")[1]
+        if civ not in ANIMATED_CIVS:
+            continue
+        technologies = template(files, name).findtext("Researcher/Technologies")
+        buttons = research_buttons(files, technologies or "", civ)
+        if len(buttons) > RESEARCH_PANEL_BUTTONS:
+            missing.append(
+                f"{name} has {len(buttons)} research buttons, the panel shows {RESEARCH_PANEL_BUTTONS}: "
+                f"{' '.join(buttons[RESEARCH_PANEL_BUTTONS:])} cannot be clicked"
+            )
+
+
 def check_tips(missing: list[str]) -> None:
     """The loading-screen tips: only the mod's own texts and images, in the size 0 A.D.'s tip frame draws."""
     from PIL import Image
@@ -321,7 +381,6 @@ def check_tips(missing: list[str]) -> None:
     for path in sorted(texts.glob("*.txt")):
         if path.name not in listed:
             missing.append(f"tip text {path.name} is not listed in tipfiles.json")
-
 
 def main() -> int:
     files = Files()
@@ -378,6 +437,7 @@ def main() -> int:
     check_prop_points(missing)
     check_wall_sets(files, missing)
     check_flint_mines(files, missing)
+    check_research_panels(files, missing)
     check_tips(missing)
 
     for f in sorted([*MOD.rglob("*.xml"), *(REPO / "tools/harness/mod").rglob("*.xml")]):

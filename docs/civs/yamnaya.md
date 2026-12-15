@@ -95,14 +95,14 @@ in timber:
 
 | Building | Role, vanilla parent | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
-| **Valley camp** | Centre; `template_structure_civic_civil_centre` | 1 | Herder, Archer, Axe-hammer warrior, Staff herder, Ox wagon, Shelter wagon (phase 2); phases, wagon, foraging and ditch techs | Cost 250 wood, 150 stone, 100 flint (vanilla 300/300/250 flint as `metal`); HP −25 %; arrows as vanilla. Class `ValleyCamp`. A camp of tents and pit-houses round a hearth, on a river terrace | §3 (Mikhailovka, Repin, Generalka 2) |
+| **Valley camp** | Centre; `template_structure_civic_civil_centre` | 1 | Herder, Archer, Axe-hammer warrior, Staff herder, Ox wagon, Shelter wagon (phase 2); phases, wagon, foraging, ditch and hide techs | Cost 250 wood, 150 stone, 100 flint (vanilla 300/300/250 flint as `metal`); HP −25 %; arrows as vanilla. Class `ValleyCamp`. A camp of tents and pit-houses round a hearth, on a river terrace | §3 (Mikhailovka, Repin, Generalka 2) |
 | **Wagon camp** | Secondary centre; `template_structure_civic_civil_centre_military_colony` | 2 | Herder, Archer, Staff herder, Ox wagon, Shelter wagon | Cost 100 food, 100 wood, 50 stone (vanilla 200/200/150 flint): half a Valley camp, which would otherwise be the better second centre (radius, health, arrows, every unit); HP −30 %. Built in own territory only (the parent also allows neutral), at least 120 m from any centre as the parent, so it extends an existing territory rather than founding one apart; territory radius 90 m (parent 75 m) to reach the summer pastures from the valley's edge, raised by the phase technologies as every centre's (112 m in phase 2, 141 m in phase 3); 20 population, as the parent. Class `WagonCamp`. Aura *Summer pasture* (60 m, not stacking): Cattle and Horses fatten 50 % faster. Each Wagon camp allows 6 more Horses. The summer camp on the plateau | §4 (winter/summer kurgan groups), §5 (plateau pastures 15–50 km from the valley, used in a "localized" cycle) |
 | **Mat tent** | Housing; `template_structure_civic_house` | 1 | — | Pop 5 (as parent); cost 40 wood, 25 food (hides) instead of 75 wood; build time −40 %; HP −50 % | §3 (portable houses, reed-mat lining: hypothesis on shape) |
 | **Pit-house** | Housing; `template_structure_civic_house_big` | 1 | — | Pop 10 (as parent); cost 120 wood; HP +10 % (sunken, earth-banked); at most 120 m from a Valley camp (it is a valley house, not a wagon camp one) | §3 (Mikhailovka II pit-houses) |
 | **Stock pen** | Livestock **and food dropsite**; `template_structure_resource_corral` + `DropsiteFood` | 1 | Sheep, Cattle, Horse (after *Horse keeping*), Herd dog, Pack dog (phase 2), Mounted herder (phase 3, *Horse keeping*); herd and dairy techs, *Hide sacks* | Cost 100 wood; HP −20 %; takes 6 animals in as shelter from a raid, which gives nothing (no corral trickle); no build limit. No pigs | §5 (herds, dairy), §11 (no pig in the dossier) |
-| **Feasting ground** | Military training; `template_structure_military_barracks` | 1 | Archer, Axe-hammer warrior, Staff herder, Dart thrower (phase 2); feasting, hunting and rank techs | An open-air ground with hearths, spits and a heap of cattle bones; cost 150 wood, 100 food (vanilla 200 wood 100 stone); HP −40 %; garrison 5 | §2, §3 (feasting reading of the Mikhailovka bone deposit, Anthony); the structure is a hypothesis |
-| **Smith's hearth** | Craft; `template_structure_military_forge` | 1 | Weapon, hide and copper techs; wood, flint and stone gathering techs | Cost 150 wood, 50 stone; HP −25 %; class `Village` instead of the parent's `Town`. Knapping floor in phase 1; crucible, bivalve moulds, anvil stones from phase 2 | §5 (Kargaly), §6 (smiths' kits, moulds, flint inventory), §7 |
-| **Exchange ground** | Exchange; `template_structure_economic_market` | 2 | Trade wagon; barter; exchange techs | Cost 200 wood, 100 food; HP −30 %. A meeting place at a river crossing | §3 (crossings of the Dnieper and Don), §5 (Caucasus contacts, Usatovo silver); site form hypothesis |
+| **Feasting ground** | Military training; `template_structure_military_barracks` | 1 | Archer, Axe-hammer warrior, Staff herder, Dart thrower (phase 2); feasting, hunting, arrowhead and rank techs | An open-air ground with hearths, spits and a heap of cattle bones; cost 150 wood, 100 food (vanilla 200 wood 100 stone); HP −40 %; garrison 5 | §2, §3 (feasting reading of the Mikhailovka bone deposit, Anthony); the structure is a hypothesis |
+| **Smith's hearth** | Craft; `template_structure_military_forge` | 1 | Weapon and copper techs; wood, flint and stone gathering techs | Cost 150 wood, 50 stone; HP −25 %; class `Village` instead of the parent's `Town`. Knapping floor in phase 1; crucible, bivalve moulds, anvil stones from phase 2 | §5 (Kargaly), §6 (smiths' kits, moulds, flint inventory), §7 |
+| **Exchange ground** | Exchange; `template_structure_economic_market` | 2 | Trade wagon; barter; exchange techs, Porphyrite maces | Cost 200 wood, 100 food; HP −30 %. A meeting place at a river crossing | §3 (crossings of the Dnieper and Don), §5 (Caucasus contacts, Usatovo silver); site form hypothesis |
 | **Kurgan** | Worship; `template_structure_civic_temple` | 1 | Ritual elder; burial and ancestor techs | Cost 150 food (funeral feast), 100 wood (grave roof), 100 stone (vanilla 300 stone); build time +20 % (earth moving). **Rooted territory** (`TerritoryInfluence/Root`); heals garrisoned units as a temple; vision +25 %. Cannot be captured, only destroyed. Class `Village` instead of `Town`, class `Kurgan`. Limit 2, +1 per Valley camp, +1 per Wagon camp | §9 (kurgans, ochre, cromlechs), §13 |
 | **Carved stela** | Aura monument; `template_structure` (as the vanilla Germanic totem) | 2 (tech) | — | Limit 5 (category `Monument`); cost 100 stone, 50 food; at most 30 m from a Kurgan; aura 40 m, not stacking: soldiers +1 capture attack and +10 % melee attack | §9 (stelae, set up before reuse as grave covers); attribution to Yamnaya alone not secure (§9, §13 hypothesis) |
 | **Ditch and bank**, **Causeway** | Defence; the plain ditch of the cores ([cores.md](cores.md)) | 2 (tech) | — | A bank behind a ditch, never palisaded; the Causeway is its opening; plain ends, no tower | §3 (ditches at Mikhailovka and Samsonovka) |
@@ -172,6 +172,10 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 | Ox teams | 2 | Ox wagons and Trade wagons +15 % speed | §8 (oxen inferred, hypothesis) |
 | Wagon households | 2 | Tilt wagons train Herders | §8 (Anthony: eastern Yamnaya "spent much of their lives in wagons") |
 | Fortification ditches | 2 | Unlocks Ditch and bank | §3 |
+| Hide garments | 1 | Citizen-soldiers +1 hack, +1 pierce resistance | §4 (hides; clothing not preserved, hypothesis) |
+| Layered hides and furs | 2 | Citizen-soldiers +1 hack, +1 pierce resistance. **No third level** (vanilla has three) | §4 (hypothesis) |
+
+Hides are worked in the camp, by the households that wear them.
 
 ### Stock pen
 
@@ -193,6 +197,8 @@ and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
 | Hunting on the steppe | 1 | Citizen-soldiers +25 % meat gather rate; Archers +10 % vision | §5 (hunting a complementary source, Kaiser) |
 | Chiefs' feasts | 2 | Faster batch training at the Feasting ground (vanilla `barracks_batch_training`: batch time exponent −0.1) | §2, §3 (Anthony's sponsored feasts) |
 | Feasts for outside guests | 3 | Citizen-soldiers −15 % food cost | §3 (bone deposit read as feasting for guests) |
+| Concave-based arrowheads | 1 | Archers and Chief's bowmen +15 % pierce | §6, §7 |
+| Tanged arrowheads | 2 | Archers and Chief's bowmen +15 % pierce | §7 (tanged variants) |
 | Arrowmakers' kits | 2 | Archers trained at the Advanced rank (600 food, 400 flint) | §7 (arrowmakers' manufacture kits in graves) |
 | Chiefs' archers | 3 | Archers trained at the Elite rank (1000 food, 600 flint; replaces the above) | §2 (chiefs who sponsored feasts, Anthony); a following of archers is a *hypothesis* |
 | Feasting contests | 2 | Axe-hammer warriors trained at the Advanced rank (600 food, 400 stone) | §2, §3 (Anthony's feasts); contests are a *hypothesis* |
@@ -212,21 +218,24 @@ one chain per citizen soldier, at the ground where the soldiers are made.
 |---|---|---|---|
 | Ground flint axe-adzes | 1 | Wood gather +25 % | §6 (ground flint axe-adzes) |
 | Bifacial knapping | 1 | Flint gather +15 % | §6, §7 (large bifaces) |
-| Concave-based arrowheads | 1 | Archers and Chief's bowmen +15 % pierce | §6, §7 |
 | Drilled axe-hammers | 1 | Melee citizen-soldiers +15 % attack | §6, §7 |
-| Hide garments | 1 | Citizen-soldiers +1 hack, +1 pierce resistance | §4 (hides; clothing not preserved, hypothesis) |
 | Drawknives and spokeshaves | 2 | Wood gather +25 % (requires *Ground flint axe-adzes*, whose place it takes in the panel) | §6 (drawknives, spokeshaves) |
 | Hammerstones and drills | 2 | Flint gather +15 % (requires *Bifacial knapping*, whose place it takes in the panel) | §6 (hammerstones, drills, piercers) |
 | Kargaly ore | 2 | Stone gather +20 % | §5 (Kargaly, a Yamnaya mining pit with Yamnaya-era dates; ore mortars and crushing hammers) |
-| Tanged arrowheads | 2 | Archers and Chief's bowmen +15 % pierce | §7 (tanged variants) |
 | Large flint bifaces | 2 | Dart throwers +20 % pierce; Herders +1 hack and +20 % meat gather rate (knife-daggers): the one technology that raises the Herder's staple | §7 (knife-daggers and dart heads) |
-| Porphyrite maces | 2 | Axe-hammer warriors and Mace-bearers +15 % crush (requires *Caucasian exchange*) | §5, §7 (Caucasian porphyrite, Kalmykia) |
-| Layered hides and furs | 2 | Citizen-soldiers +1 hack, +1 pierce resistance. **No third level** (vanilla has three) | §4 (hypothesis) |
 | Smelting and bivalve moulds | 2 | Required by every copper technology; Smith's hearth −15 % research time | §6 (moulds, crucible, slag), §5 (Kargaly) |
 | Copper awls and chisels | 2 | Workers +15 % build rate | §6 (awls, chisels) |
 | Tanged copper daggers | 2 | Melee citizen-soldiers +1 hack; champions +10 % hack | §6, §7 |
 | Sleeved copper axes | 3 | Axe-hammer warriors +10 % hack; Copper-axe warriors +15 % hack; wood gather +10 % | §6, §7 |
 | Arsenical copper | 3 | Champions +10 % attack and +1 hack resistance; melee citizen-soldiers +1 hack (requires *Caucasian exchange*) | §2, §5, §11 (arsenical metal imported from the North Caucasus) |
+
+The Smith's hearth keeps the flint, stone and copper work. A building's
+panel shows ten buttons (a technology that replaces another shares its
+button; `tools/check_assets.py` checks it): the arrowheads went to the
+Feasting ground, beside the archers' rank technologies; the hides to the
+Valley camp; the Porphyrite maces, made of a stone the Caucasian exchange
+brings, to the Exchange ground. With seventeen technologies here, the
+copper line could not be clicked.
 
 ### Kurgan
 
@@ -246,6 +255,7 @@ one chain per citizen soldier, at the ground where the soldiers are made.
 | Caucasian exchange | 2 | Trade gain +15 %; required by *Porphyrite maces* and *Arsenical copper* | §5 (Maikop/Novosvobodnaya contact, imports) |
 | Silver hair rings | 3 | Barter fees −10 % (buy prices −5 %, sell prices +5 %) | §4, §5 (silver rings in 42 graves, same silver as Usatovo) |
 | Wagon convoys | 3 | Trade wagons +25 % HP and +10 % speed | §8; hypothesis on use |
+| Porphyrite maces | 2 | Axe-hammer warriors and Mace-bearers +15 % crush (requires *Caucasian exchange*) | §5, §7 (Caucasian porphyrite, Kalmykia) |
 
 ### Walled central place
 
@@ -254,7 +264,7 @@ one chain per citizen soldier, at the ground where the soldiers are made.
 | Stone foundations | 3 | Pit-houses, Valley camps and the Walled central place +25 % HP | §3 (stone foundations at Mikhailovka III) |
 | Chiefs' retinues | 3 | Champions −15 % training time | §2 (ranked society, chiefs); retinue hypothesis |
 
-**Total: 55 technologies** (8 + 8 + 11 + 17 + 6 + 3 + 2, the two phase
+**Total: 55 technologies** (10 + 8 + 13 + 12 + 6 + 4 + 2, the two phase
 technologies included).
 
 Vanilla technologies deliberately left out: every farming technology (no

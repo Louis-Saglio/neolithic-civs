@@ -90,8 +90,8 @@ Eleven buildable structures plus two forms a House can take by upgrade.
 | ↳ **Burnt House Mound** | upgrade result of either House form (`template_structure`) | 2 | — | "Burn the House": 100 wood and 20 s (Two-storey: 150 wood, 30 s); the house's population, garrison and dropsite are lost. Health 1500, capturable, subject to territory decay like any structure; class `BurntHouse`. Aura *Remembered House* (40 m, not stacking): own Houses +1 population; own Houses, Halls and Pens +20 % capture points and +50 % capture-point regeneration; Workers +15 % build rate. Three mounds are the wonder's requirement | deliberate burning at the end of a house's life over ~70 generations; burning took up to ten times the timber of building; ~9 % of burnings left a mound that became a landmark; rituals at the ruin (§3.1, §9.1) |
 | **Field** | Crops (`template_structure_resource_field`) | 1 | — | Crops shown: emmer, einkorn, barley, pea. Manured by the Cattle (*Manuring*) | §5.1 |
 | **Cattle Pen** | Livestock (`template_structure_resource_corral`) | 1 | Cattle, Pig. Animal techs | 100 wood; takes up to 8 animals in as shelter from a raid and gives nothing for it (no garrison trickle) | intensive household cattle keeping in restricted pastures inside the settlement (§5.2) |
-| **Work Camp** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | Flint Miner; wood, stone, flint and capacity techs | 100 wood; receives wood, stone and flint, like every storehouse; trains Flint Miners at the outcrop; a knapping floor beside the timber stack | no storehouse building is known; work was done in houses and pits — *hypothesis* (a dropsite is needed by the mechanics); flint extraction at Bodaky and the Bila Hora mines (§5.3) |
-| **Potters' Kiln** | Craft (`template_structure_military_forge`) | 1 | Pottery, weapon, clothing and copper techs | Cost 180 wood (parent 200 wood) | a communal multi-channel kiln at Maidanetske; dozens to 100+ kilns per mega-site, scattered through neighbourhoods; ceramic crucibles and a casting mould (§3.1, §6, §5.3) |
+| **Work Camp** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | Flint Miner; wood, stone, flint and capacity techs; stone axe and flint point techs | 100 wood; receives wood, stone and flint, like every storehouse; trains Flint Miners at the outcrop; a knapping floor beside the timber stack | no storehouse building is known; work was done in houses and pits — *hypothesis* (a dropsite is needed by the mechanics); flint extraction at Bodaky and the Bila Hora mines (§5.3) |
+| **Potters' Kiln** | Craft (`template_structure_military_forge`) | 1 | Pottery, clothing and copper techs | Cost 180 wood (parent 200 wood) | a communal multi-channel kiln at Maidanetske; dozens to 100+ kilns per mega-site, scattered through neighbourhoods; ceramic crucibles and a casting mould (§3.1, §6, §5.3) |
 | **Neighbourhood Hall** | Military training + Worship (`template_structure_military_barracks`, adds class `Temple` and the temple's garrison healing) | 1 (Healer and Dart Thrower P2) | Axe-hammer Warrior, Bowman, Spearman, Dart Thrower, Healer. Social, healing and ritual techs | Cost 300 wood, 100 stone; footprint about 26 × 12 m. Aura *Neighbourhood* (50 m, not stacking): own Houses +25 % capture points. Keeps the barracks' experience trickle for garrisoned infantry. No separate Temple or Barracks exists | assembly houses, 0–3 per quarter, 120–475 m², integrative buildings for joint decisions, ritual and non-ritual activities; "temple" is a Ukrainian-school label for them (§3.3, §11) |
 | **Enclosure Ditch** | Defence (`template_structure_defensive_wall_*`, wall set as `structures/wallset_palisade`) | 1 | — | A ditch and bank. Long piece 24 food, 6 wood, health 1050 (medium and short pieces in proportion); a **Causeway** gate piece, 12 food, no garrison, no arrows; plain ditch ends where other walls have towers. Not capturable; damage as any wall. *Palisaded Bank* (phase 2) doubles the health of every piece (long piece 2100) | perimeter ditch at Nebelivka, causewayed enclosure of segmented pits at Maidanetske; palisades per Videiko (contested) (§3.4) |
 | **River Landing** | Water (`template_structure_military_dock`) | 2 | Dugout Canoe | Cost 100 wood (parent 200); trains fishing canoes only: no warship | rivers fished (§5.2, §8); boats not attested — *hypothesis* |
@@ -183,9 +183,7 @@ gives the dossier section, or *hypothesis*.
 The last eight are the rank technologies of every civilisation of the mod
 (prices, rank effects and mechanism: [cores.md](cores.md#rank-technologies)),
 one chain per citizen soldier. They stand in the Settlement Hall, which
-trains three of the four soldiers: the Neighbourhood Hall, the barracks,
-and the Potters' Kiln, the forge, have no room left in their panels (ten
-buttons).
+trains three of the four soldiers.
 
 ### House
 
@@ -242,10 +240,7 @@ feasting technology for it is not needed.
 | Storage Jars | 1 | 100 wood, 50 food | workers +5 food capacity | grain stored in large clay vessels (§5.2) |
 | Polychrome Painted Ware | 2 | 200 food, 100 wood | Ox Sledges +10 % trade gain; barter sell price +10 % | painted pottery moved west to east, some as "ritual gifts" (§5.3, §6) |
 | Ritual Vessels | 3 | 200 food, 100 flint | *Remembered House* aura radius +50 % | binocular vessels, pear-shaped vessels with horned lids, miniature vessels in the mega-structure (§6, §9.2) |
-| Sandstone Shaft-hole Axes (`soldier_attack_melee_01`) | 2 | 200 food, 100 stone | infantry melee attack +15 % | sandstone shaft-hole axes (§5.3, §6) |
 | Cast Copper Axe-heads (`soldier_attack_melee_02`) | 3 | 300 food, 200 flint | infantry melee attack +15 %; requires *Crucible Casting* | copper hammer-axes and flat axes (§6) |
-| Flint Arrowheads (`soldier_attack_ranged_01`) | 2 | 200 food, 100 flint | infantry ranged attack +15 % | flint arrowheads and dart tips (§6, §7) |
-| Retouched Projectile Points (`soldier_attack_ranged_02`) | 3 | 300 food, 150 flint | infantry ranged attack +10 % (vanilla +15 %; no third tier) | retouched blades and points (§6) |
 | Hide Garments (`soldier_resistance_hack_01` + `pierce_01` in one) | 2 | 250 food, 100 wood | infantry +1 hack, +1 pierce resistance | tanning in the Kamianets-Podilskyi ditch, hide scrapers (§4) — protective use *hypothesis* |
 | Layered Woven Cloth | 3 | 300 food, 150 wood | infantry +1 pierce resistance | loom weights, spindle whorls, tabby and rep weaves (§4) — protective use *hypothesis* |
 | Crucible Casting | 3 | 300 wood, 200 flint | unlocks Copper-axe Bearers and *Cast Copper Axe-heads* | smelting/casting pit with 40 crucible fragments at Kamianets-Podilskyi; casting mould at Tashlyk (§5.3) |
@@ -263,6 +258,15 @@ feasting technology for it is not needed.
 | Volhynian Flint (`gather_mining_servants`) | 1 | 200 food, 100 wood | flint gather +20 % | Cretaceous Volhynian flint, carried to the Dnieper (§5.3) |
 | Prepared Long-blade Cores (`gather_mining_wedgemallet`) | 2 | 250 food, 150 wood | flint gather +20 % | core sizes grew from 5–8 to 20 cm; long blades from Bodaky (§5.3, §6) |
 | Flint Mines (`gather_mining_shaftmining`) | 3 | 300 food, 250 wood | flint gather +25 % | flint mines of Bila Hora (§5.3) |
+| Sandstone Shaft-hole Axes (`soldier_attack_melee_01`) | 2 | 200 food, 100 stone | infantry melee attack +15 % | sandstone shaft-hole axes (§5.3, §6) |
+| Flint Arrowheads (`soldier_attack_ranged_01`) | 2 | 200 food, 100 flint | infantry ranged attack +15 % | flint arrowheads and dart tips (§6, §7) |
+| Retouched Projectile Points (`soldier_attack_ranged_02`) | 3 | 300 food, 150 flint | infantry ranged attack +10 % (vanilla +15 %; no third tier) | retouched blades and points (§6) |
+
+The stone axe and flint point technologies stand here and not at the
+Potters' Kiln, the forge: stone axes and flint points were not made in
+kilns (section 13), and the Kiln's panel holds ten buttons, two fewer than
+the twelve technologies it once listed, so that Crucible Casting and
+Forged and Annealed Copper could not be clicked.
 
 ### Cattle Pen
 
@@ -295,8 +299,10 @@ weakness, as Hofmann et al. tie centralisation to the end of the mega-sites.
 |---|---|---|---|---|
 | Gathering of the Many (`wonder_population_cap`) | 3 | as vanilla | population cap +20 % (vanilla effect) | the largest population agglomerations of 4th-millennium Europe (§3.1) |
 
-**Count**: Settlement Hall 15, House 11, Neighbourhood Hall 7, Potters' Kiln 12,
-Work Camp 8, Cattle Pen 3, Plaza Hall 3, Great Assembly House 1: **60**.
+**Count**: Settlement Hall 15, House 11, Neighbourhood Hall 7, Potters' Kiln 9,
+Work Camp 11, Cattle Pen 3, Plaza Hall 3, Great Assembly House 1: **60**. A
+building's panel shows ten buttons, a technology that replaces another
+sharing its button (`tools/check_assets.py` checks it).
 
 ## 7. Civilisation bonuses
 
@@ -445,8 +451,10 @@ Elements of the design not directly attested, with the reasoning.
   dropsite.
 - **Weapon techs at the Potters' Kiln.** Kilns are the attested neighbourhood
   craft installation (§6); stone axes and flint points were not made in kilns.
-  The Kiln holds the Forge role so that a 0 A.D. player finds weapon upgrades
-  where expected; crucible casting genuinely belongs to pyrotechnology.
+  The Kiln holds the Forge role so that a 0 A.D. player finds the copper axe,
+  garment and cloth upgrades where expected; crucible casting genuinely belongs
+  to pyrotechnology. The stone axe and flint point technologies are at the
+  Work Camp, where stone and flint come in.
 - **Healer and Hearth Care.** No healing practice is attested.
 - **Hide Garments and Layered Woven Cloth as protection.** Tanning, weaving
   and the tools are attested (§4); their use as protection is not. They replace

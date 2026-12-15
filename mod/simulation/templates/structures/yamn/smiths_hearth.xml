@@ -42,16 +42,11 @@
     <Technologies datatype="tokens" replace="">
       yamn_flint_axe_adzes
       yamn_bifacial_knapping
-      yamn_concave_arrowheads
       yamn_drilled_axe_hammers
-      yamn_hide_garments
       yamn_drawknives
       yamn_hammerstones
       yamn_kargaly_ore
-      yamn_tanged_arrowheads
       yamn_large_bifaces
-      yamn_porphyrite_maces
-      yamn_layered_hides
       yamn_smelting
       yamn_copper_awls
       yamn_copper_daggers
