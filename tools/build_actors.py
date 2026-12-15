@@ -264,8 +264,11 @@ def animation(
     id: str | None = None,
     sound: float | None = None,
     load: float | None = None,
+    frequency: int | None = None,
 ) -> str:
     attrs = f"file={quoteattr(file)} name={quoteattr(name)} speed={quoteattr(str(speed))}"
+    # Several animations of one name: the engine draws one each time it is selected, by frequency.
+    attrs += f" frequency={quoteattr(str(frequency))}" if frequency is not None else ""
     attrs += f" event={quoteattr(str(event))}" if event is not None else ""
     attrs += f" load={quoteattr(str(load))}" if load is not None else ""
     attrs += f" id={quoteattr(id)}" if id else ""
@@ -410,11 +413,23 @@ def write_variants() -> list[str]:
                     {"weapon_R": sickle},
                 ),
             )
+        # Two motions, drawn again after each step a field worker takes (UnitAI_Fields.js): reaping, and
+        # now and then plucking ears and weeds by hand. The ids keep a mantle (a prop) in the body's motion.
         put(
             f"gather_grain_sickle_{sex}",
             variant(
                 "gather_grain",
-                [animation(REAP, "gather_grain", 100, sound=0.3)],
+                [
+                    animation(REAP, "gather_grain", 100, id="reap", sound=0.3, frequency=3),
+                    animation(
+                        f"biped/gatherer/gather_fruit_{SEX_LETTER[sex]}.dae",
+                        "gather_grain",
+                        100,
+                        id="pluck",
+                        sound=0.0,
+                        frequency=1,
+                    ),
+                ],
                 {"weapon_R": sickle},
             ),
         )

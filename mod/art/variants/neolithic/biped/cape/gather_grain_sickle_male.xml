@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <variant name="gather_grain">
   <animations>
-    <animation file="neolithic/biped/reap.dae" name="gather_grain" speed="100" sound="0.3"/>
+    <animation file="neolithic/biped/reap.dae" name="gather_grain" speed="100" frequency="3" id="reap" sound="0.3"/>
+    <animation file="biped/gatherer/gather_fruit_m.dae" name="gather_grain" speed="100" frequency="1" id="pluck" sound="0.0"/>
   </animations>
 </variant>
