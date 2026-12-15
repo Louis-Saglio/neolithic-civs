@@ -4,21 +4,23 @@ Plaza Hall and the Great Assembly House (wonder), with foundations, ruins and gr
     blender -b --factory-startup --python tools/blender/tryp_halls.py -- --out mod/art
 
 Archaeology (docs/research/cucuteni-trypillia.md, section 3.3; docs/civs/cucuteni-trypillia.md, sections 4,
-9 and 14): assembly houses and mega-structures are houses writ large, with the same internal features
-(podium, platforms, bin). Maidanetske mega-structure 3, the model of the Settlement Hall, was a one-storey
-building with walls of clay over split timber 3.5 m high, a raised oval fireplace, an internal wall, areas
-for textile work and food preparation; surplus storage and consumption are read in it. Assembly houses of
-120-475 m² served a neighbourhood (the Neighbourhood Hall), the central mega-structures of about 500 m²
-a main plaza (the Plaza Hall); the Nebelivka mega-structure, 60 x 22 m, stood at a main entrance and held
-21 miniature vessels, clay tokens and a gold hair ornament (the Great Assembly House). The yard of the
-Settlement Hall (storage jars, grinding troughs, timber, flint, a small pen, racks of painted pots) shows
-its roles (design section 4); the poles with painted hides before the halls, the porch of the Plaza Hall
-and the podium of vessels before the Great Assembly House are reconstructions (hypotheses).
+9 and 14; Hofmann et al. 2019 and Chapman et al. 2014 on assembly houses and the Nebelivka mega-structure):
+the halls are not houses writ large but buildings of their own kind, at ground level where dwellings stand
+on clay platforms. Assembly houses of 120-475 m² served a neighbourhood: most of their floor was open, a
+roofed bay at one end, fire platforms in a line on the long axis, doors at the ends of the long walls (the
+Neighbourhood Hall, a walled court with a small roofed end). Maidanetske mega-structure 3, the model of the
+Settlement Hall, was a one-storey hall with walls 3.5 m high and a raised fireplace, then, through an inner
+wall, a walled court of food preparation and textile work; its yard of storage jars, timber, flint, a small
+pen and racks of painted pots shows its roles (design section 4). The central mega-structures of about
+500 m² are the long, narrow plaza type, fully roofed, fires on the axis (the Plaza Hall; its open porch is
+a reconstruction). The Nebelivka mega-structure, 60 x 22 m, stood at a main entrance: a roofed range over two
+thirds of its length, an enclosed court over the last third entered through a raised entrance with a fired
+clay door frame, low fire platforms (some cross-shaped) and a long podium inside, 21 miniature vessels (the
+Great Assembly House). The poles with painted hides before the halls are reconstructions (hypotheses).
 
-Sizes: heights about twice the real ones, footprints the templates': Settlement Hall 28 x 32 m (hall
-13 x 27 m, ridge 13.6 m), Neighbourhood Hall 12 x 26 m (ridge 11 m), Plaza Hall 16 x 34 m (hall 13 x
-26 m and a porch of 5 m, ridge 13 m), Great Assembly House 22 x 60 m (hall 19 x 48 m and a porch of
-6 m, ridge 17.9 m).
+Sizes: heights about twice the real ones, footprints the templates': Settlement Hall 28 x 32 m (hall 13 x 11 m,
+court 12 x 15 m), Neighbourhood Hall 12 x 26 m (roofed bay 9 x 9 m, court 10 x 16 m), Plaza Hall 16 x 34 m (hall
+12 x 26 m and a porch of 5 m), Great Assembly House 22 x 60 m (hall 19 x 36 m, court 19 x 20 m).
 """
 
 import math
@@ -107,15 +109,63 @@ def jar_cluster(b: MeshBuilder, atlas, x: float, y: float, count: int, r: float,
         tp.painted_jar(b, atlas, x + d * math.cos(a), y + d * math.sin(a), scale=rng.uniform(0.8, 1.2), seed=seed + k)
 
 
+def court(
+    b: MeshBuilder,
+    atlas,
+    rect: tuple[float, float, float, float],
+    height: float,
+    gaps: list[tuple[str, float, float]],
+    open_side: str | None = None,
+) -> None:
+    """The low walls of an unroofed court round `rect` (x0, y0, x1, y1): plastered clay 0.5 m thick, a red band
+    painted along their tops. `gaps`: openings (side "x-", "x+", "y-" or "y+", centre along the side, width);
+    `open_side`: a side left without a wall (where the roofed hall closes the court)."""
+    x0, y0, x1, y1 = rect
+    t = 0.5
+    sides = {
+        "y-": ((x0, x1), y0, "x"),
+        "y+": ((x0, x1), y1, "x"),
+        "x-": ((y0, y1), x0, "y"),
+        "x+": ((y0, y1), x1, "y"),
+    }
+    faces = {k: atlas.uv("daub", 0.05, 0.1, 0.6, 0.35) for k in ("x+", "x-", "y+", "y-")}
+    faces["z+"] = atlas.uv("clay_red", 0.2, 0.2, 0.8, 0.8)
+    for side, ((a0, a1), at, along) in sides.items():
+        if side == open_side:
+            continue
+        cuts = sorted((c - w / 2, c + w / 2) for s, c, w in gaps if s == side)
+        start = a0
+        for c0, c1 in [*cuts, (a1, a1)]:
+            if c0 - start > 0.2:
+                if along == "x":
+                    b.box((start, at - t / 2, 0.0), (c0, at + t / 2, height), faces)
+                else:
+                    b.box((at - t / 2, start, 0.0), (at + t / 2, c0, height), faces)
+            start = c1
+
+
+def fire_platform(b: MeshBuilder, atlas, x: float, y: float, size: float, cross: bool, seed: int = 0) -> None:
+    """A raised clay fire platform (assembly houses: in a line on the long axis; some cross-shaped)."""
+    h = size / 2
+    if cross:
+        tp.clay_platform(b, atlas, (x - h, y - h / 3, x + h, y + h / 3), 0.35, seed=seed)
+        tp.clay_platform(b, atlas, (x - h / 3, y - h, x + h / 3, y + h), 0.35, seed=seed + 1)
+    else:
+        tp.clay_platform(b, atlas, (x - h, y - h * 0.7, x + h, y + h * 0.7), 0.35, seed=seed)
+    hearth(b, atlas, x, y, radius=h * 0.45, seed=seed + 2)
+
+
 # ------------------------------------------------------------------ Settlement Hall (28 x 32 m)
 
+# The hall itself (Maidanetske mega-structure 3): a one-storey hall at ground level over about a third of the
+# length, then, through a wide opening, a walled, unroofed court of grinding troughs, storage jars and looms.
 SETTLEMENT = tp.TrypHouse(
-    length=27.0,
+    length=11.0,
     wall_x=6.0,
-    platform=0.8,
-    platform_out=0.6,
-    threshold=1.6,
-    plate_top=7.8,
+    platform=0.2,
+    platform_out=0.3,
+    threshold=0.5,
+    plate_top=7.0,
     pitch=40.0,
     thatch=0.8,
     overhang_x=1.1,
@@ -128,16 +178,29 @@ SETTLEMENT = tp.TrypHouse(
     windows=3,
     seed=601,
 )
-SETTLEMENT_X, SETTLEMENT_Y = -6.9, -0.8
+SETTLEMENT_X, SETTLEMENT_Y = -6.9, -9.8
+SETTLEMENT_COURT = (SETTLEMENT_X - 6.0, SETTLEMENT_Y + 5.5, SETTLEMENT_X + 6.0, 15.2)
+
+
+def settlement_court(b: MeshBuilder, atlas) -> None:
+    """The court before the hall: troughs and querns, storage jars, a loom frame; the gate in its far wall."""
+    x0, y0, x1, y1 = SETTLEMENT_COURT
+    court(b, atlas, SETTLEMENT_COURT, 2.4, [("y+", SETTLEMENT_X, 3.2), ("x+", 10.0, 2.0)], open_side="y-")
+    for k, (x, y, a) in enumerate([(x0 + 1.6, y0 + 3.0, 0.1), (x0 + 1.6, y0 + 6.4, -0.1), (x1 - 1.6, y0 + 4.6, 0.2)]):
+        tp.grinding_trough(b, atlas, x, y, angle=a, seed=660 + k)
+    jar_cluster(b, atlas, x0 + 2.4, y1 - 3.0, 6, 1.6, seed=665)
+    jar_cluster(b, atlas, x1 - 2.4, y1 - 3.4, 5, 1.4, seed=672)
+    # A warp-weighted loom against the east wall (loom weights are common finds).
+    for dx in (-1.2, 1.2):
+        b.post((x1 - 0.8, y0 + 9.0 + dx, 0.0), 4.0, 0.14, 6, atlas.uv("post"), top_radius=0.12, seed=678 + int(dx > 0))
+    log(b, atlas, (x1 - 0.8, y0 + 7.6, 3.9), (x1 - 0.8, y0 + 10.4, 3.9), 0.1, seed=680)
+    b.box((x1 - 0.95, y0 + 7.9, 1.2), (x1 - 0.75, y0 + 10.1, 3.8), atlas.uv("hide_plain", 0.1, 0.1, 0.9, 0.9))
 
 
 def settlement_yard(b: MeshBuilder, atlas) -> None:
-    """The yard east of the hall: storage jars and grinding troughs (food), a timber stack (wood), a flint heap
-    and sandstone blocks (flint, stone), a small pen (cattle), racks of painted pots under a shelter (the
-    market), a domed oven."""
-    jar_cluster(b, atlas, 4.0, 9.5, 9, 2.6, seed=610)
-    tp.grinding_trough(b, atlas, 8.4, 11.6, angle=0.3, seed=611)
-    tp.grinding_trough(b, atlas, 10.8, 9.4, angle=-0.2, seed=612)
+    """The yard east of the hall: storage jars (food), a timber stack (wood), a flint heap and sandstone blocks
+    (flint, stone), a small pen (cattle), racks of painted pots under a shelter (the market), a domed oven."""
+    jar_cluster(b, atlas, 6.0, 11.0, 6, 2.2, seed=610)
     tp.oven(b, atlas, 9.6, 4.6, radius=1.4, angle=math.pi, seed=613)
     woodstack(b, atlas, Place(11.4, -1.2, 0.0), length=5.0, rows=4, radius=0.34, seed=614)
     woodstack(b, atlas, Place(8.8, -1.2, 0.0), length=4.4, rows=3, radius=0.3, seed=615)
@@ -159,6 +222,7 @@ def settlement_yard(b: MeshBuilder, atlas) -> None:
 def build_settlement(atlas):
     b = MeshBuilder()
     placed(tp.trypillia_house, SETTLEMENT_X, SETTLEMENT_Y)(b, atlas, SETTLEMENT)
+    settlement_court(b, atlas)
     settlement_yard(b, atlas)
     return b
 
@@ -182,7 +246,8 @@ def build_settlement_ruin(atlas):
 
 def paint_settlement_ground(h, w):
     c = tp.canvas(h, w, 32.0, 36.0, seed=650, half_x=15.0, half_y=16.8, sharp=3.5)
-    tp.daub_spill(c, [(SETTLEMENT_X + 7.5, 6.0, 2.0), (SETTLEMENT_X - 7.5, -6.0, 2.0)])
+    tp.daub_spill(c, [(SETTLEMENT_X + 7.5, -8.0, 2.0), (SETTLEMENT_X - 7.5, -12.0, 2.0)])
+    ground.stain(c, [(SETTLEMENT_X, 5.0, 6.0)], "#6A5640", 0.35)  # the court's trodden clay floor
     ground.debris(c, [(3.6, 1.0, 2.6)], colour="#C9C4BA", density=0.85)  # knapping waste
     ground.debris(c, [(10.0, -1.2, 3.0)], colour="#B89A6A", density=0.86)  # wood chips
     ground.ash(c, [(8.0, 4.6, 1.0)])
@@ -192,36 +257,46 @@ def paint_settlement_ground(h, w):
 
 # ------------------------------------------------------------------ Neighbourhood Hall (12 x 26 m)
 
+# A walled open court with a small roofed end (assembly houses: mostly open, a roofed bay at one end, fire
+# platforms in a line on the long axis, doors at the ends of the long walls; ground level, little paint).
 NEIGHBOURHOOD = tp.TrypHouse(
-    length=22.4,
+    length=8.6,
     wall_x=4.6,
-    platform=0.7,
-    platform_out=0.5,
-    threshold=1.4,
-    plate_top=6.8,
+    platform=0.15,
+    platform_out=0.3,
+    threshold=0.4,
+    plate_top=5.8,
     pitch=37.0,
     overhang_x=0.9,
     door_half=1.3,
-    door_height=4.3,
-    horns=True,
-    back_horns=True,
-    horn_span=2.6,
-    windows=3,
+    door_height=4.0,
+    horns=False,
+    back_horns=False,
+    windows=1,
     seed=701,
 )
-NEIGHBOURHOOD_Y = -0.7
+NEIGHBOURHOOD_Y = -8.1
+NEIGHBOURHOOD_COURT = (-4.8, NEIGHBOURHOOD_Y + 4.3, 4.8, 12.4)
 
 
 def build_neighbourhood(atlas):
     b = MeshBuilder()
     placed(tp.trypillia_house, 0.0, NEIGHBOURHOOD_Y)(b, atlas, NEIGHBOURHOOD)
-    front = NEIGHBOURHOOD.half + NEIGHBOURHOOD.platform_out + NEIGHBOURHOOD.threshold + NEIGHBOURHOOD_Y
-    # Two poles with painted hides either side of the threshold, jars and a binocular vessel by the door.
-    banner_pole(b, atlas, -4.4, front - 0.4, 11.5, seed=710)
-    banner_pole(b, atlas, 4.4, front - 0.4, 11.5, seed=714)
-    tp.painted_jar(b, atlas, 2.4, front - 0.8, z=NEIGHBOURHOOD.platform, seed=718)
-    tp.binocular_vessel(b, atlas, -2.5, front - 0.9, angle=0.3, scale=1.2, seed=719)
-    woodstack(b, atlas, Place(NEIGHBOURHOOD.wall_x + 0.9, -4.0, 0.0), length=4.0, rows=3, radius=0.28, seed=720)
+    _, y0, _, y1 = NEIGHBOURHOOD_COURT
+    gaps = [(side, y, 1.6) for side in ("x-", "x+") for y in (y0 + 1.4, y1 - 1.4)]
+    court(b, atlas, NEIGHBOURHOOD_COURT, 2.6, gaps, open_side="y-")
+    for k, (y, cross) in enumerate(((y0 + 4.2, False), (y0 + 8.6, True), (y1 - 3.0, False))):
+        fire_platform(b, atlas, 0.0, y, 2.6 if cross else 2.0, cross, seed=760 + 5 * k)
+    # Clay benches along the long walls, storage jars in the corners.
+    for sx in (-1, 1):
+        tp.clay_platform(b, atlas, (sx * 4.5 - 0.5, y0 + 2.8, sx * 4.5 + 0.5, y1 - 2.8), 0.5, seed=780 + sx)
+    for k, (x, y) in enumerate([(-3.4, y1 - 1.0), (3.5, y1 - 0.9), (3.3, y0 + 0.8)]):
+        tp.painted_jar(b, atlas, x, y, seed=785 + k)
+    tp.binocular_vessel(b, atlas, -2.2, y0 + 1.0, angle=0.3, scale=1.2, seed=719)
+    woodstack(
+        b, atlas, Place(NEIGHBOURHOOD.wall_x + 0.9, NEIGHBOURHOOD_Y, 0.0), length=4.0, rows=3, radius=0.28, seed=720
+    )
+    b.prop_point("hearth", (0.0, y0 + 8.6, 0.6))
     return b
 
 
@@ -240,19 +315,21 @@ def build_neighbourhood_ruin(atlas):
 
 def paint_neighbourhood_ground(h, w):
     c = tp.canvas(h, w, 14.0, 29.0, seed=750, half_x=6.4, half_y=13.6, sharp=3.0)
-    tp.daub_spill(c, [(-5.0, 6.0, 1.5), (5.2, -6.0, 1.4)])
-    ground.ash(c, [(0.0, 13.2, 0.9)])
+    tp.daub_spill(c, [(-5.0, -8.0, 1.5), (5.2, -10.0, 1.4)])
+    _, y0, _, _ = NEIGHBOURHOOD_COURT
+    ground.ash(c, [(0.0, y0 + 4.2, 1.0), (0.0, y0 + 8.6, 1.3), (0.0, 9.4, 1.0)])
     return c.done()
 
 
 # ------------------------------------------------------------------ Plaza Hall (16 x 34 m)
 
+# The plaza type: long, narrow (12 m), fully roofed, one storey at ground level, a row of fireplaces on the axis.
 PLAZA = tp.TrypHouse(
     length=26.0,
-    wall_x=6.0,
-    platform=0.8,
-    platform_out=0.6,
-    threshold=0.6,
+    wall_x=5.4,
+    platform=0.2,
+    platform_out=0.3,
+    threshold=0.4,
     plate_top=7.6,
     pitch=37.0,
     thatch=0.8,
@@ -336,6 +413,9 @@ def build_plaza(atlas):
     banner_pole(b, atlas, -PLAZA.wall_x - 0.5, y0 + PORCH + 1.0, 13.0, seed=826)
     banner_pole(b, atlas, PLAZA.wall_x + 0.5, y0 + PORCH + 1.0, 13.0, seed=830)
     b.prop_point("garrisoned", (PLAZA.wall_x + 1.2, y0 + PORCH + 0.2, 0.0))
+    # The smoke of the fireplaces in a line along the ridge (the house's own point is the first).
+    for k, dy in enumerate((-8.0, 8.0)):
+        b.prop_point(f"smoke{k + 2}", (0.0, PLAZA_Y + dy, roof.ridge_z + 0.5))
     return b
 
 
@@ -375,11 +455,15 @@ def paint_plaza_ground(h, w):
 
 # ------------------------------------------------------------------ Great Assembly House (22 x 60 m)
 
+# Two joined parts (Nebelivka): a roofed range over about two thirds of the length at the back, its floor half
+# a metre above the yard, and an enclosed, unroofed court before it, entered through a monumental entrance in
+# its end wall: a wide clay threshold raised by steps, a red fired-clay door frame. In the court: low clay fire
+# platforms of unequal size, some cross-shaped, and a long low painted podium along one wall.
 GREAT = tp.TrypHouse(
-    length=48.0,
+    length=36.0,
     wall_x=8.8,
-    platform=1.0,
-    platform_out=0.7,
+    platform=0.55,
+    platform_out=0.5,
     threshold=0.6,
     plate_top=10.0,
     pitch=38.0,
@@ -391,34 +475,47 @@ GREAT = tp.TrypHouse(
     horns=True,
     back_horns=True,
     horn_span=4.2,
-    windows=6,
+    windows=5,
     seed=901,
 )
-GREAT_Y = -5.0
-GREAT_PORCH = 6.0
+GREAT_Y = -11.0
+GREAT_COURT = (-9.6, GREAT_Y + 18.0 + 0.4, 9.6, 27.6)
 
 
 def build_great(atlas):
     b = MeshBuilder()
-    roof = placed(tp.trypillia_house, 0.0, GREAT_Y)(b, atlas, GREAT)
-    front = porch(b, atlas, GREAT, roof, GREAT.half + GREAT_Y, GREAT_PORCH, 3, seed=902) + 0.6
-    # Before the door: a low clay podium with rows of miniature vessels (21 at Nebelivka), a hearth, two poles.
-    tp.clay_platform(b, atlas, (-5.2, front - 1.6, -2.6, front + 1.4), 0.9, seed=910)
-    tp.clay_platform(b, atlas, (2.6, front - 1.6, 5.2, front + 1.4), 0.9, seed=911)
-    rng = np.random.RandomState(912)
-    for side in (-1, 1):
-        for k in range(10):
-            x = side * (3.0 + (k % 3) * 0.75)
-            y = front - 1.2 + (k // 3) * 0.85
-            tp.painted_jar(b, atlas, x, y, scale=rng.uniform(0.28, 0.36), z=0.9, seed=913 + k + 20 * (side > 0))
-    hearth(b, atlas, 0.0, front + 2.4, radius=1.5, seed=950)
-    banner_pole(b, atlas, -GREAT.wall_x + 0.6, front + 0.6, 18.0, seed=951)
-    banner_pole(b, atlas, GREAT.wall_x - 0.6, front + 0.6, 18.0, seed=955)
+    placed(tp.trypillia_house, 0.0, GREAT_Y)(b, atlas, GREAT)
+    x0, y0, _, y1 = GREAT_COURT
+    court(b, atlas, GREAT_COURT, 3.2, [("y+", 0.0, 4.4)], open_side="y-")
+    # The entrance: a red door frame on two posts with a lintel, a clay threshold in steps before it.
+    for sx in (-1, 1):
+        b.box(
+            (sx * 2.2 - 0.45, y1 - 0.4, 0.0), (sx * 2.2 + 0.45, y1 + 0.4, 5.2), atlas.uv("clay_red", 0.1, 0.1, 0.9, 0.9)
+        )
+    b.box((-2.8, y1 - 0.45, 5.2), (2.8, y1 + 0.45, 5.9), atlas.uv("clay_red", 0.1, 0.1, 0.9, 0.9))
+    for k, (dy, z) in enumerate(((1.8, 0.2), (1.2, 0.4), (0.6, 0.6))):
+        tp.clay_platform(b, atlas, (-2.6, y1 - 0.6, 2.6, y1 + dy), z, seed=905 + k)
+    # Fire platforms of unequal size in the court, two of them cross-shaped; the podium along the west wall.
+    for k, (x, y, size, cross) in enumerate(
+        (
+            (-3.6, y0 + 3.0, 2.2, False),
+            (3.4, y0 + 3.6, 3.4, True),
+            (0.0, y0 + 7.0, 4.4, True),
+            (-4.0, y1 - 3.2, 2.0, False),
+        )
+    ):
+        fire_platform(b, atlas, x, y, size, cross, seed=920 + 5 * k)
+    tp.clay_platform(b, atlas, (x0 + 0.4, y0 + 0.8, x0 + 1.6, y1 - 1.2), 0.4, seed=945)
+    rng = np.random.RandomState(946)
+    for k in range(7):
+        tp.painted_jar(b, atlas, x0 + 1.0, y0 + 1.6 + k * 1.3, scale=rng.uniform(0.3, 0.4), z=0.4, seed=947 + k)
+    banner_pole(b, atlas, -3.8, y1 + 1.6, 18.0, seed=951)
+    banner_pole(b, atlas, 3.8, y1 + 1.6, 18.0, seed=955)
     for k, sx in enumerate((-1, 1)):
-        tp.binocular_vessel(b, atlas, sx * 1.9, front - 0.3, angle=0.2 * sx, scale=1.4, seed=960 + k)
-    woodstack(b, atlas, Place(GREAT.wall_x + 1.3, -12.0, 0.0), length=5.0, rows=4, radius=0.34, seed=962)
-    woodstack(b, atlas, Place(-GREAT.wall_x - 1.3, 6.0, 0.0), length=5.0, rows=4, radius=0.34, seed=963)
-    b.prop_point("hearth", (0.0, front + 2.4, 0.2))
+        tp.binocular_vessel(b, atlas, sx * 4.6, y1 - 1.2, angle=0.2 * sx, scale=1.4, seed=960 + k)
+    woodstack(b, atlas, Place(GREAT.wall_x + 1.3, -16.0, 0.0), length=5.0, rows=4, radius=0.34, seed=962)
+    woodstack(b, atlas, Place(-GREAT.wall_x - 1.3, -2.0, 0.0), length=5.0, rows=4, radius=0.34, seed=963)
+    b.prop_point("hearth", (0.0, y0 + 7.0, 0.6))
     return b
 
 
@@ -438,8 +535,10 @@ def build_great_ruin(atlas):
 
 def paint_great_ground(h, w):
     c = tp.canvas(h, w, 24.0, 64.0, seed=990, half_x=11.0, half_y=30.4, sharp=3.5)
-    tp.daub_spill(c, [(-9.6, 12.0, 2.0), (9.8, -14.0, 2.0), (0.0, 27.0, 2.6)])
-    ground.ash(c, [(0.0, GREAT.half + GREAT_Y + GREAT_PORCH + 1.8 + 2.4, 1.9)])
+    tp.daub_spill(c, [(-9.6, -4.0, 2.0), (9.8, -18.0, 2.0)])
+    _, y0, _, y1 = GREAT_COURT
+    ground.stain(c, [(0.0, (y0 + y1) / 2, 7.0)], "#6A5640", 0.35)  # the court's trodden clay floor
+    ground.ash(c, [(-3.6, y0 + 3.0, 0.9), (3.4, y0 + 3.6, 1.3), (0.0, y0 + 7.0, 1.6), (-4.0, y1 - 3.2, 0.9)])
     return c.done()
 
 
@@ -490,18 +589,24 @@ def building(name: str, comment: str, props=None, destruction: str = "large") ->
 ACTORS = [
     *building(
         "settlement_hall",
-        "Settlement Hall: a painted hall (Maidanetske mega-structure 3), its yard of jars, troughs, timber, flint.",
+        "Settlement Hall: a hall over a third of its length (Maidanetske mega-structure 3), a walled court of troughs "
+        "and jars before it, its yard of jars, timber, flint.",
         props=[*SMOKE, ("particle/smoke_light.xml", "hearth")],
     ),
     *building(
-        "neighbourhood_hall", "Neighbourhood Hall: an assembly house with horned gables, poles with painted hides."
+        "neighbourhood_hall",
+        "Neighbourhood Hall: a walled open court with a small roofed end, fire platforms on its axis.",
+        props=[*SMOKE, ("particle/smoke_light.xml", "hearth")],
     ),
     *building(
-        "plaza_hall", "Plaza Hall: a central hall with an open porch on red posts, horned gables, poles with hides."
+        "plaza_hall",
+        "Plaza Hall: a long, narrow central hall at ground level, fires in a line on its axis, an open porch.",
+        props=[*SMOKE, ("particle/smoke_light.xml", "smoke2"), ("particle/smoke_light.xml", "smoke3")],
     ),
     *building(
         "great_assembly_house",
-        "Great Assembly House: the Nebelivka mega-structure, a hall of 48 m, a porch, podiums of miniature vessels.",
+        "Great Assembly House: the Nebelivka mega-structure, a hall over two thirds of its length and a walled court "
+        "with fire platforms and a podium, entered by a raised gate in its end wall.",
         props=[*SMOKE, ("particle/flame_firepit_1.xml", "hearth"), ("particle/smoke_light.xml", "hearth")],
     ),
 ]

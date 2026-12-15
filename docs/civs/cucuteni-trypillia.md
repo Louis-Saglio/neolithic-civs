@@ -517,10 +517,10 @@ at ×1.5.
 | House | 12.7 × 4.8 m rectangle on a thick clay platform, white/red painted walls, round window opposite the door, reed roof, storage jars; two variants (with and without horn finials) | 19 × 8 m; walls 16.6 × 6.8 m, 5 m high, ridge 8.8 m |
 | Two-storey House | the same with a timber-framed lower cabin and a daub upper floor (Talianky reconstruction) | 19 × 8 m; ridge 11.6 m |
 | Burnt House Mound | low mound of reddened, vitrified daub fragments with pottery sherds and animal bones; a smouldering variant | 19 × 8 m |
-| Settlement Hall | a large one-storey hall (Maidanetske mega-structure 3): 3.5 m walls of clay over split timber, raised oval fireplace, loom weights and grinding troughs; in a yard with storage jars, a timber stack and flint heap, a small pen, racks of painted pots | hall 27 × 13 m, ridge 13.6 m; yard and hall 32 × 28 m |
-| Neighbourhood Hall | a larger version of the House, horned façade | 26 × 12 m; ridge 11 m |
-| Plaza Hall | hall at a plaza, internal wall, raised fireplace (inside, not modelled); an open porch | 34 × 16 m; ridge 12.9 m |
-| Great Assembly House | daub-and-timber hall at an entrance gap of the ditch, podium, platforms, rows of miniature vessels | 60 × 22 m; ridge 17.9 m |
+| Settlement Hall | a one-storey hall at ground level over a third of its length (Maidanetske mega-structure 3): 3.5 m walls of clay over split timber, raised oval fireplace; through a wide opening a walled, unroofed court with grinding troughs, storage jars and a loom; beside it a yard with jars, a timber stack and flint heap, a small pen, racks of painted pots | hall 11 × 13 m, court 15 × 12 m; yard, court and hall 32 × 28 m |
+| Neighbourhood Hall | a walled open court with a small roofed bay at one end, three fire platforms on the axis (one cross-shaped), clay benches, doors at the ends of the long walls (§3.3) | 26 × 12 m; bay ridge 10 m |
+| Plaza Hall | a long, narrow hall at ground level, fully roofed, the smoke of its fires in a line along the ridge; an open porch | 34 × 16 m; ridge 12.5 m |
+| Great Assembly House | a roofed range over two thirds of its length and a walled court before it, entered through a raised entrance with a red clay door frame; fire platforms (two cross-shaped) and a long podium of small vessels in the court (§3.3) | 60 × 22 m; hall 36 m, ridge 17.9 m |
 | Field | emmer, einkorn, barley and pea plots, a strip of flax, dung heaped at the edge | as vanilla (28 × 28 m) |
 | Cattle Pen | wattle fence near houses, a byre roof against a painted wall | 13 × 13 m |
 | Work Camp | timber stack, split logs, ground-stone working area, a knapping floor with heaps of grey and black Volhynian flint, under a lean-to | 9 × 9 m |
@@ -543,9 +543,10 @@ at ×1.5.
 | Heroes | Speaker with a stone mace and a long tunic painted with spirals; Axe-bearer with copper hammer-axe and copper ornaments; Keeper in a painted dress with a burning torch and a painted clay figurine held up; each a mantle in the owner's colour | `tryp/hero_speaker`, `hero_axe_bearer`, `hero_keeper` |
 
 **Modelling choices** (the models: [DEVELOPER_GUIDE](../DEVELOPER_GUIDE.md#buildings)).
-Every hall is the house writ large, as Chapman reads the assembly houses
-(§3.3): same platform, walls and roof, larger, with horn finials at both
-gables. The following are *hypotheses* of the models, beyond the dossier:
+The halls are buildings of their own kind (§3.3): at ground level, with
+walled open courts and fires on their axis, where the House stands on its
+clay platform. The following are *hypotheses* of the models, beyond the
+dossier:
 
 - the reed roof (§3.2: the experiments') and its ridge sealed with red clay
   (clay cornices are attested, a clay ridge is not);
