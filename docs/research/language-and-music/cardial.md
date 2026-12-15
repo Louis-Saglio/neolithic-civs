@@ -211,6 +211,49 @@ Reconstructed shapes (Swanenvleugel's asterisked forms, not attested words):
 *(Hypothesis: Sardinian obsidian reached the French Impressa sites [cardial dossier §5], so contact
 between the pioneers and Sardinia is archaeologically plausible; it is not linguistically shown.)*
 
+### 3.5 Pre-Basque in Trask's etymological dictionary [34]
+
+Trask calls *Pre-Basque* the earliest stage of which much can be recovered,
+about 2,000 years ago, when Basque began borrowing from Latin; its phonemes are
+Michelena's reconstruction [34 §2].
+
+- **Phonemes:** fortis (p) t k tz ts N L R; lenis b d g z s n l r; vowels
+  i e a o u. *p* was rare at best; *tz z* were lamino-alveolar, *ts s*
+  apico-alveolar; fortes were long and fully occluded, lenes short; *R* was
+  probably a trill, *r* a tap; *p t k* could bear aspiration. No *m*, *f* or
+  *j* [34 §2]. The aspiration was frequent (the letter H is frequent in
+  Aquitanian) and in the historical northern dialects falls at most once per
+  word, no later than the second syllable [34 §3].
+- **Positions:** word-initially only lenis consonants; in lexical items the
+  first consonant is one of *b g z s l n*. Word-finally only *tz ts R N L* in
+  lexical items. Native lexical items are mostly disyllabic, of shape
+  (C)V(C).(C)V(C) [34 §2, §4].
+- **Examples** (Pre-Basque forms): *ate* "door", *etse* "house", *ogi*
+  "bread", *[h]aRi* "stone", *gali* "wheat", *ardi* "sheep", *urde* "pig",
+  *aker* "billy goat", *bide* "road", *esku* "hand", *buru* "head", *odol*
+  "blood", *indar* "force", *gizon* "man", *senbe* "son", *unbe* "child",
+  *neska* "girl", *zakur* "dog", *itsaso* "sea", *anari* "ram"; monosyllables
+  *ni* "I", *gu* "we", *zu* "you (pl.)", *zer* "what?", *nor* "who?", *on*
+  "good", *su* "fire", *ur* "water", *[h]ots* "cry, shout", *bel* "dark"
+  [34 §4].
+- **Verbs:** a verbal root never stood alone; every non-finite form bore the
+  prefix *e-*, and the perfective participle is *e-Root-i* [34 §5]. Roots,
+  mostly CVC: *-ban-* "give", *-bil-* "be in motion", *-dan-* "drink",
+  *-gin-* "do, make", *-gon-* "wait, stay", *-gotz-* "throw", *-kaR-*
+  "bring", *-kus-* "see", *-ros-* "buy", *-toR-* "come", *-zaR-* "put",
+  *-an-* "eat", *-oa{n}-* "go" [34 §5]. The modern forms come from later
+  changes: *e-* is lost before *i u*, becomes *j* before *a o*, is raised to
+  *i* in some verbs (*ebili* > *ibili*) [34 P36]; intervocalic *n* was lost in
+  the early medieval period (Michelena's law) [34 P1]. Hence *joan* "go" from
+  \**e-oan-i* [34 s.v. *joan*].
+- **Other entries used:** *bai* "yes"; *sari* "payment, value"; *hartu* "take"
+  (root *har-*); *bildu* "collect, gather" (stem *bil-*, apparently
+  non-verbal); *-tu* is the participle suffix borrowed from Latin, which
+  replaced native *-i* [34 §5, s.v.].
+- **Conservatism:** Basque names of the Roman period are "not dramatically
+  different" from their modern forms; the phonology of the last 2,000 years
+  was more conservative than that of Romance [34 §6].
+
 ## 4. Music and sound archaeology
 
 ### 4.1 What is attested
@@ -344,3 +387,4 @@ All were opened and read for this dossier (full text unless "abstract" or "page"
 31. Fritz C. et al. 2021, *First record of the sound produced by the oldest Upper Paleolithic seashell horn*, Science Advances (licence from the Crossref record; content from a news page). <https://www.sci.news/archaeology/marsoulas-seashell-horn-09349.html>
 32. Freesound pages (licence read in the browser): Ohrwurm, *Snailhorn.wav*, <https://freesound.org/people/Ohrwurm/sounds/64830/>; Odiasites.com, *Sankh_conch.mp3*, <https://freesound.org/people/Odiasites.com/sounds/439477/>.
 33. Wikimedia Commons, *File:Conch shell.ogg* (page). <https://commons.wikimedia.org/wiki/File:Conch_shell.ogg>
+34. Trask R.L. 2008, *Etymological Dictionary of Basque*, ed. M.W. Wheeler, University of Sussex (sections 2–6 of the guide and the entries cited, read). <https://www.sussex.ac.uk/webteam/gateway/file.php?name=lxwp23-08-edb.pdf&site=1>
