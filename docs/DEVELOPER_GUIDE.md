@@ -776,7 +776,7 @@ plays the animation of its parent's state from its own variants, chosen by
 the parent's variant names, so each mantle actor
 (`units/neolithic/lbk/capes/<wearer>.xml`) repeats its wearer's variants
 without their props (`variants/neolithic/biped/cape/`): a prop at a point the
-mantle's mesh lacks is an engine error, and one it has (cape meshes carry
+mantle's mesh lacks is an engine error, and one it has (0 A.D.'s cape meshes carried
 `weapon_R`) would be drawn twice.
 
 Clothes and coats are painted by where each texel lies on the body:
