@@ -111,7 +111,9 @@ same price. It keeps the maceman's crush and stays the better building
 breaker. The first dairy technology has one value so that milk per head
 differs between civilisations only by what their designs list.
 
-Damage to the ditch follows the wall parent (no immunity to a damage type).
+Damage to the ditch follows the wall parent (no immunity to a damage type),
+halved for attackers on the ditch side (the ditch lies before the bank:
+`DitchFront`, developer guide); Linear Pottery's Ditch and palisade has the same rule.
 
 With no cavalry in the mod, the fast units carry the class `Runner` (Dart
 throwers and the Cardial Javelin throwers, Pack dogs, the Yamnaya Dagger bearer and Mounted herder): the

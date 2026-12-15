@@ -13,6 +13,9 @@
       <stone>0</stone>
     </Resources>
   </Cost>
+  <DitchFront>
+    <Multiplier>0.5</Multiplier>
+  </DitchFront>
   <Footprint>
     <Square width="27" depth="10"/>
     <Height>3.0</Height>

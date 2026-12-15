@@ -116,11 +116,13 @@ every technology of the mod for player 1 at the start: a schema error, a
 missing file or a bad modification shows in one run. `--scenario mechanics`
 places a Ritual enclosure, a full Longhouse, Elders inside and outside the
 territory, a herd of Cows and Pigs, some slaughtered and butchered, one Pig
-slaughtered far from any butcher, and prints
-what the engine computes (a Cow's growth and milk, carcasses, a carcass
-rotting, whether
+and a wild deer slaughtered far from any butcher, two Trypillia ditch pieces
+attacked from either side, and two centres built beside a wood, and prints
+what the engine computes (a Cow's growth and milk, carcasses, carcasses
+rotting 80 s after the deaths, whether
 butchers walk on to live Cows or to the next Pig, the herd limit, heal rates,
-regeneration, structure health, barter price). Each report line also gives
+regeneration, structure health, barter price, the damage each ditch piece
+took, what the builders of the centres do once they are finished). Each report line also gives
 each player's herd: head, limit, food on the hoof, milk per second and milk
 given so far.
 `--camera N` (visual) moves the camera every N seconds to player 1's
@@ -196,6 +198,20 @@ order) passes the radius through the value modifications of the path
 and rebuilds the auras of an entity whose aura range changes, so that range
 queries and range overlays follow. Cucuteni–Trypillia's *Figurine Sets*,
 *Ritual Vessels* and Keeper of the House Fire use it.
+
+### Ditch side (`simulation/components/DitchFront.js`)
+
+The ditch pieces of Linear Pottery, Cucuteni–Trypillia and the Yamnaya have
+their ditch at the front of the entity (local +Z, the direction
+(sin a, cos a) for a rotation a; the bank or palisade behind). `DitchFront`
+(`Multiplier` 0.5 on the pieces) multiplies every attack on the piece whose
+attacker stands in front of the line through it: attackers on the ditch side
+do half damage. The file wraps 0 A.D.'s `AttackHelper.HandleAttackEffects`
+(`helpers/Attack.js`), through which every attack passes with its attacker.
+The wall tool turns pieces by the direction of the drag, so the player
+chooses the side; Petra lays its ditch with the front toward the enemy
+(`buildDitch`). The mechanics scenario hits two Trypillia pieces, one from
+each side, and reports the health each lost (`ditchDamageFrontBack`).
 
 ### Carcasses (`templates/template_unit_fauna_hunt.xml`, `template_unit_fauna_herd.xml`, `components/ResourceSupply_Delay.js`)
 

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Ditches have a side: attacks on a Linear Pottery, Cucuteni–Trypillia or
+  Yamnaya ditch piece from its ditch side do half damage (`DitchFront`).
 - Sandbox maps, one per civilisation (Scenario, "Demo Maps": "Sandbox -
   Linear Pottery" and the others): one of every building and every unit of
   the civilisation, 100,000 of each resource, no opponent and no victory

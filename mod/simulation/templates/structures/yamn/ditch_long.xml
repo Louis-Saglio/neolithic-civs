@@ -7,7 +7,7 @@
     <Civ>yamn</Civ>
     <GenericName>Ditch and bank</GenericName>
     <SpecificName>Ditch and bank</SpecificName>
-    <Tooltip>A ditch with the spoil heaped into a bank behind it. Blocks walking, not arrows.</Tooltip>
+    <Tooltip>A ditch with the spoil heaped into a bank behind it. Blocks walking, not arrows. Attacks from the ditch side do half damage.</Tooltip>
     <History>Ditches at Mikhailovka and Samsonovka.</History>
     <Icon>structures/tryp/ditch_medium.png</Icon>
     <Requirements>

@@ -7,7 +7,7 @@
     <Civ>yamn</Civ>
     <GenericName>Ditch and bank</GenericName>
     <SpecificName>Ditch and bank</SpecificName>
-    <Tooltip>Close the camp behind a ditch and bank. Costs food (the labour of digging) and a little wood.</Tooltip>
+    <Tooltip>Close the camp behind a ditch and bank. Costs food (the labour of digging) and a little wood. Attacks from the ditch side do half damage: lay it with the ditch toward the enemy (drag the other way to turn it).</Tooltip>
     <Icon>structures/tryp/ditch_medium.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">yamn_fortification_ditches</Techs>

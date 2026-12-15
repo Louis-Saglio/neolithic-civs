@@ -8,7 +8,7 @@
     <Civ>tryp</Civ>
     <GenericName>Enclosure Ditch</GenericName>
     <SpecificName>Enclosure Ditch</SpecificName>
-    <Tooltip>A ditch and bank. Costs food and wood (the labour of digging).</Tooltip>
+    <Tooltip>A ditch and bank. Costs food and wood (the labour of digging). Attacks from the ditch side do half damage.</Tooltip>
     <History>A perimeter ditch and bank, as at Nebelivka; Maidanetske was ringed by segmented pits with causeways between them.</History>
     <Classes datatype="tokens">Ditch</Classes>
     <Icon>structures/tryp/ditch_medium.png</Icon>

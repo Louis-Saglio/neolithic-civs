@@ -358,7 +358,43 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 	point = Vector2D.add(enemy, Vector2D.mult(toward, -115));
 	[0, 1].forEach(i => Engine.QueryInterface(spawn("units/lbk/infantry_adze_b", point.x + 3 * i, point.y), IID_UnitAI)
 		.SwitchToStance("passive"));
-	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen, lonePigAt, deer,
+	// Two Trypillia ditch pieces of player 1, turned with their ditch (front) toward the enemy, each hit by
+	// one Axe-hammer warrior of player 2: one from the ditch side, one from the bank side (DitchFront).
+	const ditchAngle = Math.atan2(toward.x, toward.y);
+	const ditches = [-90, -140].map(across => {
+		const at2 = at(20, across);
+		const ditch = spawn("structures/tryp/ditch_long", at2.x, at2.y);
+		Engine.QueryInterface(ditch, IID_Position).SetYRotation(ditchAngle);
+		return ditch;
+	});
+	const ditchAttackers = ditches.map((ditch, i) => {
+		const at2 = at(i == 0 ? 28 : 12, i == 0 ? -90 : -140);
+		const warrior = spawn("units/tryp/infantry_axe_hammer_b", at2.x, at2.y, 2);
+		Engine.QueryInterface(warrior, IID_UnitAI).Attack(ditch, false);
+		return warrior;
+	});
+	// Centres built beside a wood: a Settlement Hall and a Founders' longhouse, each laid as a foundation
+	// 25 m from the tree nearest to a point 80 m out, built by three Household Workers ordered as a player
+	// orders, and finished at once 15 s later. Their builders should then go and fell the trees.
+	const trees = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).ExecuteQuery(centreOf(1), 0, 220, [0], IID_ResourceSupply, false)
+		.filter(entity => Engine.QueryInterface(entity, IID_ResourceSupply).GetType().generic == "wood");
+	const treePosition = entity => Engine.QueryInterface(entity, IID_Position).GetPosition2D();
+	const centreBuilds = ["structures/tryp/settlement_hall", "structures/lbk/civil_centre"].map((template, i) => {
+		const near = at(80, i ? 60 : -60);
+		const tree = trees.sort((a, b) => treePosition(a).distanceTo(near) - treePosition(b).distanceTo(near))[0];
+		const site = Vector2D.add(treePosition(tree), Vector2D.sub(own, treePosition(tree)).normalize().mult(25));
+		const foundation = Engine.AddEntity("foundation|" + template);
+		Engine.QueryInterface(foundation, IID_Ownership).SetOwner(1);
+		Engine.QueryInterface(foundation, IID_Position).JumpTo(site.x, site.y);
+		Engine.QueryInterface(foundation, IID_Foundation).InitialiseConstruction(template);
+		const builders = [0, 1, 2].map(k => {
+			const builder = spawn("units/tryp/support_worker", site.x + 3 * k, site.y - 18);
+			Engine.QueryInterface(builder, IID_UnitAI).Repair(foundation, true, false);
+			return builder;
+		});
+		return { template, foundation, builders };
+	});
+	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen, lonePigAt, deer, ditches, ditchAttackers, centreBuilds,
 		ownGate, bankBowman, enemyGate, gateBowmen };
 	this.DoAfterDelay(1000, "NeolithicHarnessMechanicsButcher", {});
 	this.DoAfterDelay(1500, "NeolithicHarnessMechanicsGive", {});
@@ -367,6 +403,7 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 	this.DoAfterDelay(5000, "NeolithicHarnessMechanicsEarly", {});
 	this.DoAfterDelay(50000, "NeolithicHarnessMechanicsReport", {});
 	this.DoAfterDelay(80000, "NeolithicHarnessMechanicsRot", {});
+	this.DoAfterDelay(15000, "NeolithicHarnessMechanicsFinishCentres", {});
 };
 
 Trigger.prototype.NeolithicHarnessMechanicsButcher = function()
@@ -425,6 +462,12 @@ Trigger.prototype.NeolithicHarnessMechanicsEarly = function()
 	};
 };
 
+Trigger.prototype.NeolithicHarnessMechanicsFinishCentres = function()
+{
+	for (const build of this.neolithicMechanics.centreBuilds)
+		Engine.QueryInterface(build.foundation, IID_Foundation)?.Build(build.builders[0], 1e6);
+};
+
 /**
  * Carcasses 80 s after the deaths: whole for 60 s, then 5 food a second while nobody butchers them
  * (the lone pig: 150 food, about 50 left; the wild deer as well).
@@ -476,7 +519,15 @@ Trigger.prototype.NeolithicHarnessMechanicsReport = function()
 		"gateAlliesOffBank": Engine.QueryInterface(m.ownGate, IID_Gate).allies.filter(ent => ent != m.bankBowman).length,
 		"gateBankBowman": Engine.QueryInterface(m.bankBowman, IID_Turretable).HolderID() == m.ownGate,
 		"aiGateBankMax": m.aiGateBankMax,
-		"aiGateBankAfter": Engine.QueryInterface(m.enemyGate, IID_TurretHolder)?.GetEntities().length
+		"aiGateBankAfter": Engine.QueryInterface(m.enemyGate, IID_TurretHolder)?.GetEntities().length,
+		// What the builders of a centre do after finishing it (they should gather nearby: Gather).
+		"centreBuildersAfter": Object.fromEntries(m.centreBuilds.map(build => [build.template,
+			build.builders.map(builder => Engine.QueryInterface(builder, IID_UnitAI).order?.type ?? "idle")])),
+		// Health lost by the ditch hit from its ditch side and by the one hit from its bank side (about half).
+		"ditchDamageFrontBack": m.ditches.map(ditch => {
+			const cmpHealth = Engine.QueryInterface(ditch, IID_Health);
+			return cmpHealth ? cmpHealth.GetMaxHitpoints() - cmpHealth.GetHitpoints() : null;
+		})
 	}) + "\n");
 };
 

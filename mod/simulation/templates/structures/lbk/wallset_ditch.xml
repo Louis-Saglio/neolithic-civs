@@ -7,7 +7,7 @@
     <Civ>lbk</Civ>
     <GenericName>Ditch and palisade</GenericName>
     <SpecificName>Ditch and palisade</SpecificName>
-    <Tooltip>Close the village inside an interrupted ditch and palisade. Costs wood and food (the labour of digging). Bowmen can stand on the bank of the long and medium pieces.</Tooltip>
+    <Tooltip>Close the village inside an interrupted ditch and palisade. Costs wood and food (the labour of digging). Bowmen can stand on the bank of the long and medium pieces. Attacks from the ditch side do half damage: lay it with the ditch toward the enemy (drag the other way to turn it).</Tooltip>
     <Icon>structures/lbk/ditch_medium.png</Icon>
   </Identity>
   <WallSet>

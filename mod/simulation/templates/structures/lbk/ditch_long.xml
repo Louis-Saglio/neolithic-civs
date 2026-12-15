@@ -5,11 +5,14 @@
   behind the stakes (tools/blender/lbk_defences.py).
 -->
 <Entity parent="template_structure_defensive_wall_long">
+  <DitchFront>
+    <Multiplier>0.5</Multiplier>
+  </DitchFront>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Ditch and palisade</GenericName>
     <SpecificName>Ditch and palisade</SpecificName>
-    <Tooltip>An interrupted V-ditch with an inner palisade. Bowmen can stand on the bank behind the stakes and shoot from it (Garrison); other units cannot.</Tooltip>
+    <Tooltip>An interrupted V-ditch with an inner palisade. Bowmen can stand on the bank behind the stakes and shoot from it (Garrison); other units cannot. Attacks from the ditch side do half damage.</Tooltip>
     <History>Double ditch and palisade enclosures of the late phase, Vráble and Herxheim.</History>
     <Icon>structures/lbk/ditch_medium.png</Icon>
   </Identity>
