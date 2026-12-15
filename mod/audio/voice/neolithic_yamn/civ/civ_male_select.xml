@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<!-- 0 A.D.'s napatan civ_male_select played backwards (tools/build_voices.py). -->
+<!-- kʷíd wḗlh₁si?, h₁eǵóm h₁ésmi, tód h₁éstu (tools/build_voices.py from docs/sound/yamnaya.md). -->
 <SoundGroup>
 	<Gain>1</Gain>
 	<Priority>100</Priority>
@@ -12,4 +12,9 @@
 	<Threshold>1</Threshold>
 	<Path>audio/voice/neolithic_yamn/civ</Path>
 	<Sound>civ_male_select_1.ogg</Sound>
+	<Sound>civ_male_select_2.ogg</Sound>
+	<Sound>civ_male_select_3.ogg</Sound>
+	<Sound>civ_male_select_4.ogg</Sound>
+	<Sound>civ_male_select_5.ogg</Sound>
+	<Sound>civ_male_select_6.ogg</Sound>
 </SoundGroup>

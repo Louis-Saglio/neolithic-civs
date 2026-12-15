@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<!-- 0 A.D.'s persian civ_male_trade played backwards (tools/build_voices.py). -->
+<!-- atʲa ŋgu? (tools/build_voices.py from docs/sound/cucuteni-trypillia.md). -->
 <SoundGroup>
 	<Gain>1</Gain>
 	<Priority>100</Priority>

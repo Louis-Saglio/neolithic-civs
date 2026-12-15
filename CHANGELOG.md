@@ -13,7 +13,7 @@
   per citizen soldier, 64 technologies, three heroes and the Gathering
   Ditches. The people are dressed in Cardial clothes (`tools/build_skins.py`,
   `tools/build_actors.py`) and have portraits, an emblem and a voice
-  (0 A.D.'s Greek recordings reversed). The AI plays it
+  (Pre-Basque). The AI plays it
   (Pioneer camps from Phase 1, camp upgrades, goats and cattle, the
   palisade line). New components: `PhaseLimit` (an entity limit set by the
   phase reached) and `StartingShip` (a boat afloat near the first centre at
@@ -45,11 +45,17 @@
   dock there at all).
 - Run reports list the technologies researched, the units trained by
   template and the idle soldiers.
-- Voices of the mod's own: the people of the three civilisations no longer
-  answer in 0 A.D.'s Ancient Greek. `tools/build_voices.py` plays 0 A.D.'s
-  Latin, Persian and Napatan recordings backwards (words of no known
-  language, a different speaker and pitch for each civilisation) and
-  `Identity_Lang.js` gives the units that language.
+- Voices of the mod's own: the people of the four civilisations no longer
+  answer in 0 A.D.'s Ancient Greek. Each civilisation has a language sheet
+  (`docs/sound/`): the Yamnaya speak reconstructed Proto-Indo-European, the
+  Cardial Pre-Basque (on the hypothesis that Basque descends from the
+  farmers' language), Linear Pottery and Cucuteni–Trypillia invented
+  languages in the sound-world of the pre-Indo-European substrates. Their
+  research is in `docs/research/language-and-music/`.
+  `tools/build_voices.py` has the lines spoken from IPA by xAI's
+  text-to-speech API, two voices per sex and civilisation, levelled to
+  0 A.D.'s voices (276 takes), and `Identity_Lang.js` gives the units that
+  language.
 - The Yamnaya Stock pen is modelled (wattle hurdles round a trodden yard, a
   painted windbreak, a hide awning, hay, a trough, an ox skull on the gate
   post), with its foundation, ruin and portrait; it was the Woikos pen.

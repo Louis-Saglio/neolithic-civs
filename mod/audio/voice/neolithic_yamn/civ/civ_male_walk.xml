@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<!-- 0 A.D.'s napatan civ_male_walk played backwards (tools/build_voices.py). -->
+<!-- h₁éimi, h₁imés (tools/build_voices.py from docs/sound/yamnaya.md). -->
 <SoundGroup>
 	<Gain>1</Gain>
 	<Priority>100</Priority>
@@ -14,4 +14,5 @@
 	<Sound>civ_male_walk_1.ogg</Sound>
 	<Sound>civ_male_walk_2.ogg</Sound>
 	<Sound>civ_male_walk_3.ogg</Sound>
+	<Sound>civ_male_walk_4.ogg</Sound>
 </SoundGroup>

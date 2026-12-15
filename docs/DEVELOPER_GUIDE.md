@@ -410,7 +410,7 @@ anachronistic or out of the look is the mod's own.
 | Particles (smoke, fire, dust), building collapse, decay | 0 A.D.'s | generic effects |
 | Arrows and darts in flight | 0 A.D.'s projectiles | too small to show a flint point at game zoom |
 | Sounds of actions (footsteps, weapons, impacts, gathering, animals, alarms, selection, building complete) | 0 A.D.'s | no language and no period in them |
-| Voices | the mod's (`tools/build_voices.py`): 0 A.D.'s recordings played backwards | 0 A.D.'s spoke Greek (Voices) |
+| Voices | the mod's (`tools/build_voices.py`): lines from the language sheets in `docs/sound/`, synthesised | 0 A.D.'s spoke Greek (Voices) |
 | Dog barks | 0 A.D.'s `voice/global/` | a dog |
 | Loading-screen quotes and tips | the mod's (Loading-screen tips) | 0 A.D.'s quoted ancient authors |
 | Abstract ditch cores (`template_core_ditch_*`, `template_core_causeway`) | 0 A.D.'s wall icons, foundations and stone-wall ruins | never placed: every civilisation's pieces override them with the mod's |
@@ -753,16 +753,17 @@ empties the right hand only, as 0 A.D.'s archers do: the bow stays at
 its template's `Identity/Lang`, Greek without one (`Identity.GetLang`).
 `simulation/components/Identity_Lang.js` gives a unit of the playable
 civilisations the language `neolithic_<civ>` instead, unless its template
-names one. Their languages are unknown, so `tools/build_voices.py` makes each
-voice from 0 A.D.'s recordings of another people played backwards: the
-voices, the rhythm and the tone of an order or a war cry stay, the words go.
-Linear Pottery takes the Latin speakers, Cucuteni–Trypillia the Persian
-ones (pitched up 5 %), the Yamnaya the Napatan ones (pitched down 6 %), the
-Cardial the Greek ones, which no mod unit speaks any more (pitched up 10 %),
-so that the four sound apart. It writes every sound group the units play
-(`civ_male_attack`...), one Ogg clip per source clip; rerun it when a
-template plays a new group. `tools/check_assets.py` fails on a group or clip
-that is missing.
+names one. What each civilisation says is in its language sheet in
+[sound/](sound/README.md) (reconstructed Proto-Indo-European for the Yamnaya,
+Pre-Basque for the Cardial, invented languages for Linear Pottery and
+Cucuteni–Trypillia), with the lines in IPA. `tools/build_voices.py` has
+every line spoken by xAI's text-to-speech API in each voice the sheet names
+and writes every sound group the units play (`civ_male_attack`...) as
+`audio/voice/neolithic_<civ>/civ/`; how is described in
+[sound/README.md](sound/README.md#synthesis). It needs `XAI_API_KEY` for
+lines not yet in its cache, `tools/.voice-cache/` (not committed); rerun it
+after a sheet changes or a template plays a new group.
+`tools/check_assets.py` fails on a group or clip that is missing.
 
 ### Vehicles
 
@@ -1153,8 +1154,8 @@ the six files and reapply each `NEOLITHIC` block.
    exist. `tools/check_assets.py` lists what is missing. The tools that
    name the civilisations one by one: `CIVS` in `tools/build_actors.py` (its
    people, with clothes in `tools/build_skins.py`), `tools/make_icons.py`
-   (emblem, banner, minimap background), `SOURCES` in
-   `tools/build_voices.py` with `voiced` in
+   (emblem, banner, minimap background), a language sheet in `docs/sound/`
+   and `SHEET` in `tools/build_voices.py` with `voiced` in
    `simulation/components/Identity_Lang.js`, `EXTRA` in
    `tools/blender/portrait_scenes.py` (portraits), and `ANIMATED_CIVS` in
    `tools/check_assets.py` (animations and the ten research buttons).

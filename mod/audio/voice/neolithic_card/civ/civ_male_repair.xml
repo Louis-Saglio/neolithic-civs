@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<!-- 0 A.D.'s greek civ_male_repair played backwards (tools/build_voices.py). -->
+<!-- haRi ezaRi (tools/build_voices.py from docs/sound/cardial.md). -->
 <SoundGroup>
 	<Gain>1</Gain>
 	<Priority>100</Priority>
@@ -12,4 +12,5 @@
 	<Threshold>1</Threshold>
 	<Path>audio/voice/neolithic_card/civ</Path>
 	<Sound>civ_male_repair_1.ogg</Sound>
+	<Sound>civ_male_repair_2.ogg</Sound>
 </SoundGroup>
