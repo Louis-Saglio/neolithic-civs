@@ -11,7 +11,7 @@ Writes into mod/art (the output is committed; a rebuild leaves `git status` clea
 | meshes/props/neolithic/mantle_<shape>.pmd | a skinned mantle (SHAPES) |
 | textures/skins/props/neolithic/<mantle>.png | its hide, fur or cloth (MANTLES) |
 
-The ranks' mantles were 0 A.D.'s skinned capes, pieces hanging free behind
+The mantles were 0 A.D.'s skinned capes, pieces hanging free behind
 the back that cross the body in some animations and read as a scrap of
 cloth. No cloak is attested for any of the four cultures; where a prehistoric
 mantle is documented it is a wrap with weight and folds, held by a belt, and
@@ -23,7 +23,8 @@ pushed out along their normals (a little at the body, more at the collar,
 where a fur or a fold stands off the neck, and below the waist, where a long
 wrap falls clear of the legs), with the body's own bone weights. It follows
 every animation as the body does and cannot cross it. It is a prop at the
-`root` point like the capes it replaces (tools/build_actors.py, `MANTLES`).
+`root` point like the capes it replaces (tools/build_actors.py, `MANTLES`):
+every mantle of the mod's people is one of these.
 
 Shapes (heights on the 3.85 m body: shoulders 3.6, chest 3.3, waist 2.6, knee 1.3):
 
@@ -36,6 +37,7 @@ Shapes (heights on the 3.85 m body: shoulders 3.6, chest 3.3, waist 2.6, knee 1.
 | shoulder | a hide over the left shoulder, across the chest and back to the right side (Cardial) |
 | sash | a strip of cloth from the left shoulder across chest and back to the right hip (Cucuteni-Trypillia) |
 | shawl | a broad shawl over both shoulders, a point down the back and one on the chest (Cucuteni-Trypillia) |
+| f_wrap, f_shawl | the wrap and the shawl on 0 A.D.'s woman (f_dress) |
 
 Textures are painted by tools/build_skins.py's painters, which take a
 `height` (0 at an edge of the mantle, 1 at its collar or its middle) and paint
@@ -60,7 +62,6 @@ import texture_maps  # noqa: E402
 
 
 MESH_OUT = REPO / "mod/art/meshes/props/neolithic"
-BODY = "m_tunic_long"
 # Bones of the biped (art/skeletons/biped.xml order).
 TORSO = (0, 1, 2, 3)
 SHOULDERS = (4, 19)
@@ -80,6 +81,7 @@ class Shape:
     collar: float = 0.1  # more at the neck
     flare: float = 0.0  # more below the waist, per metre below it
     refine: int = 1  # times the body's triangles are cut in four (narrow shapes need finer outlines)
+    body: str = "m_tunic_long"  # the vanilla body it is cut from (f_dress for women)
 
 
 def around(p: np.ndarray) -> np.ndarray:
@@ -151,11 +153,14 @@ SHAPES = {
     "shoulder": Shape(one_shoulder, collar=0.06, refine=2),
     "sash": Shape(sash, arms=9.0, off=0.025, collar=0.0, refine=2),
     "shawl": Shape(shawl, off=0.035, collar=0.05),
+    # Women (0 A.D.'s dress body): a wrap and a shawl.
+    "f_wrap": Shape(wrap, collar=0.08, body="f_dress"),
+    "f_shawl": Shape(shawl, off=0.035, collar=0.05, body="f_dress"),
 }
 
 
-def body() -> pf.Model:
-    return pf.read_pmd(pf.vanilla(f"art/meshes/skeletal/new/{BODY}.dae"))
+def body(name: str) -> pf.Model:
+    return pf.read_pmd(pf.vanilla(f"art/meshes/skeletal/new/{name}.dae"))
 
 
 def allowed(p: np.ndarray, bone: np.ndarray, shape: Shape) -> np.ndarray:
@@ -246,7 +251,7 @@ def body_part(src: pf.Model, shape: Shape) -> Mesh:
 
 
 def mantle_mesh(shape: Shape) -> pf.Model:
-    src = body()
+    src = body(shape.body)
     part = body_part(src, shape)
     p = part.positions
     bone = part.bone()

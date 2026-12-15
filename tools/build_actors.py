@@ -189,9 +189,8 @@ PROPS = [
 PROP_CHOICES = {"yamn_mace": ("copper_club", "porphyrite_mace")}
 PROP_CARRYING = {"torch": [("particle/flame_jav.xml", "flame"), ("particle/smoke_jav.xml", "flame")]}
 
-# Mantles: a vanilla skinned cape mesh and a texture of tools/build_skins.py. A person given several mantles
-# wears one of them, picked at random.
-CAPE = "props/new/capes/{}.dae"
+# Mantles: a mantle worn on the body (tools/build_mantles.py) and a texture of tools/build_skins.py. A person
+# given several mantles wears one of them, picked at random.
 BODY_MANTLE = "props/neolithic/mantle_{}.dae"  # worn on the body (tools/build_mantles.py)
 # The ranks' mantles, short (advanced) and long (elite), by culture: the shapes of tools/build_mantles.py.
 RANK_SHAPES = {
@@ -211,30 +210,32 @@ MANTLES = {
         for k, (rank, count) in enumerate((("wrap", 3), ("long", 2)))
         for n in range(1, count + 1)
     },
-    "wolf": (CAPE.format("cape_hd_medium"), "lbk_cape_wolf"),
-    "fur": (CAPE.format("cape_hd_medium"), "lbk_cape_fur"),
-    "fur_2": (CAPE.format("cape_hd_medium"), "lbk_cape_fur_02"),
-    "yamn_wolf": (CAPE.format("cape_hd_medium"), "yamn_cape_wolf"),
-    "hero": (CAPE.format("cape_hd_ragged"), "lbk_cape_hero"),
-    "tryp_hero": (CAPE.format("cape_hd_ragged"), "tryp_cape_hero"),
-    "yamn_hero": (CAPE.format("cape_hd_ragged"), "yamn_cape_hero"),
-    "yamn_hero_long": (CAPE.format("cape_hd_long"), "yamn_cape_hero_long"),
-    "yamn_hero_short": (CAPE.format("cape_hd_cav"), "yamn_cape_hero_short"),
-    "elder": (CAPE.format("cape_hd_medium"), "lbk_cape_elder"),
-    "elder_2": (CAPE.format("cape_hd_medium"), "lbk_cape_elder_02"),
-    "elder_f": (CAPE.format("f_cape_medium"), "lbk_cape_elder_f"),
-    "elder_f_2": (CAPE.format("f_cape_medium"), "lbk_cape_elder_f_02"),
-    "tryp_elder": (CAPE.format("cape_hd_medium"), "tryp_cape_elder"),
-    "tryp_elder_f": (CAPE.format("f_cape_medium"), "tryp_cape_elder_f"),
-    "yamn_elder": (CAPE.format("cape_hd_medium"), "yamn_cape_elder"),
-    "yamn_elder_f": (CAPE.format("f_cape_medium"), "yamn_cape_elder_f"),
-    "tryp_hero_f": (CAPE.format("f_cape_medium"), "tryp_cape_hero_f"),
-    "yamn_hero_f": (CAPE.format("f_cape_medium"), "yamn_cape_hero_f"),
-    "card_aurochs": (CAPE.format("cape_hd_medium"), "card_cape_aurochs"),
-    "card_elder": (CAPE.format("cape_hd_medium"), "card_cape_elder"),
-    "card_elder_f": (CAPE.format("f_cape_medium"), "card_cape_elder_f"),
-    "card_hero": (CAPE.format("cape_hd_ragged"), "card_cape_hero"),
-    "card_hero_f": (CAPE.format("f_cape_medium"), "card_cape_hero_f"),
+    # Champions, heroes, elders.
+    "wolf": (BODY_MANTLE.format("long"), "lbk_mantle_wolf"),
+    "fur": (BODY_MANTLE.format("long"), "lbk_mantle_fur"),
+    "fur_2": (BODY_MANTLE.format("long"), "lbk_mantle_fur_02"),
+    "yamn_wolf": (BODY_MANTLE.format("steppe"), "yamn_mantle_wolf"),
+    "hero": (BODY_MANTLE.format("long"), "lbk_mantle_hero"),
+    "tryp_hero": (BODY_MANTLE.format("shawl"), "tryp_mantle_hero"),
+    "tryp_champion": (BODY_MANTLE.format("shawl"), "tryp_mantle_champion"),
+    "yamn_hero": (BODY_MANTLE.format("steppe"), "yamn_mantle_hero"),
+    "yamn_hero_long": (BODY_MANTLE.format("steppe"), "yamn_mantle_hero_long"),
+    "yamn_hero_short": (BODY_MANTLE.format("wrap"), "yamn_mantle_hero_short"),
+    "elder": (BODY_MANTLE.format("wrap"), "lbk_mantle_elder"),
+    "elder_2": (BODY_MANTLE.format("wrap"), "lbk_mantle_elder_02"),
+    "elder_f": (BODY_MANTLE.format("f_wrap"), "lbk_mantle_elder_f"),
+    "elder_f_2": (BODY_MANTLE.format("f_wrap"), "lbk_mantle_elder_f_02"),
+    "tryp_elder": (BODY_MANTLE.format("sash"), "tryp_mantle_elder"),
+    "tryp_elder_f": (BODY_MANTLE.format("f_shawl"), "tryp_mantle_elder_f"),
+    "yamn_elder": (BODY_MANTLE.format("wrap"), "yamn_mantle_elder"),
+    "yamn_elder_f": (BODY_MANTLE.format("f_wrap"), "yamn_mantle_elder_f"),
+    "tryp_hero_f": (BODY_MANTLE.format("f_shawl"), "tryp_mantle_hero_f"),
+    "yamn_hero_f": (BODY_MANTLE.format("f_wrap"), "yamn_mantle_hero_f"),
+    "card_aurochs": (BODY_MANTLE.format("long"), "card_mantle_aurochs"),
+    "card_elder": (BODY_MANTLE.format("shoulder"), "card_mantle_elder"),
+    "card_elder_f": (BODY_MANTLE.format("f_wrap"), "card_mantle_elder_f"),
+    "card_hero": (BODY_MANTLE.format("laced"), "card_mantle_hero"),
+    "card_hero_f": (BODY_MANTLE.format("f_wrap"), "card_mantle_hero_f"),
 }
 WRAPS = {civ: tuple(f"{'' if civ == 'lbk' else civ + '_'}wrap_{n}" for n in (1, 2, 3)) for civ in CIVS}
 LONGS = {civ: tuple(f"{'' if civ == 'lbk' else civ + '_'}long_{n}" for n in (1, 2)) for civ in CIVS}
@@ -1337,7 +1338,7 @@ PEOPLE |= {
         held={"weapon_R": "stone_mace"},
         worn=dict(COPPER_BEADS),
         melee="side_held",
-        mantle=("fur", "fur_2"),
+        mantle=("tryp_champion",),
         body="m_tunic_short",
         skins=series("tryp_painted", 3),
     ),

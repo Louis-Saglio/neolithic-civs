@@ -3,9 +3,9 @@
   <castshadow/>
   <group>
     <variant frequency="1" name="Mantle-yamn_elder">
-      <mesh>props/new/capes/cape_hd_medium.dae</mesh>
+      <mesh>props/neolithic/mantle_wrap.dae</mesh>
       <textures>
-        <texture file="props/neolithic/yamn_cape_elder.png" name="baseTex"/>
+        <texture file="props/neolithic/yamn_mantle_elder.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>

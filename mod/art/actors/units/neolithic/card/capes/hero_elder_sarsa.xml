@@ -3,9 +3,9 @@
   <castshadow/>
   <group>
     <variant frequency="1" name="Mantle-card_hero_f">
-      <mesh>props/new/capes/f_cape_medium.dae</mesh>
+      <mesh>props/neolithic/mantle_f_wrap.dae</mesh>
       <textures>
-        <texture file="props/neolithic/card_cape_hero_f.png" name="baseTex"/>
+        <texture file="props/neolithic/card_mantle_hero_f.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>

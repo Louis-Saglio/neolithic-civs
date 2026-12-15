@@ -3,17 +3,17 @@
   <castshadow/>
   <group>
     <variant frequency="1" name="Mantle-fur">
-      <mesh>props/new/capes/cape_hd_medium.dae</mesh>
+      <mesh>props/neolithic/mantle_long.dae</mesh>
       <textures>
-        <texture file="props/neolithic/lbk_cape_fur.png" name="baseTex"/>
+        <texture file="props/neolithic/lbk_mantle_fur.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
     </variant>
     <variant frequency="1" name="Mantle-fur_2">
-      <mesh>props/new/capes/cape_hd_medium.dae</mesh>
+      <mesh>props/neolithic/mantle_long.dae</mesh>
       <textures>
-        <texture file="props/neolithic/lbk_cape_fur_02.png" name="baseTex"/>
+        <texture file="props/neolithic/lbk_mantle_fur_02.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
