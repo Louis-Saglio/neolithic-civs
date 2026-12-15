@@ -98,20 +98,8 @@ def build_stage(stage: int):
         jar(b, atlas, 3.3, dy + half + 0.4, scale=0.8, seed=stage + 1)
         bowl(b, atlas, -2.4, dy + half + 0.9, seed=stage)
         woodstack(b, atlas, Place(house.wall_x + 0.9, dy + 1.0, 0.0), length=3.0, rows=3, radius=0.26, seed=stage)
-        if stage == 1:
-            # Timber waiting for the next sections.
-            plank_stack(b, atlas, Place(2.5, dy + half + 6.0, 0.0), length=4.0, width=0.6, layers=3, seed=stage + 4)
-            trunk(
-                b,
-                atlas,
-                (-3.5, dy + half + 3.0, 0.42),
-                (-2.0, dy + half + 9.5, 0.4),
-                0.42,
-                seed=stage + 5,
-                charred_end=True,
-            )
-        elif stage == 2:
-            # Timber waiting for the loft, stacked behind the byre: the front is the loft's building site.
+        if stage == 2:
+            # Timber stacked behind the byre; the yard is before the door.
             back = dy - half - 2.6
             plank_stack(b, atlas, Place(3.2, back, math.pi / 2), length=4.0, width=0.6, layers=3, seed=stage + 4)
             trunk(b, atlas, (-6.0, back - 0.6, 0.42), (0.4, back + 0.2, 0.4), 0.42, seed=stage + 5, charred_end=True)
@@ -156,10 +144,12 @@ def paint_stage_ground(stage: int):
         house, dy = stage_house(stage)
         ground.lateral_pits(c, house.wall_x, spans_of(house, dy))
         if stage < 3:
-            full, _ = stage_house(3)
-            built = spans_of(house, dy)
-            todo = [p for p in house_posts(full) if not any(y0 - 0.1 < p[1] < y1 + 0.1 for y0, y1 in built)]
-            ground.postholes(c, todo)
+            # The yard beyond the house's ends (lbk_parts._yard): ash before its oven.
+            for sign, sections in ((1, house.planned), (-1, house.planned_back)):
+                length = sum(length for _kind, length in sections)
+                if length:
+                    oven_y = dy + sign * (house.length / 2 + length * 0.35)
+                    ground.ash(c, [(-house.wall_x + 2.6, oven_y, 0.9)])
         ground.debris(c, [(4.5, dy + 1.0, 2.0)], colour="#B89A6A", density=0.88)  # wood chips by the woodpile
         return c.done()
 
@@ -510,8 +500,8 @@ GROUNDS = {
 }
 
 STAGE_LOOKS = [
-    "the living section, the byre and loft staked out",
-    "living section and byre, the loft staked out",
+    "the living section, its yard at both ends (an oven, a sealed pit, firewood, a small pen)",
+    "living section and byre, the yard before the door",
     "byre, living section and grain loft",
 ]
 SMOKE = [("particle/smoke_light.xml", "smoke")]

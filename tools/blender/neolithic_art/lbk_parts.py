@@ -538,18 +538,12 @@ def longhouse(b: MeshBuilder, atlas: Atlas, house: Longhouse) -> GabledRoof:
         hanging_hide(b, atlas, Place(0.0, -half - 0.35, 0.0), (0.0, 0.0, z), 3.0, 2.8, region="hide", seed=house.seed)
     else:
         _gable(b, atlas, roof, -half + t, -half, wx, wall_top, "daub_plain", None)
-    # Planned sections: their corner stakes and the cord between them.
+    # The ground of the sections to come is the household's yard (the Hofplatz: pits, an oven, a pen; dossier
+    # 3.1, 3.3), its middle left clear before the door. No stake-out: nothing shows the extension was planned.
     for planned, sign in ((house.planned, 1), (house.planned_back, -1)):
-        y = sign * half
-        for _kind, length in planned:
-            y_end = y + sign * length
-            corners = [(-wx, y_end), (wx, y_end), (wx, y + sign * 0.5), (-wx, y + sign * 0.5)]
-            for k, (cx, cy) in enumerate(corners):
-                stake(b, atlas, cx, cy, 1.6, 0.14, seed=house.seed + 50 + k)
-            for k in range(len(corners)):
-                (ax, ay), (bx, by) = corners[k], corners[(k + 1) % len(corners)]
-                b.tube([(ax, ay, 1.35), (bx, by, 1.35)], [0.035, 0.035], 4, atlas.uv("cord"))
-            y = y_end
+        length = sum(length for _kind, length in planned)
+        if length:
+            _yard(b, atlas, wx, sign * half, sign, length, house.seed + 50)
     living = [s for s in spans if s[0] == "living"] or spans
     _, ly0, ly1 = living[0]
     b.prop_point("smoke", (0.0, (ly0 + ly1) / 2, house.ridge_z + 0.6))
@@ -558,6 +552,19 @@ def longhouse(b: MeshBuilder, atlas: Atlas, house: Longhouse) -> GabledRoof:
 
 
 # ------------------------------------------------------------------ yard things
+
+
+def _yard(b: MeshBuilder, atlas: Atlas, wx: float, y: float, sign: int, length: float, seed: int) -> None:
+    """A house's yard on `length` metres beyond its end at `y` (toward `sign`): a clay oven and a sealed pit on
+    one side, firewood and a small wattle pen on the other, the middle (|x| < 1.6) left clear."""
+    mid, far = y + sign * length * 0.35, y + sign * length * 0.78
+    dome(b, atlas, "daub_plain", -wx + 1.3, mid, 1.0, 1.2, 1.15, seed=seed, lump=0.08, sides=12, stacks=5)
+    storage_pit(b, atlas, -wx + 1.2, far, radius=0.9, seed=seed + 1)
+    woodstack(b, atlas, Place(wx - 0.6, mid, math.pi / 2), length=2.4, rows=3, radius=0.22, seed=seed + 2)
+    pen_y0, pen_y1 = far - sign * 1.6, far + sign * 1.6
+    wattle_fence(
+        b, atlas, [(2.0, pen_y0), (wx + 0.4, pen_y0), (wx + 0.4, pen_y1), (2.0, pen_y1)], height=1.1, seed=seed + 3
+    )
 
 
 def storage_pit(
