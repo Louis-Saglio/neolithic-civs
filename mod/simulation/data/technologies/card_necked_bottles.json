@@ -1,0 +1,32 @@
+{
+	"genericName": "Necked bottles",
+	"description": "Globular bottles with necks (their use at sea is a hypothesis).",
+	"cost": {
+		"wood": 150,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/ritual_vessels.png",
+	"researchTime": 60,
+	"tooltip": "Units garrisoned in Long dugouts heal 1 HP/s.",
+	"modifications": [
+		{
+			"value": "GarrisonHolder/BuffHeal",
+			"add": 1
+		}
+	],
+	"affects": [
+		"LongDugout"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

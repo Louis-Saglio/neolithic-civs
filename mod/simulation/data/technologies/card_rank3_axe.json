@@ -1,0 +1,36 @@
+{
+	"genericName": "Canoe builders",
+	"description": "Polished axes and adzes hollowed the canoes of La Marmotta (analogy).",
+	"cost": {
+		"food": 1000,
+		"stone": 600
+	},
+	"supersedes": "card_rank2_axe",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "card_rank2_axe"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Alpine axe rock.",
+	"icon": "tryp/rank3_axe_hammer.png",
+	"researchTime": 90,
+	"tooltip": "Axe bearers are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/card/infantry_axe_b>units/card/infantry_axe_e units/card/infantry_axe_a>units/card/infantry_axe_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

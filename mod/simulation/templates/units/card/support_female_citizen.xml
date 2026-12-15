@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Household woman: the support worker (docs/civs/cardial.md, section 5): fruit gather rate +20 %.
+-->
+<Entity parent="template_unit_support_female_citizen">
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/card/civil_centre
+      structures/card/pioneer_camp
+      structures/card/house
+      structures/card/platform_hut
+      structures/card/storage_pits
+      structures/card/field
+      structures/card/work_camp
+      structures/card/fold
+      structures/card/rock_shelter
+      structures/card/clay_pits
+      structures/card/canoe_landing
+      structures/card/bowyer
+      structures/card/knapping_workshop
+      structures/card/cave_sanctuary
+      structures/card/exchange_ground
+      structures/card/lookout
+      structures/card/wallset_palisade
+      structures/card/wonder
+    </Entities>
+  </Builder>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Household woman</GenericName>
+    <History>Wild fruit and nuts (cornel, hazelnut, acorn, grape) outnumber the crops at some early sites; boxwood digging sticks and flint-bladed sickles.</History>
+    <Icon>units/card/support_female_citizen.png</Icon>
+    <SelectionGroupName>units/card/support_female_citizen</SelectionGroupName>
+  </Identity>
+  <ResourceGatherer>
+    <Rates>
+      <food.fruit>1.2</food.fruit>
+      <metal.chert>0.35</metal.chert>
+      <metal.obsidian>0.35</metal.obsidian>
+      <metal.radiolarite>0.35</metal.radiolarite>
+    </Rates>
+  </ResourceGatherer>
+  <VisualActor>
+    <Actor>units/neolithic/card/woman.xml</Actor>
+  </VisualActor>
+</Entity>

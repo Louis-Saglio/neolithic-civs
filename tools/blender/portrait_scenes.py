@@ -86,6 +86,20 @@ EXTRA = {
                     *(f"infantry_{t}_{r}" for t in ("axe_hammer", "bow", "dart") for r in "bae"),
                 ),
             ),
+            (
+                "card",
+                (
+                    "support_female_citizen",
+                    "support_healer",
+                    "support_trader",
+                    "champion_bow",
+                    "champion_spear",
+                    "hero_voyage_leader",
+                    "hero_elder_sarsa",
+                    "hero_draga_archer",
+                    *(f"infantry_{t}_{r}" for t in ("axe", "bow", "javelin", "spear") for r in "bae"),
+                ),
+            ),
         )
         for stem in stems
     },
@@ -149,6 +163,20 @@ BUSTS = {
     "tryp/champion_stone_mace": ("attack_melee", 0.3, -30, 8, 1.6, 1.3),
     "yamn/infantry_staff_b": ("idle", 0.0, 28, 8, 1.6, 1.4),
     "yamn/champion_dagger": ("attack_melee", 0.35, -35, 8, 1.55, 1.2),
+    "card/infantry_spear_b": ("idle", 0.0, -24, 8, 1.6, 1.4),
+    "card/infantry_spear_a": ("idle", 0.0, 26, 8, 1.6, 1.4),
+    "card/infantry_spear_e": ("attack_melee", 0.3, -34, 10, 1.6, 1.4),
+    "card/infantry_javelin_b": ("idle", 0.0, -30, 8, 1.55, 1.2),
+    "card/infantry_javelin_a": ("idle", 0.0, 30, 8, 1.55, 1.2),
+    "card/infantry_javelin_e": ("idle", 0.0, -12, 10, 1.6, 1.2),
+    "card/infantry_axe_b": ("attack_melee", 0.25, -30, 8, 1.6, 1.3),
+    "card/infantry_axe_a": ("idle", 0.0, 32, 8, 1.55, 1.2),
+    "card/infantry_axe_e": ("attack_melee", 0.15, -45, 10, 1.6, 1.3),
+    "card/champion_bow": ("attack_ranged", 0.6, -18, 6, 1.55, 1.3),
+    "card/champion_spear": ("idle", 0.0, -30, 8, 1.6, 1.4),
+    "card/hero_voyage_leader": ("idle", 0.0, 40, 10, 1.6, 1.3),
+    "card/hero_draga_archer": ("attack_ranged", 0.4, -28, 8, 1.55, 1.3),
+    "card/hero_elder_sarsa": ("idle", 0.0, -20, 8, 1.6, 1.1),
 }
 # Variants of vanilla animals that look like Neolithic stock (no black-and-white dairy breeds).
 ANIMAL_LOOKS = ("beige", "cattle_horned")

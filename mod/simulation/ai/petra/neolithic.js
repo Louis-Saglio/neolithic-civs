@@ -71,6 +71,20 @@ const ROLES = {
 		"structures/{civ}/wonder": "structures/tryp/great_assembly_house",
 		"units/{civ}/support_trader": "units/tryp/support_trader",
 		"units/{civ}/support_healer_b": "units/tryp/support_healer"
+	},
+	// The Pioneer camp is the colony; no fortress, no tower.
+	"card": {
+		"structures/{civ}/military_colony": "structures/card/pioneer_camp",
+		"structures/{civ}/farmstead": "structures/card/storage_pits",
+		"structures/{civ}/storehouse": "structures/card/work_camp",
+		"structures/{civ}/corral": "structures/card/fold",
+		"structures/{civ}/barracks": "structures/card/bowyer",
+		"structures/{civ}/forge": "structures/card/knapping_workshop",
+		"structures/{civ}/temple": "structures/card/cave_sanctuary",
+		"structures/{civ}/market": "structures/card/exchange_ground",
+		"structures/{civ}/dock": "structures/card/canoe_landing",
+		"units/{civ}/support_trader": "units/card/support_trader",
+		"units/{civ}/support_healer_b": "units/card/support_healer"
 	}
 };
 
@@ -107,7 +121,11 @@ const ROLES = {
  *    technology that unlocks it (ditch.tech); wagons also serve a civilisation
  *    with fields whose mobile dropsite is another vehicle (wagons.class);
  *  - miners, packDogs, shelterWagons, riders: units with a mechanic of their
- *    own, trained and led by neolithicUnits.js (how many by phase).
+ *    own, trained and led by neolithicUnits.js (how many by phase);
+ *  - moreKept (optional): [template, trainer class] of other kept animals,
+ *    each up to the entity limit of its own training category;
+ *  - pioneers (optional): secondary centres planted from Phase 1, up to the
+ *    player's entity limit of their category (plantPioneers).
  */
 /** Petra role (unit metadata) of the Healers the NeolithicManager trains and leads. */
 const ROLE_HEALER = "neolithicHealer";
@@ -211,6 +229,28 @@ const CIVS = {
 			"tower": ["structures/tryp/ditch_end", 6],
 			"long": ["structures/tryp/ditch_long", 36],
 			"gate": ["structures/tryp/causeway", 36]
+		}
+	},
+	"card": {
+		// A Pioneer camp takes root as a Hamlet (stone and flint, no wood).
+		"upgrades": {
+			"structures/card/pioneer_camp": ["structures/card/civil_centre", 0, 2]
+		},
+		"soldierTrainers": ["CivCentre", "Barracks"],
+		"cattle": "units/card/goat",
+		"cattleTrainer": "Fold",
+		"moreKept": [["units/card/cattle", "Fold"]],
+		"herdTechs": [["card_flocks", 4], ["card_goat_milk", 6]],
+		"keyTechs": [
+			["card_family_farms", 1, 30],
+			["card_bows_of_standing", 3, 0]
+		],
+		"pioneers": { "category": "PioneerCamp", "minPop": 20, "popPerCamp": 15, "resources": ["wood", "metal"] },
+		"ditch": {
+			"wallSet": "structures/card/wallset_palisade",
+			"tower": ["structures/card/palisade_tower", 3],
+			"long": ["structures/card/palisade_long", 14],
+			"gate": ["structures/card/palisade_gate", 14]
 		}
 	}
 };
@@ -456,6 +496,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 	if (turn % 4 == 1 && civ.cattle)
 	{
 		this.manageCattle(gameState, queues, civ);
+		for (const [template, cls] of civ.moreKept || [])
+			planKeptAnimal(gameState, queues, template, cls);
 		if (civ.grazeByFields)
 			this.grazeByFields(gameState, civ);
 	}
@@ -500,6 +542,42 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		manageRiders(gameState, queues, civ, this.units);
 	if (turn % 3 == 0 && civ.ditch)
 		manGates(gameState, this.units);
+	if (turn % 10 == 4 && civ.pioneers)
+		this.plantPioneers(gameState, queues, civ);
+};
+
+/**
+ * Pioneer camps (Cardial, docs/civs/cardial.md, AI adaptations): Petra plants
+ * new centres only from Phase 2 and by population. A civilisation with
+ * pioneers plants one from Phase 1, by a source of each resource in turn,
+ * once the population reaches minPop plus popPerCamp for each camp standing,
+ * up to the player's limit of the category (which grows by phase); while the
+ * phase research waits for its resources, only from a surplus of wood.
+ * Petra's placement for a new base (base -1) chooses the spot; the centre
+ * queue has a house's weight until the camp is started.
+ */
+NeolithicManager.prototype.plantPioneers = function(gameState, queues, civ)
+{
+	const HQ = gameState.ai.HQ;
+	// While the phase research waits for its resources, only from a surplus of wood.
+	if (HQ.saveResources || savingForPhase(gameState) && gameState.getResources().wood < 800 ||
+		queues.civilCentre.hasQueuedUnits() ||
+		gameState.getOwnFoundations().filter(filters.byClass("CivCentre")).hasEntities())
+		return;
+	const pioneers = civ.pioneers;
+	const limit = gameState.getEntityLimits()[pioneers.category];
+	const count = gameState.getEntityCounts()[pioneers.category] || 0;
+	if (limit === undefined || count >= limit ||
+		gameState.getPopulation() < pioneers.minPop + pioneers.popPerCamp * count ||
+		!HQ.canBuild(gameState, "structures/{civ}/military_colony"))
+		return;
+	const resource = pioneers.resources[count % pioneers.resources.length];
+	const plan = new ConstructionPlan(gameState, "structures/{civ}/military_colony", { "base": -1, "resource": resource });
+	// Petra's centre queue weighs 1, enough for its rare late expansions only:
+	// a house's weight until the camp is started.
+	plan.queueToReset = "civilCentre";
+	gameState.ai.queueManager.changePriority("civilCentre", this.Config.priorities.house);
+	queues.civilCentre.addPlan(plan);
 };
 
 /**

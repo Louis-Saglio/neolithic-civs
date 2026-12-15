@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Household woman trained in an Oval house, after Family farms.
+-->
+<Entity parent="units/card/support_female_citizen">
+  <Identity>
+    <Requirements>
+      <Techs datatype="tokens" replace="">card_family_farms</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

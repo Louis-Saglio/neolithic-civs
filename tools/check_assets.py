@@ -185,7 +185,7 @@ def actor_contents(files: Files, actor: str, missing: list[str]) -> tuple[set[st
 
 
 # Civilisations whose units must have an animation for every action (the others use stand-in actors).
-ANIMATED_CIVS = ("lbk", "tryp", "yamn")
+ANIMATED_CIVS = ("lbk", "tryp", "yamn", "card")
 
 
 def check_units(files: Files, missing: list[str]) -> None:

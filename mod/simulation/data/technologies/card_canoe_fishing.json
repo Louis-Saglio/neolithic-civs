@@ -1,0 +1,32 @@
+{
+	"genericName": "Fishing from canoes",
+	"description": "Fish bones at La Marmotta (the gear is not known).",
+	"cost": {
+		"food": 200,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/fire_hollowed.png",
+	"researchTime": 60,
+	"tooltip": "Fishing canoes +20 % gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.fish",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"FishingBoat"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

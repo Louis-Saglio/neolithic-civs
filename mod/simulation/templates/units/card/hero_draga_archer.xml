@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Archer of La Draga: hero (section 8). Aura 50 m: archers range +10 %, attack repeat time -15 %.
+-->
+<Entity parent="template_unit_hero_infantry_archer">
+  <Auras datatype="tokens">
+    units/card_draga_archer
+    -units/ram_garrison
+  </Auras>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Archer of La Draga</GenericName>
+    <Tooltip>Hero. Archers within 50 m +10 % range and -15 % attack repeat time.</Tooltip>
+    <History>The owner of one of the three yew bows of La Draga, 5300 to 5000 BC, which the excavators tie to social standing more than to hunting.</History>
+    <Icon>units/card/hero_draga_archer.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/card/hero_draga_archer.xml</Actor>
+  </VisualActor>
+</Entity>

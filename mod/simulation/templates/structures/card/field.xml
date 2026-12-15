@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hoed plot (section 4): wood cost 20 % below the parent's, four gatherers. Stand-in model: the Linear
+  Pottery Emmer field (same footprint).
+-->
+<Entity parent="template_structure_resource_field">
+  <Cost>
+    <Resources>
+      <wood>80</wood>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="28.0" depth="28.0"/>
+    <Height>2.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="22.0" depth="22.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/field.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_field.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_field</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Hoed plot</GenericName>
+    <SpecificName>Hoed plot</SpecificName>
+    <History>Small plots worked with boxwood digging sticks and reaped with flint-bladed sickles: hulled wheats first, then naked wheat and six-row barley, with peas and lentils.</History>
+    <Icon>structures/lbk/field.png</Icon>
+  </Identity>
+  <ResourceSupply>
+    <MaxGatherers>4</MaxGatherers>
+  </ResourceSupply>
+</Entity>

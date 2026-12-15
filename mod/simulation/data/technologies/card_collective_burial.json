@@ -1,0 +1,36 @@
+{
+	"genericName": "Collective burial",
+	"description": "The dead laid together in caves such as Cova Bonica (that it claimed the land is a hypothesis).",
+	"cost": {
+		"food": 100,
+		"stone": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/burial_houses.png",
+	"researchTime": 60,
+	"tooltip": "Rock shelters +50 % capture regeneration; garrisoned units heal 1 HP/s.",
+	"modifications": [
+		{
+			"value": "Capturable/RegenRate",
+			"multiply": 1.5
+		},
+		{
+			"value": "GarrisonHolder/BuffHeal",
+			"add": 1
+		}
+	],
+	"affects": [
+		"RockShelter"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

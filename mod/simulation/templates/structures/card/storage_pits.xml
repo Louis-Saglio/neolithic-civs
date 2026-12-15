@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Storage pits: food dropsite and farming technologies (section 4, A pit by every hamlet): 50 wood, build
+  time 30 % below the parent's, health 30 % below. Stand-in model: the Linear Pottery Storage pits.
+-->
+<Entity parent="template_structure_economic_farmstead">
+  <Cost>
+    <BuildTime>31</BuildTime>
+    <Resources>
+      <wood>50</wood>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="16" depth="16"/>
+    <Height>9.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="14" depth="14"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/storage_pits.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_storage_pits.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <Max>630</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_storage_pits</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Storage pits</GenericName>
+    <SpecificName>Storage pits</SpecificName>
+    <History>Clay-lined pits with lids beside the huts, jars and coiled baskets: the house pits of Mas d'Is, the great cereal pit of Mas Neuf.</History>
+    <Icon>structures/lbk/storage_pits.png</Icon>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_digging_sticks
+      card_composite_sickles
+      card_naked_wheat
+      card_six_row_barley
+      card_round_granaries
+    </Technologies>
+  </Researcher>
+</Entity>

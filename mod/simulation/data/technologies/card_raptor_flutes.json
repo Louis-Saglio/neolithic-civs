@@ -1,0 +1,32 @@
+{
+	"genericName": "Raptor-bone flutes",
+	"description": "Tubes of raptor ulnae from Cova de l'Or and Sarsa, read as instruments.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/grave_goods.png",
+	"researchTime": 60,
+	"tooltip": "Hamlets and Pioneer camps +20 % capture points.",
+	"modifications": [
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"CivCentre"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

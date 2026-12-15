@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Elder of Sarsa: hero (section 8). Aura 40 m: units +1 HP/s; while she lives, Cave sanctuaries and Rock
+  shelters +50 % capture regeneration and Ritual healers -20 % cost.
+-->
+<Entity parent="template_unit_hero_healer">
+  <Auras datatype="tokens">
+    units/card_elder_sarsa
+    units/card_elder_sarsa_global
+  </Auras>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Elder of Sarsa</GenericName>
+    <Tooltip>Hero. Units within 40 m heal 1 HP/s. Cave sanctuaries and Rock shelters +50 % capture regeneration; Ritual healers -20 % cost.</Tooltip>
+    <History>The old woman whose bones are the earliest dated human remains in the funerary cave of Cova de la Sarsa, 5558 to 5390 BC.</History>
+    <Icon>units/card/hero_elder_sarsa.png</Icon>
+    <Phenotype datatype="tokens" replace="">female</Phenotype>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/card/hero_elder_sarsa.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -1,0 +1,32 @@
+{
+	"genericName": "Hard-rock quarrying",
+	"description": "Hard rock from the Alps for the polished axes of La Marmotta (an Italian village of the same horizon).",
+	"cost": {
+		"food": 200,
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/adze_rock.png",
+	"researchTime": 60,
+	"tooltip": "Workers +20 % stone gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/stone.rock",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

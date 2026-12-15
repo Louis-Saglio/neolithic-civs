@@ -1,0 +1,121 @@
+{
+	"Code": "card",
+	"Culture": "card",
+	"Music": [
+		{
+			"File": "Mediterranean_Waves.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Harvest_Festival.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "The_Pillars_of_Hercules.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Water's_Edge.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Land_between_the_two_Seas.ogg",
+			"Type": "peace"
+		}
+	],
+	"CivBonuses": [
+		{
+			"Name": "Leapfrog colonists",
+			"History": "Farming spread by sea along the coast, about 5 km a year against 1 km by land.",
+			"Description": "Pioneer camps from Pioneer landing (one, two in Rooted hamlets, three in Lake villages and great ditches), upgraded into Hamlets from Rooted hamlets. Hamlets and Pioneer camps build 20 % faster."
+		},
+		{
+			"Name": "People of the shore",
+			"History": "Canoes carried people, seed and flocks from Italy to Portugal.",
+			"Description": "Canoe landing from Pioneer landing; cheaper canoes; Long dugouts carry domestic animals."
+		},
+		{
+			"Name": "A pit by every hamlet",
+			"History": "House pits at pioneer Mas d'Is, a great cereal pit at Mas Neuf.",
+			"Description": "Storage pits cost 50 wood and build 30 % faster; Pioneer camps and Rock shelters also take food."
+		},
+		{
+			"Name": "Little flint, carried far",
+			"History": "Flint came as small beach pebbles: there were no close sources.",
+			"Description": "Champions -25 % flint cost; every unit -10 % flint gather rate."
+		}
+	],
+	"WallSets": [
+		"structures/card/wallset_palisade"
+	],
+	"StartEntities": [
+		{
+			"Template": "structures/card/civil_centre"
+		},
+		{
+			"Template": "units/card/support_female_citizen",
+			"Count": 4
+		},
+		{
+			"Template": "units/card/infantry_bow_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/card/infantry_spear_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/card/herd_dog"
+		}
+	],
+	"StartingAnimal": {
+		"Template": "units/card/goat",
+		"Count": 4
+	},
+	"AINames": [
+		"People of the Cockle Shell",
+		"Canoes of the Llobregat",
+		"Hamlet of Mas d'Is",
+		"Keepers of Cova de l'Or",
+		"Bowmen of La Draga",
+		"Herders of the Serpis",
+		"Landing of Peiro Signado",
+		"Islanders of Palmarola"
+	],
+	"SkirmishReplacements": {
+		"skirmish/units/default_infantry_melee_b": "units/card/infantry_spear_b",
+		"skirmish/units/default_infantry_ranged_b": "units/card/infantry_bow_b",
+		"skirmish/units/default_cavalry": "units/card/herd_dog",
+		"skirmish/units/default_support_female_citizen": "units/card/support_female_citizen",
+		"skirmish/units/default_support_civilian": "units/card/support_female_citizen",
+		"skirmish/units/special_starting_unit": "",
+		"skirmish/units/default_ship_arrow": "units/card/ship_dugout",
+		"skirmish/units/default_ship_scout": "units/card/ship_dugout",
+		"skirmish/units/default_siege_ram": "",
+		"skirmish/structures/default_house_5": "structures/card/house",
+		"skirmish/structures/default_house_10": "structures/card/house",
+		"skirmish/structures/default_farmstead": "structures/card/storage_pits",
+		"skirmish/structures/default_storehouse": "structures/card/work_camp",
+		"skirmish/structures/default_field": "structures/card/field",
+		"skirmish/structures/default_corral": "structures/card/fold",
+		"skirmish/structures/default_dock": "structures/card/canoe_landing",
+		"skirmish/structures/default_forge": "structures/card/knapping_workshop",
+		"skirmish/structures/default_market": "structures/card/exchange_ground",
+		"skirmish/structures/default_temple": "structures/card/cave_sanctuary",
+		"skirmish/structures/default_fortress": "",
+		"skirmish/structures/default_wonder": "structures/card/wonder",
+		"skirmish/structures/default_barracks": "structures/card/bowyer",
+		"skirmish/structures/default_range": "",
+		"skirmish/structures/default_stable": "",
+		"skirmish/structures/default_arsenal": "",
+		"skirmish/structures/default_defense_tower": "",
+		"skirmish/structures/default_sentry_tower": "",
+		"skirmish/structures/default_outpost": "structures/card/lookout",
+		"skirmish/structures/default_wall_tower": "structures/card/palisade_tower",
+		"skirmish/structures/default_wall_gate": "structures/card/palisade_gate",
+		"skirmish/structures/default_wall_long": "structures/card/palisade_long",
+		"skirmish/structures/default_wall_medium": "structures/card/palisade_medium",
+		"skirmish/structures/default_wall_short": "structures/card/palisade_short"
+	},
+	"SelectableInGameSetup": true
+}

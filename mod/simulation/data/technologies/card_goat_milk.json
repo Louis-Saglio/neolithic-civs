@@ -1,0 +1,32 @@
+{
+	"genericName": "Goat milk",
+	"description": "Goat-milk residues in the pots of Cova de l'Or.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/dairying.png",
+	"researchTime": 60,
+	"tooltip": "Goats and Cattle +25 % milk (Goats 1 → 1.25 food per 5 s, Cattle 2 → 2.5).",
+	"modifications": [
+		{
+			"value": "ResourceTrickle/Rates/food",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Kept"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Mantle-card_long_1">
+      <mesh>props/new/capes/cape_hd_long.dae</mesh>
+      <textures>
+        <texture file="props/neolithic/card_cape_long_01.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="Mantle-card_long_2">
+      <mesh>props/new/capes/cape_hd_long.dae</mesh>
+      <textures>
+        <texture file="props/neolithic/card_cape_long_02.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/base_citizen_soldier.xml"/>
+    <variant file="neolithic/biped/cape/carry_food_male.xml"/>
+    <variant file="neolithic/biped/cape/carry_wood_male.xml"/>
+    <variant file="neolithic/biped/cape/carry_stone_male.xml"/>
+    <variant file="neolithic/biped/cape/carry_metal_male.xml"/>
+    <variant file="neolithic/biped/cape/carry_meat_male.xml"/>
+    <variant file="neolithic/biped/cape/approach_tree_adze.xml"/>
+    <variant file="neolithic/biped/cape/approach_grain_sickle.xml"/>
+    <variant file="neolithic/biped/cape/approach_rock.xml"/>
+    <variant file="neolithic/biped/cape/approach_ruins.xml"/>
+    <variant file="neolithic/biped/cape/approach_ore.xml"/>
+    <variant file="neolithic/biped/cape/approach_chert.xml"/>
+    <variant file="neolithic/biped/cape/approach_obsidian.xml"/>
+    <variant file="neolithic/biped/cape/approach_radiolarite.xml"/>
+    <variant file="neolithic/biped/cape/approach_meat.xml"/>
+    <variant file="neolithic/biped/cape/approach_fruit.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/attack_capture.xml"/>
+    <variant file="neolithic/biped/cape/attack_melee_held.xml"/>
+    <variant file="neolithic/biped/cape/attack_slaughter.xml"/>
+    <variant file="neolithic/biped/cape/gather_tree_adze_male.xml"/>
+    <variant file="neolithic/biped/cape/gather_grain_sickle_male.xml"/>
+    <variant file="neolithic/biped/cape/gather_rock_male.xml"/>
+    <variant file="neolithic/biped/cape/gather_ruins_male.xml"/>
+    <variant file="neolithic/biped/cape/gather_ore_male.xml"/>
+    <variant file="neolithic/biped/cape/gather_chert_male.xml"/>
+    <variant file="neolithic/biped/cape/gather_obsidian_male.xml"/>
+    <variant file="neolithic/biped/cape/gather_radiolarite_male.xml"/>
+    <variant file="neolithic/biped/cape/gather_meat.xml"/>
+    <variant file="neolithic/biped/cape/gather_fruit_male.xml"/>
+    <variant file="neolithic/biped/cape/build_male.xml"/>
+    <variant file="neolithic/biped/cape/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/cape/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

@@ -1,0 +1,32 @@
+{
+	"genericName": "Alpine axe rock",
+	"description": "Hard rock from the Alps for the polished axes of La Marmotta (analogy).",
+	"cost": {
+		"food": 600,
+		"stone": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/rank2_axe_hammer.png",
+	"researchTime": 60,
+	"tooltip": "Axe bearers are trained at the Advanced rank: +25 % health, −20 % spread, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/card/infantry_axe_b>units/card/infantry_axe_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

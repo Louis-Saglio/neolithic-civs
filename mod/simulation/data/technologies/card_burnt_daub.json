@@ -1,0 +1,30 @@
+{
+	"genericName": "Burnt-daub walls",
+	"description": "Partly burnt daub from the walls of the oval house of Peiro Signado.",
+	"cost": {
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/wattle_daub.png",
+	"researchTime": 40,
+	"tooltip": "Oval houses +25 % health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"House+!DropsiteWood"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

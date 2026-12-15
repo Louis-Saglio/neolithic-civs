@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/m_tunic_long.dae</mesh>
+      <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/card_male.xml"/>
+        <prop attachpoint="back" actor="props/units/neolithic/pack.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/neolithic/staff.xml"/>
+      </props>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="card_long_01">
+      <textures>
+        <texture file="skeletal/neolithic/card_long_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_long_02">
+      <textures>
+        <texture file="skeletal/neolithic/card_long_02.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_long_03">
+      <textures>
+        <texture file="skeletal/neolithic/card_long_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_long_04">
+      <textures>
+        <texture file="skeletal/neolithic/card_long_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="2" name="card-carrier-option0-0"/>
+    <variant frequency="1" name="card-carrier-option0-1">
+      <props>
+        <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/base_trader.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

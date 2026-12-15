@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Knapping workshop: craft (section 4, phase 2), 150 wood; stone-tool and weapon technologies. Stand-in model:
+  the Linear Pottery Toolmaker's yard.
+-->
+<Entity parent="template_structure_military_forge">
+  <Cost>
+    <Resources>
+      <wood>150</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="18" depth="18"/>
+    <Height>8.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="16" depth="16"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/toolmaker.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_toolmaker.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_toolmaker</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Knapping workshop</GenericName>
+    <SpecificName>Knapping workshop</SpecificName>
+    <History>A work floor of cores and pressure-flaked bladelets, antler punches and a slab for polishing axes.</History>
+    <Icon>structures/lbk/toolmaker.png</Icon>
+  </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_pressure_bladelets
+      card_antler_punches
+      card_obsidian_edges
+      card_polished_axe_heads
+      card_jasper_points
+      card_bone_spears
+      card_wooden_javelins
+    </Technologies>
+  </Researcher>
+</Entity>

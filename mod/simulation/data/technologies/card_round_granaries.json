@@ -1,0 +1,36 @@
+{
+	"genericName": "Round paved granaries",
+	"description": "Round granaries with paved floors in the storage zone of La Draga, after an older museum page, partly speculative.",
+	"cost": {
+		"wood": 150,
+		"stone": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"icon": "tryp/clay_platforms.png",
+	"researchTime": 90,
+	"tooltip": "Storage pits +50 % health and +50 % capture points.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.5
+		},
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.5
+		}
+	],
+	"affects": [
+		"Farmstead"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

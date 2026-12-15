@@ -1,0 +1,32 @@
+{
+	"genericName": "Javelins of La Draga",
+	"description": "Wooden javelins and arrow shafts preserved at La Draga.",
+	"cost": {
+		"food": 600,
+		"metal": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/rank2_dart.png",
+	"researchTime": 60,
+	"tooltip": "Javelin throwers are trained at the Advanced rank: +25 % health, −20 % spread, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/card/infantry_javelin_b>units/card/infantry_javelin_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

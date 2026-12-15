@@ -1,0 +1,36 @@
+{
+	"genericName": "Transhumant herding",
+	"description": "Herds moved from the household's fields to seasonal pastures, the rock shelters their stations.",
+	"cost": {
+		"food": 250,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"icon": "lbk/mixed_herds.png",
+	"researchTime": 90,
+	"tooltip": "Rock shelters no longer decay in neutral territory; +50 % health.",
+	"modifications": [
+		{
+			"value": "TerritoryDecay/Territory",
+			"replace": "enemy"
+		},
+		{
+			"value": "Health/Max",
+			"multiply": 1.5
+		}
+	],
+	"affects": [
+		"RockShelter"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

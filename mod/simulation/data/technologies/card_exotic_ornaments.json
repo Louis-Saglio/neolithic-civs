@@ -1,0 +1,33 @@
+{
+	"genericName": "Exotic ornaments",
+	"description": "An extraordinary amount of ornaments of local and foreign materials at Cova de l'Or and Sarsa.",
+	"cost": {
+		"food": 200,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"icon": "tryp/figurine_sets.png",
+	"researchTime": 90,
+	"tooltip": "Heroes and champions +10 % health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Hero",
+		"Champion"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -9,11 +9,13 @@ archaeology knows of its culture.
 Playable civilisations, against a human or against 0 A.D.'s AI:
 **Linear Pottery** (central Europe, 5500–4900 BC), **Cucuteni–Trypillia**
 (the forest-steppe between the Carpathians and the Dnieper, 4000–3600 BC),
-house-builders of the largest settlements of their time, and the **Yamnaya**
+house-builders of the largest settlements of their time, the **Yamnaya**
 (Pontic–Caspian steppe, 3300–2600 BC), herders without fields who live from
-their herds and wagons. The others are at the research and design stage. The
-buildings, people, livestock, voices and tips of the three are the mod's
-own; the horse, wild animals and generic interface and sounds are 0 A.D.'s
+their herds and wagons, and the **Cardial** (western Mediterranean,
+5600–5000 BC), farmers who spread along the coasts by canoe. The others are
+at the research and design stage. The buildings, people, livestock, voices
+and tips of the first three are the mod's own (the Cardial people are; their
+buildings show models of the other civilisations until their own are made); the horse, wild animals and generic interface and sounds are 0 A.D.'s
 (`docs/DEVELOPER_GUIDE.md`, "What is borrowed from 0 A.D.").
 
 ## Quick start

@@ -1,0 +1,44 @@
+{
+	"genericName": "Obsidian edges",
+	"description": "Obsidian of the Tyrrhenian islands at Peiro Signado and the French Impressa sites.",
+	"cost": {
+		"wood": 300,
+		"metal": 300
+	},
+	"supersedes": "card_antler_punches",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "card_antler_punches"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Antler punches.",
+	"icon": "yamn/bifacial_knapping.png",
+	"researchTime": 90,
+	"tooltip": "Melee soldiers +10 % attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Melee+Soldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

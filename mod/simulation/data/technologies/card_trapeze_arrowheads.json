@@ -1,0 +1,31 @@
+{
+	"genericName": "Trapeze arrowheads",
+	"description": "Transverse trapezes of flint as arrowheads: 37 % of those of Peiro Signado bear impact traces.",
+	"cost": {
+		"food": 100,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/retouched_armatures.png",
+	"researchTime": 40,
+	"tooltip": "Yew bowmen +10 % pierce.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Archer+CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,36 @@
+{
+	"genericName": "Woven garments",
+	"description": "Spindles, loom weights and bone needles: cloth of flax and lime bast; no garment survives.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/woven_cloth.png",
+	"researchTime": 60,
+	"tooltip": "Citizen soldiers +1 hack and +1 pierce resistance.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1
+		}
+	],
+	"affects": [
+		"CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

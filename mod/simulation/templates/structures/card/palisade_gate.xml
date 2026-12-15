@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hurdle palisade, gate piece (section 4, phase 3): 0 A.D.'s palisade with health 20 % lower, the only wall
+  of the Cardial; Epicardial palisades at Mas d'Is. Model: 0 A.D.'s palisade (stand-in).
+-->
+<Entity parent="structures/palisades_gate">
+  <Health>
+    <Max>400</Max>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Palisade gate</GenericName>
+    <SpecificName>Palisade gate</SpecificName>
+    <History>Lines of posts with hurdles between them; Epicardial palisades at Mas d'Is.</History>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+</Entity>

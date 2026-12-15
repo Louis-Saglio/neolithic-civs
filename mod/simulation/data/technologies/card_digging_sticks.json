@@ -1,0 +1,31 @@
+{
+	"genericName": "Boxwood digging sticks",
+	"description": "Digging sticks of boxwood are the commonest wooden tool at La Draga.",
+	"cost": {
+		"food": 100,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/manured_plots.png",
+	"researchTime": 40,
+	"tooltip": "Workers +15 % grain gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

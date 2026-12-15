@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Clay pits: pottery (section 4), 100 wood; the storehouse parent without its dropsite. Stand-in model: the
+  Cucuteni-Trypillia Potters' Kiln (the Cardial fired their pots in the open).
+-->
+<Entity parent="template_structure_economic_storehouse">
+  <Cost>
+    <Resources>
+      <wood>100</wood>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="20" depth="20"/>
+    <Height>8.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="18" depth="18"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/tryp/kiln.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_kiln.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_kiln</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Clay pits</GenericName>
+    <SpecificName>Clay pits</SpecificName>
+    <Tooltip>Research the pottery technologies.</Tooltip>
+    <History>Pits dug for clay and reused as dumps, an area where the pots dry and an open firing heap; shell-impressed pots built by hand.</History>
+    <Icon>structures/tryp/kiln.png</Icon>
+    <Classes datatype="tokens">-DropsiteWood -DropsiteStone -DropsiteMetal</Classes>
+    <VisibleClasses datatype="tokens">-Storehouse ClayPits</VisibleClasses>
+  </Identity>
+  <ResourceDropsite disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_storage_pots
+      card_cockle_edge
+      card_necked_bottles
+    </Technologies>
+  </Researcher>
+</Entity>

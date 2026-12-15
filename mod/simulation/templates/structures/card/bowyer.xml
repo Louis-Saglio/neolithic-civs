@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bowyer's shelter: military training (section 4): 200 wood, no stone, health 30 % below the parent's; the
+  bow and rank technologies. Stand-in model: the Linear Pottery Carpentry yard.
+-->
+<Entity parent="template_structure_military_barracks">
+  <Cost>
+    <Resources>
+      <wood>200</wood>
+      <stone>0</stone>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="15" depth="15"/>
+    <Height>8.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="13" depth="13"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/carpentry_yard.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_carpentry_yard.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <Max>1400</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_carpentry_yard</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Bowyer's shelter</GenericName>
+    <SpecificName>Bowyer's shelter</SpecificName>
+    <History>An open shed where yew staves dry and arrow shafts are straightened; no military building is known (hypothesis).</History>
+    <Icon>structures/lbk/carpentry_yard.png</Icon>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/card/infantry_bow_b
+      units/card/infantry_spear_b
+      units/card/infantry_javelin_b
+      units/card/infantry_axe_b
+      units/card/champion_bow
+      units/card/champion_spear
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_trapeze_arrowheads
+      card_bone_points
+      card_yew_staves
+      card_muster
+      card_bows_of_standing
+      card_rank2_bow
+      card_rank3_bow
+      card_rank2_spear
+      card_rank3_spear
+      card_rank2_javelin
+      card_rank3_javelin
+      card_rank2_axe
+      card_rank3_axe
+    </Technologies>
+  </Researcher>
+</Entity>

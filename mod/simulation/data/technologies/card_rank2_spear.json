@@ -1,0 +1,32 @@
+{
+	"genericName": "Boar hunts",
+	"description": "Wild boar hunted with bone-tipped spears.",
+	"cost": {
+		"food": 600,
+		"metal": 400
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/rank2_spear.png",
+	"researchTime": 60,
+	"tooltip": "Spear bearers are trained at the Advanced rank: +25 % health, −20 % spread, −30 % gather rate, +20 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/card/infantry_spear_b>units/card/infantry_spear_a"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

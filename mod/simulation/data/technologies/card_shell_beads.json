@@ -1,0 +1,57 @@
+{
+	"genericName": "Shell-bead exchange",
+	"description": "Perforated Columbella shells, discs of Cardium shell, a Spondylus ring.",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/spondylus.png",
+	"researchTime": 60,
+	"tooltip": "Barter: buy prices −5 %, sell prices +5 %.",
+	"modifications": [
+		{
+			"value": "Player/BarterMultiplier/Buy/food",
+			"multiply": 0.95
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/wood",
+			"multiply": 0.95
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/stone",
+			"multiply": 0.95
+		},
+		{
+			"value": "Player/BarterMultiplier/Buy/metal",
+			"multiply": 0.95
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/food",
+			"multiply": 1.05
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/wood",
+			"multiply": 1.05
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/stone",
+			"multiply": 1.05
+		},
+		{
+			"value": "Player/BarterMultiplier/Sell/metal",
+			"multiply": 1.05
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

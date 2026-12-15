@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aurochs hunter: champion spearman (section 5), after Bows of standing: walk speed 10 % above the parent's,
+  x1.5 attack against animals, gathers meat at the citizen soldier's rate, flint 25 % below.
+-->
+<Entity parent="template_unit_champion_infantry_spearman">
+  <Auras disable=""/>
+  <Attack>
+    <Melee>
+      <AttackName>Bone-tipped spear</AttackName>
+      <Bonuses>
+        <BonusAnimals>
+          <Classes>Animal</Classes>
+          <Multiplier>1.5</Multiplier>
+        </BonusAnimals>
+      </Bonuses>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <metal>60</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Aurochs hunter</GenericName>
+    <Tooltip>Hunts: x1.5 attack against animals; gathers meat.</Tooltip>
+    <History>Aurochs, boar and red deer were hunted, if little; bone spears. An elite of hunters is a hypothesis.</History>
+    <Icon>units/card/champion_spear.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">card_bows_of_standing</Techs>
+    </Requirements>
+  </Identity>
+  <ResourceGatherer>
+    <MaxDistance>2.0</MaxDistance>
+    <BaseSpeed>1.0</BaseSpeed>
+    <Rates>
+      <food.meat>1</food.meat>
+    </Rates>
+    <Capacities>
+      <food>10</food>
+      <wood>10</wood>
+      <stone>10</stone>
+      <metal>10</metal>
+    </Capacities>
+  </ResourceGatherer>
+  <UnitMotion>
+    <WalkSpeed op="mul">1.1</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/neolithic/card/champion_spear.xml</Actor>
+  </VisualActor>
+</Entity>

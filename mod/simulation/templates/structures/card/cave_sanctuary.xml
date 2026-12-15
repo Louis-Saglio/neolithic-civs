@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cave sanctuary: worship (section 4, phase 2): 150 stone, 100 wood; health 20 % above the parent's, capture
+  points 50 % above; trains the Ritual healer. Stand-in model: the Linear Pottery Cemetery.
+-->
+<Entity parent="template_structure_civic_temple">
+  <Capturable>
+    <CapturePoints>750</CapturePoints>
+  </Capturable>
+  <Cost>
+    <Resources>
+      <wood>100</wood>
+      <stone>150</stone>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="24" depth="22"/>
+    <Height>12.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="22" depth="20"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/cemetery.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_cemetery.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <Max>2400</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_cemetery</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Cave sanctuary</GenericName>
+    <SpecificName>Cave sanctuary</SpecificName>
+    <History>A cave mouth painted with large human figures with raised arms, pots with figured motifs, a hearth, the dead laid inside: Cova de l'Or, Cova de la Sarsa.</History>
+    <Icon>structures/lbk/cemetery.png</Icon>
+    <Classes datatype="tokens">CaveSanctuary</Classes>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/card/support_healer
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_red_ochre
+      card_figured_pots
+      card_raptor_flutes
+      card_macroschematic
+      card_exotic_ornaments
+    </Technologies>
+  </Researcher>
+</Entity>

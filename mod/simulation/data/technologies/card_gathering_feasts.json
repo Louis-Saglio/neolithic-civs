@@ -1,0 +1,32 @@
+{
+	"genericName": "Gathering feasts",
+	"description": "The ditches of Mas d'Is as an element of social aggregation: the hamlets came together there.",
+	"cost": {
+		"food": 1000,
+		"wood": 500
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"icon": "yamn/guest_feasts.png",
+	"researchTime": 120,
+	"tooltip": "+10 % maximum population.",
+	"modifications": [
+		{
+			"value": "Player/MaxPopulation",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Player"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,32 @@
+{
+	"genericName": "Storage pots",
+	"description": "Cylindrical jars and globular pots (that they stored the herds' feed is a hypothesis).",
+	"cost": {
+		"food": 100,
+		"wood": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "tryp/storage_jars.png",
+	"researchTime": 40,
+	"tooltip": "Sheep, Goats and Cattle −10 % food cost.",
+	"modifications": [
+		{
+			"value": "Cost/Resources/food",
+			"multiply": 0.9
+		}
+	],
+	"affects": [
+		"Kept",
+		"Sheep"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

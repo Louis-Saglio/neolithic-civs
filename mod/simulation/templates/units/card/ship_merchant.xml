@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Trade canoe (section 5, phase 2): 60 wood, 50 flint; trade gain 10 % above the parent's. Stand-in model:
+  the Linear Pottery dugout.
+-->
+<Entity parent="template_unit_ship_merchant">
+  <Cost>
+    <Resources>
+      <wood>60</wood>
+      <metal>50</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Trade canoe</GenericName>
+    <History>Obsidian from Palmarola, Lipari and Sardinia and Gargano flint reached the coasts by canoe; Canoe 3 of La Marmotta is 8.35 m long (analogy).</History>
+    <Icon>units/lbk/ship_fishing.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Trader>
+    <GainMultiplier op="mul">1.1</GainMultiplier>
+  </Trader>
+  <VisualActor>
+    <Actor>structures/neolithic/dugout.xml</Actor>
+  </VisualActor>
+</Entity>

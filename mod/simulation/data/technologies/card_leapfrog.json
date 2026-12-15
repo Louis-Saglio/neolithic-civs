@@ -1,0 +1,35 @@
+{
+	"genericName": "Leapfrog voyaging",
+	"description": "Coastal hops of 300 km a generation carried farming from Italy to Portugal.",
+	"cost": {
+		"food": 200,
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/producer_settlements.png",
+	"researchTime": 60,
+	"tooltip": "Long dugouts +2 garrison; canoes +20 % vision.",
+	"modifications": [
+		{
+			"value": "GarrisonHolder/Max",
+			"add": 2,
+			"affects": "LongDugout"
+		},
+		{
+			"value": "Vision/Range",
+			"multiply": 1.2,
+			"affects": "Ship"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

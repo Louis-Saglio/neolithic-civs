@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Oval house: housing (section 4), health 10 % below the parent's; trains Household women after Family
+  farms. Stand-in model: the Yamnaya Mat tent.
+-->
+<Entity parent="template_structure_civic_house">
+  <Footprint replace="">
+    <Circle radius="5.0"/>
+    <Height>5.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="7.0" depth="7.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/yamn/mat_tent.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_mat_tent.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <Max>720</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_mat_tent</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Oval house</GenericName>
+    <SpecificName>Oval house</SpecificName>
+    <History>An oval house of posts and daub, partly burnt, with a house pit beside it: Peiro Signado, Mas d'Is.</History>
+    <Icon>structures/yamn/mat_tent.png</Icon>
+  </Identity>
+  <Trainer>
+    <BatchTimeModifier>1.0</BatchTimeModifier>
+    <Entities datatype="tokens" replace="">
+      units/card/support_female_citizen_house
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_burnt_daub
+      card_house_pits
+      card_travertine_paving
+    </Technologies>
+  </Researcher>
+</Entity>

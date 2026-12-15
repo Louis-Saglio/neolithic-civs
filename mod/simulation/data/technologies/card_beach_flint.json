@@ -1,0 +1,43 @@
+{
+	"genericName": "Beach-pebble flint",
+	"description": "Small brown and blond flint pebbles picked up on the shore, there being no close sources.",
+	"cost": {
+		"food": 100,
+		"wood": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "tryp/volhynian_flint.png",
+	"researchTime": 40,
+	"tooltip": "Workers +20 % flint gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 1.2
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.chert",
+			"multiply": 1.2
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.obsidian",
+			"multiply": 1.2
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.radiolarite",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

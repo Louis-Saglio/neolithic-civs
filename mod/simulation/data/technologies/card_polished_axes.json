@@ -1,0 +1,36 @@
+{
+	"genericName": "Polished axes and adzes",
+	"description": "Polished stone axes and adzes, their use-wear confirmed.",
+	"cost": {
+		"wood": 200,
+		"stone": 100
+	},
+	"supersedes": "card_stone_wedges",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "card_stone_wedges"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets. Requires Stone wedges.",
+	"icon": "tryp/polished_axes.png",
+	"researchTime": 60,
+	"tooltip": "Workers +15 % wood gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

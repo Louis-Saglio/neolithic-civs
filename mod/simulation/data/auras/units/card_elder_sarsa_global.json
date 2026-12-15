@@ -1,0 +1,22 @@
+{
+	"type": "global",
+	"modifications": [
+		{
+			"value": "Capturable/RegenRate",
+			"multiply": 1.5,
+			"affects": "CaveSanctuary RockShelter"
+		},
+		{
+			"value": "Cost/Resources/food",
+			"multiply": 0.8,
+			"affects": "Healer+!Hero"
+		},
+		{
+			"value": "Cost/Resources/stone",
+			"multiply": 0.8,
+			"affects": "Healer+!Hero"
+		}
+	],
+	"auraName": "Remembered elder",
+	"auraDescription": "Cave sanctuaries and Rock shelters +50 % capture regeneration; Ritual healers −20 % cost."
+}

@@ -1,0 +1,35 @@
+{
+	"genericName": "Travertine paving",
+	"description": "The second village of La Draga was paved with travertine blocks.",
+	"cost": {
+		"stone": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"icon": "yamn/stone_foundations.png",
+	"researchTime": 90,
+	"tooltip": "Oval houses and Platform huts +20 % health and +20 % capture points.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2
+		},
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"House"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

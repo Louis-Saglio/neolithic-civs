@@ -1016,8 +1016,70 @@ YAMN_MANTLES = {
 }
 
 
+# Cardial: undyed plant fibre (lime bast, flax) cooler and greyer than the farmers' of the north, brown
+# leather, goat skins with the hair on; strings of white Cardium-shell beads (a pale band at the chest); light to
+# olive skin (docs/civs/cardial.md, section 14). The cloth is a hypothesis, the beads are attested.
+CARD_BAST, CARD_GREY, CARD_FLAX = (0.6, 0.57, 0.49), (0.5, 0.49, 0.45), (0.68, 0.6, 0.47)
+CARD_LEATHER, CARD_DARK, CARD_TAN = (0.42, 0.3, 0.2), (0.25, 0.19, 0.14), (0.56, 0.42, 0.28)
+SHELL = (0.9, 0.87, 0.79)
+BEADS = [(2.86, 2.93, SHELL)]  # a string of shell discs round the chest
+GOAT = ((0.16, 0.12, 0.09), (0.56, 0.46, 0.36))
+
+CARD = {
+    # Household women: bast and flax dresses, a leather apron on some, a string of shell beads on others.
+    "card_dress_01": lambda: dress(CARD_BAST, apron=CARD_LEATHER, seed=31, skin=0.92),
+    "card_dress_02": lambda: dress(CARD_GREY, spans=[(2.42, 2.5, SHELL)], seed=32, skin=0.86),
+    "card_dress_03": lambda: dress(CARD_FLAX, apron=CARD_DARK, seed=33, skin=0.95),
+    "card_dress_04": lambda: dress(CARD_TAN, leather=True, spans=[(2.42, 2.5, SHELL)], seed=34, skin=0.88),
+    "card_dress_05": lambda: dress(CARD_BAST, apron=(0.62, 0.52, 0.38), spans=[(1.12, 1.26, CARD_DARK)], seed=35),
+    # Spear bearers, carriers, elders (long tunic): grey bast and flax, a shell string at the chest.
+    "card_long_01": lambda: tunic(CARD_GREY, 1, spans=BEADS, legs=CARD_DARK, skin=0.9),
+    "card_long_02": lambda: tunic(CARD_BAST, 2, skin=0.86),
+    "card_long_03": lambda: tunic(CARD_FLAX, 3, spans=BEADS, skin=0.95, legs=CARD_LEATHER),
+    "card_long_04": lambda: tunic((0.4, 0.38, 0.35), 1, spans=[(1.4, 1.52, SHELL)], skin=0.88),
+    # Yew bowmen: bare arms, a sleeveless leather vest, leggings: dark and covered at the chest.
+    "card_vest_01": lambda: bare(1, CARD_LEATHER, skin=0.9, seed=40),
+    "card_vest_02": lambda: bare(2, CARD_DARK, legs=CARD_TAN, skin=0.86, seed=41),
+    "card_vest_03": lambda: bare(3, CARD_TAN, legs=CARD_DARK, skin=0.95, seed=42),
+    "card_vest_04": lambda: bare(1, (0.33, 0.26, 0.2), vest_fur=GOAT, skin=0.88, seed=43),
+    # Javelin throwers: bare to the waist, a hip wrap, leather leggings.
+    "card_runner_01": lambda: bare(1, legs=CARD_LEATHER, skin=0.88, seed=44),
+    "card_runner_02": lambda: bare(2, legs=CARD_DARK, skin=0.84, seed=45),
+    "card_runner_03": lambda: bare(3, legs=CARD_TAN, skin=0.94, seed=46),
+    # Axe bearers: goat skins with the hair on, dark and brown.
+    "card_goat_01": lambda: tunic((0.4, 0.33, 0.26), 1, 0.4, pelt=GOAT, seed=40, skin=0.9),
+    "card_goat_02": lambda: tunic((0.3, 0.3, 0.3), 2, 0.4, pelt=((0.05, 0.05, 0.05), (0.3, 0.28, 0.26)), seed=41),
+    "card_goat_03": lambda: tunic(
+        (0.6, 0.55, 0.45), 3, 0.4, pelt=((0.42, 0.38, 0.32), (0.85, 0.82, 0.74)), patches=(0.2, 0.14, 0.1), seed=42
+    ),
+    # Champions and heroes: leather with a broad dyed hem; the Archer of La Draga with ochre on his arms.
+    "card_leather_01": lambda: tunic(CARD_LEATHER, 1, contrast=0.6, leather=True, dyed_hem=True, spans=BEADS, skin=0.9),
+    "card_leather_02": lambda: tunic(CARD_DARK, 2, contrast=0.6, leather=True, dyed_hem=True, spans=BEADS, skin=0.86),
+    "card_archer_hero": lambda: bare(1, CARD_DARK, legs=CARD_LEATHER, arms_ochre=True, skin=0.9, seed=47),
+    "card_dress_elder": lambda: dress(
+        CARD_GREY, apron=CARD_DARK, spans=[(2.42, 2.5, SHELL), (1.1, 1.25, OCHRED)], seed=36
+    ),
+}
+CARD_MANTLES = {
+    "card_cape_wrap_01": ("cape_hd_cav", hide_mantle(CARD_LEATHER, seed=300)),
+    "card_cape_wrap_02": ("cape_hd_cav", fur_mantle(*GOAT, 0.12, 301)),
+    "card_cape_wrap_03": ("cape_hd_cav", hide_mantle(CARD_TAN, seed=302)),
+    "card_cape_long_01": (
+        "cape_hd_long",
+        fur_mantle((0.06, 0.05, 0.04), (0.34, 0.28, 0.22), 0.3, 305, collar=PALE_FUR),
+    ),
+    "card_cape_long_02": ("cape_hd_long", fur_mantle(*GOAT, 0.3, 306, collar=PALE_FUR)),
+    # The Aurochs hunter: the black-brown hide of the wild bull, a pale stripe down the back (a hypothesis).
+    "card_cape_aurochs": ("cape_hd_medium", fur_mantle((0.05, 0.03, 0.02), (0.24, 0.15, 0.09), 0.24, 307)),
+    "card_cape_elder": ("cape_hd_medium", hide_mantle(CARD_GREY, 0.08, 308)),
+    "card_cape_elder_f": ("f_cape_medium", hide_mantle((0.46, 0.36, 0.26), 0.08, 309)),
+    "card_cape_hero": ("cape_hd_ragged", hero_mantle(CARD_LEATHER, GOAT, False, 310)),
+    "card_cape_hero_f": ("f_cape_medium", hero_mantle(CARD_GREY, GOAT, False, 311)),
+}
+
+
 def skins(names: set[str] | None = None) -> None:
-    for table in (LBK, TRYP, YAMN):
+    for table in (LBK, TRYP, YAMN, CARD):
         for name, paint in table.items():
             if not names or name in names:
                 save(paint(), OUT, name)
@@ -1030,7 +1092,7 @@ def skins(names: set[str] | None = None) -> None:
 
 
 def mantles(names: set[str] | None = None) -> None:
-    for table in (LBK_MANTLES, TRYP_MANTLES, YAMN_MANTLES):
+    for table in (LBK_MANTLES, TRYP_MANTLES, YAMN_MANTLES, CARD_MANTLES):
         for name, (mesh, paint) in table.items():
             if not names or name in names:
                 cape(name, mesh, paint)

@@ -1,0 +1,30 @@
+{
+	"genericName": "Wild harvest",
+	"description": "Cornel cherries, hazelnuts, acorns and wild grapes outnumber the crops at some early sites.",
+	"cost": {
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "tryp/fruit_nuts.png",
+	"researchTime": 40,
+	"tooltip": "Household women +25 % fruit gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.fruit",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"FemaleCitizen"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

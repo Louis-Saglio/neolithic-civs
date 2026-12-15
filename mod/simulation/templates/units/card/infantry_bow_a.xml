@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Yew bowman, advanced rank.
+-->
+<Entity parent="units/card/infantry_bow_b">
+  <Identity>
+    <Rank>Advanced</Rank>
+    <Icon>units/card/infantry_bow_a.png</Icon>
+  </Identity>
+  <Promotion>
+    <Entity>units/card/infantry_bow_e</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/card/bow_a.xml</Actor>
+  </VisualActor>
+</Entity>

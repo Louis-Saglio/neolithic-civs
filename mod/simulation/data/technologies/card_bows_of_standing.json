@@ -1,0 +1,24 @@
+{
+	"genericName": "Bows of standing",
+	"description": "The excavators read the yew bows of La Draga as carrying social values more than serving the hunt.",
+	"cost": {
+		"food": 400,
+		"wood": 200,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"icon": "lbk/raiding_parties.png",
+	"researchTime": 90,
+	"tooltip": "The Bowyer's shelter trains Elder bowmen and Aurochs hunters.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

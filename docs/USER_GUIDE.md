@@ -56,7 +56,8 @@ researches them in the Toolmaker's yard (Adze-men, Bowmen, Clubmen; the
 Longhouses then train the higher rank too), Cucuteni–Trypillia in the
 Settlement Hall (Axe-hammer Warriors, Bowmen, Spearmen, Dart Throwers), the
 Yamnaya in the Feasting ground (Archers, Axe-hammer warriors, Staff
-herders, Dart throwers).
+herders, Dart throwers), the Cardial in the Bowyer's shelter (Yew bowmen,
+Spear bearers, Javelin throwers, Axe bearers).
 
 ## Playing Linear Pottery
 
@@ -232,6 +233,53 @@ buildings; there are no siege engines.
 
 The full list of buildings, units, technologies and bonuses, with the
 archaeology behind them, is in [civs/yamnaya.md](civs/yamnaya.md).
+
+## Playing the Cardial
+
+Farmers who travel by sea: cheap, scattered hamlets that spread fast along
+the coast and inland, a light army of bowmen, few strong buildings.
+
+**Start.** A Hamlet (civic centre), 4 Household women, 2 Yew bowmen, 2 Spear
+bearers, a Herding dog, on random maps 4 Goats instead of chickens, and a
+Fishing canoe afloat when the Hamlet stands within 80 m of deep water.
+
+**Spread.** The **Pioneer camp** (150 wood, 100 food) is a small secondary
+centre from Phase 1, in own or neutral territory, 80 m from other centres:
+one may stand in Phase 1, two in Phase 2, three in Phase 3. It trains
+Household women and Yew bowmen, takes every resource and counts toward Phase
+2's five Village structures; from Phase 2 it upgrades into a Hamlet (150
+stone, 100 flint). Hamlets and camps build 20 % faster, but they are weaker
+than other civilisations' centres and the camps shoot no arrows: every new
+site is a target. The **Rock shelter** (100 wood, 50 stone) is a herding
+base that may stand in neutral land, where it decays unless a unit is
+inside (until *Transhumant herding*); it takes food, houses 3 and raises
+Sheep and Goats.
+
+**Food.** Hoed plots (four gatherers), Storage pits that cost only 50 wood,
+fish from the Canoe landing (from Phase 1), and the flocks of the Hurdle
+fold: **Goats** (75 food) are kept for milk and grow from 75 to 150 food,
+one head per 2.5 population; **Sheep** (54 food) are slaughtered for 150
+meat; **Cattle** (Phase 2, 165 food) are kept as the other civilisations'
+Cows, two head plus two per Hurdle fold.
+
+**Boats.** The Canoe landing trains the Fishing canoe, the **Long dugout**
+(carries 8 people or domestic animals, shoots with the bows of those on
+board) and, from Phase 2, the Trade canoe. Basket carriers trade on land at a
+loss until *Languedoc–Valencia networks*.
+
+**Fight.** Yew bowmen are cheap and quick but shoot shorter than other
+bowmen; Spear bearers (no shield) are the guards, with triple damage against
+dogs and runners; Javelin throwers are the fast raiders; Axe bearers (Phase
+2) break buildings. No towers (the Lookout post only watches), no fortress,
+and in Phase 3 only a Hurdle palisade. *Bows of standing* (Phase 3) opens
+the two champions, the Elder bowman and the Aurochs hunter; the Hamlet trains
+the three heroes. The Gathering Ditches are the wonder.
+
+Most Cardial buildings still show the models of other civilisations, as
+stand-ins until their own are made (listed in the design).
+
+The full list of buildings, units, technologies and bonuses, with the
+archaeology behind them, is in [civs/cardial.md](civs/cardial.md).
 
 ## Common problems
 

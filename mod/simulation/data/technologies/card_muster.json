@@ -1,0 +1,32 @@
+{
+	"genericName": "Muster of hamlets",
+	"description": "Men of several hamlets gathered (the segmentary society is the specialists' reading; the muster is a hypothesis).",
+	"cost": {
+		"food": 200,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/neighbourhood_muster.png",
+	"researchTime": 60,
+	"tooltip": "Units trained at the Bowyer's shelter in batches train faster (batch time exponent −0.1).",
+	"modifications": [
+		{
+			"value": "Trainer/BatchTimeModifier",
+			"add": -0.1
+		}
+	],
+	"affects": [
+		"Barracks"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

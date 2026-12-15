@@ -1,0 +1,18 @@
+{
+	"type": "garrison",
+	"affects": [
+		"LongDugout"
+	],
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.25
+		},
+		{
+			"value": "Health/Max",
+			"multiply": 1.25
+		}
+	],
+	"auraName": "At the steering oar",
+	"auraDescription": "The Long dugout he is in +25 % speed and +25 % health."
+}

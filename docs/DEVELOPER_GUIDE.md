@@ -57,13 +57,13 @@ civilisation code (`lbk_`).
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
-| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia and Yamnaya (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every building of the three civilisations has at most ten research buttons, the number 0 A.D.'s research panel draws (a technology that supersedes another of the list shares its button; the panel drops the rest silently); every loading-screen tip names only the mod's own text and image (512 x 512). |
+| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia, Yamnaya and Cardial (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every building of these civilisations has at most ten research buttons, the number 0 A.D.'s research panel draws (a technology that supersedes another of the list shares its button; the panel drops the rest silently); every loading-screen tip names only the mod's own text and image (512 x 512). |
 | `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
-| `tools/build_skins.py [name...]` | Re-dyes 0 A.D.'s citizen textures into the clothes of the three civilisations (linen, flax, hide, fur, paint), their mantles and the ochre faces. |
-| `tools/build_actors.py` | Writes the actors and variants of the people of the three civilisations: one actor per unit and rank, its looks drawn at random for each person, an animation and a tool for every action; the heads; the dugout and its crew. |
+| `tools/build_skins.py [name...]` | Re-dyes 0 A.D.'s citizen textures into the clothes of the playable civilisations (linen, flax, hide, fur, paint), their mantles and the ochre faces. |
+| `tools/build_actors.py` | Writes the actors and variants of the people of the playable civilisations: one actor per unit and rank, its looks drawn at random for each person, an animation and a tool for every action; the heads; the dugout and its crew. |
 | `tools/build_fauna.py` | Scales and recolours 0 A.D.'s animals into the herd dog and the small livestock of the first farmers. |
 | `tools/build_animations.py` | Makes new animations by editing the keyframes of 0 A.D.'s (reaping with the sickle). |
 | `tools/pyrogenesis_files.py` | Reads and writes the engine's `.pmd` meshes and `.psa` animations (used by the tools above). |
@@ -203,6 +203,26 @@ to `Steps` as the progress grows, and `upgrade_none` when no upgrade runs. It
 sets them under the key `upgrade` of the visual actor's selections
 (`SetVariant`), so the animation and the garrison flag keep their own. The
 Longhouse stages 1 and 2 use it with three steps (section Art, Buildings).
+
+### Phase limits (`simulation/components/PhaseLimit.js`)
+
+0 A.D.'s entity limits change only with owned entities of a class
+(`LimitChangers`), never with a technology. `PhaseLimit`, a component of the
+player entity, sets the `EntityLimits` limit of `Category` every `Interval`
+ms from the phase reached: `Limits` lists the limit in the village, town and
+city phases. As with `HerdLimit`, the category is listed in the player's
+`EntityLimits/Limits` and has no `LimitChangers`. The Cardial Pioneer camp
+uses it (1, 2 and 3 camps).
+
+### Starting boat (`simulation/components/StartingShip.js`)
+
+A component of the player entity that puts one boat (`Template`) afloat near
+the player's first civic centre 300 ms into the game: the first spot on rings
+from `MinDistance` to `MaxDistance` m (every 4 m, 24 angles) where the water is
+`MinDepth` deep there and 4 m around it. No water or no civic centre (a nomad
+start): no boat. It works on every map, random or scenario, since it runs in
+the simulation once the map's entities exist; a random-map hook would run
+before some maps dig their water. The Cardial start with a Fishing canoe.
 
 ### Livestock (`templates/template_core_cow.xml`, `template_core_pig.xml`, `components/HerdLimit.js`, `components/UnitAI_KeptAnimals.js`)
 
@@ -592,7 +612,7 @@ rebuilds them (`main(GEOLOGY)`).
 People are 0 A.D.'s skeletal citizens re-dressed, so every vanilla animation
 keeps working: textures from `tools/build_skins.py`, heads, worn ornaments and
 hand-held tools (`tools/blender/lbk_tools.py`, one atlas) put together by
-`tools/build_actors.py` for the three civilisations, whose docstring has the
+`tools/build_actors.py` for the playable civilisations, whose docstring has the
 table of looks. The engine picks an actor's variant by the name of what the
 unit does (`gather_<subtype>`, `approach_<subtype>`, `carry_<type>`,
 `attack_<type>`, `build`, `heal`, `death`...); each such variant gives the
@@ -612,7 +632,7 @@ Looks are judged from the game's camera, where faces do not show:
   props, one empty, weighted), and a head prop with its own groups: hair meshes
   (0 A.D.'s heads that share the Celtic faces' layout), faces and hair colours
   (`<color>` with the `objectcolor` material).
-- Ranks are the same in the three civilisations: the advanced rank adds a hide
+- Ranks are the same in every civilisation: the advanced rank adds a hide
   over the shoulders, the elite a long fur mantle lined with the owner's
   colour and a fur cap rimmed with pale fleece, which shows from the front and
   from above when the mantle does not.
@@ -664,14 +684,15 @@ empties the right hand only, as 0 A.D.'s archers do: the bow stays at
 
 0 A.D. plays a unit's voice from `audio/voice/<lang>/civ/`, the language of
 its template's `Identity/Lang`, Greek without one (`Identity.GetLang`).
-`simulation/components/Identity_Lang.js` gives a unit of the three
+`simulation/components/Identity_Lang.js` gives a unit of the playable
 civilisations the language `neolithic_<civ>` instead, unless its template
 names one. Their languages are unknown, so `tools/build_voices.py` makes each
 voice from 0 A.D.'s recordings of another people played backwards: the
 voices, the rhythm and the tone of an order or a war cry stay, the words go.
 Linear Pottery takes the Latin speakers, Cucuteni–Trypillia the Persian
-ones (pitched up 5 %), the Yamnaya the Napatan ones (pitched down 6 %), so
-that the three sound apart. It writes every sound group the units play
+ones (pitched up 5 %), the Yamnaya the Napatan ones (pitched down 6 %), the
+Cardial the Greek ones, which no mod unit speaks any more (pitched up 10 %),
+so that the four sound apart. It writes every sound group the units play
 (`civ_male_attack`...), one Ogg clip per source clip; rerun it when a
 template plays a new group. `tools/check_assets.py` fails on a group or clip
 that is missing.
@@ -921,7 +942,14 @@ their own:
   dropsite, so Petra's own trigger for fields comes late), no field cap
   (the Settlement Hall is the market), *Upper Floors* and *Crucible Casting*
   researched as soon as possible, and in Phase 3 three Houses burnt into mounds, each the House with the most
-  neighbours. Its state is serialised with Petra's.
+  neighbours. For the Cardial also: Pioneer camps from Phase 1
+  (`plantPioneers`, a `CIVS` entry's `pioneers`: one camp once the population
+  reaches 20, plus 15 for each camp standing, up to the player's limit of
+  the category, by wood and then by flint, at the spot Petra's search for a
+  new base chooses; Petra's own expansion waits for Phase 2), camps upgraded into Hamlets in Phase
+  2 (as a house upgrade, its cost in stone and flint), Cattle beside the
+  Goats up to their own limit (`moreKept`), and the Phase 3 enclosure line
+  built with the Hurdle palisade. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to
   the food gatherers (one per four) and to the population (one per 12), at
@@ -1013,7 +1041,14 @@ the six files and reapply each `NEOLITHIC` block.
    `special/rallypoints/<code>.xml`, and its templates, technologies and
    auras, each template deriving from the vanilla parent the design names.
 3. Art: reuse or add actors under `mod/art/`; icons from 0 A.D. where none
-   exist. `tools/check_assets.py` lists what is missing.
+   exist. `tools/check_assets.py` lists what is missing. The tools that
+   name the civilisations one by one: `CIVS` in `tools/build_actors.py` (its
+   people, with clothes in `tools/build_skins.py`), `tools/make_icons.py`
+   (emblem, banner, minimap background), `SOURCES` in
+   `tools/build_voices.py` with `voiced` in
+   `simulation/components/Identity_Lang.js`, `EXTRA` in
+   `tools/blender/portrait_scenes.py` (portraits), and `ANIMATED_CIVS` in
+   `tools/check_assets.py` (animations and the ten research buttons).
 4. AI: add the civilisation to `ROLES` and `CIVS` in
    `mod/simulation/ai/petra/neolithic.js` (the keys are listed above `CIVS`).
 5. Run `tools/lint.sh`, `tools/run.py --validate --civ <code>`, then

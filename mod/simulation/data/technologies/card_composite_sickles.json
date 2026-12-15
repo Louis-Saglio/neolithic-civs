@@ -1,0 +1,36 @@
+{
+	"genericName": "Composite sickles",
+	"description": "Flint blades set obliquely in elder or boxwood hafts: 34 sickle blades at Peiro Signado.",
+	"cost": {
+		"wood": 200,
+		"metal": 50
+	},
+	"supersedes": "card_digging_sticks",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "card_digging_sticks"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets. Requires Boxwood digging sticks.",
+	"icon": "lbk/flint_sickles.png",
+	"researchTime": 60,
+	"tooltip": "Workers +15 % grain gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

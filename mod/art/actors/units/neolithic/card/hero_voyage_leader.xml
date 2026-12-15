@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/m_tunic_short.dae</mesh>
+      <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/bearded_one_male.xml"/>
+        <prop attachpoint="back" actor="props/units/neolithic/paddle.xml"/>
+        <prop attachpoint="bevor" actor="props/units/neolithic/necklace_m.xml"/>
+        <prop attachpoint="fauld" actor="props/units/neolithic/buckle.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/weapons/jav.xml"/>
+        <prop attachpoint="root" actor="units/neolithic/card/capes/hero_voyage_leader.xml"/>
+      </props>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="card_leather_01">
+      <textures>
+        <texture file="skeletal/neolithic/card_leather_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/base_peasant_male.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/attack_capture.xml"/>
+    <variant file="biped/attack_ranged_javelinist.xml"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

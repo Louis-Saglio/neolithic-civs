@@ -1,0 +1,36 @@
+{
+	"genericName": "Bone-tipped spears",
+	"description": "Spears tipped with bone.",
+	"cost": {
+		"food": 150,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "yamn/large_bifaces.png",
+	"researchTime": 60,
+	"tooltip": "Spear bearers +15 % hack and pierce.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.15
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Spearman+CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

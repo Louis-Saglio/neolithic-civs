@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sheep: the slaughter animal (section 5), the pig of the cores: 54 food (10 % below), 30 s, 150 meat at
+  once; the carcass rots.
+-->
+<Entity parent="template_core_pig">
+  <Cost>
+    <Resources>
+      <food>54</food>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Sheep</GenericName>
+    <Tooltip>Raised for slaughter: kill it to gather meat quickly.</Tooltip>
+    <History>Sheep and goats are the most numerous animals at every site.</History>
+    <Icon>units/yamn/sheep.png</Icon>
+    <Classes datatype="tokens">Sheep</Classes>
+  </Identity>
+  <VisualActor>
+    <Actor>fauna/neolithic/yamn_sheep.xml</Actor>
+  </VisualActor>
+</Entity>

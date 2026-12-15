@@ -1,0 +1,14 @@
+{
+	"type": "global",
+	"affects": [
+		"CivCentre"
+	],
+	"modifications": [
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.25
+		}
+	],
+	"auraName": "Gathering of the hamlets",
+	"auraDescription": "Hamlets and Pioneer camps +25 % capture points."
+}

@@ -1,0 +1,31 @@
+{
+	"genericName": "Paddles and steering oars",
+	"description": "Oak paddles at La Draga; possible oars or rudders at La Marmotta.",
+	"cost": {
+		"food": 100,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/timber_builders.png",
+	"researchTime": 40,
+	"tooltip": "Canoes +10 % speed.",
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Ship"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

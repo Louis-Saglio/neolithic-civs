@@ -1,0 +1,32 @@
+{
+	"genericName": "Lime-bast cordage",
+	"description": "Platform piles tied with ropes or lianas; lime-bast and liana cords at La Draga.",
+	"cost": {
+		"wood": 150,
+		"metal": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/leather_bags.png",
+	"researchTime": 60,
+	"tooltip": "Structures −10 % build time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.9
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

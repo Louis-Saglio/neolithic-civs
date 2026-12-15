@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Goat: the kept animal (section 5), the cow of the cores at half size: 75 food, born carrying 75 and
+  growing to 150 in 10 minutes (1 food every 8 s), milk 1 food every 5 s; the herd limit is one head per 2.5
+  population, at least 4 (player template). Stand-in model: the Yamnaya sheep and goat.
+-->
+<Entity parent="template_core_cow">
+  <Cost>
+    <Resources>
+      <food>75</food>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Goat</GenericName>
+    <Tooltip>Kept for milk: gives food while alive and grows from 75 to 150 food in 10 minutes. Slaughtering it early wastes it.</Tooltip>
+    <History>Sheep and goats are the most numerous animals at every site; goat milk residues are reported in the pots of Cova de l'Or.</History>
+    <Icon>units/yamn/sheep.png</Icon>
+    <Classes datatype="tokens">Goat</Classes>
+  </Identity>
+  <ResourceSupply>
+    <Max>150</Max>
+    <Initial>75</Initial>
+    <Change>
+      <Growth>
+        <Value>1</Value>
+      </Growth>
+    </Change>
+  </ResourceSupply>
+  <ResourceTrickle>
+    <Rates>
+      <food>1</food>
+    </Rates>
+  </ResourceTrickle>
+  <VisualActor>
+    <Actor>fauna/neolithic/yamn_sheep.xml</Actor>
+  </VisualActor>
+</Entity>

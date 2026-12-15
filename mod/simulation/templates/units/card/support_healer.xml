@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ritual healer: the healer of the cores (section 5), men and women, trained at the Cave sanctuary.
+-->
+<Entity parent="template_core_support_healer">
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Ritual healer</GenericName>
+    <Tooltip>Heals units.</Tooltip>
+    <History>Red ochre on pots and in the burial layers of the ritual caves; raptor-bone tubes read as flutes. The healer role is a hypothesis.</History>
+    <Icon>units/card/support_healer.png</Icon>
+    <Phenotype datatype="tokens" replace="">
+      female
+      male
+    </Phenotype>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/card/elder_{phenotype}.xml</Actor>
+  </VisualActor>
+</Entity>

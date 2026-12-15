@@ -4,6 +4,21 @@
 
 ### Added
 
+- A fourth playable civilisation, the **Cardial** (western Mediterranean,
+  5600–5000 BC; `docs/civs/cardial.md`): Pioneer camps from Phase 1 whose
+  limit grows with the phases and that upgrade into Hamlets, Rock shelters
+  in neutral land, a Canoe landing from the start with Fishing canoes, Long
+  dugouts that carry people and livestock and Trade canoes, Goats kept for
+  milk and Sheep for meat, an archer-first army with a rank technology chain
+  per citizen soldier, 64 technologies, three heroes and the Gathering
+  Ditches. The people are dressed in Cardial clothes (`tools/build_skins.py`,
+  `tools/build_actors.py`) and have portraits, an emblem and a voice
+  (0 A.D.'s Greek recordings reversed); the buildings show models of the
+  other civilisations as stand-ins, listed in the design. The AI plays it
+  (Pioneer camps from Phase 1, camp upgrades, goats and cattle, the
+  palisade line). New components: `PhaseLimit` (an entity limit set by the
+  phase reached) and `StartingShip` (a boat afloat near the first centre at
+  the start).
 - Voices of the mod's own: the people of the three civilisations no longer
   answer in 0 A.D.'s Ancient Greek. `tools/build_voices.py` plays 0 A.D.'s
   Latin, Persian and Napatan recordings backwards (words of no known

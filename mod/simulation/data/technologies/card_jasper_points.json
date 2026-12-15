@@ -1,0 +1,32 @@
+{
+	"genericName": "Jasper and crystal points",
+	"description": "Bladelets of jasper and rock crystal at Cova Bonica, from a source 30 km away.",
+	"cost": {
+		"food": 300,
+		"metal": 250
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"icon": "tryp/retouched_points.png",
+	"researchTime": 90,
+	"tooltip": "Ranged soldiers +10 % attack.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Ranged+Soldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,36 @@
+{
+	"genericName": "Six-row naked barley",
+	"description": "Naked six-row barley as a staple, from 5227 to 5041 BC.",
+	"cost": {
+		"food": 400,
+		"wood": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"icon": "tryp/stubble_burning.png",
+	"researchTime": 90,
+	"tooltip": "Hoed plots −25 % wood cost and −25 % build time.",
+	"modifications": [
+		{
+			"value": "Cost/Resources/wood",
+			"multiply": 0.75
+		},
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.75
+		}
+	],
+	"affects": [
+		"Field"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -17,7 +17,8 @@
 		"spart": "Kōmā",
 		"lbk": "Pioneer hamlet",
 		"tryp": "Village",
-		"yamn": "Valley camp"
+		"yamn": "Valley camp",
+		"card": "Pioneer landing"
 	},
 	"autoResearch": true,
 	"icon": "neolithic/phase_village.png"

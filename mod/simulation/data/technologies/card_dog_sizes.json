@@ -1,0 +1,39 @@
+{
+	"genericName": "Large and small dogs",
+	"description": "Dogs of two sizes at La Marmotta (analogy).",
+	"cost": {
+		"food": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "yamn/herding_dogs.png",
+	"researchTime": 60,
+	"tooltip": "Herding dogs +20 % health and +20 % attack.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2
+		},
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.2
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Dog"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

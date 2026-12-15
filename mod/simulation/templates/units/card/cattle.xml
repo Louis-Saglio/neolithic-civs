@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cattle: a second kept animal (section 5, phase 2), the cow of the cores at 165 food (10 % above); a limit of
+  its own, 2 and 2 more per Hurdle fold (training category Cow, player template).
+-->
+<Entity parent="template_core_cow">
+  <Cost>
+    <Resources>
+      <food>165</food>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Cattle</GenericName>
+    <Tooltip>Kept for milk: gives food while alive and grows from 150 to 300 food in 10 minutes. Two head, and two more per Hurdle fold.</Tooltip>
+    <History>Cattle came after the sheep and goats, and stayed fewer: less cattle than flocks at Cova de l'Or.</History>
+    <Icon>units/lbk/cow.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <TrainingRestrictions>
+    <Category>Cow</Category>
+  </TrainingRestrictions>
+</Entity>

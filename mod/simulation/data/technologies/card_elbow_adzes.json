@@ -1,0 +1,36 @@
+{
+	"genericName": "Elbow adze hafts",
+	"description": "Ten elbow-shaped adze handles of oak, pine, juniper, yew and boxwood at La Draga.",
+	"cost": {
+		"wood": 250,
+		"metal": 100
+	},
+	"supersedes": "card_polished_axes",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "card_polished_axes"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Polished axes and adzes.",
+	"icon": "lbk/hafted_adzes.png",
+	"researchTime": 90,
+	"tooltip": "Workers +15 % wood gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.15
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

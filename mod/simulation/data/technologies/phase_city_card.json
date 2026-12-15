@@ -1,0 +1,44 @@
+{
+	"genericName": "Lake villages and great ditches",
+	"specificName": {
+		"card": "Lake villages and great ditches"
+	},
+	"description": "Naked wheat, lake villages on platforms like La Draga, the great ditches of Mas d'Is where the hamlets gathered; three Pioneer camps may stand.",
+	"cost": {
+		"food": 500,
+		"stone": 500,
+		"metal": 500
+	},
+	"requirements": {
+		"entity": {
+			"class": "Town",
+			"number": 3
+		}
+	},
+	"requirementsTooltip": "Requires three Town Structures.",
+	"supersedes": "phase_town_card",
+	"replaces": [
+		"phase_city"
+	],
+	"icon": "lbk/phase_city.png",
+	"researchTime": 60,
+	"tooltip": "Advance to City Phase, which unlocks more entities and technologies. Civic Centers +25% territory influence radius. Structures +20% damage and +1 capture points regeneration rate for garrisoned units.",
+	"modifications": [
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"add": 1,
+			"affects": "Structure"
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.2,
+			"affects": "Structure"
+		},
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25,
+			"affects": "CivCentre"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_phase.xml"
+}

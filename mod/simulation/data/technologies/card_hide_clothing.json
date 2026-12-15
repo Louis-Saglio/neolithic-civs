@@ -1,0 +1,36 @@
+{
+	"genericName": "Thick hide clothing",
+	"description": "Bone awls and needles for leather and fur (the garments are a hypothesis).",
+	"cost": {
+		"food": 300,
+		"wood": 200
+	},
+	"supersedes": "card_woven_garments",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "card_woven_garments"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Woven garments.",
+	"icon": "lbk/thick_hide_wraps.png",
+	"researchTime": 90,
+	"tooltip": "Citizen soldiers +1 hack resistance.",
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		}
+	],
+	"affects": [
+		"CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,32 @@
+{
+	"genericName": "Polished axe heads",
+	"description": "Axe heads ground and polished on sandstone slabs.",
+	"cost": {
+		"wood": 150,
+		"stone": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/heavy_adze_heads.png",
+	"researchTime": 60,
+	"tooltip": "Axe bearers +20 % crush.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Maceman+CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

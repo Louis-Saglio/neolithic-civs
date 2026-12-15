@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Elder bowman: champion archer (section 5), after Bows of standing: range 10 % below the parent's, pierce
+  10 % above, health 10 % below, flint 25 % below.
+-->
+<Entity parent="template_unit_champion_infantry_archer">
+  <Auras disable=""/>
+  <Attack>
+    <Ranged>
+      <MaxRange op="mul">0.9</MaxRange>
+      <Damage>
+        <Pierce op="mul">1.1</Pierce>
+      </Damage>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Resources>
+      <metal>60</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>108</Max>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Elder bowman</GenericName>
+    <History>The excavators read the finely made yew bows of La Draga as objects of social value more than hunting tools; an elite of bowmen is a hypothesis.</History>
+    <Icon>units/card/champion_bow.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">card_bows_of_standing</Techs>
+    </Requirements>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/card/champion_bow.xml</Actor>
+  </VisualActor>
+</Entity>

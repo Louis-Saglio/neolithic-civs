@@ -1,0 +1,22 @@
+{
+	"genericName": "Family farms",
+	"description": "Hamlets of self-sufficient family units, each house raising its own workers.",
+	"cost": {
+		"food": 150,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/extended_households.png",
+	"researchTime": 40,
+	"tooltip": "Oval houses train Household women.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

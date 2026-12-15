@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hurdle fold (section 4): trains Sheep, Goats, Cattle (phase 2) and Herding dogs; shelters animals and gives
+  nothing for it (no garrison trickle). Each fold allows two more Cattle (player template). Stand-in model:
+  the Linear Pottery Stock pen.
+-->
+<Entity parent="template_structure_resource_corral">
+  <Footprint replace="">
+    <Square width="18" depth="18"/>
+    <Height>7.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="16" depth="16"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/cattle_pen.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_cattle_pen.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_cattle_pen</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Hurdle fold</GenericName>
+    <SpecificName>Hurdle fold</SpecificName>
+    <Tooltip>Raise Goats (milk), Sheep (meat), Cattle and Herding dogs. Shelters animals from raids.</Tooltip>
+    <History>Hurdles round a trodden yard for the sheep and goats, which outnumber the other animals at every site.</History>
+    <Icon>structures/lbk/cattle_pen.png</Icon>
+    <Classes datatype="tokens">Fold</Classes>
+  </Identity>
+  <ResourceTrickle disable=""/>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/card/goat
+      units/card/sheep
+      units/card/cattle
+      units/card/herd_dog
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_flocks
+      card_goat_milk
+      card_dog_sizes
+      card_transhumance
+    </Technologies>
+  </Researcher>
+</Entity>

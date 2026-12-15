@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Exchange ground: exchange (section 4, phase 2), 250 wood; trains the Basket carrier. Stand-in model: the
+  Linear Pottery Exchange place.
+-->
+<Entity parent="template_structure_economic_market">
+  <Cost>
+    <Resources>
+      <wood>250</wood>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="24" depth="24"/>
+    <Height>9.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="22" depth="22"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/exchange_place.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_exchange_place.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_exchange_place</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Exchange ground</GenericName>
+    <SpecificName>Exchange ground</SpecificName>
+    <History>Mats on a beach with baskets of shells, obsidian cores from the islands and jasper (the form is a hypothesis).</History>
+    <Icon>structures/lbk/exchange_place.png</Icon>
+  </Identity>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/card/support_trader
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_island_obsidian
+      card_shell_beads
+      card_networks
+    </Technologies>
+  </Researcher>
+</Entity>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Axe bearer: the axe-hammer warrior of the cores (section 5): the line and the building-breaker, from
+  Rooted hamlets.
+-->
+<Entity parent="template_core_infantry_axe_hammer">
+  <Attack>
+    <Melee>
+      <AttackName>Stone axe</AttackName>
+    </Melee>
+  </Attack>
+  <Builder>
+    <Entities datatype="tokens" replace="">
+      structures/card/civil_centre
+      structures/card/pioneer_camp
+      structures/card/house
+      structures/card/platform_hut
+      structures/card/storage_pits
+      structures/card/field
+      structures/card/work_camp
+      structures/card/fold
+      structures/card/rock_shelter
+      structures/card/clay_pits
+      structures/card/canoe_landing
+      structures/card/bowyer
+      structures/card/knapping_workshop
+      structures/card/cave_sanctuary
+      structures/card/exchange_ground
+      structures/card/lookout
+      structures/card/wallset_palisade
+      structures/card/wonder
+    </Entities>
+  </Builder>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Axe bearer</GenericName>
+    <History>Polished stone axes and adzes, their use-wear confirmed, felled the oaks of the platforms and canoes; their use as weapons is a hypothesis.</History>
+    <Icon>units/card/infantry_axe.png</Icon>
+    <SelectionGroupName>units/card/infantry_axe_b</SelectionGroupName>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_town</Techs>
+    </Requirements>
+  </Identity>
+  <Promotion>
+    <Entity>units/card/infantry_axe_a</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/card/axe_b.xml</Actor>
+  </VisualActor>
+</Entity>

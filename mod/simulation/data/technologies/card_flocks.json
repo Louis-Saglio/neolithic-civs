@@ -1,0 +1,32 @@
+{
+	"genericName": "Sheep and goat flocks",
+	"description": "Sheep and goats are the most numerous animals at every site.",
+	"cost": {
+		"food": 100,
+		"wood": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "yamn/stockbreeding.png",
+	"researchTime": 40,
+	"tooltip": "Sheep and Goats −25 % training time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.75
+		}
+	],
+	"affects": [
+		"Goat",
+		"Sheep"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

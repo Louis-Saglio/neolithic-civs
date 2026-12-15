@@ -1,0 +1,16 @@
+{
+	"type": "range",
+	"radius": 60,
+	"affects": [
+		"Ship"
+	],
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.15
+		}
+	],
+	"auraName": "Voyage leader",
+	"auraDescription": "Own ships within 60 m +15 % speed.",
+	"overlayIcon": "art/textures/ui/session/auras/speed_bonus.png"
+}

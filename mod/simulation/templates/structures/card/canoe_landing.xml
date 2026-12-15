@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Canoe landing: water (section 4): 150 wood, health 30 % below the parent's, food and wood dropsite; trains
+  the three canoes. Stand-in model: the Linear Pottery River landing.
+-->
+<Entity parent="template_structure_military_dock">
+  <Cost>
+    <Resources>
+      <wood>150</wood>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="22.0" depth="22.0"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="20.0" depth="20.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/river_landing.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_river_landing.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <Max>1750</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_river_landing</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Canoe landing</GenericName>
+    <SpecificName>Canoe landing</SpecificName>
+    <Tooltip>Build on the shore. Trains Fishing canoes, Long dugouts and, from Rooted hamlets, Trade canoes.</Tooltip>
+    <History>A beach with mooring posts, canoes tied up and a trunk hollowed by fire: the dugouts of La Marmotta, an Italian lake village of the same horizon (analogy).</History>
+    <Icon>structures/lbk/river_landing.png</Icon>
+  </Identity>
+  <ResourceDropsite>
+    <Types>food wood</Types>
+  </ResourceDropsite>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/card/ship_fishing
+      units/card/ship_dugout
+      units/card/ship_merchant
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_hollowing_fire
+      card_paddles
+      card_transverse_ribs
+      card_leapfrog
+      card_canoe_fishing
+      card_twin_hulls
+    </Technologies>
+  </Researcher>
+</Entity>

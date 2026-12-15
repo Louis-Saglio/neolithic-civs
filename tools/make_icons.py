@@ -33,7 +33,7 @@ GUI_OUT = MOD / "gui/common/resources"
 MINIMAP_BACKGROUND_IN_ZIP = "art/textures/ui/session/icons/bkg/background_circle_germ.png.cached.dds"
 MINIMAP_BACKGROUND_OUT = MOD / "art/textures/ui/session/icons/bkg/background_circle_{civ}.png"
 EMBLEM_OUT = MOD / "art/textures/ui/session/portraits/emblems/emblem_{civ}.png"
-CIVS = ("lbk", "tryp", "yamn")
+CIVS = ("lbk", "tryp", "yamn", "card")
 BANNER_IN_ZIP = "art/textures/skins/props/banner_celt.png.cached.dds"
 BANNER_OUT = MOD / "art/textures/skins/props/neolithic/banner_{civ}.png"
 FLAG_OUT = MOD / "art/actors/props/special/common/{civ}_waypoint_flag.xml"
@@ -42,8 +42,9 @@ BANNER_HIDES = {
     "lbk": ((92, 70, 46), (196, 168, 124)),
     "tryp": ((120, 104, 86), (232, 222, 200)),
     "yamn": ((52, 36, 26), (138, 100, 70)),
+    "card": ((84, 78, 66), (178, 170, 150)),
 }
-CIV_NAMES = {"lbk": "Linear Pottery", "tryp": "Cucuteni-Trypillia", "yamn": "Yamnaya"}
+CIV_NAMES = {"lbk": "Linear Pottery", "tryp": "Cucuteni-Trypillia", "yamn": "Yamnaya", "card": "Cardial"}
 
 FLAG = """<?xml version="1.0" encoding="utf-8"?>
 <!--
@@ -127,6 +128,37 @@ def draw_emblem_yamn():
     image.resize((128, 128), Image.Resampling.LANCZOS).save(str(EMBLEM_OUT).format(civ="yamn"))
 
 
+def draw_emblem_card():
+    """A 128 x 128 emblem: a cockle shell (Cardium), its ribs radiating from the hinge, over a band of the
+    shell-edge impressions the Cardial pressed into their pots, on a grey-buff clay disc."""
+    import math
+
+    scale = 4
+    size = 128 * scale
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+
+    def s(*values):
+        return [v * scale for v in values]
+
+    draw.ellipse(s(4, 4, 124, 124), fill=(70, 62, 52, 255))
+    draw.ellipse(s(10, 10, 118, 118), fill=(160, 146, 120, 255))
+    # The impressed band: rows of short slanting strokes, as a cockle edge rocked across wet clay.
+    for row, y in enumerate((92, 101)):
+        for k in range(9):
+            x = 26 + k * 9 + (4 if row else 0)
+            draw.line(s(x, y, x + 5, y + 6), fill=(82, 70, 56, 255), width=2 * scale)
+    # The shell: a fan from the hinge, pale, with dark ribs.
+    cx, cy, r = 64, 82, 50
+    draw.pieslice(s(cx - r, cy - r, cx + r, cy + r), start=200, end=340, fill=(234, 224, 200, 255))
+    for k in range(13):
+        a = math.radians(203 + k * 134 / 12)
+        draw.line(s(cx, cy, cx + r * math.cos(a), cy + r * math.sin(a)), fill=(150, 124, 94, 255), width=2 * scale)
+    draw.arc(s(cx - r, cy - r, cx + r, cy + r), start=200, end=340, fill=(120, 96, 70, 255), width=3 * scale)
+    draw.ellipse(s(cx - 9, cy - 9, cx + 9, cy + 5), fill=(200, 184, 156, 255))
+    image.resize((128, 128), Image.Resampling.LANCZOS).save(str(EMBLEM_OUT).format(civ="card"))
+
+
 def rally_flags(archive: zipfile.ZipFile) -> None:
     """Each civilisation's banner texture (128 x 128, 0 A.D.'s layout: the cloth on the left, the pole on the
     right) and its waypoint flag actor."""
@@ -175,6 +207,7 @@ def main():
             background.save(str(MINIMAP_BACKGROUND_OUT).format(civ=civ))
         draw_emblem()
         draw_emblem_yamn()
+        draw_emblem_card()
         rally_flags(archive)
     metal = json.loads((MOD / "simulation/data/resources/metal.json").read_text())
     for subtype in metal["subtypes"]:

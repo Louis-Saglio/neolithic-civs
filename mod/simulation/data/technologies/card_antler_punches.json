@@ -1,0 +1,40 @@
+{
+	"genericName": "Antler punches",
+	"description": "Antler tools for indirect percussion at La Draga.",
+	"cost": {
+		"wood": 200,
+		"metal": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "yamn/hammerstones.png",
+	"researchTime": 60,
+	"tooltip": "Melee soldiers +10 % attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Melee+Soldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

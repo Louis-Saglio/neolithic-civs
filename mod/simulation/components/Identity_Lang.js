@@ -10,7 +10,7 @@
  */
 {
 	const baseGetLang = Identity.prototype.GetLang;
-	const voiced = ["lbk", "tryp", "yamn"];
+	const voiced = ["lbk", "tryp", "yamn", "card"];
 
 	Identity.prototype.GetLang = function()
 	{

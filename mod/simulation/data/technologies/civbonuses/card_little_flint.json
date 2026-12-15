@@ -1,0 +1,39 @@
+{
+	"genericName": "Little flint, carried far",
+	"autoResearch": true,
+	"description": "Flint came as small beach pebbles: there were no close sources.",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/blanks_source.png",
+	"tooltip": "Units −10 % flint gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 0.9
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.chert",
+			"multiply": 0.9
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.obsidian",
+			"multiply": 0.9
+		},
+		{
+			"value": "ResourceGatherer/Rates/metal.radiolarite",
+			"multiply": 0.9
+		}
+	],
+	"affects": [
+		"Unit"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -1,0 +1,30 @@
+{
+	"genericName": "Hollowing by fire",
+	"description": "Hulls hollowed by burning, then adzed (La Marmotta, analogy).",
+	"cost": {
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/fire_hollowed.png",
+	"researchTime": 40,
+	"tooltip": "Canoes −20 % training time.",
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.8
+		}
+	],
+	"affects": [
+		"Ship"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

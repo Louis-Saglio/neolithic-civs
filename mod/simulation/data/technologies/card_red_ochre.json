@@ -1,0 +1,32 @@
+{
+	"genericName": "Red ochre",
+	"description": "Red ochre on pots and in the burial layers of the caves.",
+	"cost": {
+		"food": 150,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/red_ochre.png",
+	"researchTime": 60,
+	"tooltip": "Ritual healers +25 % heal rate.",
+	"modifications": [
+		{
+			"value": "Heal/Health",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Healer"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

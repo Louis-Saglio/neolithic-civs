@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hurdle palisade wall set (section 4, phase 3). The Fort is 0 A.D.'s palisade fort (the Cardial have no
+  fortress); random maps that wall the start use it.
+-->
+<Entity parent="template_wallset">
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Hurdle palisade</GenericName>
+    <SpecificName>Hurdle palisade</SpecificName>
+    <Tooltip>Wall off an area with posts and hurdles. Build in own or neutral territory.</Tooltip>
+    <VisibleClasses datatype="tokens">-Wall Palisade</VisibleClasses>
+    <Icon>structures/palisade_wall.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_city</Techs>
+    </Requirements>
+  </Identity>
+  <WallSet>
+    <Templates>
+      <Tower>structures/card/palisade_tower</Tower>
+      <Gate>structures/card/palisade_gate</Gate>
+      <Fort>structures/palisades_fort</Fort>
+      <WallLong>structures/card/palisade_long</WallLong>
+      <WallMedium>structures/card/palisade_medium</WallMedium>
+      <WallShort>structures/card/palisade_short</WallShort>
+    </Templates>
+  </WallSet>
+</Entity>

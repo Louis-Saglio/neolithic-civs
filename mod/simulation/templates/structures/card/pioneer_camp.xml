@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pioneer camp: secondary centre from phase 1 (section 4, Leapfrog colonists). 150 wood and 100 food; build
+  time 240 s; health 40 % below the parent's; no arrows; garrison 5; population +5; at least 80 m from a
+  centre; limit 1, 2 and 3 by phase (PhaseLimit on the player, category PioneerCamp); a Village structure;
+  upgrades into a Hamlet from Rooted hamlets. Stand-in model: the Yamnaya Pit-house.
+-->
+<Entity parent="template_structure_civic_civil_centre_military_colony">
+  <BuildRestrictions>
+    <Category>PioneerCamp</Category>
+    <Distance>
+      <MinDistance>80</MinDistance>
+    </Distance>
+  </BuildRestrictions>
+  <BuildingAI>
+    <DefaultArrowCount>0</DefaultArrowCount>
+    <GarrisonArrowMultiplier>0</GarrisonArrowMultiplier>
+  </BuildingAI>
+  <Cost>
+    <BuildTime>240</BuildTime>
+    <Resources>
+      <food>100</food>
+      <wood>150</wood>
+      <stone>0</stone>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="12.0" depth="14.0"/>
+    <Height>6.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="10.0" depth="12.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/yamn/pit_house.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_pit_house.xml</FoundationActor>
+  </VisualActor>
+  <GarrisonHolder>
+    <Max>5</Max>
+  </GarrisonHolder>
+  <Health>
+    <Max>1200</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_pit_house</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Pioneer camp</GenericName>
+    <SpecificName>Pioneer camp</SpecificName>
+    <Tooltip>Build in own or neutral territory, 80 m from other centres. Territory root. Trains Household women and Yew bowmen. One camp in Pioneer landing, two in Rooted hamlets, three in Lake villages and great ditches. Upgrades into a Hamlet.</Tooltip>
+    <History>A single oval hut with clay pits and a beached canoe: the pioneer hut of Peiro Signado, a landing of the leapfrog colonisation along the coast.</History>
+    <Icon>structures/yamn/pit_house.png</Icon>
+    <VisibleClasses datatype="tokens">Village</VisibleClasses>
+    <Classes datatype="tokens">PioneerCamp</Classes>
+    <Requirements>
+      <Techs datatype="tokens" replace="">phase_village</Techs>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <food>15</food>
+    <wood>25</wood>
+    <stone>0</stone>
+    <metal>0</metal>
+  </Loot>
+  <Population>
+    <Bonus>5</Bonus>
+  </Population>
+  <Trainer>
+    <Entities datatype="tokens" replace="">
+      units/card/support_female_citizen
+      units/card/infantry_bow_b
+    </Entities>
+  </Trainer>
+  <Researcher>
+    <Technologies datatype="tokens" replace=""/>
+  </Researcher>
+  <Upgrade>
+    <Hamlet>
+      <Entity>structures/card/civil_centre</Entity>
+      <Tooltip>The landing takes root: a Hamlet, with its arrows, territory and training.</Tooltip>
+      <Cost>
+        <stone>150</stone>
+        <metal>100</metal>
+      </Cost>
+      <Time>120</Time>
+      <Requirements>
+        <Techs datatype="tokens">phase_town</Techs>
+      </Requirements>
+    </Hamlet>
+  </Upgrade>
+</Entity>

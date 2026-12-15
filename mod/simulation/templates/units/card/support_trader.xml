@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Basket carrier: trader on foot (section 5): cost 25 % below the parent's (75 food, 60 flint), gain 20 %
+  below, walk speed 5 % below.
+-->
+<Entity parent="template_unit_support_trader">
+  <Cost>
+    <Resources>
+      <food>75</food>
+      <metal>60</metal>
+    </Resources>
+  </Cost>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Basket carrier</GenericName>
+    <History>No pack animal, no wheel: loads went on people's backs, in coiled baskets (hypothesis).</History>
+    <Icon>units/card/support_trader.png</Icon>
+  </Identity>
+  <Trader>
+    <GainMultiplier>0.6</GainMultiplier>
+  </Trader>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.95</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/neolithic/card/carrier.xml</Actor>
+  </VisualActor>
+</Entity>

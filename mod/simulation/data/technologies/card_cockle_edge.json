@@ -1,0 +1,35 @@
+{
+	"genericName": "Cockle-edge impressions",
+	"description": "The same shell-impressed style from Italy to Portugal (that it bound the hamlets together is a hypothesis).",
+	"cost": {
+		"food": 150,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"icon": "lbk/boundary_pots.png",
+	"researchTime": 40,
+	"tooltip": "Hamlets and Pioneer camps +10 % territory influence and +20 % capture regeneration.",
+	"modifications": [
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.1
+		},
+		{
+			"value": "Capturable/RegenRate",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"CivCentre"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -8,8 +8,9 @@
 Cucuteni-Trypillia are unknown, and the Yamnaya's is reconstructed only as a hypothesis (docs/DESIGN.md: no
 anachronism inside a civilisation). Each civilisation therefore gets a voice of its own made from 0 A.D.'s
 recordings played backwards: the speakers' voices, rhythm and tone (an order taken, a war cry) stay, the
-words are gone. Linear Pottery takes the Latin speakers, Cucuteni-Trypillia the Persian ones and the Yamnaya
-the Napatan ones, each a little higher or lower in pitch, so that the three sound apart.
+words are gone. Linear Pottery takes the Latin speakers, Cucuteni-Trypillia the Persian ones, the Yamnaya
+the Napatan ones and the Cardial the Greek ones, each a little higher or lower in pitch, so that the four sound
+apart.
 
 For every sound group the mod's units play under `voice/{lang}/` (male and female), the script reverses each
 clip of the source language's group of the same name (the Greek one where the source has none), fades its
@@ -31,7 +32,7 @@ import check_assets
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "mod/audio/voice"
 # civilisation: (0 A.D. language whose speakers lend their voices, pitch factor)
-SOURCES = {"lbk": ("latin", 1.0), "tryp": ("persian", 1.05), "yamn": ("napatan", 0.94)}
+SOURCES = {"lbk": ("latin", 1.0), "tryp": ("persian", 1.05), "yamn": ("napatan", 0.94), "card": ("greek", 1.1)}
 FALLBACK = "greek"
 
 

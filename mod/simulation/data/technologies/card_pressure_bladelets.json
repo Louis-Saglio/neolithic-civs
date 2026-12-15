@@ -1,0 +1,35 @@
+{
+	"genericName": "Pressure-flaked bladelets",
+	"description": "Standardised bladelets 10 mm wide, flaked by pressure: 85 % of the blanks of Peiro Signado.",
+	"cost": {
+		"food": 200,
+		"metal": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/long_blade_cores.png",
+	"researchTime": 60,
+	"tooltip": "Units −10 % flint cost; technologies −10 % flint cost.",
+	"modifications": [
+		{
+			"value": "Cost/Resources/metal",
+			"multiply": 0.9,
+			"affects": "Unit"
+		},
+		{
+			"value": "Researcher/TechCostMultiplier/metal",
+			"multiply": 0.9,
+			"affects": "Structure"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

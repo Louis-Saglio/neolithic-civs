@@ -1,0 +1,36 @@
+{
+	"genericName": "Aurochs hunts",
+	"description": "The aurochs, the largest game, hunted at La Draga and Cova de l'Or.",
+	"cost": {
+		"food": 1000,
+		"metal": 600
+	},
+	"supersedes": "card_rank2_spear",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "card_rank2_spear"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Boar hunts.",
+	"icon": "tryp/rank3_spear.png",
+	"researchTime": 90,
+	"tooltip": "Spear bearers are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/card/infantry_spear_b>units/card/infantry_spear_e units/card/infantry_spear_a>units/card/infantry_spear_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

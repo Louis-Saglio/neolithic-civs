@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Axe bearer, advanced rank.
+-->
+<Entity parent="units/card/infantry_axe_b">
+  <Identity>
+    <Rank>Advanced</Rank>
+    <Icon>units/card/infantry_axe_a.png</Icon>
+  </Identity>
+  <Promotion>
+    <Entity>units/card/infantry_axe_e</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/card/axe_a.xml</Actor>
+  </VisualActor>
+</Entity>

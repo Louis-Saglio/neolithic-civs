@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lookout post: vision only (section 4), as the parent. Stand-in model: the Linear Pottery Corner post.
+-->
+<Entity parent="template_structure_defensive_outpost">
+  <Footprint replace="">
+    <Square width="12.0" depth="12.0"/>
+    <Height>10.5</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="8.0" depth="8.0"/>
+  </Obstruction>
+  <VisualActor>
+    <Actor>structures/neolithic/ditch_post.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_ditch_post.xml</FoundationActor>
+  </VisualActor>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ditch_post</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Lookout post</GenericName>
+    <SpecificName>Lookout post</SpecificName>
+    <History>A pole platform on a rise; no tower is known (hypothesis).</History>
+    <Icon>structures/lbk/corner_post.png</Icon>
+  </Identity>
+</Entity>

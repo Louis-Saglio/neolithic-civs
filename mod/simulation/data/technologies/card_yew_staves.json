@@ -1,0 +1,32 @@
+{
+	"genericName": "Yew staves",
+	"description": "Yew chosen for the bows: better staves partly make up for the short bow.",
+	"cost": {
+		"wood": 200,
+		"metal": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/bowmen_door.png",
+	"researchTime": 60,
+	"tooltip": "Yew bowmen +8 % range.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.08
+		}
+	],
+	"affects": [
+		"Archer+CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

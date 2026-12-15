@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Cardial player: team bonus, the herd limit (Goats, one head per 2.5 population, at least 4), the
+  Cattle limit (2, +2 per Hurdle fold), the Pioneer camp limit (1, 2 and 3 by phase: PhaseLimit) and the
+  Fishing canoe afloat near the Hamlet at the start (StartingShip).
+-->
+<Entity parent="template_player">
+  <Auras datatype="tokens">
+    teambonuses/card_player_teambonus
+  </Auras>
+  <EntityLimits>
+    <Limits>
+      <Cattle>4</Cattle>
+      <Cow>2</Cow>
+      <PioneerCamp>1</PioneerCamp>
+    </Limits>
+    <LimitChangers>
+      <Cow>
+        <Fold>2</Fold>
+      </Cow>
+    </LimitChangers>
+  </EntityLimits>
+  <HerdLimit>
+    <Category>Cattle</Category>
+    <PopulationPerHead>2.5</PopulationPerHead>
+    <Min>4</Min>
+    <Interval>2000</Interval>
+  </HerdLimit>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Cardial</GenericName>
+    <History>The first farmers of the western Mediterranean, 5600 to 5000 BC, named after the cockle shells (Cardium) they pressed into their pots. In about three centuries their canoes carried wheat, barley, sheep, goats, cattle, pigs and dogs along 2,500 km of coast, from Italy to Portugal. They lived in small hamlets of oval huts, used caves as folds, tombs and sanctuaries, and at their height built lake villages on platforms and great ditches where the hamlets gathered.</History>
+    <Icon>emblems/emblem_card.png</Icon>
+  </Identity>
+  <StartingShip>
+    <Template>units/card/ship_fishing</Template>
+    <MinDistance>16</MinDistance>
+    <MaxDistance>80</MaxDistance>
+    <MinDepth>2</MinDepth>
+  </StartingShip>
+  <PhaseLimit>
+    <Category>PioneerCamp</Category>
+    <Limits>1 2 3</Limits>
+    <Interval>2000</Interval>
+  </PhaseLimit>
+</Entity>

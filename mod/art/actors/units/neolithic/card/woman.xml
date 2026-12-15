@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/f_dress.dae</mesh>
+      <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/female.xml"/>
+      </props>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="card_dress_01">
+      <textures>
+        <texture file="skeletal/neolithic/card_dress_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_dress_02">
+      <textures>
+        <texture file="skeletal/neolithic/card_dress_02.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_dress_03">
+      <textures>
+        <texture file="skeletal/neolithic/card_dress_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_dress_04">
+      <textures>
+        <texture file="skeletal/neolithic/card_dress_04.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_dress_05">
+      <textures>
+        <texture file="skeletal/neolithic/card_dress_05.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="card-woman-option0-0"/>
+    <variant frequency="1" name="card-woman-option0-1">
+      <props>
+        <prop attachpoint="bevor" actor="props/units/neolithic/necklace_f.xml"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="card-woman-option1-0"/>
+    <variant frequency="1" name="card-woman-option1-1">
+      <props>
+        <prop attachpoint="sheath_R" actor="props/units/neolithic/pouch.xml"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/female_base_walk.xml"/>
+    <variant file="neolithic/biped/carry_food_female.xml"/>
+    <variant file="neolithic/biped/carry_wood_female.xml"/>
+    <variant file="neolithic/biped/carry_stone_female.xml"/>
+    <variant file="neolithic/biped/carry_metal_female.xml"/>
+    <variant file="neolithic/biped/carry_meat_female.xml"/>
+    <variant file="neolithic/biped/approach_tree_adze_flat.xml"/>
+    <variant file="neolithic/biped/approach_grain_sickle.xml"/>
+    <variant file="neolithic/biped/approach_rock.xml"/>
+    <variant file="neolithic/biped/approach_ruins.xml"/>
+    <variant file="neolithic/biped/approach_ore.xml"/>
+    <variant file="neolithic/biped/approach_chert.xml"/>
+    <variant file="neolithic/biped/approach_obsidian.xml"/>
+    <variant file="neolithic/biped/approach_radiolarite.xml"/>
+    <variant file="neolithic/biped/approach_meat.xml"/>
+    <variant file="neolithic/biped/approach_fruit.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/attack_capture.xml"/>
+    <variant file="neolithic/biped/attack_melee_knife.xml"/>
+    <variant file="neolithic/biped/attack_slaughter.xml"/>
+    <variant file="neolithic/biped/gather_tree_adze_flat_female.xml"/>
+    <variant file="neolithic/biped/gather_grain_sickle_female.xml"/>
+    <variant file="neolithic/biped/gather_rock_female.xml"/>
+    <variant file="neolithic/biped/gather_ruins_female.xml"/>
+    <variant file="neolithic/biped/gather_ore_female.xml"/>
+    <variant file="neolithic/biped/gather_chert_female.xml"/>
+    <variant file="neolithic/biped/gather_obsidian_female.xml"/>
+    <variant file="neolithic/biped/gather_radiolarite_female.xml"/>
+    <variant file="neolithic/biped/gather_meat.xml"/>
+    <variant file="neolithic/biped/gather_fruit_female.xml"/>
+    <variant file="neolithic/biped/build_female.xml"/>
+    <variant file="neolithic/biped/collecting_treasure.xml"/>
+    <variant file="neolithic/biped/death.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

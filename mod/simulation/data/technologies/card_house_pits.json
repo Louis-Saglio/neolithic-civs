@@ -1,0 +1,32 @@
+{
+	"genericName": "House pits",
+	"description": "Pits beside the houses of Mas d'Is; a pit full of cereal at Mas Neuf.",
+	"cost": {
+		"wood": 150,
+		"stone": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/beehive_pits.png",
+	"researchTime": 60,
+	"tooltip": "Household women +5 food carry capacity.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Capacities/food",
+			"add": 5
+		}
+	],
+	"affects": [
+		"FemaleCitizen"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

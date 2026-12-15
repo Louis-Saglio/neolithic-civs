@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Javelin thrower, advanced rank.
+-->
+<Entity parent="units/card/infantry_javelin_b">
+  <Identity>
+    <Rank>Advanced</Rank>
+    <Icon>units/card/infantry_javelin_a.png</Icon>
+  </Identity>
+  <Promotion>
+    <Entity>units/card/infantry_javelin_e</Entity>
+  </Promotion>
+  <VisualActor>
+    <Actor>units/neolithic/card/javelin_a.xml</Actor>
+  </VisualActor>
+</Entity>

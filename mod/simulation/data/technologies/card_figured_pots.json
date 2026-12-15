@@ -1,0 +1,35 @@
+{
+	"genericName": "Figured pots",
+	"description": "Human figures with raised arms pressed into the pots of Cova de l'Or and Sarsa.",
+	"cost": {
+		"food": 200,
+		"stone": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/polychrome_ware.png",
+	"researchTime": 60,
+	"tooltip": "Healers +25 % range; Cave sanctuaries +50 % garrison heal rate.",
+	"modifications": [
+		{
+			"value": "Heal/Range",
+			"multiply": 1.25,
+			"affects": "Healer"
+		},
+		{
+			"value": "GarrisonHolder/BuffHeal",
+			"multiply": 1.5,
+			"affects": "CaveSanctuary"
+		}
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

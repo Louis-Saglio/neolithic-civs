@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the actor and variant XML of the people of the three civilisations.
+"""Write the actor and variant XML of the people of the playable civilisations.
 
     tools/build_actors.py
 
@@ -35,8 +35,8 @@ garment of the class (3 to 6, differing in value, hue and pattern), a hair
 style of the class, a hair colour, a face and the class's options. Ranks are
 the same in every civilisation: the advanced rank adds a hide over the
 shoulders, the elite a long fur mantle lined with the owner's colour and a fur
-cap rimmed with pale fleece. Clothing and hair are hypotheses in all three
-civilisations.
+cap rimmed with pale fleece. Clothing and hair are hypotheses in every
+civilisation.
 
 | actor (units/neolithic/) | who | body | head (hair styles) | worn, held; options |
 |---|---|---|---|---|
@@ -77,6 +77,18 @@ civilisations.
 | yamn/hero_pershin | Pershin | bare sooty arms, leather apron, short mantle | grey, bearded | stone hammer, mould |
 | yamn/hero_peschany | Elder woman of Peschany | hide dress, mantle | grey, female | bone hair ring, staff |
 | yamn/elder_{male,female} | Healer | long coat or dress, ochre hide | ochre, grey | staff |
+| card/woman | Household woman | 5 bast, flax and hide dresses, aprons, beads | 4 female | flat adze...; shells, pouch |
+| card/bow_{b,a,e} | Yew bowman | 4 leather vests, bare arms (one goat-fur rim) | card (6) | quiver, bow; shells, band |
+| card/spear_{b,a,e} | Spear bearer | 4 long grey bast and flax tunics, shell string | card | spear; shell necklace |
+| card/javelin_{b,a,e} | Javelin thrower | bare, leather leggings | tuft | javelin bag, javelin; shells |
+| card/axe_{b,a,e} | Axe bearer | 3 goat skins, hair on | wild | stone axe; shells |
+| card/champion_bow | Elder bowman | leather, dyed hem, shell string, long mantle | grey | quiver, bow, shells |
+| card/champion_spear | Aurochs hunter | leather, dyed hem, aurochs hide | bearded, ochre | spear, shells |
+| card/hero_voyage_leader | Voyage leader | leather, mantle | one beard | javelin, paddle on the back |
+| card/hero_draga_archer | Archer of La Draga | bare, ochre arms, mantle | one tuft, ochre | bow, headband, shells |
+| card/hero_elder_sarsa | Elder of Sarsa | grey dress, ochre band, mantle | grey, female | staff, shell necklace |
+| card/elder_{male,female} | Ritual healer | long tunic or dress, hide shawl | grey | staff, shells |
+| card/carrier | Basket carrier | long tunic | card | pack frame, staff; shells |
 
 The Yamnaya Mounted herder is written by tools/make_yamnaya_art.py, the axes
 of Cucuteni-Trypillia by tools/make_trypillia_art.py.
@@ -105,7 +117,7 @@ ACTORS = ART / "actors"
 UNITS = ACTORS / "units/neolithic"  # one directory per civilisation, each with its capes/
 VARIANTS = ART / "variants/neolithic/biped"
 CAPE_VARIANTS = VARIANTS / "cape"
-CIVS = ("lbk", "tryp", "yamn")
+CIVS = ("lbk", "tryp", "yamn", "card")
 
 HOLD_POINTS = ("weapon_R", "weapon_L", "weapon_bow", "shield", "shield_arm", "ammo")
 TOOL = "props/units/neolithic/{}.xml"
@@ -207,6 +219,13 @@ MANTLES = {
     "yamn_elder_f": (CAPE.format("f_cape_medium"), "yamn_cape_elder_f"),
     "tryp_hero_f": (CAPE.format("f_cape_medium"), "tryp_cape_hero_f"),
     "yamn_hero_f": (CAPE.format("f_cape_medium"), "yamn_cape_hero_f"),
+    **{f"card_wrap_{n}": (CAPE.format("cape_hd_cav"), f"card_cape_wrap_0{n}") for n in (1, 2, 3)},
+    **{f"card_long_{n}": (CAPE.format("cape_hd_long"), f"card_cape_long_0{n}") for n in (1, 2)},
+    "card_aurochs": (CAPE.format("cape_hd_medium"), "card_cape_aurochs"),
+    "card_elder": (CAPE.format("cape_hd_medium"), "card_cape_elder"),
+    "card_elder_f": (CAPE.format("f_cape_medium"), "card_cape_elder_f"),
+    "card_hero": (CAPE.format("cape_hd_ragged"), "card_cape_hero"),
+    "card_hero_f": (CAPE.format("f_cape_medium"), "card_cape_hero_f"),
 }
 WRAPS = {civ: tuple(f"{'' if civ == 'lbk' else civ + '_'}wrap_{n}" for n in (1, 2, 3)) for civ in CIVS}
 LONGS = {civ: tuple(f"{'' if civ == 'lbk' else civ + '_'}long_{n}" for n in (1, 2)) for civ in CIVS}
@@ -751,6 +770,7 @@ HAIR_SETS = {
     "bearded": [BEARD, BEARD_WIDE, BEARD_LARGE, BRAID],  # miners, champions, heroes
     "tryp": [CROPPED, BEARD_SMALL, GOATEE, LONG, TIED, BEARD_SHORT],  # Cucuteni-Trypillia men
     "steppe": [LONG, BEARD, BRAID, BRAID_LONG, MOUSTACHE, TIED],  # Yamnaya men: hair down the back
+    "card": [TIED, CROPPED, BEARD_SHORT, LONG, BRAID, GOATEE],  # Cardial men: dark hair, short or tied
 }
 
 
@@ -1456,6 +1476,183 @@ PEOPLE |= {
         capture=False,
         skins=("yamn_dress_02",),
         mantle=("yamn_hero_f",),
+    ),
+}
+
+# ---------------------------------------------------------------------------- Cardial
+# Grey bast and flax, brown leather, goat skins with the hair on; strings of shell beads (perforated Columbella,
+# Cardium discs) on many; dark hair (docs/civs/cardial.md, section 14). No metal, no shield.
+
+CARD_LONG = {"body": "m_tunic_long", "skins": series("card_long", 4)}
+SHELLS = {"bevor": "necklace_m"}
+SHELLS_F = {"bevor": "necklace_f"}
+PADDLE = {"back": "paddle"}
+
+PEOPLE |= {
+    "card/woman": worker(
+        "female",
+        "female",
+        "female",
+        skins=series("card_dress", 5),
+        adze="adze_flat",
+        melee="knife",
+        options=(sometimes(1, (1, SHELLS_F)), sometimes(3, (1, POUCH))),
+    ),
+    **soldiers(
+        "card",
+        "bow",
+        worker(
+            "male",
+            "card_male",
+            "archer",
+            worn=dict(QUIVER),
+            melee="knife",
+            body="m_pants",
+            skins=series("card_vest", 4),
+            options=(sometimes(1, (1, SHELLS)), sometimes(3, (1, BAND))),
+            **bow(),
+        ),
+        {"worn": SHELLS, "options": (sometimes(3, (1, BAND)),)},
+        {"worn": {**SHELLS, **BUCKLE}, "head": "ochre_card_male", "options": ()},
+    ),
+    **soldiers(
+        "card",
+        "spear",
+        worker(
+            "male",
+            "card_male",
+            "spear",
+            held={"weapon_R": "spear"},
+            melee="spear",
+            options=(sometimes(1, (1, SHELLS)),),
+            **CARD_LONG,
+        ),
+        {"worn": SHELLS, "options": ()},
+        {"worn": {**SHELLS, **BUCKLE}, "head": "ochre_card_male", "options": ()},
+    ),
+    **soldiers(
+        "card",
+        "javelin",
+        worker(
+            "male",
+            "tuft_male",
+            "male",
+            held=dict(DART),
+            worn=dict(DARTS),
+            melee=None,
+            attack=JAVELIN,
+            body="m_pants",
+            skins=series("card_runner", 3),
+            options=(sometimes(2, (1, SHELLS)),),
+        ),
+        {"worn": SHELLS, "options": ()},
+        {"worn": {**SHELLS, **BUCKLE}, "head": "ochre_tuft_male", "options": ()},
+    ),
+    **soldiers(
+        "card",
+        "axe",
+        worker(
+            "male",
+            "wild_male",
+            "soldier",
+            held={"weapon_R": STONE_AXE},
+            melee="held",
+            body="m_tunic_short",
+            skins=series("card_goat", 3),
+            options=(sometimes(2, (1, SHELLS)),),
+        ),
+        {"worn": SHELLS, "options": ()},
+        {"worn": {**SHELLS, **BUCKLE}, "head": "ochre_wild_male", "options": ()},
+    ),
+    "card/champion_bow": person(
+        "male",
+        "grey_card_male",
+        "archer",
+        worn={**QUIVER, **SHELLS, **BUCKLE},
+        melee=None,
+        mantle=("card_long_1", "card_long_2"),
+        body="m_tunic_short",
+        skins=series("card_leather", 2),
+        **bow(),
+    ),
+    "card/champion_spear": person(
+        "male",
+        "ochre_bearded_male",
+        "spear",
+        held={"weapon_R": "spear"},
+        worn={**SHELLS, **BUCKLE},
+        melee="spear",
+        gatherer=True,
+        mantle=("card_aurochs",),
+        body="m_tunic_short",
+        skins=series("card_leather", 2),
+    ),
+    "card/hero_voyage_leader": person(
+        "male",
+        "bearded_one_male",
+        "male",
+        held=dict(DART),
+        worn={**PADDLE, **SHELLS, **BUCKLE},
+        melee=None,
+        attack=JAVELIN,
+        mantle=("card_hero",),
+        body="m_tunic_short",
+        skins=("card_leather_01",),
+    ),
+    "card/hero_draga_archer": person(
+        "male",
+        "ochre_tuft_one_male",
+        "archer",
+        worn={**QUIVER, **SHELLS, "helmet": "headband"},
+        melee=None,
+        mantle=("card_hero",),
+        body="m_pants",
+        skins=("card_archer_hero",),
+        **bow(),
+    ),
+    "card/hero_elder_sarsa": person(
+        "female",
+        "elder_female",
+        "healer_female",
+        held={"weapon_R": "staff"},
+        worn=dict(SHELLS_F),
+        melee=None,
+        capture=False,
+        skins=("card_dress_elder",),
+        mantle=("card_hero_f",),
+    ),
+    "card/elder_male": person(
+        "male",
+        "grey_card_male",
+        "healer_male",
+        held={"weapon_R": "staff"},
+        worn=dict(SHELLS),
+        melee=None,
+        capture=False,
+        mantle=("card_elder",),
+        **CARD_LONG,
+    ),
+    "card/elder_female": person(
+        "female",
+        "elder_female",
+        "healer_female",
+        held={"weapon_R": "staff"},
+        worn=dict(SHELLS_F),
+        melee=None,
+        capture=False,
+        skins=series("card_dress", 5),
+        mantle=("card_elder_f",),
+    ),
+    "card/carrier": person(
+        "male",
+        "card_male",
+        "trader",
+        held={"weapon_R": "staff"},
+        worn={"back": "pack"},
+        melee=None,
+        capture=False,
+        options=(sometimes(2, (1, SHELLS)),),
+        **CARD_LONG,
     ),
 }
 

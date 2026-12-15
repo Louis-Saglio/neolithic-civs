@@ -1,0 +1,17 @@
+{
+	"type": "global",
+	"affects": [
+		"Trader"
+	],
+	"affectedPlayers": [
+		"MutualAlly"
+	],
+	"modifications": [
+		{
+			"value": "Trader/GainMultiplier",
+			"multiply": 1.05
+		}
+	],
+	"auraName": "Shell and obsidian exchange",
+	"auraDescription": "Allies +5 % trade gain."
+}

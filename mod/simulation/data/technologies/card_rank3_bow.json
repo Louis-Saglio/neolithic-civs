@@ -1,0 +1,36 @@
+{
+	"genericName": "Yew bows of La Draga",
+	"description": "The three yew bows of La Draga, the earliest of Neolithic Europe, read as objects of standing.",
+	"cost": {
+		"food": 1000,
+		"metal": 600
+	},
+	"supersedes": "card_rank2_bow",
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "card_rank2_bow"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Upland hunters.",
+	"icon": "lbk/rank3_bow.png",
+	"researchTime": 90,
+	"tooltip": "Yew bowmen are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"modifications": [
+		{
+			"value": "Trainer/Entities/_string",
+			"tokens": "units/card/infantry_bow_b>units/card/infantry_bow_e units/card/infantry_bow_a>units/card/infantry_bow_e"
+		}
+	],
+	"affects": [
+		"Structure"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

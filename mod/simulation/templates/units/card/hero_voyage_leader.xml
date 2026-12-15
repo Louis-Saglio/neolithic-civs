@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Voyage leader: hero (section 8). Aura 60 m: own ships +15 % speed; garrisoned in a Long dugout, that
+  dugout +25 % speed and health.
+-->
+<Entity parent="template_unit_hero_infantry_javelineer">
+  <Auras datatype="tokens">
+    units/card_voyage_leader
+    units/card_voyage_leader_dugout
+    -units/ram_garrison
+  </Auras>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Voyage leader</GenericName>
+    <Tooltip>Hero. Own ships within 60 m +15 % speed. Garrisoned in a Long dugout: that dugout +25 % speed and health.</Tooltip>
+    <History>The head of a pioneer voyage that took people, seed and flocks down the coast: the farming package spread over 2,500 km of coast in about 300 years. No individual is known.</History>
+    <Icon>units/card/hero_voyage_leader.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/neolithic/card/hero_voyage_leader.xml</Actor>
+  </VisualActor>
+</Entity>

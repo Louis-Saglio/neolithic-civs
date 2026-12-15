@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fishing canoe (section 5): 40 wood, health 20 % below the parent's. Stand-in model: the Linear Pottery
+  dugout.
+-->
+<Entity parent="template_unit_ship_fishing">
+  <Cost>
+    <Resources>
+      <wood>40</wood>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>176</Max>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Fishing canoe</GenericName>
+    <Tooltip>Fish.</Tooltip>
+    <History>A narrow alder dugout of 5.4 m, probably for fishing: Canoe 2 of La Marmotta, an Italian lake village of the same horizon (analogy).</History>
+    <Icon>units/lbk/ship_fishing.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>structures/neolithic/dugout.xml</Actor>
+  </VisualActor>
+</Entity>

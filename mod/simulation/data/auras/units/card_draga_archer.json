@@ -1,0 +1,20 @@
+{
+	"type": "range",
+	"radius": 50,
+	"affects": [
+		"Archer"
+	],
+	"modifications": [
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/RepeatTime",
+			"multiply": 0.85
+		}
+	],
+	"auraName": "Archer of La Draga",
+	"auraDescription": "Archers within 50 m +10 % range and −15 % attack repeat time.",
+	"overlayIcon": "art/textures/ui/session/auras/accuracy_bonus.png"
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Long dugout: transport (section 5): garrison 8, domestic animals too; ranged attack 30 % below the
+  parent's (the bows of those aboard), health 20 % below; 40 food, 40 wood; walk speed 10 % below.
+  Stand-in model: the Linear Pottery dugout.
+-->
+<Entity parent="template_unit_ship_warship_scout">
+  <Attack>
+    <Ranged>
+      <Damage>
+        <Pierce op="mul">0.7</Pierce>
+      </Damage>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>40</food>
+      <wood>40</wood>
+    </Resources>
+  </Cost>
+  <GarrisonHolder>
+    <Max>8</Max>
+    <List datatype="tokens">Animal</List>
+  </GarrisonHolder>
+  <Health>
+    <Max>400</Max>
+  </Health>
+  <Identity>
+    <Civ>card</Civ>
+    <GenericName>Long dugout</GenericName>
+    <Tooltip>Carries 8 people or domestic animals across water. Shoots with the bows of those aboard.</Tooltip>
+    <History>An oak dugout of 10.4 m with transverse ribs left in the trunk: Canoe 1 of La Marmotta (analogy). The farming package, flocks included, crossed the sea in such boats; carrying animals is a hypothesis.</History>
+    <Icon>units/lbk/ship_fishing.png</Icon>
+    <Classes datatype="tokens">LongDugout</Classes>
+  </Identity>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.9</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>structures/neolithic/dugout.xml</Actor>
+  </VisualActor>
+</Entity>

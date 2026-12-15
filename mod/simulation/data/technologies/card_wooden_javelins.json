@@ -1,0 +1,32 @@
+{
+	"genericName": "Wooden javelins",
+	"description": "Straight wooden javelins from La Draga.",
+	"cost": {
+		"food": 150,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "lbk/elongated_points.png",
+	"researchTime": 60,
+	"tooltip": "Javelin throwers +10 % range.",
+	"modifications": [
+		{
+			"value": "Attack/Ranged/MaxRange",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Javelineer+CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}
