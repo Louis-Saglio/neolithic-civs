@@ -968,7 +968,12 @@ their own:
   Petra's obstruction map; its foundations are given to the main base so
   that Petra's builders finish them). For every civilisation also: Healers
   from Phase 2 (one per 15 soldiers, at most 6), which stand by the main
-  centre and guard a soldier of the largest attack under way; the monument
+  centre and guard a soldier of the largest attack under way; a hero once
+  one is available, the village holds 50 people and the stores hold its
+  price and 300 more of each resource, the heroes of the design in turn,
+  one alive at a time, who then join Petra's armies (Petra itself trains a
+  hero only for its third attack and later, which seldom came in a game of
+  normal length); the monument
   (Petra's wonder role) in the last phase once the stores hold half its
   price in every resource, since Petra's own rule waits for the population
   cap; the phase research given the income first while it runs. For Linear

@@ -24,6 +24,10 @@
   `ShoreBeds`, puts in the shallows near the first Hamlet (0 A.D.'s maps
   place no shellfish); the *Cockle beds* technology at the Canoe landing,
   and Petra sends its women there.
+- AI: Petra trains a hero once one is available and the village has grown
+  (50 people, the price and 300 of each resource to spare), the heroes of
+  each design in turn; it trained one only for its third attack and later,
+  so the heroes seldom served.
 - AI: on maps that need no fleet, the mod's civilisations build a landing by
   a sea or lake with fish from Phase 2 and fish from canoes (Petra built no
   dock there at all).

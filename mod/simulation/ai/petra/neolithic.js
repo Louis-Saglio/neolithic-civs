@@ -592,6 +592,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		this.researchRankTechs(gameState, queues);
 	if (turn % 10 == 1)
 		this.manageHealers(gameState, queues);
+	if (turn % 10 == 4)
+		this.manageHeroes(gameState, queues);
 	if (turn % 10 == 6 && this.ditchOrdered)
 		this.adoptDitch(gameState, civ);
 	if (turn % 30 == 11)
@@ -1215,6 +1217,34 @@ NeolithicManager.prototype.manageHealers = function(gameState, queues)
 };
 
 /**
+ * Heroes: Petra trains a hero only for its third attack and later (a
+ * "huge attack"), so the mod's heroes, from Phase 2 or 3, seldom served in
+ * a game of normal length. Once one is available, the village holds 50
+ * people and the stores hold its price and 300 more of each resource (not
+ * while the phase research waits), one hero is planned with the soldiers;
+ * the heroes of the design are trained in turn, one alive at a time. Like
+ * any soldier without a role, the hero then joins Petra's armies.
+ */
+NeolithicManager.prototype.manageHeroes = function(gameState, queues)
+{
+	if (gameState.getPopulation() < 50 || gameState.ai.HQ.saveResources || savingForPhase(gameState) ||
+		gameState.getOwnUnits().filter(filters.byClass("Hero")).hasEntities() ||
+		Object.values(queues).some(queue => queue.plans.some(plan => plan.category == "unit" && plan.template.hasClass("Hero"))))
+		return;
+	const heroes = gameState.findTrainableUnits(["Hero"], []);
+	if (!heroes.length)
+		return;
+	this.heroTurn = (this.heroTurn || 0) + 1;
+	const [name, template] = heroes[this.heroTurn % heroes.length];
+	const cost = template.cost();
+	const resources = gameState.getResources();
+	for (const res in cost)
+		if (resources[res] < cost[res] + 300)
+			return;
+	queues.citizenSoldier.addPlan(new TrainingPlan(gameState, name, { "base": 0 }, 1, 1));
+};
+
+/**
  * Foundations of the ditch are laid by one wall command, outside Petra's
  * bases, so its builders never come to them: each is given to the main
  * centre's base, whose builders then finish it like any foundation.
@@ -1313,6 +1343,7 @@ NeolithicManager.prototype.Serialize = function()
 		"herders": this.herders,
 		"herdPhase": this.herdPhase,
 		"nextCull": this.nextCull,
+		"heroTurn": this.heroTurn,
 		"units": this.units
 	};
 };
