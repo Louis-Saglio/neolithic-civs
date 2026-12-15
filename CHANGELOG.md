@@ -4,6 +4,8 @@
 
 ### Added
 
+- `tools/plot_layout.py`: the structures of each player at the end of a
+  `tools/run.py` game, drawn from above.
 - Ditches have a side: attacks on a Linear Pottery, Cucuteni–Trypillia or
   Yamnaya ditch piece from its ditch side do half damage (`DitchFront`).
 - Sandbox maps, one per civilisation (Scenario, "Demo Maps": "Sandbox -
@@ -200,6 +202,12 @@
 
 ### Changed
 
+- AI: Cucuteni–Trypillia villages are laid out in rings of houses, long axes
+  radial, round an empty centre, with radial streets and fields between the
+  rings; Linear Pottery longhouses stand in parallel rows of wards, aligned
+  on the Founders' longhouse. Linear Pottery, Cucuteni–Trypillia and the
+  Yamnaya (round their Central place) enclose the village with a ring of
+  ditch instead of a straight ditch toward the enemy.
 - Cucuteni–Trypillia and Yamnaya: the Causeway is an opening that cannot be
   closed (no gate is known at these enclosures); it showed open while
   locked.
@@ -438,6 +446,8 @@
 
 ### Fixed
 
+- The hide pouch (Linear Pottery, Cucuteni–Trypillia and Cardial people)
+  floated by the left hand instead of hanging at the right hip.
 - Yellow warnings on every refresh of a Yamnaya interface: the Mounted
   herder's two requirements had no tooltip. `tools/check_assets.py` now
   fails on such a requirement.

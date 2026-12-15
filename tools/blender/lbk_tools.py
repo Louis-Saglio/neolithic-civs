@@ -1246,7 +1246,10 @@ def pouch(atlas: Atlas) -> MeshBuilder:
     model = body("m_tunic_short")
     level = np.array([0.0, 2.2, 0.0])
     pts = section(model, level, (0, 1, 0))
-    hip = pts[np.argmax(pts[:, 0])] + np.array([0.06, 0.0, -0.04])
+    # The right hip (-x, by the sheath_R point). At this height the hanging hands cross the plane too
+    # (|x| 0.73 to 0.96): taking the outermost point put the pouch at the left hand, where it floated.
+    torso = pts[np.abs(pts[:, 0]) < 0.6]
+    hip = torso[np.argmin(torso[:, 0])] + np.array([-0.06, 0.0, -0.04])
     path = np.array([hip + np.array([0.0, dy, 0.0]) for dy in (0.06, 0.02, -0.12, -0.24, -0.29)])
     frame = to_prop_frame(model, "sheath_R", path)
     b = MeshBuilder()
