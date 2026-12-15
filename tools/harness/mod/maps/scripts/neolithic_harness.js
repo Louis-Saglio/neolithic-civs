@@ -233,9 +233,40 @@ Trigger.prototype.NeolithicHarnessReport = function()
 	print("[NEOLITHIC] " + JSON.stringify({ "minute": time / 60000, "players": players }) + "\n");
 };
 
+/**
+ * One "[NEOLITHIC-LAYOUT] {json}" line per player at the end: every structure as
+ * [template, x, z, angle, width, depth] (its static obstruction), for tools/plot_layout.py.
+ */
+Trigger.prototype.NeolithicHarnessLayout = function()
+{
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
+	const cmpPlayerManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_PlayerManager);
+	const round = value => Math.round(value * 10) / 10;
+	for (let player = 1; player < cmpPlayerManager.GetNumPlayers(); ++player)
+	{
+		const structures = [];
+		for (const entity of cmpRangeManager.GetEntitiesByPlayer(player))
+		{
+			if (!Engine.QueryInterface(entity, IID_Identity)?.HasClass("Structure"))
+				continue;
+			const cmpPosition = Engine.QueryInterface(entity, IID_Position);
+			if (!cmpPosition?.IsInWorld())
+				continue;
+			const name = cmpTemplateManager.GetCurrentTemplateName(entity).replace(/^(foundation\|)?structures\//, "");
+			const shape = Engine.QueryInterface(entity, IID_Footprint)?.GetShape();
+			const position = cmpPosition.GetPosition2D();
+			structures.push([name, round(position.x), round(position.y), round(cmpPosition.GetRotation().y * 100) / 100,
+				shape?.width ?? (shape?.radius ?? 2) * 2, shape?.depth ?? (shape?.radius ?? 2) * 2]);
+		}
+		print("[NEOLITHIC-LAYOUT] " + JSON.stringify({ "player": player, "structures": structures }) + "\n");
+	}
+};
+
 Trigger.prototype.NeolithicHarnessEnd = function()
 {
 	this.NeolithicHarnessReport();
+	this.NeolithicHarnessLayout();
 	print("[NEOLITHIC-END]\n");
 	const cmpPlayerManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_PlayerManager);
 	const players = [];

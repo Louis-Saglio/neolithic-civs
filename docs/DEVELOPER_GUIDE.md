@@ -77,6 +77,7 @@ civilisation code (`lbk_`).
 | `tools/render_lineup.py OUT.png --variety CIV` | Renders rows of units as the game's camera sees them with Blender, each person's looks drawn at random as the engine does (section Art, Previewing). |
 | `tools/make_trypillia_art.py` | Writes the Cucuteni–Trypillia axe props, rally flag, emblem and minimap frame. |
 | `tools/make_yamnaya_art.py` | Writes the Yamnaya Mounted herder (0 A.D.'s horse, a rider in hide). |
+| `tools/build_bow.py` | Skins the self-bow of `lbk_tools.bow_parts` to 0 A.D.'s four-bone bow skeleton and moves 0 A.D.'s bow shot to it (`.pmd`/`.psa`), so that the string is drawn and the limbs bend as the archer shoots, as vanilla bows do; the actor comes from `tools/build_actors.py`. Rerun after the bow's model changes. |
 | `tools/build_vehicles.py` | Models the Yamnaya wagons (skinned meshes and animations written as `.pmd`/`.psa`) and the Cucuteni–Trypillia ox sledge, their texture and actors (section Art, Vehicles). |
 
 `npm install` once provides ESLint and 0 A.D.'s plugins; ruff and shellcheck
@@ -552,7 +553,7 @@ Exchange place), `lbk_pen_wells.py`, `lbk_sacred.py` (Cemetery, Ritual enclosure
 
 | Building | Footprint (template) | Model |
 |---|---|---|
-| Longhouse, stages 1 to 3 | 12 × 32 m from stage 1 | 28 m of walls in three sections (byre 8, living 11, loft 9 m), roof 11 m wide, ridge 10 m; stages 1 and 2 stake out the sections to come; while an upgrade runs, the section it adds is a building site in three steps (`neolithic_art/lbk_site.py`, `UpgradeSteps.js`): the frame of posts, plates and purlins with poles and planks stacked and the clay pits dug; the rafters and the walls half up (boards or wattle), reed bundles and a ladder; the lower half of the roof thatched and the walls closed. It is built in the next stage's geometry, so that the finished stage reads as the site completed |
+| Longhouse, stages 1 to 3 | 12 × 32 m from stage 1 | 28 m of walls in three sections (byre 8, living 11, loft 9 m), roof 11 m wide, ridge 10 m; in stages 1 and 2 the ground of the sections to come is the household's yard (`lbk_parts._yard`: a clay oven, a sealed pit, firewood, a small wattle pen, the middle clear before the door; the Hofplatz of dossier 3.1), smoke rising from the thatch over the living section (dossier 3.2: how smoke left the house is unknown); while an upgrade runs, the section it adds is a building site in three steps (`neolithic_art/lbk_site.py`, `UpgradeSteps.js`): the frame of posts, plates and purlins with poles and planks stacked and the clay pits dug; the rafters and the walls half up (boards or wattle), reed bundles and a ladder; the lower half of the roof thatched and the walls closed. It is built in the next stage's geometry, so that the finished stage reads as the site completed |
 | Founders' longhouse | 27 × 33 m | a full longhouse (29 m), wider and taller than the others (ridge 14 m), beside its yard: storage pits, oven, woodstack and trunks, flint and adze rock, a small pen; two poles of 15–16 m with painted hides and shell strings at the yard gate, smoke from the oven |
 | Daughter hamlet | 20 × 22 m | a longhouse of two sections (18 m) beside a palisaded yard with flint |
 | Great longhouse | 16 × 54 m | 48 m of walls, ridge 13 m, a porch on doubled posts before the door, painted hides either side of it, a large hearth |
@@ -626,15 +627,15 @@ archaeology reads the assembly houses. Their actors are under
 | House | 8 × 19 m | walls of 16.6 × 6.8 m, 5 m high on a clay platform 0.6 m high that runs on before the door as a threshold, ridge 8.8 m; a door ajar in a red frame at the front gable, the round window in the back gable, two windows a side framed in red; one House in two has cattle-horn finials on its gable (a prop at `horns`, variants `horned`, `plain`); jars by the door, a woodstack |
 | Two-storey House | 8 × 19 m | a cabin of oak boards between posts under a clay floor whose joists show, a painted daub upper storey, horn finials, a ladder to the upper floor; ridge 11.6 m |
 | Burnt House Mound | 8 × 19 m | the platform under a heap of fired daub 2.4 m high (orange, black, glassy), charred stumps, cattle skulls and bowls of the later rites on it, smoke |
-| Settlement Hall | 28 × 32 m | a hall of 13 × 27 m (ridge 13.6 m, horned gables) on the west; on the east its yard: storage jars, two grinding troughs, an oven, timber stacks, flint and sandstone, a shelter with racks of painted pots, a small pen, a pole of 14 m with a painted hide |
-| Neighbourhood Hall | 12 × 26 m | a hall of 22.4 m (ridge 11 m), horned gables, two poles with painted hides at the threshold, a binocular vessel by the door |
-| Plaza Hall | 16 × 34 m | a hall of 13 × 26 m (ridge 12.9 m) whose roof runs on over an open porch of 5 m on red-plastered posts, its gable painted and horned; benches and jars under it, two poles with hides |
-| Great Assembly House | 22 × 60 m | a hall of 19 × 48 m (ridge 17.9 m) on a platform 1 m high, a porch of 6 m on three pairs of red posts, horn finials of 4 m, before it two clay podiums with rows of miniature vessels, a hearth and two poles of 18 m |
+| Settlement Hall | 28 × 32 m | a hall of 13 × 11 m at ground level (horned gables) at the back of the west half, before it a walled court (`court`: plastered walls 2.4 m high, a red band on top) with three grinding troughs, storage jars and a loom; on the east its yard: storage jars, an oven, timber stacks, flint and sandstone, a shelter with racks of painted pots, a small pen, a pole of 14 m with a painted hide |
+| Neighbourhood Hall | 12 × 26 m | a roofed bay of 8.6 m at the back, at ground level, and a walled court before it (walls 2.6 m, doors at the ends of the long walls) with three fire platforms on its axis (`fire_platform`, one cross-shaped), clay benches, jars and a binocular vessel |
+| Plaza Hall | 16 × 34 m | a hall of 12 × 26 m at ground level, the smoke of three fires along its ridge, whose roof runs on over an open porch of 5 m on red-plastered posts, its gable painted and horned; benches and jars under it, two poles with hides |
+| Great Assembly House | 22 × 60 m | a hall of 19 × 36 m (ridge 17.9 m) on a platform 0.55 m high, horn finials of 4 m, and a walled court of 19 × 20 m before it (walls 3.2 m), entered through a red clay door frame over a stepped threshold in its end wall; in the court four fire platforms of unequal size (two cross-shaped) and a long low podium of small vessels; two poles of 18 m at the entrance |
 | Potters' Kiln | 20 × 20 m | a long dome of fired clay over three flues (9 × 6 m, 4.6 m high), fire in its three stoke-holes, the firing pit (decal); a drying shelter with racks of painted pots, pots stacked to dry, clay, firewood, wasters |
 | Work Camp | 9 × 9 m | a lean-to, a timber stack and split logs, sandstone blocks and a grinding trough, a heap of grey Volhynian flint, a seat |
 | Cattle Pen | 13 × 13 m | a wattle fence round a yard of 11 m with a gap for a gate, a thatched byre against a painted daub wall, hay, a trough |
 | River Landing | 22 × 22 m | two rows of mooring posts out into the water (the front), two dugouts afloat, two pulled up on the bank, a fish rack, a net, a shelter, a pole with a painted hide |
-| Field | 28 × 28 m | emmer and einkorn (barley has no card texture of its own: einkorn stands for it) on two plots, a plot of peas, a strip of flax: Linear Pottery's crop cards (`lbk_crop.Plot`) laid out as `tryp/field_crop`; dung heaped at the edge, no fence |
+| Field | 28 × 28 m | emmer and einkorn (barley has no card texture of its own: einkorn stands for it) on two plots, a plot of peas, a strip of flax: Linear Pottery's crop cards (`lbk_crop.Plot`) laid out as `tryp/field_crop`; dung heaped at the edge, no fence. One of five looks drawn at random for each field (`FIELD_LOOKS`, `neolithic_art/field_looks.py`): this one, barley with a strip of bitter vetch, peas on dark manured soil beside emmer behind a wattle fence, emmer half reaped with stooks, stubble burnt after the harvest beside standing einkorn |
 | Enclosure Ditch | 39, 27, 15 × 10 m | the ditch 4 m wide on the outer side (decal, stopping 1.4 m short of the ends), a bank of black earth grown with turf 2.4 m high on the inner side; ruin: the bank slumped |
 | Causeway | 27 × 10 m | an undug strip of 8 m between two lines of segmented pits (Maidanetske), the bank's ends rounded, a post with cattle horns either side |
 | Ditch end | 8 × 10 m | a short bank with rounded ends |
@@ -951,7 +952,9 @@ tools/make_portraits.py --keep /tmp/renders               # also keep the transp
   A template that shows its parent's actor (the house-trained Woman) keeps
   the parent's icon, so do the ditch lengths; the ranks have actors of their
   own, hence portraits of their own. An actor named by `{phenotype}` is shown
-  in the template's first phenotype.
+  in the template's first phenotype; a unit both female and male (the
+  Trypillia Household Worker) shows a couple, as 0 A.D.'s citizens do, the
+  woman in front on the left (`couple`, `COUPLE_PLACES`).
 - After rendering, every template and technology with a portrait gets its
   `Identity/Icon` or `icon` pointed at it (`--icons-only` does only that); the
   ditch lengths and the wall set show the medium ditch.
@@ -1038,6 +1041,25 @@ their own:
   trained any more while the stores filled (tens of thousands of food and
   flint in 50-minute games). A started attack of fewer than five units for a
   minute is ended (`attackManager.js`, `SPENT_ATTACK`).
+- **Village layouts** (`neolithicLayout.js`). Petra places a building where
+  a heat map of nearby buildings scores best, every building turned 3π/4.
+  For a civilisation listed in `LAYOUTS`, a building of a listed role is
+  given the next free slot of a plan drawn round the first civic centre
+  instead (the slot is free when the building's rectangle and 2 m round it
+  are free ground of a base's territory; a slot the engine refused is left
+  out for five minutes), and Petra's placement takes over when no slot is
+  free. Cucuteni–Trypillia: Houses on rings of radius 36, 64 and 92 m, their
+  long axes radial, with six radial streets left open, one running straight
+  away from the nearest enemy centre, each ring filled from the side away
+  from the enemy (rings of 44 and 90 m with fields on belts between them cost
+  about a tenth of the population at 25 minutes in `tools/matrix.py`; the
+  closer rings without field belts keep the economy of Petra's own
+  placement). Linear Pottery: Longhouses
+  side by side at a pitch of 18 m in wards of four, rows of wards 46 m
+  apart, all parallel to the Founders' longhouse, nearest slots first.
+  Sources and reasons: the dossiers (Trypillia 3.1, Linear Pottery 3.1–3.2).
+  `tools/run.py` writes every structure at the end of a game to
+  `OUT/layout.jsonl`, which `tools/plot_layout.py` draws from above.
 - **NeolithicManager**, called each turn after Petra's headquarters: house
   upgrades (after the phase research, keeping a wood reserve), livestock
   (kept animals planned one at a time in the herd queue, `corral`, up to the
@@ -1055,10 +1077,18 @@ their own:
   logic trains Pigs that its gatherers slaughter, and for Cattle trained in
   pens (the Cardial Goats in Hurdle folds too) a second and third pen while the pens are busy and the herd far
   under its limit), the dog (hunts near the base, else scouts a widening
-  circle), and the Phase 3 ditch, from a surplus (a straight ditch with a
-  Screened gate toward the nearest enemy centre, on free ground from
-  Petra's obstruction map; its foundations are given to the main base so
-  that Petra's builders finish them). For every civilisation also: Healers
+  circle), and the ditch, from a surplus: by default in Phase 3 a straight
+  ditch with a Screened gate toward the nearest enemy centre, on free ground
+  from Petra's obstruction map; for a `CIVS` entry with `ditch.ring`, a ring
+  round the village instead (`buildDitchRing`: arcs of four sides with an
+  opening between two arcs, one opening in two holding the gate piece when
+  it is as long as a side's piece, the ditch outward, a side on obstructed
+  ground left open; Linear Pottery in Phase 3, 30 m past the houses;
+  Cucuteni–Trypillia from Phase 2 and ten Houses, at 120 m; the Yamnaya
+  round their Central place once *Fortification ditches* is researched),
+  ordered once when the stores hold a third more than its price. Its
+  foundations are given to the main base so that Petra's builders finish
+  them. For every civilisation also: Healers
   from Phase 2 (one per 15 soldiers, at most 6), which stand by the main
   centre and guard a soldier of the largest attack under way; a hero once
   one is available, the village holds 50 people and the stores hold its

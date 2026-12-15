@@ -202,9 +202,28 @@
 
 ### Changed
 
+- Cucuteni–Trypillia halls no longer look like large Houses: the
+  Neighbourhood Hall is a walled court with a small roofed bay, the
+  Settlement Hall a short hall with a walled court of troughs and jars, the
+  Plaza Hall a long, narrow hall at ground level, the Great Assembly House a
+  hall with a walled court entered through a raised gate (dossier 3.3).
+- Bows: the string is drawn and the limbs bend when an archer shoots, as on
+  0 A.D.'s own bows.
+- Linear Pottery Longhouse, stages 1 and 2: the ground of the sections to
+  come is the household's yard (an oven, a pit, firewood, a small pen),
+  instead of stakes and cords that marked the extension and blocked the
+  door.
+- Cucuteni–Trypillia Potters' Kiln: the stoke-holes are real arched mouths
+  with the fire burning inside them.
+- Cucuteni–Trypillia: the Household Worker's icon shows a couple, since the
+  unit is both women and men.
+- Cucuteni–Trypillia: each Field draws one of five looks (barley and bitter
+  vetch, manured peas, half reaped, burnt stubble, or the mixed plots);
+  Cardial: each Hoed plot one of four (naked barley and peas, naked wheat
+  half reaped, fallow beside lentils, or the beds).
 - AI: Cucuteni–Trypillia villages are laid out in rings of houses, long axes
-  radial, round an empty centre, with radial streets and fields between the
-  rings; Linear Pottery longhouses stand in parallel rows of wards, aligned
+  radial, round an empty centre, with radial streets; Linear Pottery
+  longhouses stand in parallel rows of wards, aligned
   on the Founders' longhouse. Linear Pottery, Cucuteni–Trypillia and the
   Yamnaya (round their Central place) enclose the village with a ring of
   ditch instead of a straight ditch toward the enemy.
@@ -446,6 +465,9 @@
 
 ### Fixed
 
+- Women healers (and the healing heroines but the Keeper of Figurines, who
+  holds one) no longer stand and walk with an empty left hand raised before
+  the chest: 0 A.D.'s female healer pose is made to hold something.
 - The hide pouch (Linear Pottery, Cucuteni–Trypillia and Cardial people)
   floated by the left hand instead of hanging at the right hip.
 - Yellow warnings on every refresh of a Yamnaya interface: the Mounted

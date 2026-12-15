@@ -4,6 +4,7 @@ import { Config } from "simulation/ai/petra/config.js";
 import { Headquarters } from "simulation/ai/petra/headquarters.js";
 // NEOLITHIC: the mod's civilisations (petra/neolithic.js).
 import { NeolithicManager, installNeolithicRoles } from "simulation/ai/petra/neolithic.js";
+import { installNeolithicLayout } from "simulation/ai/petra/neolithicLayout.js";
 import { Queue } from "simulation/ai/petra/queue.js";
 import { QueueManager } from "simulation/ai/petra/queueManager.js";
 
@@ -30,8 +31,9 @@ PetraBot.prototype = Object.create(BaseAI.prototype);
 
 PetraBot.prototype.CustomInit = function(gameState)
 {
-	// NEOLITHIC: Petra's template names mapped to the civilisation's own.
+	// NEOLITHIC: Petra's template names mapped to the civilisation's own; village layouts.
 	installNeolithicRoles(gameState);
+	installNeolithicLayout();
 
 	if (this.isDeserialized)
 	{

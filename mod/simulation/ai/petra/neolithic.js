@@ -113,6 +113,8 @@ const ROLES = {
  *  - burn (optional): houses upgraded into mounds (the templates, the mound,
  *    how many);
  *  - ditch: the wall set of the enclosure and the length of its pieces;
+ *    ditch.ring (optional): a ring round the village instead of a straight
+ *    line toward the enemy (buildDitchRing);
  *  - well (optional): a building with a gather aura for the fields around
  *    it, and its deeper upgrade;
  *  - phasePopulation (optional): factors of Petra's phase-up populations;
@@ -159,6 +161,7 @@ const CIVS = {
 		"herdTechs": [["lbk_dairying", 6], ["lbk_neighbourhood_herds", "full"]],
 		"well": { "template": "structures/lbk/well", "deep": "structures/lbk/well_deep" },
 		"ditch": {
+			"ring": { "phase": 3, "margin": 30 },
 			"wallSet": "structures/lbk/wallset_ditch",
 			"tower": ["structures/lbk/corner_post", 9],
 			"long": ["structures/lbk/ditch_long", 36],
@@ -196,6 +199,7 @@ const CIVS = {
 			["yamn_mares_milk", 3, 0]
 		],
 		"ditch": {
+			"ring": { "phase": 3, "around": "structures/yamn/central_place", "min": 55, "margin": 0 },
 			"tech": "yamn_fortification_ditches",
 			"wallSet": "structures/yamn/wallset_ditch",
 			"tower": ["structures/yamn/ditch_end", 6],
@@ -231,6 +235,7 @@ const CIVS = {
 			"count": 3
 		},
 		"ditch": {
+			"ring": { "phase": 2, "houses": 10, "radius": 120 },
 			"wallSet": "structures/tryp/wallset_ditch",
 			"tower": ["structures/tryp/ditch_end", 6],
 			"long": ["structures/tryp/ditch_long", 36],
@@ -1012,6 +1017,11 @@ NeolithicManager.prototype.manageDogs = function(gameState)
  */
 NeolithicManager.prototype.buildDitch = function(gameState, civ)
 {
+	if (civ.ditch.ring)
+	{
+		this.buildDitchRing(gameState, civ);
+		return;
+	}
 	if (this.ditchOrdered || gameState.currentPhase() < 3 || gameState.ai.HQ.saveResources ||
 		gameState.ai.elapsedTime < this.ditchRetry || civ.ditch.tech && !gameState.isResearched(civ.ditch.tech))
 		return;
@@ -1106,6 +1116,143 @@ NeolithicManager.prototype.buildDitch = function(gameState, civ)
 		"autocontinue": true,
 		"queued": false
 	});
+	this.ditchOrdered = true;
+};
+
+/**
+ * Enclosure round the village (civ.ditch.ring): a ring of ditch pieces, in
+ * arcs of four sides with an opening between two arcs, the ditch outward
+ * (the pieces' front), as Linear Pottery's interrupted ditches and
+ * Cucuteni-Trypillia's causewayed enclosures closed whole settlements
+ * (dossiers: LBK 3.5, Trypillia 3.1 and 3.4). It is drawn round the centre
+ * given by ring.around (the main centre, or the first building of that
+ * template), at ring.radius, or past the houses (ring.margin metres beyond
+ * the farthest of the nearest four fifths); one opening in two
+ * holds the set's gate piece when the gate is as long as a side's piece. A
+ * side whose ground is not free is left out (one more opening). It is
+ * ordered once, from ring.phase (and ring.houses Houses), when the stores
+ * hold a third more than its price; each arc is one wall order, so that a
+ * piece the engine refuses loses only its arc. Petra's builders finish the
+ * foundations (adoptDitch).
+ */
+NeolithicManager.prototype.buildDitchRing = function(gameState, civ)
+{
+	const ditch = civ.ditch;
+	const ring = ditch.ring;
+	if (this.ditchOrdered || gameState.currentPhase() < ring.phase || gameState.ai.HQ.saveResources ||
+		gameState.ai.elapsedTime < this.ditchRetry || ditch.tech && !gameState.isResearched(ditch.tech))
+		return;
+	const houses = gameState.getOwnStructures().filter(filters.byClass("House")).filter(filters.isBuilt())
+		.toEntityArray().filter(ent => ent.position());
+	if (houses.length < (ring.houses || 0))
+		return;
+	let centre = mainCentre(gameState);
+	if (ring.around)
+		centre = gameState.getOwnStructures().filter(filters.isBuilt()).toEntityArray()
+			.find(ent => ent.position() && ent.templateName() == ring.around);
+	if (!centre)
+		return;
+	const origin = centre.position();
+	const distances = houses.map(ent => Math.sqrt(SquareVectorDistance(ent.position(), origin))).sort((a, b) => a - b);
+	const reach = ring.around ? 0 : distances[Math.floor(0.8 * (distances.length - 1))] || 0;
+	const territory = +gameState.getTemplate(mainCentre(gameState).templateName()).get("TerritoryInfluence/Radius") || 140;
+	const radius = ring.radius || Math.max(ring.min || 40, Math.min(reach + ring.margin, 1.1 * territory));
+	const side = ditch.tower[1] + ditch.long[1];
+	const count = Math.floor(2 * Math.PI * radius / side);
+	if (count < 6)
+		return;
+	const step = 2 * Math.PI / count;
+	// The radius at which a chord of the circle is one side long.
+	const chordRadius = side / (2 * Math.sin(step / 2));
+	const vertex = k => [origin[0] + chordRadius * Math.cos(k * step), origin[1] + chordRadius * Math.sin(k * step)];
+	const free = createObstructionMap(gameState, 0, gameState.getTemplate(ditch.long[0]));
+	const isFree = (x, z) => free.point([x, z]) > 0;
+	const sideFree = k => {
+		const [a, b] = [vertex(k), vertex(k + 1)];
+		for (let s = 0; s <= 1.001; s += 2 / side)
+			for (const across of [-4, 0, 4])
+			{
+				const out = [Math.cos((k + 0.5) * step), Math.sin((k + 0.5) * step)];
+				if (!isFree(a[0] + s * (b[0] - a[0]) + across * out[0], a[1] + s * (b[1] - a[1]) + across * out[1]))
+					return false;
+			}
+		return true;
+	};
+	// The pieces of side k: its first post and its long piece (or gate), the front outward.
+	const sidePieces = (k, template) => {
+		const out = [Math.cos((k + 0.5) * step), Math.sin((k + 0.5) * step)];
+		const angle = Math.atan2(out[0], out[1]);
+		const [a, b] = [vertex(k), vertex(k + 1)];
+		const postAngle = Math.atan2(Math.cos(k * step), Math.sin(k * step));
+		return [
+			{ "template": ditch.tower[0], "x": a[0], "z": a[1], "angle": postAngle },
+			{ "template": template, "x": (a[0] + b[0]) / 2, "z": (a[1] + b[1]) / 2, "angle": angle }
+		];
+	};
+	const gateFits = ditch.gate && ditch.gate[1] == ditch.long[1];
+	const arcs = [];
+	let arc = [];
+	let openings = 0;
+	const closeArc = k => {
+		if (arc.length)
+		{
+			const end = vertex(k);
+			arc.push({ "template": ditch.tower[0], "x": end[0], "z": end[1], "angle": Math.atan2(Math.cos(k * step), Math.sin(k * step)) });
+			arcs.push(arc);
+		}
+		arc = [];
+	};
+	for (let k = 0; k < count; ++k)
+	{
+		const opening = k % 5 == 4;
+		if (opening && gateFits && openings++ % 2 == 0 && sideFree(k))
+		{
+			arc.push(...sidePieces(k, ditch.gate[0]));
+			continue;
+		}
+		if (opening || !sideFree(k))
+		{
+			closeArc(k);
+			continue;
+		}
+		arc.push(...sidePieces(k, ditch.long[0]));
+	}
+	closeArc(count);
+	if (!arcs.length)
+	{
+		this.ditchRetry = gameState.ai.elapsedTime + 120;
+		return;
+	}
+	// The price of the whole ring, and a third more in the stores.
+	const price = {};
+	for (const piece of arcs.flat())
+	{
+		const cost = gameState.getTemplate(piece.template).cost();
+		for (const type in cost)
+			price[type] = (price[type] || 0) + cost[type];
+	}
+	const resources = gameState.getResources();
+	if (Object.keys(price).some(type => resources[type] < 1.34 * price[type]))
+		return;
+	const builders = gameState.getOwnUnits().filter(filters.byClass("Worker")).toEntityArray()
+		.filter(ent => ent.position() && ent.isBuilder() && [undefined, -1].indexOf(ent.getMetadata(PlayerID, "plan")) != -1)
+		.slice(0, 2 * arcs.length).map(ent => ent.id());
+	if (builders.length < arcs.length)
+		return;
+	const wallSet = gameState.getTemplate(ditch.wallSet);
+	arcs.forEach((pieces, i) => Engine.PostCommand(PlayerID, {
+		"type": "construct-wall",
+		"entities": builders.slice(2 * i, 2 * i + 2),
+		"pieces": pieces,
+		"wallSet": {
+			"templates": { "tower": ditch.tower[0], "long": ditch.long[0], "gate": ditch.gate[0] },
+			"maxTowerOverlap": +wallSet.get("WallSet/MaxTowerOverlap"),
+			"minTowerOverlap": +wallSet.get("WallSet/MinTowerOverlap")
+		},
+		"autorepair": true,
+		"autocontinue": true,
+		"queued": false
+	}));
 	this.ditchOrdered = true;
 };
 
@@ -1375,7 +1522,8 @@ NeolithicManager.prototype.Serialize = function()
 		"herdPhase": this.herdPhase,
 		"nextCull": this.nextCull,
 		"heroTurn": this.heroTurn,
-		"units": this.units
+		"units": this.units,
+		"layout": this.layout
 	};
 };
 

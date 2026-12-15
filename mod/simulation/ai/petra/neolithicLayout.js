@@ -1,0 +1,256 @@
+import * as filters from "simulation/ai/common-api/filters.js";
+import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
+import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
+import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
+
+/**
+ * Neolithic civilisations mod: villages laid out as their cultures laid them
+ * out (docs/DEVELOPER_GUIDE.md, "The AI", Village layouts).
+ *
+ * Petra puts every building where a heat map of nearby buildings scores best,
+ * all turned the same way. For a civilisation listed in LAYOUTS, the
+ * buildings of a role are given the next free slot of a plan drawn around
+ * the main centre instead; when no slot is free, Petra's own placement takes
+ * over, so that the village never stops growing:
+ *
+ * - Cucuteni-Trypillia: Houses on concentric rings round an empty centre,
+ *   their long axes radial, with radial streets left open (dossier 3.1:
+ *   "concentric circuits of houses facing at right angles to the circuit",
+ *   radial streets, an empty central space). The rings are closer than at
+ *   the mega-sites: wider ones, and fields placed between them, cost the AI
+ *   a tenth of its population at 25 minutes (tools/matrix.py).
+ * - Linear Pottery: Longhouses in rows, side by side with their gables in
+ *   line, in wards of four, parallel to the Founders' longhouse (dossier
+ *   3.1-3.2: rows of longhouses with aligned gables, wards of two to five
+ *   farms, one orientation).
+ *
+ * A slot is free when the building's rectangle, and a margin round it, is free
+ * ground of the territory where it may be built. A slot the engine refused
+ * (the plan was started there and nothing stands there a while later) is left
+ * out for five minutes. Deterministic: positions and times only.
+ */
+const LAYOUTS = {
+	"tryp": {
+		"House": tripolyeHouseSlots
+	},
+	"lbk": {
+		"House": rowHouseSlots
+	}
+};
+
+/** Free ground kept round a slot, in metres. */
+const MARGIN = 2;
+/** How long a refused slot is left out, in seconds. */
+const REFUSED_FOR = 300;
+
+let installed = false;
+
+/**
+ * Wraps Petra's ConstructionPlan.findGoodPosition once (every AI player of a
+ * game shares the module); each call decides from the player's civilisation.
+ */
+export function installNeolithicLayout()
+{
+	if (installed)
+		return;
+	installed = true;
+	const findGoodPosition = ConstructionPlan.prototype.findGoodPosition;
+	ConstructionPlan.prototype.findGoodPosition = function(gameState)
+	{
+		const layout = LAYOUTS[gameState.getPlayerCiv()];
+		if (!layout || this.position || this.template.buildPlacementType() == "shore")
+			return findGoodPosition.call(this, gameState);
+		const role = Object.keys(layout).find(cls => this.template.hasClass(cls));
+		const spot = role && layoutSpot(gameState, this.template, layout[role]);
+		return spot || findGoodPosition.call(this, gameState);
+	};
+}
+
+/**
+ * The first free slot of a layout, as Petra's placement returns it
+ * ({ x, z, angle, base }), or undefined.
+ */
+function layoutSpot(gameState, template, slots)
+{
+	const centre = startCentre(gameState);
+	const size = staticSize(template);
+	if (!centre || !size)
+		return undefined;
+	const state = layoutState(gameState);
+	const now = gameState.ai.elapsedTime;
+	const name = template.templateName();
+
+	// The slot proposed last time: if nothing of the template stands on it now, the engine refused it.
+	if (state.last && state.last.template == name && now - state.last.time > 10)
+	{
+		const built = gameState.getOwnStructures().filter(filters.byClass(template.hasClass("Field") ? "Field" : "House"))
+			.toEntityArray().some(ent => ent.position() && SquareVectorDistance(ent.position(), [state.last.x, state.last.z]) < 9);
+		if (!built)
+			state.refused[state.last.key] = now + REFUSED_FOR;
+		state.last = undefined;
+	}
+
+	const free = createObstructionMap(gameState, 0, template);
+	const HQ = gameState.ai.HQ;
+	for (const slot of slots(gameState, centre, size))
+	{
+		const key = Math.round(slot.x) + "," + Math.round(slot.z);
+		if (state.refused[key] > now || !rectangleFree(free, slot.x, slot.z, slot.angle, size.width, size.depth, MARGIN))
+			continue;
+		const cell = HQ.territoryMap.gamePosToMapPos([slot.x, slot.z]);
+		const base = HQ.baseAtIndex(cell[0] + cell[1] * HQ.territoryMap.width);
+		if (!base)
+			continue;
+		state.last = { "key": key, "template": name, "time": now, "x": slot.x, "z": slot.z };
+		return { "x": slot.x, "z": slot.z, "angle": slot.angle, "base": base };
+	}
+	return undefined;
+}
+
+function layoutState(gameState)
+{
+	const manager = gameState.ai.neolithic;
+	if (!manager.layout)
+		manager.layout = { "refused": {} };
+	return manager.layout;
+}
+
+/** The first civic centre of the player, which the plans are drawn round. */
+function startCentre(gameState)
+{
+	const centres = gameState.getOwnEntitiesByClass("CivCentre", true).filter(filters.isBuilt())
+		.toEntityArray().filter(ent => ent.position());
+	return centres.sort((a, b) => a.id() - b.id())[0];
+}
+
+function staticSize(template)
+{
+	const width = +template.get("Obstruction/Static/@width");
+	const depth = +template.get("Obstruction/Static/@depth");
+	return width && depth ? { "width": width, "depth": depth } : undefined;
+}
+
+/**
+ * Whether a rectangle of the given width (local x) and depth (local z),
+ * turned by angle, and the margin round it, lie on free ground. An entity's
+ * local x runs along (cos a, -sin a) and its local z along (sin a, cos a).
+ */
+function rectangleFree(map, x, z, angle, width, depth, margin)
+{
+	const across = [Math.cos(angle), -Math.sin(angle)];
+	const along = [Math.sin(angle), Math.cos(angle)];
+	const halfWidth = width / 2 + margin;
+	const halfDepth = depth / 2 + margin;
+	for (let a = -halfWidth; a <= halfWidth + 0.01; a += Math.min(2, halfWidth))
+		for (let b = -halfDepth; b <= halfDepth + 0.01; b += Math.min(2, halfDepth))
+			if (!(map.point([x + a * across[0] + b * along[0], z + a * across[1] + b * along[1]]) > 0))
+				return false;
+	return true;
+}
+
+/** Direction, in radians, from the centre away from the nearest enemy centre (0 without one). */
+function backAngle(gameState, centre)
+{
+	const origin = centre.position();
+	let nearest;
+	let distance = Infinity;
+	for (const cc of gameState.getEnemyStructures().filter(filters.byClass("CivCentre")).values())
+	{
+		const d = cc.position() ? SquareVectorDistance(origin, cc.position()) : Infinity;
+		if (d < distance)
+		{
+			distance = d;
+			nearest = cc.position();
+		}
+	}
+	return nearest ? Math.atan2(origin[1] - nearest[1], origin[0] - nearest[0]) : 0;
+}
+
+/** Angular distance between two angles, in [0, pi]. */
+function angleGap(a, b)
+{
+	const d = Math.abs(a - b) % (2 * Math.PI);
+	return d > Math.PI ? 2 * Math.PI - d : d;
+}
+
+/**
+ * Cucuteni-Trypillia rings: radii of the house rings round the main centre
+ * (the inner ends of the first ring's houses leave the centre's yard empty),
+ * the number of radial streets, and the arc between two houses.
+ */
+const TRYPILLIA = {
+	"rings": [36, 64, 92],
+	"streets": 6,
+	"streetWidth": 14,
+	"pitch": 11
+};
+
+function tripolyeHouseSlots(gameState, centre, size)
+{
+	const origin = centre.position();
+	const back = backAngle(gameState, centre);
+	// The streets run out from the centre, one of them straight away from the enemy.
+	const streetAngles = [];
+	for (let k = 0; k < TRYPILLIA.streets; ++k)
+		streetAngles.push(back + Math.PI / TRYPILLIA.streets + 2 * Math.PI * k / TRYPILLIA.streets);
+	const slots = [];
+	for (const radius of TRYPILLIA.rings)
+	{
+		const count = Math.floor(2 * Math.PI * radius / TRYPILLIA.pitch);
+		const ring = [];
+		for (let i = 0; i < count; ++i)
+		{
+			const phi = back + 2 * Math.PI * i / count;
+			if (streetAngles.some(street => angleGap(phi, street) * radius < (TRYPILLIA.streetWidth + size.width) / 2))
+				continue;
+			const direction = [Math.cos(phi), Math.sin(phi)];
+			ring.push({
+				"x": origin[0] + radius * direction[0],
+				"z": origin[1] + radius * direction[1],
+				// The long axis (local z) radial.
+				"angle": Math.atan2(direction[0], direction[1]),
+				"order": angleGap(phi, back)
+			});
+		}
+		// Each ring from the side away from the enemy round to the side facing it.
+		slots.push(...ring.sort((a, b) => a.order - b.order));
+	}
+	return slots;
+}
+
+/**
+ * Linear Pottery rows: Longhouses side by side at a pitch of 18 m across
+ * their axis, in wards of four with a wider gap between wards, the rows of
+ * wards 46 m apart along the axis (the gables leave a lane), all parallel
+ * to the Founders' longhouse; the nearest slots first.
+ */
+const ROWS = {
+	"pitch": 18,
+	"ward": 4,
+	"wardGap": 14,
+	"rowPitch": 46,
+	"first": 26
+};
+
+function rowHouseSlots(gameState, centre, size)
+{
+	const origin = centre.position();
+	const angle = centre.angle();
+	const along = [Math.sin(angle), Math.cos(angle)];
+	const across = [Math.cos(angle), -Math.sin(angle)];
+	const slots = [];
+	for (let row = -3; row <= 3; ++row)
+		for (let k = 0; k < 16; ++k)
+			for (const side of [1, -1])
+			{
+				const v = side * (ROWS.first + k * ROWS.pitch + Math.floor(k / ROWS.ward) * ROWS.wardGap);
+				const u = row * ROWS.rowPitch;
+				slots.push({
+					"x": origin[0] + u * along[0] + v * across[0],
+					"z": origin[1] + u * along[1] + v * across[1],
+					"angle": angle,
+					"order": Math.hypot(u, v * 0.8)
+				});
+			}
+	return slots.sort((a, b) => a.order - b.order);
+}

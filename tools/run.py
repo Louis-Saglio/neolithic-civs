@@ -174,6 +174,7 @@ def main():
     prepare_home(home, args)
     out.mkdir(parents=True, exist_ok=True)
     report = (out / "report.jsonl").open("w")
+    (out / "layout.jsonl").unlink(missing_ok=True)
     log = (out / "stdout.log").open("w", buffering=1)
 
     started = time.monotonic()
@@ -230,6 +231,9 @@ def main():
                     break
                 if line.startswith(("[NEOLITHIC-VALIDATE] ", "[NEOLITHIC-MECHANICS] ", "[CAMERA] ")):
                     print(line.rstrip(), flush=True)
+                if line.startswith("[NEOLITHIC-LAYOUT] "):
+                    with open(out / "layout.jsonl", "a") as layout:
+                        layout.write(line[len("[NEOLITHIC-LAYOUT] ") :])
                 if line.startswith("[NEOLITHIC] "):
                     payload = line[len("[NEOLITHIC] ") :]
                     report.write(payload)
