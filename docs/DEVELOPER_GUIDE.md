@@ -59,7 +59,7 @@ civilisation code (`lbk_`).
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
-| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia, Yamnaya and Cardial (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every building of these civilisations has at most ten research buttons, the number 0 A.D.'s research panel draws (a technology that supersedes another of the list shares its button; the panel drops the rest silently); every loading-screen tip names only the mod's own text and image (512 x 512). |
+| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins), and likewise on the mod's own binary models with the variant files the actor names (the mantles); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia, Yamnaya and Cardial (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every building of these civilisations has at most ten research buttons, the number 0 A.D.'s research panel draws (a technology that supersedes another of the list shares its button; the panel drops the rest silently); every loading-screen tip names only the mod's own text and image (512 x 512). |
 | `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path, and copies 0 A.D.'s fish cursor for shellfish; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
@@ -777,7 +777,10 @@ the parent's variant names, so each mantle actor
 (`units/neolithic/lbk/capes/<wearer>.xml`) repeats its wearer's variants
 without their props (`variants/neolithic/biped/cape/`): a prop at a point the
 mantle's mesh lacks is an engine error, and one it has (0 A.D.'s cape meshes carried
-`weapon_R`) would be drawn twice.
+`weapon_R`) would be drawn twice. The mantles have no prop point at all; the
+javelin and dart throwers, who throw with 0 A.D.'s own variant
+(`biped/attack_ranged_javelinist.xml`, javelins in hand), give their mantle
+the throw without them (`cape/attack_ranged_javelin.xml`).
 
 Clothes and coats are painted by where each texel lies on the body:
 `tools/texture_maps.py` rasterises a mesh's triangles into its texture and

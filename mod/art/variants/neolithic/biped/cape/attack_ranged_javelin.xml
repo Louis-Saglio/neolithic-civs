@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="attack_ranged">
+  <animations>
+    <animation file="biped/infantry/javelinist/attack_ranged.dae" name="attack_ranged" speed="100" event="0.5" load="0.75"/>
+  </animations>
+</variant>

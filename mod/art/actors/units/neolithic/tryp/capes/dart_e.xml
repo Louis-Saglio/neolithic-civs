@@ -37,7 +37,7 @@
   <group>
     <variant frequency="1" name="Idle"/>
     <variant file="biped/attack_capture.xml"/>
-    <variant file="biped/attack_ranged_javelinist.xml"/>
+    <variant file="neolithic/biped/cape/attack_ranged_javelin.xml"/>
     <variant file="neolithic/biped/cape/attack_slaughter.xml"/>
     <variant file="neolithic/biped/cape/gather_tree_adze_male.xml"/>
     <variant file="neolithic/biped/cape/gather_grain_sickle_male.xml"/>

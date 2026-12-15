@@ -18,7 +18,9 @@ Reports, against the installed public.zip plus mod/:
     unit's actor (see `required_animations`): the engine then plays the idle
     animation, so a unit that gathers, builds, heals or fights stands still
   - every prop point that a mod actor attaches to on one of the mod's static
-    meshes and that the mesh lacks (an engine error once the variant shows)
+    meshes and that the mesh lacks (an engine error once the variant shows),
+    and likewise on the mod's own binary models (the mantles), through the
+    variant files the actor names
   - every piece of a mod wall set, its fort included, without a WallPiece
     (an error of the in-game wall placer)
   - every map entity holding flint (0 A.D.'s metal; ruins aside) whose actor is not the mod's flint mine
@@ -252,6 +254,44 @@ def check_prop_points(missing: list[str]) -> None:
                 for point in sorted(points):
                     if f'name="prop-{point}"' not in collada and f'name="prop_{point}"' not in collada:
                         missing.append(f"prop point {point} in {mesh} ({path.relative_to(MOD)})")
+
+
+def check_model_prop_points(files: Files, missing: list[str]) -> None:
+    """Every prop point attached to by a mod actor whose meshes are all the mod's own binary models (`.pmd`,
+    such as the mantles) exists in each of them, the variant files it names included.
+
+    The engine looks a variant's props up on the actor's own mesh (ObjectEntry.cpp), and a `.pmd` holds the
+    prop points it was written with: a mantle cut from a body keeps its bones but not their points. Props
+    with no actor only empty a point; `projectile` is no point, and `loaded-<point>` uses <point>."""
+    import pyrogenesis_files as pf
+
+    points_of: dict[str, set[str]] = {}
+    for path in sorted((MOD / "art/actors").rglob("*.xml")):
+        text = path.read_text()
+        # An actor names a COLLADA file; the engine loads the binary model of that name when there is none.
+        named = set(re.findall(r"<mesh>([^<]+)</mesh>", text))
+        meshes = {str(Path(m).with_suffix(".pmd")) for m in named if not (MOD / "art/meshes" / m).exists()}
+        if not named or len(meshes) < len(named) or not all((MOD / "art/meshes" / m).exists() for m in meshes):
+            continue
+        used: set[str] = set()
+        seen: set[str] = set()
+        pending = [text]
+        while pending:
+            body = pending.pop()
+            for tag in re.findall(r"<prop\b[^>]*>", body):
+                point = re.search(r'\battachpoint="([^"]+)"', tag)
+                if re.search(r'\bactor="[^"]+"', tag) and point and point[1] not in ("projectile", "root"):
+                    used.add(point[1].removeprefix("loaded-"))
+            for file in re.findall(r'<variant[^>]*\bfile="([^"]+)"', body):
+                if file not in seen and files.exists(f"art/variants/{file}"):
+                    seen.add(file)
+                    pending.append(files.read(f"art/variants/{file}"))
+        for mesh in sorted(meshes):
+            if mesh not in points_of:
+                model = pf.read_pmd((MOD / "art/meshes" / mesh).read_bytes())
+                points_of[mesh] = {p.name for p in model.props}
+            for point in sorted(used - points_of[mesh]):
+                missing.append(f"prop point {point} in {mesh} ({path.relative_to(MOD)})")
 
 
 def check_wall_sets(files: Files, missing: list[str]) -> None:
@@ -529,6 +569,7 @@ def main() -> int:
     check_mod_actors(files, missing)
     check_units(files, missing)
     check_prop_points(missing)
+    check_model_prop_points(files, missing)
     check_wall_sets(files, missing)
     check_flint_mines(files, missing)
     check_research_panels(files, missing)

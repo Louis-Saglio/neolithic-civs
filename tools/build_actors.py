@@ -93,8 +93,9 @@ civilisation.
 The Yamnaya Mounted herder is written by tools/make_yamnaya_art.py, the axes
 of Cucuteni-Trypillia by tools/make_trypillia_art.py.
 
-A mantle is a vanilla skinned cape (it has bones of its own in the biped
-skeleton, so it follows every animation) at the `root` point. A prop plays the
+A mantle is a skinned mesh cut from the body (tools/build_mantles.py: the
+body's bones, so it follows every animation, but no prop point of its own)
+at the `root` point. A prop plays the
 animation of the same name as its parent, from its own variants: each mantle
 actor (`units/neolithic/<civ>/capes/<actor>.xml`) repeats its wearer's movement
 and action variants without their props (`neolithic/biped/cape/*.xml`), so
@@ -755,6 +756,16 @@ def write_variants() -> list[str]:
             keep_others=True,
         ),
     )
+    # The throw of vanilla's biped/attack_ranged_javelinist.xml (JAVELIN), which the throwers play as is, for
+    # their mantles only: without its javelins, which the mantle's mesh has no hand to hold.
+    xml_file(
+        CAPE_VARIANTS / f"{MANTLE_THROW}.xml",
+        variant(
+            "attack_ranged",
+            [animation("biped/infantry/javelinist/attack_ranged.dae", "attack_ranged", 100, 0.5, load=0.75)],
+            None,
+        ),
+    )
     # Deaths: vanilla's two falls; the blood pool of vanilla's base death variant.
     put(
         "death",
@@ -945,6 +956,7 @@ VESSEL = {"sheath_L": "painted_vessel"}  # the Trypillia Healer's remedies
 DARTS = {"back": "props/units/jav_bag.xml"}
 DART = {"weapon_R": "props/units/weapons/jav.xml"}
 JAVELIN = "biped/attack_ranged_javelinist.xml"
+MANTLE_THROW = "attack_ranged_javelin"  # JAVELIN without its props, for the mantles (write_variants)
 STONE_AXE = "props/units/neolithic/tryp/axe_hammer.xml"
 COPPER_AXE = "props/units/neolithic/tryp/copper_axe.xml"
 MACE = "yamn_mace"  # a copper club or a porphyrite mace head, drawn for each Mace-bearer
@@ -1856,7 +1868,8 @@ def behaviour(p: Person, pattern: str) -> tuple[list[str], list[str]]:
     if p.ranged:
         actions.append(v("attack_ranged_bow"))
     if p.attack:
-        actions.append(f'    <variant file="{p.attack}"/>')
+        # A mantle throws with its wearer, but holds no javelin (its mesh has no weapon_R point).
+        actions.append(f'    <variant file="{p.attack}"/>' if pattern == VARIANT else v(MANTLE_THROW))
     if p.gatherer:
         sex = p.sex
         movement += [v(f"carry_{c}_{sex}") for c in ("food", "wood", "stone", "metal", "meat")]
