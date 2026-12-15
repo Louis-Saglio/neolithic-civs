@@ -28,7 +28,7 @@ reduplication "again" or insistence.
 
 ## Voices
 
-Synthesis: language ja; men helios, sirius; women aurora, carina.
+Synthesis: language ja; men helios, leo; women ara, iris.
 
 Japanese has open syllables, palatalised consonants (*kʲa*), geminates and
 nasal + stop sequences, and five plain vowels without reduction. Russian,

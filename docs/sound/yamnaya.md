@@ -26,7 +26,7 @@ Pronunciation follows the dossier's "profile A" (§3.2):
 
 ## Voices
 
-Synthesis: language hi; men rex, atlas; women eve, ursa.
+Synthesis: language hi; men naksh, rex; women eve, iris.
 
 Hindi keeps the four-way stop contrast *p pʰ b bʱ* that the traditional
 reconstruction of PIE is modelled on (Indic is the only branch where voiced

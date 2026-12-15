@@ -33,7 +33,7 @@ Pre-Basque; it is put on the first syllable.
 
 ## Voices
 
-Synthesis: language es-ES; men leo, castor; women ara, luna.
+Synthesis: language es-ES; men zenith, helix; women ara, luna.
 
 Castilian Spanish has five plain vowels without length or reduction, a tap and
 a trill, and an apical *s*: the closest overlap with the Pre-Basque inventory

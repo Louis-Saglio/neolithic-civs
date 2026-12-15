@@ -20,7 +20,10 @@ turns the sheet into the game's sound files.
   form `Synthesis: language xx; men a, b; women c, d.` The language hint is
   chosen for fidelity: the synthesiser speaks with the habits of that
   language, so the modern language whose native sounds overlap most with the
-  civilisation's inventory is used.
+  civilisation's inventory is used. Each of the synthesiser's voices keeps
+  some accent of its own speaker, the same text and hint giving a strong
+  English accent in one voice and little in another, so the voices are
+  chosen by ear from an audition of every voice on a few lines of the sheet.
 - **Lines**: one table, `Group | Line | IPA | Gloss | Status | Basis`, one row
   per line. Every voice of a sex speaks every line, so a group gets one take
   per line and voice. Men and women speak the same lines.
