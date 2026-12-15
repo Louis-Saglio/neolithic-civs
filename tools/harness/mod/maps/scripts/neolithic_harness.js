@@ -21,6 +21,7 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 	const counts = {};
 	const usage = {};
 	let soldiers = 0;
+	let soldiersIdle = 0;
 	let soldiersInEnemyTerritory = 0;
 	// Live kept animals (Cows): how many, the food they carry, the milk they give per second.
 	const herd = { "head": 0, "onHoof": 0, "milkPerSecond": 0 };
@@ -79,6 +80,8 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		if (!cmpIdentity?.HasClass("Soldier"))
 			continue;
 		++soldiers;
+		if (cmpUnitAI?.IsIdle())
+			++soldiersIdle;
 		const cmpPosition = Engine.QueryInterface(entity, IID_Position);
 		if (!cmpPosition?.IsInWorld())
 			continue;
@@ -139,6 +142,7 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		"popLimit": cmpPlayer.GetPopulationLimit(),
 		"resources": cmpPlayer.GetResourceCounts(),
 		"soldiers": soldiers,
+		"soldiersIdle": soldiersIdle,
 		"soldiersInEnemyTerritory": soldiersInEnemyTerritory,
 		"trained": statistics.unitsTrained.total,
 		"soldiersTrained": statistics.unitsTrained.Infantry || 0,
@@ -149,9 +153,13 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		"enemyBuildingsCaptured": statistics.buildingsCaptured.Structure,
 		"buildingsLost": statistics.buildingsLost.Structure,
 		"researched": Array.from(cmpTechnologyManager.GetResearchedTechs()).filter(tech => !tech.startsWith("phase_village")).length,
+		// The technologies researched by name (the civilisation's own first ones are free at the start).
+		"techs": Array.from(cmpTechnologyManager.GetResearchedTechs()).sort(),
 		"gathered": Object.fromEntries(Object.entries(statistics.resourcesGathered).filter(([, amount]) => typeof amount == "number").map(([type, amount]) => [type, Math.round(amount)])),
 		// Animals trained so far, by template (Cows kept, Pigs for slaughter).
 		"animalsTrained": (this.neolithicAnimalsTrained || {})[player] || {},
+		// Every unit trained so far, by template.
+		"trainedTemplates": (this.neolithicTrained || {})[player] || {},
 		// Rank technologies researched, and the citizen soldiers trained at a higher rank since.
 		"rankTechs": Array.from(cmpTechnologyManager.GetResearchedTechs()).filter(tech => /_rank[23]_/.test(tech)),
 		"rankTrained": (this.neolithicRankTrained || {})[player] || {},
@@ -178,8 +186,14 @@ Trigger.prototype.NeolithicHarnessTrained = function(data)
 	this.neolithicRankTrained[data.owner] ??= {};
 	const counts = this.neolithicAnimalsTrained[data.owner];
 	const ranks = this.neolithicRankTrained[data.owner];
+	this.neolithicTrained ??= {};
+	this.neolithicTrained[data.owner] ??= {};
+	const trained = this.neolithicTrained[data.owner];
 	for (const entity of data.entities)
 	{
+		const name = cmpTemplateManager.GetCurrentTemplateName(entity);
+		if (name)
+			trained[name] = (trained[name] || 0) + 1;
 		const cmpIdentity = Engine.QueryInterface(entity, IID_Identity);
 		if (cmpIdentity?.HasClass("Animal"))
 		{
