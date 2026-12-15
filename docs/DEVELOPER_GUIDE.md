@@ -911,6 +911,15 @@ their own:
   cost, without counters: a guard (a soldier with a bonus against `Runner`)
   is chosen only while the guards are fewer than three, plus one per enemy
   dog or runner, plus a tenth of the citizen soldiers (`guardsAsNeeded`).
+  A building breaker (a melee citizen soldier whose crush damage is more
+  than twice its hack and pierce: the Clubman) is chosen only while the
+  breakers are fewer than two plus an eighth of the citizen soldiers
+  (`breakersAsNeeded`). These rules count a soldier at every rank, in its
+  house versions and in the plans waiting in Petra's queues
+  (`rankFamilyCount`): after a rank technology the trainers list the higher
+  rank, and a batch is planned before any of it is trained. A house ordered to upgrade in the last minute is given no unit to
+  train, and a house that trains is not upgraded: the engine refuses both
+  orders.
 - **Rank technologies** ([cores.md](civs/cores.md#rank-technologies)).
   Petra's research choice reads attack, armour and gather modifications and
   ignores a swap of training lists, so `researchRankTechs` researches a
@@ -925,7 +934,18 @@ their own:
 - **Transports.** A fishing boat that carries people and is trained as a
   transport (no worker role) counts as a transport ship
   (`navalManager.js`): the Dugout canoe, the only boat of the mod's
-  civilisations, carries armies and settlers across water.
+  civilisations, carries armies and settlers across water. On a map that
+  needs no fleet, Petra builds no dock at all, even by a lake full of fish;
+  for the mod's civilisations one landing is built by each sea with fish
+  that a base touches, from Phase 2 (the canoe) and Petra's population for
+  a dock, and Petra's own fleet upkeep then trains its fishing canoes
+  (`buildFishingDock`).
+- **Attacks that never end.** Two started attacks keep Petra from preparing
+  another; an attack worn down to a straggler or two that never reaches its
+  target held that slot for the rest of the game, so that no soldier was
+  trained any more while the stores filled (tens of thousands of food and
+  flint in 50-minute games). A started attack of fewer than five units for a
+  minute is ended (`attackManager.js`, `SPENT_ATTACK`).
 - **NeolithicManager**, called each turn after Petra's headquarters: house
   upgrades (after the phase research, keeping a wood reserve), livestock
   (kept animals planned one at a time in the herd queue, `corral`, up to the
@@ -1001,7 +1021,11 @@ their own:
   `miners`, `packDogs`, `shelterWagons`, `riders`): each kind is kept at a
   number per phase, trained in Petra's queues with a role of its own, and
   left out of Petra's choice of unit (`isHouseSoldier` also covers them),
-  so that Petra's workers and armies never take them. Flint miners mine
+  so that Petra's workers and armies never take them. Petra's defence still
+  enlists any unit near a fight and leaves it out of every plan afterwards,
+  where the next attack plan took it (Pack dogs went to war and were
+  replaced over and over): each turn such a unit leaves the attack plans in
+  preparation and returns to its role (`reclaimSpecialists`). Flint miners mine
   the nearest flint a dropsite serves (60 m), else stone so served, else
   the nearest flint or stone in the territory. Petra plans a dropsite where
   its own workers walk too far and does not count the miners, so while no

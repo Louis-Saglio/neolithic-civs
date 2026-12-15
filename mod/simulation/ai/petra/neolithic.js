@@ -8,7 +8,7 @@ import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
 import { ROLE_PACK_DOG, isSpecialist, manGates, manageMiners, managePackDogs, manageRiders,
-	manageShelterWagons } from "simulation/ai/petra/neolithicUnits.js";
+	manageShelterWagons, reclaimSpecialists } from "simulation/ai/petra/neolithicUnits.js";
 
 /**
  * Neolithic civilisations mod: what Petra needs to play the mod's
@@ -231,7 +231,7 @@ const CIVS = {
 			"wallSet": "structures/tryp/wallset_ditch",
 			"tower": ["structures/tryp/ditch_end", 6],
 			"long": ["structures/tryp/ditch_long", 36],
-			"gate": ["structures/tryp/causeway", 36]
+			"gate": ["structures/tryp/causeway", 24]
 		}
 	},
 	"card": {
@@ -358,6 +358,39 @@ export function isHouseSoldier(gameState, type)
 }
 
 /**
+ * Own units (in training and planned included) of a soldier at every rank
+ * and in its house versions: the template names of the three ranks end in "_b", "_a"
+ * and "_e" (a rank technology makes the trainers list a higher rank, so
+ * counting the listed template alone misses the soldiers trained before it).
+ */
+function rankFamilyCount(gameState, name)
+{
+	const match = name.match(/^(.*)_[bae]$/);
+	const types = match ? ["_b", "_a", "_e"].map(rank => match[1] + rank) : [name];
+	const houseSoldiers = CIVS[gameState.getPlayerCiv()]?.houseSoldiers || {};
+	let count = types.reduce((sum, type) => sum + gameState.countEntitiesByType(type, true) +
+		(houseSoldiers[type] ? gameState.countEntitiesByType(houseSoldiers[type], true) : 0), 0);
+	// Also the plans waiting in Petra's queues, not yet in a building's queue.
+	const queues = gameState.ai.queueManager?.queues || {};
+	for (const queue in queues)
+		for (const plan of queues[queue].plans)
+			if (plan.category == "unit" && types.indexOf(plan.type) != -1)
+				count += plan.number || 0;
+	return count;
+}
+
+/**
+ * Whether a house was ordered to upgrade within the last minute (an upgrade
+ * takes 20 to 30 s): a building being upgraded refuses to train, so
+ * TrainingPlan gives it no soldier.
+ */
+export function isUpgradingHouse(gameState, ent)
+{
+	const ordered = gameState.ai.neolithic?.ordered?.[ent.id()];
+	return ordered !== undefined && gameState.ai.elapsedTime - ordered < 60;
+}
+
+/**
  * Petra's choice among the soldiers a building can train (headquarters.js,
  * findBestTrainableUnit, sorted best first): it would always train the
  * same one. For the mod's civilisations, when two citizen soldiers fit the
@@ -373,7 +406,7 @@ export function variedSoldier(gameState, units)
 	if (units.length < 2 || !isNeolithicCiv(gameState))
 		return units[0][0];
 	const [first, second] = units;
-	const count = name => gameState.countEntitiesByType(name, true);
+	const count = name => rankFamilyCount(gameState, name);
 	if (first[1].hasClass("Champion"))
 	{
 		const champions = units.filter(unit => unit[1].hasClass("Champion"));
@@ -410,10 +443,39 @@ export function guardsAsNeeded(gameState, units)
 		return units;
 	const fast = gameState.getEnemyUnits().filter(filters.byClasses(["Dog", "Runner"])).length;
 	const soldiers = gameState.getOwnEntitiesByClass("CitizenSoldier", true).length;
-	const own = guards.reduce((sum, unit) => sum + gameState.countEntitiesByType(unit[0], true), 0);
+	const own = guards.reduce((sum, unit) => sum + rankFamilyCount(gameState, unit[0]), 0);
 	if (own < 3 + fast + Math.floor(soldiers / 10))
 		return units;
 	return units.filter(unit => !isGuard(unit[1]));
+}
+
+/**
+ * A building breaker: a melee citizen soldier whose crush damage is more than
+ * twice its hack and pierce damage together (the Linear Pottery Clubman).
+ * Petra values it by strength for its cost, and the cheap club made it half
+ * the melee army, though against soldiers it is worth about half an Adze-man
+ * for its cost: one is trained while the breakers are fewer than two plus an
+ * eighth of the citizen soldiers, otherwise the other soldiers fitting the
+ * request are chosen.
+ */
+export function breakersAsNeeded(gameState, units)
+{
+	if (!isNeolithicCiv(gameState))
+		return units;
+	const isBreaker = template => {
+		if (!template.hasClass("CitizenSoldier") || !template.hasClass("Melee"))
+			return false;
+		const damage = type => +(template.get("Attack/Melee/Damage/" + type) || 0);
+		return damage("Crush") > 2 * (damage("Hack") + damage("Pierce"));
+	};
+	const breakers = units.filter(unit => isBreaker(unit[1]));
+	if (!breakers.length || breakers.length == units.length)
+		return units;
+	const soldiers = gameState.getOwnEntitiesByClass("CitizenSoldier", true).length;
+	const own = breakers.reduce((sum, unit) => sum + rankFamilyCount(gameState, unit[0]), 0);
+	if (own < 2 + Math.floor(soldiers / 8))
+		return units;
+	return units.filter(unit => !isBreaker(unit[1]));
 }
 
 function mainCentre(gameState)
@@ -536,6 +598,7 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		this.buildMonument(gameState, queues);
 	if (turn % 10 == 8 && civ.well)
 		this.buildWells(gameState, queues, civ);
+	reclaimSpecialists(gameState);
 	if (turn % 3 == 1 && civ.miners)
 		manageMiners(gameState, queues, civ, this.units);
 	if (turn % 2 == 1 && civ.packDogs)
@@ -703,6 +766,9 @@ NeolithicManager.prototype.upgradeHouses = function(gameState, civ)
 		if (upgrade[3] && !gameState.isResearched(upgrade[3]))
 			continue;
 		if (this.ordered[house.id()] !== undefined && now - this.ordered[house.id()] < 90)
+			continue;
+		// A building that trains cannot start an upgrade (the order is refused).
+		if (house.trainingQueue()?.length)
 			continue;
 		const distance = centre ? SquareVectorDistance(centre.position(), house.position()) : 0;
 		if (distance < bestDistance)

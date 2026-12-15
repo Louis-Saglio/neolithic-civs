@@ -24,6 +24,11 @@
   `ShoreBeds`, puts in the shallows near the first Hamlet (0 A.D.'s maps
   place no shellfish); the *Cockle beds* technology at the Canoe landing,
   and Petra sends its women there.
+- AI: on maps that need no fleet, the mod's civilisations build a landing by
+  a sea or lake with fish from Phase 2 and fish from canoes (Petra built no
+  dock there at all).
+- Run reports list the technologies researched, the units trained by
+  template and the idle soldiers.
 - Voices of the mod's own: the people of the three civilisations no longer
   answer in 0 A.D.'s Ancient Greek. `tools/build_voices.py` plays 0 A.D.'s
   Latin, Persian and Napatan recordings backwards (words of no known
@@ -375,6 +380,27 @@
   *Communal digging*, *Drilled stone*, *Mature herds*).
 
 ### Fixed
+
+- AI: an attack worn down to a straggler or two that never reached its
+  target kept one of Petra's two attack slots for the rest of the game; with
+  both held, no soldier was trained any more and the stores filled up
+  (tens of thousands of food and flint by minute 50). A started attack of
+  fewer than five units for a minute is now ended.
+- AI: the guards (Spearmen, Staff herders) and the mix of soldiers are
+  counted at every rank and in the plans waiting in Petra's queues: after a
+  rank technology Petra counted only the higher rank, and a batch was
+  planned many times before any of it was trained.
+- AI: Linear Pottery trained the cheap Clubman for half its melee army,
+  though he is worth about half an Adze-man against soldiers; Clubmen are
+  now kept to a share of the army (two plus an eighth of the citizen
+  soldiers).
+- AI: Pack dogs enlisted by Petra's defence joined the next army and were
+  replaced over and over (up to 80 trained in a 55-minute game); they now
+  return to the pack.
+- AI: Linear Pottery Longhouses were ordered to upgrade while training and
+  given soldiers while upgrading, orders the game refuses.
+- AI: the Trypillia ditch left a gap beside its Causeway (planned 36 m long,
+  24 m in the game).
 
 - Art preview: the black band on the right of some screenshots was the
   window placed partly off the screen (beside the cursor); the window now

@@ -9,6 +9,9 @@ import { allowCapture, getLandAccess } from "simulation/ai/petra/entityExtend.js
 import { soldierTrainerCount } from "simulation/ai/petra/neolithic.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
+/** NEOLITHIC: a started attack with fewer units than this for a minute is over. */
+const SPENT_ATTACK = 5;
+
 export function AttackManager(config)
 {
 	this.Config = config;
@@ -348,7 +351,20 @@ AttackManager.prototype.update = function(gameState, queues, events)
 			// okay so then we'll update the attack.
 			if (attack.isPaused())
 				continue;
-			const remaining = attack.update(gameState, events);
+			let remaining = attack.update(gameState, events);
+			// NEOLITHIC: an attack worn down to a few units can go on for the
+			// rest of the game (a straggler that never reaches its target),
+			// and two started attacks keep Petra from preparing any other: no
+			// soldier is trained any more while the stores fill up. A started
+			// attack of fewer than SPENT_ATTACK units for a minute is ended.
+			if (remaining && attack.unitCollection.length < SPENT_ATTACK && attack.state != "transporting")
+			{
+				attack.neolithicSpentSince ??= gameState.ai.elapsedTime;
+				if (gameState.ai.elapsedTime - attack.neolithicSpentSince > 60)
+					remaining = 0;
+			}
+			else
+				attack.neolithicSpentSince = undefined;
 			if (!remaining)
 			{
 				if (this.Config.debug > 1)

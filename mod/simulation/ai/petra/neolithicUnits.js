@@ -61,6 +61,30 @@ export function isSpecialist(civ, type)
 	return !!civ && SPECIALISTS.some(key => civ[key]?.template == type);
 }
 
+/** Petra roles (unit metadata) of the units this file leads. */
+const OWN_ROLES = [ROLE_MINER, ROLE_PACK_DOG, ROLE_SHELTER, ROLE_RIDER];
+
+/**
+ * Petra's defence enlists any unit near a fight and leaves it out of every
+ * plan afterwards (plan -1), where the next attack plan in preparation takes
+ * it and, at the start, makes it a soldier: Pack dogs went to war and were
+ * replaced over and over. Each turn, such a unit of a role led here leaves
+ * the attack plans still in preparation and comes back to its role.
+ */
+export function reclaimSpecialists(gameState)
+{
+	const own = ent => OWN_ROLES.indexOf(ent.getMetadata(PlayerID, "role")) != -1;
+	const attackManager = gameState.ai.HQ.attackManager;
+	for (const type in attackManager.upcomingAttacks)
+		for (const attack of attackManager.upcomingAttacks[type])
+			for (const ent of attack.unitCollection.toEntityArray())
+				if (own(ent))
+					attack.removeUnit(ent, true);
+	for (const ent of attackManager.outOfPlan.toEntityArray())
+		if (own(ent))
+			ent.setMetadata(PlayerID, "plan", undefined);
+}
+
 /**
  * Plans one more unit of a specialist kind when fewer than its wanted number
  * (by phase) are alive or queued, the template is available and a trainer

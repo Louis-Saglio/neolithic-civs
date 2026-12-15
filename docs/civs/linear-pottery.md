@@ -616,7 +616,9 @@ shaped to suit the AI.
   instead of batches, and gives idle Longhouses part of each batch.
 - **Longhouse growth.** Petra builds houses by class; it must upgrade
   Longhouses to stages 2 and 3, and use stage-3 Longhouses as food dropsites
-  and trainers.
+  and trainers. A Longhouse that trains cannot start its upgrade, and one
+  being upgraded cannot train: the mod's Petra upgrades only idle
+  Longhouses and gives no soldier to one it has just ordered to upgrade.
 - **Cattle.** Petra must train Cows at the Founders' longhouse and in the
   byres up to the herd limit, never
   slaughter a growing Cow (a full herd replaces its grown Cows by young
@@ -645,6 +647,17 @@ shaped to suit the AI.
 - **Pack dogs.** Petra does not attack with dogs. The mod's Petra keeps four
   in Phase 2 and six in Phase 3; three idle dogs raid together the nearest
   enemy worker, herd animal or Bowman guarded by at most two soldiers, the
-  others hunt game around the village, and a hurt dog comes home.
-- **Clubman.** An ordinary citizen soldier: Petra's choice of unit picks it
-  by strength for its cost, beside the Adze-man.
+  others hunt game around the village, and a hurt dog comes home. A dog
+  that Petra's defence enlisted returns to the pack afterwards instead of
+  joining the next army.
+- **River landing.** On a map that needs no fleet Petra builds no dock; the
+  mod's Petra builds a landing by each sea with fish in Phase 2, for the
+  fishing canoes.
+- **Clubman.** Petra's choice of unit values a soldier by strength for its
+  cost and took the cheap Clubman for half its melee army, though against
+  soldiers he is worth about half an Adze-man for his cost (damage per
+  second against the other civilisations' soldiers, times health, over
+  damage taken). The mod's Petra trains a building breaker (a melee citizen
+  soldier whose crush damage is more than twice the rest) only while the
+  breakers are fewer than two plus an eighth of its citizen soldiers, so
+  that the Adze-man stays the main melee soldier.

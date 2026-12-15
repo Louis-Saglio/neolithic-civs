@@ -593,11 +593,13 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
   (`ai/petra/neolithicUnits.js`).
 - **Pack dogs**: four in Phase 2, six in Phase 3; three idle dogs raid the
   nearest enemy worker, herd animal or archer guarded by at most two
-  soldiers; the others hunt game around the camp.
+  soldiers; the others hunt game around the camp. A dog that Petra's
+  defence enlisted returns to the pack afterwards instead of joining the
+  next army.
 - **Mounted herders**: two in Phase 3; the first rides out to look at the
   enemy centres one after another, stopping 70 m short, the second stays
   with the largest herd (its aura speeds the animals).
 - **Staff herders**: Petra chooses soldiers by strength for their cost and
   would train mostly guards; the mod's Petra trains a guard only while the
   guards are fewer than three, plus one per enemy dog or runner, plus a
-  tenth of its citizen soldiers.
+  tenth of its citizen soldiers (every rank counted).

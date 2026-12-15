@@ -2,7 +2,7 @@ import * as filters from "simulation/ai/common-api/filters.js";
 import { ResourcesManager } from "simulation/ai/common-api/resources.js";
 import { aiWarn } from "simulation/ai/common-api/utils.js";
 // NEOLITHIC
-import { houseSoldierVersion, isNeolithicCiv } from "simulation/ai/petra/neolithic.js";
+import { houseSoldierVersion, isNeolithicCiv, isUpgradingHouse } from "simulation/ai/petra/neolithic.js";
 import { QueuePlan } from "simulation/ai/petra/queueplan.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
@@ -80,6 +80,13 @@ TrainingPlan.prototype.getBestTrainers = function(gameState)
 		allTrainers = allTrainers.filter(filters.byMetadata(PlayerID, "base", this.metadata.base));
 	if (!allTrainers || !allTrainers.hasEntities())
 		return undefined;
+	// NEOLITHIC: a house being upgraded refuses to train (the order is lost).
+	if (isNeolithicCiv(gameState))
+	{
+		const ready = allTrainers.filter(ent => !isUpgradingHouse(gameState, ent));
+		if (ready.hasEntities())
+			allTrainers = ready;
+	}
 
 	// Keep only trainers with smallest cost
 	let costMin = Math.min();
@@ -172,7 +179,8 @@ TrainingPlan.prototype.start = function(gameState)
 		const civ = gameState.getPlayerCiv();
 		const idle = ent => !ent.trainingQueueTime();
 		const idleTrainers = this.trainers.filter(idle);
-		const idleHouses = [...gameState.findTrainers(houseType).values()].filter(idle);
+		const idleHouses = [...gameState.findTrainers(houseType).values()].filter(house => idle(house) &&
+			!isUpgradingHouse(gameState, house));
 		let left = this.number;
 		for (const trainer of idleTrainers)
 			if (left > 0 && left--)

@@ -625,7 +625,9 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
   Bearer cap tied to Plaza Halls and the ditch with its Causeway need explicit
   handling.
 - **River Landing.** On water maps its canoes fish and carry 5 people; there
-  is no warship, so Petra must not wait for a naval army.
+  is no warship, so Petra must not wait for a naval army. On a map that
+  needs no fleet Petra builds no dock; the mod's Petra builds a landing by
+  each sea with fish in Phase 2, for the fishing canoes.
 - **Flint Miners.** Petra never chooses them as workers; the mod's Petra
   keeps two from population 25, four in Phase 2 and five in Phase 3, each
   at the nearest flint a dropsite serves (`ai/petra/neolithicUnits.js`).
@@ -636,4 +638,4 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
 - **Spearmen.** Petra chooses soldiers by strength for their cost, without
   counters, and would train mostly guards: the mod's Petra trains a guard
   only while the guards are fewer than three, plus one per enemy dog or
-  runner, plus a tenth of its citizen soldiers.
+  runner, plus a tenth of its citizen soldiers (every rank counted).

@@ -24,8 +24,8 @@ import "simulation/ai/petra/startingStrategy.js";
 import { TradeManager } from "simulation/ai/petra/tradeManager.js";
 import { VictoryManager } from "simulation/ai/petra/victoryManager.js";
 // NEOLITHIC
-import { colonyOnNeutralGround, guardsAsNeeded, herdersWithoutFields, isHouseSoldier, isNeolithicCiv,
-	phaseClassPlacedByNeolithic, variedSoldier } from "simulation/ai/petra/neolithic.js";
+import { breakersAsNeeded, colonyOnNeutralGround, guardsAsNeeded, herdersWithoutFields, isHouseSoldier,
+	isNeolithicCiv, phaseClassPlacedByNeolithic, variedSoldier } from "simulation/ai/petra/neolithic.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
 /**
@@ -533,8 +533,9 @@ Headquarters.prototype.findBestTrainableUnit = function(gameState, classes, requ
 	const ordinary = units.filter(unit => !isHouseSoldier(gameState, unit[0]));
 	if (ordinary.length)
 		units = ordinary;
-	// NEOLITHIC: guards only as many as the enemy's dogs and runners call for.
-	units = guardsAsNeeded(gameState, units);
+	// NEOLITHIC: guards only as many as the enemy's dogs and runners call for,
+	// building breakers only a share of the army.
+	units = breakersAsNeeded(gameState, guardsAsNeeded(gameState, units));
 
 	if (!units.length)
 		return undefined;

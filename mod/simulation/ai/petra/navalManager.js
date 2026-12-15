@@ -6,6 +6,8 @@ import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
 import { TransportPlan } from "simulation/ai/petra/transportPlan.js";
 import { Worker } from "simulation/ai/petra/worker.js";
+// NEOLITHIC
+import { isNeolithicCiv } from "simulation/ai/petra/neolithic.js";
 
 /**
  * Naval Manager
@@ -736,6 +738,14 @@ NavalManager.prototype.moveApart = function(gameState)
 
 NavalManager.prototype.buildNavalStructures = function(gameState, queues)
 {
+	// NEOLITHIC: on a map that needs no fleet, Petra builds no dock at all,
+	// even beside a lake or sea full of fish. The mod's civilisations fish
+	// from their landing (Dugout canoes): one is built by a sea with fish.
+	if (!gameState.ai.HQ.navalMap && isNeolithicCiv(gameState))
+	{
+		this.buildFishingDock(gameState, queues);
+		return;
+	}
 	if (!gameState.ai.HQ.navalMap || !gameState.ai.HQ.hasPotentialBase())
 		return;
 
@@ -795,6 +805,33 @@ NavalManager.prototype.buildNavalStructures = function(gameState, queues)
 	const sea = this.docks.toEntityArray()[0].getMetadata(PlayerID, "sea");
 	queues.militaryBuilding.addPlan(
 		new ConstructionPlan(gameState, template, { "land": wantedLand, "sea": sea }));
+};
+
+/**
+ * NEOLITHIC: one fishing dock per sea with fish (Petra's own count:
+ * wantedFishShips) that a base's land touches, from Phase 2 (the Dugout canoe)
+ * and Petra's population for a dock; the fleet is then kept by maintainFleet.
+ */
+NavalManager.prototype.buildFishingDock = function(gameState, queues)
+{
+	if (gameState.currentPhase() < 2 || gameState.ai.HQ.getAccountedPopulation(gameState) <= this.Config.Economy.popForDock ||
+		queues.dock.hasQueuedUnits() || gameState.ai.HQ.saveResources ||
+		gameState.getOwnStructures().filter(filters.and(filters.byClass("Dock"), filters.isFoundation())).hasEntities() ||
+		!gameState.ai.HQ.canBuild(gameState, "structures/{civ}/dock"))
+		return;
+	for (const base of gameState.ai.HQ.baseManagers())
+	{
+		if (!base.anchor || base.constructing)
+			continue;
+		for (const sea of this.getUnconnectedSeas(gameState, base.accessIndex))
+		{
+			if (!gameState.ai.HQ.navalRegions[sea] || !this.wantedFishShips[sea])
+				continue;
+			queues.dock.addPlan(new ConstructionPlan(gameState, "structures/{civ}/dock",
+				{ "land": { [base.accessIndex]: true }, "sea": sea }));
+			return;
+		}
+	}
 };
 
 /** goal can be either attack (choose ship with best arrowCount) or transport (choose ship with best capacity) */
