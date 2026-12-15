@@ -55,7 +55,7 @@ REFERENCES = [
 ]
 
 
-MINED_SUBTYPES = ["ore", "chert", "obsidian", "radiolarite", "ruins"]
+MINED_SUBTYPES = ["ore", "ruins"]
 
 
 def add_mining_variants() -> None:

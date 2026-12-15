@@ -1,3 +1,3 @@
 FLINT
 Flint takes the place of metal. Bowmen, centres, the last phase and many technologies are paid in it.
-Chert, obsidian and radiolarite outcrops count as flint. The best seams are often far from home: build a dropsite beside them.
+The best seams are often far from home: build a dropsite beside them.

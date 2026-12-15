@@ -409,6 +409,10 @@
 
 ### Removed
 
+- The Flint subtypes `chert`, `obsidian` and `radiolarite`: no map placed
+  them, every gatherer and technology treated them as Flint, and the unit
+  tooltips listed the Flint gather rate four times. Their cursors, icons and
+  gathering variants go with them.
 - Cucuteni–Trypillia: the Flint-working Camp, dominated by the Work Camp
   (dearer, fewer resources) and a trade endpoint that paid almost nothing
   inside the territory; the Work Camp now holds the three flint

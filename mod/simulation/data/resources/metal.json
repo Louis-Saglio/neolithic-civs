@@ -1,16 +1,17 @@
 {
 	"code": "metal",
 	"name": "Flint",
-	"description": "Quarry from flint, chert, obsidian and radiolarite outcrops: blades, arrowheads, sickles.",
+	"description": "Quarried from flint outcrops: blades, arrowheads, sickles.",
 	"order": 4,
 	"subtypes": {
 		"ore": "Flint",
-		"chert": "Chert",
-		"obsidian": "Obsidian",
-		"radiolarite": "Radiolarite",
 		"ruins": "Ruins"
 	},
-	"properties": ["barterable", "tradable", "tributable"],
+	"properties": [
+		"barterable",
+		"tradable",
+		"tributable"
+	],
 	"truePrice": 100,
 	"aiAnalysisInfluenceGroup": "sparse"
 }

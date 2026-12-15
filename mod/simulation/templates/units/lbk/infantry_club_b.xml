@@ -67,9 +67,6 @@
   </Resistance>
   <ResourceGatherer>
     <Rates>
-      <metal.chert>0.5</metal.chert>
-      <metal.obsidian>0.5</metal.obsidian>
-      <metal.radiolarite>0.5</metal.radiolarite>
     </Rates>
   </ResourceGatherer>
   <VisualActor>

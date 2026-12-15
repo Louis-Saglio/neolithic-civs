@@ -28,9 +28,6 @@
   </Identity>
   <ResourceGatherer>
     <Rates>
-      <metal.chert>0.35</metal.chert>
-      <metal.obsidian>0.35</metal.obsidian>
-      <metal.radiolarite>0.35</metal.radiolarite>
     </Rates>
   </ResourceGatherer>
   <VisualActor>

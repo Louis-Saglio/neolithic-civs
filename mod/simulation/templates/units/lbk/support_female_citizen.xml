@@ -32,9 +32,6 @@
   <ResourceGatherer>
     <Rates>
       <food.grain>0.55</food.grain>
-      <metal.chert>0.35</metal.chert>
-      <metal.obsidian>0.35</metal.obsidian>
-      <metal.radiolarite>0.35</metal.radiolarite>
     </Rates>
   </ResourceGatherer>
   <VisualActor>

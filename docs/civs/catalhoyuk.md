@@ -55,8 +55,8 @@ plaster here (see Resources below).
 (§3.2, §5). Stone stands for lime plaster and ground stone (andesite and
 basalt querns and maceheads from Karadağ, about 40 km away) (§3.3, §5): there
 is no stone masonry (§11), so stone is the plaster and quern resource, and
-mud brick itself is free (clay is local, §5). Flint is obsidian (`metal`,
-supply subtype obsidian), more than 90 % of the flaked stone (§5).
+mud brick itself is free (clay is local, §5). Flint is obsidian (`metal`; an
+`obsidian` supply subtype to add with this civilisation), more than 90 % of the flaked stone (§5).
 
 ## 3. Start
 

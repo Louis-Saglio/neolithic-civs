@@ -10,18 +10,6 @@
 			"multiply": 1.15
 		},
 		{
-			"value": "ResourceGatherer/Rates/metal.chert",
-			"multiply": 1.15
-		},
-		{
-			"value": "ResourceGatherer/Rates/metal.obsidian",
-			"multiply": 1.15
-		},
-		{
-			"value": "ResourceGatherer/Rates/metal.radiolarite",
-			"multiply": 1.15
-		},
-		{
 			"value": "ResourceGatherer/Rates/stone.rock",
 			"multiply": 1.15
 		}

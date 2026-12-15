@@ -234,7 +234,7 @@ LONGS = {civ: tuple(f"{'' if civ == 'lbk' else civ + '_'}long_{n}" for n in (1, 
 REAP = "neolithic/biped/reap.dae"
 
 # Resource subtypes gathered by the people (simulation/data/resources), by the tool and motion used.
-MINED_FLINT = ("ore", "chert", "obsidian", "radiolarite")
+MINED_FLINT = ("ore",)
 BROKEN_STONE = ("rock", "ruins")
 
 # --------------------------------------------------------------------------- helpers

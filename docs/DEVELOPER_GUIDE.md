@@ -303,7 +303,7 @@ metal mines that maps place (`gaia/ore/*`) keep their templates; their
 actors are replaced by path with flint mines (`art/actors/geology/`, section
 Art, Flint mines), `template_gaia_ore.xml` is a copy named "Flint Mine", and
 their portrait `gaia/geology_metal.png` is the mod's. Its subtypes
-(`ore` shown as Flint, `chert`, `obsidian`, `radiolarite`, `ruins`) each need
+(`ore` shown as Flint, and `ruins`) each need
 a GUI icon (`gui/common/resources/metal_<subtype>.xml`), a gather cursor
 (`tools/build_cursors.py`: the Flint icon in the colour of the stone), and
 `gather_<subtype>` and `approach_<subtype>` variants in every unit actor that

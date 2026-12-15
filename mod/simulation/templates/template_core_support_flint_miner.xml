@@ -38,9 +38,6 @@
       <stone.rock>0.55</stone.rock>
       <stone.ruins>2</stone.ruins>
       <metal.ore>0.85</metal.ore>
-      <metal.chert>0.85</metal.chert>
-      <metal.obsidian>0.85</metal.obsidian>
-      <metal.radiolarite>0.85</metal.radiolarite>
       <metal.ruins>2</metal.ruins>
     </Rates>
     <Capacities>

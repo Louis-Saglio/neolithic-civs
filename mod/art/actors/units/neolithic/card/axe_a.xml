@@ -45,9 +45,6 @@
     <variant file="neolithic/biped/approach_rock.xml"/>
     <variant file="neolithic/biped/approach_ruins.xml"/>
     <variant file="neolithic/biped/approach_ore.xml"/>
-    <variant file="neolithic/biped/approach_chert.xml"/>
-    <variant file="neolithic/biped/approach_obsidian.xml"/>
-    <variant file="neolithic/biped/approach_radiolarite.xml"/>
     <variant file="neolithic/biped/approach_meat.xml"/>
     <variant file="neolithic/biped/approach_fruit.xml"/>
   </group>
@@ -61,9 +58,6 @@
     <variant file="neolithic/biped/gather_rock_male.xml"/>
     <variant file="neolithic/biped/gather_ruins_male.xml"/>
     <variant file="neolithic/biped/gather_ore_male.xml"/>
-    <variant file="neolithic/biped/gather_chert_male.xml"/>
-    <variant file="neolithic/biped/gather_obsidian_male.xml"/>
-    <variant file="neolithic/biped/gather_radiolarite_male.xml"/>
     <variant file="neolithic/biped/gather_meat.xml"/>
     <variant file="neolithic/biped/gather_fruit_male.xml"/>
     <variant file="neolithic/biped/build_male.xml"/>

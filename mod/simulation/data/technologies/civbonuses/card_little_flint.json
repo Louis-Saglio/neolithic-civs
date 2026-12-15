@@ -18,18 +18,6 @@
 		{
 			"value": "ResourceGatherer/Rates/metal.ore",
 			"multiply": 0.9
-		},
-		{
-			"value": "ResourceGatherer/Rates/metal.chert",
-			"multiply": 0.9
-		},
-		{
-			"value": "ResourceGatherer/Rates/metal.obsidian",
-			"multiply": 0.9
-		},
-		{
-			"value": "ResourceGatherer/Rates/metal.radiolarite",
-			"multiply": 0.9
 		}
 	],
 	"affects": [

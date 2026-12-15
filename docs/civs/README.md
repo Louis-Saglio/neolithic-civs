@@ -23,8 +23,9 @@ gets fewer distinct pieces rather than invented ones.
 | Flint | `metal` (shown as "Flint") | weapons, elite units, advanced technologies |
 
 Flint keeps the engine code `metal`, so 0 A.D.'s AI and interface work
-unchanged; its supplies have subtypes (flint, chert, obsidian, radiolarite) so
-that an obsidian outcrop looks like one. Copper is not a resource: a culture
+unchanged. Its supplies have one subtype, `ore` (shown as Flint): a stone
+that a civilisation's design needs apart (obsidian, chert) becomes a subtype
+when that civilisation is built, with its own mines on the maps. Copper is not a resource: a culture
 that had it gets it as technologies and units of its own.
 
 ## Roles

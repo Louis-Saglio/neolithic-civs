@@ -9,7 +9,7 @@ points at a resource, and for `action-return-<code>` whenever one carrying a
 load points at a dropsite. A missing cursor is logged as "Can't load hotspot
 for cursor" and then crashes the engine in SDL, so every stone and flint
 subtype gets one (`simulation/data/resources/`: stone `rock`, `ruins`; flint
-`ore`, `chert`, `obsidian`, `radiolarite`, `ruins`).
+`ore`, `ruins`).
 
 Each cursor is drawn in 0 A.D.'s style: the small arrow of its cursors in the
 top left corner (taken from the installed game's `action-gather-rock`,
@@ -23,7 +23,6 @@ Files named as 0 A.D.'s (`action-gather-rock`, `-ore`, `-ruins`,
 
     action-gather-rock, action-return-stone          the Stone icon
     action-gather-ore, action-return-metal           the Flint icon
-    action-gather-chert, -obsidian, -radiolarite     the Flint icon in the colour of that stone
     action-gather-ruins                              Stone and Flint together (one subtype name for both resources)
     action-gather-shellfish                          0 A.D.'s fish cursor (the food subtype of the Cardial cockle beds)
 """
@@ -46,19 +45,12 @@ SIZE = 32
 # The vanilla cursor whose arrow and hotspot every cursor of the mod takes.
 ARROW_SOURCE = "action-gather-rock"
 
-CHERT = np.array([0.62, 0.50, 0.36])
-OBSIDIAN = np.array([0.20, 0.20, 0.26])
-RADIOLARITE = np.array([0.66, 0.28, 0.22])
-
 # Cursor of the mod: (picture, recolouring or None).
 CURSOR_SOURCES = {
     "action-gather-rock": ("stone", None),
     "action-return-stone": ("stone", None),
     "action-gather-ore": ("metal", None),
     "action-return-metal": ("metal", None),
-    "action-gather-chert": ("metal", CHERT),
-    "action-gather-obsidian": ("metal", OBSIDIAN),
-    "action-gather-radiolarite": ("metal", RADIOLARITE),
     "action-gather-ruins": ("stone+metal", None),
     # Shellfish (the Cardial cockle beds), a food subtype of the mod: 0 A.D.'s fish cursor.
     "action-gather-shellfish": ("vanilla:action-gather-fish", None),
