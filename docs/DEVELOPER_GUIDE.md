@@ -630,6 +630,22 @@ Pottery attack variants put their own tool there). A ranged attack variant
 empties the right hand only, as 0 A.D.'s archers do: the bow stays at
 `weapon_bow`.
 
+### Voices
+
+0 A.D. plays a unit's voice from `audio/voice/<lang>/civ/`, the language of
+its template's `Identity/Lang`, Greek without one (`Identity.GetLang`).
+`simulation/components/Identity_Lang.js` gives a unit of the three
+civilisations the language `neolithic_<civ>` instead, unless its template
+names one. Their languages are unknown, so `tools/build_voices.py` makes each
+voice from 0 A.D.'s recordings of another people played backwards: the
+voices, the rhythm and the tone of an order or a war cry stay, the words go.
+Linear Pottery takes the Latin speakers, Cucuteni–Trypillia the Persian
+ones (pitched up 5 %), the Yamnaya the Napatan ones (pitched down 6 %), so
+that the three sound apart. It writes every sound group the units play
+(`civ_male_attack`...), one Ogg clip per source clip; rerun it when a
+template plays a new group. `tools/check_assets.py` fails on a group or clip
+that is missing.
+
 ### Vehicles
 
 `tools/build_vehicles.py` writes the engine's binary files directly, since the

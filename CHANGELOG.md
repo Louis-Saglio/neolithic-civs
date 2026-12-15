@@ -4,6 +4,11 @@
 
 ### Added
 
+- Voices of the mod's own: the people of the three civilisations no longer
+  answer in 0 A.D.'s Ancient Greek. `tools/build_voices.py` plays 0 A.D.'s
+  Latin, Persian and Napatan recordings backwards (words of no known
+  language, a different speaker and pitch for each civilisation) and
+  `Identity_Lang.js` gives the units that language.
 - Linear Pottery: a Longhouse that upgrades shows the section it adds as a
   building site in three steps (the frame of posts and plates; rafters and
   walls going up; the roof half thatched and the walls closed), with the

@@ -24,6 +24,8 @@ Reports, against the installed public.zip plus mod/:
   - every map entity holding flint (0 A.D.'s metal; ruins aside) whose actor is not the mod's flint mine
   - every building of a playable civilisation with more research buttons than the research panel
     holds (ten; a technology that supersedes another of the list shares its button)
+  - every voice a unit of the three civilisations plays that is missing from its civilisation's language
+    (audio/voice/neolithic_<civ>/, tools/build_voices.py), and every clip such a voice lists
   - every loading-screen tip (mod/gui/reference/tips/tipfiles.json) that names a text or an image
     that is not the mod's own (a tip of 0 A.D. shows content the mod does not have), whose image is
     not 512 x 512 with the picture in its top 512 x 384 pixels, or whose title is not in capitals;
@@ -349,6 +351,37 @@ def check_research_panels(files: Files, missing: list[str]) -> None:
             )
 
 
+def check_voices(files: Files, missing: list[str]) -> None:
+    """Every voice a unit of the three civilisations plays exists in its civilisation's language
+    (audio/voice/neolithic_<civ>/, simulation/components/Identity_Lang.js), with every clip it lists."""
+    for path in sorted((MOD / "simulation/templates/units").rglob("*.xml")):
+        name = str(path.relative_to(MOD / "simulation/templates").with_suffix(""))
+        civ = name.split("/")[1]
+        if civ not in ANIMATED_CIVS:
+            continue
+        entity = template(files, name)
+        lang = entity.findtext("Identity/Lang") or f"neolithic_{civ}"
+        for phenotype in (entity.findtext("Identity/Phenotype") or "default").split():
+            for group in entity.findall("Sound/SoundGroups/*"):
+                sound = (group.text or "").strip().replace("{lang}", lang).replace("{phenotype}", phenotype)
+                if "{lang}" not in (group.text or "") or not sound:
+                    continue
+                if not exists_voice(files, f"audio/{sound}", missing):
+                    missing.append(f"voice audio/{sound} ({name})")
+
+
+def exists_voice(files: Files, path: str, missing: list[str]) -> bool:
+    if not files.exists(path):
+        return False
+    text = files.read(path)
+    found = re.search(r"<Path>([^<]+)</Path>", text)
+    folder = found.group(1).strip() if found else path.rsplit("/", 1)[0]
+    for clip in re.findall(r"<Sound>([^<]+)</Sound>", text):
+        if not files.exists(f"{folder}/{clip.strip()}"):
+            missing.append(f"sound {folder}/{clip.strip()} ({path})")
+    return True
+
+
 def check_tips(missing: list[str]) -> None:
     """The loading-screen tips: only the mod's own texts and images, in the size 0 A.D.'s tip frame draws."""
     from PIL import Image
@@ -448,6 +481,7 @@ def main() -> int:
     check_wall_sets(files, missing)
     check_flint_mines(files, missing)
     check_research_panels(files, missing)
+    check_voices(files, missing)
     check_tips(missing)
 
     for f in sorted([*MOD.rglob("*.xml"), *(REPO / "tools/harness/mod").rglob("*.xml")]):
