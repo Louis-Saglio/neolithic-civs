@@ -16,7 +16,9 @@ OUT = Path(__file__).resolve().parent.parent / "mod/art/actors/units/neolithic/y
 # The Mounted herder: 0 A.D.'s horse (the Celtic cavalry horse, which has the rider's prop point) with a
 # hide blanket and a rope rein, and a Yamnaya herder in the rider's animations, crook in hand. Unarmed: the
 # horse and the rider play idle, walk, run and death only (the two deaths share their ids, so that horse
-# and rider fall together).
+# and rider fall together). The horse's movement is 0 A.D.'s "Horse-Trot" variant under its own name: the
+# mane, tail, blanket and rein are props that play the variant of the same name, with the same animation
+# ids; under a name of its own they played another (the mane stayed put as the head went down).
 HORSE = """<?xml version="1.0" encoding="utf-8"?>
 <!-- Yamnaya Mounted herder: the horse (tools/make_yamnaya_art.py). -->
 <actor version="1">
@@ -37,15 +39,7 @@ HORSE = """<?xml version="1.0" encoding="utf-8"?>
     <variant file="quadraped/horse/beige.xml" frequency="1" name="beige"/>
   </group>
   <group>
-    <variant name="Herding" frequency="1">
-      <animations>
-        <animation file="quadraped/horse_idle_01.dae" name="Idle" id="idle1" frequency="10" speed="80"/>
-        <animation file="quadraped/horse_idle_02.dae" name="Idle" id="idle2" frequency="3" speed="80"/>
-        <animation file="quadraped/horse_idle_03.dae" name="Idle" id="idle3" frequency="3" speed="80"/>
-        <animation file="quadraped/horse_trot.dae" name="Walk" speed="7"/>
-        <animation file="quadraped/horse_gallop.dae" name="Run" speed="3"/>
-      </animations>
-    </variant>
+    <variant file="quadraped/base_horse_trot.xml" name="Horse-Trot" frequency="1"/>
     <variant file="quadraped/base_horse_death.xml"/>
     <variant file="quadraped/base_horse_run.xml"/>
   </group>
@@ -69,7 +63,7 @@ RIDER = """<?xml version="1.0" encoding="utf-8"?>
   <group>
 {skins}  </group>
   <group>
-    <variant name="Herding" frequency="1">
+    <variant name="Horse-Trot" frequency="1">
       <animations>
         <animation file="biped/rider/cavalry/generic/idle_relax_01.dae" name="Idle" id="idle1"
           frequency="10" speed="80"/>

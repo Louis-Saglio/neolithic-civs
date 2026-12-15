@@ -39,7 +39,7 @@
     </variant>
   </group>
   <group>
-    <variant name="Herding" frequency="1">
+    <variant name="Horse-Trot" frequency="1">
       <animations>
         <animation file="biped/rider/cavalry/generic/idle_relax_01.dae" name="Idle" id="idle1"
           frequency="10" speed="80"/>

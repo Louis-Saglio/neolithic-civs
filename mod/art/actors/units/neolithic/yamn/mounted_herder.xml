@@ -18,15 +18,7 @@
     <variant file="quadraped/horse/beige.xml" frequency="1" name="beige"/>
   </group>
   <group>
-    <variant name="Herding" frequency="1">
-      <animations>
-        <animation file="quadraped/horse_idle_01.dae" name="Idle" id="idle1" frequency="10" speed="80"/>
-        <animation file="quadraped/horse_idle_02.dae" name="Idle" id="idle2" frequency="3" speed="80"/>
-        <animation file="quadraped/horse_idle_03.dae" name="Idle" id="idle3" frequency="3" speed="80"/>
-        <animation file="quadraped/horse_trot.dae" name="Walk" speed="7"/>
-        <animation file="quadraped/horse_gallop.dae" name="Run" speed="3"/>
-      </animations>
-    </variant>
+    <variant file="quadraped/base_horse_trot.xml" name="Horse-Trot" frequency="1"/>
     <variant file="quadraped/base_horse_death.xml"/>
     <variant file="quadraped/base_horse_run.xml"/>
   </group>
