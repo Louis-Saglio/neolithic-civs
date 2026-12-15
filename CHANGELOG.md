@@ -318,6 +318,14 @@
 
 ### Fixed
 
+- `tools/run.py --validate` no longer hangs about one run in three: its grid
+  of one entity per template ran from player 1's civic centre towards the map
+  centre and, with the new templates, past the far edge when the centre stood
+  near the middle; a unit outside the map fails an engine assertion and the
+  game waits on its error dialog. The grid is now centred on the map and
+  sized to fit it. `tools/run.py` kills a game stopped on an engine error
+  dialog and fails with the assertion, and its `--timeout` now also stops a
+  game that prints nothing.
 - Petra no longer warns `unknown type in garrisonManager` for Archers inside
   a building: an Archer released from a broken Shelter wagon cleared the
   garrison type that Petra's defence had just given him. A support unit

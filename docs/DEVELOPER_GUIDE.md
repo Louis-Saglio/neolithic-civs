@@ -91,7 +91,10 @@ their order states, the resource they last carried, the units inside a
 holder that moves; under `dropsites` the resource supplies within 40 m of
 each dropsite other than a centre, and under `drops` the dropsite nearest to
 each unit gathering that takes what it carries) and ends the game after `--minutes`. The run exits non-zero on any engine
-error or warning, or a crash.
+error or warning, or a crash. An engine error dialog (a failed assertion)
+hangs a headless game: the run kills it a few seconds after the error and
+lists the assertion first among the errors; `--timeout` kills a game that
+prints nothing.
 
 ```sh
 tools/run.py                                          # Petra vs Petra, 30 min, mainland
@@ -153,6 +156,12 @@ and a few 30-minute games on different maps and seeds, all with 0 errors and
 - The simulation must stay deterministic: random numbers from the
   simulation's RNG, time from the simulation timer, never `Math.random` or
   the wall clock.
+- An entity with a `UnitMotion` placed outside the map, even for the one turn
+  before it is destroyed, fails an assertion in the engine's unit motion
+  (`CCmpUnitMotion_System.cpp`, `Move`) that freezes the game. Code that
+  places entities with `JumpTo` keeps them inside the map (the
+  `--validate` grid is centred on the map and sized to fit it); walking
+  units cannot leave it, as the pathfinder keeps them inside.
 
 ## New code
 

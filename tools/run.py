@@ -22,12 +22,15 @@ and make the exit code non-zero, as does an engine crash.
 """
 
 import argparse
+import contextlib
 import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -175,41 +178,77 @@ def main():
 
     started = time.monotonic()
     turns = 0
-    timed_out = False
+    # An engine error dialog (a failed assertion) hangs the game: the engine forks to show it
+    # with xmessage, waits for the fork, then asks on stdin. The run kills the game's process
+    # group (the fork included, which holds the output pipe) a few seconds after the error, or
+    # at once when the prompt is out; stdin is a pipe nobody writes to. SIGKILL, because
+    # answering "exit" aborts with a core dump. The watchdog kills a game that outlives
+    # --timeout even when it prints nothing.
+    dialog = []
+    timed_out = threading.Event()
     with subprocess.Popen(
         build_command(args),
         env=isolated_env(home),
         cwd=home,
+        stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
+        start_new_session=True,
     ) as proc:
         assert proc.stdout is not None
-        for line in proc.stdout:
-            if line.startswith("Turn "):
-                turns += 1
-                continue
-            log.write(line)
-            if line.startswith(("[NEOLITHIC-VALIDATE] ", "[NEOLITHIC-MECHANICS] ", "[CAMERA] ")):
-                print(line.rstrip(), flush=True)
-            if line.startswith("[NEOLITHIC] "):
-                payload = line[len("[NEOLITHIC] ") :]
-                report.write(payload)
-                report.flush()
-                if not args.quiet:
-                    print(summarise(json.loads(payload)), flush=True)
-            # A visual game stays open on its summary screen once over: close it.
-            if args.visual and line.startswith("[NEOLITHIC-END]"):
-                time.sleep(2)
-                proc.terminate()
-                proc.wait()
-                proc.returncode = 0
-                break
-            if time.monotonic() - started > args.timeout:
-                proc.kill()
-                timed_out = True
-                print("run: timeout", file=sys.stderr)
-                break
+
+        def kill(reason):
+            if proc.poll() is None:
+                if reason == "timeout":
+                    timed_out.set()
+                print(f"run: {reason}, game killed", file=sys.stderr, flush=True)
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(proc.pid, signal.SIGKILL)
+
+        watchdog = threading.Timer(args.timeout, kill, ["timeout"])
+        watchdog.daemon = True
+        watchdog.start()
+        try:
+            for line in proc.stdout:
+                if line.startswith("Turn "):
+                    turns += 1
+                    continue
+                log.write(line)
+                if line.startswith("Assertion failed") and not dialog:
+                    dialog.append(line.strip())
+                    # The prompt follows the call stack; kill anyway if it never comes.
+                    grace = threading.Timer(5, kill, ["engine error dialog"])
+                    grace.daemon = True
+                    grace.start()
+                elif dialog and len(dialog) < 2 and line.startswith("Location: "):
+                    dialog.append(line.strip())
+                if "Launch (D)ebugger, or (E)xit?" in line:
+                    if not dialog:
+                        dialog.append("engine error dialog")
+                    kill("engine error dialog")
+                    break
+                if line.startswith(("[NEOLITHIC-VALIDATE] ", "[NEOLITHIC-MECHANICS] ", "[CAMERA] ")):
+                    print(line.rstrip(), flush=True)
+                if line.startswith("[NEOLITHIC] "):
+                    payload = line[len("[NEOLITHIC] ") :]
+                    report.write(payload)
+                    report.flush()
+                    if not args.quiet:
+                        print(summarise(json.loads(payload)), flush=True)
+                # A visual game stays open on its summary screen once over: close it.
+                if args.visual and line.startswith("[NEOLITHIC-END]"):
+                    time.sleep(2)
+                    proc.terminate()
+                    proc.wait()
+                    proc.returncode = 0
+                    break
+        except BaseException:
+            # Ctrl-C or a crash of this script: the game runs in its own session, stop it too.
+            kill("interrupted")
+            raise
+        finally:
+            watchdog.cancel()
     elapsed = time.monotonic() - started
 
     errors = []
@@ -218,6 +257,8 @@ def main():
         text = interesting.read_text(errors="replace")
         entries = re.findall(r"(?:ERROR|WARNING)[^\n]*(?:\n(?!<p)[^\n]*)*", text)
         errors = [re.sub(r"<[^>]+>", "", entry).strip() for entry in entries]
+    if dialog:
+        errors.insert(0, "ENGINE ERROR DIALOG (game hung, killed): " + " ".join(dialog))
     (out / "errors.txt").write_text("\n".join(errors) + ("\n" if errors else ""))
     print(
         f"run: {turns} turns in {elapsed:.0f}s, exit {proc.returncode}, "
@@ -225,7 +266,7 @@ def main():
     )
     for error in errors[:40]:
         print("  " + error[:600])
-    failed = errors or timed_out or proc.returncode not in (0, None)
+    failed = errors or timed_out.is_set() or proc.returncode not in (0, None)
     return 1 if failed else 0
 
 

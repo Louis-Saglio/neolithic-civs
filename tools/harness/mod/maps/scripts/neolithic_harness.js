@@ -8,7 +8,7 @@
  * game after the set number of minutes. With "validate", it first creates
  * one entity of every listed template for player 1 and loads every
  * technology and aura and researches the mod's technologies, so that schema,
- * missing-file and modification errors of the whole mod show in one run (in a visual run they stay on the map). Settings: simulation/data/neolithic_harness.json
+ * missing-file and modification errors of the whole mod show in one run (on a grid around the map centre; in a visual run they stay on the map). Settings: simulation/data/neolithic_harness.json
  * (written by tools/run.py).
  */
 Trigger.prototype.NeolithicHarnessPlayerState = function(player)
@@ -221,15 +221,15 @@ Trigger.prototype.NeolithicHarnessEnd = function()
 Trigger.prototype.NeolithicHarnessValidate = function(data)
 {
 	const templates = data.templates;
-	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
-	const centre = cmpRangeManager.GetEntitiesByPlayer(1).find(entity =>
-		Engine.QueryInterface(entity, IID_Identity)?.HasClass("CivCentre"));
-	const origin = Engine.QueryInterface(centre, IID_Position).GetPosition2D();
 	const failed = [];
-	// A grid of 8 columns, 30 m apart, starting 50 m from the civic centre towards the map centre.
+	// A square grid centred on the map centre, 30 m apart, closer when the map is too small: it fits
+	// inside the circle inscribed in the map, whatever the number of templates and wherever the
+	// civic centres stand. An entity with a position outside the map makes the engine's unit motion
+	// fail an assertion in that turn (CCmpUnitMotion_System.cpp, Move), which hangs the game, even
+	// for an entity destroyed at the end of the turn.
 	const half = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetMapSize() / 2;
-	const forward = new Vector2D(half - origin.x, half - origin.y).normalize();
-	const side = forward.perpendicular();
+	const columns = Math.ceil(Math.sqrt(templates.length));
+	const spacing = Math.min(30, 1.2 * half / columns);
 	templates.forEach((template, index) => {
 		const entity = Engine.AddEntity(template);
 		if (entity == INVALID_ENTITY)
@@ -238,10 +238,11 @@ Trigger.prototype.NeolithicHarnessValidate = function(data)
 			return;
 		}
 		Engine.QueryInterface(entity, IID_Ownership)?.SetOwner(1);
-		const row = Math.floor(index / 8);
-		const column = index % 8 - 3.5;
-		const position = Vector2D.add(origin, Vector2D.mult(forward, 50 + 30 * row)).add(Vector2D.mult(side, 30 * column));
-		Engine.QueryInterface(entity, IID_Position)?.JumpTo(position.x, position.y);
+		const row = Math.floor(index / columns);
+		const column = index % columns;
+		Engine.QueryInterface(entity, IID_Position)?.JumpTo(
+			half + spacing * (column - (columns - 1) / 2),
+			half + spacing * (row - (columns - 1) / 2));
 		if (!data.keep)
 			Engine.DestroyEntity(entity);
 	});
