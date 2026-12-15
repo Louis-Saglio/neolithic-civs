@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Causeway: the opening of a plain ditch (its gate), 12 food, no garrison, no arrows,
-  health 875 (35 % of the parent's, as the long piece).
+  Causeway: the opening of a plain ditch, 12 food, no garrison, no arrows,
+  health 875 (35 % of the parent's, as the long piece). An open way that cannot be closed: no gate is
+  known at these enclosures (Cucuteni-Trypillia: causewayed enclosures of segmented pits, no gate in any
+  source; Yamnaya: ditches only). The wall set's gate piece, without 0 A.D.'s Gate component and
+  without the door's obstruction.
   Shared by the civilisations of the mod (docs/civs/cores.md, "Shared items").
 -->
 <Entity parent="template_structure_defensive_wall_gate">
@@ -13,6 +16,7 @@
       <stone>0</stone>
     </Resources>
   </Cost>
+  <Gate disable=""/>
   <Footprint>
     <Square width="27.0" depth="10.0"/>
     <Height>3.0</Height>
@@ -20,6 +24,9 @@
   <Health>
     <Max>875</Max>
   </Health>
+  <Identity>
+    <VisibleClasses datatype="tokens">-Gate</VisibleClasses>
+  </Identity>
   <Loot>
     <wood>0</wood>
     <stone>0</stone>
@@ -28,7 +35,7 @@
     <Obstructions>
       <Right width="8" depth="8" x="8" z="0"/>
       <Left width="8" depth="8" x="-8" z="0"/>
-      <Door width="8" depth="8" x="0" z="0"/>
+      <Door disable=""/>
     </Obstructions>
   </Obstruction>
   <StatusBars>

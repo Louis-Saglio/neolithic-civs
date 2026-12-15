@@ -7,7 +7,7 @@
     <Civ>tryp</Civ>
     <GenericName>Enclosure Ditch</GenericName>
     <SpecificName>Enclosure Ditch</SpecificName>
-    <Tooltip>Ring the settlement with a ditch and bank, with Causeways as gates. Costs food and wood (the labour of digging). Attacks from the ditch side do half damage: lay it with the ditch toward the enemy (drag the other way to turn it).</Tooltip>
+    <Tooltip>Ring the settlement with a ditch and bank, with Causeways as the ways in. Costs food and wood (the labour of digging). Attacks from the ditch side do half damage: lay it with the ditch toward the enemy (drag the other way to turn it).</Tooltip>
     <Icon>structures/tryp/ditch_medium.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>

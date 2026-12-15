@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Causeway (section 4): the gate of the Enclosure Ditch, the causeway of the cores.
+  Causeway (section 4): the opening of the Enclosure Ditch, the causeway of the cores.
 -->
 <Entity parent="template_core_causeway">
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Causeway</GenericName>
     <SpecificName>Causeway</SpecificName>
-    <Tooltip>The gate of the Enclosure Ditch: lets own and allied units through; can be locked.</Tooltip>
+    <Tooltip>The way through the Enclosure Ditch: open to everyone, it cannot be closed.</Tooltip>
     <History>An undug strip between two ditch segments, the way into the enclosure.</History>
     <Classes datatype="tokens">Ditch</Classes>
     <Icon>structures/tryp/causeway.png</Icon>

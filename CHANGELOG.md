@@ -200,6 +200,9 @@
 
 ### Changed
 
+- Cucuteni–Trypillia and Yamnaya: the Causeway is an opening that cannot be
+  closed (no gate is known at these enclosures); it showed open while
+  locked.
 - Field workers spread over the field and move about it while they work,
   instead of standing in a knot at the corner nearest the dropsite; the
   harvest is unchanged.
