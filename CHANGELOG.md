@@ -129,6 +129,12 @@
 
 ### Changed
 
+- The loading screen quotes archaeologists instead of 0 A.D.'s ancient
+  authors: twenty sentences from the sources of the research dossiers
+  (Linear Pottery wells, adzes and graves; the Trypillia mega-sites, houses
+  and cattle; Yamnaya camps, graves and wagons), each with its author and
+  title (`gui/text/quotes.txt`, checked by `tools/check_assets.py`).
+
 - People of the three civilisations look varied and their classes distinct
   from the game's camera. Each class has its own garment and colour mass
   (pale linen or flax, hide vests on bare arms, hair-on skins, painted bare

@@ -27,7 +27,8 @@ Reports, against the installed public.zip plus mod/:
   - every loading-screen tip (mod/gui/reference/tips/tipfiles.json) that names a text or an image
     that is not the mod's own (a tip of 0 A.D. shows content the mod does not have), whose image is
     not 512 x 512 with the picture in its top 512 x 384 pixels, or whose title is not in capitals;
-    every tip text of the mod that no tip lists
+    every tip text of the mod that no tip lists; the loading screen's quotes (gui/text/quotes.txt) that are
+    not the mod's own or lack an attribution
   - every XML file of mod/ and of the harness with a double hyphen inside a comment
 A missing cursor crashes the game in SDL minutes in; a missing icon or actor
 only logs an error; an XML comment with a double hyphen makes the whole file
@@ -381,6 +382,15 @@ def check_tips(missing: list[str]) -> None:
     for path in sorted(texts.glob("*.txt")):
         if path.name not in listed:
             missing.append(f"tip text {path.name} is not listed in tipfiles.json")
+    # The quotes over the loading screen's progress bar (gui/loading/QuoteDisplay.js reads this file).
+    quotes = MOD / "gui/text/quotes.txt"
+    if not quotes.exists():
+        missing.append("gui/text/quotes.txt: 0 A.D.'s historical quotes would show on the loading screen")
+    else:
+        for number, line in enumerate(quotes.read_text().splitlines(), 1):
+            if line and not re.fullmatch(r"“[^\n]+” \\n— [^\n]+", line):
+                missing.append(f"gui/text/quotes.txt line {number}: “quote” \\n— attribution")
+
 
 def main() -> int:
     files = Files()

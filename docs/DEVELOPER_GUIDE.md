@@ -38,6 +38,7 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
   gui/reference/structree/   structure tree fix: each technology of a wall set once
   gui/reference/tips/        loading-screen and "Tips and Tricks" tips: tipfiles.json and texts/ (the mod's own tips)
     (art/textures/ui/tips/   their images)
+  gui/text/quotes.txt        the loading screen's quotes: archaeologists' sentences from the dossiers' sources
 tools/                       development tools (below)
   harness/mod/               test-only mod: reports and ends headless games
 docs/                        design, civilisation designs, research dossiers, guides
@@ -318,6 +319,15 @@ not the mod's, an image of another size or with a transparent picture, a title
 not in capitals, and a text that no tip lists. To see a tip in game, start any
 game (the loading screen) or run `tools/art-preview/preview.py ... --page
 page_tips.xml`.
+
+Over the progress bar, the loading screen shows one quote drawn from
+`gui/text/quotes.txt` (`gui/loading/QuoteDisplay.js`, one quote per line).
+0 A.D.'s file holds quotes of ancient authors (Aeschylus, Caesar...); the mod
+replaces it by path with sentences of the archaeologists whose work the
+research dossiers cite, each from a source the dossier read and with its
+author and title: `“quote” \n— attribution`, `\[` for a bracket (the GUI's
+text tags). `tools/check_assets.py` fails when the file is missing or a line
+lacks its attribution.
 
 ## Art
 
