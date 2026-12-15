@@ -284,6 +284,7 @@ Each line says what the sources show; "not attested" means no source read for th
 | **Weaving, textile fibre** | Present as tools and plants (flax, spindle whorls, loom weights at Herxheim), but no textile survives | [34][20][35] |
 | **Bow and arrow** | **Present as arrowheads and arrow wounds**; bows themselves not preserved | [1][22] |
 | **Sling** | Not attested; clay pellets at Herxheim debated | [20] |
+| **Spear-thrower, javelin** | Not attested. The spear-thrower is read as gone from Europe since the end of the Magdalenian [45]; LBK wells preserved wood, cord and bark but no weapon [3][4] | [45][3][4] |
 | **Boats and sails** | No LBK boat find in sources read; sails not attested (a general survey says that for millennia travel was on foot or by water) | [34][3] |
 | **Writing** | Absent; no source reports signs | (absence of any report in sources read) |
 | **Stone axe blades** | Absent per the Dutch study ("the absence of stone axe blades"); the hafted adze does the felling; perforated adzes are rare | [30] |
@@ -376,3 +377,4 @@ All fetched and read. Numbers are those cited above. Quality flags: [7], [39] ar
 [42] https://eprints.whiterose.ac.uk/id/eprint/216538/1/s41598-024-69208-7.pdf — Petřík et al. 2024, Technology and provenience of the oldest pottery in the northern Pannonian Basin, Scientific Reports
 [43] https://ora.ox.ac.uk/objects/uuid:ec5a3286-4e2b-4ea8-a9eb-f41cd1affbba/files/me2a29678b01a848ddb615e241d90d515 — Bogaard, Jacomet & Schibler, Towards an integrated bioarchaeological perspective on the central European Neolithic (Oxford ORA preprint)
 [44] https://www.biorxiv.org/content/10.1101/2025.03.24.644985v1.full-text — Long-term hunter-gatherer continuity in the Rhine-Meuse region was ... (bioRxiv preprint 2025)
+[45] https://hal.science/hal-03711973v1/file/2022_Petillon_Cattelain_Arheologia.pdf — Pétillon & Cattelain 2022, Experimental evidence of spear-thrower usage in the Late Upper Palaeolithic (Upper Magdalenian) from Isturitz, Arheologia (introduction: the classical reading of a spear-thrower replaced by the bow)

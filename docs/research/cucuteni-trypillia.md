@@ -197,7 +197,8 @@ Checked against the sources above. "Not attested" means absent from the sources 
 | Draught animals | **Present**: cattle (traction pathologies) [7] |
 | Domestic horse; riding; cavalry | **Not demonstrated**: horse "possibly domesticated", pack use suggested by one source only [11]; riding not attested. No cavalry *(DESIGN rule)* |
 | Bow and arrow | Flint arrowheads attested (few) [24]; *(hypothesis: bow, as arrowheads imply a bow in use)* |
-| Sling | **Not attested** in sources read |
+| Sling | **Not attested** as such; at Nebelivka three fired clay balls (2.8–3.5 cm) that the excavators say "could have been used as sling bullets or for throwing at stray animals to bring them back into line" [31] *(a possibility, best read as a herding tool)* |
+| Spear-thrower | **Unknown**: no find and no waterlogged site to weigh its absence |
 | Spear/dart | Flint points listed by Videiko [11] *(interpretive)* |
 | Shield, armour, helmet, siege engines | **Not attested** |
 | Boats, sail | **Not attested** (rivers were fished [11]); sails absent |
@@ -275,3 +276,4 @@ All fetched and read in this session (December 2026). "Abstract only" means the 
 28. "House-burning as a form of prehistoric potlatching." *World Archaeology* 2026. https://www.tandfonline.com/doi/full/10.1080/00438243.2026.2698767 (abstract and introduction)
 29. Gaydarska, B. 2019. "The pilgrimage model for Trypillia mega-sites: the case of Nebelivka, Ukraine." In *Digging in the past of Old Europe*. https://www.academia.edu/41202814/ (abstract only)
 30. Chapman, J., Gaydarska, B., Nebbia, M. 2019. "The Origins of Trypillia Megasites." *Frontiers in Digital Humanities* 6:10. https://www.frontiersin.org/journals/digital-humanities/articles/10.3389/fdigh.2019.00010/full
+31. Gaydarska, B., Nebbia, M., Chapman, J. et al. *The Finds*, chapter 5 of the Nebelivka project volume (clay balls, projectile points). https://eprints.gla.ac.uk/245088/1/245088.pdf

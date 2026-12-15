@@ -58,6 +58,12 @@ be reconstructed by reasoned hypothesis, as thought experiments.
   for instance) may enter a civilisation, marked as debated in its design; what
   the sources show absent, or give good reason to think absent, is what stays
   out. A debated element leaves if later work shows it did not exist.
+- **Unfound is not absent.** Gear that leaves few traces (wood, cord, hide)
+  may enter a civilisation whose culture plausibly had it, marked as a
+  hypothesis in its design, even when no find attests it. Its absence weighs
+  as evidence where comparable perishable things were preserved and it was
+  not: wetland sites that kept bows and arrow shafts but no spear-thrower,
+  for instance.
 - **The same standard for every culture**, wherever and whenever it lived:
   historical fidelity, no more and no less.
 - **Looks are the main difference** from 0 A.D. and the main work: every unit

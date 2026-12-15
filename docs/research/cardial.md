@@ -307,9 +307,18 @@ cheese strainer comes from Niuet, 3rd millennium BC, outside the window [29].)
   second has two notches at the nock; the longest fragment is 1,050 mm) [6];
   **arrows** tipped with boxwood, dogwood, bone, or geometric flint tips [6];
   transverse **trapezoidal arrowheads** at Peiro Signado (Impressa) [22];
-  wooden javelins and arrow shafts at La Draga [10]; wooden pointed shafts and
-  bone spears [6]. No sword, dagger or shield is reported. *Clubs, slings,
-  stones, spear-throwers: no evidence either way.*
+  wooden javelins and arrow shafts at La Draga [10] (six smoothed boxwood
+  tips, 12 to 52.3 cm long, that the excavators "tentatively identified" as
+  lance or javelin heads [35]); wooden pointed shafts and bone spears [6]. No
+  sword, dagger or shield is reported. *Clubs, slings, stones: no evidence
+  either way*; La Draga kept bast ropes and cords [35] but no sling is
+  reported, and a sling is not recognisable in a cord fragment.
+  **Spear-thrower: absence that counts.** La Draga preserved more than 200
+  wooden artefacts, bows of yew and arrow shafts [35][36], and no
+  spear-thrower is reported; in Europe the spear-thrower is a device of the
+  Upper Palaeolithic, read as replaced by the bow at the end of the
+  Magdalenian [37], and the Swiss lake dwellings, with thousands of hunting
+  artefacts preserved, give only rare and uncertain hooked candidates [38].
 - **Bow function.** The excavators say hunting was minor at La Draga and argue
   that bows may have had social meaning, "social values and resource
   acquisition", rather than subsistence [6]. Only 22 European Neolithic bows
@@ -582,3 +591,7 @@ All were fetched and read (full text or the abstract/record as noted).
 32. Cruz Berrocal M. 2012, *The Early Neolithic in the Iberian Peninsula and the Western Mediterranean: a review of the evidence on migration*, J. World Prehistory 25 (abstract). <https://www.semanticscholar.org/paper/The-Early-Neolithic-in-the-Iberian-Peninsula-and-A-Berrocal/67381825b5c8b17c01d38969b8319b1f282f31ed>
 33. *Obsidian at the Maddalena di Muccia (Marche, Central Italy) Archaeological Site*, Heritage 9(2). <https://www.mdpi.com/2571-9408/9/2/83>
 34. Piqué R. et al., *The production and use of cordage at the early Neolithic site of La Draga*, Quaternary International (abstract). <https://www.sciencedirect.com/science/article/abs/pii/S1040618215300690>
+35. Bosch À., Chinchilla J., Tarrús J. et al. 2008, *La Draga (Banyoles, Catalonia), an Early Neolithic Lakeside Village in Mediterranean Europe*, Catalan Historical Review 1 (section on wooden objects). <https://publicacions.iec.cat/repository/pdf/00000064/00000048.pdf>
+36. Generalitat de Catalunya, *La Draga*, heritage page (wooden tools: bows, javelins, digging sticks). <https://patrimoni.gencat.cat/en/collection/la-draga>
+37. Pétillon J.-M., Cattelain P. 2022, *Experimental evidence of spear-thrower usage in the Late Upper Palaeolithic (Upper Magdalenian) from Isturitz*, Arheologia 2022(2) (introduction). <https://hal.science/hal-03711973v1/file/2022_Petillon_Cattelain_Arheologia.pdf>
+38. Ramseyer D. 2000, *Les armes de chasse néolithiques des stations lacustres et palustres suisses*, Anthropologie et Préhistoire 111: 130–142. <https://biblio.naturalsciences.be/associated_publications/anthropologica-prehistorica/anthropologie-et-prehistoire/ap-111/ap111_130-142.pdf>
