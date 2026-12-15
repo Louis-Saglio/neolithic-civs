@@ -49,3 +49,10 @@ the reference the art is checked against.
 14. **Visual references**: links to photographs, drawings and reconstructions
     (museum collections, site reports) useful to artists.
 15. **Sources**.
+
+## Language and music
+
+[language-and-music/](language-and-music/) holds a companion dossier per
+culture on its language (identity, sounds, vocabulary where any is
+reconstructed) and its music (instruments found, recordings), under the same
+rules. It is the ground for the civilisation's voices and music.

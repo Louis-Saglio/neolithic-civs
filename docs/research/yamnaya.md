@@ -186,7 +186,7 @@ Each line is checked against sources read; "no evidence" means not found in them
 - **Social structure.** Single chiefs, or lineage heads? Kurgan size does not always track grave wealth [4]. No evidence for hereditary elites other than the rare rich grave; Kaiser warns of the paucity of evidence [2].
 - **Violence.** Section 7: no consensus.
 - **Women's roles.** Genetics suggests flexible incorporation of outsiders by the North Pontic peoples [21], but gender division of labour is not documented here.
-- **Language/ritual.** Indo-European links are inference from linguistics and are not used here.
+- **Language/ritual.** Indo-European links are inference from linguistics and are not used here; the language is treated in [language-and-music/yamnaya.md](language-and-music/yamnaya.md).
 
 ## 13. Distinctive traits
 
