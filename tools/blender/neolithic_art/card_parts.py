@@ -710,7 +710,7 @@ def tall_pole(b: MeshBuilder, atlas: Atlas, x: float, y: float, height: float = 
     u0, v0, u1, v1 = atlas.uv("hide", 0.05, 0.05, 0.95, 0.95)
 
     def skin(s: float, t: float) -> tuple[float, float, float]:
-        sway = 0.25 * math.sin(math.pi * t) * math.sin(math.pi * s * 2 + seed)
+        sway = 0.12 * math.sin(math.pi * t) * (1 + 0.3 * math.sin(math.pi * s * 2 + seed))
         return x - 1.4 + 2.8 * s, y + sway, bar - 0.1 - t * 3.4 * (1 - 0.2 * abs(2 * s - 1))
 
     b.grid(skin, 5, 4, (u0, v0, u1, v1), smooth=("polehide", seed))
@@ -790,8 +790,9 @@ def awning(
         return place(((s - 0.5) * (width + 1.0), y, z))
 
     tiles = max(1, round(width / 4.0))
+    thick = 0.4  # a layer of reed bundles, thick enough to read from the game camera
     b.grid(
-        lambda s, t: roof(s, t, 0.12),
+        lambda s, t: roof(s, t, thick),
         4 * tiles,
         3,
         lambda i, j: _tiled(atlas, "thatch", i, 4, 0.1 + j * 0.25, 0.35 + j * 0.25),
@@ -804,10 +805,22 @@ def awning(
             s0, s1 = i / (4 * tiles), (i + 1) / (4 * tiles)
             _quad(
                 b,
-                [roof(s0, t), roof(s1, t), roof(s1, t, 0.12), roof(s0, t, 0.12)],
+                [roof(s0, t), roof(s1, t), roof(s1, t, thick), roof(s0, t, thick)],
                 atlas.uv("butts", 0.0, 0.0, 0.25, 1.0),
                 outward_from=place((0.0, -side * 10.0, front)),
             )
+    for s_edge in (0.0, 1.0):  # the ends of the layer
+        for j in range(3):
+            t0, t1 = j / 3, (j + 1) / 3
+            _quad(
+                b,
+                [roof(s_edge, t0), roof(s_edge, t1), roof(s_edge, t1, thick), roof(s_edge, t0, thick)],
+                atlas.uv("butts", 0.3, 0.0, 0.55, 1.0),
+                outward_from=place(((0.5 - s_edge) * 10.0 * width, 0.0, front)),
+            )
+    # A roll of reed bound along the front edge.
+    edge = [roof(k / 8, 1.0, thick * 0.6) for k in range(9)]
+    b.tube(edge, [0.26] * 9, 7, atlas.uv("ridge"), cap=atlas.uv("ridge", 0.0, 0.0, 0.2, 0.3), seed=seed)
 
 
 def shed(
