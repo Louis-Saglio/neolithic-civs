@@ -15,6 +15,9 @@
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_ditch_end</SpawnEntityOnDeath>
+  </Health>
   <VisualActor>
     <Actor>structures/neolithic/tryp/ditch_end.xml</Actor>
     <FoundationActor>structures/neolithic/tryp/fndn_ditch_end.xml</FoundationActor>

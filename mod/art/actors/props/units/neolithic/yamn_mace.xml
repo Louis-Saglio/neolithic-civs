@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="copper_club" frequency="1">
+      <mesh>props/neolithic/copper_club.dae</mesh>
+      <textures>
+        <texture file="props/neolithic/lbk_tools.png" name="baseTex"/>
+        <texture file="props/neolithic/lbk_tools_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant name="porphyrite_mace" frequency="1">
+      <mesh>props/neolithic/porphyrite_mace.dae</mesh>
+      <textures>
+        <texture file="props/neolithic/lbk_tools.png" name="baseTex"/>
+        <texture file="props/neolithic/lbk_tools_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>no_trans_norm_spec.xml</material>
+</actor>

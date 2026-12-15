@@ -25,7 +25,7 @@
   <Identity>
     <GenericName>Dart thrower</GenericName>
     <Classes datatype="tokens">Runner</Classes>
-    <Icon>units/germ/infantry_javelineer.png</Icon>
+    <Icon>units/tryp/infantry_dart.png</Icon>
   </Identity>
   <Loot>
     <wood>4</wood>

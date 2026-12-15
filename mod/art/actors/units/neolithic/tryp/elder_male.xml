@@ -7,6 +7,7 @@
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/grey_tryp_male.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/copper_necklace.xml"/>
+        <prop attachpoint="sheath_L" actor="props/units/neolithic/painted_vessel.xml"/>
         <prop attachpoint="weapon_R" actor="props/units/neolithic/staff.xml"/>
         <prop attachpoint="root" actor="units/neolithic/tryp/capes/elder_male.xml"/>
       </props>

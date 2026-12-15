@@ -206,12 +206,38 @@ for name, length in PIECES.items():
         ),
     ]
 
+
+def build_causeway_ruin(atlas):
+    """The Causeway's banks slumped either side of the way in, one horned post fallen, the other a stump."""
+    b = MeshBuilder()
+    for sx in (-1, 1):
+        x0, x1 = sorted((sx * GAP, sx * CAUSEWAY / 2))
+        bank(b, atlas, x0, x1, (0.4, -1.6, -2.6, -4.8), 1.2, seed=2040 + sx, ends=(sx > 0, sx < 0))
+    b.post((GAP + 0.6, 0.2, 0.0), 1.6, 0.3, 8, atlas.uv("charred"), top_radius=0.26, seed=2043)
+    b.beam((-GAP - 0.6, 0.6, 0.3), (-GAP - 0.4, 5.6, 0.25), 0.26, 7, atlas.uv("charred"))
+    b.prop_point("smoke", (0.0, -2.0, 1.0))
+    b.prop_point("embers", (-GAP - 0.5, 3.0, 0.4))
+    return b
+
+
 GROUNDS["tryp_causeway_ground"] = Ground(
     "tryp_causeway_ground", CAUSEWAY + 2.0, DEPTH, paint_ditch(CAUSEWAY, gap=GAP, segments=True), pixels_per_metre=14.0
 )
 GROUNDS["tryp_ditch_end_ground"] = Ground(
     "tryp_ditch_end_ground", END + 2.0, DEPTH, paint_ditch(END, stop=0.4), pixels_per_metre=16.0
 )
+GROUNDS["tryp_causeway_rubble_ground"] = Ground(
+    "tryp_causeway_rubble_ground",
+    CAUSEWAY + 2.0,
+    DEPTH,
+    paint_ditch(CAUSEWAY, gap=GAP, segments=True, scorch=True),
+    pixels_per_metre=12.0,
+)
+GROUNDS["tryp_ditch_end_rubble_ground"] = Ground(
+    "tryp_ditch_end_rubble_ground", END + 2.0, DEPTH, paint_ditch(END, stop=0.4, scorch=True), pixels_per_metre=14.0
+)
+MESHES["tryp_causeway_rubble"] = build_causeway_ruin
+MESHES["tryp_ditch_end_rubble"] = build_piece_ruin(END, 2030)
 MESHES["tryp_causeway"] = build_causeway
 MESHES["fndn_tryp_causeway"] = build_piece_foundation(CAUSEWAY)
 MESHES["tryp_ditch_end"] = build_end
@@ -246,6 +272,20 @@ ACTORS += [
         kind="foundation",
         ground=GROUNDS["tryp_ditch_end_ground"],
         comment="Foundation of a ditch end.",
+    ),
+    Actor(
+        "tryp/causeway_rubble",
+        "tryp_causeway_rubble",
+        kind="rubble",
+        ground=GROUNDS["tryp_causeway_rubble_ground"],
+        comment="Ruin of the Causeway: the banks slumped, a horned post fallen.",
+    ),
+    Actor(
+        "tryp/ditch_end_rubble",
+        "tryp_ditch_end_rubble",
+        kind="rubble",
+        ground=GROUNDS["tryp_ditch_end_rubble_ground"],
+        comment="Ruin of a ditch end: the bank slumped.",
     ),
 ]
 

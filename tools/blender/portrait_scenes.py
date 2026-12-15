@@ -51,6 +51,7 @@ EXTRA = {
     "units/yamn/champion_dagger": "bust",
     "units/yamn/pack_dog": "animal",
     "units/yamn/cavalry_herder": "animal",
+    "units/yamn/sheep": "animal",
     # The people of Cucuteni-Trypillia and Yamnaya, each class and rank its own actor (tools/build_actors.py).
     **{
         f"units/{civ}/{stem}": "bust"
@@ -108,6 +109,7 @@ EXTRA_STRUCTURES = tuple(
         "central_place",
         "stela",
         "kurgan",
+        "stock_pen",
     )
 )
 

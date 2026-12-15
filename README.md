@@ -12,8 +12,9 @@ Playable civilisations, against a human or against 0 A.D.'s AI:
 house-builders of the largest settlements of their time, and the **Yamnaya**
 (Pontic–Caspian steppe, 3300–2600 BC), herders without fields who live from
 their herds and wagons. The others are at the research and design stage. The
-buildings of the three are the mod's own models; some animals are still
-0 A.D.'s.
+buildings, people, livestock, voices and tips of the three are the mod's
+own; the horse, wild animals and generic interface and sounds are 0 A.D.'s
+(`docs/DEVELOPER_GUIDE.md`, "What is borrowed from 0 A.D.").
 
 ## Quick start
 

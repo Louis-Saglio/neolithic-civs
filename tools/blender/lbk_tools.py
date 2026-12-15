@@ -41,6 +41,11 @@ the actors of `art/actors/props/units/neolithic/` (tools/build_actors.py):
 | smith_hammer   | the Pershin hero's heavy stone hammer on a short haft            | weapon_R      |
 | mould_belt     | a two-piece stone mould for a sleeved axe, bound, at the hip     | sheath_L      |
 | gold_rings     | two gold hair rings at the temples (the Chief of Utyevka)        | helmet        |
+| copper_club_hero | the Kutuluk club drawn larger still, for the hero              | weapon_R      |
+| porphyrite_mace | pear-shaped head of dark green porphyrite on a stout haft (Yamnaya) | weapon_R    |
+| torch          | birch-bark torch, burning (the Keeper of the House Fire)         | weapon_R      |
+| figurine       | a painted clay figurine of a woman (the Keeper)                  | weapon_L      |
+| painted_vessel | a small painted pot on a cord at the hip (the Trypillia Healer)  | sheath_L      |
 
 Sources: docs/civs/linear-pottery.md section 14 and its dossier (section 4.3
 for the ornaments of the Vedrovice graves, 6.1 for adzes and the disc mace):
@@ -107,6 +112,7 @@ NAMES = [
     "copper",
     "fleece",
     "gold",
+    "painted",
 ]
 REGIONS = {name: (6 + (i % 5) * 101, 6 + (i // 5) * 101, 88, 88) for i, name in enumerate(NAMES)}
 
@@ -237,6 +243,22 @@ def gold(h: int, w: int, seed: int = 367) -> Painted:
     return Painted(np.clip(rgb, 0, 1), tone * 0.3 + grains)
 
 
+def painted_pottery(h: int, w: int, seed: int = 369) -> Painted:
+    """Cucuteni-Trypillia painted pottery: a buff-white slip, bands of red-brown spirals between black lines,
+    laid round the pot (u runs round it, v up it)."""
+    tone = fbm((h, w), beta=2.2, seed=seed)
+    u = np.linspace(0, 1, w)[None, :] * np.ones((h, 1))
+    v = np.linspace(0, 1, h)[:, None] * np.ones((1, w))
+    rgb = mix(hex_rgb("#D8C7A4"), hex_rgb("#EFE3C6"), np.clip(tone * 1.2, 0, 1))
+    band = np.abs(v - 0.5) < 0.2
+    swirl = np.abs(np.sin(u * 2 * np.pi * 3 + np.sin(v * 2 * np.pi * 2.5) * 1.6)) < 0.32
+    rgb = mix(rgb, hex_rgb("#8E3A22"), (band & swirl)[..., None] * 0.9)
+    for edge in (0.28, 0.72, 0.12, 0.88):
+        line = np.abs(v - edge) < 0.025
+        rgb = mix(rgb, hex_rgb("#231A14"), line[..., None] * 0.9)
+    return Painted(np.clip(rgb, 0, 1), tone * 0.2)
+
+
 def paint(atlas: Atlas) -> None:
     for name, painted in [
         ("wood", materials.grain_wood(*atlas.size_of("wood"), seed=121)),
@@ -263,6 +285,7 @@ def paint(atlas: Atlas) -> None:
         ("fleece", fleece(*atlas.size_of("fleece"))),
         ("copper", copper(*atlas.size_of("copper"))),
         ("gold", gold(*atlas.size_of("gold"))),
+        ("painted", painted_pottery(*atlas.size_of("painted"))),
     ]:
         atlas.paint(name, painted, wrap_x=True, wrap_y=True)
 
@@ -821,23 +844,23 @@ def crook(atlas: Atlas) -> MeshBuilder:
 
 def dagger(atlas: Atlas) -> MeshBuilder:
     """A tanged copper dagger: a leaf-shaped blade with a raised midrib, its tang in a wooden grip bound
-    with cord. About 22 cm, drawn twice as large so that the blade shows at the game's distance, the blade
-    towards +Z."""
+    with cord. About 22 cm, drawn two and a half times as large so that the blade shows at the game's distance,
+    the blade towards +Z."""
     b = MeshBuilder()
-    haft(b, atlas, [(0, 0, -0.08), (0, 0, 0.0), (0, 0, 0.09)], [0.017, 0.018, 0.019], seed=86)
-    lashing(b, atlas, (0, 0, 0.0), "z", 0.02, 3, 0.025, thickness=0.005)
-    blade = [(0, 0, 0.085), (0, 0, 0.13), (0, 0, 0.23), (0, 0, 0.34), (0, 0, 0.43)]
+    haft(b, atlas, [(0, 0, -0.09), (0, 0, 0.0), (0, 0, 0.1)], [0.019, 0.02, 0.021], seed=86)
+    lashing(b, atlas, (0, 0, 0.0), "z", 0.022, 3, 0.027, thickness=0.005)
+    blade = [(0, 0, 0.095), (0, 0, 0.15), (0, 0, 0.28), (0, 0, 0.42), (0, 0, 0.54)]
     b.tube(
         blade,
-        [(0.042, 0.008), (0.047, 0.008), (0.039, 0.007), (0.022, 0.005), (0.002, 0.001)],
+        [(0.055, 0.009), (0.062, 0.009), (0.051, 0.008), (0.029, 0.006), (0.002, 0.001)],
         8,
         atlas.uv("copper"),
         up=(0, 1, 0),
         cap=atlas.uv("copper", 0.2, 0.2, 0.8, 0.8),
     )
     b.tube(  # the midrib, standing out on both faces
-        [(0, 0, 0.09), (0, 0, 0.28), (0, 0, 0.4)],
-        [(0.008, 0.012), (0.007, 0.011), (0.002, 0.004)],
+        [(0, 0, 0.1), (0, 0, 0.35), (0, 0, 0.5)],
+        [(0.01, 0.014), (0.009, 0.013), (0.002, 0.004)],
         6,
         atlas.uv("copper", 0.4, 0.4, 0.6, 0.6),
         up=(0, 1, 0),
@@ -1302,11 +1325,12 @@ def copper_club(atlas: Atlas) -> MeshBuilder:
 
 def smith_hammer(atlas: Atlas) -> MeshBuilder:
     """A smith's heavy stone hammer (Lebedi I, research section 6): an egg-shaped cobble, grooved and lashed
-    across a short haft, drawn large."""
+    across a short haft, drawn very large (a head of 37 cm) so that it reads as the hero's sign at the game's
+    distance."""
     b = MeshBuilder()
-    haft(b, atlas, [(0, 0, -0.08), (0, 0, 0.12), (0, 0, 0.32)], [0.018, 0.019, 0.02], seed=14, region="oak")
-    lump(b, atlas, "cobble", (0.03, 0.0, 0.34), (0.26, 0.15, 0.13), seed=15, axis=(1, 0, 0), sides=9)
-    lashing(b, atlas, (0.0, 0.0, 0.34), "z", 0.075, 2, 0.04, thickness=0.006)
+    haft(b, atlas, [(0, 0, -0.1), (0, 0, 0.16), (0, 0, 0.44)], [0.024, 0.025, 0.027], seed=14, region="oak")
+    lump(b, atlas, "cobble", (0.04, 0.0, 0.47), (0.37, 0.21, 0.19), seed=15, axis=(1, 0, 0), sides=9)
+    lashing(b, atlas, (0.0, 0.0, 0.47), "z", 0.105, 2, 0.055, thickness=0.008)
     return b
 
 
@@ -1344,6 +1368,117 @@ def gold_rings(atlas: Atlas) -> MeshBuilder:
             for a in np.linspace(0, 3 * math.pi, 24)
         ]
         b.tube(coil, [0.006] * len(coil), 6, atlas.uv("gold"), seed=99 + k)
+    return b
+
+
+def copper_club_hero(atlas: Atlas) -> MeshBuilder:
+    """The hero's copper club, drawn larger than the Mace-bearers' (0.95 m, a thick bar swelling to its
+    striking end), so that the copper shows on one man at the game's distance."""
+    b = MeshBuilder()
+    path = [(0, 0, -0.1), (0, 0, 0.0), (0, 0, 0.3), (0, 0, 0.66), (0, 0, 0.86), (0, 0, 0.95)]
+    b.tube(
+        path,
+        [(0.024, 0.018), (0.026, 0.02), (0.034, 0.025), (0.048, 0.034), (0.054, 0.038), (0.018, 0.013)],
+        4,
+        atlas.uv("copper"),
+        up=(0, 1, 0),
+        cap=atlas.uv("copper", 0.3, 0.3, 0.7, 0.7),
+    )
+    lashing(b, atlas, (0, 0, -0.04), "z", 0.03, 4, 0.02, thickness=0.006)
+    return b
+
+
+def porphyrite_mace(atlas: Atlas) -> MeshBuilder:
+    """A mace head of dark green porphyrite from the Caucasus (research section 7, Kalmykia): pear-shaped,
+    drilled, on a stout haft that shows above it; drawn large so that the dark head reads against the sky."""
+    b = MeshBuilder()
+    haft(b, atlas, [(0, 0, -0.08), (0, 0, 0.25), (0, 0, 0.55), (0, 0, 0.72)], [0.022, 0.023, 0.024, 0.02], seed=89)
+    head = [(0, 0, 0.47), (0, 0, 0.51), (0, 0, 0.57), (0, 0, 0.64), (0, 0, 0.69)]
+    b.tube(
+        head,
+        [0.045, 0.088, 0.105, 0.088, 0.036],
+        12,
+        atlas.uv("amphibolite"),
+        up=(0, 1, 0),
+        cap=atlas.uv("amphibolite", 0.2, 0.2, 0.8, 0.8),
+        wobble=0.05,
+        seed=90,
+    )
+    lashing(b, atlas, (0, 0, 0.43), "z", 0.027, 3, 0.012, thickness=0.005)
+    return b
+
+
+def torch(atlas: Atlas) -> MeshBuilder:
+    """A torch: a stick with rolled birch bark bound round its head, burning (prop point `flame`). Held
+    upright as the walking staff, 1.1 m, the head well above the hand."""
+    b = MeshBuilder()
+    haft(b, atlas, [(0, 0, -0.5), (0, 0, 0.0), (0, 0, 0.45)], [0.018, 0.019, 0.02], seed=91)
+    b.tube(
+        [(0, 0, 0.4), (0, 0, 0.46), (0, 0, 0.56), (0, 0, 0.62)],
+        [0.035, 0.05, 0.052, 0.04],
+        8,
+        atlas.uv("bark"),
+        up=(0, 1, 0),
+        cap=atlas.uv("leather", 0.1, 0.1, 0.3, 0.3),
+        wobble=0.12,
+        seed=92,
+    )
+    lashing(b, atlas, (0, 0, 0.47), "z", 0.052, 2, 0.06, thickness=0.006)
+    b.prop_point("flame", (0.0, 0.0, 0.64))
+    return b
+
+
+def figurine(atlas: Atlas) -> MeshBuilder:
+    """A Trypillia clay figurine of a woman (female figurines outnumber the others, research dossier section 4):
+    legs joined in a tapering column, broad hips, a slim body, a disc-like head, painted with lines; 15 cm
+    drawn twice as large, held up in the hand."""
+    b = MeshBuilder()
+    body = [(0, 0, -0.02), (0, 0, 0.03), (0, 0, 0.1), (0, 0, 0.15), (0, 0, 0.21), (0, 0, 0.25), (0, 0, 0.27)]
+    b.tube(
+        body,
+        [(0.014, 0.012), (0.03, 0.022), (0.05, 0.034), (0.034, 0.024), (0.032, 0.02), (0.016, 0.014), (0.016, 0.014)],
+        10,
+        atlas.uv("painted", 0.1, 0.0, 0.9, 1.0),
+        up=(0, 1, 0),
+        cap=atlas.uv("painted", 0.4, 0.4, 0.6, 0.6),
+        seed=93,
+    )
+    b.tube(  # the head, a flattened disc
+        [(0, 0, 0.265), (0, 0, 0.29), (0, 0, 0.325), (0, 0, 0.34)],
+        [(0.012, 0.01), (0.03, 0.016), (0.026, 0.014), (0.006, 0.005)],
+        10,
+        atlas.uv("shell"),
+        up=(0, 1, 0),
+        cap=atlas.uv("shell", 0.4, 0.4, 0.6, 0.6),
+        seed=94,
+    )
+    for sy in (-1, 1):  # stumps of arms
+        b.tube([(0, 0.0, 0.215), (0, sy * 0.05, 0.2)], [0.012, 0.009], 6, atlas.uv("shell"), seed=95 + sy)
+    return b
+
+
+def painted_vessel(atlas: Atlas) -> MeshBuilder:
+    """A small painted pot hung on a cord at the hip (sheath_L, the frame of `mould_belt`): the Healer's
+    remedies, a hypothesis (docs/civs/cucuteni-trypillia.md, section 14). 20 cm drawn half as large again."""
+    b = MeshBuilder()
+    cx, cy = 0.09, -0.07
+    profile = [(-0.33, 0.03), (-0.3, 0.07), (-0.25, 0.1), (-0.2, 0.095), (-0.16, 0.06), (-0.13, 0.045), (-0.11, 0.05)]
+    b.tube(
+        [(cx, cy, z) for z, _ in profile],
+        [r for _, r in profile],
+        12,
+        atlas.uv("painted"),
+        up=(1, 0, 0),
+        cap=atlas.uv("painted", 0.4, 0.05, 0.6, 0.15),
+        seed=96,
+    )
+    for sx in (-1, 1):  # the cord from the belt to the neck
+        b.tube(
+            [(cx + sx * 0.045, cy, -0.12), (cx + sx * 0.02, cy, -0.02), (cx, cy, 0.02)],
+            [0.004] * 3,
+            4,
+            atlas.uv("cord"),
+        )
     return b
 
 
@@ -1410,6 +1545,11 @@ MODEL = PropSet(
         "smith_hammer": leading(smith_hammer),
         "mould_belt": mould_belt,
         "gold_rings": gold_rings,
+        "copper_club_hero": copper_club_hero,
+        "porphyrite_mace": porphyrite_mace,
+        "torch": torch,
+        "figurine": figurine,
+        "painted_vessel": painted_vessel,
     },
     scale=UNITS_PER_METRE,
 )

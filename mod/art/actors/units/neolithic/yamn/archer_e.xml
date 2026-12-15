@@ -3,7 +3,7 @@
   <castshadow/>
   <group>
     <variant>
-      <mesh>skeletal/new/m_pants.dae</mesh>
+      <mesh>skeletal/new/m_tunic_short.dae</mesh>
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/ochre_steppe_male.xml"/>
         <prop attachpoint="back" actor="props/units/neolithic/quiver_back.xml"/>
@@ -20,24 +20,24 @@
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="yamn_vest_01">
+    <variant frequency="1" name="yamn_archer_01">
       <textures>
-        <texture file="skeletal/neolithic/yamn_vest_01.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_archer_01.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="yamn_vest_02">
+    <variant frequency="1" name="yamn_archer_02">
       <textures>
-        <texture file="skeletal/neolithic/yamn_vest_02.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_archer_02.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="yamn_vest_03">
+    <variant frequency="1" name="yamn_archer_03">
       <textures>
-        <texture file="skeletal/neolithic/yamn_vest_03.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_archer_03.png" name="baseTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="yamn_vest_04">
+    <variant frequency="1" name="yamn_archer_04">
       <textures>
-        <texture file="skeletal/neolithic/yamn_vest_04.png" name="baseTex"/>
+        <texture file="skeletal/neolithic/yamn_archer_04.png" name="baseTex"/>
       </textures>
     </variant>
   </group>

@@ -99,7 +99,8 @@ def main_props(model: PropSet, args: argparse.Namespace) -> None:
         builder = build(atlas)
         builder.scale(model.scale)
         obj = builder.to_blender(stem)
-        stats = write_dae(obj, args.out / PROP_MESH_DIR / f"{stem}.dae")
+        # A prop may carry props of its own (a torch's flame) at its `prop-<name>` points.
+        stats = write_dae(obj, args.out / PROP_MESH_DIR / f"{stem}.dae", props=builder.prop_points)
         print(f"[art] {stem}: {stats['vertices']} vertices, {stats['triangles']} triangles")
     if args.blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(args.blend))

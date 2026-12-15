@@ -52,6 +52,13 @@ SHARED_ICONS = {
     "structures/tryp/ditch_short": "structures/tryp/ditch_medium.png",
     "structures/tryp/ditch_long": "structures/tryp/ditch_medium.png",
     "structures/tryp/wallset_ditch": "structures/tryp/ditch_medium.png",
+    # The Yamnaya Ditch and bank is the plain ditch of the cores, drawn by Cucuteni-Trypillia's models.
+    "structures/yamn/ditch_short": "structures/tryp/ditch_medium.png",
+    "structures/yamn/ditch_medium": "structures/tryp/ditch_medium.png",
+    "structures/yamn/ditch_long": "structures/tryp/ditch_medium.png",
+    "structures/yamn/wallset_ditch": "structures/tryp/ditch_medium.png",
+    "structures/yamn/ditch_end": "structures/tryp/ditch_end.png",
+    "structures/yamn/causeway": "structures/tryp/causeway.png",
 }
 BLENDER_SCRIPT = REPO / "tools/blender/render_icons.py"
 

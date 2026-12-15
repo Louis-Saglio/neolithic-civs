@@ -8,12 +8,16 @@
     <GenericName>Ditch end</GenericName>
     <SpecificName>Ditch end</SpecificName>
     <Tooltip>Joint of the Ditch and bank. No arrows, no garrison.</Tooltip>
-    <Icon>structures/palisade_wall.png</Icon>
+    <Icon>structures/tryp/ditch_end.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">yamn_fortification_ditches</Techs>
     </Requirements>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_ditch_end</SpawnEntityOnDeath>
+  </Health>
   <VisualActor>
     <Actor>structures/neolithic/tryp/ditch_end.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_ditch_end.xml</FoundationActor>
   </VisualActor>
 </Entity>

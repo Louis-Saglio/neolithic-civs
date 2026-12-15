@@ -7,7 +7,7 @@
       <props>
         <prop attachpoint="head" actor="props/units/heads/neolithic/bearded_male.xml"/>
         <prop attachpoint="bevor" actor="props/units/neolithic/tooth_necklace.xml"/>
-        <prop attachpoint="weapon_R" actor="props/units/weapons/kush_nubian_mace.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/neolithic/yamn_mace.xml"/>
         <prop attachpoint="root" actor="units/neolithic/yamn/capes/mace.xml"/>
       </props>
       <textures>

@@ -536,11 +536,11 @@ at ×1.5.
 | Flint Miner | Linear Pottery's Flint miner (chalk dust, leather apron, bag of nodules, antler pick): the shared miner | `lbk/miner` |
 | Work Sledge | the Ox Sledge's runners and oxen, loaded with split logs and blocks of brown sandstone | `tryp/work_sledge` |
 | Copper-axe Bearer | a long dark-red tunic with rows of copper plates, green-brown copper hammer-axe, copper bracelets and beads, a copper hair ring on some | `tryp/copper_axe` |
-| Healer | older figure, grey hair, long flax tunic or dress, hide shawl, copper beads, staff (the painted vessel is not modelled) | `tryp/elder_male`, `elder_female` |
+| Healer | older figure, grey hair, long flax tunic or dress, hide shawl, copper beads, staff, a small painted pot on a cord at the hip (its remedies: *hypothesis*) | `tryp/elder_male`, `elder_female` |
 | Ox Sledge | wooden runner sledge with a load of pots, flint and salt, drawn by two small oxen | |
 | Dugout Canoe | small log boat | |
 | Cattle, Pig | small-bodied cattle (scale about 0.85) | |
-| Heroes | Speaker with a stone mace and a long tunic painted with spirals; Axe-bearer with copper hammer-axe and copper ornaments; Keeper in a painted dress with a staff (torch and figurine not modelled); each a mantle in the owner's colour | `tryp/hero_speaker`, `hero_axe_bearer`, `hero_keeper` |
+| Heroes | Speaker with a stone mace and a long tunic painted with spirals; Axe-bearer with copper hammer-axe and copper ornaments; Keeper in a painted dress with a burning torch and a painted clay figurine held up; each a mantle in the owner's colour | `tryp/hero_speaker`, `hero_axe_bearer`, `hero_keeper` |
 
 **Modelling choices** (the models: [DEVELOPER_GUIDE](../DEVELOPER_GUIDE.md#buildings)).
 Every hall is the house writ large, as Chapman reads the assembly houses

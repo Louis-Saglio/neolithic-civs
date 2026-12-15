@@ -312,17 +312,19 @@ def rock_heap(b, atlas, x: float, y: float, r: float, count: int, size: float, s
         ring = r * (1 - layer / layers)
         for k in range(n):
             a, d = 2 * math.pi * k / n + rng.uniform(-0.3, 0.3) + layer, ring * math.sqrt(rng.uniform(0.15, 1.0))
-            s = size * rng.uniform(0.75, 1.3)
+            s = size * rng.uniform(0.8, 1.4)
+            # Blocky, as split from the outcrop: five faces round, three courses high, standing proud
+            # of the heap (low squashed blobs read as a flat crust close up).
             _blob(
                 b,
-                (x + d * math.cos(a), y + d * math.sin(a), layer * size * 0.55),
+                (x + d * math.cos(a), y + d * math.sin(a), layer * size * 0.7),
                 s,
-                s * rng.uniform(0.55, 0.85),
+                s * rng.uniform(0.6, 0.9),
                 atlas.uv("amphibolite"),
                 seed + 10 * layer + k,
-                squash=rng.uniform(0.45, 0.8),
-                sides=4,
-                stacks=2,
+                squash=rng.uniform(0.7, 1.05),
+                sides=5,
+                stacks=3,
             )
 
 

@@ -62,14 +62,14 @@ civilisations.
 | tryp/stone_mace | Stone-mace Bearer | spiral-painted tunic, brown fur | knot | stone mace |
 | tryp/hero_speaker | Speaker | long spiral-painted tunic, mantle | grey | stone mace, copper |
 | tryp/hero_axe_bearer | Axe Bearer | copper-plated long tunic, mantle | one beard | copper axe, hair ring |
-| tryp/hero_keeper | Keeper of the House Fire | painted dress, mantle | grey, female | staff, copper beads |
-| tryp/elder_{male,female} | Healer | long tunic or dress, shawl | grey | staff |
+| tryp/hero_keeper | Keeper of the House Fire | painted dress, mantle | grey, female | torch, figurine, copper beads |
+| tryp/elder_{male,female} | Healer | long tunic or dress, shawl | grey | staff, painted pot at the hip |
 | yamn/herder_{male,female} | Herder | 5 hide tunics, 5 dresses, fleece hems | steppe (6) | staff; teeth, hair ring |
-| yamn/archer_{b,a,e} | Archer | 4 dark fur-rimmed vests on bare arms | steppe | quiver, bow; hair ring |
+| yamn/archer_{b,a,e} | Archer | 4 dark hide tunics with sleeves, fur at the hem | steppe | quiver, bow; hair ring |
 | yamn/axe_hammer_{b,a,e} | Axe-hammer warrior | 4 sheep and goat skins, hair on | steppe | stone axe; tooth necklace |
 | yamn/dart_{b,a,e} | Dart thrower | bare, ochre arms, hide leggings | steppe | dart bag, dart; tooth necklace |
 | yamn/staff_{b,a,e} | Staff herder | 4 long hide coats, fur hems | steppe | crook; tooth necklace |
-| yamn/mace | Mace bearer | long coat, wolf skin | bearded | mace; hair ring |
+| yamn/mace | Mace bearer | long coat, wolf skin | bearded | copper club or porphyrite mace; hair ring |
 | yamn/copper_axe | Copper-axe bearer | hide tunic, ochre hide | steppe | copper axe, arm rings, hair ring |
 | yamn/dagger | Dagger bearer | bare chest, ochre | tuft, ochre | dagger held ready (vanilla swordsman idle) |
 | yamn/hero_kutuluk | Kutuluk | ochre-red hide coat, fur hem, mantle | one beard | copper club, arm rings |
@@ -167,7 +167,15 @@ PROPS = [
     "smith_hammer",
     "mould_belt",
     "gold_rings",
+    "copper_club_hero",
+    "porphyrite_mace",
+    "figurine",
+    "painted_vessel",
 ]
+# Prop actors that are more than one mesh: a choice drawn for each person (variants of one group), or a mesh
+# with props of its own at its prop points.
+PROP_CHOICES = {"yamn_mace": ("copper_club", "porphyrite_mace")}
+PROP_CARRYING = {"torch": [("particle/flame_jav.xml", "flame"), ("particle/smoke_jav.xml", "flame")]}
 
 # Mantles: a vanilla skinned cape mesh and a texture of tools/build_skins.py. A person given several mantles
 # wears one of them, picked at random.
@@ -276,24 +284,45 @@ def variant(
 # --------------------------------------------------------------------------- prop actors
 
 
-def write_props() -> None:
-    for name in PROPS:
-        xml_file(
-            ACTORS / TOOL.format(name),
-            '<actor version="1">\n'
-            "  <castshadow/>\n"
-            "  <group>\n"
-            '    <variant name="Base">\n'
-            f"      <mesh>props/neolithic/{name}.dae</mesh>\n"
-            "      <textures>\n"
+def tool_actor(meshes: tuple[str, ...], carried: list[tuple[str, str]] | None = None) -> str:
+    """A prop actor of lbk_tools meshes: one variant per mesh (drawn at random), and what the mesh carries."""
+    variants = ""
+    for mesh in meshes:
+        variant = f'"{mesh}" frequency="1"' if len(meshes) > 1 else '"Base"'
+        props = "".join(f'        <prop actor="{a}" attachpoint="{p}"/>\n' for a, p in carried or [])
+        variants += (
+            f"    <variant name={variant}>\n"
+            f"      <mesh>props/neolithic/{mesh}.dae</mesh>\n"
+            + (f"      <props>\n{props}      </props>\n" if props else "")
+            + "      <textures>\n"
             '        <texture file="props/neolithic/lbk_tools.png" name="baseTex"/>\n'
             '        <texture file="props/neolithic/lbk_tools_norm.png" name="normTex"/>\n'
             '        <texture file="null_black.dds" name="specTex"/>\n'
             "      </textures>\n"
             "    </variant>\n"
-            "  </group>\n"
-            "  <material>no_trans_norm_spec.xml</material>\n"
-            "</actor>\n",
+        )
+    return (
+        '<actor version="1">\n'
+        "  <castshadow/>\n"
+        "  <group>\n"
+        f"{variants}"
+        "  </group>\n"
+        "  <material>no_trans_norm_spec.xml</material>\n"
+        "</actor>\n"
+    )
+
+
+def write_props() -> None:
+    for name in PROPS:
+        xml_file(
+            ACTORS / TOOL.format(name), tool_actor((name,)).replace(f'<variant name="{name}"', '<variant name="Base"')
+        )
+    for name, meshes in PROP_CHOICES.items():
+        xml_file(ACTORS / TOOL.format(name), tool_actor(meshes))
+    for name, carried in PROP_CARRYING.items():
+        xml_file(
+            ACTORS / TOOL.format(name),
+            tool_actor((name,), carried).replace(f'<variant name="{name}"', '<variant name="Base"'),
         )
 
 
@@ -801,12 +830,13 @@ HAIR_RING = {"helmet": "hair_ring"}
 TEETH = {"bevor": "tooth_necklace"}
 COPPER_BEADS = {"bevor": "copper_necklace"}
 COPPER_RINGS = {"armpad_L": "copper_armring", "armpad_R": "copper_armring_R"}
+VESSEL = {"sheath_L": "painted_vessel"}  # the Trypillia Healer's remedies
 DARTS = {"back": "props/units/jav_bag.xml"}
 DART = {"weapon_R": "props/units/weapons/jav.xml"}
 JAVELIN = "biped/attack_ranged_javelinist.xml"
 STONE_AXE = "props/units/neolithic/tryp/axe_hammer.xml"
 COPPER_AXE = "props/units/neolithic/tryp/copper_axe.xml"
-MACE = "props/units/weapons/kush_nubian_mace.xml"
+MACE = "yamn_mace"  # a copper club or a porphyrite mace head, drawn for each Mace-bearer
 
 
 def sometimes(*choices) -> tuple:
@@ -1161,7 +1191,7 @@ PEOPLE |= {
         "grey_tryp_male",
         "healer_male",
         held={"weapon_R": "staff"},
-        worn=dict(COPPER_BEADS),
+        worn={**COPPER_BEADS, **VESSEL},
         melee=None,
         capture=False,
         mantle=("tryp_elder",),
@@ -1172,7 +1202,7 @@ PEOPLE |= {
         "elder_female",
         "healer_female",
         held={"weapon_R": "staff"},
-        worn={"bevor": "copper_necklace_f"},
+        worn={"bevor": "copper_necklace_f", **VESSEL},
         melee=None,
         capture=False,
         skins=series("tryp_dress", 5),
@@ -1224,7 +1254,7 @@ PEOPLE |= {
         "female",
         "elder_female",
         "healer_female",
-        held={"weapon_R": "staff"},
+        held={"weapon_R": "torch", "weapon_L": "figurine"},
         worn={"bevor": "copper_necklace_f"},
         melee=None,
         capture=False,
@@ -1272,8 +1302,8 @@ PEOPLE |= {
             "archer",
             worn=dict(QUIVER),
             melee="knife",
-            body="m_pants",
-            skins=series("yamn_vest", 4),
+            body="m_tunic_short",
+            skins=series("yamn_archer", 4),
             options=(sometimes(3, (1, HAIR_RING)),),
             **bow(),
         ),
@@ -1387,7 +1417,7 @@ PEOPLE |= {
         "male",
         "bearded_one_male",
         "soldier",
-        held={"weapon_R": "copper_club"},
+        held={"weapon_R": "copper_club_hero"},
         worn={**TOOTH, **COPPER_RINGS},
         melee="held",
         mantle=("yamn_hero",),

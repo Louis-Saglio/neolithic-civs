@@ -8,7 +8,7 @@
     <GenericName>Herd dog</GenericName>
     <Tooltip>Scout. Cannot attack Structures; cannot capture.</Tooltip>
     <History>Dogs were sacrificed in the graves; their use for herding and scouting is a hypothesis.</History>
-    <Icon>units/brit/wolfhound.png</Icon>
+    <Icon>units/lbk/herd_dog.png</Icon>
     <VisibleClasses datatype="tokens">Scout</VisibleClasses>
   </Identity>
   <Auras datatype="tokens">

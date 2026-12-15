@@ -15,6 +15,7 @@
     <Civ>yamn</Civ>
     <GenericName>Sheep</GenericName>
     <Tooltip>Raised for slaughter: kill it to gather meat quickly.</Tooltip>
+    <Icon>units/yamn/sheep.png</Icon>
     <History>Sheep and goats are 32 % of the bones at Mikhailovka and 65 % of the animals sacrificed in graves.</History>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>

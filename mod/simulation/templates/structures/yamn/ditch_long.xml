@@ -9,7 +9,7 @@
     <SpecificName>Ditch and bank</SpecificName>
     <Tooltip>A ditch with the spoil heaped into a bank behind it. Blocks walking, not arrows.</Tooltip>
     <History>Ditches at Mikhailovka and Samsonovka.</History>
-    <Icon>structures/palisade_wall.png</Icon>
+    <Icon>structures/tryp/ditch_medium.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">yamn_fortification_ditches</Techs>
     </Requirements>
@@ -23,7 +23,11 @@
       </Cost>
     </Gate>
   </Upgrade>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_ditch_long</SpawnEntityOnDeath>
+  </Health>
   <VisualActor>
     <Actor>structures/neolithic/tryp/ditch_long.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_ditch_long.xml</FoundationActor>
   </VisualActor>
 </Entity>

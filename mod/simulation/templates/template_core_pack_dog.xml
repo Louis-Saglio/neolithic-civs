@@ -37,7 +37,7 @@
     <GenericName>Pack dog</GenericName>
     <Tooltip>Fast raider and hunter. Counters: 1.5x vs Dogs. Cannot attack Structures; cannot capture. At most 8 at a time.</Tooltip>
     <Classes datatype="tokens">Runner</Classes>
-    <Icon>units/brit/war_dog.png</Icon>
+    <Icon>units/lbk/pack_dog.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>

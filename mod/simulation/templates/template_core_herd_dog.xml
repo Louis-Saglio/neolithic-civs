@@ -26,13 +26,13 @@
     <GenericName>Herd dog</GenericName>
     <Tooltip>Scout. Cannot attack Structures, Ships, or Siege Engines; cannot capture.</Tooltip>
     <VisibleClasses datatype="tokens">Scout</VisibleClasses>
-    <Icon>units/brit/wolfhound.png</Icon>
+    <Icon>units/lbk/herd_dog.png</Icon>
   </Identity>
   <TrainingRestrictions disable=""/>
   <Vision>
     <Range>36</Range>
   </Vision>
   <VisualActor>
-    <Actor>units/britons/war_dog_mastiff_b.xml</Actor>
+    <Actor>fauna/neolithic/herd_dog.xml</Actor>
   </VisualActor>
 </Entity>

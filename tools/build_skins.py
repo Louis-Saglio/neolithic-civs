@@ -941,11 +941,12 @@ YAMN = {
     "yamn_dress_03": lambda: dress(YAMN_DARK, leather=True, apron=BUFF, seed=23),
     "yamn_dress_04": lambda: dress(YAMN_GREY, leather=True, hem_fur=(1.35, *SHEEP), seed=24, skin=1.05),
     "yamn_dress_05": lambda: dress(OCHRED, leather=True, apron=(0.62, 0.5, 0.34), seed=25),
-    # Archers: dark hide vests rimmed with fur, bare arms.
-    "yamn_vest_01": lambda: bare(1, YAMN_DARK, vest_fur=BROWN_FUR, seed=20),
-    "yamn_vest_02": lambda: bare(2, (0.22, 0.16, 0.11), vest_fur=SHEEP, skin=0.9, seed=21),
-    "yamn_vest_03": lambda: bare(3, YAMN_TAN, vest_fur=BROWN_FUR, skin=1.05, seed=22),
-    "yamn_vest_04": lambda: bare(1, OCHRED, legs=YAMN_DARK, seed=23),
+    # Archers: dark hide tunics with sleeves, fur at the hem: a dark, covered body, where the Dart throwers
+    # are bare and ochred (both were bare-armed, and looked alike from the game's camera).
+    "yamn_archer_01": lambda: tunic(YAMN_DARK, 1, leather=True, legs=YAMN_TAN, hem_fur=(1.9, *BROWN_FUR), seed=20),
+    "yamn_archer_02": lambda: tunic((0.22, 0.16, 0.11), 2, leather=True, hem_fur=(1.9, *SHEEP), skin=0.9, seed=21),
+    "yamn_archer_03": lambda: tunic((0.36, 0.26, 0.17), 3, leather=True, hem_fur=(1.9, *BROWN_FUR), skin=1.05, seed=22),
+    "yamn_archer_04": lambda: tunic((0.36, 0.21, 0.14), 1, leather=True, legs=YAMN_DARK, seed=23),
     # Axe-hammer warriors: sheep and goat skins, hair on.
     "yamn_fur_01": lambda: tunic((0.6, 0.55, 0.45), 1, 0.4, pelt=SHEEP, seed=30),
     "yamn_fur_02": lambda: tunic((0.4, 0.33, 0.25), 2, 0.4, pelt=BROWN_FUR, seed=31),

@@ -14,6 +14,7 @@
   </Cost>
   <Identity>
     <Tooltip>Raised for slaughter: kill it to gather meat quickly.</Tooltip>
+    <Icon>units/lbk/pig.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
@@ -27,4 +28,8 @@
       </Rotting>
     </Change>
   </ResourceSupply>
+  <!-- The mod's Neolithic pig, dark and bristly; 0 A.D.'s is a pale modern breed. -->
+  <VisualActor>
+    <Actor>fauna/neolithic/pig.xml</Actor>
+  </VisualActor>
 </Entity>

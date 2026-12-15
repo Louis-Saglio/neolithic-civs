@@ -77,7 +77,7 @@ def paint(atlas: Atlas) -> None:
         ("shell", materials.spondylus, True),
         ("sack", materials.sack, True),
         ("bone", materials.bone, True),
-        ("amphibolite", materials.polished_stone, True),
+        ("amphibolite", materials.rough_amphibolite, True),
         ("cord", materials.cord, True),
         ("planks", lambda h, w: materials.planks(h, w, boards=8), True),
         ("post", lambda h, w: _graded(materials.bark_post(h, w), 0.78, 0.15), True),

@@ -9,7 +9,7 @@
         <prop attachpoint="bevor" actor="props/units/neolithic/tooth_necklace.xml"/>
         <prop attachpoint="armpad_L" actor="props/units/neolithic/copper_armring.xml"/>
         <prop attachpoint="armpad_R" actor="props/units/neolithic/copper_armring_R.xml"/>
-        <prop attachpoint="weapon_R" actor="props/units/neolithic/copper_club.xml"/>
+        <prop attachpoint="weapon_R" actor="props/units/neolithic/copper_club_hero.xml"/>
         <prop attachpoint="root" actor="units/neolithic/yamn/capes/hero_kutuluk.xml"/>
       </props>
       <textures>

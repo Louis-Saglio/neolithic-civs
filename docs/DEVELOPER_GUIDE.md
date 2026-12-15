@@ -349,6 +349,35 @@ first on `PATH`, it loads that interpreter's standard library and fails with
 `No module named 'math'`. Builds are seeded, so a rebuild without a change
 leaves `git status` clean.
 
+### What is borrowed from 0 A.D.
+
+What the three civilisations, their shared cores and their map resources
+still take from 0 A.D. 0.28, and why. A borrowed item stays when it existed
+in the period and looks right, or when it is generic interface; anything
+anachronistic or out of the look is the mod's own.
+
+| Item | Borrowed | Why |
+|---|---|---|
+| People's bodies, heads, skeletons, animations | 0 A.D.'s citizens, re-dressed | every animation keeps working (People and animals) |
+| Mantles | 0 A.D.'s skinned capes, re-painted | they follow the cape bones |
+| Horse (`units/yamn/horse`, the Mounted herder's mount) and its portrait | 0 A.D.'s brown horse | an untacked horse; horses are among the Yamnaya livestock (research dossier §5, §8) |
+| Sheep, cattle, pigs, dogs | the mod's (`fauna/neolithic/`, `tools/build_fauna.py`) on 0 A.D.'s meshes | 0 A.D.'s pigs are pale modern breeds, its cattle a black-and-white dairy breed and a zebu |
+| Wagon oxen, wagon skeleton and animations | 0 A.D.'s ox and Germanic wagon, re-modelled | Vehicles |
+| Wild animals, trees, bushes, terrain, water | 0 A.D.'s | the same species and ground as in the period; map content |
+| Rally point pole and its animation | 0 A.D.'s waypoint pole with a hide banner painted with the civilisation's emblem (`tools/make_icons.py`) | 0 A.D.'s banners showed Celtic knots, a triskele, an Iberian bull |
+| Minimap frame, cursors' shapes, interface | 0 A.D.'s generic ones (cursors re-drawn: `tools/build_cursors.py`) | generic interface |
+| Particles (smoke, fire, dust), building collapse, decay | 0 A.D.'s | generic effects |
+| Arrows and darts in flight | 0 A.D.'s projectiles | too small to show a flint point at game zoom |
+| Sounds of actions (footsteps, weapons, impacts, gathering, animals, alarms, selection, building complete) | 0 A.D.'s | no language and no period in them |
+| Voices | the mod's (`tools/build_voices.py`): 0 A.D.'s recordings played backwards | 0 A.D.'s spoke Greek (Voices) |
+| Dog barks | 0 A.D.'s `voice/global/` | a dog |
+| Loading-screen quotes and tips | the mod's (Loading-screen tips) | 0 A.D.'s quoted ancient authors |
+| Abstract ditch cores (`template_core_ditch_*`, `template_core_causeway`) | 0 A.D.'s wall icons, foundations and stone-wall ruins | never placed: every civilisation's pieces override them with the mod's |
+
+`tools/check_assets.py` fails on a mod template or actor that reaches a
+missing file, but not on one that reaches 0 A.D.'s: a new borrowed item is a
+choice to add to this table.
+
 ### Conventions
 
 - **Axes.** Blender X = width, Y = length, Z = up, 1 unit = 1 m, ground at

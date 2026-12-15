@@ -291,6 +291,18 @@ def polished_stone(h: int, w: int, seed: int = 131) -> Painted:
     return Painted(np.clip(rgb, 0, 1), base * 0.3)
 
 
+def rough_amphibolite(h: int, w: int, seed: int = 131) -> Painted:
+    """Amphibolite: dark olive green with black-green patches and pale mineral flecks (a grey-green read
+    as blue-grey under the game's light), with a rough relief so that blocks do not look flat."""
+    base = fbm((h, w), beta=2.6, seed=seed)
+    patches = smoothstep(0.55, 0.75, fbm((h, w), beta=2.0, seed=seed + 2))
+    flecks = smoothstep(0.72, 0.86, fbm((h, w), beta=0.8, seed=seed + 1))
+    rgb = mix(hex_rgb("#323A27"), hex_rgb("#5E6A45"), np.clip(base * 1.1, 0, 1))
+    rgb = mix(rgb, hex_rgb("#1E241A"), patches * 0.6)
+    rgb = mix(rgb, hex_rgb("#A7AC8C"), flecks * 0.4)
+    return Painted(np.clip(rgb, 0, 1), base * 0.6 + flecks * 0.15)
+
+
 def flint(h: int, w: int, seed: int = 141) -> Painted:
     """Banded flint: brown-grey, glossy dark bands, a chipped lighter cortex patch."""
     bands = fbm((h, w), beta=2.4, seed=seed, stretch=(1.0, 5.0))

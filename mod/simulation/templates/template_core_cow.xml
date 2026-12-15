@@ -15,6 +15,7 @@
   <Auras disable=""/>
   <Identity>
     <Classes datatype="tokens">Cattle Kept</Classes>
+    <Icon>units/lbk/cow.png</Icon>
     <Tooltip>Kept for milk: gives food while alive and grows from 150 to 300 food in 10 minutes. Slaughtering it early wastes it.</Tooltip>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_village</Techs>
@@ -44,4 +45,8 @@
   <TrainingRestrictions>
     <Category>Cattle</Category>
   </TrainingRestrictions>
+  <!-- The mod's Neolithic cow (fawn, red-brown, black); 0 A.D.'s has dairy breeds and a zebu. -->
+  <VisualActor>
+    <Actor>fauna/neolithic/cow.xml</Actor>
+  </VisualActor>
 </Entity>

@@ -9,6 +9,15 @@
   Latin, Persian and Napatan recordings backwards (words of no known
   language, a different speaker and pitch for each civilisation) and
   `Identity_Lang.js` gives the units that language.
+- The Yamnaya Stock pen is modelled (wattle hurdles round a trodden yard, a
+  painted windbreak, a hide awning, hay, a trough, an ox skull on the gate
+  post), with its foundation, ruin and portrait; it was the Woikos pen.
+- The Trypillia Keeper of the House Fire carries a burning torch and a
+  painted clay figurine, the Trypillia Healer a small painted pot at the hip,
+  and the Yamnaya Mace-bearers a copper club or a dark porphyrite mace
+  (0 A.D.'s Kushite mace before).
+- Rally point flags: a hide banner painted with the civilisation's emblem on
+  0 A.D.'s pole (0 A.D.'s banners showed Celtic and Iberian emblems).
 - Linear Pottery: a Longhouse that upgrades shows the section it adds as a
   building site in three steps (the frame of posts and plates; rafters and
   walls going up; the roof half thatched and the walls closed), with the
@@ -134,6 +143,20 @@
 
 ### Changed
 
+- What still came from 0 A.D. is the mod's own, or listed with its reason in
+  `docs/DEVELOPER_GUIDE.md` ("What is borrowed from 0 A.D."). Trypillia and
+  Yamnaya cattle and the Trypillia pig were 0 A.D.'s modern breeds (a
+  zebu among the cattle) and the Yamnaya Herd dog the Britons' war mastiff:
+  they are the mod's animals, set in the shared cores. The Trypillia boat
+  had the Celtic boat's portrait, the Yamnaya sheep 0 A.D.'s; the Yamnaya
+  Ditch and bank had 0 A.D.'s wall icons, foundations and stone-wall ruins,
+  the Trypillia Causeway and Ditch end stone-wall ruins: all are the mod's.
+- Yamnaya Archers wear dark sleeved hide tunics: bare-armed, they looked
+  like the Dart throwers at game zoom.
+- The Kutuluk copper club, the Pershin stone hammer and the Dagger bearers'
+  dagger are drawn larger, to read at game zoom.
+- Linear Pottery Stone yard: the adze-rock heap is blocky dark green stone
+  (it read flat and bluish close up).
 - The loading screen quotes archaeologists instead of 0 A.D.'s ancient
   authors: twenty sentences from the sources of the research dossiers
   (Linear Pottery wells, adzes and graves; the Trypillia mega-sites, houses

@@ -10,13 +10,11 @@ that the blade hangs down at rest and leads in the swing (tools/blender/lbk_tool
 `leading`), and a copper-tinted texture of it. The people who hold them are
 written by tools/build_actors.py with the rest of the people.
 
-It also draws the emblem, writes the minimap frame of the civilisation code
-and the rally point flag. The output is committed.
+It also draws the emblem (the minimap frame and the rally point flag are
+tools/make_icons.py's). The output is committed.
 """
 
-import io
 import re
-import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -45,27 +43,6 @@ AXE_PROP = """<?xml version="1.0" encoding="utf-8"?>
     </variant>
   </group>
   <material>no_trans_norm_spec.xml</material>
-</actor>
-"""
-
-FLAG = """<?xml version="1.0" encoding="utf-8"?>
-<!--
-  Rally point flag of Cucuteni-Trypillia (special/rallypoint asks for {civ}_waypoint_flag).
-  Stand-in: the Iberian banner on 0 A.D.'s waypoint pole (tools/make_trypillia_art.py).
--->
-<actor version="1">
-  <castshadow/>
-  <float/>
-  <group>
-    <variant file="others/waypoints/base.xml" frequency="1" name="Cucuteni-Trypillia Waypoint Flag">
-      <textures>
-        <texture file="props/banner_iberians.png" name="baseTex"/>
-        <texture file="default_norm.png" name="normTex"/>
-        <texture file="null_black.dds" name="specTex"/>
-      </textures>
-    </variant>
-  </group>
-  <material>basic_trans_norm_spec.xml</material>
 </actor>
 """
 
@@ -113,7 +90,6 @@ def actors():
     held_axe()
     (props / "axe_hammer.xml").write_text(AXE_PROP.format(what="Stone axe-hammer", texture="tools"))
     (props / "copper_axe.xml").write_text(AXE_PROP.format(what="Copper hammer-axe", texture="tools_copper"))
-    (ART / "actors/props/special/common/tryp_waypoint_flag.xml").write_text(FLAG)
 
 
 def emblem():
@@ -141,9 +117,6 @@ def emblem():
     draw.line(s(34, 76, 94, 76), fill=(40, 28, 22, 255), width=2 * scale)
     out = ART / "textures/ui/session/portraits/emblems/emblem_tryp.png"
     image.resize((128, 128), Image.Resampling.LANCZOS).save(out)
-    with zipfile.ZipFile(ZIP) as archive:
-        data = archive.read("art/textures/ui/session/icons/bkg/background_circle_iber.png.cached.dds")
-    Image.open(io.BytesIO(data)).save(ART / "textures/ui/session/icons/bkg/background_circle_tryp.png")
 
 
 def main():

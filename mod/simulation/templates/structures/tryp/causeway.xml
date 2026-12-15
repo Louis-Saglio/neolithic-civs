@@ -15,6 +15,9 @@
       <Techs datatype="tokens" replace="">phase_village</Techs>
     </Requirements>
   </Identity>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_causeway</SpawnEntityOnDeath>
+  </Health>
   <VisualActor>
     <Actor>structures/neolithic/tryp/causeway.xml</Actor>
     <FoundationActor>structures/neolithic/tryp/fndn_causeway.xml</FoundationActor>

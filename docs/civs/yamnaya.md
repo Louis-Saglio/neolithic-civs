@@ -462,7 +462,10 @@ equivalents.
 - *Pit-house*: footprint 14 × 12 m, ridge 7.6 m (1.5 times real); sunken floor
   behind a turf bank, a reed roof weighed with sods (§3; plan and roof
   reconstructed).
-- *Stock pen*: wattle and post fence: the Woikos pen.
+- *Stock pen*: wattle hurdles on stakes round a trodden yard, a painted mat
+  windbreak at the back with a hide awning before it, hay, a log trough, an ox
+  skull on a gate post (the pen itself: *hypothesis*, no enclosure is
+  excavated).
 - *Feasting ground*: hearths, spits, a heap of cattle skulls and bones, mats on
   the ground (§3).
 - *Smith's hearth*: stone anvil, heavy stone hammers, a round clay crucible,
@@ -493,14 +496,15 @@ equivalents.
   (elite), as in every civilisation of the mod (`tools/build_actors.py`).
 - *Herder*: men and women in light hide tunics and dresses, some with a
   fleece at the hem; a staff or shepherd's crook (stelae, §4), flint knife.
-- *Archer*: dark hide vest rimmed with fur on bare arms; self bow, quiver of
-  triangular flint-tipped arrows.
+- *Archer*: dark hide tunic with sleeves, fur at the hem; self bow, quiver of
+  triangular flint-tipped arrows. Covered and dark where the Dart thrower is
+  bare and ochred: with bare arms both looked alike at game zoom.
 - *Axe-hammer warrior*: sheep or goat skin with the hair on; polished drilled
   stone axe-hammer.
 - *Dart thrower*: bare chest, ochre on the arms, hide leggings; a bag of darts
   with large leaf-shaped flint heads.
 - *Mace-bearer*: copper club with a diamond section, or a dark-green porphyrite
-  mace head.
+  mace head, drawn for each man.
 - *Copper-axe warrior*: single-bladed sleeved copper axe, tanged copper dagger
   at the belt.
 - *Staff herder*: a long hide coat with fur at the hem, a long crook hooked
@@ -517,12 +521,12 @@ equivalents.
   hurdles between tall stakes along both sides, a painted mat across each end.
 - *Heroes*: each a mantle in the owner's colour, each told by his grave (§7,
   §4, §6). The Mace-bearer of Kutuluk in a hide coat reddened with ochre, a
-  dark fur hem, the solid copper club of kurgan 4 (drawn 0.7 m), copper arm
+  dark fur hem, the solid copper club of kurgan 4 (drawn 0.95 m, to read at game zoom), copper arm
   rings; the Chief of Utyevka in a pale fleece coat with an ochre band and a
   long mantle, the two gold hair rings at his temples, a copper axe, a
   copper necklace and arm rings; the Smith of Pershin, grey-bearded, bare
   arms blackened with soot, a scorched leather apron (*hypothesis*), a heavy
-  stone hammer and a two-piece mould at his hip; the Elder woman of
+  stone hammer (its head drawn 37 cm) and a two-piece mould at his hip; the Elder woman of
   Peschany IV with a bone spiral hair ring.
 - *Ox wagon*: four solid wheels of two or three planks doweled together,
   50–80 cm; bed 1 m × 2–2.5 m; driver's box seat on vertical struts; tilt of

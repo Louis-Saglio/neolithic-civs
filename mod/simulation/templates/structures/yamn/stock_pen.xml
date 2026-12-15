@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Stock pen: livestock and food dropsite (section 4). Health 20 % below the parent's; takes 6 animals in
-  as shelter, which gives nothing (the animals carry no corral aura). Model: the Woikos pen.
+  as shelter, which gives nothing (the animals carry no corral aura). Model: tools/blender/yamn_camps.py.
 -->
 <Entity parent="template_structure_resource_corral">
   <Footprint replace="">
@@ -13,6 +13,7 @@
   </GarrisonHolder>
   <Health>
     <Max>400</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_stock_pen</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>yamn</Civ>
@@ -22,6 +23,7 @@
     <History>Wattle and post fences for cattle and sheep; the herds grazed in the open.</History>
     <Classes datatype="tokens">DropsiteFood</Classes>
     <VisibleClasses datatype="tokens">Dropsite</VisibleClasses>
+    <Icon>structures/yamn/stock_pen.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="11" depth="11"/>
@@ -53,6 +55,7 @@
     </Technologies>
   </Researcher>
   <VisualActor>
-    <Actor>structures/neolithic/pen.xml</Actor>
+    <Actor>structures/neolithic/yamn/stock_pen.xml</Actor>
+    <FoundationActor>structures/neolithic/yamn/fndn_stock_pen.xml</FoundationActor>
   </VisualActor>
 </Entity>

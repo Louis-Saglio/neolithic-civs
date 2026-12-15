@@ -16,7 +16,7 @@
     <GenericName>Dugout Canoe</GenericName>
     <Tooltip>Fish. Carries 5 units across water.</Tooltip>
     <History>A log boat for river fishing; no boat is attested (hypothesis).</History>
-    <Icon>units/celt/ship_fishing.png</Icon>
+    <Icon>units/lbk/ship_fishing.png</Icon>
   </Identity>
   <VisualActor>
     <Actor>structures/neolithic/dugout.xml</Actor>
