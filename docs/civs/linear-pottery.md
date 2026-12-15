@@ -161,7 +161,7 @@ Rates and stats are relative to the parent; "as parent" means unchanged.
 | **Master carpenter** | Hero (`template_unit_hero_infantry_axeman`) | adze | 2 | Founders' longhouse, Great longhouse | Section 8. | §3.4, §6.4 |
 | **Arm-ring bearer of Vedrovice** | Hero (`template_unit_hero_infantry_axeman`) | light flat adze | 2 | as above | Section 8. | §4.3, §5.3 |
 | **Raid leader** | Hero (`template_unit_hero_infantry_archer`) | bow | 3 | Great longhouse | Section 8. | §7 |
-| **Cow** | Kept animal (the mod's core cow, `gaia/fauna_cattle_cow_trainable`) | — | 1 (vanilla 3) | Founders' longhouse, Longhouse with byre | Cost 150 food, 60 s, as parent. Born carrying 150 food, it grows to 300 in 10 minutes while alive and gives 2 food every 5 s (milk) wherever it stands, with no building. Its carcass keeps what it carried and rots while nobody butchers it (1 food every 2 s). One Cow per 5 population, at least 2 (section 7). | §5.2 |
+| **Cow** | Kept animal (the mod's core cow, `gaia/fauna_cattle_cow_trainable`) | — | 1 (vanilla 3) | Founders' longhouse, Longhouse with byre | Cost 150 food, 60 s, as parent. Born carrying 150 food, it grows to 300 in 10 minutes while alive and gives 2 food every 5 s (milk) wherever it stands, with no building. Its carcass keeps what it carried and rots while nobody butchers it (after a minute, 5 food a second). One Cow per 5 population, at least 2 (section 7). | §5.2 |
 | **Pig** | Slaughter animal (the mod's core pig, `gaia/fauna_pig_trainable`) | — | 1 (vanilla 2) | Stock pen | Cost 60 food, 30 s, 150 meat at once (parent 75 food, 50 s). | §5.2; kept for slaughter *hypothesis* |
 
 Count: 16 trainable units and heroes plus 2 livestock. Sheep and goats are
@@ -337,7 +337,7 @@ towers, siege, ships beyond fishing, cavalry,
    twenty Women on equipped fields); a Cow costs no population but a Phase 1
    Woman on a field repays in 155 s, so Cows are a poor early boom; the herd
    grazes in the open, 300 food a head for a raider to kill and butcher, and
-   a carcass left unbutchered rots away (1 food every 2 s). A
+   a carcass left unbutchered rots away (after a minute, 5 food a second). A
    lower limit (after losses) refuses new Cows and kills none. Pigs are the
    slaughter animal: 60 food for 150 meat at once, from the Stock pen.
 3. **Flint from afar** (§5.3). Barter buy price of flint ×0.85

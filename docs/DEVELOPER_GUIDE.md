@@ -197,6 +197,18 @@ and rebuilds the auras of an entity whose aura range changes, so that range
 queries and range overlays follow. Cucuteni–Trypillia's *Figurine Sets*,
 *Ritual Vessels* and Keeper of the House Fire use it.
 
+### Carcasses (`templates/template_unit_fauna_hunt.xml`, `template_unit_fauna_herd.xml`, `components/ResourceSupply_Delay.js`)
+
+Every animal's carcass, wild or kept, stays whole for a minute after the
+death, then rots 5 food a second while nobody butchers it, until it is gone
+(0 A.D. destroys a supply that reaches 0), so that carcasses do not lie
+about. The mod's copies of 0 A.D.'s two fauna templates that hold the meat
+supply add a `Change` named `Rotting`: `State` `dead notGathered`, `Value`
+-5, `Interval` 1000, `Delay` 60000. `ResourceSupply_Delay.js` adds the
+optional `Delay` to 0 A.D.'s ResourceSupply: no tick of that Change before
+`Delay` milliseconds have passed since the supply was created, which for a
+carcass (a new entity) is the death.
+
 ### Upgrade steps (`simulation/components/UpgradeSteps.js`)
 
 0 A.D.'s `Upgrade` component swaps the entity for its upgraded template when
@@ -256,15 +268,14 @@ changed only where its design says so.
   `alive`, 2 food every 8 s), and gives 2 food every 5 s to its owner wherever
   it stands (`ResourceTrickle` on the unit; no building, no garrison). Its
   carcass keeps the amount reached, and neither grows nor gives (the corpse
-  has no Health and no ResourceTrickle); it rots while nobody butchers it,
-  1 food every 2 s until it is gone (a `Change` named `Rotting` with `State`
-  `dead notGathered`: 0 A.D. destroys a supply that reaches 0). Classes `Cattle` and `Kept`;
+  has no Health and no ResourceTrickle); it rots as every carcass
+  (section Carcasses). Classes `Cattle` and `Kept`;
   training category `Cattle`. A bonus to growth changes
   `ResourceSupply/Change/Growth/Value` (+1 is +50 %), never the `Interval`:
   a running timer keeps its interval. A bonus to milk changes
   `ResourceTrickle/Rates/food`.
 - **Slaughter animal** (`template_core_pig`, and the Yamnaya Sheep): its
-  carcass rots as the kept animal's. 60 food, 30 s, 150 meat at
+  carcass rots as every carcass. 60 food, 30 s, 150 meat at
   once, no growth, no milk.
 - **HerdLimit** (component of the player entity): every `Interval` ms, sets
   the `EntityLimits` limit of `Category` to the population divided by

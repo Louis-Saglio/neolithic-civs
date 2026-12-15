@@ -3,8 +3,8 @@
   Sheep: the slaughter animal (section 5): 50 food, 20 s, 150 meat at once; no fattening, no milk.
   The staple of a people without fields: three times its price, so that a Herder keeps two thirds of
   what it butchers (0.83 food/s), and 20 s, so that one Stock pen (7.5 food/s gross) feeds six Herders.
-  One animal with sheep and goat looks. No corral aura. Its carcass rots while nobody butchers it:
-  1 food every 2 s, until it is gone.
+  One animal with sheep and goat looks. No corral aura. Its carcass rots as every
+  carcass (template_unit_fauna_herd).
 -->
 <Entity parent="gaia/fauna_sheep_trainable">
   <Auras disable=""/>
@@ -23,13 +23,6 @@
   </Identity>
   <ResourceSupply>
     <Max>150</Max>
-    <Change>
-      <Rotting>
-        <State>dead notGathered</State>
-        <Value>-1</Value>
-        <Interval>2000</Interval>
-      </Rotting>
-    </Change>
   </ResourceSupply>
   <VisualActor>
     <Actor>fauna/neolithic/yamn_sheep.xml</Actor>

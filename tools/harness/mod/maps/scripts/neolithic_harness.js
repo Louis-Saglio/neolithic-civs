@@ -338,8 +338,10 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 	point = at(0, 100);
 	const lonePig = spawn("units/lbk/pig", point.x, point.y);
 	const lonePigAt = point;
+	// A wild deer of Gaia killed beside it: wild carcasses rot as the herd's.
+	const deer = spawn("gaia/fauna_deer", point.x + 6, point.y, 0);
 	// Slaughtered at birth: cows[0] for the butchers, cows[1] left alone; pigs[0] for the butchers; the lone pig rots.
-	for (const animal of [cows[0], cows[1], pigs[0], lonePig])
+	for (const animal of [cows[0], cows[1], pigs[0], lonePig, deer])
 		Engine.QueryInterface(animal, IID_Health).Kill();
 	// Screened gates: player 1's with a Bowman put on its bank; player 2's, 35 m out from its centre, with
 	// four of its Bowmen behind it and two Adze-men of player 1 45 m in front.
@@ -356,7 +358,7 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 	point = Vector2D.add(enemy, Vector2D.mult(toward, -115));
 	[0, 1].forEach(i => Engine.QueryInterface(spawn("units/lbk/infantry_adze_b", point.x + 3 * i, point.y), IID_UnitAI)
 		.SwitchToStance("passive"));
-	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen, lonePigAt,
+	this.neolithicMechanics = { enclosure, longhouse, elderIn, soldierIn, elderOut, cows, cowWomen, pigs, pigWomen, lonePigAt, deer,
 		ownGate, bankBowman, enemyGate, gateBowmen };
 	this.DoAfterDelay(1000, "NeolithicHarnessMechanicsButcher", {});
 	this.DoAfterDelay(1500, "NeolithicHarnessMechanicsGive", {});
@@ -364,6 +366,7 @@ Trigger.prototype.NeolithicHarnessMechanicsSetup = function()
 		this.DoAfterDelay(time, "NeolithicHarnessMechanicsGateBank", {});
 	this.DoAfterDelay(5000, "NeolithicHarnessMechanicsEarly", {});
 	this.DoAfterDelay(50000, "NeolithicHarnessMechanicsReport", {});
+	this.DoAfterDelay(80000, "NeolithicHarnessMechanicsRot", {});
 };
 
 Trigger.prototype.NeolithicHarnessMechanicsButcher = function()
@@ -420,6 +423,23 @@ Trigger.prototype.NeolithicHarnessMechanicsEarly = function()
 		"elderHealOutside": Engine.QueryInterface(m.elderOut, IID_Heal).GetHealth(),
 		"soldierIdleRegenInTerritory": ApplyValueModificationsToEntity("Health/IdleRegenRate", 0, m.soldierIn)
 	};
+};
+
+/**
+ * Carcasses 80 s after the deaths: whole for 60 s, then 5 food a second while nobody butchers them
+ * (the lone pig: 150 food, about 50 left; the wild deer as well).
+ */
+Trigger.prototype.NeolithicHarnessMechanicsRot = function()
+{
+	const m = this.neolithicMechanics;
+	const amount = entity => entity && Engine.QueryInterface(entity, IID_ResourceSupply)?.GetCurrentAmount();
+	const deerCarcass = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager)
+		.ExecuteQueryAroundPos(new Vector2D(m.lonePigAt.x + 6, m.lonePigAt.y), 0, 5, [0], IID_ResourceSupply, false)
+		.find(entity => !Engine.QueryInterface(entity, IID_Health));
+	print("[NEOLITHIC-MECHANICS] " + JSON.stringify({
+		"rottingCarcassAt80s": amount(m.lonePigCarcass),
+		"wildCarcassAt80s": amount(deerCarcass)
+	}) + "\n");
 };
 
 Trigger.prototype.NeolithicHarnessMechanicsReport = function()

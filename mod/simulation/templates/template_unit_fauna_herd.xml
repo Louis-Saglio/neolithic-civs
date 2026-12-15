@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  0 A.D.'s template, with carcasses that rot (docs/DEVELOPER_GUIDE.md, Carcasses): whole for a minute
+  after the death, then 5 food a second while nobody butchers them, so that they do not lie about.
+-->
+<Entity parent="template_unit_fauna">
+  <Identity>
+    <Tooltip>Kill to gather meat for food.</Tooltip>
+  </Identity>
+  <ResourceSupply>
+    <KillBeforeGather>true</KillBeforeGather>
+    <Max>100</Max>
+    <Type>food.meat</Type>
+    <MaxGatherers>8</MaxGatherers>
+    <Change>
+      <Rotting>
+        <State>dead notGathered</State>
+        <Value>-5</Value>
+        <Interval>1000</Interval>
+        <Delay>60000</Delay>
+      </Rotting>
+    </Change>
+  </ResourceSupply>
+  <Vision>
+    <Range>20</Range>
+  </Vision>
+</Entity>

@@ -104,7 +104,7 @@ Cow gives milk (2 food every 5 seconds) while alive, wherever it stands, and
 grows from 150 to 300 food in 10 minutes: keep it, slaughtering it early
 wastes it. The herd is limited to one Cow per 5 population (the training
 button shows the count and the limit). Workers who finish butchering a
-carcass do not walk on to the live Cows. A carcass nobody butchers rots away.
+carcass do not walk on to the live Cows. A carcass stays whole for a minute, then rots away while nobody butchers it.
 **Pigs**, from the Stock pen, are for slaughter: cheap, fast to raise, 150
 meat each.
 

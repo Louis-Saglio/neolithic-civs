@@ -198,6 +198,10 @@
 
 ### Changed
 
+- Carcasses rot faster and wild ones rot too: every dead animal stays whole
+  for a minute, then loses 5 food a second while nobody butchers it (kept
+  and slaughter animals lost 1 food every 2 s from the death, wild game
+  never), so that carcasses do not lie about.
 - Cardial balance (`docs/civs/cardial.md`, "Balance"): *Stone wedges*
   +25 % wood (was +15 %), *Polished axes and adzes* +20 % (+15 %),
   *Boxwood digging sticks* and *Composite sickles* +20 % grain (+15 %),
