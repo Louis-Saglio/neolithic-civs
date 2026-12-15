@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Canoe landing: water (section 4): 150 wood, health 30 % below the parent's, food and wood dropsite; trains
-  the three canoes. Stand-in model: the Linear Pottery River landing.
+  the three canoes. Model: tools/blender/card_shore.py.
 -->
 <Entity parent="template_structure_military_dock">
   <Cost>
@@ -11,18 +11,18 @@
   </Cost>
   <Footprint replace="">
     <Square width="22.0" depth="22.0"/>
-    <Height>8.0</Height>
+    <Height>10.0</Height>
   </Footprint>
   <Obstruction>
     <Static width="20.0" depth="20.0"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/river_landing.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_river_landing.xml</FoundationActor>
+    <Actor>structures/neolithic/card/canoe_landing.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_canoe_landing.xml</FoundationActor>
   </VisualActor>
   <Health>
     <Max>1750</Max>
-    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_river_landing</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_canoe_landing</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
@@ -30,7 +30,7 @@
     <SpecificName>Canoe landing</SpecificName>
     <Tooltip>Build on the shore. Trains Fishing canoes, Long dugouts and, from Rooted hamlets, Trade canoes.</Tooltip>
     <History>A beach with mooring posts, canoes tied up and a trunk hollowed by fire: the dugouts of La Marmotta, an Italian lake village of the same horizon (analogy).</History>
-    <Icon>structures/lbk/river_landing.png</Icon>
+    <Icon>structures/card/canoe_landing.png</Icon>
   </Identity>
   <ResourceDropsite>
     <Types>food wood</Types>

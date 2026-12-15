@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Work camp: wood, stone and flint dropsite (section 4), 80 wood; the gathering technologies. Stand-in model:
-  the Cucuteni-Trypillia Work Camp.
+  Work camp: wood, stone and flint dropsite (section 4), 80 wood; the gathering technologies. Model: tools/blender/card_yards.py.
 -->
 <Entity parent="template_structure_economic_storehouse">
   <Cost>
@@ -11,24 +10,24 @@
   </Cost>
   <Footprint replace="">
     <Square width="9" depth="9"/>
-    <Height>5.0</Height>
+    <Height>6.6</Height>
   </Footprint>
   <Obstruction>
     <Static width="7" depth="7"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/tryp/work_camp.xml</Actor>
-    <FoundationActor>structures/neolithic/tryp/fndn_work_camp.xml</FoundationActor>
+    <Actor>structures/neolithic/card/work_camp.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_work_camp.xml</FoundationActor>
   </VisualActor>
   <Health>
-    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_work_camp</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_work_camp</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
     <GenericName>Work camp</GenericName>
     <SpecificName>Work camp</SpecificName>
     <History>Oak logs split with stone wedges, beach pebbles of flint, a lean-to; no storehouse building is known (hypothesis).</History>
-    <Icon>structures/tryp/work_camp.png</Icon>
+    <Icon>structures/card/work_camp.png</Icon>
   </Identity>
   <Researcher>
     <Technologies datatype="tokens" replace="">

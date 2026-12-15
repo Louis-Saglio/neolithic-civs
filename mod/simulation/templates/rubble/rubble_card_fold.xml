@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hurdle fold: the ruin left by a destroyed Cardial building (art from tools/blender). -->
+<Entity parent="template_rubble">
+  <VisualActor>
+    <Actor>structures/neolithic/card/fold_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

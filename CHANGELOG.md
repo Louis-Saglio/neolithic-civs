@@ -13,8 +13,7 @@
   per citizen soldier, 64 technologies, three heroes and the Gathering
   Ditches. The people are dressed in Cardial clothes (`tools/build_skins.py`,
   `tools/build_actors.py`) and have portraits, an emblem and a voice
-  (0 A.D.'s Greek recordings reversed); the buildings show models of the
-  other civilisations as stand-ins, listed in the design. The AI plays it
+  (0 A.D.'s Greek recordings reversed). The AI plays it
   (Pioneer camps from Phase 1, camp upgrades, goats and cattle, the
   palisade line). New components: `PhaseLimit` (an entity limit set by the
   phase reached) and `StartingShip` (a boat afloat near the first centre at
@@ -24,6 +23,19 @@
   `ShoreBeds`, puts in the shallows near the first Hamlet (0 A.D.'s maps
   place no shellfish); the *Cockle beds* technology at the Canoe landing,
   and Petra sends its women there.
+- Cardial art: the models of every Cardial building (`tools/blender/card_*.py`
+  on a Mediterranean atlas of their own, `neolithic_art/card_atlas.py`):
+  oval huts of red daub on stone footings under silver reed roofs, La Draga's
+  platform hut on forked piles, the Canoe landing with dugouts and a trunk
+  hollowed by fire, limestone Rock shelter and Cave sanctuary painted with
+  red figures, hurdle folds, palisade and gate, the Gathering Ditches; each
+  with its foundation, burnt ruin and ground decal, and a portrait. The Goat
+  (0 A.D.'s goat, smaller, `tools/build_fauna.py`) and the Cockle bed (a sand
+  bank strewn with cockles) have their own models and portraits. Clay pits,
+  Knapping workshop, Storage pits, Hoed plot and Platform hut take the
+  footprints of their models (smaller plots and pits). Four Cardial
+  loading-screen tips. The village preview scenes add Mediterranean ground,
+  0 A.D.'s women and a Linear Pottery Longhouse for scale.
 - AI: Petra trains a hero once one is available and the village has grown
   (50 people, the price and 300 of each resource to spare), the heroes of
   each design in turn; it trained one only for its third attack and later,

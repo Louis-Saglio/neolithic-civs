@@ -14,8 +14,8 @@ house-builders of the largest settlements of their time, the **Yamnaya**
 their herds and wagons, and the **Cardial** (western Mediterranean,
 5600–5000 BC), farmers who spread along the coasts by canoe. The others are
 at the research and design stage. The buildings, people, livestock, voices
-and tips of the first three are the mod's own (the Cardial people are; their
-buildings show models of the other civilisations until their own are made); the horse, wild animals and generic interface and sounds are 0 A.D.'s
+and tips are the mod's own (the Cardial canoes still show Linear Pottery's
+dugout); the horse, wild animals and generic interface and sounds are 0 A.D.'s
 (`docs/DEVELOPER_GUIDE.md`, "What is borrowed from 0 A.D.").
 
 ## Quick start

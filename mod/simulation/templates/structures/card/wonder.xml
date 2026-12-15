@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Gathering Ditches: the wonder (section 9): 1500 food, 500 wood, 1000 stone; aura on the whole map:
-  Hamlets and Pioneer camps +25 % capture points. Stand-in model: the Linear Pottery Ritual enclosure.
+  Hamlets and Pioneer camps +25 % capture points. Model: tools/blender/card_defences.py.
 -->
 <Entity parent="template_structure_wonder">
   <Auras datatype="tokens">
@@ -17,17 +17,17 @@
   </Cost>
   <Footprint replace="">
     <Circle radius="20.0"/>
-    <Height>6.0</Height>
+    <Height>13.5</Height>
   </Footprint>
   <Obstruction>
     <Static width="34" depth="34"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/ritual_enclosure.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_ritual_enclosure.xml</FoundationActor>
+    <Actor>structures/neolithic/card/wonder.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_wonder.xml</FoundationActor>
   </VisualActor>
   <Health>
-    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ritual_enclosure</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_wonder</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
@@ -35,7 +35,7 @@
     <SpecificName>Gathering Ditches</SpecificName>
     <Tooltip>Hamlets and Pioneer camps +25 % capture points.</Tooltip>
     <History>Two concentric monumental ditches round an open ground of hearths and pits, dug at Mas d'Is around 5050 BC: a place where the scattered hamlets gathered, not a defence.</History>
-    <Icon>structures/lbk/ritual_enclosure.png</Icon>
+    <Icon>structures/card/wonder.png</Icon>
   </Identity>
   <Loot>
     <food>150</food>

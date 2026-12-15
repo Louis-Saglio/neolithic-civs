@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Female">
+      <animations>
+        <animation file="neolithic/goat/goat_idle_01.dae" name="Idle" speed="100" id="idle1"/>
+        <animation file="neolithic/goat/goat_idle_02.dae" name="Idle" speed="100" id="idle2"/>
+        <animation file="neolithic/goat/goat_walk.dae" name="Walk" speed="91"/>
+        <animation file="neolithic/goat/goat_walk.dae" name="Run" speed="91"/>
+      </animations>
+      <mesh>skeletal/neolithic/goat_female.dae</mesh>
+    </variant>
+    <variant frequency="1" name="Male">
+      <animations>
+        <animation file="neolithic/goat/goat_idle_01.dae" name="Idle" speed="100" id="idle1"/>
+        <animation file="neolithic/goat/goat_idle_02.dae" name="Idle" speed="100" id="idle2"/>
+        <animation file="neolithic/goat/goat_walk.dae" name="Walk" speed="91"/>
+        <animation file="neolithic/goat/goat_walk.dae" name="Run" speed="91"/>
+      </animations>
+      <mesh>skeletal/neolithic/goat_male.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="grey">
+      <textures>
+        <texture file="skeletal/animal_goat_grey.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="3" name="brown">
+      <textures>
+        <texture file="skeletal/animal_goat.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="black">
+      <textures>
+        <texture file="skeletal/animal_goat_black.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="white">
+      <textures>
+        <texture file="skeletal/animal_goat_white.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="100" name="Idle"/>
+    <variant frequency="0" name="death">
+      <animations>
+        <animation file="neolithic/goat/goat_death.dae" name="Death" speed="100"/>
+      </animations>
+      <props>
+        <prop actor="props/units/blood_01.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>no_trans_norm_spec.xml</material>
+</actor>

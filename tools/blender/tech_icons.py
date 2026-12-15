@@ -3737,6 +3737,16 @@ def _gaia_flint_mine(_p):
     actor("geology/metal_temperate_small.xml")
 
 
+@gaia_portrait(
+    "cockle_bed",
+    frame={"azimuth": -25, "elevation": 30, "margin": -0.05},
+    lights={"key": 0.55, "fill": 0.45, "rim": 0.7, "kicker": 0.3},
+)
+def _gaia_cockle_bed(_p):
+    # The Cockle bed of the Cardial shores (tools/blender/card_shore.py): a bank of sand strewn with cockles.
+    actor("structures/neolithic/card/cockle_bed.xml")
+
+
 @resource_icon("population", frame={"azimuth": -8, "elevation": 6, "lens": 90, "crop_bottom": 0.76, "margin": 0.0})
 def _resource_population(_p):
     # Population: a man and a woman of the mod's people, head and shoulders (the vanilla icon is a classical

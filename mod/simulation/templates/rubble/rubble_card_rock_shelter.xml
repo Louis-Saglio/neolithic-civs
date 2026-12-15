@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rock shelter: the ruin left by a destroyed Cardial building (art from tools/blender). -->
+<Entity parent="template_rubble">
+  <VisualActor>
+    <Actor>structures/neolithic/card/rock_shelter_rubble.xml</Actor>
+  </VisualActor>
+</Entity>

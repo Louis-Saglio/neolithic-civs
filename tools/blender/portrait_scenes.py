@@ -29,10 +29,13 @@ SHARED = {
     "structures/tryp/ditch_short",
     "structures/tryp/ditch_long",
     "structures/tryp/wallset_ditch",
+    "structures/card/palisade_short",
+    "structures/card/palisade_long",
+    "structures/card/wallset_palisade",
 }
 # Civilisations whose structures are all modelled in this repository: each gets its structure portraits from
 # its actors, as Linear Pottery's (the units of the others are listed in EXTRA).
-STRUCTURE_CIVS = ("tryp",)
+STRUCTURE_CIVS = ("tryp", "card")
 
 # Templates of other civilisations given a portrait here (models made in this repository), with how each is
 # framed: vehicles from behind, people as busts (BUSTS, keyed by "<civ>/<stem>" or by stem), animals and
@@ -52,6 +55,7 @@ EXTRA = {
     "units/yamn/pack_dog": "animal",
     "units/yamn/cavalry_herder": "animal",
     "units/yamn/sheep": "animal",
+    "units/card/goat": "animal",
     # The people of Cucuteni-Trypillia and Yamnaya, each class and rank its own actor (tools/build_actors.py).
     **{
         f"units/{civ}/{stem}": "bust"

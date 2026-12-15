@@ -1,0 +1,3 @@
+GOATS AND SHEEP
+Goats are kept for milk: alive, each gives 1 food every 5 seconds and grows from 75 to 150 food in 10 minutes, so slaughtering one early wastes it.
+Sheep are the meat: kill them at once. The Hurdle fold and the Rock shelter raise both.

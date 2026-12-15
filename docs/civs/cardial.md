@@ -69,8 +69,9 @@ aggregation at Mas d'Is (§3).
 ## 4. Buildings
 
 18 buildable structures (palisade pieces and gate counted once). Footprints
-are those of the stand-in models (section 14) until the Cardial models exist;
-the differences the design wants (smaller plots and pits) come with them.
+are those of the Cardial models (section 14): the plots, pits, Clay pits and
+Knapping workshop are smaller than the other civilisations' buildings of the
+same role.
 
 | # | Name | Role and vanilla parent | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|---|
@@ -345,8 +346,9 @@ tall.
 - **Effects:** as a vanilla wonder (victory condition); aura on the whole
   map while it stands: Hamlets and Pioneer camps +25 % capture points
   (aggregation of the dispersed hamlets); researches *Gathering feasts*.
-- **Footprint:** the ring of the stand-in model (section 14); the walkable
-  centre (the ring as the obstruction) waits for the Cardial model.
+- **Footprint:** a circle of 20 m radius round the two rings of ditch and
+  bank (section 14); the obstruction is a square of 34 m, so the gathering
+  ground inside cannot be walked (open question 9).
 
 Why not a cave or the Marmotta canoe fleet (the dossier's other candidates,
 §10): caves cannot be built, and the canoes are Italian Impressa, an analogy
@@ -408,7 +410,7 @@ Every row of the dossier's §11, checked against this design.
 | Boats | present (Impressa Italy) | three canoes, labelled analogy |
 | **Sail** | not attested | **absent**: canoes are paddled; *Lashed twin hulls* adds no sail |
 | **Copper / metal** | absent | **absent**: no copper unit, tech or look |
-| **Wheel** | absent | **absent**: no cart, no wheeled trader; the stand-in models carry no wheel (section 14) |
+| **Wheel** | absent | **absent**: no cart, no wheeled trader; no model carries a wheel (section 14) |
 | **Plough** | not attested | **absent**: digging sticks and sickles only |
 | **Draught animals** | not demonstrated | **absent**: cattle give food only; no traction tech |
 | **Horse / riding** | absent | **absent**: no horse, no cavalry |
@@ -503,37 +505,68 @@ hide vests, shell-bead necklaces.
 - **Ritual healer:** ochre marks, raptor-bone flute.
 - **Basket carrier:** large coiled basket on the back, a pot in a cord net.
 
-**Buildings** (the models to make):
-- **Hamlet:** three or four oval post-and-daub huts with reed or thatch roofs
-  *(roof hypothesis)*, clay pits used as dumps, a hearth area; no palisade.
-- **Pioneer camp:** one oval hut, a beached canoe, a few pits.
-- **Oval house:** Peiro Signado's oval plan, partly burnt daub, a house pit.
-- **Platform hut:** La Draga: Y-forked oak piles c. 30 cm above the ground,
-  split triangular boards, a small gable-roofed hut on one half and an open
-  work platform on the other (§3, [8] 3D reconstruction).
-- **Hoed plot:** small irregular plots, hoed soil, stakes; emmer early, then
-  naked wheat and barley; pea rows.
-- **Hurdle fold:** hurdles round a trodden yard, sheep and goats.
-- **Rock shelter:** a rock overhang closed by hurdle fences, hearth, dung
-  floor.
-- **Work camp:** oak logs, wedges and flint pebbles.
-- **Clay pits:** shallow pits, drying pots, an open firing heap; cockle shells
-  as tools.
-- **Canoe landing:** beach with mooring posts and a mushroom-shaped bollard,
-  a trunk being hollowed by fire, paddles.
-- **Bowyer's shelter:** open lean-to with yew staves and arrow shafts.
-- **Knapping workshop:** work floor with cores, bladelets, antler punches,
-  a polishing slab for axes.
-- **Storage pits:** a few clay-lined pits with wooden or hide lids, globular
-  jars and coiled baskets under a light lean-to; with *Round paved
-  granaries*, a round stone-paved floor with a light roof.
-- **Cave sanctuary:** cave mouth painted with large Macroschematic figures
-  (double-Y humans with raised arms), pots with figured motifs, a hearth.
-- **Exchange ground:** mats with baskets of shells, obsidian cores, jasper.
-- **Lookout post:** a pole platform on a rise.
-- **Hurdle palisade:** hurdles between posts.
-- **Gathering Ditches:** two concentric ditches and banks around a gathering
-  ground (Mas d'Is ditch plan, §14 [29]).
+**Buildings.** The models are the scripts `tools/blender/card_*.py`
+(docs/DEVELOPER_GUIDE.md, section Art, Buildings: the table of models and
+their sizes). What they show and what is a reconstruction:
+
+- **Palette** *(hypothesis)*: walls of red Mediterranean earth (terra rossa)
+  daubed over wattle; roofs of reed and plant stems (La Marmotta, §3, by
+  analogy) bleached silver-grey by the sun; trodden red earth round the
+  buildings; pale limestone. Chosen to be told from Linear Pottery's pale
+  daub and grey-brown thatch, Trypillia's white painted walls and red ridges
+  and the Yamnaya golden mats, and kept apart in value so that the buildings
+  read on every ground.
+- **Oval huts** (Hamlet, Pioneer camp, Oval house): Peiro Signado's oval
+  post-and-daub plan with partly burnt daub, house pits beside the houses
+  (Mas d'Is), clay pits reused as dumps (§3); a low footing of fieldstones set
+  in mud under every hut, after the stone-and-mud huts of Cabecicos Negros
+  (§3) *(hypothesis for the others)*; a roof rounded at both ends round a
+  short ridge, crossed poles at its ends, a hide curtain at the door
+  *(hypothesis)*. The owner's colour is a painted band of the wall edged by
+  rows of white shell-edge impressions, the motif of the pots (§6) carried
+  onto the walls *(hypothesis: no wall face survives)*. The Hamlet has four
+  huts round a hearth area, storage pits and a tall pole with a painted hide
+  and shell strings *(the pole a hypothesis, a sign of the hamlet as the
+  other civilisations' poles)*; no palisade (§3). The Pioneer camp has one hut
+  and the dugout that brought its people.
+- **Platform hut:** La Draga: Y-forked oak piles 30 cm off the ground (0.75 m
+  at the game's scale), split triangular boards, a small gable-roofed hut on
+  the back half and the open work space in front (§3, [8] 3D reconstruction);
+  daub walls and the reed roof *(hypothesis)*.
+- **Hoed plot:** five small beds of emmer, naked wheat, barley (shown with
+  Linear Pottery's einkorn cards), peas and lentils, flax (§5), each hoed its
+  own way, stones cleared to the edges, boxwood digging sticks (§5); no
+  plough, no fence.
+- **Work camp, Clay pits, Bowyer's shelter, Knapping workshop, Storage pits,
+  Exchange ground:** the materials of §5 to §7 (oak split with wedges, beach
+  flint, grey clay, pots of the four Cardial shapes with bands of shell-edge
+  impressions, cockle shells as potters' tools, yew staves and arrow shafts,
+  island obsidian and jasper, antler punches, polishing slab and elbow hafts,
+  coiled baskets, cereal pits sealed with clay); the clay pits fire in the open,
+  with no kiln. The sheds and reed shades that shelter them are
+  *hypotheses*.
+- **Hurdle fold, Hurdle palisade, Palisade post and gate, Rock shelter:**
+  woven hurdles of pale withies between stakes *(hypothesis: no hurdle is
+  preserved; Epicardial palisades at Mas d'Is, §3)*. The Rock shelter is an
+  overhang of bedded limestone closed by hurdles, a hearth and a dung floor
+  (§3: shelters used as folds); its building a hypothesis (section 13, item 9).
+- **Cave sanctuary:** a limestone hill with a cave mouth, the face either
+  side painted with large red figures with raised arms in a double Y,
+  zigzags and a sun, after the Macroschematic art near Cova de l'Or (§9);
+  pots, red ochre and a hearth before it (§9); painting at a cave mouth
+  rather than in a shelter and the two standing stones are *hypotheses*.
+- **Canoe landing:** mooring posts in the water, two mushroom-shaped bollards
+  (La Marmotta, §8, analogy), Canoe 1 and Canoe 2 afloat with their
+  transverse ribs, a trunk being hollowed by fire on the beach, paddles (oak
+  paddles at La Draga, §8), a fish rack and a net *(hypothesis)*.
+- **Lookout post:** a platform on four poles over a mound of earth and stones
+  *(hypothesis: section 13, item 15)*.
+- **Gathering Ditches:** two concentric ditches with their banks of red earth
+  inside them, cut by three causeways, round a gathering ground of hearths,
+  mats of pots and shells (Mas d'Is ditch plan, §3, §14 [29]); the banks, the
+  causeways and the feast are *hypotheses*.
+- **Ruins** are burnt: charred stumps and roofs, daub fired red (Peiro
+  Signado's partly burnt daub, §3), stone footings left standing.
 
 **Canoes.** From La Marmotta (analogy): Long dugout = Canoe 1 (oak, 10.4 m,
 four transverse ribs, T-shaped wall fittings); Fishing canoe = Canoe 2
@@ -541,8 +574,14 @@ four transverse ribs, T-shaped wall fittings); Fishing canoe = Canoe 2
 Fire-blackened interiors. With *Lashed twin hulls*, two hulls joined by poles.
 No sail anywhere.
 
-**Fauna.** The mod's sheep (mixed sheep and goat looks), cow and dog; a goat
-of its own to make; deer, boar, rabbit for hunting; fish.
+**Fauna.** The mod's sheep (mixed sheep and goat looks), cow and dog; the
+Goat is 0 A.D.'s goat, nannies and bearded billies, made smaller (0.82) and
+kept in 0 A.D.'s grey, brown, black and white coats (`tools/build_fauna.py`);
+deer, boar, rabbit for hunting; fish.
+
+**Cockle bed.** A low bank of sand in the shallows strewn with cockle valves
+drawn larger than life so that they read at the game's zoom, a heap of
+shells, stones and wrack (§5).
 
 **Pottery props everywhere:** round-based globular jars and bowls, cylindrical
 jars, bottles with necks, bands of cockle-edge impressions; a fired
@@ -550,36 +589,13 @@ brown-buff-grey colour *(hypothesis)*; red-ochre traces on some.
 
 ### Stand-ins
 
-Until the Cardial models exist, every building and some units show a model
-of another civilisation of the mod or of 0 A.D., chosen for a look close to
-the Cardial one and with no anachronism (no wheel, no metal). Every row is a
-model to make.
+What still shows a model of another civilisation, chosen for a look close to
+the Cardial one and with no anachronism (no wheel, no metal):
 
 | Cardial entity | Stand-in model (actor) | Why this one |
 |---|---|---|
-| Hamlet | Linear Pottery Founders' longhouse (`structures/neolithic/longhouse_founders.xml`) | a timber house of the same horizon; the Yamnaya Valley camp, closer in plan (huts round a hearth), has a wagon in its model, and the Cardial had no wheel |
-| Pioneer camp | Yamnaya Pit-house (`structures/neolithic/yamn/pit_house.xml`) | a single hut |
-| Oval house | Yamnaya Mat tent (`structures/neolithic/yamn/mat_tent.xml`) | a round hut |
-| Platform hut | Cucuteni–Trypillia Two-storey House (`structures/neolithic/tryp/house_two_storey.xml`) | a floor raised on posts |
-| Work camp | Cucuteni–Trypillia Work Camp (`structures/neolithic/tryp/work_camp.xml`) | logs, stone, a shelter |
-| Hoed plot | Linear Pottery Emmer field (`structures/neolithic/field.xml`) | emmer, einkorn, peas, lentils, flax |
-| Hurdle fold | Linear Pottery Stock pen (`structures/neolithic/cattle_pen.xml`) | wattle hurdles |
-| Rock shelter | Cucuteni–Trypillia Cattle Pen (`structures/neolithic/tryp/cattle_pen.xml`) | hurdles against a wall, a shelter |
-| Clay pits | Cucuteni–Trypillia Potters' Kiln (`structures/neolithic/tryp/kiln.xml`) | pots drying, clay; the Cardial fired in the open, without a kiln |
-| Canoe landing | Linear Pottery River landing (`structures/neolithic/river_landing.xml`) | a jetty, a moored dugout, one hollowed by fire |
-| Bowyer's shelter | Linear Pottery Carpentry yard (`structures/neolithic/carpentry_yard.xml`) | split wood and planks under a shelter |
-| Knapping workshop | Linear Pottery Toolmaker's yard (`structures/neolithic/toolmaker.xml`) | a knapping floor, grinding slabs, hafts |
-| Storage pits | Linear Pottery Storage pits (`structures/neolithic/storage_pits.xml`) | pits, jars, a shelter |
-| Cave sanctuary | Linear Pottery Cemetery (`structures/neolithic/cemetery.xml`) | graves and marker posts |
-| Exchange ground | Linear Pottery Exchange place (`structures/neolithic/exchange_place.xml`) | goods on hides, shell strings |
-| Lookout post | Linear Pottery Corner post (`structures/neolithic/ditch_post.xml`) | a tall post in a ring of stakes |
-| Hurdle palisade, post, gate | 0 A.D.'s palisade (`props/special/palisade_rocks_*.xml`) | stakes |
-| Gathering Ditches | Linear Pottery Ritual enclosure (`structures/neolithic/ritual_enclosure.xml`) | two rings of pits and spoil |
 | Fishing canoe, Long dugout, Trade canoe | the Linear Pottery dugout with its paddlers (`structures/neolithic/dugout.xml`) | a dugout |
-| Goat | the Yamnaya sheep and goat (`fauna/neolithic/yamn_sheep.xml`) | the mod's goat looks |
-| Cockle bed | 0 A.D.'s small shore stones (`geology/shoreline_small.xml`) | stones in the shallows; the model to make is a sandy bed strewn with ribbed shells |
-| Ruins | the ruins of the stand-in's civilisation (`rubble/rubble_<civ>_<name>`) | |
-| Portraits of buildings and technologies | the stand-in's portrait; technologies borrow the icon of the nearest Linear Pottery, Cucuteni–Trypillia or Yamnaya technology | |
+| Portraits of technologies | the icon of the nearest Linear Pottery, Cucuteni–Trypillia or Yamnaya technology | |
 
 ## 15. Open questions
 
@@ -609,6 +625,11 @@ model to make.
    first Hamlet at the start (shallow water 0.2 to 1.2 m deep), and none
    elsewhere. Placing them along every shore of a map would need the map
    scripts.
+9. **A walkable gathering ground.** The Gathering Ditches block a square of
+   34 m, their gathering ground included. A cluster obstruction (one box per
+   arc of bank, as 0 A.D.'s gates have) would let units walk in by the
+   causeways; it changes how the AI places the wonder, so it waits for the
+   AI work.
 
 ### AI adaptations
 

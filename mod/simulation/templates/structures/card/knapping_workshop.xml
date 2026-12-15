@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Knapping workshop: craft (section 4, phase 2), 150 wood; stone-tool and weapon technologies. Stand-in model:
-  the Linear Pottery Toolmaker's yard.
+  Knapping workshop: craft (section 4, phase 2), 150 wood; stone-tool and weapon technologies. Model: tools/blender/card_yards.py.
 -->
 <Entity parent="template_structure_military_forge">
   <Cost>
@@ -11,25 +10,25 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="18" depth="18"/>
-    <Height>8.5</Height>
+    <Square width="16" depth="16"/>
+    <Height>6.6</Height>
   </Footprint>
   <Obstruction>
-    <Static width="16" depth="16"/>
+    <Static width="14" depth="14"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/toolmaker.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_toolmaker.xml</FoundationActor>
+    <Actor>structures/neolithic/card/knapping_workshop.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_knapping_workshop.xml</FoundationActor>
   </VisualActor>
   <Health>
-    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_toolmaker</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_knapping_workshop</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
     <GenericName>Knapping workshop</GenericName>
     <SpecificName>Knapping workshop</SpecificName>
     <History>A work floor of cores and pressure-flaked bladelets, antler punches and a slab for polishing axes.</History>
-    <Icon>structures/lbk/toolmaker.png</Icon>
+    <Icon>structures/card/knapping_workshop.png</Icon>
   </Identity>
   <Researcher>
     <Technologies datatype="tokens" replace="">

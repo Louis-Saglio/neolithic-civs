@@ -389,7 +389,7 @@ leaves `git status` clean.
 
 ### What is borrowed from 0 A.D.
 
-What the three civilisations, their shared cores and their map resources
+What the four civilisations, their shared cores and their map resources
 still take from 0 A.D. 0.28, and why. A borrowed item stays when it existed
 in the period and looks right, or when it is generic interface; anything
 anachronistic or out of the look is the mod's own.
@@ -399,7 +399,8 @@ anachronistic or out of the look is the mod's own.
 | People's bodies, heads, skeletons, animations | 0 A.D.'s citizens, re-dressed | every animation keeps working (People and animals) |
 | Mantles | 0 A.D.'s skinned capes, re-painted | they follow the cape bones |
 | Horse (`units/yamn/horse`, the Mounted herder's mount) and its portrait | 0 A.D.'s brown horse | an untacked horse; horses are among the Yamnaya livestock (research dossier §5, §8) |
-| Sheep, cattle, pigs, dogs | the mod's (`fauna/neolithic/`, `tools/build_fauna.py`) on 0 A.D.'s meshes | 0 A.D.'s pigs are pale modern breeds, its cattle a black-and-white dairy breed and a zebu |
+| Sheep, goats, cattle, pigs, dogs | the mod's (`fauna/neolithic/`, `tools/build_fauna.py`) on 0 A.D.'s meshes | 0 A.D.'s pigs are pale modern breeds, its cattle a black-and-white dairy breed and a zebu |
+| Goats' coats | 0 A.D.'s (grey, brown, black, white) on the mod's smaller goat | unimproved coats of the period's colours |
 | Wagon oxen, wagon skeleton and animations | 0 A.D.'s ox and Germanic wagon, re-modelled | Vehicles |
 | Wild animals, trees, bushes, terrain, water | 0 A.D.'s | the same species and ground as in the period; map content |
 | Rally point pole and its animation | 0 A.D.'s waypoint pole with a hide banner painted with the civilisation's emblem (`tools/make_icons.py`) | 0 A.D.'s banners showed Celtic knots, a triskele, an Iberian bull |
@@ -595,6 +596,53 @@ archaeology reads the assembly houses. Their actors are under
 | Causeway | 27 × 10 m | an undug strip of 8 m between two lines of segmented pits (Maidanetske), the bank's ends rounded, a post with cattle horns either side |
 | Ditch end | 8 × 10 m | a short bank with rounded ends |
 
+The Cardial buildings are the scripts `tools/blender/card_dwellings.py`
+(Hamlet, Pioneer camp, Oval house, Platform hut), `card_yards.py` (Work camp,
+Clay pits, Bowyer's shelter, Knapping workshop, Storage pits, Exchange
+ground), `card_hills.py` (Hurdle fold, Rock shelter, Cave sanctuary, Lookout
+post), `card_shore.py` (Canoe landing, Hoed plot and its crop, the Cockle bed)
+and `card_defences.py` (Hurdle palisade pieces, post and gate with its skinned
+hurdles, Gathering Ditches), on an atlas of their own
+(`neolithic_art/card_atlas.py`, `card_structures.png`) laid out like Linear
+Pottery's so that `lbk_parts` works on it. Its palette is that of a
+Mediterranean coast, kept apart in value: roofs of reed bleached silver-grey,
+the lightest thing in the village; walls of dark red earth daub on a footing
+of pale limestone fieldstones; trodden red earth on the decals, darker than
+the roofs and lighter than the walls; pale bedded limestone for the caves and
+shelters, painted with red figures; cockle shells, sand, wrack. The owner's
+colour is on a band of the daub walls edged by rows of white shell-edge
+impressions (the motif of the pots) and on the painted hides (door curtains,
+poles). A Cardial village thus reads apart at a glance: low oval huts with
+round silver roofs, no long timber house (Linear Pottery), no white painted
+wall (Trypillia), no mat tent or wagon (Yamnaya). The parts (the oval hut and
+its ruin and footing, the dugout, hurdles, bedded rock, vessels, coiled
+baskets, reed shades and sheds, goods mats, poles, fish racks) are in
+`neolithic_art/card_parts.py`. Their actors are under
+`actors/structures/neolithic/card/`, their ruins `rubble/rubble_card_<name>`.
+
+| Cardial building | Footprint (template) | Model |
+|---|---|---|
+| Hamlet | 27 × 33 m | four oval huts round a hearth (the largest 9 × 11 m, 11 m high), a pole of 14.5 m with a painted hide and strings of shells, three storage pits, pots and coiled baskets, a fish rack, a woodstack, a shell midden; house pits and dumps on the decal |
+| Pioneer camp | 12 × 14 m | one oval hut, the 10 m dugout that brought its people pulled up beside it, a hearth, pots; clay pits reused as dumps on the decal |
+| Oval house | circle, radius 5 m | an oval hut of 7 × 9 m, 8 m to the top of its roof: a footing of fieldstones, red daub walls with the owner's band, a reed roof round a short ridge rolled and bound, crossed poles at its ends, a door frame with a hide curtain half drawn, a threshold stone; house pits on the decal |
+| Platform hut | 10 × 16 m | a deck of split boards on Y-forked piles 0.75 m off the ground; a gabled daub hut on its back half, the open work space in front (a hearth on a clay bed, pots, baskets, a net drying), a notched-log ladder |
+| Work camp | 9 × 9 m | an oak log split with wedges and a maul, split boards drying on a tall rack, beach flint, a shed |
+| Clay pits | 18 × 18 m | pits of grey clay with their spoil, pots drying on boards under a reed shade, an open firing heap smouldering, worked clay, cockle shells, firewood |
+| Bowyer's shelter | 15 × 15 m | a shed walled with hurdles, yew staves seasoning against a pole 8 m high, bundles of arrow shafts, a hide frame, a hearth |
+| Knapping workshop | 16 × 16 m | heaps of beach flint, island obsidian and jasper, a mat with antler punches, knapping seats, a polishing slab, a rack of adze hafts, a shed |
+| Storage pits | 12 × 12 m | four pits (sealed with clay, covered with a hide, open), big jars and coiled baskets under a shed, sheaves |
+| Exchange ground | 24 × 24 m | mats of shells, obsidian, jasper, flint and pots under two reed shades, a trade canoe pulled up with baskets of shells, a pole, a midden, a hearth; sand on the decal |
+| Hurdle fold | 18 × 18 m | a ring of hurdle panels round a trodden yard, a hurdle gate swung open, a reed shade over hay, a trough, a milk jar |
+| Rock shelter | 13 × 13 m | an overhang of bedded limestone (9 m high) with scrub on it, its mouth closed by hurdles, a hearth, hay and pots; a dung floor on the decal |
+| Cave sanctuary | 24 × 22 m | a limestone hill 13 m high, a cave mouth in its face, the face either side painted with large red double-Y figures, zigzags and a sun; a hearth, pots, red ochre, two standing stones |
+| Lookout post | 12 × 12 m | a platform on four leaning poles 8 m up over a mound of earth and stones, a hurdle breastwork, a ladder, a painted hide |
+| Canoe landing | 22 × 22 m | two rows of mooring posts out into the water (the front), two mushroom-headed bollards, Canoe 1 and Canoe 2 afloat, a trunk being hollowed by fire on the beach, a canoe pulled up, paddles, a fish rack, a net under a shade, a pole |
+| Hoed plot | 24 × 24 m | five small beds hoed each its own way (emmer, naked wheat, einkorn for barley, peas and lentils, flax: Linear Pottery's crop cards, `card/field_crop`), paths between, stones cleared to heaps at the edges, digging sticks |
+| Hurdle palisade | 15, 10, 5 × 3 m | hurdles of pale withies 4.4 m high between posts of 5.8 m, braced inside every other post |
+| Palisade post, gate | 5 × 5 m; 15 × 3 m | a ring of hurdles round a post of 8.4 m with a painted hide; two posts of 7.4 m and a lintel with a hide over a passage of 10 m, two hurdle leaves (`card/palisade_gate_leaves`, skinned like the Screened gate's) |
+| Gathering Ditches | circle, radius 20 m | two concentric ditches (decal) with banks of red earth inside them, cut by three causeways; in the middle a great hearth, three lesser ones, mats of pots and shells, baskets; two poles of 13.5 m at the way in |
+| Cockle bed (Gaia) | — | a low bank of sand in the shallows, strewn with oversized cockle valves and a heap of shells, a few stones and tufts of wrack |
+
 `tools/blender/render_preview.py --script tools/blender/lbk_longhouses.py
 --mesh longhouse_stage3 --out shot.png` renders a mesh with Cycles on the CPU
 (no game, no screen); several meshes separated by commas are drawn together
@@ -762,7 +810,7 @@ tools/art-preview/preview.py --scene hafted      # hafted tools at rest, strikin
 tools/art-preview/preview.py --scene variety_lbk # a row of 12 of every class, then the ranks (variety_tryp, variety_yamn)
 tools/art-preview/preview.py --scene classes     # two of every class of each civilisation beside 0 A.D.'s units
 tools/art-preview/preview.py --scene battle_tryp_yamn   # two armies closing in (also battle_lbk_yamn)
-tools/art-preview/preview.py --scene village_yamn_steppe   # every building and the people of a civilisation (village_<civ>_<temperate|steppe>)
+tools/art-preview/preview.py --scene village_yamn_steppe   # every building and the people of a civilisation, 0 A.D.'s women and a Longhouse (village_<civ>_<temperate|steppe|mediterranean>)
 tools/art-preview/preview.py longhouse_stage3 --shots corner
 tools/art-preview/preview.py --scene longhouse_upgrade   # two Longhouses upgrading: before, each step of the site, after
 tools/art-preview/preview.py --scene fields      # twelve fields side by side and 0 A.D.'s (also fields_steppe)

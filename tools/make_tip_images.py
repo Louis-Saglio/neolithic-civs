@@ -51,12 +51,14 @@ TARGET_TEMPLATE = "art_preview/tip_target"
 TARGET_PARENT = "structures/lbk/longhouse_stage3"
 WOUNDED = "art_preview/wounded"
 DUMMY_FREE = "art_preview/tip_free"
-LBK, TRYP, YAMN = "lbk", "tryp", "yamn"
+LBK, TRYP, YAMN, CARD = "lbk", "tryp", "yamn", "card"
 
 TREE = "gaia/tree/oak"
 POPLAR = "gaia/tree/poplar"
 FLINT = "gaia/ore/temperate_small"
 FLINT_BIG = "gaia/ore/temperate_large"
+MEDITERRANEAN = "medit_grass_field_dry"
+SHORE = "aegean_sand_01_wet"
 
 
 @dataclass
@@ -89,6 +91,8 @@ class Scene:
     before_settle: int = 10000
     terrain: str = "temperate_grass_04"
     players: int = 1
+    # Water at the station: (dx, dz, half-size) of a square sunk below the water level, its edge a beach.
+    water: tuple[float, float, float] | None = None
 
 
 def unit(civ: str, name: str) -> str:
@@ -434,6 +438,74 @@ SCENES: dict[str, Scene] = {
         zoom=52,
         terrain="steppe_grass_01",
     ),
+    "pioneer_camps": Scene(
+        [
+            Item(structure(CARD, "civil_centre"), -18, 34, FACING),
+            Item(structure(CARD, "pioneer_camp"), 10, 10, FACING + 0.4),
+            person(unit(CARD, "support_female_citizen"), 4, 2, None, 0.6),
+            person(unit(CARD, "support_female_citizen"), 7, 0, None, 2.0),
+            person(unit(CARD, "infantry_bow_b"), 13, 1, None, 3.0),
+            *trees((24, 18), (28, 6), template="gaia/tree/euro_beech"),
+        ],
+        look=(4, 12),
+        yaw=15,
+        pitch=26,
+        zoom=46,
+        terrain=MEDITERRANEAN,
+    ),
+    "rock_shelters": Scene(
+        [
+            Item(structure(CARD, "rock_shelter"), 0, 12, FACING),
+            person(unit(CARD, "goat"), -6, 0, None, 0.6),
+            person(unit(CARD, "goat"), -2, -2, None, 2.0),
+            person(unit(CARD, "sheep"), 4, -1, None, 1.0),
+            person(unit(CARD, "sheep"), 8, 2, None, 3.0),
+            person(unit(CARD, "support_female_citizen"), 1, 1, None, 0.3),
+        ],
+        look=(0, 6),
+        yaw=20,
+        pitch=26,
+        zoom=36,
+        terrain=MEDITERRANEAN,
+    ),
+    "goats_and_sheep": Scene(
+        [
+            Item(structure(CARD, "fold"), -4, 16, FACING),
+            person(unit(CARD, "goat"), -6, 0, None, 0.6),
+            person(unit(CARD, "goat"), -1, -3, None, 2.4),
+            person(unit(CARD, "goat"), 3, 1, None, 4.0),
+            person(unit(CARD, "goat"), -3, 4, None, 1.2),
+            person(unit(CARD, "sheep"), 8, -1, None, 2.0),
+            person(unit(CARD, "sheep"), 10, 3, None, 3.6),
+        ],
+        look=(0, 6),
+        yaw=15,
+        pitch=24,
+        zoom=32,
+        terrain=MEDITERRANEAN,
+    ),
+    "cockle_beds": Scene(
+        # The sea lies behind the station (away from the map's middle, where the other stations are), so the
+        # camera turns round to face it.
+        [
+            Item("gaia/shellfish/cockle_bed", 6, -16, 0.4, 0, "s1"),
+            Item("gaia/shellfish/cockle_bed", -5, -17, 2.0, 0, "s2"),
+            Item("gaia/shellfish/cockle_bed", -15, -14, 4.2, 0),
+            Item(unit(CARD, "ship_fishing"), -2, -34, 1.2),
+            person(unit(CARD, "support_female_citizen"), 7, -9, "w1", 0.0),
+            person(unit(CARD, "support_female_citizen"), -3, -8, "w2", 0.3),
+            person(unit(CARD, "support_female_citizen"), -6, -6, "w3", -0.2),
+            Item(structure(CARD, "pioneer_camp"), 26, 4, 0.0),
+        ],
+        look=(0, -18),
+        yaw=190,
+        pitch=30,
+        zoom=30,
+        orders=[("w1", "gather", "s1"), ("w2", "gather", "s2"), ("w3", "gather", "s2")],
+        settle=7000,
+        terrain=MEDITERRANEAN,
+        water=(0, -114, 100),
+    ),
     "horses": Scene(
         [
             person(unit(YAMN, "horse"), -6, 0, None, 0.6),
@@ -486,6 +558,20 @@ def build(names: list[str]) -> dict:
                 "terrain": scene.terrain,
             }
         )
+        if scene.water:
+            wx, wz = place(ox, oz, turn, scene.water[0], scene.water[1])
+            half = scene.water[2]
+            patches.append(
+                {
+                    "x0": wx - half,
+                    "z0": wz - half,
+                    "x1": wx + half,
+                    "z1": wz + half,
+                    "terrain": SHORE,
+                    "height": -1.5,
+                    "blend": 5,
+                }
+            )
         tags: dict[str, str] = {}
         tree_count = 0
         for item in scene.items:

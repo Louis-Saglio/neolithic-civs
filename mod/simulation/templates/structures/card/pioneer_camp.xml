@@ -3,7 +3,7 @@
   Pioneer camp: secondary centre from phase 1 (section 4, Leapfrog colonists). 150 wood and 100 food; build
   time 240 s; health 40 % below the parent's; no arrows; garrison 5; population +5; at least 80 m from a
   centre; limit 1, 2 and 3 by phase (PhaseLimit on the player, category PioneerCamp); a Village structure;
-  upgrades into a Hamlet from Rooted hamlets. Stand-in model: the Yamnaya Pit-house.
+  upgrades into a Hamlet from Rooted hamlets. Model: tools/blender/card_dwellings.py.
 -->
 <Entity parent="template_structure_civic_civil_centre_military_colony">
   <BuildRestrictions>
@@ -27,21 +27,21 @@
   </Cost>
   <Footprint replace="">
     <Square width="12.0" depth="14.0"/>
-    <Height>6.0</Height>
+    <Height>8.5</Height>
   </Footprint>
   <Obstruction>
     <Static width="10.0" depth="12.0"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/yamn/pit_house.xml</Actor>
-    <FoundationActor>structures/neolithic/yamn/fndn_pit_house.xml</FoundationActor>
+    <Actor>structures/neolithic/card/pioneer_camp.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_pioneer_camp.xml</FoundationActor>
   </VisualActor>
   <GarrisonHolder>
     <Max>5</Max>
   </GarrisonHolder>
   <Health>
     <Max>1200</Max>
-    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_pit_house</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_pioneer_camp</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
@@ -49,7 +49,7 @@
     <SpecificName>Pioneer camp</SpecificName>
     <Tooltip>Build in own or neutral territory, 80 m from other centres. Territory root. Trains Household women and Yew bowmen. One camp in Pioneer landing, two in Rooted hamlets, three in Lake villages and great ditches. Upgrades into a Hamlet.</Tooltip>
     <History>A single oval hut with clay pits and a beached canoe: the pioneer hut of Peiro Signado, a landing of the leapfrog colonisation along the coast.</History>
-    <Icon>structures/yamn/pit_house.png</Icon>
+    <Icon>structures/card/pioneer_camp.png</Icon>
     <VisibleClasses datatype="tokens">Village</VisibleClasses>
     <Classes datatype="tokens">PioneerCamp</Classes>
     <Requirements>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Cave sanctuary: worship (section 4, phase 2): 150 stone, 100 wood; health 20 % above the parent's, capture
-  points 50 % above; trains the Ritual healer. Stand-in model: the Linear Pottery Cemetery.
+  points 50 % above; trains the Ritual healer. Model: tools/blender/card_hills.py.
 -->
 <Entity parent="template_structure_civic_temple">
   <Capturable>
@@ -15,25 +15,25 @@
   </Cost>
   <Footprint replace="">
     <Square width="24" depth="22"/>
-    <Height>12.0</Height>
+    <Height>14.2</Height>
   </Footprint>
   <Obstruction>
     <Static width="22" depth="20"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/cemetery.xml</Actor>
-    <FoundationActor>structures/neolithic/fndn_cemetery.xml</FoundationActor>
+    <Actor>structures/neolithic/card/cave_sanctuary.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_cave_sanctuary.xml</FoundationActor>
   </VisualActor>
   <Health>
     <Max>2400</Max>
-    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_cemetery</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_cave_sanctuary</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
     <GenericName>Cave sanctuary</GenericName>
     <SpecificName>Cave sanctuary</SpecificName>
     <History>A cave mouth painted with large human figures with raised arms, pots with figured motifs, a hearth, the dead laid inside: Cova de l'Or, Cova de la Sarsa.</History>
-    <Icon>structures/lbk/cemetery.png</Icon>
+    <Icon>structures/card/cave_sanctuary.png</Icon>
     <Classes datatype="tokens">CaveSanctuary</Classes>
   </Identity>
   <Trainer>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Platform hut: housing and wood dropsite (section 4, phase 3): 100 wood, +5 population, health 10 % above
-  the parent's; it may stand on a shore. Stand-in model: the Cucuteni-Trypillia Two-storey House.
+  the parent's; it may stand on a shore. Model: tools/blender/card_dwellings.py.
 -->
 <Entity parent="template_structure_civic_house">
   <BuildRestrictions>
@@ -13,19 +13,19 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Square width="8" depth="19"/>
-    <Height>11.6</Height>
+    <Square width="10" depth="16"/>
+    <Height>7.6</Height>
   </Footprint>
   <Obstruction>
-    <Static width="6" depth="17"/>
+    <Static width="8" depth="14"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/tryp/house_two_storey.xml</Actor>
-    <FoundationActor>structures/neolithic/tryp/fndn_house.xml</FoundationActor>
+    <Actor>structures/neolithic/card/platform_hut.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_platform_hut.xml</FoundationActor>
   </VisualActor>
   <Health>
     <Max>880</Max>
-    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_house_two_storey</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_platform_hut</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
@@ -33,7 +33,7 @@
     <SpecificName>Platform hut</SpecificName>
     <Tooltip>Housing and wood dropsite. May be built on a shore.</Tooltip>
     <History>A hut on a platform of split oak boards laid on forked piles at the lake edge, half of it open work space: La Draga.</History>
-    <Icon>structures/tryp/house_two_storey.png</Icon>
+    <Icon>structures/card/platform_hut.png</Icon>
     <VisibleClasses datatype="tokens">-Village City</VisibleClasses>
     <Classes datatype="tokens">DropsiteWood</Classes>
     <Requirements>

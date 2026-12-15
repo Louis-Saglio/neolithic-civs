@@ -59,6 +59,9 @@ SHARED_ICONS = {
     "structures/yamn/wallset_ditch": "structures/tryp/ditch_medium.png",
     "structures/yamn/ditch_end": "structures/tryp/ditch_end.png",
     "structures/yamn/causeway": "structures/tryp/causeway.png",
+    "structures/card/palisade_short": "structures/card/palisade_medium.png",
+    "structures/card/palisade_long": "structures/card/palisade_medium.png",
+    "structures/card/wallset_palisade": "structures/card/palisade_medium.png",
 }
 BLENDER_SCRIPT = REPO / "tools/blender/render_icons.py"
 

@@ -158,5 +158,36 @@
         ]
       }
     ]
+  },
+  {
+    "name": "Cardial",
+    "loadingScreenOccurrence_SP": 0.2,
+    "loadingScreenOccurrence_MP": 0.2,
+    "files": [
+      {
+        "textFile": "neolithic_pioneer_camps.txt",
+        "imageFiles": [
+          "neolithic_pioneer_camps.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_rock_shelters.txt",
+        "imageFiles": [
+          "neolithic_rock_shelters.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_goats_and_sheep.txt",
+        "imageFiles": [
+          "neolithic_goats_and_sheep.png"
+        ]
+      },
+      {
+        "textFile": "neolithic_cockle_beds.txt",
+        "imageFiles": [
+          "neolithic_cockle_beds.png"
+        ]
+      }
+    ]
   }
 ]

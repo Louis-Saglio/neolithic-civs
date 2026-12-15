@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Hurdle palisade, gate piece (section 4, phase 3): 0 A.D.'s palisade with health 20 % lower, the only wall
-  of the Cardial; Epicardial palisades at Mas d'Is. Model: 0 A.D.'s palisade (stand-in).
+  of the Cardial; Epicardial palisades at Mas d'Is. Model: tools/blender/card_defences.py.
 -->
 <Entity parent="structures/palisades_gate">
   <Health>
     <Max>400</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_palisade_gate</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
@@ -15,5 +16,10 @@
     <Requirements>
       <Techs datatype="tokens" replace="">phase_city</Techs>
     </Requirements>
+    <Icon>structures/card/palisade_gate.png</Icon>
   </Identity>
+  <VisualActor>
+    <Actor>structures/neolithic/card/palisade_gate.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_palisade_gate.xml</FoundationActor>
+  </VisualActor>
 </Entity>

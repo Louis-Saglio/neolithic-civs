@@ -346,6 +346,8 @@ CLASSES = {
         "hero_voyage_leader",
         "hero_elder_sarsa",
         "hero_draga_archer",
+        "goat",
+        "sheep",
     ],
 }
 # Citizen soldiers with three ranks.
@@ -598,8 +600,9 @@ def footprint(template: str) -> tuple[float, float]:
 
 def village(civ: str, terrain: str):
     """Every building of a civilisation laid out in rows, the largest first (wall sets aside; the river
-    landing on dry land), and its people in front: two of each class, the soldiers in their three ranks.
-    Shots at the default game zoom over the whole, then a closer one along each row of buildings."""
+    landing on dry land), and its people in front: two of each class, the soldiers in their three ranks,
+    beside three of 0 A.D.'s women and, for the other civilisations, a Linear Pottery Longhouse (scale and
+    palette). Shots at the default game zoom over the whole, then a closer one along each row of buildings."""
     from pathlib import Path
 
     folder = Path(__file__).resolve().parent.parent.parent / "mod/simulation/templates/structures" / civ
@@ -627,17 +630,30 @@ def village(civ: str, terrain: str):
         z += depth + 10.0
     people = [f"units/{civ}/{t}" for t in CLASSES[civ] for _ in range(2)]
     people += [f"units/{civ}/{t}_{rank}" for t in RANKED[civ] for rank in "bae"]
+    people += [VANILLA[0]] * 3
     for i, template in enumerate(people):
         still = f"art_preview/still_{template.replace('/', '_')}"
         templates[still] = STILL.format(parent=template)
         x = CENTRE + ((i % 25) - 12) * 2.6
         items.append({"template": still, "x": x, "z": z + 6.0 + (i // 25) * 3.0, "angle": math.pi, "player": 1})
+    if civ != "lbk":
+        items.append(
+            {
+                "template": "structures/lbk/longhouse_stage1",
+                "x": CENTRE + 50.0,
+                "z": z + 12.0,
+                "angle": math.pi,
+                "player": 1,
+            }
+        )
     shots.append({**game_shot("_warmup", CENTRE, CENTRE, 200.0), "settle": 12000})
     shots.append(game_shot("village", CENTRE, (CENTRE - 60.0 + z) / 2, 150.0, settle=4000))
     for k, rz in enumerate(row_z):
         shots.append(game_shot(f"row{k}_left", CENTRE - 50.0, rz - 4.0, 75.0))
         shots.append(game_shot(f"row{k}_right", CENTRE + 50.0, rz - 4.0, 75.0))
     shots.append(game_shot("people", CENTRE, z + 6.0, 50.0))
+    if civ != "lbk":
+        shots.append(game_shot("beside_lbk", CENTRE + 36.0, z + 8.0, 75.0))
     return items, shots, templates, 1, {"terrain": terrain}
 
 
@@ -654,7 +670,11 @@ SCENES = {
     **{
         f"village_{civ}_{ground}": (lambda _n=None, c=civ, g=terrain: village(c, g))
         for civ in ("lbk", "tryp", "yamn", "card")
-        for ground, terrain in (("temperate", "temperate_grass_04"), ("steppe", "steppe_grass_02"))
+        for ground, terrain in (
+            ("temperate", "temperate_grass_04"),
+            ("steppe", "steppe_grass_02"),
+            ("mediterranean", "medit_grass_field_dry"),
+        )
     },
     "battle_lbk_yamn": lambda _n=None: battle("lbk", "yamn", "temperate_grass_04"),
     "battle_tryp_yamn": lambda _n=None: battle("tryp", "yamn", "steppe_grass_02"),

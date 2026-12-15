@@ -21,6 +21,7 @@ and dark, mapped onto a dark-to-light ramp of the new coat.
 | pack_dog | wolfhound | 0.85 | larger hunting dog, wolf-grey, grizzled or sandy, broad collar in the owner's colour |
 | cow | cattle_female_a (horned) | 0.92 | fawn, red-brown or near-black, no Holstein patches |
 | pig | pig | 1.0 | dark, bristly, boar-coloured, not pink, a dark crest along the back |
+| goat | goat, goat_male | 0.82 | 0 A.D.'s coats (grey, brown, black, white), nannies and bearded billies |
 
 The dogs sit and lie down when idle (their own skeleton and animations); the
 herd dog has a thin player-coloured cord at the neck, the pack dog a broad
@@ -361,6 +362,25 @@ SPECIES = [
         death=BOVIDAE_DEATH,
         feeding=BOVIDAE_FEEDING,
         markings=cow_markings,
+    ),
+    Species(
+        "goat",
+        {"Female": "skeletal/goat", "Male": "skeletal/goat_male"},
+        0.82,
+        [
+            Anim(Q + "goat_idle_01", "Idle", 100, "idle1"),
+            Anim(Q + "goat_idle_02", "Idle", 100, "idle2"),
+            Anim(Q + "goat_walk", "Walk", 75, movement=True),
+            # 0 A.D.'s goat has one gait: its walk serves for running too.
+            Anim(Q + "goat_walk", "Run", 75, movement=True),
+        ],
+        [
+            Coat("grey", "skeletal/animal_goat_grey.png", frequency=3),
+            Coat("brown", "skeletal/animal_goat.png", frequency=3),
+            Coat("black", "skeletal/animal_goat_black.png", frequency=2),
+            Coat("white", "skeletal/animal_goat_white.png", frequency=1),
+        ],
+        death=[Anim(Q + "goat_death", "Death", 100)],
     ),
     Species(
         "pig",

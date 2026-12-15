@@ -2,8 +2,7 @@
 <!--
   Rock shelter: seasonal herding base (section 4): buildable in own or neutral territory, where it decays to
   Gaia unless a unit is garrisoned (no territory root); +3 population; food dropsite; garrison 5 (support,
-  infantry, animals); 100 wood, 50 stone; a Village structure; trains Sheep and Goats. Stand-in model: the
-  Cucuteni-Trypillia Cattle Pen.
+  infantry, animals); 100 wood, 50 stone; a Village structure; trains Sheep and Goats. Model: tools/blender/card_hills.py.
 -->
 <Entity parent="template_structure_resource_corral">
   <BuildRestrictions>
@@ -17,21 +16,21 @@
   </Cost>
   <Footprint replace="">
     <Square width="13" depth="13"/>
-    <Height>4.0</Height>
+    <Height>9.4</Height>
   </Footprint>
   <Obstruction>
     <Static width="11" depth="11"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/tryp/cattle_pen.xml</Actor>
-    <FoundationActor>structures/neolithic/tryp/fndn_cattle_pen.xml</FoundationActor>
+    <Actor>structures/neolithic/card/rock_shelter.xml</Actor>
+    <FoundationActor>structures/neolithic/card/fndn_rock_shelter.xml</FoundationActor>
   </VisualActor>
   <GarrisonHolder>
     <Max>5</Max>
     <List datatype="tokens" replace="">Support Infantry Animal</List>
   </GarrisonHolder>
   <Health>
-    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_cattle_pen</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_card_rock_shelter</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
@@ -39,7 +38,7 @@
     <SpecificName>Rock shelter</SpecificName>
     <Tooltip>Build in own or neutral territory. Food dropsite. Raise Sheep and Goats. Outside own territory it decays unless a unit is inside.</Tooltip>
     <History>A rock overhang closed by hurdles, with a hearth and a dung floor: shelters used as sheepfolds and as seasonal herding and hunting places, away from the villages.</History>
-    <Icon>structures/tryp/cattle_pen.png</Icon>
+    <Icon>structures/card/rock_shelter.png</Icon>
     <Classes datatype="tokens">RockShelter DropsiteFood</Classes>
   </Identity>
   <Population>
