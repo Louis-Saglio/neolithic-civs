@@ -62,6 +62,61 @@ KILN = (0.0, 1.0)  # centre of the dome
 KILN_RX, KILN_RY, KILN_H = 3.0, 4.6, 4.6  # the dome runs along Y, its three stoke-holes at +Y
 
 
+def stoke_hole(b: MeshBuilder, atlas, x: float, front: float) -> None:
+    """A stoke-hole: an arched clay mouth standing out of the dome's front (+Y), open at its outer end, its
+    vault and back sooted black, embers on its floor; the fire's prop point is set inside it."""
+    w, h, rim = 0.6, 1.3, 0.22
+    y0, y1 = front - 0.8, front + 0.7
+    steps = 10
+
+    def arch(radius_x, radius_z, s, y):
+        a = math.pi * s
+        return (x + radius_x * math.cos(a), y, radius_z * math.sin(a))
+
+    axis = (x, (y0 + y1) / 2, 0.0)
+    for i in range(steps):
+        s0, s1 = i / steps, (i + 1) / steps
+        a = math.pi * (s0 + s1) / 2
+        beyond = (x + 4 * math.cos(a), (y0 + y1) / 2, 4 * math.sin(a))
+        # The outer shell of sooted fired clay, the sooted vault inside, the rim between them at the mouth.
+        b.quad(
+            arch(w + rim, h + rim, s0, y0),
+            arch(w + rim, h + rim, s1, y0),
+            arch(w + rim, h + rim, s1, y1),
+            arch(w + rim, h + rim, s0, y1),
+            uv=atlas.uv("burnt_daub", 0.1, 0.1, 0.6, 0.6),
+            outward_from=axis,
+        )
+        b.quad(
+            arch(w, h, s0, y0),
+            arch(w, h, s1, y0),
+            arch(w, h, s1, y1),
+            arch(w, h, s0, y1),
+            uv=atlas.uv("dark", 0.1, 0.1, 0.9, 0.9),
+            outward_from=beyond,
+        )
+        b.quad(
+            arch(w, h, s0, y1),
+            arch(w + rim, h + rim, s0, y1),
+            arch(w + rim, h + rim, s1, y1),
+            arch(w, h, s1, y1),
+            uv=atlas.uv("clay_red", 0.1, 0.1, 0.9, 0.9),
+            outward_from=(x, y0, h / 2),
+        )
+    # The back of the mouth, inside the dome, and its floor of embers and ash.
+    back = [arch(w, h, i / steps, y0) for i in range(steps + 1)]
+    u0, v0, u1, v1 = atlas.uv("dark", 0.2, 0.2, 0.8, 0.8)
+    b.polygon(back, [((u0 + u1) / 2, (v0 + v1) / 2)] * len(back), outward_from=(x, y1, h / 2))
+    b.quad(
+        (x - w, y0, 0.03),
+        (x + w, y0, 0.03),
+        (x + w, y1, 0.03),
+        (x - w, y1, 0.03),
+        uv=atlas.uv("charred", 0.1, 0.1, 0.9, 0.9),
+        outward_from=(x, (y0 + y1) / 2, -1.0),
+    )
+
+
 def kiln_dome(b: MeshBuilder, atlas, cx: float, cy: float, seed: int = 0) -> None:
     """The kiln: a long clay dome over three flues, plastered and patched, reddened round three stoke-holes
     at its front (+Y), each in a red clay arch; a low clay wall closes the firing pit before them."""
@@ -100,23 +155,9 @@ def kiln_dome(b: MeshBuilder, atlas, cx: float, cy: float, seed: int = 0) -> Non
         )
     front = cy + KILN_RY * 0.97
     for k, dx in enumerate((-1.6, 0.0, 1.6)):
-        x = cx + dx
-        w, h = 0.65, 1.5
-        pts_red = [
-            (x - w - 0.3, front + 0.05, 0.0),
-            (x + w + 0.3, front + 0.05, 0.0),
-            (x + w * 0.8, front + 0.05, h + 0.4),
-            (x - w * 0.8, front + 0.05, h + 0.4),
-        ]
-        b.quad(*pts_red, uv=atlas.uv("clay_red", 0.1, 0.1, 0.9, 0.9), outward_from=(x, front - 1.0, h / 2))
-        pts = [
-            (x - w, front + 0.12, 0.0),
-            (x + w, front + 0.12, 0.0),
-            (x + w * 0.6, front + 0.12, h),
-            (x - w * 0.6, front + 0.12, h),
-        ]
-        b.quad(*pts, uv=atlas.uv("dark", 0.1, 0.1, 0.9, 0.9), outward_from=(x, front - 1.0, h / 2))
-        b.prop_point(f"flue{k + 1}", (x, front + 0.4, 0.4))
+        stoke_hole(b, atlas, cx + dx, front)
+        # The fire burns inside the mouth, on its floor, not in the open before it.
+        b.prop_point(f"flue{k + 1}", (cx + dx, front + 0.3, 0.1))
     # Vents on top, and the firing pit's low wall before the stoke-holes.
     for dx in (-1.6, 0.0, 1.6):
         disc(b, atlas, "dark", cx + dx, cy - 0.6, 0.35, KILN_H + 0.02, 8)
@@ -678,7 +719,7 @@ def building(name, comment, props=(), destruction="medium", garrison=True, rubbl
     return actors
 
 
-FLUES = [("particle/flame_firepit_1.xml", f"flue{k}") for k in (1, 2, 3)]
+FLUES = [("particle/flame_firepit_2.xml", f"flue{k}") for k in (1, 2, 3)]
 
 ACTORS = [
     *building(
