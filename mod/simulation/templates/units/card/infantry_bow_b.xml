@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Yew bowman: the bowman of the cores (section 5) with a short bow: range 15 % below, walk speed 5 % above.
+  Yew bowman: the bowman of the cores (section 5) with a short bow: range 10 % below, walk speed 5 % above.
 -->
 <Entity parent="template_core_infantry_bowman">
   <Attack>
     <Ranged>
-      <MaxRange op="mul">0.85</MaxRange>
+      <MaxRange op="mul">0.9</MaxRange>
     </Ranged>
   </Attack>
   <UnitMotion>

@@ -98,6 +98,8 @@ const ROLES = {
  *  - houseSoldiers (optional): soldier template -> its slower version trained
  *    in houses, with houseSoldiersPerTrainer houses counted as one trainer
  *    (every rank: the rank technologies make houses train the higher ones);
+ *  - houseWorkers (optional): worker template -> its version trained in
+ *    houses (after a technology), one to each idle house;
  *  - cattle: the kept animal (it grows and gives milk), trained in buildings
  *    of the class cattleTrainer up to the player's entity limit "Cattle"; the
  *    slaughter animal comes from Petra's own corral logic;
@@ -128,7 +130,8 @@ const ROLES = {
  *  - pioneers (optional): secondary centres planted from Phase 1, up to the
  *    player's entity limit of their category (plantPioneers);
  *  - shellfish (optional): food gatherers of that class sent to the shellfish
- *    beds in own territory, so many per bed (gatherShellfish).
+ *    beds in own territory, so many per bed (gatherShellfish);
+ *  - noRushes (optional): no early rush on the enemy's centre (adjustConfig).
  */
 /** Petra role (unit metadata) of the Healers the NeolithicManager trains and leads. */
 const ROLE_HEALER = "neolithicHealer";
@@ -240,16 +243,24 @@ const CIVS = {
 			"structures/card/pioneer_camp": ["structures/card/civil_centre", 0, 2]
 		},
 		"soldierTrainers": ["CivCentre", "Barracks"],
+		// Family farms: Oval houses train Household women beside the Hamlet.
+		"houseWorkers": { "units/card/support_female_citizen": "units/card/support_female_citizen_house" },
 		"cattle": "units/card/goat",
 		"cattleTrainer": "Fold",
 		"moreKept": [["units/card/cattle", "Fold"]],
 		"herdTechs": [["card_flocks", 4], ["card_goat_milk", 6]],
 		"keyTechs": [
 			["card_family_farms", 1, 15],
+			["card_woven_garments", 2, 0],
+			["card_trapeze_arrowheads", 2, 0],
+			["card_hide_clothing", 3, 0],
 			["card_bows_of_standing", 3, 0]
 		],
 		"pioneers": { "category": "PioneerCamp", "minPop": 35, "popPerCamp": 15, "resources": ["wood", "metal"] },
 		"shellfish": { "class": "FemaleCitizen", "perBed": 3 },
+		// A light Phase 1 army (short bows, spears without shields, no line):
+		// a rush on the enemy's centre and its arrows lost more than it killed.
+		"noRushes": true,
 		"ditch": {
 			"wallSet": "structures/card/wallset_palisade",
 			"tower": ["structures/card/palisade_tower", 3],
@@ -347,14 +358,24 @@ export function houseSoldierVersion(gameState, type)
 }
 
 /**
+ * The version of a worker that the civilisation's houses train (after a
+ * technology), or undefined: TrainingPlan gives each idle house one of a
+ * batch, the rest going to the centre as one batch.
+ */
+export function houseWorkerVersion(gameState, type)
+{
+	return CIVS[gameState.getPlayerCiv()]?.houseWorkers?.[type];
+}
+
+/**
  * Whether a template is left out of Petra's choice of unit: the house version
  * of a soldier, or a unit the NeolithicManager trains itself (neolithicUnits.js).
  */
 export function isHouseSoldier(gameState, type)
 {
 	const civ = CIVS[gameState.getPlayerCiv()];
-	const houseSoldiers = civ?.houseSoldiers;
-	return !!houseSoldiers && Object.values(houseSoldiers).indexOf(type) != -1 || isSpecialist(civ, type);
+	const houseVersions = Object.values(civ?.houseSoldiers || {}).concat(Object.values(civ?.houseWorkers || {}));
+	return houseVersions.indexOf(type) != -1 || isSpecialist(civ, type);
 }
 
 /**
@@ -539,6 +560,9 @@ NeolithicManager.prototype.adjustConfig = function(gameState)
 	this.Config.Economy.boomPhase1 = Math.round(this.Config.Economy.popPhase2 * Math.max(phase2, 0.7));
 	this.Config.Economy.popPhase2 = Math.round(this.Config.Economy.popPhase2 * phase2);
 	this.Config.Economy.workPhase3 = Math.round(this.Config.Economy.workPhase3 * phase3);
+	// Petra's rushes (one to three, by personality) go for the enemy's centre.
+	if (civ.noRushes)
+		gameState.ai.HQ.attackManager.maxRushes = 0;
 	// Healers (manageHealers): a small share, like the minor technologies'.
 	this.Config.priorities.healer = Math.round(this.Config.priorities.minorTech / 2);
 	gameState.ai.queueManager.changePriority("healer", this.Config.priorities.healer);
@@ -660,16 +684,19 @@ NeolithicManager.prototype.gatherShellfish = function(gameState, civ)
  * new centres only from Phase 2 and by population. A civilisation with
  * pioneers plants one from Phase 1, by a source of each resource in turn,
  * once the population reaches minPop plus popPerCamp for each camp standing,
- * up to the player's limit of the category (which grows by phase); while the
- * phase research waits for its resources, only from a surplus of wood.
- * Petra's placement for a new base (base -1) chooses the spot; the centre
- * queue has a house's weight until the camp is started.
+ * up to the player's limit of the category (which grows by phase). In Phase
+ * 1, only once Petra has decided to research Phase 2: Petra does not take
+ * that decision while a centre waits in its queue (researchManager.js,
+ * checkPhase), and a camp planned first delayed the phase by minutes. From
+ * Phase 2, while the next phase research waits for its resources, only from
+ * a surplus of wood. Petra's placement for a new base (base -1) chooses the
+ * spot; the centre queue has a house's weight until the camp is started.
  */
 NeolithicManager.prototype.plantPioneers = function(gameState, queues, civ)
 {
 	const HQ = gameState.ai.HQ;
-	// While the phase research waits for its resources, only from a surplus of wood.
-	if (HQ.saveResources || savingForPhase(gameState) && gameState.getResources().wood < 800 ||
+	if (HQ.saveResources || gameState.currentPhase() == 1 && !HQ.phasing ||
+		gameState.currentPhase() > 1 && savingForPhase(gameState) && gameState.getResources().wood < 800 ||
 		queues.civilCentre.hasQueuedUnits() ||
 		gameState.getOwnFoundations().filter(filters.byClass("CivCentre")).hasEntities())
 		return;
@@ -807,9 +834,12 @@ NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
 	const pens = gameState.getOwnEntitiesByClass("Corral", true);
 	const limit = gameState.getEntityLimits().Cattle;
 	const count = gameState.getEntityCounts().Cattle || 0;
+	// Kept animals trained in the pens themselves (not in houses, as the
+	// Linear Pottery byres): more pens while they are busy.
+	const pensTrainHerd = !!gameState.getTemplate(gameState.applyCiv("structures/{civ}/corral"))?.hasClass(civ.cattleTrainer);
 	if (gameState.getPopulation() >= 20 && !queues.corral.hasQueuedUnits() &&
 		gameState.ai.HQ.canBuild(gameState, "structures/{civ}/corral") &&
-		(!pens.hasEntities() || civ.cattleTrainer == "Corral" && pens.length < 3 && limit !== undefined &&
+		(!pens.hasEntities() || pensTrainHerd && pens.length < 3 && limit !== undefined &&
 			count < limit - 4 && pens.toEntityArray().every(pen => (pen.trainingQueue() || []).length >= 2)))
 	{
 		queues.corral.addPlan(new ConstructionPlan(gameState, "structures/{civ}/corral"));

@@ -186,6 +186,17 @@
 
 ### Changed
 
+- Cardial balance (`docs/civs/cardial.md`, "Balance"): *Stone wedges*
+  +25 % wood (was +15 %), *Polished axes and adzes* +20 % (+15 %),
+  *Boxwood digging sticks* and *Composite sickles* +20 % grain (+15 %),
+  *Coiled baskets* from Phase 1 (Phase 2), Yew bowman range −10 % (−15 %).
+  The AI plays the civilisation better: Pioneer camps no longer hold back
+  its Phase 2, no early rush, Household women trained in the Oval houses
+  after *Family farms*, up to three Hurdle folds for the Goats, the clothing
+  and arrowhead technologies as soon as their phase comes. On the 30-minute
+  matrix the Cardial score 3.17, 3.00 and 2.50 points of 8 against Linear
+  Pottery, Cucuteni–Trypillia and the Yamnaya (0.83, 1.00 and 0.33 before),
+  and reach the Town phase at minute 16 (22).
 - Run reports list the units gathering by resource subtype, the losses by
   class and the price of the units lost and killed.
 - What still came from 0 A.D. is the mod's own, or listed with its reason in

@@ -106,7 +106,7 @@ its limit counts only the camps still standing.
 | 2 | **Herding dog** | Scout; the herd dog of the cores (`template_core_herd_dog`: 40 food, attack −60 %, health −30 %, vision +20 %) | bite | 1 | Hurdle fold | The scout that replaces cavalry | §5 (dogs at every site; two sizes at La Marmotta, analogy) |
 | 3 | **Ritual healer** | Healer; the healer of the cores (`template_core_support_healer`: 100 food, 20 stone, heal rate −10 %) | — | 2 | Cave sanctuary | Men and women; red-ochre marks | §9 (ochre with burials, raptor-bone "flutes", ritual caves); healing role *hypothesis* |
 | 4 | **Basket carrier** | Land trader; `template_unit_support_trader` | — | 2 | Exchange ground | Cost −25 % (75 food, 60 flint); gain −20 %; walk −5 %; carries a load on the back | §8 (no pack animal or wheel; people carrying loads, *hypothesis*) |
-| 5 | **Yew bowman** | Ranged citizen soldier; the bowman of the cores (50 food, 40 wood, 10 flint, archer stats) | short yew self-bow, arrows with geometric flint, bone or boxwood tips | 1 | Hamlet, Pioneer camp, Bowyer's shelter | Range −15 % (a 1.08 m bow, "very small" against other Neolithic bows); walk +5 % | §7 (La Draga bows; trapezoidal arrowheads at Peiro Signado) |
+| 5 | **Yew bowman** | Ranged citizen soldier; the bowman of the cores (50 food, 40 wood, 10 flint, archer stats) | short yew self-bow, arrows with geometric flint, bone or boxwood tips | 1 | Hamlet, Pioneer camp, Bowyer's shelter | Range −10 % (a 1.08 m bow, "very small" against other Neolithic bows); walk +5 % | §7 (La Draga bows; trapezoidal arrowheads at Peiro Signado) |
 | 6 | **Spear bearer** | Guard citizen soldier; the guard of the cores (`template_core_infantry_guard`: ×3 against dogs and runners) | wooden pointed shaft or bone-tipped spear | 1 | Hamlet, Bowyer's shelter | No shield: without the core guard's +1 hack and +1 pierce resistance; walk speed +15 % over the core guard's (+3.5 % over vanilla infantry) | §7 (wooden pointed shafts and bone spears; no shield reported) |
 | 7 | **Javelin thrower** | Skirmisher citizen soldier; the dart thrower of the cores (`template_core_infantry_dart`: 50 food, 40 wood, 15 flint, health 45, walk +10 %, class `Runner`) | wooden javelins | 1 | Bowyer's shelter | The fast raider | §7 (wooden javelins at La Draga [10]) |
 | 8 | **Axe bearer** | Melee citizen soldier, building-breaker; the axe-hammer warrior of the cores (`template_core_infantry_axe_hammer`: maceman stats, hack 7, 50 food, 30 wood, 20 stone) | polished stone axe | 2 | Bowyer's shelter | As the core: the line that beats the guards | axes and adzes §6; use as a weapon *hypothesis* |
@@ -163,20 +163,20 @@ the number 0 A.D.'s panel draws (`tools/check_assets.py` checks it).
 
 | Tech | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|
-| **Stone wedges** | 1 | 100 food, 100 wood | Wood gather +15 % | §3, §6 (boards split with stone wedges) |
-| **Polished axes and adzes** | 2 | 200 wood, 100 stone | Wood gather +15 % (after *Stone wedges*) | §6 (polished axes and adzes, use-wear confirmed) |
+| **Stone wedges** | 1 | 100 food, 100 wood | Wood gather +25 % | §3, §6 (boards split with stone wedges) |
+| **Polished axes and adzes** | 2 | 200 wood, 100 stone | Wood gather +20 % (after *Stone wedges*) | §6 (polished axes and adzes, use-wear confirmed) |
 | **Elbow adze hafts** | 3 | 250 wood, 100 flint | Wood gather +15 % (after *Polished axes and adzes*) | §6 (10 elbow-shaped adze handles at La Draga) |
 | **Beach-pebble flint** | 1 | 100 food, 50 wood | Flint gather +20 % | §5 (small littoral pebbles at Peiro Signado) |
 | **Hard-rock quarrying** | 2 | 200 food, 200 wood | Stone gather +20 % | §5 (Alpine hard rock for axes at La Marmotta, analogy) |
-| **Coiled baskets** | 2 | 150 wood | Workers +5 capacity for every resource | §6 (43 coiled-basket fragments at La Marmotta, analogy) |
+| **Coiled baskets** | 1 | 150 wood | Workers +5 capacity for every resource | §6 (43 coiled-basket fragments at La Marmotta, analogy) |
 | **Lime-bast cordage** | 2 | 150 wood, 50 flint | Structures build time −10 % | §3, §6 (platform piles tied with ropes or lianas; lime-bast and liana cords at La Draga) |
 
 ### Storage pits
 
 | Tech | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|
-| **Boxwood digging sticks** | 1 | 100 food, 100 wood | Grain gather +15 % | §5, §6 (digging sticks the commonest wooden tool at La Draga) |
-| **Composite sickles** | 2 | 200 wood, 50 flint | Grain gather +15 % (after *Boxwood digging sticks*) | §5, §6 (flint blades in elder or boxwood hafts; 34 oblique sickle blades at Peiro Signado) |
+| **Boxwood digging sticks** | 1 | 100 food, 100 wood | Grain gather +20 % | §5, §6 (digging sticks the commonest wooden tool at La Draga) |
+| **Composite sickles** | 2 | 200 wood, 50 flint | Grain gather +20 % (after *Boxwood digging sticks*) | §5, §6 (flint blades in elder or boxwood hafts; 34 oblique sickle blades at Peiro Signado) |
 | **Naked wheat** | 3 | 300 food, 150 wood | Grain gather +15 % (after *Composite sickles*) | §5 (shift to naked wheat, earliest grain 5304–5066 cal BC) |
 | **Six-row naked barley** | 3 | 400 food, 200 wood | Hoed plots wood cost −25 % and build time −25 % | §5 (naked six-row barley as a staple, 5227–5041 cal BC) |
 | **Round paved granaries** | 3 | 150 wood, 100 stone | Storage pits health +50 %, capture points +50 % | §3, §5 (round paved granaries in La Draga's storage zone [11], an older museum page partly speculative) |
@@ -646,7 +646,26 @@ suit the AI.
   population. The mod's Petra plants a Pioneer camp from a population of 35
   (plus 15 for each camp standing), by wood and then by flint, up to the
   phase's limit, and upgrades camps to Hamlets in phase 2 when stone and
-  flint allow.
+  flint allow. In phase 1 the camp waits for Petra's decision to research
+  phase 2: a centre waiting in Petra's queue holds that decision back, and
+  the camp planned first (both come at a population of 35) delayed the
+  Town phase by about three minutes in every game.
+- **No early rush.** Petra's rushes (one to three small attacks before
+  phase 2, by personality) go for the enemy's centre and its arrows; with
+  short bows, spears without shields and no line, they lost more than they
+  killed (against the Yamnaya, about twice) and kept the Cardial in phase 1
+  until minute 20 (minute 16 without them, like the others). The
+  mod's Petra makes no rush with this civilisation; its first attack comes
+  with Petra's ordinary attack plans.
+- **Women from the Oval houses.** After *Family farms*, part of each batch
+  of Household women goes to idle Oval houses (one each), the rest to the
+  Hamlet as one batch; Petra alone trained them at the Hamlet only, since
+  it picks one template per batch.
+- **Clothing and arrowheads.** Petra researches armour and attack
+  technologies only at random once in phase 3; the Cardial army, light by
+  design, leans on them, so *Woven garments* and *Trapeze arrowheads* are
+  researched as soon as phase 2 comes, *Thick hide clothing* in phase 3,
+  with *Family farms* (population 15) and *Bows of standing* (phase 3).
 - **Flocks.** Goats are the kept herd (planned up to the herd limit like the
   other civilisations' cows), Sheep the slaughter animal of Petra's own
   corral logic, Cattle in phase 2 up to their own limit.
@@ -659,6 +678,41 @@ suit the AI.
 - **Palisade.** The Phase 3 enclosure line of the other civilisations
   (a straight line with a gate toward the nearest enemy) is built with the
   Hurdle palisade.
+- **Folds.** The Goats are trained in Hurdle folds, as the Trypillia
+  Cattle in pens: a second and third fold while the folds are busy and the
+  herd is far under its limit (one fold before: 18 Goats of a limit of 69
+  at minute 25, milk 4.6 food per second, a quarter of the others').
 - **Not yet used by the AI:** Rock shelters, livestock carried by sea,
   Platform huts, Clay pits (Petra knows no pottery building: their
   technologies wait for a human player).
+
+### Balance
+
+Values changed after the first self-play matrices, each because it also
+weakens a human player; the design's numbers above are the changed ones.
+
+| Change | Before | Reason |
+|---|---|---|
+| *Stone wedges* wood +25 %, *Polished axes and adzes* +20 % | +15 %, +15 % | Every other civilisation's wood chain gives +25 % at each of its first two tiers (+72 % to +95 % in all); the Cardial chain gave +52 %, the least per worker by a wide margin. It now gives +73 %, level with the Yamnaya's (+72 %) |
+| *Boxwood digging sticks* and *Composite sickles* grain +20 % | +15 %, +15 % | The grain techs of Linear Pottery and Cucuteni–Trypillia give +20 % per tier; Cardial women also start lower than Linear Pottery's (0.5 against 0.55), on fields of four |
+| *Coiled baskets* (+5 capacity) in phase 1 | phase 2 | The other three carry +5 from phase 1 (all resources or food); the coiled baskets of La Marmotta (5700–5150 BC, §3, analogy) are as old as the pioneer landings |
+| Yew bowman range −10 % | −15 % | Outranged by 9 m by every other bowman of phase 1, the Cardial archers lost each exchange before they could answer; −10 % keeps it the shortest bow of the mod |
+
+Matrix (points of the Cardial against each civilisation, both seats, 30
+minutes, Petra hard, mainland, alpine_lakes and lorraine_plain, per 8
+games):
+
+| Against | Before, seeds 1–4 (72 games) | After, seeds 1–4 (72) | After, seeds 5–8 (72) | After, 144 games |
+|---|---|---|---|---|
+| Linear Pottery | 0.83 | 3.17 | 3.17 | 3.17 |
+| Cucuteni–Trypillia | 1.00 | 2.83 | 3.17 | 3.00 |
+| Yamnaya | 0.33 | 2.67 | 2.33 | 2.50 |
+
+Most of the gain comes from the AI (section above): the Town phase at
+minute 16 (22 before), the City phase at 22 (26). Tried on the way and
+left out, no gain beyond the noise (about 3 points in 72 games) with the
+AI of the time: a Hamlet territory radius of 133 m (119), a Hamlet
+garrison of 20 with 6 arrows, Yew bowmen cheaper by 10 %, the Axe bearer
+from phase 1, more Hoed plots planned at a time. Against the Yamnaya the Cardial hold until minute 22 (population
+164 against 196) and then fall behind a herd economy that gathers twice
+their food.

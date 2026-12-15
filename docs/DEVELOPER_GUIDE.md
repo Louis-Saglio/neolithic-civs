@@ -1011,7 +1011,7 @@ their own:
   of its own); the herd technologies once the herd
   is large enough; a pen at population 20, after which Petra's own corral
   logic trains Pigs that its gatherers slaughter, and for Cattle trained in
-  pens a second and third pen while the pens are busy and the herd far
+  pens (the Cardial Goats in Hurdle folds too) a second and third pen while the pens are busy and the herd far
   under its limit), the dog (hunts near the base, else scouts a widening
   circle), and the Phase 3 ditch, from a surplus (a straight ditch with a
   Screened gate toward the nearest enemy centre, on free ground from
@@ -1038,12 +1038,22 @@ their own:
   (`plantPioneers`, a `CIVS` entry's `pioneers`: one camp once the population
   reaches 35, plus 15 for each camp standing, up to the player's limit of
   the category, by wood and then by flint, at the spot Petra's search for a
-  new base chooses; Petra's own expansion waits for Phase 2), camps upgraded into Hamlets in Phase
-  2 (as a house upgrade, its cost in stone and flint), Cattle beside the
+  new base chooses; Petra's own expansion waits for Phase 2; in Phase 1 only
+  once Petra has decided to research Phase 2, which it does not while a
+  centre waits in its queue), camps upgraded into Hamlets in Phase
+  2 (as a house upgrade, its cost in stone and flint), Household women
+  trained in idle Oval houses after *Family farms* (`houseWorkers`: one to
+  each idle house, the rest of the batch at the Hamlet; Petra picks one
+  template per batch and trained them at the Hamlet only), Cattle beside the
   Goats up to their own limit (`moreKept`), up to three food-gathering
   Household women sent to each Cockle bed in own territory (`shellfish`:
   Petra's gatherers look near their dropsites and fields first and left the
-  beds on the shore alone), and the Phase 3 enclosure line built with the
+  beds on the shore alone), the clothing and arrowhead technologies as soon
+  as their phase comes (`keyTechs`; Petra researches armour and attack
+  technologies only at random in Phase 3), no rush (`noRushes`: Petra's one
+  to three small attacks before Phase 2 go for the enemy's centre, and the
+  light Cardial army lost more than it killed and stayed in Phase 1 four
+  minutes longer), and the Phase 3 enclosure line built with the
   Hurdle palisade. Its state is serialised with Petra's.
 - **Herders** (`neolithicHerders.js`, for a `CIVS` entry with `herd`,
   `wagons`, `wagonCamp`, `kurgans`, `keyTechs`): Stock pens in proportion to

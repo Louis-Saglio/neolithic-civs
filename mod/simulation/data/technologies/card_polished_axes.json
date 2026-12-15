@@ -22,11 +22,11 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets. Requires Stone wedges.",
 	"icon": "tryp/polished_axes.png",
 	"researchTime": 60,
-	"tooltip": "Workers +15 % wood gather rate.",
+	"tooltip": "Workers +20 % wood gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/wood.tree",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [

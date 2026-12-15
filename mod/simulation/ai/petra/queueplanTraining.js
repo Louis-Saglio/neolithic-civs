@@ -2,7 +2,7 @@ import * as filters from "simulation/ai/common-api/filters.js";
 import { ResourcesManager } from "simulation/ai/common-api/resources.js";
 import { aiWarn } from "simulation/ai/common-api/utils.js";
 // NEOLITHIC
-import { houseSoldierVersion, isNeolithicCiv, isUpgradingHouse } from "simulation/ai/petra/neolithic.js";
+import { houseSoldierVersion, houseWorkerVersion, isNeolithicCiv, isUpgradingHouse } from "simulation/ai/petra/neolithic.js";
 import { QueuePlan } from "simulation/ai/petra/queueplan.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
@@ -174,7 +174,23 @@ TrainingPlan.prototype.start = function(gameState)
 	// Where houses train a slower version of the soldier, idle trainers come
 	// first, then idle houses (one unit each), then the trainers again.
 	const houseType = isNeolithicCiv(gameState) && houseSoldierVersion(gameState, this.type);
-	if (houseType && this.number > 0)
+	const workerHouseType = isNeolithicCiv(gameState) && houseWorkerVersion(gameState, this.type);
+	if (workerHouseType && this.number > 0)
+	{
+		// Workers trained in houses as well (Cardial Family farms): one to
+		// each idle house, the rest as one batch at the best trainer, which
+		// keeps its batch discount.
+		// Houses list it before its technology: the engine would refuse the order.
+		const civ = gameState.getPlayerCiv();
+		let left = this.number;
+		if (gameState.getTemplate(workerHouseType)?.available(gameState))
+			for (const house of gameState.findTrainers(workerHouseType).values())
+				if (left > 0 && !house.trainingQueueTime() && !isUpgradingHouse(gameState, house) && left--)
+					house.train(civ, workerHouseType, 1, this.metadata);
+		if (left > 0)
+			this.trainers[0].train(civ, this.type, left, this.metadata);
+	}
+	else if (houseType && this.number > 0)
 	{
 		const civ = gameState.getPlayerCiv();
 		const idle = ent => !ent.trainingQueueTime();

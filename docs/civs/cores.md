@@ -89,7 +89,7 @@ changes only names, looks and what its design lists.
 
 | Item | Values | Used by |
 |---|---|---|
-| Bowman | 50 food, 40 wood, 10 flint; vanilla archer stats | Linear Pottery (Bowman), Cucuteni–Trypillia (Bowman: attack −10 %, meat gather +15 %), Yamnaya (Archer), Cardial (Yew bowman: range −15 %, walk speed +5 %) |
+| Bowman | 50 food, 40 wood, 10 flint; vanilla archer stats | Linear Pottery (Bowman), Cucuteni–Trypillia (Bowman: attack −10 %, meat gather +15 %), Yamnaya (Archer), Cardial (Yew bowman: range −10 %, walk speed +5 %) |
 | Axe-hammer warrior | 50 food, 30 wood, 20 stone; vanilla maceman stats, except hack 7 (vanilla 5) | Cucuteni–Trypillia (health +5 %), Yamnaya, Cardial (Axe bearer) |
 | Dart thrower | 50 food, 40 wood, 15 flint; vanilla javelineer stats, health 45 (−10 %), walk speed +10 %; class `Runner` | Cucuteni–Trypillia (Dart Thrower: vision +20 %), Yamnaya, Cardial (Javelin thrower) |
 | Healer | 100 food, 20 stone; heal rate −10 %; one rank | Linear Pottery (Elder, with an aura), Cucuteni–Trypillia, Yamnaya (Ritual elder), Cardial (Ritual healer) |
