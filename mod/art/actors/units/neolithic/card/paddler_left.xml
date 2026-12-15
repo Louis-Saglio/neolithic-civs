@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant>
+      <mesh>skeletal/new/m_pants.dae</mesh>
+      <props>
+        <prop attachpoint="head" actor="props/units/heads/neolithic/card_male.xml"/>
+      </props>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="card_runner_01">
+      <textures>
+        <texture file="skeletal/neolithic/card_runner_01.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_runner_02">
+      <textures>
+        <texture file="skeletal/neolithic/card_runner_02.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="card_runner_03">
+      <textures>
+        <texture file="skeletal/neolithic/card_runner_03.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="neolithic/biped/paddler_left.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="neolithic/biped/paddler_fishing.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

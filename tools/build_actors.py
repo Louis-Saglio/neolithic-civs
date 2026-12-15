@@ -1876,7 +1876,8 @@ def write_units() -> None:
 
 
 def write_boat_crew() -> None:
-    """The dugout's crew (actor structures/neolithic/dugout.xml): two farmers kneeling in the hollow, in 0 A.D.'s
+    """The dugouts' crews (actors structures/neolithic/dugout.xml and card_dugout_*.xml): people kneeling in the
+    hollow (two, four in the Cardial Long dugout), in 0 A.D.'s
     Han fisherman's poses, who paddle on alternate sides as two people in a canoe do: the bow paddler on the
     left (the paddle in the left hand, vanilla's animations), the stern paddler on the right (their mirror,
     tools/build_paddling.py). When the boat gathers fish, the bow paddler casts a net (vanilla's fisherman's
@@ -1907,46 +1908,62 @@ def write_boat_crew() -> None:
             {"weapon_R": "props/units/tools/fishing_net_hele.xml", "weapon_L": ""},
         ),
     )
-    mesh, _ = LOOKS["male"]
-    for side in ("left", "right"):
-        fishing = f'    <variant file="{VARIANT.format("paddler_fishing")}"/>\n' if side == "left" else ""
-        xml_file(
-            UNITS / f"lbk/paddler_{side}.xml",
-            '<actor version="1">\n  <castshadow/>\n'
-            f"  <group>\n    <variant>\n      <mesh>{mesh}</mesh>\n      <props>\n"
-            f"        {prop('head', HEAD.format('farmer_male'))}\n      </props>\n"
-            f"{NORMAL_SPEC}    </variant>\n  </group>\n"
-            + skin_group(PEOPLE["lbk/unarmed_male"])
-            + f'  <group>\n    <variant file="{VARIANT.format(f"paddler_{side}")}"/>\n  </group>\n'
-            + '  <group>\n    <variant frequency="1" name="Idle"/>\n'
-            + fishing
-            + "  </group>\n"
-            + "  <material>player_trans_norm_spec.xml</material>\n</actor>\n",
-        )
-    crew = "".join(
-        f"        {prop(point, f'units/neolithic/lbk/paddler_{side}.xml')}\n"
-        for point, side in (("paddler_front", "left"), ("paddler_back", "right"))
-    )
+    # The crews: Linear Pottery farmers (the LBK dugout), Cardial men (the La Marmotta canoes).
+    crews = {"lbk": (LOOKS["male"][0], "farmer_male", PEOPLE["lbk/unarmed_male"])}
+    runner = PEOPLE["card/javelin_b"]
+    crews["card"] = (f"skeletal/new/{runner.body}.dae", "card_male", runner)
+    for civ, (mesh, head, person) in crews.items():
+        for side in ("left", "right"):
+            fishing = f'    <variant file="{VARIANT.format("paddler_fishing")}"/>\n' if side == "left" else ""
+            xml_file(
+                UNITS / f"{civ}/paddler_{side}.xml",
+                '<actor version="1">\n  <castshadow/>\n'
+                f"  <group>\n    <variant>\n      <mesh>{mesh}</mesh>\n      <props>\n"
+                f"        {prop('head', HEAD.format(head))}\n      </props>\n"
+                f"{NORMAL_SPEC}    </variant>\n  </group>\n"
+                + skin_group(person)
+                + f'  <group>\n    <variant file="{VARIANT.format(f"paddler_{side}")}"/>\n  </group>\n'
+                + '  <group>\n    <variant frequency="1" name="Idle"/>\n'
+                + fishing
+                + "  </group>\n"
+                + "  <material>player_trans_norm_spec.xml</material>\n</actor>\n",
+            )
+    # The boats (meshes: tools/blender/dugout.py, tools/blender/card_dugouts.py); the bow paddler on the left, then
+    # the sides alternate.
+    pair = ("paddler_front", "paddler_back")
+    boats = {
+        "dugout": ("lbk", pair),
+        "card_dugout_fishing": ("card", pair),
+        "card_dugout_trade": ("card", pair),
+        "card_dugout_long": ("card", ("paddler_1", "paddler_2", "paddler_3", "paddler_4")),
+    }
     fish = f"        {prop('catch', 'props/fauna/fish_captured.xml')}\n"
-    xml_file(
-        ACTORS / "structures/neolithic/dugout.xml",
-        '<actor version="1">\n  <castshadow/>\n  <float/>\n'
-        '  <group>\n    <variant frequency="1" name="Dugout">\n      <mesh>structural/neolithic/dugout.dae</mesh>\n'
-        f"      <props>\n{crew}      </props>\n"
-        "      <textures>\n"
-        '        <texture file="structural/neolithic/dugout.png" name="baseTex"/>\n'
-        '        <texture file="structural/neolithic/dugout_norm.png" name="normTex"/>\n'
-        '        <texture file="null_black.dds" name="specTex"/>\n'
-        "      </textures>\n    </variant>\n  </group>\n"
-        "  <group>\n"
-        '    <variant frequency="1" name="Idle"/>\n'
-        '    <variant frequency="1" name="walk"/>\n'
-        '    <variant frequency="1" name="run"/>\n'
-        f'    <variant frequency="1" name="gather_fish">\n      <props>\n{fish}      </props>\n    </variant>\n'
-        f'    <variant frequency="1" name="carry_fish">\n      <props>\n{fish}      </props>\n    </variant>\n'
-        "  </group>\n"
-        "  <material>player_trans_norm_spec.xml</material>\n</actor>\n",
-    )
+    for name, (civ, points) in boats.items():
+        sides = ("left", "right")
+        crew = "".join(
+            f"        {prop(point, f'units/neolithic/{civ}/paddler_{sides[k % 2]}.xml')}\n"
+            for k, point in enumerate(points)
+        )
+        xml_file(
+            ACTORS / f"structures/neolithic/{name}.xml",
+            '<actor version="1">\n  <castshadow/>\n  <float/>\n'
+            '  <group>\n    <variant frequency="1" name="Dugout">\n'
+            f"      <mesh>structural/neolithic/{name}.dae</mesh>\n"
+            f"      <props>\n{crew}      </props>\n"
+            "      <textures>\n"
+            '        <texture file="structural/neolithic/dugout.png" name="baseTex"/>\n'
+            '        <texture file="structural/neolithic/dugout_norm.png" name="normTex"/>\n'
+            '        <texture file="null_black.dds" name="specTex"/>\n'
+            "      </textures>\n    </variant>\n  </group>\n"
+            "  <group>\n"
+            '    <variant frequency="1" name="Idle"/>\n'
+            '    <variant frequency="1" name="walk"/>\n'
+            '    <variant frequency="1" name="run"/>\n'
+            f'    <variant frequency="1" name="gather_fish">\n      <props>\n{fish}      </props>\n    </variant>\n'
+            f'    <variant frequency="1" name="carry_fish">\n      <props>\n{fish}      </props>\n    </variant>\n'
+            "  </group>\n"
+            "  <material>player_trans_norm_spec.xml</material>\n</actor>\n",
+        )
 
 
 def main() -> None:

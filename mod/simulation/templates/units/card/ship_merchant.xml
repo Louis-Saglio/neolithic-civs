@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Trade canoe (section 5, phase 2): 60 wood, 50 flint; trade gain 10 % above the parent's. Stand-in model:
-  the Linear Pottery dugout.
+  Trade canoe (section 5, phase 2): 60 wood, 50 flint; trade gain 10 % above the parent's. Model: tools/blender/card_dugouts.py.
 -->
 <Entity parent="template_unit_ship_merchant">
   <Cost>
@@ -23,6 +22,6 @@
     <GainMultiplier op="mul">1.1</GainMultiplier>
   </Trader>
   <VisualActor>
-    <Actor>structures/neolithic/dugout.xml</Actor>
+    <Actor>structures/neolithic/card_dugout_trade.xml</Actor>
   </VisualActor>
 </Entity>

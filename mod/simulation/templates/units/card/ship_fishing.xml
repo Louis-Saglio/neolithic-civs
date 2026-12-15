@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Fishing canoe (section 5): 40 wood, health 20 % below the parent's. Stand-in model: the Linear Pottery
-  dugout.
+  Fishing canoe (section 5): 40 wood, health 20 % below the parent's. Model: tools/blender/card_dugouts.py.
 -->
 <Entity parent="template_unit_ship_fishing">
   <Cost>
@@ -20,6 +19,6 @@
     <Icon>units/lbk/ship_fishing.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>structures/neolithic/dugout.xml</Actor>
+    <Actor>structures/neolithic/card_dugout_fishing.xml</Actor>
   </VisualActor>
 </Entity>

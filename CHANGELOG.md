@@ -202,6 +202,11 @@
 
 ### Changed
 
+- Cardial boats have their own models, after the La Marmotta dugouts: the
+  Long dugout wide and deep with four ribs left in the trunk and four
+  paddlers, the Trade canoe long and narrow with three ribs and bundles of
+  goods, the Fishing canoe short and slim. They used the Linear Pottery
+  dugout.
 - Cucuteni–Trypillia halls no longer look like large Houses: the
   Neighbourhood Hall is a walled court with a small roofed bay, the
   Settlement Hall a short hall with a walled court of troughs and jars, the
