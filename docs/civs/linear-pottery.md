@@ -518,8 +518,10 @@ clubmen, bare painted bodies for the raiders, leather and fur for the
 champions. Each person draws one of several garments of the class (undyed
 linen, bast and nettle tones, a woven band; hides of several colours, spotted
 or fur-rimmed), a hair style and colour and the class's options (a pouch, a
-brow band, a *Spondylus* or tooth necklace). Ranks: a hide over the shoulders
-(advanced), a long fur mantle and a fur cap rimmed with fleece (elite). The
+brow band, a *Spondylus* or tooth necklace). Ranks: a hide or fleece wrap
+over the shoulders (advanced), a long fur wrap open down the front and a fur
+cap rimmed with fleece (elite); no cloak is attested, the wraps are a
+hypothesis (research §4.2). The
 actors and their looks: `tools/build_actors.py`.
 **Reusable Woikos models** (`~/Projects/woikos/mod/art/actors/`): unit
 actors `units/woikos/lbk/adze_male.xml`,

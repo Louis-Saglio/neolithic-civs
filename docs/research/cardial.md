@@ -152,6 +152,15 @@ is flax [5].
 - *(hypothesis)* Woven or sewn plant-fibre (flax, lime bast) clothes and
   leather or fur garments, because spinning and weaving tools and bone
   needles/awls are attested [5][7]; the cut and colours are unknown.
+- **Outer garments: no cloak is attested.** At Cueva de los Murciélagos
+  (Granada; southern Iberia, a neighbour of the Cardial, contemporary) a goat
+  skin, tanned with the hair on one face and four deliberate perforations,
+  dated c. 5300–5060 BC, may have been "a wrapping or covering for the
+  deceased … alternatively a garment" [39]; the 19th-century account of the
+  cave, doubted by some, has a woman "dressed in a skin tunic" and others in
+  esparto tunics [40]. *(hypothesis)* A hair-on goat or sheep hide over one
+  shoulder or round the body, tied or laced through holes; the mild climate
+  calls for no heavy fur.
 - *(hypothesis)* Wool: experimenters at La Draga combed and carded wool with the
   wooden combs [7], but that is an experiment on tools, and nothing in the
   sources shows that the sheep were woolly or that wool cloth existed.
@@ -595,3 +604,5 @@ All were fetched and read (full text or the abstract/record as noted).
 36. Generalitat de Catalunya, *La Draga*, heritage page (wooden tools: bows, javelins, digging sticks). <https://patrimoni.gencat.cat/en/collection/la-draga>
 37. Pétillon J.-M., Cattelain P. 2022, *Experimental evidence of spear-thrower usage in the Late Upper Palaeolithic (Upper Magdalenian) from Isturitz*, Arheologia 2022(2) (introduction). <https://hal.science/hal-03711973v1/file/2022_Petillon_Cattelain_Arheologia.pdf>
 38. Ramseyer D. 2000, *Les armes de chasse néolithiques des stations lacustres et palustres suisses*, Anthropologie et Préhistoire 111: 130–142. <https://biblio.naturalsciences.be/associated_publications/anthropologica-prehistorica/anthropologie-et-prehistoire/ap-111/ap111_130-142.pdf>
+39. Erven J. A. M. et al. 2026, *Genetic analysis of 7,000 year old preserved goat leather from Cueva de los Murciélagos (Albuñol, Spain)*, PLOS ONE 21(11): e0358468 (results). <https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0358468&type=printable>
+40. Cacho C., Papí C., Sánchez-Barriga A., Alonso F. 1996, *La cestería decorada de la Cueva de los Murciélagos (Albuñol, Granada)*, Complutum Extra 6(I): 105–122 (introduction). <https://revistas.ucm.es/index.php/CMPL/article/download/CMPL9696230105A/29856/31017>

@@ -443,7 +443,7 @@ anachronistic or out of the look is the mod's own.
 | Item | Borrowed | Why |
 |---|---|---|
 | People's bodies, heads, skeletons, animations | 0 A.D.'s citizens, re-dressed | every animation keeps working (People and animals) |
-| Mantles | 0 A.D.'s skinned capes, re-painted | they follow the cape bones |
+| Mantles of champions, heroes and elders | 0 A.D.'s skinned capes, re-painted | they follow the cape bones (the ranks' mantles are cut from 0 A.D.'s body mesh, `tools/build_mantles.py`) |
 | Horse (`units/yamn/horse`, the Mounted herder's mount) and its portrait | 0 A.D.'s brown horse | an untacked horse; horses are among the Yamnaya livestock (research dossier §5, §8) |
 | Sheep, goats, cattle, pigs, dogs | the mod's (`fauna/neolithic/`, `tools/build_fauna.py`) on 0 A.D.'s meshes | 0 A.D.'s pigs are pale modern breeds, its cattle a black-and-white dairy breed and a zebu |
 | Goats' coats | 0 A.D.'s (grey, brown, black, white) on the mod's smaller goat | unimproved coats of the period's colours |
@@ -743,10 +743,15 @@ Looks are judged from the game's camera, where faces do not show:
   props, one empty, weighted), and a head prop with its own groups: hair meshes
   (0 A.D.'s heads that share the Celtic faces' layout), faces and hair colours
   (`<color>` with the `objectcolor` material).
-- Ranks are the same in every civilisation: the advanced rank adds a hide
-  over the shoulders, the elite a long fur mantle lined with the owner's
-  colour and a fur cap rimmed with pale fleece, which shows from the front and
-  from above when the mantle does not.
+- Ranks add a mantle worn on the body (below), short at the advanced rank and
+  long at the elite, by culture, from what the dossiers give for outer
+  garments (section 4): Linear Pottery a hide or fleece wrap over the
+  shoulders, then a long open fur wrap; Cucuteni–Trypillia a woven strip over
+  one shoulder, then a broad fringed shawl over both (what the figurines
+  show); Yamnaya a hair-on hide wrap, then a long open fur wrap with a heavy
+  collar; the Cardial a goat hide over one shoulder, then a goat-skin mantle
+  laced down the front. The elite also wear a fur cap rimmed with pale
+  fleece, which shows from above.
 - Champions and heroes have an actor of their own each, heroes a mantle in the
   owner's colour and one large sign.
 
@@ -758,8 +763,16 @@ position, so they need no hand-made mask. Garments and mantles are 256 × 256
 PNGs, about 145 of them; the engine caches them as DXT5 with mipmaps (0 A.D.'s
 `art/textures/textures.xml`), about 13 MB of video memory in all.
 
-Mantles are 0 A.D.'s skinned capes (`props/new/capes/*`: the biped skeleton
-has cape bones, so they follow every animation) at the `root` point. A prop
+The ranks' mantles are worn on the body (`tools/build_mantles.py`): the
+faces of 0 A.D.'s long-tunic man inside a shape (a wrap, a sash, a shawl...),
+refined, pushed out along their normals (more at the collar and, for long
+wraps, below the waist), with the body's own bone weights, so that they move
+as the body does and never cross it; nothing hangs free behind. Their
+textures (`body_mantles` in `tools/build_skins.py`) take the edge of the shape
+for the hem, painted in the owner's colour. The other mantles (champions,
+heroes, elders) are 0 A.D.'s skinned capes (`props/new/capes/*`: the biped
+skeleton has cape bones, so they follow every animation). Both are props at
+the `root` point. A prop
 plays the animation of its parent's state from its own variants, chosen by
 the parent's variant names, so each mantle actor
 (`units/neolithic/lbk/capes/<wearer>.xml`) repeats its wearer's variants

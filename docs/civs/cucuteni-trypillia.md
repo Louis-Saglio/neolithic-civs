@@ -567,9 +567,12 @@ dossier:
   an actor cannot follow a technology.
 
 Each person draws one of several garments of the class, a hair style and colour,
-and the class's options (copper beads, a pouch); ranks add a hide over the
-shoulders (advanced), a long mantle and a fur cap rimmed with fleece (elite), as
-in every civilisation of the mod (`tools/build_actors.py`).
+and the class's options (copper beads, a pouch); ranks add a woven strip
+thrown over one shoulder, fringed in the owner's colour (advanced), and a
+broad fringed shawl over both shoulders with a band of spirals, with a fur cap
+rimmed with fleece (elite): the figurines show a strip over one shoulder for
+men and a scarf over both shoulders, and no cloak (research §4)
+(`tools/build_actors.py`).
 
 Map fauna for hunting (§5.2): red deer and boar (vanilla). Aurochs (sampled at
 Kosenivka) has no vanilla actor.

@@ -39,11 +39,11 @@ dossier's hypothesis, docs/research/linear-pottery.md section 4.2):
 Every man wears hide leggings, bast or hide bindings, a plain twisted hide belt
 (vanilla's studded buckle read as metal) and a player-coloured hem, sash or hip wrap.
 
-Mantles (units/neolithic/lbk/capes/*, vanilla's skinned capes re-skinned):
+The ranks' mantles are worn on the body (tools/build_mantles.py, painted here by `body_mantles`).
+The other mantles (units/neolithic/lbk/capes/*) are vanilla's skinned capes re-skinned:
 
 | skin | cape mesh | look |
 |---|---|---|
-| lbk_cape_wrap | cape_hd_cav | tanned hide over the shoulders and back, player-coloured edge (ranks) |
 | lbk_cape_wolf | cape_hd_medium | grey wolf skin, wide player-coloured lining (Veteran) |
 | lbk_cape_fur | cape_hd_medium | brown fur, wide player-coloured lining (Disc-mace bearer) |
 | lbk_cape_hero | cape_hd_ragged | hide, its lower half dyed in the owner's colour, ochre chevrons, fur collar |
@@ -845,11 +845,6 @@ LBK = {
 PALE_FUR = ((0.55, 0.52, 0.47), (0.95, 0.93, 0.88))
 LBK_MANTLES = {
     # Advanced rank: a hide over the shoulders; elite: a long mantle of dark fur, a broad lining in the owner's colour.
-    "lbk_cape_wrap_01": ("cape_hd_cav", hide_mantle((0.5, 0.36, 0.23))),
-    "lbk_cape_wrap_02": ("cape_hd_cav", hide_mantle((0.3, 0.21, 0.14), seed=202)),
-    "lbk_cape_wrap_03": ("cape_hd_cav", hide_mantle((0.42, 0.37, 0.3), seed=203)),
-    "lbk_cape_long_01": ("cape_hd_long", fur_mantle((0.07, 0.05, 0.04), (0.36, 0.26, 0.18), 0.3, 240, collar=PALE_FUR)),
-    "lbk_cape_long_02": ("cape_hd_long", fur_mantle((0.05, 0.05, 0.05), (0.33, 0.31, 0.29), 0.3, 245, collar=PALE_FUR)),
     "lbk_cape_wolf": ("cape_hd_medium", fur_mantle((0.16, 0.15, 0.14), (0.62, 0.58, 0.52), 0.24, 210)),
     "lbk_cape_fur": ("cape_hd_medium", fur_mantle((0.13, 0.08, 0.05), (0.52, 0.36, 0.22), 0.24, 220, 0.35)),
     "lbk_cape_fur_02": ("cape_hd_medium", fur_mantle((0.14, 0.06, 0.03), (0.62, 0.34, 0.16), 0.24, 225)),
@@ -912,11 +907,6 @@ TRYP = {
     "tryp_dress_keeper": lambda: dress(FLAX, spiral=(2.5, 2.9), spans=[(1.15, 1.35, TRYP_RED)], seed=16),
 }
 TRYP_MANTLES = {
-    "tryp_cape_wrap_01": ("cape_hd_cav", hide_mantle((0.56, 0.4, 0.26), seed=250)),
-    "tryp_cape_wrap_02": ("cape_hd_cav", hide_mantle((0.4, 0.22, 0.14), seed=251)),
-    "tryp_cape_wrap_03": ("cape_hd_cav", hide_mantle((0.62, 0.55, 0.44), seed=252)),
-    "tryp_cape_long_01": ("cape_hd_long", painted_mantle((0.5, 0.2, 0.12), 260)),
-    "tryp_cape_long_02": ("cape_hd_long", painted_mantle((0.62, 0.48, 0.32), 265)),
     "tryp_cape_hero": ("cape_hd_ragged", hero_mantle((0.6, 0.24, 0.14), seed=270)),
     "tryp_cape_elder": ("cape_hd_medium", hide_mantle((0.6, 0.5, 0.38), 0.08, 275)),
     "tryp_cape_elder_f": ("f_cape_medium", hide_mantle((0.5, 0.24, 0.15), 0.08, 276)),
@@ -989,11 +979,6 @@ YAMN = {
     ),
 }
 YAMN_MANTLES = {
-    "yamn_cape_wrap_01": ("cape_hd_cav", fur_mantle(*SHEEP, 0.12, 280)),
-    "yamn_cape_wrap_02": ("cape_hd_cav", fur_mantle(*BROWN_FUR, 0.12, 281)),
-    "yamn_cape_wrap_03": ("cape_hd_cav", hide_mantle(OCHRED, seed=282)),
-    "yamn_cape_long_01": ("cape_hd_long", fur_mantle((0.04, 0.04, 0.04), (0.3, 0.28, 0.26), 0.3, 285, collar=PALE_FUR)),
-    "yamn_cape_long_02": ("cape_hd_long", fur_mantle((0.1, 0.05, 0.03), (0.5, 0.24, 0.12), 0.3, 286, collar=PALE_FUR)),
     "yamn_cape_wolf": ("cape_hd_medium", fur_mantle((0.16, 0.15, 0.14), (0.62, 0.58, 0.52), 0.24, 287)),
     "yamn_cape_hero": (
         "cape_hd_ragged",
@@ -1061,14 +1046,6 @@ CARD = {
     ),
 }
 CARD_MANTLES = {
-    "card_cape_wrap_01": ("cape_hd_cav", hide_mantle(CARD_LEATHER, seed=300)),
-    "card_cape_wrap_02": ("cape_hd_cav", fur_mantle(*GOAT, 0.12, 301)),
-    "card_cape_wrap_03": ("cape_hd_cav", hide_mantle(CARD_TAN, seed=302)),
-    "card_cape_long_01": (
-        "cape_hd_long",
-        fur_mantle((0.06, 0.05, 0.04), (0.34, 0.28, 0.22), 0.3, 305, collar=PALE_FUR),
-    ),
-    "card_cape_long_02": ("cape_hd_long", fur_mantle(*GOAT, 0.3, 306, collar=PALE_FUR)),
     # The Aurochs hunter: the black-brown hide of the wild bull, a pale stripe down the back (a hypothesis).
     "card_cape_aurochs": ("cape_hd_medium", fur_mantle((0.05, 0.03, 0.02), (0.24, 0.15, 0.09), 0.24, 307)),
     "card_cape_elder": ("cape_hd_medium", hide_mantle(CARD_GREY, 0.08, 308)),
@@ -1089,6 +1066,125 @@ def skins(names: set[str] | None = None) -> None:
             save(miner(n, texels, (1.0, 0.75, 1.25)[n - 1]), OUT, f"lbk_miner_0{n}")
     if not names or "yamn_pershin" in names:
         save(smith(texels), OUT, "yamn_pershin")
+
+
+def woven(colour, seed: int, fringe: float = 0.2, pattern=None):
+    """A painter for a body mantle (Cucuteni-Trypillia): woven cloth, its edges (below `fringe` of the height)
+    a fringe of threads in the owner's colour; `pattern(rgb, height, covered, texels)` paints on it."""
+
+    def paint(height, covered, texels):
+        shape = height.shape
+        weave = noise(shape, seed, cells=(70, 120))
+        folds = noise(shape, seed + 1, cells=(6, 16), stretch=(4, 1))
+        rgb = np.array(colour) * (0.78 + 0.22 * np.clip(0.6 * folds + 0.4 * weave, 0, 1))[..., None]
+        if pattern:
+            rgb = pattern(rgb, height, covered, texels)
+        rgba = np.concatenate([rgb, np.ones((*shape, 1))], axis=-1)
+        xx = np.mgrid[0 : shape[0], 0 : shape[1]][1]
+        threads = (xx % 3 != 0) | (height < fringe * 0.5)
+        dyed(rgba, (height < fringe) & threads, seed + 2)
+        return rgba
+
+    return paint
+
+
+def zigzag_bands(rgb, height, covered, texels):
+    """Two dark zigzag lines along the edges and a red one between them (the pottery's bands)."""
+    theta = around(texels)
+    y = texels.position[..., 1]
+    out = rgb.copy()
+    along = theta * 6 + y * 9
+    tooth = 2 * np.abs((along / (2 * np.pi)) % 1 - 0.5)
+    for level, colour, width in ((0.32, (0.13, 0.08, 0.06), 0.05), (0.5, (0.56, 0.17, 0.1), 0.07)):
+        line = covered & (np.abs(height - (level + 0.1 * tooth)) < width)
+        out[line] = np.array(colour)
+    return out
+
+
+def shawl_spirals(rgb, height, covered, texels):
+    """A band of running spirals across the shoulders, zigzags along the edges."""
+    out = spirals(rgb, covered, texels, 3.28, 3.56)
+    return zigzag_bands(out, height, covered, texels)
+
+
+def laced_front(painter, colour=(0.2, 0.14, 0.09)):
+    """A painter's mantle laced down the front (Cardial): a cord through pairs of holes."""
+
+    def paint(height, covered, texels):
+        rgba = painter(height, covered)
+        theta = around(texels)
+        y = texels.position[..., 1]
+        cord = covered & (np.abs(theta) < 0.05) & (y < 3.3)
+        holes = covered & (np.abs(np.abs(theta) - 0.09) < 0.03) & ((y * 9) % 1 < 0.35) & (y < 3.3)
+        rgba[cord | holes, :3] = np.array(colour)
+        rgba[cord | holes, 3] = 1.0
+        return rgba
+
+    return paint
+
+
+def on_body(painter):
+    """A cape painter (height, covered) used on a body mantle."""
+    return lambda height, covered, texels: painter(height, covered)  # noqa: ARG005
+
+
+# The ranks' mantles, worn on the body (tools/build_mantles.py): name -> (shape, painter). Advanced rank a short
+# one, elite a long one, by culture (docs/research/*.md, "Outer garments"): Linear Pottery a hide or fleece
+# wrap, and a long fur wrap; Cucuteni-Trypillia a woven strip over one shoulder, and a broad shawl over both
+# (what the figurines show); Yamnaya a hair-on hide, and a long open fur wrap; the Cardial a goat hide over one
+# shoulder, and a goat-skin mantle laced down the front.
+BODY_MANTLES = {
+    "lbk_mantle_wrap_01": ("wrap", on_body(hide_mantle((0.5, 0.36, 0.23)))),
+    "lbk_mantle_wrap_02": ("wrap", on_body(hide_mantle((0.3, 0.21, 0.14), seed=202))),
+    "lbk_mantle_wrap_03": ("wrap", on_body(fur_mantle(*((0.3, 0.27, 0.22), (0.78, 0.74, 0.64)), 0.16, 203))),
+    "lbk_mantle_long_01": (
+        "long",
+        on_body(fur_mantle((0.07, 0.05, 0.04), (0.36, 0.26, 0.18), 0.22, 240, collar=PALE_FUR)),
+    ),
+    "lbk_mantle_long_02": (
+        "long",
+        on_body(fur_mantle((0.05, 0.05, 0.05), (0.33, 0.31, 0.29), 0.22, 245, collar=PALE_FUR)),
+    ),
+    "tryp_mantle_sash_01": ("sash", woven(FLAX, 250, pattern=zigzag_bands)),
+    "tryp_mantle_sash_02": ("sash", woven(MADDER, 251, pattern=zigzag_bands)),
+    "tryp_mantle_sash_03": ("sash", woven(FLAX_OAT, 252, pattern=zigzag_bands)),
+    "tryp_mantle_shawl_01": ("shawl", woven(FLAX, 260, 0.16, shawl_spirals)),
+    "tryp_mantle_shawl_02": ("shawl", woven(RED_BROWN, 265, 0.16, shawl_spirals)),
+    "yamn_mantle_wrap_01": ("wrap", on_body(fur_mantle(*SHEEP, 0.16, 280))),
+    "yamn_mantle_wrap_02": ("wrap", on_body(fur_mantle(*BROWN_FUR, 0.16, 281))),
+    "yamn_mantle_wrap_03": ("wrap", on_body(hide_mantle(OCHRED, seed=282))),
+    "yamn_mantle_long_01": (
+        "steppe",
+        on_body(fur_mantle((0.04, 0.04, 0.04), (0.3, 0.28, 0.26), 0.22, 285, collar=PALE_FUR)),
+    ),
+    "yamn_mantle_long_02": (
+        "steppe",
+        on_body(fur_mantle((0.1, 0.05, 0.03), (0.5, 0.24, 0.12), 0.22, 286, collar=PALE_FUR)),
+    ),
+    "card_mantle_wrap_01": ("shoulder", on_body(hide_mantle(CARD_LEATHER, seed=300))),
+    "card_mantle_wrap_02": ("shoulder", on_body(fur_mantle(*GOAT, 0.16, 301))),
+    "card_mantle_wrap_03": ("shoulder", on_body(hide_mantle(CARD_TAN, seed=302))),
+    "card_mantle_long_01": ("laced", laced_front(fur_mantle(*GOAT, 0.2, 305, collar=PALE_FUR))),
+    "card_mantle_long_02": ("laced", laced_front(hide_mantle(CARD_LEATHER, 0.14, 306))),
+}
+
+
+def body_mantles(names: set[str], models: dict, shapes: dict, height) -> None:
+    """Paint the body mantles' textures on their own meshes (tools/build_mantles.py passes them and the
+    height function: 0 at an edge, rising inside; the top fifth is kept for the collar of the neck)."""
+    for name, (shape, paint) in BODY_MANTLES.items():
+        if names and name not in names and shape not in names:
+            continue
+        texels = texture_maps.position_map(models[shape], (256, 256))
+        p = texels.position
+        edge = height(p, shapes[shape])
+        neck = np.clip((p[..., 1] - 3.42) / 0.2, 0, 1)
+        h = np.where((neck > 0) & (edge > 0.3), 0.8 + 0.2 * neck, 0.79 * edge)
+        h = np.where(texels.covered, h, 0.5)
+        rgba = paint(h, texels.covered, texels)
+        rgba[..., :3] = texture_maps.fill_gaps(rgba[..., :3], texels.covered)
+        rgba[..., 3] = np.where(texture_maps.fill_gaps(rgba[..., 3], texels.covered) < 0.5, 0.0, 1.0)
+        save(rgba, CAPES_OUT, name)
 
 
 def mantles(names: set[str] | None = None) -> None:

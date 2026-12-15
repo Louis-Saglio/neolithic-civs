@@ -490,7 +490,11 @@ dark hair predicted, §4). Red ochre streaks on healers and heroes
 *(hypothesis, by analogy with ochre on pots and in burials)*. The people are
 the mod's re-dressed citizens (`tools/build_actors.py`), in Cardial clothes of
 their own (`tools/build_skins.py`, `card_*`): grey and brown bast and flax,
-hide vests, shell-bead necklaces.
+hide vests, shell-bead necklaces. Ranks add a hair-on goat or sheep hide over
+the left shoulder (advanced), and a goat-skin mantle to the thigh laced down
+the front, with a fur cap rimmed with fleece (elite): no cloak is attested, a
+perforated hair-on goat skin is known from a neighbouring cave (research §4)
+*(hypothesis)*.
 
 - **Household woman:** boxwood digging stick, coiled basket, elder-wood
   sickle with flint blades.

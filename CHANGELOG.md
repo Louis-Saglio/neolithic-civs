@@ -202,6 +202,14 @@
 
 ### Changed
 
+- Ranks' mantles are worn on the body and differ by culture, after the
+  dossiers' outer garments: Linear Pottery a hide or fleece wrap, then a long
+  open fur wrap; Cucuteni–Trypillia a woven strip over one shoulder, then a
+  fringed shawl over both; Yamnaya a hair-on hide wrap, then a long fur wrap
+  with a heavy collar; Cardial a goat hide over one shoulder, then a laced
+  goat-skin mantle. They follow the body in every animation (cut from 0 A.D.'s
+  body mesh) instead of 0 A.D.'s capes, which hung behind like a scrap of
+  cloth and crossed the body.
 - Cardial boats have their own models, after the La Marmotta dugouts: the
   Long dugout wide and deep with four ribs left in the trunk and four
   paddlers, the Trade canoe long and narrow with three ribs and bundles of

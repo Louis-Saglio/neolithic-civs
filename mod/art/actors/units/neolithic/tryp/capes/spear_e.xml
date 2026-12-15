@@ -3,17 +3,17 @@
   <castshadow/>
   <group>
     <variant frequency="1" name="Mantle-tryp_long_1">
-      <mesh>props/new/capes/cape_hd_long.dae</mesh>
+      <mesh>props/neolithic/mantle_shawl.dae</mesh>
       <textures>
-        <texture file="props/neolithic/tryp_cape_long_01.png" name="baseTex"/>
+        <texture file="props/neolithic/tryp_mantle_shawl_01.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
     </variant>
     <variant frequency="1" name="Mantle-tryp_long_2">
-      <mesh>props/new/capes/cape_hd_long.dae</mesh>
+      <mesh>props/neolithic/mantle_shawl.dae</mesh>
       <textures>
-        <texture file="props/neolithic/tryp_cape_long_02.png" name="baseTex"/>
+        <texture file="props/neolithic/tryp_mantle_shawl_02.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>

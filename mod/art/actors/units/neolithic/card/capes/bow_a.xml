@@ -3,25 +3,25 @@
   <castshadow/>
   <group>
     <variant frequency="1" name="Mantle-card_wrap_1">
-      <mesh>props/new/capes/cape_hd_cav.dae</mesh>
+      <mesh>props/neolithic/mantle_shoulder.dae</mesh>
       <textures>
-        <texture file="props/neolithic/card_cape_wrap_01.png" name="baseTex"/>
+        <texture file="props/neolithic/card_mantle_wrap_01.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
     </variant>
     <variant frequency="1" name="Mantle-card_wrap_2">
-      <mesh>props/new/capes/cape_hd_cav.dae</mesh>
+      <mesh>props/neolithic/mantle_shoulder.dae</mesh>
       <textures>
-        <texture file="props/neolithic/card_cape_wrap_02.png" name="baseTex"/>
+        <texture file="props/neolithic/card_mantle_wrap_02.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
     </variant>
     <variant frequency="1" name="Mantle-card_wrap_3">
-      <mesh>props/new/capes/cape_hd_cav.dae</mesh>
+      <mesh>props/neolithic/mantle_shoulder.dae</mesh>
       <textures>
-        <texture file="props/neolithic/card_cape_wrap_03.png" name="baseTex"/>
+        <texture file="props/neolithic/card_mantle_wrap_03.png" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>

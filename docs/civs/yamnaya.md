@@ -491,9 +491,11 @@ equivalents.
   the Ritual elder. Classes are told apart by the hide's value and how much
   of the body it covers (*hypothesis*, as all dress); each person draws one
   of several hides of the class, a hair style (long, braided, tied) and
-  colour, a tooth pendant or a hair ring on some. Ranks add a hide over the
-  shoulders (advanced), a long fur mantle and a fur cap rimmed with fleece
-  (elite), as in every civilisation of the mod (`tools/build_actors.py`).
+  colour, a tooth pendant or a hair ring on some. Ranks add a hair-on hide
+  wrap over the shoulders (advanced), a long fur wrap open down the front
+  with a heavy collar and a fur cap rimmed with fleece (elite): no cloak is
+  shown on the stelae, a hide wrap is the hypothesis by elimination (research
+  §4) (`tools/build_actors.py`).
 - *Herder*: men and women in light hide tunics and dresses, some with a
   fleece at the hem; a staff or shepherd's crook (stelae, §4), flint knife.
 - *Archer*: dark hide tunic with sleeves, fur at the hem; self bow, quiver of

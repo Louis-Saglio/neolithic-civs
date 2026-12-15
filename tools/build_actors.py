@@ -192,14 +192,25 @@ PROP_CARRYING = {"torch": [("particle/flame_jav.xml", "flame"), ("particle/smoke
 # Mantles: a vanilla skinned cape mesh and a texture of tools/build_skins.py. A person given several mantles
 # wears one of them, picked at random.
 CAPE = "props/new/capes/{}.dae"
+BODY_MANTLE = "props/neolithic/mantle_{}.dae"  # worn on the body (tools/build_mantles.py)
+# The ranks' mantles, short (advanced) and long (elite), by culture: the shapes of tools/build_mantles.py.
+RANK_SHAPES = {
+    "lbk": ("wrap", "long"),
+    "tryp": ("sash", "shawl"),
+    "yamn": ("wrap", "steppe"),
+    "card": ("shoulder", "laced"),
+}
 MANTLES = {
-    # The ranks: a hide over the shoulders (advanced), a long fur mantle (elite).
-    **{f"wrap_{n}": (CAPE.format("cape_hd_cav"), f"lbk_cape_wrap_0{n}") for n in (1, 2, 3)},
-    **{f"long_{n}": (CAPE.format("cape_hd_long"), f"lbk_cape_long_0{n}") for n in (1, 2)},
-    **{f"tryp_wrap_{n}": (CAPE.format("cape_hd_cav"), f"tryp_cape_wrap_0{n}") for n in (1, 2, 3)},
-    **{f"tryp_long_{n}": (CAPE.format("cape_hd_long"), f"tryp_cape_long_0{n}") for n in (1, 2)},
-    **{f"yamn_wrap_{n}": (CAPE.format("cape_hd_cav"), f"yamn_cape_wrap_0{n}") for n in (1, 2, 3)},
-    **{f"yamn_long_{n}": (CAPE.format("cape_hd_long"), f"yamn_cape_long_0{n}") for n in (1, 2)},
+    # The ranks: worn on the body (a wrap, a sash, a hide over one shoulder; a long wrap, a shawl).
+    **{
+        f"{'' if civ == 'lbk' else civ + '_'}{rank}_{n}": (
+            BODY_MANTLE.format(shapes[k]),
+            f"{civ}_mantle_{('wrap', 'long')[k] if civ != 'tryp' else shapes[k]}_0{n}",
+        )
+        for civ, shapes in RANK_SHAPES.items()
+        for k, (rank, count) in enumerate((("wrap", 3), ("long", 2)))
+        for n in range(1, count + 1)
+    },
     "wolf": (CAPE.format("cape_hd_medium"), "lbk_cape_wolf"),
     "fur": (CAPE.format("cape_hd_medium"), "lbk_cape_fur"),
     "fur_2": (CAPE.format("cape_hd_medium"), "lbk_cape_fur_02"),
@@ -219,8 +230,6 @@ MANTLES = {
     "yamn_elder_f": (CAPE.format("f_cape_medium"), "yamn_cape_elder_f"),
     "tryp_hero_f": (CAPE.format("f_cape_medium"), "tryp_cape_hero_f"),
     "yamn_hero_f": (CAPE.format("f_cape_medium"), "yamn_cape_hero_f"),
-    **{f"card_wrap_{n}": (CAPE.format("cape_hd_cav"), f"card_cape_wrap_0{n}") for n in (1, 2, 3)},
-    **{f"card_long_{n}": (CAPE.format("cape_hd_long"), f"card_cape_long_0{n}") for n in (1, 2)},
     "card_aurochs": (CAPE.format("cape_hd_medium"), "card_cape_aurochs"),
     "card_elder": (CAPE.format("cape_hd_medium"), "card_cape_elder"),
     "card_elder_f": (CAPE.format("f_cape_medium"), "card_cape_elder_f"),
@@ -965,10 +974,10 @@ def series(prefix: str, count: int, first: int = 1) -> tuple[str, ...]:
 
 
 def ranked(civ: str, b: Person, a: dict, e: dict) -> dict[str, Person]:
-    """A citizen soldier in three ranks, readable from the game's camera: the advanced rank wears a hide over
-    the shoulders, the elite a long fur mantle lined with the owner's colour and a fur cap rimmed with pale
-    fleece (and what `a` and `e` add: an ornament, ochre, a heavier weapon); the looks of the base rank vary
-    in each."""
+    """A citizen soldier in three ranks, readable from the game's camera: the advanced rank wears a short
+    mantle on the body, the elite a long one and a fur cap rimmed with pale fleece (RANK_SHAPES: by culture),
+    and what `a` and `e` add (an ornament, ochre, a heavier weapon); the looks of the base rank vary in
+    each."""
 
     def with_(extra: dict, mantle: tuple[str, ...], cap: bool = False) -> Person:
         changes = {k: v for k, v in extra.items() if k not in ("worn", "held", "options")}
