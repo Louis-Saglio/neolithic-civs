@@ -149,7 +149,6 @@ PROPS = [
     "staff",
     "paddle",
     "leister",
-    "bow",
     "quiver_back",
     "pack",
     "shuttle_flint",
@@ -334,7 +333,35 @@ def tool_actor(meshes: tuple[str, ...], carried: list[tuple[str, str]] | None = 
     )
 
 
+# The self-bow is skinned (tools/build_bow.py): like 0 A.D.'s bows, it plays its own shot with the archer's, so
+# that the string is drawn and the limbs bend.
+BOW_ACTOR = """<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="Base">
+      <mesh>props/neolithic/bow.dae</mesh>
+      <textures>
+        <texture file="props/neolithic/lbk_tools.png" name="baseTex"/>
+        <texture file="props/neolithic/lbk_tools_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="Idle"/>
+    <variant name="Attack_Ranged">
+      <animations>
+        <animation event="0.45" file="neolithic/bow/bow_shoot.dae" load="0.72" name="attack_ranged" speed="200"/>
+      </animations>
+    </variant>
+  </group>
+  <material>no_trans_norm_spec.xml</material>
+</actor>
+"""
+
+
 def write_props() -> None:
+    xml_file(ACTORS / TOOL.format("bow"), BOW_ACTOR)
     for name in PROPS:
         xml_file(
             ACTORS / TOOL.format(name), tool_actor((name,)).replace(f'<variant name="{name}"', '<variant name="Base"')

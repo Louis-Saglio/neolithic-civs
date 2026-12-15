@@ -28,7 +28,7 @@ the actors of `art/actors/props/units/neolithic/` (tools/build_actors.py):
 | staff          | hazel walking staff                                              | weapon_R      |
 | paddle         | oak paddle with a leaf-shaped blade                              | weapon_R      |
 | leister        | fish spear with three bone points                                | weapon_R      |
-| bow            | elm self-bow, 1.4 m, string on the +Y side                       | weapon_bow    |
+| (bow)          | elm self-bow, 1.4 m, string on the +Y side: skinned by tools/build_bow.py | weapon_bow |
 | quiver_back    | bark/leather quiver with fletched arrows                         | back          |
 | pack           | exchange carrier's hide pack: flint blades, shells, a rolled hide | back          |
 | shuttle_flint  | flint nodules carried in the arms                                | weapon_R      |
@@ -581,14 +581,26 @@ def leister(atlas: Atlas) -> MeshBuilder:
     return b
 
 
+BOW_HALF = 0.70  # half the stave's length, metres
+BOW_DRIFT = 0.16  # how far the nocks stand forward of the grip (+Y), metres
+
+
 def bow(atlas: Atlas) -> MeshBuilder:
     """Self-bow: a 1.4 m elm stave, flat belly, limbs broad and thin, narrowing to the nocks;
-    the string runs on the +Y side, 15 cm from the grip."""
+    the string runs on the +Y side, 15 cm from the grip. tools/build_bow.py skins the two parts
+    (`bow_parts`) to 0 A.D.'s bow skeleton, so that the string is drawn when the archer shoots."""
+    stave, string = bow_parts(atlas)
+    stave.extend(string)
+    return stave
+
+
+def bow_parts(atlas: Atlas) -> tuple[MeshBuilder, MeshBuilder]:
+    """The bow's stave (with its grip) and its string, apart."""
     b = MeshBuilder()
-    half = 0.70
+    half = BOW_HALF
     n = 24
     zs = np.linspace(-half, half, n)
-    drift = 0.16 / half**2
+    drift = BOW_DRIFT / half**2
     path = [(0.0, drift * z * z, z) for z in zs]
     radii = []
     for z in zs:
@@ -611,14 +623,16 @@ def bow(atlas: Atlas) -> MeshBuilder:
         cap=atlas.uv("leather", 0.2, 0.2, 0.8, 0.8),
     )
     tip_y = drift * half * half
-    b.tube(
-        [(0, tip_y, -half), (0, tip_y - 0.004, 0), (0, tip_y, half)],
-        [0.0025] * 3,
+    string = MeshBuilder()
+    # Several points along the string, so that it bends where the skeleton draws it back.
+    string.tube(
+        [(0, tip_y - 0.004 * (1 - abs(z) / half), z) for z in np.linspace(-half, half, 9)],
+        [0.0025] * 9,
         4,
         atlas.uv("cord"),
         cap=atlas.uv("cord", 0.2, 0.2, 0.8, 0.8),
     )
-    return b
+    return b, string
 
 
 def quiver_back(atlas: Atlas) -> MeshBuilder:
@@ -1517,7 +1531,6 @@ MODEL = PropSet(
         "staff": staff,
         "paddle": paddle,
         "leister": leister,
-        "bow": bow,
         "quiver_back": quiver_back,
         "pack": pack,
         "shuttle_flint": shuttle_flint,
