@@ -11,7 +11,7 @@
 		}
 	],
 	"auraName": "Neighbourhood Autonomy",
-	"auraDescription": "Houses within 50 m +25 % capture regeneration.",
+	"auraDescription": "Once Neighbourhood Autonomy is researched: houses within 50 m +25 % capture regeneration.",
 	"requiredTechnology": "tryp_neighbourhood_autonomy",
 	"rangeOverlay": {
 		"lineTexture": "outline_border.png",

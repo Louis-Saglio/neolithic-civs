@@ -272,6 +272,45 @@ def check_wall_sets(files: Files, missing: list[str]) -> None:
                 missing.append(f"wall set piece {role} {piece} ({name})")
             elif template(files, piece).find("WallPiece") is None:
                 missing.append(f"WallPiece in {piece}, the {role} of {name}")
+        unplaceable = wall_gaps(files, entity, pieces)
+        if unplaceable:
+            missing.append(f"wall lengths {unplaceable} m that no combination of pieces fits ({name})")
+
+
+def wall_gaps(files: Files, entity: ET.Element, pieces: dict[str, str]) -> str:
+    """The lengths that 0 A.D.'s wall placer cannot fill with the set's pieces, as "a-b" ranges.
+
+    helpers/Walls.js (GetWallSegmentsRec) logs a red error for each drag of such a length: segments may
+    overlap the towers between them by MinTowerOverlap to MaxTowerOverlap of a tower's length."""
+
+    def length(piece: str) -> float:
+        return float(template(files, piece).findtext("WallPiece/Length") or 0)
+
+    try:
+        segments = [length(pieces[k]) for k in ("WallLong", "WallMedium", "WallShort")]
+        tower = length(pieces["Tower"])
+    except (KeyError, ValueError):
+        return ""
+    low = float(entity.findtext("WallSet/MinTowerOverlap") or 0.05)
+    high = float(entity.findtext("WallSet/MaxTowerOverlap") or 0.95)
+
+    def fits(d: float, total: float, count: int) -> bool:
+        for s in segments:
+            r = d - total - s
+            if r < (1 - 2 * high) * (count + 1) * tower:
+                continue
+            if r <= (1 - 2 * low) * (count + 1) * tower or fits(d, total + s, count + 1):
+                return True
+        return False
+
+    bad = [d / 10 for d in range(int(tower * 10) + 1, 2500) if not fits(d / 10, 0, 0)]
+    ranges: list[list[float]] = []
+    for d in bad:
+        if ranges and d - ranges[-1][1] < 0.15:
+            ranges[-1][1] = d
+        else:
+            ranges.append([d, d])
+    return ", ".join(f"{a:g}-{b:g}" for a, b in ranges)
 
 
 def check_flint_mines(files: Files, missing: list[str]) -> None:
@@ -465,15 +504,27 @@ def main() -> int:
             actor = actor.replace("{phenotype}", "male")
             if "{" not in actor and not exists(f"art/actors/{actor}"):
                 missing.append(f"actor {actor} ({f.relative_to(MOD)})")
+        # 0 A.D.'s tooltips put simple requirements (one technology) into words and warn in
+        # yellow on every refresh for any other one that has no Tooltip of its own.
+        for requirements in re.findall(r"<Requirements>(.*?)</Requirements>", text, re.S):
+            techs = re.search(r"<Techs[^>]*>([^<]*)</Techs>", requirements)
+            simple = techs and len(techs.group(1).split()) == 1 and not techs.group(1).strip().startswith("!")
+            simple = simple and not re.search(r"<(All|Any|Entities|Classes)\b", requirements)
+            if not simple and "<Tooltip>" not in requirements:
+                missing.append(f"requirements tooltip ({f.relative_to(MOD)})")
     for f in sorted((MOD / "simulation/data/technologies").rglob("*.json")):
         tech = json.loads(f.read_text())
         icon = tech.get("icon")
         if icon and not exists(f"art/textures/ui/session/portraits/technologies/{icon}"):
             missing.append(f"technology icon {icon} ({f.relative_to(MOD)})")
     for f in sorted((MOD / "simulation/data/auras").rglob("*.json")):
-        icon = json.loads(f.read_text()).get("overlayIcon")
+        aura = json.loads(f.read_text())
+        icon = aura.get("overlayIcon")
         if icon and not exists(icon):
             missing.append(f"aura icon {icon} ({f.relative_to(MOD)})")
+        # The GUI shows an aura whether its technology is researched or not: the description says it.
+        if aura.get("requiredTechnology") and not aura.get("auraDescription", "").startswith("Once "):
+            missing.append(f"'Once <technology> is researched:' in the description ({f.relative_to(MOD)})")
 
     check_mod_actors(files, missing)
     check_units(files, missing)

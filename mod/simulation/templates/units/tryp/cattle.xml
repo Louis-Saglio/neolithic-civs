@@ -15,7 +15,7 @@
   </Cost>
   <Identity>
     <GenericName>Cattle</GenericName>
-    <Tooltip>Kept for milk and manure: gives food while alive and grows from 120 to 240 food in 8 minutes. After Manuring, Workers within 25 m +15 % grain gather rate. Slaughtering it early wastes it.</Tooltip>
+    <Tooltip>Kept for milk and manure: gives food while alive and grows from 120 to 240 food in 8 minutes. Slaughtering it early wastes it.</Tooltip>
     <History>Small cattle, the most abundant animal of the mega-sites, kept intensively inside the settlement for milk, traction and above all manure.</History>
   </Identity>
   <ResourceSupply>

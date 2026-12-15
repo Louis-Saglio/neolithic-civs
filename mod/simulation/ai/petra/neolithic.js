@@ -1039,8 +1039,9 @@ NeolithicManager.prototype.buildDitch = function(gameState, civ)
 	const length = Math.sqrt(enemyDistance);
 	const forward = [(enemy.position()[0] - origin[0]) / length, (enemy.position()[1] - origin[1]) / length];
 	const side = [-forward[1], forward[0]];
-	// An entity's width runs along (cos a, -sin a): turn it along the ditch.
-	const angle = Math.atan2(-side[1], side[0]);
+	// An entity's front is (sin a, cos a) and its width runs along (cos a, -sin a): the
+	// pieces lie along the ditch with their front, the side of the ditch, toward the enemy.
+	const angle = Math.atan2(forward[0], forward[1]);
 	const ditch = civ.ditch;
 	// The longest ditch that fits: gate between two long pieces, else one long piece, else the gate alone.
 	const sequences = [

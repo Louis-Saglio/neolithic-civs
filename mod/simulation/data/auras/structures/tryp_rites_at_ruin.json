@@ -11,7 +11,7 @@
 		}
 	],
 	"auraName": "Rites at the Ruin",
-	"auraDescription": "Own units within 40 m +0.5 health regeneration rate.",
+	"auraDescription": "Once Rites at the Ruin is researched: own units within 40 m +0.5 health regeneration rate.",
 	"requiredTechnology": "tryp_rites_at_ruin",
 	"overlayIcon": "art/textures/ui/session/auras/heal.png",
 	"rangeOverlay": {

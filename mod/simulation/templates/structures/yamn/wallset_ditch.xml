@@ -22,7 +22,7 @@
       <WallShort>structures/yamn/ditch_short</WallShort>
       <Fort>structures/yamn/central_place</Fort>
     </Templates>
-    <MaxTowerOverlap>0.80</MaxTowerOverlap>
+    <MaxTowerOverlap>1.0</MaxTowerOverlap>
     <MinTowerOverlap>0.05</MinTowerOverlap>
   </WallSet>
 </Entity>

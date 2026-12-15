@@ -12,6 +12,6 @@
 	],
 	"requiredTechnology": "yamn_herding_dogs",
 	"auraName": "Herding dogs",
-	"auraDescription": "Animals within 20 m +25 % walk speed.",
+	"auraDescription": "Once Herding dogs is researched: animals within 20 m +25 % walk speed.",
 	"overlayIcon": "art/textures/ui/session/auras/speed_bonus.png"
 }

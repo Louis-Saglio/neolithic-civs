@@ -11,7 +11,7 @@
 		}
 	],
 	"auraName": "Manure",
-	"auraDescription": "Workers within 25 m +15 % grain gather rate.",
+	"auraDescription": "Once Manuring is researched: workers within 25 m +15 % grain gather rate.",
 	"requiredTechnology": "tryp_manuring",
 	"overlayIcon": "art/textures/ui/session/auras/farm_bonus.png",
 	"rangeOverlay": {

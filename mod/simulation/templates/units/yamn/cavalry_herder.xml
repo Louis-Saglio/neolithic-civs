@@ -31,6 +31,7 @@
     <Icon>units/yamn/cavalry_herder.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_city yamn_horse_keeping</Techs>
+      <Tooltip>Requires Central place and Horse keeping.</Tooltip>
     </Requirements>
   </Identity>
   <Loot>

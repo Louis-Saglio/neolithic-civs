@@ -11,7 +11,7 @@
 		}
 	],
 	"auraName": "Radial Streets",
-	"auraDescription": "Own units within 60 m +10 % walk speed.",
+	"auraDescription": "Once Radial Streets is researched: own units within 60 m +10 % walk speed.",
 	"requiredTechnology": "tryp_radial_streets",
 	"overlayIcon": "art/textures/ui/session/auras/speed_bonus.png",
 	"rangeOverlay": {

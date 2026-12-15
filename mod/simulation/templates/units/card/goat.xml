@@ -32,6 +32,14 @@
       <food>1</food>
     </Rates>
   </ResourceTrickle>
+  <Sound>
+    <SoundGroups>
+      <select>actor/fauna/animal/goat_select.xml</select>
+      <order_walk>actor/fauna/animal/goat_order.xml</order_walk>
+      <death>actor/fauna/death/goat.xml</death>
+      <trained>actor/fauna/animal/goat_trained.xml</trained>
+    </SoundGroups>
+  </Sound>
   <VisualActor>
     <Actor>fauna/neolithic/goat.xml</Actor>
   </VisualActor>

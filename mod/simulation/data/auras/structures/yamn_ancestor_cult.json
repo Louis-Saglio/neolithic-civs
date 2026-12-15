@@ -32,6 +32,6 @@
 	],
 	"requiredTechnology": "yamn_ancestor_cult",
 	"auraName": "Ancestor cult",
-	"auraDescription": "Units within 30 m +10 % attack.",
+	"auraDescription": "Once Ancestor cult is researched: units within 30 m +10 % attack.",
 	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png"
 }

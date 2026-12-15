@@ -426,6 +426,21 @@
 
 ### Fixed
 
+- Yellow warnings on every refresh of a Yamnaya interface: the Mounted
+  herder's two requirements had no tooltip. `tools/check_assets.py` now
+  fails on such a requirement.
+- Red errors while laying a Cucuteni–Trypillia or Yamnaya ditch of 6 to
+  8.4 m: no combination of pieces fitted (a short piece of 12 m against ends
+  of 6 m). The pieces may now overlap the ends entirely, and
+  `tools/check_assets.py` lists the lengths a wall set cannot fill.
+- AI: the ditch faced its own village; its pieces now turn the ditch toward
+  the enemy.
+- The Cardial Goat bleated as a cow and the Cardial Sheep grunted as a pig.
+- No city paving under the starting buildings of the mod's civilisations:
+  random maps lay the biome's trodden earth there instead, or nothing.
+- Auras that wait for a technology say so (*Once Manuring is researched:*
+  …): the Neighbourhood Hall seemed to have two identical auras, and the
+  Cattle's tooltip repeated its aura.
 - AI: an attack worn down to a straggler or two that never reached its
   target kept one of Petra's two attack slots for the rest of the game; with
   both held, no soldier was trained any more and the stores filled up
