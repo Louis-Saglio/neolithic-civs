@@ -557,15 +557,15 @@ model to make.
 
 | Cardial entity | Stand-in model (actor) | Why this one |
 |---|---|---|
-| Hamlet | Yamnaya Valley camp (`structures/neolithic/yamn/valley_camp.xml`) | huts round a hearth, no great house |
-| Pioneer camp | Yamnaya Pit-house (`yamn/pit_house.xml`) | a single hut |
-| Oval house | Yamnaya Mat tent (`yamn/mat_tent.xml`) | a round hut |
-| Platform hut | Cucuteni–Trypillia Two-storey House (`tryp/house_two_storey.xml`) | a floor raised on posts |
-| Work camp | the Woikos work camp (`structures/neolithic/work_camp.xml`) | logs, stone, a shelter |
+| Hamlet | Linear Pottery Founders' longhouse (`structures/neolithic/longhouse_founders.xml`) | a timber house of the same horizon; the Yamnaya Valley camp, closer in plan (huts round a hearth), has a wagon in its model, and the Cardial had no wheel |
+| Pioneer camp | Yamnaya Pit-house (`structures/neolithic/yamn/pit_house.xml`) | a single hut |
+| Oval house | Yamnaya Mat tent (`structures/neolithic/yamn/mat_tent.xml`) | a round hut |
+| Platform hut | Cucuteni–Trypillia Two-storey House (`structures/neolithic/tryp/house_two_storey.xml`) | a floor raised on posts |
+| Work camp | Cucuteni–Trypillia Work Camp (`structures/neolithic/tryp/work_camp.xml`) | logs, stone, a shelter |
 | Hoed plot | Linear Pottery Emmer field (`structures/neolithic/field.xml`) | emmer, einkorn, peas, lentils, flax |
-| Hurdle fold | the Woikos pen (`structures/neolithic/pen.xml`) | wattle hurdles |
-| Rock shelter | Cucuteni–Trypillia Cattle Pen (`tryp/cattle_pen.xml`) | hurdles against a wall, a shelter |
-| Clay pits | Cucuteni–Trypillia Potters' Kiln (`tryp/kiln.xml`) | pots drying, clay; the Cardial fired in the open, without a kiln |
+| Hurdle fold | Linear Pottery Stock pen (`structures/neolithic/cattle_pen.xml`) | wattle hurdles |
+| Rock shelter | Cucuteni–Trypillia Cattle Pen (`structures/neolithic/tryp/cattle_pen.xml`) | hurdles against a wall, a shelter |
+| Clay pits | Cucuteni–Trypillia Potters' Kiln (`structures/neolithic/tryp/kiln.xml`) | pots drying, clay; the Cardial fired in the open, without a kiln |
 | Canoe landing | Linear Pottery River landing (`structures/neolithic/river_landing.xml`) | a jetty, a moored dugout, one hollowed by fire |
 | Bowyer's shelter | Linear Pottery Carpentry yard (`structures/neolithic/carpentry_yard.xml`) | split wood and planks under a shelter |
 | Knapping workshop | Linear Pottery Toolmaker's yard (`structures/neolithic/toolmaker.xml`) | a knapping floor, grinding slabs, hafts |

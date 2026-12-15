@@ -333,14 +333,34 @@ CLASSES = {
         "hero_pershin",
         "hero_peschany",
     ],
+    "card": [
+        "support_female_citizen",
+        "infantry_bow_b",
+        "infantry_spear_b",
+        "infantry_javelin_b",
+        "infantry_axe_b",
+        "support_healer",
+        "support_trader",
+        "champion_bow",
+        "champion_spear",
+        "hero_voyage_leader",
+        "hero_elder_sarsa",
+        "hero_draga_archer",
+    ],
 }
 # Citizen soldiers with three ranks.
 RANKED = {
     "lbk": ["infantry_adze", "infantry_bow", "infantry_club"],
     "tryp": ["infantry_axe_hammer", "infantry_bow", "infantry_dart", "infantry_spear"],
     "yamn": ["infantry_axe_hammer", "infantry_bow", "infantry_dart", "infantry_staff"],
+    "card": ["infantry_axe", "infantry_bow", "infantry_javelin", "infantry_spear"],
 }
-TERRAIN = {"lbk": "temperate_grass_04", "tryp": "temperate_grass_04", "yamn": "steppe_grass_02"}
+TERRAIN = {
+    "lbk": "temperate_grass_04",
+    "tryp": "temperate_grass_04",
+    "yamn": "steppe_grass_02",
+    "card": "temperate_grass_04",
+}
 # 0 A.D. units for scale, in each block.
 VANILLA = ["units/brit/support_female_citizen", "units/brit/infantry_spearman_b", "units/gaul/infantry_slinger_b"]
 STILL = """<?xml version="1.0" encoding="utf-8"?>
@@ -629,10 +649,11 @@ SCENES = {
     "variety_lbk": lambda _n=None: variety("lbk"),
     "variety_tryp": lambda _n=None: variety("tryp"),
     "variety_yamn": lambda _n=None: variety("yamn"),
+    "variety_card": lambda _n=None: variety("card"),
     "classes": lambda _n=None: classes(),
     **{
         f"village_{civ}_{ground}": (lambda _n=None, c=civ, g=terrain: village(c, g))
-        for civ in ("lbk", "tryp", "yamn")
+        for civ in ("lbk", "tryp", "yamn", "card")
         for ground, terrain in (("temperate", "temperate_grass_04"), ("steppe", "steppe_grass_02"))
     },
     "battle_lbk_yamn": lambda _n=None: battle("lbk", "yamn", "temperate_grass_04"),

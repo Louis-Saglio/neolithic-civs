@@ -2,7 +2,7 @@
 <!--
   Hamlet: the civic centre of the Cardial (docs/civs/cardial.md, section 4). Cost 250 wood, 100 stone,
   100 flint; build time 400 s (Leapfrog colonists); health 25 % below the parent's; territory radius 15 %
-  below; 5 default arrows; garrison 15. Stand-in model: the Yamnaya Valley camp (section 14).
+  below; 5 default arrows; garrison 15. Stand-in model: the Linear Pottery Founders' longhouse (section 14).
 -->
 <Entity parent="template_structure_civic_civil_centre">
   <Cost>
@@ -14,15 +14,15 @@
     </Resources>
   </Cost>
   <Footprint replace="">
-    <Circle radius="16.0"/>
-    <Height>7.0</Height>
+    <Square width="27" depth="33"/>
+    <Height>14.0</Height>
   </Footprint>
   <Obstruction>
-    <Static width="26" depth="26"/>
+    <Static width="25" depth="31"/>
   </Obstruction>
   <VisualActor>
-    <Actor>structures/neolithic/yamn/valley_camp.xml</Actor>
-    <FoundationActor>structures/neolithic/yamn/fndn_valley_camp.xml</FoundationActor>
+    <Actor>structures/neolithic/longhouse_founders.xml</Actor>
+    <FoundationActor>structures/neolithic/fndn_longhouse_founders.xml</FoundationActor>
   </VisualActor>
   <GarrisonHolder>
     <Max>15</Max>
@@ -32,7 +32,7 @@
   </BuildingAI>
   <Health>
     <Max>2250</Max>
-    <SpawnEntityOnDeath>decay|rubble/rubble_yamn_valley_camp</SpawnEntityOnDeath>
+    <SpawnEntityOnDeath>decay|rubble/rubble_lbk_longhouse_founders</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>card</Civ>
@@ -40,7 +40,7 @@
     <SpecificName>Hamlet</SpecificName>
     <Tooltip>Build in own or neutral territory. Territory root. Trains Household women, Yew bowmen, Spear bearers and, in Lake villages and great ditches, the heroes; researches the phases and the household technologies.</Tooltip>
     <History>A cluster of oval post-and-daub huts round storage pits and a hearth, with no central great house: Mas d'Is, Peiro Signado.</History>
-    <Icon>structures/yamn/civil_centre.png</Icon>
+    <Icon>structures/lbk/civil_centre.png</Icon>
   </Identity>
   <Loot>
     <wood>40</wood>
