@@ -1193,16 +1193,33 @@ game, and `neolithicFire.js` (fire, below):
   whose Builder list holds a House or a Field (workers and club soldiers)
   to foundations, fields and dropsites (`isGeneralBuilder`), since the
   engine keeps the axe-men to their defences. The soldier trained as part
-  of the workforce is one whose weapon does the work most needed among
-  the soldiers' trades: an archer while food is needed before wood and
-  game stands near, else an axe-man; a club soldier while the village
-  rebuilds (`workingSoldierClass`). The village rebuilds when its
+  of the workforce is one whose weapon has work (`workingSoldierClass`):
+  an archer or dart thrower while the wild game within reach (alive, out of
+  enemy territory, within 160 m of an own food dropsite, not the last pair
+  of a herd) could keep one more hunter at work, at one hunter for two
+  animals (`huntingRoom`), before an axe-man when food is needed before
+  wood; an axe-man while wood is short (gathered below the rate Petra
+  wants); a club soldier while the village rebuilds. When no soldier would
+  work, a worker is trained instead, unless the soldiers (citizen soldiers
+  and champions, in plans or not) are fewer than a fifth of the
+  population or than 0.8 of the enemies' soldiers (`guardTarget`). Under
+  attack, or while a rush is prepared, Petra chooses its soldier as
+  vanilla does. Before, the soldiers trained as workforce that could only
+  hunt stood idle: 20 to 70 per player at minutes 20 to 30 in
+  `tools/matrix.py`; with workers only, the Cardial, whose Phase 1
+  soldiers only hunt, were overrun by the first rushes in a quarter of
+  their games, hence the guard. The village rebuilds when its
   population falls below 65 % of the highest it reached (once that was 30
   or more), for at most five minutes (`isRebuilding`). The share of
   workers among the workforce is 0.75 at peace, 0.55 when an enemy army
   is in the territory, a rush is being prepared or the village rebuilds,
   and 0.9 while more than six soldiers stand idle
   (`neolithicSupportRatio`).
+- **Hunters** (`worker.js`, `neolithicArmy.js`). A soldier whose only work
+  is hunting looks for game 260 m round itself (Petra: 158 m), in neutral
+  land too, up to 160 m from an own food dropsite (Petra: 84 m for game
+  that flees, and only in own territory). A hunter without game waits
+  where it stands, a guard at home that Petra's defence enlists.
 - **Promotion** (`promoteSoldiers`, `neolithicArmy.js`). Once a rank
   technology is researched, Petra pays the promotion of soldiers that do
   not work (idle, or gathered in an attack plan out of combat), at most
@@ -1323,7 +1340,9 @@ game, and `neolithicFire.js` (fire, below):
   the category, by wood and then by flint, at the spot Petra's search for a
   new base chooses; Petra's own expansion waits for Phase 2; in Phase 1 only
   once Petra has decided to research Phase 2, which it does not while a
-  centre waits in its queue), camps upgraded into Hamlets in Phase
+  centre waits in its queue; in Phase 2 none once Petra has the workers
+  for Phase 3 and has not yet decided it, and a camp still waiting in the
+  queue is dropped then), camps upgraded into Hamlets in Phase
   2 (as a house upgrade, its cost in stone and flint), Household women
   trained in idle Oval houses after *Family farms* (`houseWorkers`: one to
   each idle house, the rest of the batch at the Hamlet; Petra picks one
@@ -1383,9 +1402,13 @@ game, and `neolithicFire.js` (fire, below):
   Trypillia Work camp), when that place scores at least what Petra accepts
   in its own fallback (25). Three idle Pack dogs raid
   the nearest enemy worker, herd animal or archer that at most two enemy
-  soldiers guard, at most one raid in 45 s; the others hunt wild game
-  within 150 m of the main centre; a dog under a third of its health comes
-  home. Shelter wagons each take Archers from the workers (role
+  soldiers guard, at most one raid in 45 s, escorted by up to two idle melee
+  soldiers (Spearmen first, the nearest to the village; role
+  `neolithicEscort`, plan -2, out of Petra's workers, armies and plans):
+  the faster dogs catch and hold the prey, the escorts kill it, and they
+  come back to work when the dogs are back or after 90 s; the other dogs
+  hunt wild game within 150 m of the main centre; a dog under a third of
+  its health comes home. Shelter wagons each take Archers from the workers (role
   `neolithicSheltered`; garrison type `trade`, which Petra's garrison
   manager keeps inside when it takes charge of an attacked holder; an
   Archer released from a broken wagon drops that type only while he still
@@ -1406,7 +1429,16 @@ game, and `neolithicFire.js` (fire, below):
   planned at a time (`provisionFields`); Petra's cap of one or two fields on a
   small starting land (until a market) is scaled to the workers a field
   holds. A `CIVS` entry's `largeField` makes the field role the Ploughed field
-  once its technology is researched. A food dropsite (the farmstead role) is
+  once its technology is researched. A long field (one side at least 1.5
+  times the other) is laid round the food dropsites, nearest the main
+  centre first, at the nearest of distances 16 to 80 m where its rectangle
+  and 1 m round it are free ground of a base, its long side along the
+  circle round the dropsite or across it (`longFieldSpot`,
+  `neolithicLayout.js`); with no such place, the plan builds the ordinary
+  field. Petra's own placement needs a free disc of the half-diagonal
+  (31 m for the 50 x 22 m Ploughed field) and turns every building 3π/4:
+  it seldom found room among the fields, then marked the field
+  unbuildable, and no field at all was built for 90 s. A food dropsite (the farmstead role) is
   planned among the fields that lie more than 50 m from every food dropsite,
   once three of them are within 45 m of one another (`outlyingFarmsteads`;
   Petra itself builds a single farmstead), so that the stores follow the

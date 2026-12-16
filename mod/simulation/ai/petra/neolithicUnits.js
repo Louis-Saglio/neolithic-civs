@@ -233,6 +233,7 @@ export function managePackDogs(gameState, queues, civ, state)
 	for (const dog of idle)
 		dog.setMetadata(PlayerID, "raid", undefined);
 
+	releaseEscorts(gameState, dogs, now);
 	if (idle.length >= 3 && now >= (state.nextRaid || 0))
 	{
 		const prey = raidTarget(gameState, home);
@@ -244,6 +245,7 @@ export function managePackDogs(gameState, queues, civ, state)
 				dog.setMetadata(PlayerID, "raid", prey.id());
 				dog.attack(prey.id(), false);
 			}
+			escortRaid(gameState, prey, home, now);
 			state.raids = (state.raids || 0) + 1;
 			return;
 		}
@@ -305,6 +307,55 @@ export function manageGuardDogs(gameState, queues, civ, state)
 			guard.attack(intruder.id(), false);
 		else if (!intruder && guard.isIdle() && SquareVectorDistance(guard.position(), home) > 30 * 30)
 			guard.move(home[0] - 12, home[1] + 12);
+}
+
+/**
+ * Escorts of a dog raid (docs/DESIGN.md: dogs hold, a few spearmen kill):
+ * up to RAID_ESCORTS melee soldiers without work (idle, out of any plan and
+ * defence army), Spearmen first, the nearest to the village, go for the
+ * prey with the dogs. The dogs, faster, catch and hold it; the escorts kill
+ * it and what stands by. They have a role of their own while out (out of
+ * Petra's workers, armies and attack plans) and come back to work when the
+ * dogs are home or after RAID_TIME seconds.
+ */
+const RAID_ESCORTS = 2;
+const RAID_TIME = 90;
+export const ROLE_ESCORT = "neolithicEscort";
+
+function escortRaid(gameState, prey, home, now)
+{
+	const candidates = gameState.getOwnEntitiesByClass("CitizenSoldier", true).toEntityArray().filter(ent =>
+		ent.position() && ent.hasClass("Melee") && ent.isIdle() &&
+		ent.getMetadata(PlayerID, "role") == Worker.ROLE_WORKER &&
+		ent.getMetadata(PlayerID, "PartOfArmy") === undefined &&
+		(ent.getMetadata(PlayerID, "plan") === undefined || ent.getMetadata(PlayerID, "plan") == -1))
+		.sort((a, b) => (b.hasClass("Spearman") - a.hasClass("Spearman")) ||
+			SquareVectorDistance(a.position(), home) - SquareVectorDistance(b.position(), home));
+	for (const ent of candidates.slice(0, RAID_ESCORTS))
+	{
+		ent.setMetadata(PlayerID, "role", ROLE_ESCORT);
+		ent.setMetadata(PlayerID, "plan", -2);
+		ent.setMetadata(PlayerID, "escortUntil", now + RAID_TIME);
+		ent.attack(prey.id(), false);
+	}
+}
+
+function releaseEscorts(gameState, dogs, now)
+{
+	const raiding = dogs.some(dog => dog.getMetadata(PlayerID, "raid") !== undefined);
+	for (const ent of byRole(gameState, ROLE_ESCORT).values())
+	{
+		if (raiding && now < ent.getMetadata(PlayerID, "escortUntil") && !ent.isIdle())
+			continue;
+		ent.setMetadata(PlayerID, "role", Worker.ROLE_WORKER);
+		ent.setMetadata(PlayerID, "plan", -1);
+		ent.setMetadata(PlayerID, "subrole", undefined);
+		ent.setMetadata(PlayerID, "escortUntil", undefined);
+		// Home first: a soldier left at the prey's spot stands in the enemy's land.
+		const centre = mainCentre(gameState);
+		if (centre)
+			ent.move(centre.position()[0], centre.position()[1]);
+	}
 }
 
 function raidTarget(gameState, home)

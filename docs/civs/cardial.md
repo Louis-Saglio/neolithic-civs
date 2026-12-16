@@ -690,7 +690,9 @@ suit the AI.
   flint allow. In phase 1 the camp waits for Petra's decision to research
   phase 2: a centre waiting in Petra's queue holds that decision back, and
   the camp planned first (both come at a population of 35) delayed the
-  Town phase by about three minutes in every game.
+  Town phase by about three minutes in every game. Likewise in phase 2,
+  once Petra has the workers for phase 3, no camp is planned (and one
+  waiting is dropped) until it has decided to research it.
 - **No early rush.** Petra's rushes (one to three small attacks before
   phase 2, by personality) go for the enemy's centre and its arrows; with
   short bows, spears without shields and no line, they lost more than they

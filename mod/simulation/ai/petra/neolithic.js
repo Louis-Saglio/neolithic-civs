@@ -26,7 +26,6 @@ import { ROLE_GUARD_DOG, ROLE_PACK_DOG, isSpecialist, manGates, manageGuardDogs,
  */
 const ROLES = {
 	"lbk": {
-		"guardDogs": { "template": "units/lbk/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"structures/{civ}/civil_centre": "structures/lbk/civil_centre",
 		"structures/{civ}/military_colony": "structures/lbk/daughter_hamlet",
 		"structures/{civ}/house": "structures/lbk/longhouse_stage1",
@@ -45,7 +44,6 @@ const ROLES = {
 	},
 	// No field, no storehouse (the Ox wagon), no dock, no tower.
 	"yamn": {
-		"guardDogs": { "template": "units/yamn/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"structures/{civ}/civil_centre": "structures/yamn/civil_centre",
 		"structures/{civ}/military_colony": "structures/yamn/wagon_camp",
 		"structures/{civ}/house": "structures/yamn/mat_tent",
@@ -65,7 +63,6 @@ const ROLES = {
 	// class Farmstead. The Neighbourhood Hall is barracks and temple; the
 	// Settlement Hall is the market (no market template).
 	"tryp": {
-		"guardDogs": { "template": "units/tryp/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"structures/{civ}/civil_centre": "structures/tryp/settlement_hall",
 		"structures/{civ}/house": "structures/tryp/house",
 		"structures/{civ}/storehouse": "structures/tryp/work_camp",
@@ -82,7 +79,6 @@ const ROLES = {
 	},
 	// The Pioneer camp is the colony; no fortress, no tower.
 	"card": {
-		"guardDogs": { "template": "units/card/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"structures/{civ}/military_colony": "structures/card/pioneer_camp",
 		"structures/{civ}/farmstead": "structures/card/storage_pits",
 		"structures/{civ}/storehouse": "structures/card/work_camp",
@@ -153,6 +149,7 @@ const ROLE_HEALER = "neolithicHealer";
 
 const CIVS = {
 	"lbk": {
+		"guardDogs": { "template": "units/lbk/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"upgrades": {
 			"structures/lbk/longhouse_stage1": ["structures/lbk/longhouse_stage2", 50, 2],
 			"structures/lbk/longhouse_stage2": ["structures/lbk/longhouse_stage3", 85, 3]
@@ -201,6 +198,7 @@ const CIVS = {
 		}
 	},
 	"yamn": {
+		"guardDogs": { "template": "units/yamn/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"upgrades": {},
 		"soldierTrainers": ["Barracks"],
 		"herd": {
@@ -248,6 +246,7 @@ const CIVS = {
 		}
 	},
 	"tryp": {
+		"guardDogs": { "template": "units/tryp/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"upgrades": {
 			"structures/tryp/house": ["structures/tryp/house_two_storey", 80, 2, "tryp_upper_floors"]
 		},
@@ -296,6 +295,7 @@ const CIVS = {
 		}
 	},
 	"card": {
+		"guardDogs": { "template": "units/card/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		// A Pioneer camp takes root as a Hamlet (stone and flint, no wood).
 		"upgrades": {
 			"structures/card/pioneer_camp": ["structures/card/civil_centre", 0, 2]
@@ -723,7 +723,17 @@ NeolithicManager.prototype.gatherShellfish = function(gameState, civ)
 NeolithicManager.prototype.plantPioneers = function(gameState, queues, civ)
 {
 	const HQ = gameState.ai.HQ;
-	if (HQ.saveResources || gameState.currentPhase() == 1 && !HQ.phasing ||
+	// Petra decides a phase-up only while no centre waits in its queue: once
+	// it has the workers for the next phase, the camp waits for that decision.
+	const phaseDue = gameState.currentPhase() == 2 && !HQ.phasing &&
+		HQ.getAccountedWorkers(gameState) > this.Config.Economy.workPhase3;
+	const colony = gameState.applyCiv("structures/{civ}/military_colony");
+	if (phaseDue && queues.civilCentre.plans.length && queues.civilCentre.plans.every(plan => plan.type == colony))
+	{
+		queues.civilCentre.empty();
+		gameState.ai.queueManager.changePriority("civilCentre", this.Config.priorities.civilCentre);
+	}
+	if (HQ.saveResources || gameState.currentPhase() == 1 && !HQ.phasing || phaseDue ||
 		gameState.currentPhase() > 1 && savingForPhase(gameState) && gameState.getResources().wood < 800 ||
 		queues.civilCentre.hasQueuedUnits() ||
 		gameState.getOwnFoundations().filter(filters.byClass("CivCentre")).hasEntities())

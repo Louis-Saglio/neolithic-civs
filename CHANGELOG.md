@@ -47,6 +47,14 @@
   beside its soldiers (more when at peace or when soldiers stand idle),
   trains club soldiers to rebuild after a defeat, keeps Herd dogs at home
   against enemy dogs and raids with Cardial Pack dogs.
+- The AI trains a soldier as a worker only where his weapon has work (game
+  within reach for archers and dart throwers, wood when short for axe-men) and
+  otherwise a worker, keeping a standing guard sized on its population and
+  on the enemy's soldiers; its hunters go farther for game; a few idle
+  spearmen go with each Pack dog raid; the Trypillia Ploughed field is laid
+  as a long strip round the dropsites, so that it finds room; Cardial
+  Pioneer camps no longer hold back the AI's Phase 3; the Herd dogs meant
+  to guard the village are now kept.
 - Yamnaya technologies reworked. Gathering comes in lines, one tier per
   phase, each priced to repay itself in 3 to 5 minutes: meat (*Hunting on
   the steppe* now also speeds the Herders' butchering, *Large flint bifaces*),

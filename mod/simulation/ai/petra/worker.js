@@ -4,7 +4,7 @@ import { allowCapture, gatherTreasure, getBuiltEntity, getLandAccess, getSeaAcce
 	isSupplyFull, returnResources } from "simulation/ai/petra/entityExtend.js";
 // NEOLITHIC
 import { isKeptCattle } from "simulation/ai/petra/neolithic.js";
-import { isGeneralBuilder } from "simulation/ai/petra/neolithicArmy.js";
+import { FAR_HUNT_SEARCH, HUNT_REACH, huntsOnly, isGeneralBuilder } from "simulation/ai/petra/neolithicArmy.js";
 import { isBreedingPair } from "simulation/ai/petra/neolithicLand.js";
 import { TransportPlan } from "simulation/ai/petra/transportPlan.js";
 
@@ -782,6 +782,10 @@ Worker.prototype.startHunting = function(gameState, position)
 	const entIsFastMoving = isFastMoving(this.ent);
 	const isRanged = this.ent.hasClass("Ranged");
 	const entPosition = position ? position : this.ent.position();
+	// NEOLITHIC: a soldier whose only work is hunting goes farther for game, into
+	// neutral land too, up to HUNT_REACH from a food dropsite (neolithicArmy.js):
+	// hunting far pays little, standing idle nothing.
+	const farHunter = huntsOnly(this.ent);
 	const foodDropsites = gameState.playerData.hasSharedDropsites ?
 		gameState.getAnyDropsites("food") : gameState.getOwnDropsites("food");
 
@@ -844,7 +848,7 @@ Worker.prototype.startHunting = function(gameState, position)
 			continue;
 
 		// Only FastMoving should hunt faraway.
-		if (!entIsFastMoving && dist > 25000)
+		if (!entIsFastMoving && dist > (farHunter ? FAR_HUNT_SEARCH * FAR_HUNT_SEARCH : 25000))
 			continue;
 
 		// Avoid enemy territory.
@@ -856,9 +860,9 @@ Worker.prototype.startHunting = function(gameState, position)
 			continue;
 
 		// Only FastMoving should hunt far from dropsite (specially for non-Domestic animals which flee).
-		if (!entIsFastMoving && canFlee && territoryOwner == 0)
+		if (!entIsFastMoving && !farHunter && canFlee && territoryOwner == 0)
 			continue;
-		const distanceSquare = entIsFastMoving ? 35000 : (canFlee ? 7000 : 12000);
+		const distanceSquare = farHunter ? HUNT_REACH * HUNT_REACH : entIsFastMoving ? 35000 : (canFlee ? 7000 : 12000);
 		if (!hasFoodDropsiteWithinDistance(supply.position(), supplyAccess, distanceSquare))
 			continue;
 

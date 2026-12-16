@@ -64,6 +64,19 @@ export function installNeolithicLayout()
 	const findGoodPosition = ConstructionPlan.prototype.findGoodPosition;
 	ConstructionPlan.prototype.findGoodPosition = function(gameState)
 	{
+		if (!this.position && this.template.hasClass("Field") && isLong(this.template))
+		{
+			const spot = longFieldSpot(gameState, this.template);
+			if (spot)
+				return spot;
+			// No room for it: the ordinary field of the civilisation (Petra would
+			// otherwise mark the field unbuildable and build no field for 90 s).
+			const ordinary = ordinaryField(gameState);
+			if (!ordinary)
+				return false;
+			this.type = ordinary;
+			this.template = gameState.getTemplate(ordinary);
+		}
 		const layout = LAYOUTS[gameState.getPlayerCiv()];
 		if (!layout || this.position || this.template.buildPlacementType() == "shore")
 			return findGoodPosition.call(this, gameState);
@@ -153,6 +166,98 @@ function rectangleFree(map, x, z, angle, width, depth, margin)
 			if (!(map.point([x + a * across[0] + b * along[0], z + a * across[1] + b * along[1]]) > 0))
 				return false;
 	return true;
+}
+
+/**
+ * Long fields (the Trypillia Ploughed field, 50 x 22 m). Petra places every
+ * building where a disc of its half-diagonal is free (31 m here, 62 m
+ * across), always turned 3pi/4: a large field seldom found room among the
+ * fields and houses, Petra then built no field at all for 90 s, and the
+ * Ploughed field was built in 2 Trypillia games of 16. Here it is laid
+ * round the food dropsites like a plough strip: its long side along the
+ * circle round a dropsite, or across it, at the nearest distance where its
+ * rectangle (and a margin of FIELD_MARGIN) is free ground of a base, the
+ * dropsites nearest the main centre first.
+ */
+const FIELD_MARGIN = 1;
+/** Distances from a dropsite tried, and the step along each circle (metres). */
+const FIELD_RINGS = [16, 22, 28, 34, 40, 48, 56, 64, 72, 80];
+const FIELD_STEP = 8;
+/** Food dropsites tried, the nearest to the main centre first. */
+const FIELD_DROPSITES = 8;
+
+function isLong(template)
+{
+	const size = staticSize(template);
+	return !!size && Math.max(size.width, size.depth) >= 1.5 * Math.min(size.width, size.depth);
+}
+
+/** The civilisation's own field (the field role without the large field's override). */
+function ordinaryField(gameState)
+{
+	const large = gameState.neolithicRoles?.["structures/{civ}/field"];
+	if (!large)
+		return undefined;
+	delete gameState.neolithicRoles["structures/{civ}/field"];
+	const ordinary = gameState.applyCiv("structures/{civ}/field");
+	gameState.neolithicRoles["structures/{civ}/field"] = large;
+	return ordinary != large && gameState.getTemplate(ordinary) ? ordinary : undefined;
+}
+
+function longFieldSpot(gameState, template)
+{
+	const centre = startCentre(gameState);
+	const size = staticSize(template);
+	if (!centre || !size)
+		return undefined;
+	const HQ = gameState.ai.HQ;
+	const home = centre.position();
+	const dropsites = gameState.getOwnStructures().toEntityArray().filter(ent => ent.position() &&
+		(ent.resourceDropsiteTypes() || []).indexOf("food") != -1)
+		.sort((a, b) => SquareVectorDistance(a.position(), home) - SquareVectorDistance(b.position(), home))
+		.slice(0, FIELD_DROPSITES);
+	const free = createObstructionMap(gameState, 0, template);
+	// The long side along local x when the width is the longer, else along local z.
+	const alongX = size.width >= size.depth;
+	const angleFor = u => alongX ? Math.atan2(-u[1], u[0]) : Math.atan2(u[0], u[1]);
+	let best;
+	for (const radius of FIELD_RINGS)
+	{
+		for (const site of dropsites)
+		{
+			const origin = site.position();
+			const count = Math.ceil(2 * Math.PI * radius / FIELD_STEP);
+			for (let i = 0; i < count; ++i)
+			{
+				const phi = 2 * Math.PI * i / count;
+				const radial = [Math.cos(phi), Math.sin(phi)];
+				const x = origin[0] + radius * radial[0];
+				const z = origin[1] + radius * radial[1];
+				if (!(free.point([x, z]) > 0) || HQ.isNearInvadingArmy([x, z]))
+					continue;
+				for (const u of [[-radial[1], radial[0]], radial])
+				{
+					const angle = angleFor(u);
+					if (!rectangleFree(free, x, z, angle, size.width, size.depth, FIELD_MARGIN))
+						continue;
+					const cell = HQ.territoryMap.gamePosToMapPos([x, z]);
+					const base = HQ.baseAtIndex(cell[0] + cell[1] * HQ.territoryMap.width);
+					if (!base)
+						continue;
+					// Nearest the dropsite first, then the village.
+					const score = radius + 0.2 * Math.sqrt(SquareVectorDistance([x, z], home));
+					if (!best || score < best.score)
+						best = { "x": x, "z": z, "angle": angle, "base": base, "score": score };
+				}
+			}
+		}
+		if (best)
+			break;
+	}
+	if (!best)
+		return undefined;
+	delete best.score;
+	return best;
 }
 
 /** Direction, in radians, from the centre away from the nearest enemy centre (0 without one). */

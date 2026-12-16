@@ -498,7 +498,10 @@ Headquarters.prototype.trainMoreWorkers = function(gameState, queues)
 	const supportNum = supportMax * (1 - Math.exp(-alpha*numberTotal/supportMax));
 
 	let template;
-	if (!templateDef || numberOfSupports + numberOfQueuedSupports > supportNum)
+	// NEOLITHIC: a soldier whose weapon does the work needed; none (null) when
+	// no soldier would find work: then a worker (neolithicArmy.js).
+	const workingClass = workingSoldierClass(gameState);
+	if (!templateDef || (numberOfSupports + numberOfQueuedSupports > supportNum && workingClass !== null))
 	{
 		let requirements;
 		if (numberTotal < 45)
@@ -508,8 +511,7 @@ Headquarters.prototype.trainMoreWorkers = function(gameState, queues)
 
 		const classes = [["CitizenSoldier", "Infantry"]];
 		// We want at least 33% ranged and 33% melee.
-		// NEOLITHIC: a soldier whose weapon does the work needed (neolithicArmy.js).
-		classes[0].push(workingSoldierClass(gameState) || pickRandom(["Ranged", "Melee", "Infantry"]));
+		classes[0].push(workingClass || pickRandom(["Ranged", "Melee", "Infantry"]));
 		if (!this.findBestTrainableUnit(gameState, classes, requirements))
 			classes[0][2] = pickRandom(["Ranged", "Melee", "Infantry"]);
 

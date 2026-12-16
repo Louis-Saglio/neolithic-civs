@@ -698,7 +698,8 @@ shaped to suit the AI.
   the nearest flint in its territory (`ai/petra/neolithicUnits.js`).
 - **Pack dogs.** Petra does not attack with dogs. The mod's Petra keeps four
   in Phase 2 and six in Phase 3; three idle dogs raid together the nearest
-  enemy worker, herd animal or Bowman guarded by at most two soldiers, the
+  enemy worker, herd animal or Bowman guarded by at most two soldiers, with
+  up to two idle melee soldiers as escort (the dogs hold, they kill), the
   others hunt game around the village, and a hurt dog comes home. A dog
   that Petra's defence enlisted returns to the pack afterwards instead of
   joining the next army.

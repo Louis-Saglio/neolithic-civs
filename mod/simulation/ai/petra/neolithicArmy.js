@@ -1,5 +1,7 @@
 import * as filters from "simulation/ai/common-api/filters.js";
-import { isNeolithicCiv, rankFamilyCount } from "simulation/ai/petra/neolithic.js";
+import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
+import { isHouseSoldier, isNeolithicCiv, rankFamilyCount } from "simulation/ai/petra/neolithic.js";
+import { isBreedingPair } from "simulation/ai/petra/neolithicLand.js";
 
 /**
  * Neolithic civilisations mod: Petra and the mod's soldiers, who work only
@@ -107,11 +109,70 @@ export function clubsAsNeeded(gameState, units)
 	return units.filter(unit => !isClubSoldier(unit[1]));
 }
 
+/** Wild game within this distance of an own food dropsite is within reach of the hunters (metres). */
+export const HUNT_REACH = 160;
+/** How far from itself a hunting soldier looks for game (metres; Petra: 158). */
+export const FAR_HUNT_SEARCH = 260;
+/** Wild animals that keep one hunter at work: a herd feeds a hunter or two between births. */
+const GAME_PER_HUNTER = 2;
+
+/**
+ * Wild animals the hunting soldiers can go for: alive, out of enemy
+ * territory, within HUNT_REACH of an own food dropsite, not one of the last
+ * pair of a herd (neolithicLand.js). Computed once per turn.
+ */
+function reachableGame(gameState)
+{
+	const turn = gameState.ai.playedTurn;
+	const cache = gameState.ai.neolithicGame;
+	if (cache && cache.turn == turn)
+		return cache.count;
+	const dropsites = gameState.getOwnDropsites("food").toEntityArray().filter(ent => ent.position());
+	const territory = gameState.ai.HQ.territoryMap;
+	let count = 0;
+	for (const animal of gameState.getHuntableSupplies().values())
+	{
+		const pos = animal.position();
+		if (!pos || animal.owner() != 0 || animal.hasClass("Domestic") || !animal.hasClass("Animal") ||
+			[0, PlayerID].indexOf(territory.getOwner(pos)) == -1 || isBreedingPair(gameState, animal))
+			continue;
+		if (dropsites.some(site => SquareVectorDistance(site.position(), pos) < HUNT_REACH * HUNT_REACH))
+			++count;
+	}
+	gameState.ai.neolithicGame = { "turn": turn, "count": count };
+	return count;
+}
+
+/** Hunting soldiers that the wild game within reach could still keep at work (may be negative). */
+export function huntingRoom(gameState)
+{
+	const hunters = gameState.getOwnEntitiesByClass("CitizenSoldier", true)
+		.filter(filters.byMetadata(PlayerID, "subrole", "hunter")).length;
+	return Math.ceil(reachableGame(gameState) / GAME_PER_HUNTER) - hunters;
+}
+
+/** Whether Petra is under attack or prepares a rush: then it arms, work or no work. */
+function isArming(gameState)
+{
+	const HQ = gameState.ai.HQ;
+	return HQ.defenseManager.armies.length > 0 || HQ.attackManager.upcomingAttacks.Rush?.length > 0;
+}
+
+function trainableSoldier(gameState, cls)
+{
+	return gameState.findTrainableUnits([["CitizenSoldier", cls]], ["Hero"])
+		.some(unit => !isHouseSoldier(gameState, unit[0]));
+}
+
 /**
  * The class of soldier trained as a worker: one whose weapon does the work
- * the economy needs most among the soldiers' trades: wood for the axe-men
- * (class Axeman), hunting for the others (class Ranged) while there is game
- * near a base; the club soldiers while the village rebuilds.
+ * the economy needs among the soldiers' trades: wood for the axe-men (class
+ * Axeman) while wood is short, hunting for the others (class Ranged) while
+ * the wild game within reach could keep one more hunter at work; the club
+ * soldiers while the village rebuilds. Null when no soldier would work: a
+ * soldier trained then stood idle (20 to 70 per player at minutes 20 to 30),
+ * so Petra trains a worker instead. Under attack, or while a rush is
+ * prepared, Petra's own choice (undefined): an army, work or no work.
  */
 export function workingSoldierClass(gameState)
 {
@@ -119,13 +180,48 @@ export function workingSoldierClass(gameState)
 		return undefined;
 	if (isRebuilding(gameState))
 		return "Maceman";
-	const needs = gameState.ai.HQ.pickMostNeededResources(gameState).map(need => need.type);
-	const game = gameState.getHuntableSupplies().filter(filters.not(filters.byClass("Domestic"))).length;
-	const wood = needs.indexOf("wood");
-	const food = needs.indexOf("food");
-	if (game > 3 && food != -1 && (wood == -1 || food < wood))
+	if (isArming(gameState))
+		return undefined;
+	const needs = gameState.ai.HQ.pickMostNeededResources(gameState);
+	const rank = type => needs.findIndex(need => need.type == type);
+	const short = type => needs.some(need => need.type == type && need.current < need.wanted);
+	const hunt = huntingRoom(gameState) > 0 && trainableSoldier(gameState, "Ranged");
+	const wood = short("wood") && trainableSoldier(gameState, "Axeman");
+	if (hunt && (!wood || rank("food") < rank("wood")))
 		return "Ranged";
-	return "Axeman";
+	if (wood)
+		return "Axeman";
+	return soldierCount(gameState, gameState.getOwnUnits()) < guardTarget(gameState) ? undefined : null;
+}
+
+/*
+ * Tried and left out (tools/matrix.py, 96 games each): idle soldiers posted
+ * by the outer fields lost as many farmers as soldiers left at home, and
+ * games where one side was overrun rose from 11 to 17-23; hunters without
+ * game made available to Petra's attack plans (its idle subrole) gave larger
+ * attacks and the same overruns, and Phase 3 by minute 30 in 119 player-games
+ * of 192 against 131 without.
+ */
+
+/**
+ * Soldiers kept whether they work or not: a share of the population, or more
+ * to match the enemies' soldiers. With workers only, the Cardial (whose
+ * Phase 1 soldiers only hunt) were overrun by the first rushes at minutes 8
+ * to 13 in 12 games of 48 (tools/matrix.py); a standing guard sized on the
+ * enemy keeps the boom while the enemy does not arm, and arms when he does.
+ */
+const GUARD_SHARE = 0.2;
+const ENEMY_MATCH = 0.8;
+
+function soldierCount(gameState, units)
+{
+	return units.filter(filters.byClasses(["CitizenSoldier", "Champion"])).length;
+}
+
+function guardTarget(gameState)
+{
+	return Math.max(GUARD_SHARE * gameState.getPopulation(),
+		ENEMY_MATCH * soldierCount(gameState, gameState.getEnemyUnits()));
 }
 
 /**
