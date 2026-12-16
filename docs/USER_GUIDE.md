@@ -298,8 +298,8 @@ base that may stand in neutral land, where it decays unless a unit is
 inside (until *Transhumant herding*); it takes food, houses 3 and raises
 Sheep and Goats.
 
-**Food.** Hoed plots (four gatherers), Storage pits that cost only 50 wood,
-fish from the Canoe landing (from Phase 1), Cockle beds that only Household
+**Food.** Hoed plots (the smallest fields), Storage pits that cost only 50
+wood, fish from the Canoe landing (from Phase 1), Cockle beds that only Household
 women gather (they grow back as berry bushes do), and the flocks of the Hurdle
 fold: **Goats** (75 food) are kept for milk and grow from 75 to 150 food,
 one head per 2.5 population; **Sheep** (54 food) are slaughtered for 150
