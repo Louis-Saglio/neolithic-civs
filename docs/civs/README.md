@@ -43,7 +43,7 @@ for it elsewhere (each design says how).
 | Wood, stone and flint dropsite | `DropsiteWood DropsiteStone DropsiteMetal` | |
 | Crops | `Field` | the culture's own crops |
 | Livestock | `Corral` | the culture's own animals |
-| Military training | `Barracks` | citizen-soldiers |
+| Military training | `Barracks` | basic soldiers, rank technologies |
 | Craft | `Forge` | weapon and tool technologies |
 | Worship | `Temple` | healers, rites |
 | Exchange | `Market` | traders, barter |
@@ -52,11 +52,12 @@ for it elsewhere (each design says how).
 | Water | `Dock` | canoes, for cultures on water |
 | Monument | `Wonder` | |
 
-Units follow 0 A.D.'s roles: support workers who do not fight (the female
-citizen), citizen-soldiers who gather and fight (melee and ranged), champions,
-heroes, healers, traders, boats, trainable domestic animals. There is no
-cavalry. There are no siege engines: soldiers with axes, adzes or clubs damage
-buildings, and infantry captures them as in 0 A.D.
+Units follow 0 A.D.'s roles, changed as [../DESIGN.md](../DESIGN.md) section
+"Armies, work and technologies" sets out: workers, basic soldiers who work
+only at the trade of their weapon (melee and ranged), champions who do not
+work, heroes, healers, traders, boats, dogs, trainable domestic animals. There
+is no cavalry and there are no siege engines: buildings fall to fire, to
+blades on timber and to capture.
 
 Each design lists its units and buildings with the vanilla template each one
 derives from (`template_unit_infantry_melee_spearman`,

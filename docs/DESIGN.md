@@ -11,9 +11,11 @@ This document records the general design. Each culture is researched first in
 ## Premise
 
 The game stays close to 0 A.D.: buildings that each have a role (training units,
-receiving resources, housing, defending), citizen-soldiers who both gather and
-fight, support units that do not fight (or fight badly), champions, melee and
-ranged soldiers, three phases. A player who knows 0 A.D. finds their way at once.
+receiving resources, housing, defending), workers, soldiers who also work at the
+trade of their weapon, champions, melee and ranged soldiers, three phases. A
+player who knows 0 A.D. finds their way at once. Where the mod departs from
+0 A.D.'s armies and economy, section "Armies, work and technologies" says how
+and why.
 
 The new civilisations play against each other only. The vanilla civilisations
 are hidden from the game setup. Installing the mod next to the vanilla game and
@@ -102,6 +104,142 @@ Civilisations are more specialised than in 0 A.D., where they differ too little.
   the maps are flint mines: outcrops of chalk or limestone with bands of
   flint nodules, a worked face and knapping debris. Copper is debated: at
   most for the cultures that had it.
+
+## Armies, work and technologies
+
+0 A.D.'s citizen-soldier gathers everything and fights, so armies come down
+to massing one interchangeable unit, half melee and half ranged. The mod
+keeps the farmer who fights, which is the faithful picture of a Neolithic
+village (no state, no standing army: at Talheim and Schletz-Asparn ordinary
+villagers killed with the adzes they worked wood with), but ties each
+soldier's work to his tool, and makes the choices that follow (boom or
+arm, which weapon, which resource) the substance of a game. All values are
+set in play; what follows are the directions they serve.
+
+### Workers and soldiers
+
+- **Workers** gather every resource and build. Fields, mines and most
+  buildings are theirs. In some civilisations they carry a club and defend
+  themselves weakly (they lose to any soldier), in others they do not fight.
+  The interface does not call anyone a citizen: the word belongs to cities
+  and states.
+- **A basic soldier works only at the trade of his weapon**, at a rate close
+  to a worker's, a little lower for the time spent on war. Fields stay
+  civilian, so a player chooses between booming with workers, at the risk of
+  a raid, and arming early. The usual pairs:
+
+  | Weapon | Work |
+  |---|---|
+  | Adze, axe | felling trees; building defences (palisades, ditches, towers) |
+  | Bow, javelin | hunting game that flees, with dogs |
+  | Spear | hunting big game that fights back |
+  | Club | every resource, badly (fields especially): the unit a player falls back on to rebuild after losing an army |
+
+  Mining stays with workers and, where a design has one, a specialist miner.
+- **Ranks**: each rank lowers gathering (0 A.D.'s ranks already take 30 %
+  each) and raises fighting, so a veteran drifts from work towards war.
+  Rank technologies sit in the building that trains the soldier. Once
+  researched, new recruits come at that rank, and soldiers already trained
+  can be promoted one by one for a price: a player promotes his fighters and
+  leaves his woodcutters as they are.
+- **Champions** do not work. They come at the culture's height, as a warrior
+  class appears in large villages and chiefdoms, and stand to basic soldiers
+  roughly as 0 A.D.'s do (clearly stronger, not overwhelming). Their form
+  comes from the dossier, and civilisations differ in this balance: Linear
+  Pottery has strong basic soldiers (quality) and weaker champions,
+  Cucuteni–Trypillia cheap basic soldiers (numbers) and weaker champions;
+  both are strongest early and win by not letting the game reach its end, as
+  some Age of Empires II civilisations do. The Yamnaya, with chiefs'
+  retinues, have the strongest champions.
+
+### Combat without bonuses
+
+Counters tend to come from speed, range, health, reach and damage types,
+rather than from damage multipliers against classes.
+
+- **Archers**: arrows hit hard (armour was rare), with a minimum range and no
+  melee attack: a basic archer owns one weapon and has no time to change
+  it. A champion archer can afford a dagger and fights in melee too. The AI
+  steps its ranged units back while they shoot.
+- **Spearmen** are the best basic melee fighters: reach (in the engine, melee
+  range sets how many ranks strike at once), damage and health. The spear is
+  the natural weapon of war, and a hunting weapon.
+- **Adze- and axe-men** fight less well than spearmen and cost more: the
+  blade is ground stone (Linear Pottery's amphibolite came from Bohemia) or
+  flint, as each dossier says. Their blade cuts timber, palisades included.
+- **Maces** are prestige weapons of champions; **clubs** are the poor man's
+  weapon (club soldiers, armed workers).
+- **Dogs** have no armour and little health. A bite does little damage but
+  holds: the bitten unit can neither move nor shoot, though it can still
+  strike in melee. Each bite may fail, so one dog lets go in time while a
+  pack holds for good. Melee beats dogs, dogs beat archers. A raid dog is
+  fast and fragile; a guard dog is slower, sturdier, goes for dogs first and
+  guards herds. A dog raid kills only as fast as the few soldiers that come
+  with it, which leaves the defender time to answer; workers shelter in
+  houses.
+- **Hunting dogs** catch and hold game that flees; big game kills dogs and is
+  hunted by spearmen.
+
+### Damage, materials and fire
+
+Damage types follow the tool: hack (adzes, axes, daggers), pierce (arrows,
+spears, javelins), crush (clubs, maces), and fire. Buildings resist by
+material, roughly:
+
+| Material | Hack | Pierce | Crush | Fire |
+|---|---|---|---|---|
+| Timber (palisades, plank walls) | low | very high | medium | medium |
+| Wattle and daub, thatch | medium | very high | medium | low |
+| Earth (ditches, banks) | high | total | high | total |
+| Stone | very high | total | high | total |
+
+People wear little armour; clothing adds a little.
+
+Any soldier can set fire to a building, slowly and only while undisturbed: an
+empty building burns, a village whose defenders come running does not. Units
+inside a building fight the fire, each adding to its resistance, so a
+garrisoned house holds. Civilisations differ by how they built (thatch burns,
+heavy timber and clay much less, stone not at all). Capture works as in
+0 A.D.
+
+### Fields and space
+
+Fields stay an endless source of food, so late games never run dry, but they
+cost space: each worker needs a good deal of ground, a field holds one
+worker (or a few), and a growing village farms ever farther from its centre,
+where it is harder to defend and the walk to a farmstead is longer.
+Civilisations differ in their fields: small hoed plots where no plough is
+known (Linear Pottery), large ploughed fields where the ard is (the
+Cucuteni–Trypillia *Ox-drawn Ard*).
+
+### Hunting
+
+Wild animals breed up to a limit in each area, so hunting lasts all game
+without beating fields. Some species stay where they are, others move
+across the map. Hunting is the work of soldiers and takes them far from the
+village, which invites hunting camps and raids on them.
+
+### Technologies
+
+Each technology starts from what can change a game, then takes its name from
+the dossier (the existing names and icons stay; their effects change).
+
+- **Gathering**: one technology per resource and phase in every
+  civilisation, under each culture's names. Priced so that a player buys the
+  one of his main resource first, they give a reason to reach the next phase
+  and a choice of which resource to improve.
+- **Soldiers**: rank technologies in the training building, one line per
+  soldier type, so that a player who invested in one weapon tends to keep
+  it; weapon technologies in the craft building, per weapon (arrowheads for
+  bows, points for spears); clothing for everyone.
+- **Defences**: health and strength go to buildings meant to be attacked
+  (palisades, ditches, towers). Ordinary buildings get fire resistance
+  (daub, clay floors) rather than health.
+- **Avoided in general**: discounts on a unit's cost, which give nothing
+  until many units are made and make a player delay the unit; health or
+  capture points of ordinary buildings. Shorter training or building times
+  are fine.
+- **Exclusive pairs** where the archaeology of a culture offers two ways.
 
 ## Art
 
