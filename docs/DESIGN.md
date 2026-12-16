@@ -332,3 +332,7 @@ Suggestions not settled yet:
   a currency of exchange between civilisations.
 - Removing territory; the starting building could then be a small house and
   a store instead of a civic centre.
+- Fire that lasts: a building set on fire keeps burning, and losing health,
+  until someone comes to put it out. Raiders could set fire and flee, and the
+  attacked player would have a chance to save the building if he gets there
+  in time.
