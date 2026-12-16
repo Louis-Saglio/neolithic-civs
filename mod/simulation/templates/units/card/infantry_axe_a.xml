@@ -10,6 +10,21 @@
   <Promotion>
     <Entity>units/card/infantry_axe_e</Entity>
   </Promotion>
+  <Upgrade replace="">
+    <Elite>
+      <Entity>units/card/infantry_axe_e</Entity>
+      <Icon>units/card/infantry_axe_e.png</Icon>
+      <Tooltip>Promote to the Elite rank, as if trained so.</Tooltip>
+      <Time>15</Time>
+      <Cost>
+        <food>60</food>
+        <stone>30</stone>
+      </Cost>
+      <Requirements>
+        <Techs datatype="tokens">card_rank3_axe</Techs>
+      </Requirements>
+    </Elite>
+  </Upgrade>
   <VisualActor>
     <Actor>units/neolithic/card/axe_a.xml</Actor>
   </VisualActor>

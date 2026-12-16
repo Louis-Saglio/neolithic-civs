@@ -5,6 +5,7 @@
     <Icon>units/lbk/infantry_bow_e.png</Icon>
   </Identity>
   <Promotion disable=""/>
+  <Upgrade disable=""/>
   <VisualActor>
     <Actor>units/neolithic/lbk/bow_e.xml</Actor>
   </VisualActor>

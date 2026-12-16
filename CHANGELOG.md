@@ -21,6 +21,10 @@
   each bite may fail). Pack dogs (Linear Pottery, Yamnaya and now Cardial)
   are fast, fragile raiders and hunters, at most 12; Herd dogs (now also
   Cucuteni–Trypillia) are sturdier guards that go for dogs first.
+- Rank technologies also let each soldier of the type already alive be
+  promoted, one by one, for a price (40 food and 20 of the weapon material
+  to Advanced, 60 and 30 to Elite), so that workers can stay at the basic
+  rank. The AI promotes soldiers that are not working.
 - The interface no longer shows "Citizen": soldiers, champions and heroes
   show Warrior.
 - The AI sends each soldier to the work of his weapon, keeps more workers

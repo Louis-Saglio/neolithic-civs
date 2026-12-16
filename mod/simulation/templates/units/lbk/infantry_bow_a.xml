@@ -7,6 +7,21 @@
   <Promotion>
     <Entity>units/lbk/infantry_bow_e</Entity>
   </Promotion>
+  <Upgrade replace="">
+    <Elite>
+      <Entity>units/lbk/infantry_bow_e</Entity>
+      <Icon>units/lbk/infantry_bow_e.png</Icon>
+      <Tooltip>Promote to the Elite rank, as if trained so.</Tooltip>
+      <Time>15</Time>
+      <Cost>
+        <food>60</food>
+        <metal>30</metal>
+      </Cost>
+      <Requirements>
+        <Techs datatype="tokens">lbk_rank3_bow</Techs>
+      </Requirements>
+    </Elite>
+  </Upgrade>
   <VisualActor>
     <Actor>units/neolithic/lbk/bow_a.xml</Actor>
   </VisualActor>

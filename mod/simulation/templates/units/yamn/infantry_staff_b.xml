@@ -37,6 +37,21 @@
   <Promotion>
     <Entity>units/yamn/infantry_staff_a</Entity>
   </Promotion>
+  <Upgrade>
+    <Advanced>
+      <Entity>units/yamn/infantry_staff_a</Entity>
+      <Icon>units/yamn/infantry_staff_a.png</Icon>
+      <Tooltip>Promote to the Advanced rank, as if trained so.</Tooltip>
+      <Time>10</Time>
+      <Cost>
+        <food>40</food>
+        <wood>20</wood>
+      </Cost>
+      <Requirements>
+        <Techs datatype="tokens">yamn_rank2_staff</Techs>
+      </Requirements>
+    </Advanced>
+  </Upgrade>
   <VisualActor>
     <Actor>units/neolithic/yamn/staff_b.xml</Actor>
   </VisualActor>

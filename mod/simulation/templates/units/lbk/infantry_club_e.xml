@@ -5,6 +5,7 @@
     <Icon>units/lbk/infantry_club_e.png</Icon>
   </Identity>
   <Promotion disable=""/>
+  <Upgrade disable=""/>
   <VisualActor>
     <Actor>units/neolithic/lbk/club_e.xml</Actor>
   </VisualActor>

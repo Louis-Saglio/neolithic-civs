@@ -8,6 +8,7 @@
     <Icon>units/card/infantry_bow_e.png</Icon>
   </Identity>
   <Promotion disable=""/>
+  <Upgrade disable=""/>
   <VisualActor>
     <Actor>units/neolithic/card/bow_e.xml</Actor>
   </VisualActor>

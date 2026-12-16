@@ -5,6 +5,7 @@
     <Icon>units/yamn/infantry_staff_e.png</Icon>
   </Identity>
   <Promotion disable=""/>
+  <Upgrade disable=""/>
   <VisualActor>
     <Actor>units/neolithic/yamn/staff_e.xml</Actor>
   </VisualActor>

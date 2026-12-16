@@ -22,7 +22,7 @@
 	"requirementsTooltip": "Unlocked in Agglomeration. Requires Felling crews.",
 	"icon": "lbk/rank3_adze.png",
 	"researchTime": 90,
-	"tooltip": "Adze-men are trained at the Elite rank, in Longhouses too: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost.",
+	"tooltip": "Adze-men are trained at the Elite rank, in Longhouses too: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost. Existing Advanced soldiers of the type can then be promoted one by one: 60 food, 30 stone, 15 s each.",
 	"modifications": [
 		{
 			"value": "Trainer/Entities/_string",

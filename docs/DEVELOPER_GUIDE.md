@@ -1087,6 +1087,11 @@ their own:
   is in the territory, a rush is being prepared or the village rebuilds,
   and 0.9 while more than six soldiers stand idle
   (`neolithicSupportRatio`).
+- **Promotion** (`promoteSoldiers`, `neolithicArmy.js`). Once a rank
+  technology is researched, Petra pays the promotion of soldiers that do
+  not work (idle, or gathered in an attack plan out of combat), at most
+  four every five turns, while 300 of every resource stays beyond the
+  price.
 - **Guard dogs** (`manageGuardDogs`, `neolithicUnits.js`). Herd dogs are
   kept at home by phase (`guardDogs` of each civilisation in `CIVS`), two
   more for three enemy dogs seen; every guard attacks an enemy dog within

@@ -2,6 +2,7 @@ import * as filters from "simulation/ai/common-api/filters.js";
 import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
 import { isSupplyFull } from "simulation/ai/petra/entityExtend.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
+import { promoteSoldiers } from "simulation/ai/petra/neolithicArmy.js";
 import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons, prioritisePhase,
 	researchKeyTechs } from "simulation/ai/petra/neolithicHerders.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
@@ -567,6 +568,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		researchKeyTechs(gameState, queues, civ);
 	if (turn % 7 == 6)
 		this.researchRankTechs(gameState, queues);
+	if (turn % 5 == 2)
+		promoteSoldiers(gameState);
 	if (turn % 10 == 1)
 		this.manageHealers(gameState, queues);
 	if (turn % 10 == 4)

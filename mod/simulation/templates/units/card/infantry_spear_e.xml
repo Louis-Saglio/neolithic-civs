@@ -8,6 +8,7 @@
     <Icon>units/card/infantry_spear_e.png</Icon>
   </Identity>
   <Promotion disable=""/>
+  <Upgrade disable=""/>
   <VisualActor>
     <Actor>units/neolithic/card/spear_e.xml</Actor>
   </VisualActor>

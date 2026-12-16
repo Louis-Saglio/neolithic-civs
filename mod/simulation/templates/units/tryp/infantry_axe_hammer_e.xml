@@ -5,6 +5,7 @@
     <Icon>units/tryp/infantry_axe_hammer_e.png</Icon>
   </Identity>
   <Promotion disable=""/>
+  <Upgrade disable=""/>
   <VisualActor>
     <Actor>units/neolithic/tryp/axe_hammer_e.xml</Actor>
   </VisualActor>

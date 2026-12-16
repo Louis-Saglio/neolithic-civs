@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/rank2_bow.png",
 	"researchTime": 60,
-	"tooltip": "Bowmen are trained at the Advanced rank, in Longhouses too: +25 % health, −20 % spread, −30 % gather rate, +20 % training time; same resource cost.",
+	"tooltip": "Bowmen are trained at the Advanced rank, in Longhouses too: +25 % health, −20 % spread, −30 % gather rate, +20 % training time; same resource cost. Existing basic soldiers of the type can then be promoted one by one: 40 food, 20 flint, 10 s each.",
 	"modifications": [
 		{
 			"value": "Trainer/Entities/_string",

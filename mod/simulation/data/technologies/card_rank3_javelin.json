@@ -22,7 +22,7 @@
 	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Javelins of La Draga.",
 	"icon": "tryp/rank3_dart.png",
 	"researchTime": 90,
-	"tooltip": "Javelin throwers are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost.",
+	"tooltip": "Javelin throwers are trained at the Elite rank: +56 % health, −36 % spread, −51 % gather rate, +44 % training time; same resource cost. Existing Advanced soldiers of the type can then be promoted one by one: 60 food, 30 flint, 15 s each.",
 	"modifications": [
 		{
 			"value": "Trainer/Entities/_string",

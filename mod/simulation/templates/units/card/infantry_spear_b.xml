@@ -22,6 +22,21 @@
   <Promotion>
     <Entity>units/card/infantry_spear_a</Entity>
   </Promotion>
+  <Upgrade>
+    <Advanced>
+      <Entity>units/card/infantry_spear_a</Entity>
+      <Icon>units/card/infantry_spear_a.png</Icon>
+      <Tooltip>Promote to the Advanced rank, as if trained so.</Tooltip>
+      <Time>10</Time>
+      <Cost>
+        <food>40</food>
+        <metal>20</metal>
+      </Cost>
+      <Requirements>
+        <Techs datatype="tokens">card_rank2_spear</Techs>
+      </Requirements>
+    </Advanced>
+  </Upgrade>
   <VisualActor>
     <Actor>units/neolithic/card/spear_b.xml</Actor>
   </VisualActor>

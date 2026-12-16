@@ -22,7 +22,7 @@
 	"requirementsTooltip": "Unlocked in Agglomeration. Requires Stick fighting.",
 	"icon": "lbk/rank3_club.png",
 	"researchTime": 90,
-	"tooltip": "Clubmen are trained at the Elite rank: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost.",
+	"tooltip": "Clubmen are trained at the Elite rank: +56 % health, +21 % melee attack, −51 % gather rate, +44 % training time; same resource cost. Existing Advanced soldiers of the type can then be promoted one by one: 60 food, 30 wood, 15 s each.",
 	"modifications": [
 		{
 			"value": "Trainer/Entities/_string",

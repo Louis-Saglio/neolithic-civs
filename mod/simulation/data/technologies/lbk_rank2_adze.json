@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/rank2_adze.png",
 	"researchTime": 60,
-	"tooltip": "Adze-men are trained at the Advanced rank, in Longhouses too: +25 % health, +10 % melee attack, −30 % gather rate, +20 % training time; same resource cost.",
+	"tooltip": "Adze-men are trained at the Advanced rank, in Longhouses too: +25 % health, +10 % melee attack, −30 % gather rate, +20 % training time; same resource cost. Existing basic soldiers of the type can then be promoted one by one: 40 food, 20 stone, 10 s each.",
 	"modifications": [
 		{
 			"value": "Trainer/Entities/_string",

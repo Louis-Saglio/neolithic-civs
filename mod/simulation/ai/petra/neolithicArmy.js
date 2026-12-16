@@ -160,3 +160,50 @@ export function neolithicSupportRatio(gameState, ratio)
 	const arming = HQ.attackManager.upcomingAttacks.Rush?.length > 0;
 	return threatened || arming ? SUPPORT_ARMED : SUPPORT_BOOM;
 }
+
+/**
+ * Paid promotion (the Upgrade a rank technology unlocks on its soldier
+ * type, docs/civs/cores.md "Rank technologies"): a promoted soldier fights
+ * better but gathers 30 % slower, so Petra promotes only soldiers that do
+ * not work: idle ones and those gathered in an attack plan, out of combat.
+ * At most PROMOTIONS_PER_CALL each call, only while the stores keep
+ * PROMOTION_RESERVE of every resource beyond the price.
+ */
+const PROMOTIONS_PER_CALL = 4;
+const PROMOTION_RESERVE = 300;
+
+export function promoteSoldiers(gameState)
+{
+	if (!isNeolithicCiv(gameState) || gameState.ai.HQ.saveResources || gameState.ai.HQ.phasing)
+		return;
+	const stock = gameState.ai.queueManager.getAvailableResources(gameState);
+	let promoted = 0;
+	for (const ent of gameState.getOwnEntitiesByClass("CitizenSoldier", true).values())
+	{
+		if (promoted >= PROMOTIONS_PER_CALL)
+			break;
+		if (!ent.position() || ent.isUpgrading?.())
+			continue;
+		const state = ent.unitAIState() || "";
+		const free = ent.isIdle() || ent.getMetadata(PlayerID, "plan") !== undefined && !state.includes("COMBAT");
+		if (!free)
+			continue;
+		const choices = ent.get("Upgrade");
+		if (!choices)
+			continue;
+		for (const choice of Object.values(choices))
+		{
+			const techs = (choice.Requirements?.Techs?._string || "").split(/\s+/).filter(tech => tech);
+			if (!choice.Entity || techs.some(tech => !gameState.isResearched(tech)))
+				continue;
+			const cost = choice.Cost || {};
+			if (Object.keys(cost).some(type => stock[type] < +cost[type] + PROMOTION_RESERVE))
+				continue;
+			for (const type in cost)
+				stock[type] -= +cost[type];
+			Engine.PostCommand(PlayerID, { "type": "upgrade", "entities": [ent.id()], "template": choice.Entity, "queued": false });
+			++promoted;
+			break;
+		}
+	}
+}

@@ -24,6 +24,21 @@
   <Promotion>
     <Entity>units/yamn/infantry_axe_hammer_a</Entity>
   </Promotion>
+  <Upgrade>
+    <Advanced>
+      <Entity>units/yamn/infantry_axe_hammer_a</Entity>
+      <Icon>units/yamn/infantry_axe_hammer_a.png</Icon>
+      <Tooltip>Promote to the Advanced rank, as if trained so.</Tooltip>
+      <Time>10</Time>
+      <Cost>
+        <food>40</food>
+        <stone>20</stone>
+      </Cost>
+      <Requirements>
+        <Techs datatype="tokens">yamn_rank2_axe_hammer</Techs>
+      </Requirements>
+    </Advanced>
+  </Upgrade>
   <VisualActor>
     <Actor>units/neolithic/yamn/axe_hammer_b.xml</Actor>
   </VisualActor>

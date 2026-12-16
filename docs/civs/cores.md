@@ -148,12 +148,16 @@ engine, the technologies and Petra).
 Every civilisation of the mod has one chain of two technologies per
 citizen-soldier type (not champions, heroes, support units or dogs): the
 rank-2 technology (Phase 2) makes every building that trains the soldier
-train it at the Advanced rank, the rank-3 one (Phase 3, requires the rank-2
-one and takes its place in the panel) at the Elite rank. Experience exists
-in every culture; a technology that trains it in from the start stands for
-a community rich enough to spare men for training and to give them better
-weapons. Each design names its technologies from its own dossier; that the
-training was organised is a *hypothesis* everywhere.
+train it at the Advanced rank and lets each basic soldier of the type
+already alive be promoted to Advanced for a price; the rank-3 one (Phase 3,
+requires the rank-2 one and takes its place in the panel) does the same at
+the Elite rank, for Advanced soldiers. Promotion is per soldier, so that a
+player keeps the soldiers who work at the basic rank (ranks gather slower)
+and promotes those who fight. Experience exists in every culture; a
+technology that trains it in from the start stands for a community rich
+enough to spare men for training and to give them better weapons. Each
+design names its technologies from its own dossier; that the training was
+organised is a *hypothesis* everywhere.
 
 | | Rank 2 | Rank 3 |
 |---|---|---|
@@ -161,6 +165,7 @@ training was organised is a *hypothesis* everywhere.
 | Cost | 600 food and 400 of the soldier's weapon material | 1000 food and 600 |
 | Cost for the cheap soldiers (Clubman, Staff herder) | 400 food, 300 wood | 700 food, 400 wood |
 | Research time | 60 s | 90 s |
+| Promotion of one soldier alive | 40 food, 20 of the weapon material, 10 s | 60 food, 30, 15 s |
 
 The food pays for the men fed while they train, the material for their
 weapons: stone for adzes and axe-hammers, flint for bows, spears and darts,
@@ -179,7 +184,10 @@ Mechanism: the technology swaps the soldier's template for its promoted one
 in the training lists (`Trainer/Entities/_string`, tokens `x_b>x_a`), so
 that it reaches every trainer, including batches already queued; the
 Linear Pottery Longhouses train house versions of the higher ranks, as slow
-as their basic one. Petra's own research choice ignores these technologies;
+as their basic one. The promotion is 0 A.D.'s `Upgrade` on the basic
+template (to the Advanced one, requiring the rank-2 technology) and on the
+Advanced one (to the Elite one, requiring the rank-3 technology); house
+versions inherit it. Promotion by experience is unchanged. Petra's own research choice ignores these technologies;
 the mod's Petra researches them (developer guide, "The AI").
 
 ## Single-member cores

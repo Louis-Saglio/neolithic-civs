@@ -5,6 +5,7 @@
     <Icon>units/tryp/infantry_dart_e.png</Icon>
   </Identity>
   <Promotion disable=""/>
+  <Upgrade disable=""/>
   <VisualActor>
     <Actor>units/neolithic/tryp/dart_e.xml</Actor>
   </VisualActor>
