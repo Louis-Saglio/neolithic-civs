@@ -2,8 +2,8 @@
 	"genericName": "Layered Woven Cloth",
 	"description": "Tabby and rep weaves on warp-weighted looms; protection is a hypothesis.",
 	"cost": {
-		"food": 300,
-		"wood": 150
+		"food": 200,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
@@ -18,7 +18,8 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site Requires Hide Garments.",
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Hide Garments.",
+	"supersedes": "tryp_hide_garments",
 	"icon": "tryp/woven_cloth.png",
 	"researchTime": 80,
 	"tooltip": "Infantry +1 pierce resistance.",

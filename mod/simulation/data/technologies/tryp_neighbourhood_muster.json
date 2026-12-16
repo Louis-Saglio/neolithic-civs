@@ -2,26 +2,27 @@
 	"genericName": "Neighbourhood Muster",
 	"description": "Neighbourhoods of three to twenty-five houses; mustering by neighbourhood is a hypothesis.",
 	"cost": {
-		"food": 400
+		"food": 200,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_city"
+				"tech": "phase_town"
 			},
 			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site.",
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
 	"icon": "tryp/neighbourhood_muster.png",
-	"researchTime": 80,
-	"tooltip": "Neighbourhood Halls: batch training time −10 %.",
+	"researchTime": 60,
+	"tooltip": "Neighbourhood Halls −20 % training time.",
 	"modifications": [
 		{
-			"value": "Trainer/BatchTimeModifier",
-			"add": -0.1
+			"value": "Trainer/TrainCostMultiplier/time",
+			"multiply": 0.8
 		}
 	],
 	"affects": [

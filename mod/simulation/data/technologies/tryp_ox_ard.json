@@ -1,4 +1,5 @@
 {
+	"pair": "pair_tryp_farming",
 	"genericName": "Ox-drawn Ard",
 	"description": "A wooden ard pulled by oxen: possible, but the evidence is disputed (hypothesis).",
 	"cost": {
@@ -21,6 +22,6 @@
 	"requirementsTooltip": "Unlocked in Ringed Settlement. Requires Ox Traction.",
 	"icon": "tryp/ox_ard.png",
 	"researchTime": 60,
-	"tooltip": "Household Workers can build Ploughed fields: two workers on a long field, each 15 % faster than on a Field when both work, on more ground.",
+	"tooltip": "Household Workers can build Ploughed fields: two workers on a long field, each 15 % faster than on a Field when both work, on more ground. Excludes Manuring.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

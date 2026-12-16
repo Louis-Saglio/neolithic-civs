@@ -3,7 +3,7 @@
 	"description": "Grain kept in large clay vessels on the house ledges.",
 	"cost": {
 		"food": 50,
-		"wood": 100
+		"wood": 75
 	},
 	"requirements": {
 		"all": [

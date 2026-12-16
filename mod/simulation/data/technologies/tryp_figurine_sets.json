@@ -1,9 +1,8 @@
 {
 	"genericName": "Figurine Sets",
-	"description": "Complete sets of clay figurines kept in the assembly houses.",
+	"description": "Complete sets of figurines in the shrines; some show age or illness (healing is a hypothesis).",
 	"cost": {
-		"food": 150,
-		"wood": 100
+		"food": 150
 	},
 	"requirements": {
 		"all": [
@@ -18,19 +17,16 @@
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
 	"icon": "tryp/figurine_sets.png",
 	"researchTime": 60,
-	"tooltip": "Neighbourhood aura range +50 % (75 m).",
+	"tooltip": "Units garrisoned in Houses and Halls heal +1 health per second.",
 	"modifications": [
 		{
-			"value": "Auras/structures/tryp_neighbourhood/Range",
-			"multiply": 1.5
-		},
-		{
-			"value": "Auras/structures/tryp_neighbourhood_autonomy/Range",
-			"multiply": 1.5
+			"value": "GarrisonHolder/BuffHeal",
+			"add": 1
 		}
 	],
 	"affects": [
-		"NeighbourhoodHall"
+		"House",
+		"Hall"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

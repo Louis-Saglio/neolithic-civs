@@ -2,10 +2,9 @@
 	"genericName": "Flint Mines",
 	"description": "The flint mines of Bila Hora.",
 	"cost": {
-		"food": 300,
-		"wood": 250
+		"food": 200,
+		"wood": 150
 	},
-	"supersedes": "tryp_long_blade_cores",
 	"requirements": {
 		"all": [
 			{
@@ -20,13 +19,14 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site. Requires Prepared Long-blade Cores.",
+	"supersedes": "tryp_long_blade_cores",
 	"icon": "tryp/flint_mines.png",
 	"researchTime": 80,
-	"tooltip": "Workers +25 % flint gather rate.",
+	"tooltip": "Workers and Flint Miners +20 % flint gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/metal.ore",
-			"multiply": 1.25
+			"multiply": 1.2
 		}
 	],
 	"affects": [

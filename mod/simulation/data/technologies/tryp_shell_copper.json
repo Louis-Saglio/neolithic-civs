@@ -11,11 +11,15 @@
 				"tech": "phase_city"
 			},
 			{
+				"tech": "tryp_salt_routes"
+			},
+			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site.",
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Salt Routes.",
+	"supersedes": "tryp_salt_routes",
 	"icon": "tryp/shell_copper.png",
 	"researchTime": 80,
 	"tooltip": "Traders +15 % trade gain; barter buy prices −10 %.",

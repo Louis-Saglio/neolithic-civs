@@ -132,6 +132,8 @@ const ROLES = {
  *    (optional)] researched one at a time once phase, population and herd
  *    allow, for technologies Petra's own
  *    research choice would leave out (neolithicHerders.js);
+ *  - exclusiveTechs (optional): the two sides of technology pairs whose
+ *    sides sit in keyTechs or herdTechs; one side is drawn per game (leftOut);
  *  - herd, wagons, wagonCamp, kurgans, earlyForge: herders without fields whose
  *    dropsites are wagons (neolithicHerders.js); a ditch may name the
  *    technology that unlocks it (ditch.tech); wagons also serve a civilisation
@@ -251,11 +253,22 @@ const CIVS = {
 		},
 		"keyTechs": [
 			["tryp_intensive_cattle", 1, 25],
+			["tryp_volhynian_flint", 1, 30],
+			["tryp_sandstone_axes", 1, 45],
 			["tryp_upper_floors", 2, 0],
-			["tryp_ox_traction", 2, 40],
-			["tryp_ox_ard", 2, 60],
+			["tryp_manuring", 2, 0],
+			["tryp_ox_traction", 2, 0],
+			["tryp_ox_ard", 2, 0],
+			["tryp_hide_garments", 2, 0],
+			["tryp_flint_arrowheads", 2, 0],
+			["tryp_clay_platforms", 2, 0],
+			["tryp_hearth_care", 2, 80],
+			["tryp_neighbourhood_muster", 2, 90],
+			["tryp_spear_points", 2, 120],
 			["tryp_crucible_casting", 3, 0]
 		],
+		// Intensive manured plots or extensive ploughed fields (pair_tryp_farming).
+		"exclusiveTechs": [["tryp_manuring", "tryp_ox_ard"]],
 		"soldierTrainers": ["Barracks", "CivCentre", "Fortress"],
 		"cattle": "units/tryp/cattle",
 		"cattleTrainer": "Corral",
@@ -622,7 +635,7 @@ NeolithicManager.prototype.update = function(gameState, queues, events)
 	if (turn % 10 == 3 && civ.earlyForge)
 		buildEarlyForge(gameState, queues, civ);
 	if (turn % 7 == 4 && civ.keyTechs)
-		researchKeyTechs(gameState, queues, civ);
+		researchKeyTechs(gameState, queues, { ...civ, "keyTechs": civ.keyTechs.filter(([tech]) => !this.leftOut(civ, tech)) });
 	if (turn % 7 == 6)
 		this.researchRankTechs(gameState, queues);
 	if (turn % 5 == 2)
@@ -863,7 +876,7 @@ NeolithicManager.prototype.manageCattle = function(gameState, queues, civ)
 	if (civ.herdTechs && !queues.minorTech.hasQueuedUnits())
 	{
 		const available = gameState.findAvailableTech().map(tech => tech[0]);
-		const tech = civ.herdTechs.find(([name, from]) => available.indexOf(name) != -1 &&
+		const tech = civ.herdTechs.find(([name, from]) => available.indexOf(name) != -1 && !this.leftOut(civ, name) &&
 			(from == "full" ? limit >= 20 && count >= 0.8 * limit : count >= from));
 		if (tech)
 			queues.minorTech.addPlan(new ResearchPlan(gameState, tech[0]));
@@ -1522,6 +1535,21 @@ NeolithicManager.prototype.buildWells = function(gameState, queues, civ)
 		{ "base": best[2].getMetadata(PlayerID, "base") }, [best[0], best[1]]));
 };
 
+/**
+ * The two sides of a technology pair (exclusiveTechs): Petra draws one side
+ * per game and leaves the other out of keyTechs and herdTechs, rather than
+ * taking whichever side its lists reach first.
+ */
+NeolithicManager.prototype.leftOut = function(civ, tech)
+{
+	const pair = (civ.exclusiveTechs || []).find(techs => techs.indexOf(tech) != -1);
+	if (!pair)
+		return false;
+	this.techChoices ??= {};
+	this.techChoices[pair.join(" ")] ??= pickRandom(pair);
+	return this.techChoices[pair.join(" ")] != tech;
+};
+
 NeolithicManager.prototype.Serialize = function()
 {
 	return {
@@ -1537,7 +1565,8 @@ NeolithicManager.prototype.Serialize = function()
 		"fireCalls": this.fireCalls,
 		"layout": this.layout,
 		"fieldCapScaled": this.fieldCapScaled,
-		"land": this.land
+		"land": this.land,
+		"techChoices": this.techChoices
 	};
 };
 

@@ -2792,6 +2792,73 @@ def _tryp_ground_stone(p):
     place(hammer, (0.2, -0.13, 0.08))
 
 
+@scene("hammerstones", civ="tryp", frame={"azimuth": -24, "elevation": 34, "roll": -8})
+def _tryp_hammerstones(p):
+    # Three rounded quartzite hammerstones, their ends battered flat, on a block of sandstone they are breaking:
+    # a split face and the chips struck from it.
+    block = blob("block", 0.24, p["sandstone"], seed=12, squash=(1.1, 0.9, 0.55), rough=0.08)
+    cut(
+        block,
+        [((0.1, 0, 0), (1, 0.2, 0.1))],
+        cap=material("split_face", (198, 168, 132), (160, 130, 98), scale=18, rough=0.9, bump=0.6),
+    )
+    nofit(block)
+    quartzite = material("quartzite", (220, 210, 196), (170, 160, 150), scale=12, rough=0.7, bump=0.4)
+    for k, (x, y, z, r) in enumerate([(0.2, -0.1, 0.06, 0.06), (0.06, -0.2, 0.05, 0.052), (0.26, 0.06, 0.05, 0.048)]):
+        stone = blob("hammerstone", r, quartzite, seed=20 + k, squash=(1.15, 0.95, 0.9), rough=0.05)
+        cut(stone, [((r * 0.95, 0, 0), (1, 0, 0))])
+        place(stone, (x, y, z), (0, 0, 30 * k - 20))
+    rng = random.Random(9)
+    for k in range(7):
+        chip = knapped_stone("chip", 0.025 + rng.uniform(0, 0.015), p["sandstone"], seed=40 + k)
+        place(
+            chip, (0.16 + rng.uniform(-0.08, 0.12), -0.02 + rng.uniform(-0.2, 0.1), 0.01), (0, 0, rng.uniform(0, 360))
+        )
+
+
+@scene("ore_crushers", civ="tryp", frame={"azimuth": -20, "elevation": 30, "roll": -6})
+def _tryp_ore_crushers(p):
+    # A heavy grooved stone crusher on a flat anvil stone, beside lumps of green copper ore crushed to grit.
+    anvil = blob("anvil", 0.25, p["sandstone"], seed=5, squash=(1.2, 0.9, 0.22), rough=0.05)
+    cut(anvil, [((0, 0, 0.03), (0, 0, 1))], cap=material("anvil_face", (150, 128, 100), (120, 100, 76), scale=20))
+    nofit(anvil)
+    granite = material("crusher", (120, 116, 110), (70, 66, 62), kind="voronoi", scale=16, rough=0.8, bump=0.5)
+    crusher = blob("crusher", 0.1, granite, seed=7, squash=(1.5, 0.95, 0.9), rough=0.04)
+    groove = cylinder("groove", 0.105, 0.02, p["cord"], rot=(0, 90, 0))
+    groove.scale = (0.95, 0.92, 1)
+    group([crusher, groove], loc=(-0.06, -0.02, 0.12), rot=(0, 0, -20))
+    ore = material("malachite", (40, 140, 96), (18, 80, 60), kind="voronoi", scale=22, rough=0.5, bump=0.6)
+    rng = random.Random(3)
+    for k in range(9):
+        lump = blob("ore", 0.022 + rng.uniform(0, 0.02), ore, seed=60 + k, rough=0.2, subdiv=2)
+        place(lump, (0.12 + rng.uniform(-0.05, 0.1), -0.12 + rng.uniform(-0.06, 0.1), 0.045))
+
+
+@scene("spear_points", civ="tryp", frame={"azimuth": 0, "elevation": 64, "roll": -30})
+def _tryp_spear_points(p):
+    # Broad leaf-shaped flint spear points, one hafted on its hazel shaft with a sinew binding.
+    def leaf(mat, seed, length=0.16, width=0.065):
+        n = 16
+        outline = []
+        for i in range(n):
+            t = i / (n - 1)
+            outline.append((-length / 2 + length * t, -width / 2 * math.sin(math.pi * t**0.8) - 0.002))
+        outline.append((length / 2 + 0.004, 0))
+        for i in range(n - 1, -1, -1):
+            t = i / (n - 1)
+            outline.append((-length / 2 + length * t, width / 2 * math.sin(math.pi * t**0.8) + 0.002))
+        return lens("point", outline, 0.012, mat, rings=2, ridge=(0.85, 0.08), seed=seed)
+
+    place(leaf(p["flint"], 50), (-0.03, 0.08, 0.0), (0, 0, 8))
+    place(leaf(p["flint_honey"], 51, 0.14, 0.058), (0.08, 0.03, 0.0), (0, 0, -12))
+    head = leaf(p["flint"], 52)
+    head.location = (0.06, 0, 0)
+    shaft = tube("shaft", [(-0.6, 0, 0), (0.0, 0, 0)], 0.011, p["hazel"], segments=10)
+    binding = tube("binding", [(-0.04, 0, 0), (0.005, 0, 0)], 0.014, p["cord"], segments=10)
+    nofit(shaft, binding)
+    group([shaft, binding, head], loc=(0.04, -0.09, 0.012), rot=(0, 0, 6))
+
+
 @scene("hearth_care", civ="tryp", frame={"azimuth": -20, "elevation": 22})
 def _tryp_hearth_care(p):
     # A domed clay oven on the red-plastered floor, the fire burning in its mouth, logs ready beside it.

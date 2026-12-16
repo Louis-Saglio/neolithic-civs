@@ -2,8 +2,8 @@
 	"genericName": "Volhynian Flint",
 	"description": "Cretaceous flint from Volhynia, carried as far as the Dnieper.",
 	"cost": {
-		"food": 200,
-		"wood": 100
+		"food": 50,
+		"wood": 50
 	},
 	"requirements": {
 		"all": [
@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Village.",
 	"icon": "tryp/volhynian_flint.png",
 	"researchTime": 40,
-	"tooltip": "Workers +20 % flint gather rate.",
+	"tooltip": "Workers and Flint Miners +20 % flint gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/metal.ore",

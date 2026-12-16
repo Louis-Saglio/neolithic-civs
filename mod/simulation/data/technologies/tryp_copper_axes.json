@@ -2,10 +2,9 @@
 	"genericName": "Copper Axes and Adzes",
 	"description": "Copper flat axes and axe-adzes.",
 	"cost": {
-		"food": 300,
-		"metal": 200
+		"food": 450,
+		"metal": 250
 	},
-	"supersedes": "tryp_wedge_split",
 	"requirements": {
 		"all": [
 			{
@@ -20,13 +19,14 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Mega-site. Requires Wedge-split Timber.",
+	"supersedes": "tryp_wedge_split",
 	"icon": "tryp/copper_axes.png",
 	"researchTime": 80,
-	"tooltip": "Workers +15 % wood gather rate.",
+	"tooltip": "Workers and Axe-hammer Warriors +20 % wood gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/wood.tree",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [

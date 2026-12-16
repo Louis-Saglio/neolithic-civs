@@ -1,43 +1,40 @@
 {
 	"genericName": "Retouched Projectile Points",
-	"description": "Retouched blades and points.",
+	"description": "Retouched blades and points: the dart tips of the dossier (interpretive).",
 	"cost": {
-		"food": 300,
-		"metal": 150
+		"food": 100,
+		"metal": 100
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_city"
-			},
-			{
-				"tech": "tryp_flint_arrowheads"
+				"tech": "phase_town"
 			},
 			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site Requires Flint Arrowheads.",
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
 	"icon": "tryp/retouched_points.png",
-	"researchTime": 80,
-	"tooltip": "Ranged infantry +10 % attack.",
+	"researchTime": 60,
+	"tooltip": "Dart Throwers +20 % attack.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Hack",
-			"multiply": 1.1
+			"multiply": 1.2
 		},
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.1
+			"multiply": 1.2
 		},
 		{
 			"value": "Attack/Ranged/Damage/Crush",
-			"multiply": 1.1
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Infantry Ranged"
+		"Javelineer CitizenSoldier"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

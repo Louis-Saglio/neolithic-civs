@@ -1,4 +1,5 @@
 {
+	"pair": "pair_tryp_farming",
 	"genericName": "Manuring",
 	"description": "Crop isotopes show manuring on a scale tied to livestock: manure mattered more than meat.",
 	"cost": {
@@ -18,6 +19,6 @@
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
 	"icon": "tryp/manuring.png",
 	"researchTime": 60,
-	"tooltip": "Each Cattle: Workers within 25 m +15 % grain gather rate (not stacking).",
+	"tooltip": "Each Cattle: Workers within 25 m +15 % grain gather rate (not stacking). Excludes Ox-drawn Ard.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

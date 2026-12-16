@@ -21,6 +21,11 @@
 			"affects": "BurntHouse"
 		},
 		{
+			"value": "Auras/structures/tryp_deposition_rites/Range",
+			"multiply": 1.25,
+			"affects": "BurntHouse"
+		},
+		{
 			"value": "Auras/structures/tryp_remembered_house_halls/Range",
 			"multiply": 1.25,
 			"affects": "BurntHouse"

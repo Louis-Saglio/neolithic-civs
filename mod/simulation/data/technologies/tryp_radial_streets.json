@@ -2,7 +2,7 @@
 	"genericName": "Radial Streets",
 	"description": "Some fifty radial streets crossed the house rings of Nebelivka.",
 	"cost": {
-		"wood": 300
+		"wood": 200
 	},
 	"requirements": {
 		"all": [

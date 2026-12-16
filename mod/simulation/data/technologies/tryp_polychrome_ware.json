@@ -2,7 +2,7 @@
 	"genericName": "Polychrome Painted Ware",
 	"description": "Painted pottery moved from west to east, some of it as ritual gifts.",
 	"cost": {
-		"food": 200,
+		"food": 150,
 		"wood": 100
 	},
 	"requirements": {

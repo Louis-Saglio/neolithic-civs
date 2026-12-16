@@ -18,11 +18,11 @@
 	"requirementsTooltip": "Unlocked in Village.",
 	"icon": "tryp/polished_axes.png",
 	"researchTime": 40,
-	"tooltip": "Workers +25 % wood gather rate.",
+	"tooltip": "Workers and Axe-hammer Warriors +20 % wood gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/wood.tree",
-			"multiply": 1.25
+			"multiply": 1.2
 		}
 	],
 	"affects": [

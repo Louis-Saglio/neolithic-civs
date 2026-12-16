@@ -1,6 +1,6 @@
 {
 	"genericName": "Deposition Rites",
-	"description": "Objects were set in the house before it was burnt.",
+	"description": "Objects deposited in the house before it was burnt made the ruin a landmark of the neighbourhood.",
 	"cost": {
 		"food": 200,
 		"wood": 100
@@ -18,15 +18,6 @@
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
 	"icon": "tryp/deposition_rites.png",
 	"researchTime": 60,
-	"tooltip": "House upgrades −30 % wood: burning a House (and adding an upper floor).",
-	"modifications": [
-		{
-			"value": "Upgrade/Cost/wood",
-			"multiply": 0.7
-		}
-	],
-	"affects": [
-		"House"
-	],
+	"tooltip": "Remembered House aura: Houses within range +1 more population (+2 in all).",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

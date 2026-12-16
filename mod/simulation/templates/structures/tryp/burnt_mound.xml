@@ -3,7 +3,8 @@
   Burnt House Mound (section 4): what is left of a House burnt on purpose. An ordinary structure:
   health 1500, capturable, decays with its territory. No population, garrison or dropsite.
   Aura Remembered House (40 m, not stacking, its range widened by Ritual Vessels and the Keeper
-  of the House Fire). Three mounds are the requirement of the Great Assembly House.
+  of the House Fire); Deposition Rites adds one more population to it. Three mounds are the
+  requirement of the Great Assembly House.
 -->
 <Entity parent="material_earth|template_structure">
   <Auras datatype="tokens">
@@ -11,6 +12,7 @@
     structures/tryp_remembered_house_halls
     structures/tryp_remembered_house_workers
     structures/tryp_rites_at_ruin
+    structures/tryp_deposition_rites
   </Auras>
   <BuildRestrictions>
     <Category>BurntHouse</Category>
@@ -28,7 +30,7 @@
     <Civ>tryp</Civ>
     <GenericName>Burnt House Mound</GenericName>
     <SpecificName>Burnt House Mound</SpecificName>
-    <Tooltip>Houses within 40 m +1 population; Houses, Halls and Pens +20 % capture points and +50 % capture regeneration; Workers +15 % build rate.</Tooltip>
+    <Tooltip>Houses within 40 m +1 population (+2 after Deposition Rites); Houses, Halls and Pens +20 % capture points and +50 % capture regeneration; Workers +15 % build rate.</Tooltip>
     <History>Houses were burnt on purpose at the end of their life, with far more timber than they took to build; about one burning in eleven left a low mound of vitrified daub that stayed a landmark.</History>
     <Classes datatype="tokens">BurntHouse</Classes>
     <VisibleClasses datatype="tokens">Village</VisibleClasses>

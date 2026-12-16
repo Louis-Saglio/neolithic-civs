@@ -2,8 +2,8 @@
 	"genericName": "Forged and Annealed Copper",
 	"description": "An axe heated to 900–1000 °C and forged with heavy compression.",
 	"cost": {
-		"food": 400,
-		"metal": 250
+		"food": 150,
+		"metal": 150
 	},
 	"requirements": {
 		"all": [
@@ -18,7 +18,7 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site Requires Crucible Casting.",
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Crucible Casting.",
 	"icon": "tryp/forged_copper.png",
 	"researchTime": 80,
 	"tooltip": "Copper-axe Bearers and the Axe-bearer +20 % hack attack and +1 hack resistance.",

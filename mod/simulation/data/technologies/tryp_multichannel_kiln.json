@@ -2,7 +2,7 @@
 	"genericName": "Multi-channel Kiln",
 	"description": "The communal three-channel kiln of Maidanetske.",
 	"cost": {
-		"wood": 150
+		"wood": 100
 	},
 	"requirements": {
 		"all": [

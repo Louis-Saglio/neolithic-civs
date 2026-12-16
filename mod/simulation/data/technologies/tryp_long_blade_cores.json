@@ -2,10 +2,9 @@
 	"genericName": "Prepared Long-blade Cores",
 	"description": "Cores grew from 5–8 cm to 20 cm; long blades from Bodaky.",
 	"cost": {
-		"food": 250,
-		"wood": 150
+		"food": 125,
+		"wood": 75
 	},
-	"supersedes": "tryp_volhynian_flint",
 	"requirements": {
 		"all": [
 			{
@@ -20,9 +19,10 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Ringed Settlement. Requires Volhynian Flint.",
+	"supersedes": "tryp_volhynian_flint",
 	"icon": "tryp/long_blade_cores.png",
 	"researchTime": 60,
-	"tooltip": "Workers +20 % flint gather rate.",
+	"tooltip": "Workers and Flint Miners +20 % flint gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/metal.ore",

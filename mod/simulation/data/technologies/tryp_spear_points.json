@@ -1,0 +1,40 @@
+{
+	"genericName": "Flint Spear Points",
+	"description": "Broad flint points for thrusting spears, in Videiko's list of weapons (interpretive).",
+	"cost": {
+		"food": 100,
+		"metal": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"icon": "tryp/spear_points.png",
+	"researchTime": 60,
+	"tooltip": "Spearmen +20 % attack.",
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.2
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.2
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Spearman CitizenSoldier"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

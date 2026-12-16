@@ -27,12 +27,15 @@
       tryp_polished_axes
       tryp_wedge_split
       tryp_copper_axes
+      tryp_hammerstones
       tryp_ground_stone
-      tryp_leather_bags
+      tryp_ore_crushers
       tryp_volhynian_flint
       tryp_long_blade_cores
       tryp_flint_mines
+      tryp_leather_bags
       tryp_sandstone_axes
+      tryp_spear_points
       tryp_flint_arrowheads
       tryp_retouched_points
     </Technologies>

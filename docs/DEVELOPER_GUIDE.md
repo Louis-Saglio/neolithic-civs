@@ -245,10 +245,10 @@ entities that leave. The Ritual enclosure uses it.
 technology can widen it. `Auras_Range.js` (loaded after `Auras.js`, in name
 order) passes the radius through the value modifications of the path
 `Auras/<aura name>/Range`, for instance
-`{"value": "Auras/structures/tryp_neighbourhood/Range", "multiply": 1.5}`,
+`{"value": "Auras/structures/tryp_remembered_house/Range", "multiply": 1.5}`,
 and rebuilds the auras of an entity whose aura range changes, so that range
-queries and range overlays follow. Cucuteni–Trypillia's *Figurine Sets*,
-*Ritual Vessels* and Keeper of the House Fire use it.
+queries and range overlays follow. Cucuteni–Trypillia's *Ritual Vessels*
+and Keeper of the House Fire use it.
 
 ### Field workers (`simulation/components/UnitAI_Fields.js`)
 
@@ -1311,8 +1311,13 @@ game, and `neolithicFire.js` (fire, below):
   manure aura), a first field from population 15 (every House is a food
   dropsite, so Petra's own trigger for fields comes late), no field cap
   (the Settlement Hall is the market), *Upper Floors* and *Crucible Casting*
-  researched as soon as possible, and in Phase 3 three Houses burnt into mounds, each the House with the most
-  neighbours. For the Cardial also: Pioneer camps from Phase 1
+  researched as soon as possible, the flint, house fire, axe, clothing,
+  arrowhead and spear technologies as their phase and population come
+  (`keyTechs`), one side of the *Manuring* / *Ox-drawn Ard* pair drawn at
+  random for the game (`exclusiveTechs`, `leftOut`: otherwise Petra took
+  whichever side its herd or key technologies reached first), and in Phase 3
+  three Houses burnt into mounds, each the House with the most neighbours.
+  For the Cardial also: Pioneer camps from Phase 1
   (`plantPioneers`, a `CIVS` entry's `pioneers`: one camp once the population
   reaches 35, plus 15 for each camp standing, up to the player's limit of
   the category, by wood and then by flint, at the spot Petra's search for a

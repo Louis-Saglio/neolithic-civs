@@ -1,6 +1,6 @@
 {
 	"genericName": "Repainted Floors",
-	"description": "Red floor plaster repainted from time to time; ovens with three to five coats.",
+	"description": "Floors under red plaster, repainted from time to time; ovens and hearths under three to five coats of clay.",
 	"cost": {
 		"food": 100,
 		"wood": 150
@@ -11,18 +11,22 @@
 				"tech": "phase_town"
 			},
 			{
+				"tech": "tryp_clay_platforms"
+			},
+			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"requirementsTooltip": "Unlocked in Ringed Settlement. Requires Clay Platforms.",
+	"supersedes": "tryp_clay_platforms",
 	"icon": "tryp/repainted_floors.png",
 	"researchTime": 60,
-	"tooltip": "Houses and Halls +1 health regeneration rate.",
+	"tooltip": "Houses and Halls +4 fire resistance.",
 	"modifications": [
 		{
-			"value": "Health/RegenRate",
-			"add": 1
+			"value": "Resistance/Entity/Damage/Fire",
+			"add": 4
 		}
 	],
 	"affects": [

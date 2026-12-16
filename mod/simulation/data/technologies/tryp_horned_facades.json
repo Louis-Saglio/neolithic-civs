@@ -1,8 +1,9 @@
 {
 	"genericName": "Horned Façades",
-	"description": "House models show façades crowned with wooden cattle horns.",
+	"description": "House models show façades crowned with wooden cattle horns: a household's wealth was its cattle.",
 	"cost": {
-		"wood": 200
+		"food": 100,
+		"wood": 150
 	},
 	"requirements": {
 		"all": [
@@ -17,15 +18,12 @@
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
 	"icon": "tryp/horned_facades.png",
 	"researchTime": 60,
-	"tooltip": "Houses +25 % capture points.",
+	"tooltip": "Herd limit: one Cattle per 4 population instead of 5.",
 	"modifications": [
 		{
-			"value": "Capturable/CapturePoints",
-			"multiply": 1.25
+			"value": "HerdLimit/PopulationPerHead",
+			"add": -1
 		}
-	],
-	"affects": [
-		"House"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

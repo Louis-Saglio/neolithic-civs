@@ -1,0 +1,36 @@
+{
+	"genericName": "Ore Crushers",
+	"description": "Heavy stone crushers, found with raw copper and the tools that worked it.",
+	"cost": {
+		"food": 150,
+		"wood": 100
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_ground_stone"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Ground-stone Working.",
+	"supersedes": "tryp_ground_stone",
+	"icon": "tryp/ore_crushers.png",
+	"researchTime": 80,
+	"tooltip": "Workers and Flint Miners +20 % stone gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/stone.rock",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

@@ -71,6 +71,25 @@
   health (*Lime-bast cordage*). Six exclusive pairs: arrow tips, the Phase 3
   staple cereal, pottery, healing rites, hulls and exchange routes. No more
   discounts on units or capture bonuses on ordinary buildings.
+- Cucuteni–Trypillia technologies reworked. Gathering: one line per
+  resource with a tier per phase, +20 % each (grain: *Flint Sickle Inserts*,
+  *Long Serrated Sickle Blades*, *Stubble Burning*; wood: *Polished Stone
+  Axes*, *Wedge-split Timber*, *Copper Axes and Adzes*; flint: *Volhynian
+  Flint*, *Prepared Long-blade Cores*, *Flint Mines*; stone: the new
+  *Hammerstones*, *Ground-stone Working*, the new *Ore Crushers*), priced to
+  pay back in 3 to 5 minutes. Weapons: one technology per soldier type, +20 %
+  attack (*Sandstone Shaft-hole Axes* in Phase 1, the new *Flint Spear
+  Points*, *Flint Arrowheads*, *Retouched Projectile Points* for darts,
+  *Cast Copper Axe-heads* for every axe in Phase 3). Houses no longer gain
+  health or capture points: *Clay Platforms* and *Repainted Floors* make
+  Houses (and Halls) burn slower, *Hearth Care* makes each person inside
+  fight fire better. *Horned Façades* raises the herd limit, *Deposition
+  Rites* adds a population to the mounds' aura, *Figurine Sets* heals the
+  garrisons of Houses and Halls, *Neighbourhood Muster* trains soldiers 20 %
+  faster from Phase 2, *Copper Ornament Hoards* armours the Copper-axe
+  Bearers instead of cheapening them. *Manuring* and *Ox-drawn Ard* exclude
+  each other: manured plots among the cattle, or ploughed fields farther
+  out.
 
 ### Added
 

@@ -2,8 +2,8 @@
 	"genericName": "Joint Decision-making",
 	"description": "Assembly houses as places where the neighbourhood decided together.",
 	"cost": {
-		"food": 200,
-		"wood": 200
+		"food": 100,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [

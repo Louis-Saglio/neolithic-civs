@@ -1,31 +1,36 @@
 {
 	"genericName": "Stubble Burning",
-	"description": "Burnt straw and chaff after the harvest.",
+	"description": "Straw and chaff burnt on the fields after the harvest: their ash went back into the soil.",
 	"cost": {
-		"wood": 75
+		"food": 400,
+		"wood": 200
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_town"
+				"tech": "phase_city"
+			},
+			{
+				"tech": "tryp_serrated_sickles"
 			},
 			{
 				"civ": "tryp"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Ringed Settlement.",
+	"requirementsTooltip": "Unlocked in Mega-site. Requires Long Serrated Sickle Blades.",
+	"supersedes": "tryp_serrated_sickles",
 	"icon": "tryp/stubble_burning.png",
-	"researchTime": 60,
-	"tooltip": "Fields −30 % build time.",
+	"researchTime": 80,
+	"tooltip": "Workers +20 % grain gather rate.",
 	"modifications": [
 		{
-			"value": "Cost/BuildTime",
-			"multiply": 0.7
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Field"
+		"Worker"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

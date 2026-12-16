@@ -1,0 +1,8 @@
+{
+	"genericName": "Farming",
+	"top": "tryp_manuring",
+	"bottom": "tryp_ox_ard",
+	"requirements": {
+		"civ": "tryp"
+	}
+}

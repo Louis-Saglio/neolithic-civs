@@ -14,8 +14,8 @@ their `LimitChangers`, markets, health regeneration) exist in vanilla 0.28.
 Two mechanics run on JavaScript of the mod (see
 [DESIGN](../DESIGN.md#code)): the livestock rule shared with Linear Pottery
 (growing cattle and the herd limit, section 5), and aura ranges that
-technologies and heroes can widen (*Figurine Sets*, *Ritual Vessels*, the
-Keeper of the House Fire). No mechanic needs a change to the C++ engine.
+technologies and heroes can widen (*Ritual Vessels*, the Keeper of the
+House Fire). No mechanic needs a change to the C++ engine.
 
 ## 1. Identity
 
@@ -121,9 +121,10 @@ the Burnt House Mound are earth.
 costs 100 wood more and its 8 places. A mound gives +1 population to every
 House within 40 m: eight Houses around a mound give back the lost places, and
 the rite's 100 wood is repaid in places (a new House gives 8 for 120 wood)
-from about fifteen Houses in range, about what a 40 m disc holds; *Ritual
-Vessels* (60 m) makes it worth more. The rest of its value is the capture
-resistance and building speed nearby, and the wonder's requirement.
+from about fifteen Houses in range, about what a 40 m disc holds; *Deposition
+Rites* (+2 a House) halves that, and *Ritual Vessels* (60 m) brings more
+Houses in range. The rest of its value is the capture resistance and
+building speed nearby, and the wonder's requirement.
 
 ## 5. Units
 
@@ -166,9 +167,36 @@ Pen).
 
 ## 6. Technologies
 
-Sixty technologies. Costs are indicative and sized on the vanilla
-technology each one replaces (named in brackets when there is one). "Basis"
-gives the dossier section, or *hypothesis*.
+Sixty-three technologies. Each starts from what it changes in a game
+([DESIGN](../DESIGN.md#technologies)); its name and icon come from the
+dossier. "Basis" gives the dossier section, or *hypothesis*.
+
+**Gathering lines.** One line per resource, a tier per phase, each tier
++20 % (multiplied: ×1.2, ×1.44, ×1.73), each requiring the one before and
+taking its button (`supersedes`). A tier is priced to pay back its cost in
+about 3 minutes on grain, 3.5 on wood and 4 to 5 on flint and stone with the
+gatherers a village has on that resource in that phase, so that the main
+resource's line comes first and the rest follows the player's own economy.
+Payback = cost ÷ (gatherers × rate × 0.2 × earlier tiers), with the rate
+after walking (grain 0.95 of the template's, beside the House dropsites;
+others 0.8):
+
+| Resource | Gatherers (phase 1 / 2 / 3) | Rate |
+|---|---|---|
+| Grain | 10 / 20 / 25 workers | 0.5 |
+| Wood | 9 / 15 / 22 workers and Axe-hammer Warriors | 0.68 (0.7 and 0.63) |
+| Flint | 2 / 4 / 5 Flint Miners and 1 / 3 / 6 workers | 0.85 and 0.35 |
+| Stone | 3 / 4 / 10 workers | 0.35 |
+
+The counts are those of the AI's games (`tools/run.py` reports, minutes 5 to
+40) rounded up where it farms less than a player would.
+
+**Weapon lines.** One technology per soldier type, +20 % attack (about +10 %
+fighting value, by the √(health × damage) rule); priced to be worth it from
+20 to 26 soldiers of the type. Stone and flint weapons are made at the Work
+Camp, copper ones at the Potters' Kiln. The axe-hammer, the culture's
+weapon of note, has the only two-tier line (sandstone, then copper); the
+ranged lines stay short (weak ranged army, section 1).
 
 ### Settlement Hall
 
@@ -176,10 +204,10 @@ gives the dossier section, or *hypothesis*.
 |---|---|---|---|---|
 | Ringed Settlement | 1→2 | 500 food, 500 wood | phase 2 (requirement in section 2); barter sell price back to 1.0 | §3.1 |
 | Mega-site | 2→3 | 750 wood, 400 food, 400 flint | phase 3 | §3.1, §3.3 |
-| Ox Traction | 2 | 200 food, 100 wood | unlocks the Ox Sledge; Houses −10 % build time (timber hauled by sledge) | draught cattle, sledge models (§8) |
-| Salt Routes (`trade_gain_01`) | 2 | 200 food, 150 wood | trade gain +15 % | salt from the Carpathian piedmont or the Black Sea limans (§5.3) |
-| Shell and Copper Exchange (`trade_gain_02`) | 3 | 300 food, 200 flint | trade gain +15 %; barter buy price −10 % | Spondylus in hoards; the copper hoard and smelting pit of Kamianets-Podilskyi (§5.3, §10) |
-| Radial Streets | 2 | 300 wood | Settlement and Neighbourhood Halls gain an aura (60 m, not stacking): own units +10 % walk speed | ~50 radial streets at Nebelivka, a ring corridor ~100 m wide at Maidanetske (§3.1, §8) |
+| Ox Traction | 2 | 200 food, 100 wood | unlocks the Ox Sledge and the Work Sledge; Houses −10 % build time (timber hauled by sledge) | draught cattle, sledge models (§8) |
+| Salt Routes | 2 | 150 food, 100 wood | trade gain +15 % | salt from the Carpathian piedmont or the Black Sea limans (§5.3) |
+| Shell and Copper Exchange | 3, after Salt Routes | 300 food, 200 flint | trade gain +15 %; barter buy price −10 % | Spondylus in hoards; the copper hoard and smelting pit of Kamianets-Podilskyi (§5.3, §10) |
+| Radial Streets | 2 | 200 wood | Settlement and Neighbourhood Halls gain an aura (60 m, not stacking): own units +10 % walk speed, so that defenders gather faster in the village | ~50 radial streets at Nebelivka, a ring corridor ~100 m wide at Maidanetske (§3.1, §8) |
 | Palisaded Bank | 2 | 200 wood | Enclosure Ditch pieces +100 % health | palisades at Maidanetske and Nebelivka per Videiko, contested (§3.4) |
 | Men of the Quarter | 2 | 600 food, 400 stone | Axe-hammer Warriors trained at the Advanced rank | neighbourhoods of 3–25 houses and their assembly houses (§3.1, §3.3) |
 | Symbols of Power (replaces the above) | 3 | 1000 food, 600 stone | Axe-hammer Warriors trained at the Elite rank | several hundred battle axes, axe-hammers as symbols of power, after Videiko, *interpretive* (§6, §7) |
@@ -201,90 +229,91 @@ Farming was a household matter (grain kept in the house, §5.2), so the
 farming technologies are researched in any House and the Settlement Hall's
 queue stays free for workers.
 
-| Technology | Phase | Cost | Effect | Basis |
+| Technology | Phase | Cost | Effect | Payback, basis |
 |---|---|---|---|---|
-| Clay Platforms | 1 | 150 wood | Houses +25 % health, +1 garrison | the *ploshchadka*: clay floor up to 25 cm thick on logs (§3.2) |
+| Flint Sickle Inserts | 1 | 125 food, 50 flint | workers +20 % grain gather | 3.1 min; sickles with several small flint inserts, sickle gloss (§6) |
+| Long Serrated Sickle Blades | 2, after Flint Sickle Inserts | 250 food, 150 flint | workers +20 % grain gather | 2.9 min; later sickles with a single serrated blade up to 20 cm (§6) |
+| Stubble Burning | 3, after Long Serrated Sickle Blades | 400 food, 200 wood | workers +20 % grain gather | 2.9 min; burnt straw and chaff after harvest imply stubble-burning (§5.1); the ash as a fertiliser is the game's reading |
+| Fruit and Nut Gathering | 1 | 100 wood | workers +30 % fruit gather | 3.5 min with 2 gatherers; wild apple, pear, cherry, sloe, hazel, acorn, wild grape (§5.1) |
+| Ox-drawn Ard (pair with *Manuring*) | 2, after Ox Traction | 300 wood, 200 food | unlocks the Ploughed field (section 4); excludes *Manuring* | plough disputed: possible, undocumented (§5.1, §11) — *hypothesis*; oxen hauled sledges (§8) |
 | Household Pigs | 2 | 200 food, 100 wood | Houses train Pigs. Phase 2 and this price because a House that trains pigs and receives their meat gives a worker 0.6 food/s without walking, more than a Phase 1 field (0.5) and without a Cattle Pen | pigs fed on household waste (§5.2) |
-| Fruit and Nut Gathering (`gather_wicker_baskets`) | 1 | 100 wood | fruit gather +30 % | wild apple, pear, cherry, sloe, hazel, acorn, wild grape (§5.1) |
-| Flint Sickle Inserts (`gather_farming_training`) | 1 | 150 food, 50 flint | grain gather +20 % | sickles with several small flint inserts, sickle gloss (§6) |
-| Long Serrated Sickle Blades | 2 | 200 food, 100 flint | grain gather +20 % | later sickles with a single serrated blade up to 20 cm (§6) |
-| Stubble Burning | 2 | 75 wood | Fields −30 % build time (6 s of one builder per Field) | burnt straw and chaff after harvest imply stubble-burning (§5.1) |
-| Ox-drawn Ard | 2 | 300 wood, 200 food | unlocks the Ploughed field (section 4); requires *Ox Traction* | plough disputed: possible, undocumented (§5.1, §11) — *hypothesis*; oxen hauled sledges (§8). A field type rather than a rate: the ard turns more ground per farmer, which is the choice between small fields near the dropsites and large ones farther out |
-| Household Workers (`unlock_females_house`) | 2 | 200 food, 150 wood | Houses train Household Workers | the house as the culture's institution, "intensification of the house" (§9.5, §3.2) |
-| Repainted Floors | 2 | 150 wood, 100 food | Houses and Halls regenerate +1 health/s | red floor plaster repainted from time to time; ovens with three to five coats of plaster (§3.2) |
-| Horned Façades | 2 | 200 wood | Houses +25 % capture points | house models with wooden cattle-horn façades (§3.2) |
+| Household Workers | 2 | 200 food, 150 wood | Houses train Household Workers | the house as the culture's institution, "intensification of the house" (§9.5, §3.2) |
+| Clay Platforms | 1 | 100 wood | Houses +4 fire resistance (clay 7 → 11: five torches take about 245 s on an empty House instead of 160), +1 garrison | the *ploshchadka*: clay floor up to 25 cm thick on logs (§3.2); the halls stand at ground level (§3.3), so Houses only |
+| Repainted Floors | 2, after Clay Platforms | 100 food, 150 wood | Houses and Halls +4 fire resistance (an empty House: about 370 s) | red floor plaster repainted from time to time; ovens with three to five coats of plaster (§3.2) |
+| Horned Façades | 2 | 100 food, 150 wood | herd limit one Cattle per 4 population instead of 5 (at 100 population, 25 head instead of 20: about 2 food/s more milk) | house models with wooden cattle-horn façades (§3.2); cattle the most abundant animal (§5.2) |
 | Upper Floors | 2 | 200 wood, 100 stone | unlocks the Two-storey House upgrade | two-storey house models; storeys disputed (§3.2, §12) |
 
-Grain chain: 1.20 × 1.20 (sickles) × 1.15 (manure) = 1.66, and 1.90 for two
-workers together on a Ploughed field (+15 %) (Linear Pottery: 0.55 base ×
-1.73, 1.99 with the deep well). Trypillia's edge in farming is that every
-House, from the first, is a food dropsite beside the fields (Linear Pottery's
-full longhouse is one too, from its third stage), not the rate.
+Grain chain: 1.2 × 1.2 × 1.2 = 1.73, × 1.15 for either *Manuring* or two
+workers together on a Ploughed field (1.99). Trypillia's edge in farming is
+that every House, from the first, is a food dropsite beside the fields
+(Linear Pottery's full longhouse is one too, from its third stage), not the
+rate.
 
-Each gathering line is a chain, as vanilla's: a level requires the one before
-and takes its place in the building's panel (`supersedes`): grain *Flint
-Sickle Inserts* → *Long Serrated Sickle Blades* (*Ox-drawn Ard*, a field
-type, has its own button), wood *Polished Stone Axes* → *Wedge-split Timber* →
-*Copper Axes and Adzes*, flint *Volhynian Flint* → *Prepared Long-blade Cores*
-→ *Flint Mines*.
+**The farming pair.** *Manuring* and *Ox-drawn Ard* exclude each other
+(`pair_tryp_farming`): the dossier's disagreement on the intensity of
+farming (§5.1) made a choice. Manured plots keep the village compact, the
+fields small and near the Houses, with the herd standing among them (open to
+a raid); ploughed fields give the same +15 % without the cattle, on more
+ground, farther out. Each button tells that it excludes the other.
 
 ### Neighbourhood Hall
 
 | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|
-| Joint Decision-making | 2 | 200 food, 200 wood | Settlement, Neighbourhood and Plaza Halls −20 % research time | assembly houses as places of joint decision-making (§3.3) |
-| Figurine Sets | 2 | 150 food, 100 wood | *Neighbourhood* aura radius +50 % | complete figurine sets in "shrines" (§9.2) |
-| Hearth Care (`garrison_heal`) | 2 | 200 food | units garrisoned in Houses and Halls heal +1 health/s | up to 90 % of dwellings had an oven or hearth (§3.2) — healing effect *hypothesis* |
-| Herbal Remedies (`heal_rate`) | 2 | 200 food, 50 flint | Healers −20 % heal time | *hypothesis* |
-| Deposition Rites | 2 | 200 food, 100 wood | burning a House −30 % wood; the upper-floor upgrade too (every upgrade of a House is paid through one engine value) | objects deposited in the house before burning (§9.1) |
+| Joint Decision-making | 2 | 100 food, 100 wood | Settlement, Neighbourhood and Plaza Halls −20 % research time | assembly houses as places of joint decision-making (§3.3) |
+| Neighbourhood Muster | 2 | 200 food, 100 wood | Neighbourhood Halls −20 % training time: the numbers of a civilisation of cheap soldiers come faster | neighbourhoods of 3–25 houses (§3.1) — mustering *hypothesis* |
+| Hearth Care | 2 | 150 food, 50 wood | each person inside a House or a Hall adds 8 to its fire resistance instead of 5 (one worker inside an empty House: 21 % of the fire comes through instead of 28 %) | up to 90 % of dwellings had an oven or hearth (§3.2); putting out fires *hypothesis* |
+| Figurine Sets | 2 | 150 food | units garrisoned in Houses and Halls heal +1 health/s | complete figurine sets in "shrines", some showing age or a medical condition (§9.2) — healing *hypothesis* |
+| Herbal Remedies | 2 | 200 food, 50 flint | Healers −20 % heal time | *hypothesis* |
+| Deposition Rites | 2 | 200 food, 100 wood | the *Remembered House* aura gives Houses in range +1 more population (+2 in all; a second aura of the mound, `tryp_deposition_rites`) | objects deposited in the house before burning (§9.1) |
 | Rites at the Ruin | 3 | 300 food | the *Remembered House* aura also gives own units +0.5 health/s | later rituals at the burnt ruin with animal bones (§9.1) |
-| Neighbourhood Muster (`barracks_batch_training`) | 3 | 400 food | batch training time −10 % in Neighbourhood Halls | neighbourhoods of 3–25 houses (§3.1) — mustering *hypothesis* |
-
-The parent barracks' experience trickle for garrisoned infantry stays, so a
-feasting technology for it is not needed.
 
 ### Potters' Kiln
 
 | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|
-| Multi-channel Kiln | 1 | 150 wood | Kiln −20 % research time | the communal three-channel kiln of Maidanetske (§3.1) |
-| Storage Jars | 1 | 100 wood, 50 food | workers +5 food capacity | grain stored in large clay vessels (§5.2) |
-| Polychrome Painted Ware | 2 | 200 food, 100 wood | Ox Sledges +10 % trade gain; barter sell price +10 % | painted pottery moved west to east, some as "ritual gifts" (§5.3, §6) |
-| Ritual Vessels | 3 | 200 food, 100 flint | *Remembered House* aura radius +50 % | binocular vessels, pear-shaped vessels with horned lids, miniature vessels in the mega-structure (§6, §9.2) |
-| Cast Copper Axe-heads (`soldier_attack_melee_02`) | 3 | 300 food, 200 flint | infantry melee attack +15 %; requires *Crucible Casting* | copper hammer-axes and flat axes (§6) |
-| Hide Garments (`soldier_resistance_hack_01` + `pierce_01` in one) | 2 | 250 food, 100 wood | infantry +1 hack, +1 pierce resistance | tanning in the Kamianets-Podilskyi ditch, hide scrapers (§4) — protective use *hypothesis* |
-| Layered Woven Cloth | 3 | 300 food, 150 wood | infantry +1 pierce resistance | loom weights, spindle whorls, tabby and rep weaves (§4) — protective use *hypothesis* |
+| Multi-channel Kiln | 1 | 100 wood | Kiln −20 % research time | the communal three-channel kiln of Maidanetske (§3.1) |
+| Storage Jars | 1 | 50 food, 75 wood | workers +5 food capacity (grain +5 %, fruit +15 % with the walks of phase 1: 4.3 min) | grain stored in large clay vessels (§5.2) |
+| Polychrome Painted Ware | 2 | 150 food, 100 wood | Ox Sledges +10 % trade gain; barter sell price +10 % | painted pottery moved west to east, some as "ritual gifts" (§5.3, §6) |
+| Ritual Vessels | 3 | 200 food, 100 flint | *Remembered House* auras radius +50 % | binocular vessels, pear-shaped vessels with horned lids, miniature vessels in the mega-structure (§6, §9.2) |
+| Hide Garments | 2 | 100 food, 50 wood | infantry +1 hack, +1 pierce resistance (about +5 % fighting value: worth it from 34 soldiers) | tanning in the Kamianets-Podilskyi ditch, hide scrapers (§4) — protective use *hypothesis* |
+| Layered Woven Cloth | 3, after Hide Garments | 200 food, 100 wood | infantry +1 pierce resistance | loom weights, spindle whorls, tabby and rep weaves (§4) — protective use *hypothesis* |
 | Crucible Casting | 3 | 300 wood, 200 flint | unlocks Copper-axe Bearers and *Cast Copper Axe-heads* | smelting/casting pit with 40 crucible fragments at Kamianets-Podilskyi; casting mould at Tashlyk (§5.3) |
-| Forged and Annealed Copper | 3 | 400 food, 250 flint | Copper-axe Bearers and the Axe-bearer +20 % hack, +1 hack resistance | axe heated to 900–1000 °C and forged with 80–90 % compression (§5.3) |
+| Cast Copper Axe-heads | 3, after Sandstone Shaft-hole Axes and Crucible Casting | 200 food, 200 flint | Axe-hammer Warriors, Copper-axe Bearers and the Axe-bearer +20 % attack (worth it from 50 warriors, or 20 bearers) | copper hammer-axes and flat axes (§6) |
+| Forged and Annealed Copper | 3, after Crucible Casting | 150 food, 150 flint | Copper-axe Bearers and the Axe-bearer +20 % hack, +1 hack resistance | axe heated to 900–1000 °C and forged with 80–90 % compression (§5.3) |
 
 ### Work Camp
 
-| Technology | Phase | Cost | Effect | Basis |
+| Technology | Phase | Cost | Effect | Payback, basis |
 |---|---|---|---|---|
-| Polished Stone Axes (`gather_lumbering_ironaxes`) | 1 | 150 food, 50 stone | wood gather +25 % (as Linear Pottery's per phase: the civilisation with the largest wood bills had −16 % wood per worker in phase 1 and −26 % in phase 3) | polished stone axes and adzes (§5.3, §6) |
-| Wedge-split Timber | 2 | 200 food, 100 wood | wood gather +25 % | daub with imprints of split ash and oak timbers (§3.2) |
-| Copper Axes and Adzes | 3 | 300 food, 200 flint | wood gather +15 % | copper flat axes and axe-adzes (§6) |
-| Ground-stone Working (`gather_mining_slaves` slot) | 2 | 200 food, 100 wood | stone gather +25 % | querns, hammerstones, polished and shaft-hole axes; ground-stone sources unknown (§5.3, §6) |
-| Leather Carrying Bags (`gather_capacity_basket`) | 2 | 200 food, 100 wood | workers +5 capacity for every resource | tanning attested (§4) — bags *hypothesis* |
-| Volhynian Flint (`gather_mining_servants`) | 1 | 200 food, 100 wood | flint gather +20 % | Cretaceous Volhynian flint, carried to the Dnieper (§5.3) |
-| Prepared Long-blade Cores (`gather_mining_wedgemallet`) | 2 | 250 food, 150 wood | flint gather +20 % | core sizes grew from 5–8 to 20 cm; long blades from Bodaky (§5.3, §6) |
-| Flint Mines (`gather_mining_shaftmining`) | 3 | 300 food, 250 wood | flint gather +25 % | flint mines of Bila Hora (§5.3) |
-| Sandstone Shaft-hole Axes (`soldier_attack_melee_01`) | 2 | 200 food, 100 stone | infantry melee attack +15 % | sandstone shaft-hole axes (§5.3, §6) |
-| Flint Arrowheads (`soldier_attack_ranged_01`) | 2 | 200 food, 100 flint | infantry ranged attack +15 % | flint arrowheads and dart tips (§6, §7) |
-| Retouched Projectile Points (`soldier_attack_ranged_02`) | 3 | 300 food, 150 flint | infantry ranged attack +10 % (vanilla +15 %; no third tier) | retouched blades and points (§6) |
+| Polished Stone Axes | 1 | 150 food, 50 stone | workers and Axe-hammer Warriors +20 % wood gather | 3.4 min; polished stone axes and adzes (§5.3, §6) |
+| Wedge-split Timber | 2, after Polished Stone Axes | 300 food, 100 stone | the same, +20 % | 3.4 min; daub with imprints of split ash and oak timbers (§3.2) |
+| Copper Axes and Adzes | 3, after Wedge-split Timber | 450 food, 250 flint | the same, +20 % | 3.4 min; copper flat axes and axe-adzes (§6) |
+| Volhynian Flint | 1 | 50 food, 50 wood | workers and Flint Miners +20 % flint gather | 5.1 min; Cretaceous Volhynian flint, carried to the Dnieper (§5.3) |
+| Prepared Long-blade Cores | 2, after Volhynian Flint | 125 food, 75 wood | the same, +20 % | 3.9 min; core sizes grew from 5–8 to 20 cm; long blades from Bodaky (§5.3, §6) |
+| Flint Mines | 3, after Prepared Long-blade Cores | 200 food, 150 wood | the same, +20 % | 4.0 min; flint mines of Bila Hora (§5.3) |
+| Hammerstones | 1 | 50 wood | workers and Flint Miners +20 % stone gather | 5.0 min; querns, hammerstones and polished axes (§6) |
+| Ground-stone Working | 2, after Hammerstones | 50 food, 30 wood | the same, +20 % | 5.0 min; querns, hammerstones, polished and shaft-hole axes; ground-stone sources unknown (§5.3, §6) |
+| Ore Crushers | 3, after Ground-stone Working | 150 food, 100 wood | the same, +20 % | 5.2 min; "ore crushers, raw metal pieces and copper-processing tools" (§5.3) |
+| Leather Carrying Bags | 2 | 300 food, 200 wood | workers +5 capacity for every resource (wood about +15 % at 40 m from a dropsite, grain about +5 %: 3.8 min) | tanning attested (§4) — bags *hypothesis* |
+| Sandstone Shaft-hole Axes | 1 | 100 food, 60 stone | Axe-hammer Warriors +20 % attack (worth it from 20 warriors): the early army of a civilisation that must win early | sandstone shaft-hole axes (§5.3, §6) |
+| Flint Spear Points | 2 | 100 food, 100 flint | Spearmen +20 % attack (from 26 spearmen) | flint spear tips in Videiko's list (§7), *interpretive* |
+| Flint Arrowheads | 2 | 100 food, 100 flint | Bowmen +20 % attack (from 26 bowmen) | flint arrowheads and dart tips (§6, §7) |
+| Retouched Projectile Points | 2 | 100 food, 100 flint | Dart Throwers +20 % attack (from 25 dart throwers) | retouched blades and points (§6) |
 
 The stone axe and flint point technologies stand here and not at the
 Potters' Kiln, the forge: stone axes and flint points were not made in
-kilns (section 13), and the Kiln's panel holds ten buttons, two fewer than
-the twelve technologies it once listed, so that Crucible Casting and
-Forged and Annealed Copper could not be clicked.
+kilns (section 13), where the Work Camp has the knapping floor and the
+ground-stone working area. The stone line is the cheapest: stone pays for
+the axe-hammers, the halls and the Stone-mace Bearers, while phase 3 and the
+wonder cost no stone.
 
 ### Cattle Pen
 
 | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|
-| Intensive Cattle Keeping (`gather_animals_stockbreeding`) | 1 | 100 food | Cattle and Pigs −25 % train time | intensive household cattle keeping at Maidanetske (§5.2) |
-| Manuring | 2 | 250 food, 100 wood | each Cattle carries an aura (25 m, not stacking): Workers +15 % grain gather | manuring "on a scale tied to livestock"; manure "much more important than meat" (§5.1, §5.2) |
+| Intensive Cattle Keeping | 1 | 100 food | Cattle and Pigs −25 % train time | intensive household cattle keeping at Maidanetske (§5.2) |
+| Manuring (pair with *Ox-drawn Ard*) | 2 | 250 food, 100 wood | each Cattle carries an aura (25 m, not stacking): Workers +15 % grain gather; excludes *Ox-drawn Ard* | manuring "on a scale tied to livestock"; manure "much more important than meat" (§5.1, §5.2) |
 | Milking | 2 | 200 food, 100 wood | Cattle milk +0.5 (2.5 food per 5 s) | cattle for milk (§5.2) |
 
 With *Manuring* the herd stands among the fields, visible and raidable, and the
@@ -297,7 +326,7 @@ civilisations: milk for Linear Pottery, manure for Trypillia.
 |---|---|---|---|---|
 | Neighbourhood Autonomy (pair, excludes the next) | 3 | 400 food, 300 wood | Neighbourhood Halls −25 % train and research time; the *Neighbourhood* aura also gives Houses +25 % capture-point regeneration | heterarchical reading: neighbourhood-level autonomy, bottom-up plan (§2, §3.3, Chapman) |
 | Central Assembly (pair) | 3 | 400 food, 300 flint | Plaza Halls −25 % train time; all gather rates +5 %; **Houses −15 % capture points** | centralisation of decision-making in the late mega-structures, linked with growing inequality and the break-up of the large sites (§2, §3.3, §12, Hofmann) |
-| Copper Ornament Hoards | 3 | 150 food, 150 flint | Copper-axe Bearers −20 % training time, −20 flint (pays back after 15 bearers; at 600 resources for −10 flint it took 60, beyond the cap) | the Kamianets-Podilskyi copper hoard of 2,050 objects (§10) |
+| Copper Ornament Hoards | 3 | 75 food, 75 flint | Copper-axe Bearers +1 hack and +1 pierce resistance, −20 % training time | the Kamianets-Podilskyi copper hoard of 2,050 objects; copper plates sewn on clothes (§4, §10) |
 
 The pair puts the dossier's main disagreement into the player's hands as a
 choice of play, without labelling either reading as true: autonomy is the
@@ -311,9 +340,10 @@ weakness, as Hofmann et al. tie centralisation to the end of the mega-sites.
 | Gathering of the Many (`wonder_population_cap`) | 3 | as vanilla | population cap +20 % (vanilla effect) | the largest population agglomerations of 4th-millennium Europe (§3.1) |
 
 **Count**: Settlement Hall 15, House 11, Neighbourhood Hall 7, Potters' Kiln 9,
-Work Camp 11, Cattle Pen 3, Plaza Hall 3, Great Assembly House 1: **60**. A
+Work Camp 14, Cattle Pen 3, Plaza Hall 3, Great Assembly House 1: **63**. A
 building's panel shows ten buttons, a technology that replaces another
-sharing its button (`tools/check_assets.py` checks it).
+sharing its button (`tools/check_assets.py` checks it): the Work Camp shows
+eight, the House eight.
 
 ## 7. Civilisation bonuses
 
@@ -344,7 +374,7 @@ each from an attested practice; only one may be alive at a time.
 |---|---|---|---|
 | **Speaker of the Assembly** | joint decision-making in assembly houses (§3.3) | `template_unit_hero_infantry_maceman`, attack −25 % | Global aura *Consensus*: technologies −15 % research time. Range aura (50 m): own structures +50 % capture-point regeneration. |
 | **Axe-bearer** | copper and stone axe-hammers as "symbols of power" (§7, Videiko's reading) | `template_unit_hero_infantry_axeman` | Range aura (40 m): melee infantry +15 % attack, champions +1 hack resistance. While alive: Copper-axe Bearer limit +4. |
-| **Keeper of the House Fire** | the deliberate burning of houses and the rituals around it (§9.1) | `template_unit_hero_healer` | Heals like the parent. Global: burning a house −50 % wood and time (the upper-floor upgrade too, as with *Deposition Rites*); *Remembered House* aura radius +25 %. |
+| **Keeper of the House Fire** | the deliberate burning of houses and the rituals around it (§9.1) | `template_unit_hero_healer` | Heals like the parent. Global: burning a house −50 % wood and time (the upper-floor upgrade too: every upgrade of a House is paid through one engine value); *Remembered House* aura radius +25 %. |
 
 ## 9. Wonder
 
@@ -466,7 +496,18 @@ Elements of the design not directly attested, with the reasoning.
   garment and cloth upgrades where expected; crucible casting genuinely belongs
   to pyrotechnology. The stone axe and flint point technologies are at the
   Work Camp, where stone and flint come in.
-- **Healer and Hearth Care.** No healing practice is attested.
+- **Healer, Herbal Remedies and Figurine Sets.** No healing practice is attested.
+- **Hearth Care as firefighting.** Hearths and ovens in nine dwellings in ten
+  are attested (§3.2); that the household fought fires better for it is the
+  game's reading.
+- **Stubble Burning as a gathering rate.** Stubble-burning is inferred from
+  the burnt straw and chaff (§5.1); its ash as a fertiliser is the game's
+  reading.
+- **The farming pair.** Manuring and the ard are two readings of the same
+  record (§5.1): Kirleis et al. find manuring tied to livestock, Chapman an
+  extensive agriculture with dubious plough models, Videiko a hoe and an
+  ox-drawn plough. Making them exclusive is a game choice; real farmers may
+  have done both.
 - **Hide Garments and Layered Woven Cloth as protection.** Tanning, weaving
   and the tools are attested (§4); their use as protection is not. They replace
   armour, which is not attested (§11).
@@ -648,6 +689,11 @@ Needed in the mod's copy of Petra; the game is not shaped around them.
 - **Flint Miners.** Petra never chooses them as workers; the mod's Petra
   keeps two from population 25, four in Phase 2 and five in Phase 3, each
   at the nearest flint a dropsite serves (`ai/petra/neolithicUnits.js`).
+- **Technologies.** Petra's own research choice takes the gathering
+  technologies (and only grain, wood, fruit and capacity in Phase 1) and the
+  rest at random in Phase 3. The mod's Petra adds the flint, house fire, axe,
+  clothing, arrowhead, spear and muster technologies as their phase and
+  population come, and draws one side of the farming pair for the game.
 - **Work Sledges.** Petra researches *Ox Traction* in Phase 2 and parks
   Work Sledges at the richest wood, stone or flint cluster that no dropsite
   serves, as the Yamnaya park their Ox wagons (one per ten such gatherers,

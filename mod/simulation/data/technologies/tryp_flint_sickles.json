@@ -2,7 +2,7 @@
 	"genericName": "Flint Sickle Inserts",
 	"description": "Sickles set with several small flint inserts, glossy from the stems.",
 	"cost": {
-		"food": 150,
+		"food": 125,
 		"metal": 50
 	},
 	"requirements": {

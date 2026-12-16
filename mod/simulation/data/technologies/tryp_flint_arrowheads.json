@@ -2,7 +2,7 @@
 	"genericName": "Flint Arrowheads",
 	"description": "Flint arrowheads and dart tips.",
 	"cost": {
-		"food": 200,
+		"food": 100,
 		"metal": 100
 	},
 	"requirements": {
@@ -18,23 +18,23 @@
 	"requirementsTooltip": "Unlocked in Ringed Settlement.",
 	"icon": "tryp/flint_arrowheads.png",
 	"researchTime": 60,
-	"tooltip": "Ranged infantry +15 % attack.",
+	"tooltip": "Bowmen +20 % attack.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Hack",
-			"multiply": 1.15
+			"multiply": 1.2
 		},
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.15
+			"multiply": 1.2
 		},
 		{
 			"value": "Attack/Ranged/Damage/Crush",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Infantry Ranged"
+		"Archer CitizenSoldier"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

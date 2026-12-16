@@ -2,8 +2,8 @@
 	"genericName": "Leather Carrying Bags",
 	"description": "Tanning is attested; the bags are a hypothesis.",
 	"cost": {
-		"food": 200,
-		"wood": 100
+		"food": 300,
+		"wood": 200
 	},
 	"requirements": {
 		"all": [

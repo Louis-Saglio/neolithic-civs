@@ -1,0 +1,31 @@
+{
+	"genericName": "Hammerstones",
+	"description": "Rounded hammerstones that broke and dressed rock, found with the querns and the polished axes.",
+	"cost": {
+		"wood": 50
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_village"
+			},
+			{
+				"civ": "tryp"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Village.",
+	"icon": "tryp/hammerstones.png",
+	"researchTime": 40,
+	"tooltip": "Workers and Flint Miners +20 % stone gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/stone.rock",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

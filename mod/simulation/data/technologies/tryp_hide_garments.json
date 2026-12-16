@@ -2,8 +2,8 @@
 	"genericName": "Hide Garments",
 	"description": "Hides tanned in the ditch of Kamianets-Podilskyi; their use as protection is a hypothesis.",
 	"cost": {
-		"food": 250,
-		"wood": 100
+		"food": 100,
+		"wood": 50
 	},
 	"requirements": {
 		"all": [
