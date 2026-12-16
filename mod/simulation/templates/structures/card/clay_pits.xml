@@ -35,8 +35,7 @@
   <ResourceDropsite disable=""/>
   <Researcher>
     <Technologies datatype="tokens" replace="">
-      card_storage_pots
-      card_cockle_edge
+      pair_card_pottery
       card_necked_bottles
     </Technologies>
   </Researcher>

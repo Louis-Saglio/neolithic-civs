@@ -2,7 +2,7 @@
 	"genericName": "Goat milk",
 	"description": "Goat-milk residues in the pots of Cova de l'Or.",
 	"cost": {
-		"food": 200,
+		"food": 150,
 		"wood": 100
 	},
 	"requirements": {

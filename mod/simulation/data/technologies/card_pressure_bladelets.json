@@ -1,35 +1,36 @@
 {
 	"genericName": "Pressure-flaked bladelets",
-	"description": "Standardised bladelets 10 mm wide, flaked by pressure: 85 % of the blanks of Peiro Signado.",
+	"description": "Standardised bladelets 10 ± 2 mm wide pressed from the core, 85 % of the Peiro Signado blanks: the most edge from little flint.",
 	"cost": {
-		"food": 200,
-		"metal": 100
+		"food": 100,
+		"wood": 100
 	},
+	"supersedes": "card_antler_punches",
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_town"
+				"tech": "phase_city"
+			},
+			{
+				"tech": "card_antler_punches"
 			},
 			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Antler punches.",
 	"icon": "tryp/long_blade_cores.png",
-	"researchTime": 60,
-	"tooltip": "Units −10 % flint cost; technologies −10 % flint cost.",
+	"researchTime": 90,
+	"tooltip": "Workers +15 % flint gather rate.",
 	"modifications": [
 		{
-			"value": "Cost/Resources/metal",
-			"multiply": 0.9,
-			"affects": "Unit"
-		},
-		{
-			"value": "Researcher/TechCostMultiplier/metal",
-			"multiply": 0.9,
-			"affects": "Structure"
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 1.15
 		}
+	],
+	"affects": [
+		"Worker"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

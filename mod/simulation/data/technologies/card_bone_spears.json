@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "yamn/large_bifaces.png",
 	"researchTime": 60,
-	"tooltip": "Spear bearers +15 % hack and pierce.",
+	"tooltip": "Spear bearers and Aurochs hunters +15 % attack.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",
@@ -30,7 +30,7 @@
 		}
 	],
 	"affects": [
-		"Spearman+CitizenSoldier"
+		"Spearman"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

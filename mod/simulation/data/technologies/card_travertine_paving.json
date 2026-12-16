@@ -1,7 +1,8 @@
 {
 	"genericName": "Travertine paving",
-	"description": "The second village of La Draga was paved with travertine blocks.",
+	"description": "La Draga rebuilt on a paving of travertine blocks with many hearths: fires kept on stone, floors that do not burn.",
 	"cost": {
+		"wood": 100,
 		"stone": 150
 	},
 	"requirements": {
@@ -10,25 +11,29 @@
 				"tech": "phase_city"
 			},
 			{
+				"tech": "card_burnt_daub"
+			},
+			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Burnt-daub walls.",
 	"icon": "yamn/stone_foundations.png",
 	"researchTime": 90,
-	"tooltip": "Oval houses and Platform huts +20 % health and +20 % capture points.",
+	"tooltip": "Hamlets, Pioneer camps, Oval houses and Platform huts +5 fire resistance; each person inside adds 2 more (7 instead of 5).",
 	"modifications": [
 		{
-			"value": "Health/Max",
-			"multiply": 1.2
+			"value": "Resistance/Entity/Damage/Fire",
+			"add": 5
 		},
 		{
-			"value": "Capturable/CapturePoints",
-			"multiply": 1.2
+			"value": "FireFighting/PerOccupant",
+			"add": 2
 		}
 	],
 	"affects": [
+		"CivCentre",
 		"House"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

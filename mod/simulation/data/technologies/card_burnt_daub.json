@@ -1,6 +1,6 @@
 {
 	"genericName": "Burnt-daub walls",
-	"description": "Partly burnt daub from the walls of the oval house of Peiro Signado.",
+	"description": "Thick daub over the wattle, as the partly burnt daub of the oval house of Peiro Signado: walls that a torch does not take at once.",
 	"cost": {
 		"wood": 100
 	},
@@ -16,15 +16,16 @@
 	},
 	"icon": "lbk/wattle_daub.png",
 	"researchTime": 40,
-	"tooltip": "Oval houses +25 % health.",
+	"tooltip": "Hamlets, Pioneer camps, Oval houses and Platform huts +5 fire resistance (an empty hut lets 59 % of the fire through).",
 	"modifications": [
 		{
-			"value": "Health/Max",
-			"multiply": 1.25
+			"value": "Resistance/Entity/Damage/Fire",
+			"add": 5
 		}
 	],
 	"affects": [
-		"House+!DropsiteWood"
+		"CivCentre",
+		"House"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

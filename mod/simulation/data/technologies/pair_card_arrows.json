@@ -1,0 +1,8 @@
+{
+	"genericName": "Arrow tips",
+	"top": "card_trapeze_arrowheads",
+	"bottom": "card_bone_points",
+	"requirements": {
+		"civ": "card"
+	}
+}

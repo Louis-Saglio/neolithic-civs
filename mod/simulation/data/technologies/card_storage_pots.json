@@ -1,8 +1,9 @@
 {
 	"genericName": "Storage pots",
-	"description": "Cylindrical jars and globular pots (that they stored the herds' feed is a hypothesis).",
+	"pair": "pair_card_pottery",
+	"description": "Cylindrical jars and globular pots, with goat-milk residues in those of Cova de l'Or: food carried and kept in pots.",
 	"cost": {
-		"food": 100,
+		"food": 50,
 		"wood": 50
 	},
 	"requirements": {
@@ -17,16 +18,15 @@
 	},
 	"icon": "tryp/storage_jars.png",
 	"researchTime": 40,
-	"tooltip": "Sheep, Goats and Cattle −10 % food cost.",
+	"tooltip": "Household women +5 food carry capacity.",
 	"modifications": [
 		{
-			"value": "Cost/Resources/food",
-			"multiply": 0.9
+			"value": "ResourceGatherer/Capacities/food",
+			"add": 5
 		}
 	],
 	"affects": [
-		"Kept",
-		"Sheep"
+		"FemaleCitizen"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

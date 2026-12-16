@@ -18,15 +18,15 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "tryp/neighbourhood_muster.png",
 	"researchTime": 60,
-	"tooltip": "Units trained at the Bowyer's shelter in batches train faster (batch time exponent −0.1).",
+	"tooltip": "Basic soldiers −15 % training time.",
 	"modifications": [
 		{
-			"value": "Trainer/BatchTimeModifier",
-			"add": -0.1
+			"value": "Cost/BuildTime",
+			"multiply": 0.85
 		}
 	],
 	"affects": [
-		"Barracks"
+		"CitizenSoldier"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

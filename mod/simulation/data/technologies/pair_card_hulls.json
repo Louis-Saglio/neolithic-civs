@@ -1,0 +1,8 @@
+{
+	"genericName": "Hulls",
+	"top": "card_paddles",
+	"bottom": "card_twin_hulls",
+	"requirements": {
+		"civ": "card"
+	}
+}

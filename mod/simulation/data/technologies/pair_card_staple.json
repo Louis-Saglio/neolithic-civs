@@ -1,0 +1,9 @@
+{
+	"genericName": "Staple cereal",
+	"top": "card_naked_wheat",
+	"bottom": "card_six_row_barley",
+	"supersedes": "card_composite_sickles",
+	"requirements": {
+		"civ": "card"
+	}
+}

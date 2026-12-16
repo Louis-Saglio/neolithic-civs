@@ -1,40 +1,43 @@
 {
 	"genericName": "Lashed twin hulls",
+	"pair": "pair_card_hulls",
 	"description": "T-shaped fittings on the hulls of La Marmotta, read by the authors as a stabiliser or a double hull (their hypothesis); no sail.",
 	"cost": {
-		"wood": 300,
-		"metal": 100
+		"wood": 200,
+		"metal": 50
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_city"
+				"tech": "phase_town"
 			},
 			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "lbk/tusk_tenon.png",
-	"researchTime": 90,
+	"researchTime": 60,
 	"tooltip": "Long dugouts and Trade canoes +30 % health and −10 % speed; Long dugouts +4 garrison.",
 	"modifications": [
 		{
 			"value": "Health/Max",
-			"multiply": 1.3,
-			"affects": "LongDugout Trader+Ship"
+			"multiply": 1.3
 		},
 		{
 			"value": "UnitMotion/WalkSpeed",
-			"multiply": 0.9,
-			"affects": "LongDugout Trader+Ship"
+			"multiply": 0.9
 		},
 		{
 			"value": "GarrisonHolder/Max",
 			"add": 4,
 			"affects": "LongDugout"
 		}
+	],
+	"affects": [
+		"LongDugout",
+		"Trader Ship"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

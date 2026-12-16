@@ -45,12 +45,11 @@
   <Researcher>
     <Technologies datatype="tokens" replace="">
       card_hollowing_fire
-      card_paddles
       card_cockle_beds
+      pair_card_hulls
       card_transverse_ribs
       card_leapfrog
       card_canoe_fishing
-      card_twin_hulls
     </Technologies>
   </Researcher>
 </Entity>

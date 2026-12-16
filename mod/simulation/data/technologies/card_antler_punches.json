@@ -1,40 +1,36 @@
 {
 	"genericName": "Antler punches",
-	"description": "Antler tools for indirect percussion at La Draga.",
+	"description": "Antler punches for indirect percussion, as at La Draga: more good blades from each nodule.",
 	"cost": {
-		"wood": 200,
-		"metal": 150
+		"food": 75,
+		"wood": 50
 	},
+	"supersedes": "card_beach_flint",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_town"
 			},
 			{
+				"tech": "card_beach_flint"
+			},
+			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"requirementsTooltip": "Unlocked in Rooted hamlets. Requires Beach-pebble flint.",
 	"icon": "yamn/hammerstones.png",
 	"researchTime": 60,
-	"tooltip": "Melee soldiers +10 % attack.",
+	"tooltip": "Workers +20 % flint gather rate.",
 	"modifications": [
 		{
-			"value": "Attack/Melee/Damage/Hack",
-			"multiply": 1.1
-		},
-		{
-			"value": "Attack/Melee/Damage/Pierce",
-			"multiply": 1.1
-		},
-		{
-			"value": "Attack/Melee/Damage/Crush",
-			"multiply": 1.1
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Melee+Soldier"
+		"Worker"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

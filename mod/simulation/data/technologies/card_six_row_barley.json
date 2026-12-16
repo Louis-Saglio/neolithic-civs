@@ -1,9 +1,10 @@
 {
 	"genericName": "Six-row naked barley",
+	"pair": "pair_card_staple",
 	"description": "Naked six-row barley as a staple, from 5227 to 5041 BC.",
 	"cost": {
-		"food": 400,
-		"wood": 200
+		"food": 200,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
@@ -11,26 +12,33 @@
 				"tech": "phase_city"
 			},
 			{
+				"tech": "card_composite_sickles"
+			},
+			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Composite sickles.",
 	"icon": "tryp/stubble_burning.png",
 	"researchTime": 90,
-	"tooltip": "Hoed plots −25 % wood cost and −25 % build time.",
+	"tooltip": "Workers +10 % grain gather rate; Hoed plots −25 % wood cost and −25 % build time.",
 	"modifications": [
 		{
+			"value": "ResourceGatherer/Rates/food.grain",
+			"multiply": 1.1,
+			"affects": "Worker"
+		},
+		{
 			"value": "Cost/Resources/wood",
-			"multiply": 0.75
+			"multiply": 0.75,
+			"affects": "Field"
 		},
 		{
 			"value": "Cost/BuildTime",
-			"multiply": 0.75
+			"multiply": 0.75,
+			"affects": "Field"
 		}
-	],
-	"affects": [
-		"Field"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

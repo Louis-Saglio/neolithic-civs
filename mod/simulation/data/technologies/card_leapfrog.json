@@ -18,17 +18,17 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "lbk/producer_settlements.png",
 	"researchTime": 60,
-	"tooltip": "Long dugouts +2 garrison; canoes +20 % vision.",
+	"tooltip": "Pioneer camps −30 % build time; Long dugouts +2 garrison.",
 	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.7,
+			"affects": "PioneerCamp"
+		},
 		{
 			"value": "GarrisonHolder/Max",
 			"add": 2,
 			"affects": "LongDugout"
-		},
-		{
-			"value": "Vision/Range",
-			"multiply": 1.2,
-			"affects": "Ship"
 		}
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

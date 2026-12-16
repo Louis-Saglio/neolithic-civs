@@ -40,6 +40,13 @@
       <Techs datatype="tokens" replace="">phase_city</Techs>
     </Requirements>
   </Identity>
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      card_burnt_daub
+      card_house_pits
+      card_travertine_paving
+    </Technologies>
+  </Researcher>
   <ResourceDropsite>
     <Types>wood</Types>
     <Sharable>true</Sharable>

@@ -18,15 +18,15 @@
 	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
 	"icon": "tryp/retouched_points.png",
 	"researchTime": 90,
-	"tooltip": "Ranged soldiers +10 % attack.",
+	"tooltip": "Archers +15 % pierce.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.1
+			"multiply": 1.15
 		}
 	],
 	"affects": [
-		"Ranged+Soldier"
+		"Archer"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

@@ -44,8 +44,7 @@
   </Trainer>
   <Researcher>
     <Technologies datatype="tokens" replace="">
-      card_trapeze_arrowheads
-      card_bone_points
+      pair_card_arrows
       card_yew_staves
       card_muster
       card_bows_of_standing

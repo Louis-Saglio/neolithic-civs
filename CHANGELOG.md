@@ -61,6 +61,16 @@
   *Plateau kurgans* widens kurgan territory instead of their health; *Feasts
   for outside guests* shortens the training of basic soldiers instead of
   cutting their food cost.
+- Cardial technologies reworked. Gathering: one technology per resource and
+  phase, priced to pay back in 3 to 5 minutes (flint at the Work camp:
+  *Beach-pebble flint*, *Antler punches*, *Pressure-flaked bladelets*;
+  stone: the new *Hammerstones*, then *Hard-rock quarrying*). Weapons: one
+  line per weapon at the Knapping workshop (spears, javelins, axes, arrows),
+  clothing for every warrior. Huts resist fire (*Burnt-daub walls*,
+  *Travertine paving*) instead of gaining health; the Hurdle palisade gains
+  health (*Lime-bast cordage*). Six exclusive pairs: arrow tips, the Phase 3
+  staple cereal, pottery, healing rites, hulls and exchange routes. No more
+  discounts on units or capture bonuses on ordinary buildings.
 
 ### Added
 
@@ -585,6 +595,12 @@
 
 ### Fixed
 
+- Cardial: the Yew bowmen's, Spear bearers', Javelin throwers', Axe
+  bearers' and melee and ranged attack technologies, *Burnt-daub walls*,
+  the trade technologies, *Lashed twin hulls* and the Elder of Sarsa's
+  global aura changed nothing (their classes were joined with `+`, which
+  0 A.D. does not read). The Platform hut no longer offers 0 A.D.'s house
+  technologies.
 - Dugouts (Linear Pottery, Cardial): the crew paddles while the boat moves,
   the two paddlers on alternate sides, rest their paddles when it stops and
   cast a net when it fishes; they held the paddle oddly at rest, did not

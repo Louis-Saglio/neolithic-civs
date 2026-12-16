@@ -3,7 +3,7 @@
 	"description": "Flint blades set obliquely in elder or boxwood hafts: 34 sickle blades at Peiro Signado.",
 	"cost": {
 		"wood": 200,
-		"metal": 50
+		"metal": 100
 	},
 	"supersedes": "card_digging_sticks",
 	"requirements": {

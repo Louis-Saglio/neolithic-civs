@@ -43,8 +43,7 @@
   </Trainer>
   <Researcher>
     <Technologies datatype="tokens" replace="">
-      card_red_ochre
-      card_figured_pots
+      pair_card_healing
       card_raptor_flutes
       card_macroschematic
       card_exotic_ornaments

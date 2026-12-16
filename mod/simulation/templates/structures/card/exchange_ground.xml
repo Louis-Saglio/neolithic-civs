@@ -36,9 +36,8 @@
   </Trainer>
   <Researcher>
     <Technologies datatype="tokens" replace="">
-      card_island_obsidian
       card_shell_beads
-      card_networks
+      pair_card_exchange
     </Technologies>
   </Researcher>
 </Entity>

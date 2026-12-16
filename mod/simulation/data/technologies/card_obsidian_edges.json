@@ -1,44 +1,40 @@
 {
 	"genericName": "Obsidian edges",
-	"description": "Obsidian of the Tyrrhenian islands at Peiro Signado and the French Impressa sites.",
+	"description": "Tyrrhenian obsidian, rare at Peiro Signado and La Marmotta: blades of island glass set along the spearheads.",
 	"cost": {
-		"wood": 300,
-		"metal": 300
+		"food": 200,
+		"metal": 250
 	},
-	"supersedes": "card_antler_punches",
+	"supersedes": "card_bone_spears",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
 			},
 			{
-				"tech": "card_antler_punches"
+				"tech": "card_bone_spears"
 			},
 			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Antler punches.",
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Bone-tipped spears.",
 	"icon": "yamn/bifacial_knapping.png",
 	"researchTime": 90,
-	"tooltip": "Melee soldiers +10 % attack.",
+	"tooltip": "Spear bearers and Aurochs hunters +15 % attack.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",
-			"multiply": 1.1
+			"multiply": 1.15
 		},
 		{
 			"value": "Attack/Melee/Damage/Pierce",
-			"multiply": 1.1
-		},
-		{
-			"value": "Attack/Melee/Damage/Crush",
-			"multiply": 1.1
+			"multiply": 1.15
 		}
 	],
 	"affects": [
-		"Melee+Soldier"
+		"Spearman"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

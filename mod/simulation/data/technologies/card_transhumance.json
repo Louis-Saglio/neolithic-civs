@@ -18,19 +18,12 @@
 	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
 	"icon": "lbk/mixed_herds.png",
 	"researchTime": 90,
-	"tooltip": "Rock shelters no longer decay in neutral territory; +50 % health.",
+	"tooltip": "Herd limit: one Goat per 2 population instead of 2.5.",
 	"modifications": [
 		{
-			"value": "TerritoryDecay/Territory",
-			"replace": "enemy"
-		},
-		{
-			"value": "Health/Max",
-			"multiply": 1.5
+			"value": "HerdLimit/PopulationPerHead",
+			"add": -0.5
 		}
-	],
-	"affects": [
-		"RockShelter"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

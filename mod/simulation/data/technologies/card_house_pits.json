@@ -1,8 +1,8 @@
 {
 	"genericName": "House pits",
-	"description": "Pits beside the houses of Mas d'Is; a pit full of cereal at Mas Neuf.",
+	"description": "Storage pits dug beside the huts of pioneer Mas d'Is: households with stores of their own, \"family units with a degree of self-sufficiency\", grow larger.",
 	"cost": {
-		"wood": 150,
+		"wood": 200,
 		"stone": 50
 	},
 	"requirements": {
@@ -18,15 +18,15 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "lbk/beehive_pits.png",
 	"researchTime": 60,
-	"tooltip": "Household women +5 food carry capacity.",
+	"tooltip": "Oval houses and Platform huts +20 % population (5 → 6).",
 	"modifications": [
 		{
-			"value": "ResourceGatherer/Capacities/food",
-			"add": 5
+			"value": "Population/Bonus",
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"FemaleCitizen"
+		"House"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

@@ -36,8 +36,7 @@
     <Technologies datatype="tokens" replace="">
       card_digging_sticks
       card_composite_sickles
-      card_naked_wheat
-      card_six_row_barley
+      pair_card_staple
       card_round_granaries
     </Technologies>
   </Researcher>

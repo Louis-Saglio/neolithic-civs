@@ -294,13 +294,22 @@ const CIVS = {
 		"cattleTrainer": "Fold",
 		"moreKept": [["units/card/cattle", "Fold"]],
 		"packDogs": { "template": "units/card/pack_dog", "perPhase": [0, 4, 6] },
-		"herdTechs": [["card_flocks", 4], ["card_goat_milk", 6]],
+		"herdTechs": [["card_flocks", 4], ["card_goat_milk", 6], ["card_transhumance", "full"]],
+		// Petra's own choice takes the gathering lines (wood, grain, fruit,
+		// carry capacity; stone and flint from Phase 2) and the range
+		// technologies; these are the ones it leaves out. Its army is mostly
+		// Yew bowmen: Trapeze arrowheads rather than Bone and boxwood points.
 		"keyTechs": [
 			["card_family_farms", 1, 15],
 			["card_woven_garments", 2, 0],
 			["card_trapeze_arrowheads", 2, 0],
+			["card_burnt_daub", 2, 0],
+			["card_muster", 2, 80],
 			["card_hide_clothing", 3, 0],
-			["card_bows_of_standing", 3, 0]
+			["card_bows_of_standing", 3, 0],
+			["card_jasper_points", 3, 0],
+			["card_bone_spears", 3, 0],
+			["card_travertine_paving", 3, 100]
 		],
 		"pioneers": { "category": "PioneerCamp", "minPop": 35, "popPerCamp": 15, "resources": ["wood", "metal"] },
 		"shellfish": { "class": "FemaleCitizen", "perBed": 3 },

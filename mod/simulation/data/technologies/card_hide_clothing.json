@@ -22,15 +22,23 @@
 	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Woven garments.",
 	"icon": "lbk/thick_hide_wraps.png",
 	"researchTime": 90,
-	"tooltip": "Basic soldiers +1 hack resistance.",
+	"tooltip": "Warriors +1 hack, +1 pierce and +1 crush resistance.",
 	"modifications": [
 		{
 			"value": "Resistance/Entity/Damage/Hack",
 			"add": 1
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 1
+		},
+		{
+			"value": "Resistance/Entity/Damage/Crush",
+			"add": 1
 		}
 	],
 	"affects": [
-		"CitizenSoldier"
+		"Soldier"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

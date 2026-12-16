@@ -1,5 +1,6 @@
 {
 	"genericName": "Island obsidian",
+	"pair": "pair_card_exchange",
 	"description": "Obsidian from Palmarola, Lipari and Sardinia.",
 	"cost": {
 		"food": 200,
@@ -18,15 +19,15 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "lbk/obsidian_east.png",
 	"researchTime": 60,
-	"tooltip": "Trade canoes +15 % trade gain.",
+	"tooltip": "Trade canoes +20 % trade gain.",
 	"modifications": [
 		{
 			"value": "Trader/GainMultiplier",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Trader+Ship"
+		"Trader Ship"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

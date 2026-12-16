@@ -3,7 +3,7 @@
 	"description": "Digging sticks of boxwood are the commonest wooden tool at La Draga.",
 	"cost": {
 		"food": 100,
-		"wood": 100
+		"wood": 50
 	},
 	"requirements": {
 		"all": [

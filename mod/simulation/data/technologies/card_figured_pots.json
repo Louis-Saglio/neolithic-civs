@@ -1,9 +1,10 @@
 {
 	"genericName": "Figured pots",
+	"pair": "pair_card_healing",
 	"description": "Human figures with raised arms pressed into the pots of Cova de l'Or and Sarsa.",
 	"cost": {
-		"food": 200,
-		"stone": 100
+		"food": 150,
+		"stone": 50
 	},
 	"requirements": {
 		"all": [

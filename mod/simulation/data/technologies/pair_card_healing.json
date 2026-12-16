@@ -1,0 +1,8 @@
+{
+	"genericName": "Rites of healing",
+	"top": "card_red_ochre",
+	"bottom": "card_figured_pots",
+	"requirements": {
+		"civ": "card"
+	}
+}

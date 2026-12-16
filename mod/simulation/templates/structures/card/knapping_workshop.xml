@@ -32,13 +32,11 @@
   </Identity>
   <Researcher>
     <Technologies datatype="tokens" replace="">
-      card_pressure_bladelets
-      card_antler_punches
+      card_bone_spears
       card_obsidian_edges
+      card_wooden_javelins
       card_polished_axe_heads
       card_jasper_points
-      card_bone_spears
-      card_wooden_javelins
     </Technologies>
   </Researcher>
 </Entity>

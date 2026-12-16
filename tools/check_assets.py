@@ -430,6 +430,25 @@ def check_research_panels(files: Files, missing: list[str]) -> None:
             )
 
 
+def check_modification_affects(missing: list[str]) -> None:
+    """Technologies and auras name the entities they change by classes joined with spaces.
+
+    0 A.D. splits an `affects` entry on spaces only (globalscripts/ModificationTemplates.js,
+    DeriveModificationsFromTech): "Archer+CitizenSoldier" is read as one class that no entity has,
+    and the modification changes nothing, silently. A space means "and"; the entries of the list
+    at the top of a technology mean "or"."""
+    for path in sorted((MOD / "simulation/data").glob("*/**/*.json")):
+        if path.parts[-2] != "technologies" and "auras" not in path.parts:
+            continue
+        data = json.loads(path.read_text())
+        affects = data.get("affects") or []
+        entries = [affects] if isinstance(affects, str) else list(affects)
+        entries += [m["affects"] for m in data.get("modifications") or [] if "affects" in m]
+        for entry in entries:
+            if "+" in entry:
+                missing.append(f'affects "{entry}" joins classes with + ({path.relative_to(MOD)}): use spaces')
+
+
 def check_voices(files: Files, missing: list[str]) -> None:
     """Every voice a unit of the three civilisations plays exists in its civilisation's language
     (audio/voice/neolithic_<civ>/, simulation/components/Identity_Lang.js), with every clip it lists."""
@@ -573,6 +592,7 @@ def main() -> int:
     check_wall_sets(files, missing)
     check_flint_mines(files, missing)
     check_research_panels(files, missing)
+    check_modification_affects(missing)
     check_voices(files, missing)
     check_tips(missing)
 

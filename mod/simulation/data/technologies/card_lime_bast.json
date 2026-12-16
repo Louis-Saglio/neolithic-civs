@@ -1,6 +1,6 @@
 {
 	"genericName": "Lime-bast cordage",
-	"description": "Platform piles tied with ropes or lianas; lime-bast and liana cords at La Draga.",
+	"description": "Lime-bast and liana cords, as those that tied the platform piles of La Draga: hurdles lashed fast to their stakes.",
 	"cost": {
 		"wood": 150,
 		"metal": 50
@@ -8,25 +8,25 @@
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_town"
+				"tech": "phase_city"
 			},
 			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
 	"icon": "tryp/leather_bags.png",
-	"researchTime": 60,
-	"tooltip": "Structures −10 % build time.",
+	"researchTime": 90,
+	"tooltip": "Hurdle palisades, their posts and gates +40 % health.",
 	"modifications": [
 		{
-			"value": "Cost/BuildTime",
-			"multiply": 0.9
+			"value": "Health/Max",
+			"multiply": 1.4
 		}
 	],
 	"affects": [
-		"Structure"
+		"Palisade"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

@@ -1,24 +1,25 @@
 {
 	"genericName": "Languedoc–Valencia networks",
+	"pair": "pair_card_exchange",
 	"description": "Genomes show networks and mixing between the people of Languedoc and of Valencia.",
 	"cost": {
-		"food": 300,
+		"food": 200,
 		"wood": 200
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_city"
+				"tech": "phase_town"
 			},
 			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "tryp/salt_routes.png",
-	"researchTime": 90,
-	"tooltip": "Basket carriers +25 % trade gain.",
+	"researchTime": 60,
+	"tooltip": "Basket carriers +25 % trade gain (removes the land penalty).",
 	"modifications": [
 		{
 			"value": "Trader/GainMultiplier",
@@ -26,7 +27,7 @@
 		}
 	],
 	"affects": [
-		"Trader+!Ship"
+		"Trader !Ship"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

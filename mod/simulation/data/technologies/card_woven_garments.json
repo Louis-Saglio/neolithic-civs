@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "tryp/woven_cloth.png",
 	"researchTime": 60,
-	"tooltip": "Basic soldiers +1 hack and +1 pierce resistance.",
+	"tooltip": "Warriors (soldiers, champions and heroes) +1 hack and +1 pierce resistance.",
 	"modifications": [
 		{
 			"value": "Resistance/Entity/Damage/Hack",
@@ -30,7 +30,7 @@
 		}
 	],
 	"affects": [
-		"CitizenSoldier"
+		"Soldier"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

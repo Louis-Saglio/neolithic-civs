@@ -1,5 +1,6 @@
 {
 	"genericName": "Red ochre",
+	"pair": "pair_card_healing",
 	"description": "Red ochre on pots and in the burial layers of the caves.",
 	"cost": {
 		"food": 150,

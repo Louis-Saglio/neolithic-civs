@@ -18,15 +18,15 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "lbk/heavy_adze_heads.png",
 	"researchTime": 60,
-	"tooltip": "Axe bearers +20 % crush.",
+	"tooltip": "Axe bearers +20 % hack.",
 	"modifications": [
 		{
-			"value": "Attack/Melee/Damage/Crush",
+			"value": "Attack/Melee/Damage/Hack",
 			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Maceman+CitizenSoldier"
+		"Axeman"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

@@ -1,0 +1,32 @@
+{
+	"genericName": "Hammerstones",
+	"description": "Hammerstones and polishers among the 12,000 stone pieces of La Marmotta (an Italian Impressa village, by analogy).",
+	"cost": {
+		"food": 50,
+		"wood": 25
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "card"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"icon": "tryp/ground_stone.png",
+	"researchTime": 60,
+	"tooltip": "Workers +20 % stone gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/stone.rock",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

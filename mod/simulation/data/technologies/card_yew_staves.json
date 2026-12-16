@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "lbk/bowmen_door.png",
 	"researchTime": 60,
-	"tooltip": "Yew bowmen +8 % range.",
+	"tooltip": "Archers +8 % range (partly recovers the short bow's range).",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/MaxRange",
@@ -26,7 +26,7 @@
 		}
 	],
 	"affects": [
-		"Archer+CitizenSoldier"
+		"Archer"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

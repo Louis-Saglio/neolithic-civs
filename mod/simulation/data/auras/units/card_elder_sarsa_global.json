@@ -4,17 +4,22 @@
 		{
 			"value": "Capturable/RegenRate",
 			"multiply": 1.5,
-			"affects": "CaveSanctuary RockShelter"
+			"affects": "CaveSanctuary"
+		},
+		{
+			"value": "Capturable/RegenRate",
+			"multiply": 1.5,
+			"affects": "RockShelter"
 		},
 		{
 			"value": "Cost/Resources/food",
 			"multiply": 0.8,
-			"affects": "Healer+!Hero"
+			"affects": "Healer !Hero"
 		},
 		{
 			"value": "Cost/Resources/stone",
 			"multiply": 0.8,
-			"affects": "Healer+!Hero"
+			"affects": "Healer !Hero"
 		}
 	],
 	"auraName": "Remembered elder",

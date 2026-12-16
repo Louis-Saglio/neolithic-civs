@@ -1,5 +1,6 @@
 {
 	"genericName": "Trapeze arrowheads",
+	"pair": "pair_card_arrows",
 	"description": "Transverse trapezes of flint as arrowheads: 37 % of those of Peiro Signado bear impact traces.",
 	"cost": {
 		"food": 100,
@@ -17,15 +18,15 @@
 	},
 	"icon": "lbk/retouched_armatures.png",
 	"researchTime": 40,
-	"tooltip": "Yew bowmen +10 % pierce.",
+	"tooltip": "Archers (Yew bowmen, Elder bowmen, the Archer of La Draga) +20 % pierce.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.1
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Archer+CitizenSoldier"
+		"Archer"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

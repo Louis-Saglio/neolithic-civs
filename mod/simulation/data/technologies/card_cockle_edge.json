@@ -1,5 +1,6 @@
 {
 	"genericName": "Cockle-edge impressions",
+	"pair": "pair_card_pottery",
 	"description": "The same shell-impressed style from Italy to Portugal (that it bound the hamlets together is a hypothesis).",
 	"cost": {
 		"food": 150,
@@ -17,15 +18,11 @@
 	},
 	"icon": "lbk/boundary_pots.png",
 	"researchTime": 40,
-	"tooltip": "Hamlets and Pioneer camps +10 % territory influence and +20 % capture regeneration.",
+	"tooltip": "Hamlets and Pioneer camps +10 % territory influence.",
 	"modifications": [
 		{
 			"value": "TerritoryInfluence/Radius",
 			"multiply": 1.1
-		},
-		{
-			"value": "Capturable/RegenRate",
-			"multiply": 1.2
 		}
 	],
 	"affects": [

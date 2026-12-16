@@ -1,5 +1,6 @@
 {
 	"genericName": "Paddles and steering oars",
+	"pair": "pair_card_hulls",
 	"description": "Oak paddles at La Draga; possible oars or rudders at La Marmotta.",
 	"cost": {
 		"food": 100,
@@ -8,20 +9,21 @@
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_village"
+				"tech": "phase_town"
 			},
 			{
 				"civ": "card"
 			}
 		]
 	},
+	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "lbk/timber_builders.png",
-	"researchTime": 40,
-	"tooltip": "Canoes +10 % speed.",
+	"researchTime": 60,
+	"tooltip": "Canoes +15 % speed.",
 	"modifications": [
 		{
 			"value": "UnitMotion/WalkSpeed",
-			"multiply": 1.1
+			"multiply": 1.15
 		}
 	],
 	"affects": [

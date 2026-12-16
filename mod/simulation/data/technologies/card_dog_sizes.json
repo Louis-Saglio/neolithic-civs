@@ -17,7 +17,7 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "yamn/herding_dogs.png",
 	"researchTime": 60,
-	"tooltip": "Herding dogs +20 % health and +20 % attack.",
+	"tooltip": "Herding dogs and Pack dogs +20 % health and +20 % attack.",
 	"modifications": [
 		{
 			"value": "Health/Max",

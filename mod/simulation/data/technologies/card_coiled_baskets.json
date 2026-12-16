@@ -2,7 +2,8 @@
 	"genericName": "Coiled baskets",
 	"description": "Baskets of coiled bundles sewn with stitches, with food residue inside, at La Marmotta (analogy).",
 	"cost": {
-		"wood": 150
+		"food": 100,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
@@ -15,7 +16,7 @@
 		]
 	},
 	"icon": "lbk/bark_bags.png",
-	"researchTime": 60,
+	"researchTime": 40,
 	"tooltip": "Workers +5 carry capacity for every resource.",
 	"modifications": [
 		{

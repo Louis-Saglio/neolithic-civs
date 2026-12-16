@@ -1,0 +1,8 @@
+{
+	"genericName": "Pottery",
+	"top": "card_storage_pots",
+	"bottom": "card_cockle_edge",
+	"requirements": {
+		"civ": "card"
+	}
+}

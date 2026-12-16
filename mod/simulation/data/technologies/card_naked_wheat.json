@@ -1,11 +1,11 @@
 {
 	"genericName": "Naked wheat",
+	"pair": "pair_card_staple",
 	"description": "Naked wheat takes the place of emmer and einkorn: the earliest grain is of 5304 to 5066 BC.",
 	"cost": {
-		"food": 300,
+		"food": 250,
 		"wood": 150
 	},
-	"supersedes": "card_composite_sickles",
 	"requirements": {
 		"all": [
 			{
@@ -22,11 +22,11 @@
 	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Composite sickles.",
 	"icon": "lbk/saddle_querns.png",
 	"researchTime": 90,
-	"tooltip": "Workers +15 % grain gather rate.",
+	"tooltip": "Workers +20 % grain gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/food.grain",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [

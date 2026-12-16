@@ -2,22 +2,26 @@
 	"genericName": "Hard-rock quarrying",
 	"description": "Hard rock from the Alps for the polished axes of La Marmotta (an Italian village of the same horizon).",
 	"cost": {
-		"food": 200,
-		"wood": 200
+		"food": 100,
+		"wood": 50
 	},
+	"supersedes": "card_hammerstones",
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_town"
+				"tech": "phase_city"
+			},
+			{
+				"tech": "card_hammerstones"
 			},
 			{
 				"civ": "card"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Rooted hamlets.",
+	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Hammerstones.",
 	"icon": "lbk/adze_rock.png",
-	"researchTime": 60,
+	"researchTime": 90,
 	"tooltip": "Workers +20 % stone gather rate.",
 	"modifications": [
 		{

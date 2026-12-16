@@ -2,7 +2,7 @@
 	"genericName": "Stone wedges",
 	"description": "Oak boards of triangular section, split with stone wedges.",
 	"cost": {
-		"food": 100,
+		"food": 150,
 		"wood": 100
 	},
 	"requirements": {

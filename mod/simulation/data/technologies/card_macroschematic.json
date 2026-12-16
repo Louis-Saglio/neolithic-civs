@@ -1,9 +1,9 @@
 {
 	"genericName": "Macroschematic paintings",
-	"description": "Large painted human figures in the shelters, tied to the territory of the pioneer farmers.",
+	"description": "Macroschematic paintings tied to the territory of the pioneer farmers: a painted shelter is a claimed one.",
 	"cost": {
-		"food": 300,
-		"stone": 200
+		"food": 200,
+		"stone": 150
 	},
 	"requirements": {
 		"all": [
@@ -18,19 +18,14 @@
 	"requirementsTooltip": "Unlocked in Lake villages and great ditches.",
 	"icon": "tryp/repainted_floors.png",
 	"researchTime": 90,
-	"tooltip": "Cave sanctuaries and Rock shelters +20 % vision and +30 % capture regeneration.",
+	"tooltip": "Rock shelters no longer decay outside own territory.",
 	"modifications": [
 		{
-			"value": "Vision/Range",
-			"multiply": 1.2
-		},
-		{
-			"value": "Capturable/RegenRate",
-			"multiply": 1.3
+			"value": "TerritoryDecay/Territory",
+			"replace": "enemy"
 		}
 	],
 	"affects": [
-		"CaveSanctuary",
 		"RockShelter"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

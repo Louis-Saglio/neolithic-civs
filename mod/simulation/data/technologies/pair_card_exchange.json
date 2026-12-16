@@ -1,0 +1,8 @@
+{
+	"genericName": "Exchange routes",
+	"top": "card_island_obsidian",
+	"bottom": "card_networks",
+	"requirements": {
+		"civ": "card"
+	}
+}
