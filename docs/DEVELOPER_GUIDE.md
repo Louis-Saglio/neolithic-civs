@@ -1453,6 +1453,10 @@ game, and `neolithicFire.js` (fire, below):
   and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`); a
   `CIVS` entry's `phasePopulation` replaces the factors of the Phase 2
   population and the Phase 3 workers (Cucuteni–Trypillia: 0.55 and 1).
+  Phase 3 is also decided once the workers reach 70 % of that number while
+  the stores already hold 1.5 times its price (`phaseUpWhenRich`): soldiers
+  that only hunt count as workers only while they hunt, and villages
+  holding the price and the required buildings waited for the count.
   Petra serves its phase research first from the moment it decides to
   phase up, so an early phase-up starves the soldiers through the
   opponent's first attacks. Petra stops

@@ -55,6 +55,8 @@
   as a long strip round the dropsites, so that it finds room; Cardial
   Pioneer camps no longer hold back the AI's Phase 3; the Herd dogs meant
   to guard the village are now kept.
+- The AI moves to Phase 3 earlier when its stores already hold the price
+  with room to spare.
 - Yamnaya technologies reworked. Gathering comes in lines, one tier per
   phase, each priced to repay itself in 3 to 5 minutes: meat (*Hunting on
   the steppe* now also speeds the Herders' butchering, *Large flint bifaces*),

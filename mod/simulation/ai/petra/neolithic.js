@@ -626,6 +626,8 @@ NeolithicManager.prototype.update = function(gameState, queues, events)
 	if (turn % 4 == 3 && civ.herd)
 		manageHerd(gameState, queues, civ, this.herders);
 	prioritisePhase(gameState, this.herders);
+	if (turn % 10 == 0)
+		phaseUpWhenRich(gameState, queues);
 	if (turn % 5 == 2 && civ.wagons)
 		manageWagons(gameState, queues, civ, this.herders);
 	if (turn % 10 == 5 && civ.wagonCamp)
@@ -944,6 +946,38 @@ NeolithicManager.prototype.herdPriority = function(gameState)
 	this.Config.priorities.corral = phase == 1 ? Math.round(this.Config.priorities.field / 4) : this.Config.priorities.field;
 	gameState.ai.queueManager.changePriority("corral", this.Config.priorities.corral);
 };
+
+/**
+ * Petra decides its last phase-up on a number of workers (workPhase3, 150
+ * on a normal map). Soldiers that cannot work count as workers only while
+ * they gather, and a village whose soldiers mostly hunt or wait reached it
+ * late or never: the Yamnaya held thousands of stone and flint and the
+ * buildings the phase asks for at minute 24-27 with 100-130 workers. The
+ * phase is decided as Petra decides it (researchManager.checkPhase) once the
+ * workers reach RICH_WORKERS of that number and the stores already hold
+ * RICH_STORES times its price.
+ */
+const RICH_WORKERS = 0.7;
+const RICH_STORES = 1.5;
+
+function phaseUpWhenRich(gameState, queues)
+{
+	const HQ = gameState.ai.HQ;
+	const phase = gameState.currentPhase();
+	const next = gameState.getPhaseName(phase + 1);
+	if (phase != 2 || !next || HQ.phasing || queues.majorTech.hasQueuedUnits() ||
+		queues.civilCentre.hasQueuedUnits() || queues.wonder.hasQueuedUnits() ||
+		HQ.getAccountedWorkers(gameState) < RICH_WORKERS * gameState.ai.Config.Economy.workPhase3 ||
+		!gameState.hasResearchers(next, true))
+		return;
+	const cost = gameState.getTemplate(next)?.cost() || {};
+	const stores = gameState.getResources();
+	if (Object.keys(cost).some(type => stores[type] < RICH_STORES * cost[type]))
+		return;
+	HQ.phasing = phase + 1;
+	gameState.ai.queueManager.changePriority("majorTech", gameState.ai.Config.priorities.majorTech);
+	queues.majorTech.addPlan(new ResearchPlan(gameState, next, true));
+}
 
 /**
  * Whether the phase research is waiting for its resources: Petra then saves
