@@ -2,7 +2,7 @@
 <!--
   Knapping workshop: craft (section 4, phase 2), 150 wood; stone-tool and weapon technologies. Model: tools/blender/card_yards.py.
 -->
-<Entity parent="template_structure_military_forge">
+<Entity parent="material_thatch|template_structure_military_forge">
   <Cost>
     <Resources>
       <wood>150</wood>

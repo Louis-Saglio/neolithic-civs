@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<variant name="attack_fire">
+  <animations>
+    <animation file="biped/citizen/build.dae" name="attack_fire" speed="100" event="0.5"/>
+  </animations>
+</variant>

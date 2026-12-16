@@ -2,7 +2,7 @@
 <!--
   Exchange ground: exchange (section 4, phase 2), 250 wood; trains the Basket carrier. Model: tools/blender/card_yards.py.
 -->
-<Entity parent="template_structure_economic_market">
+<Entity parent="material_thatch|template_structure_economic_market">
   <Cost>
     <Resources>
       <wood>250</wood>

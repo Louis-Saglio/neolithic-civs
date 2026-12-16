@@ -3,7 +3,7 @@
   Platform hut: housing and wood dropsite (section 4, phase 3): 100 wood, +5 population, health 10 % above
   the parent's; it may stand on a shore. Model: tools/blender/card_dwellings.py.
 -->
-<Entity parent="template_structure_civic_house">
+<Entity parent="material_thatch|template_structure_civic_house">
   <BuildRestrictions>
     <PlacementType>land-shore</PlacementType>
   </BuildRestrictions>

@@ -111,6 +111,13 @@ in timber:
 
 13 buildings (the ditch set counted as one, the two houses as two).
 
+**Materials** (values and fire: [cores.md](cores.md#materials-and-fire)).
+The Mat tents, the Valley and Wagon camps, the Feasting ground and the
+Exchange ground are reed mats and hides, which burn fast; the Pit-house,
+sunken under sods, is clay and burns much less; the Stock pen is timber;
+the kurgans, the Ditch and bank and the Smith's hearth are earth; the
+Walled central place and the stela are stone, which no fire takes.
+
 Roles merged: the stock pen is both livestock and food dropsite; the ox wagon
 is a mobile dropsite for every resource and, after a technology, a dwelling.
 Roles absent: wood, stone and flint dropsite as a building (the wagon and the
@@ -152,8 +159,9 @@ No elite archer: it would be a hypothesis too (§7) and repeat the Archer;
 three champions keep the list short, and the Dagger bearer gives the army a
 profile it has nowhere else.
 
-**Siege.** No siege engine. Axe-hammer warriors and Mace-bearers have the crush
-damage to break buildings; capture works as in vanilla.
+**Siege.** No siege engine. Every soldier sets fire to buildings, and axes
+cut palisades ([cores.md](cores.md#materials-and-fire)); capture works as in
+vanilla.
 
 ## 6. Technologies
 

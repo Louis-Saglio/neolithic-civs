@@ -3,7 +3,7 @@
   Carved stela: aura monument (section 4), as the vanilla Germanic totem. At most 30 m from a Kurgan;
   limit 5 (Monument); aura 40 m: soldiers +1 capture attack and +10 % melee attack.
 -->
-<Entity parent="template_structure">
+<Entity parent="material_stone|template_structure">
   <Auras datatype="tokens">
     structures/yamn_stela
   </Auras>
@@ -51,15 +51,6 @@
   <ProductionQueue disable=""/>
   <RallyPoint disable=""/>
   <Researcher disable=""/>
-  <Resistance>
-    <Entity>
-      <Damage>
-        <Hack>8</Hack>
-        <Pierce>20</Pierce>
-        <Crush>2</Crush>
-      </Damage>
-    </Entity>
-  </Resistance>
   <Sound>
     <SoundGroups>
       <select>interface/select/building/sel_iber_monument.xml</select>

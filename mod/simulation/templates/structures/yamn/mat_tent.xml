@@ -2,7 +2,7 @@
 <!--
   Mat tent: housing (section 4). 40 wood and 25 food (hides); build time 40 % and health 50 % below the parent's.
 -->
-<Entity parent="template_structure_civic_house">
+<Entity parent="material_thatch|template_structure_civic_house">
   <Cost>
     <BuildTime>18</BuildTime>
     <Resources>

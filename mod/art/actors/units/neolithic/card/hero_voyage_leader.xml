@@ -31,6 +31,7 @@
   <group>
     <variant frequency="1" name="Idle"/>
     <variant file="biped/attack_capture.xml"/>
+    <variant file="neolithic/biped/attack_fire_male.xml"/>
     <variant file="biped/attack_ranged_javelinist.xml"/>
     <variant file="neolithic/biped/collecting_treasure.xml"/>
     <variant file="neolithic/biped/death.xml"/>

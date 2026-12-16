@@ -74,8 +74,8 @@ civic centre territory ×1.25) are kept.
 | **Cemetery** | Worship (`template_structure_civic_temple`) | 2 | Elder healer; rite techs | A flat-grave cemetery with a small timber shelter; heals garrisoned units as the vanilla temple. Cost 200 wood, 100 stone (vanilla 300 stone); health −30 %. | §9.1 |
 | **Exchange place** | Exchange (`template_structure_economic_market`) | 2 | Exchange carrier; exchange techs | Barter and trade as vanilla; open ground with racks, no stalls. | §5.3, §9.4 |
 | **Timber-lined well** | Unique economic (`template_structure_economic_farmstead` stripped of its dropsite) | 2 | upgrade to *Deep box well* | Non-stackable aura: Emmer fields within 30 m +10 % grain rate. Minimum 60 m between wells. Cost 150 wood, 50 stone. | §3.4, §5.1 |
-| **Ditch and palisade** (long, medium, short) | Defence (`template_structure_defensive_wall_long`, `_medium`, `_short`) | 2 | ditch techs | An interrupted V-ditch with an inner palisade. Stone cost replaced by the same amount of wood plus half of it in food (the labour of digging); health −30 % vs vanilla walls; attacks from the ditch side do half damage (`DitchFront`); the wall-tower joints are **Corner posts** (`template_structure_defensive_wall_tower`) with no arrows and no garrison, health −50 %, cost 12 food, 24 wood. Bowmen (any unit that can occupy a turret, the ranged infantry) stand on the bank of the long and medium pieces and shoot from it. No Phase 1 wall: 0 A.D.'s plain palisade is not built, the ditch is the civilisation's only wall. | §3.5 |
-| **Screened gate** | Gate (`template_structure_defensive_wall_gate`) | 2 | — | Baffled or screened entrance. No garrison: up to 6 Bowmen stand on its bank, in sight, and shoot with their own bows; 1 default arrow (the only arrow-shooting defence besides the civic centres and the Great longhouse). Its wattle hurdles swing open against the wings. | §3.5 |
+| **Ditch and palisade** (long, medium, short) | Defence (`template_structure_defensive_wall_long`, `_medium`, `_short`) | 2 | ditch techs | An interrupted V-ditch with an inner palisade. Stone cost replaced by the same amount of wood plus half of it in food (the labour of digging); health 4730, 3150 and 1580 (long, medium, short): timber, which adzes cut, and the defence meant to be attacked; attacks from the ditch side do half damage (`DitchFront`); the wall-tower joints are **Corner posts** (`template_structure_defensive_wall_tower`) with no arrows and no garrison, health 4500, cost 12 food, 24 wood. Bowmen (any unit that can occupy a turret, the ranged infantry) stand on the bank of the long and medium pieces and shoot from it. No Phase 1 wall: 0 A.D.'s plain palisade is not built, the ditch is the civilisation's only wall. | §3.5 |
+| **Screened gate** | Gate (`template_structure_defensive_wall_gate`) | 2 | — | Baffled or screened entrance. No garrison: up to 6 Bowmen stand on its bank, in sight, and shoot with their own bows; 1 default arrow (the only arrow-shooting defence besides the civic centres and the Great longhouse); health 5630. Its wattle hurdles swing open against the wings. | §3.5 |
 | **Great longhouse** | Elite (`template_structure_military_fortress`) | 3 | Veteran adze-bearer, Disc-mace bearer, Raider bowman, heroes; raid techs | A longhouse of 45 m or more. Cost 700 wood, 150 stone, 150 flint (vanilla 300 wood, 600 stone); health −20 %. | §3.2 (largest houses), *hypothesis* (function) |
 | **River landing** | Water (`template_structure_military_dock`) | 1 | Dugout canoe | Only fishing and a small transport; no warship. | *hypothesis* (§8) |
 | **Ritual enclosure** | Wonder (`template_structure_wonder`) | 3 | — | Section 9. | §9.2, §7.2 |
@@ -138,6 +138,15 @@ role that no other fills:
 
 Health in this section and in section 5 is the template value; the Timber
 builders bonus (section 7) takes 10 % off every structure on top of it.
+
+**Materials** (values and fire: [cores.md](cores.md#materials-and-fire)).
+The longhouses, the Founders' longhouse, the Daughter hamlet and the Great
+longhouse are wattle and daub under thatch, which burns fast: a raid with
+torches is the threat to the village, and people inside the house fight the
+fire. The yards, the Cemetery's shelter, the wells, the Stock pen, the River
+landing and the Ditch and palisade with its posts and gates are timber,
+which the Adze-men's blades cut; the Storage pits and the Ritual enclosure
+are earth.
 
 ## 5. Units
 
@@ -402,9 +411,9 @@ smashed fine pottery, grinding stones, animal bones and human remains.
 | Fortress | Filled by the **Great longhouse** (*hypothesis* on its function). | — |
 | Temple | Filled by the **Cemetery**. | — |
 | Dock and navy | Degraded: **River landing** with dugout canoe (*hypothesis*), from Phase 1 as the vanilla dock, fishing and small transport only; no warship. | On water maps the civilisation is weak by design; island maps need the canoe transport. |
-| Siege engines | None (mod-wide). | Adze-men with +2 crush, Veteran adze-bearers, Disc-mace bearers; capture. |
+| Siege engines | None (mod-wide). | every soldier's torch; Adze-men and Veteran adze-bearers cut palisades ([cores.md](cores.md#materials-and-fire)); capture. |
 | Cavalry (raid, hunt, scout) | None (mod-wide). | Herd dog scouts; Pack dogs raid and hunt; Raider bowmen and *Raiding parties* for raids; Raid leader aura. |
-| Spear line, skirmisher | None (not attested). | Adze-men hold the line; Clubmen break buildings cheaply; Bowmen with arrowhead pair. |
+| Spear line, skirmisher | None (not attested). | Adze-men hold the line; Clubmen are the cheap melee; Bowmen with arrowhead pair. |
 | Arsenal, embassy, theatre, library | None. | — |
 
 ## 11. Common core

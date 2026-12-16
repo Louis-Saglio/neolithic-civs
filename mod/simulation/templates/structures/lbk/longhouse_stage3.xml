@@ -4,7 +4,7 @@
   Longhouse it trains soldiers slowly.
   The bow attack only fires with Bowmen inside, which the Bowmen at the door technology allows.
 -->
-<Entity parent="template_structure_civic_house_big">
+<Entity parent="material_thatch|template_structure_civic_house_big">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Longhouse</GenericName>

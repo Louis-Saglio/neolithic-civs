@@ -2,7 +2,7 @@
 <!--
   Ritual enclosure: the wonder (section 9). Its aura covers the owner's territory (TerritoryAura component).
 -->
-<Entity parent="template_structure_wonder">
+<Entity parent="material_earth|template_structure_wonder">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Ritual enclosure</GenericName>

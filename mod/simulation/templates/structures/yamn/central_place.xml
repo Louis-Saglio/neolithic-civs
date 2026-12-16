@@ -3,7 +3,7 @@
   Walled central place: elite (section 4). Limit 1; 200 wood, 500 stone, 100 food; health 15 % below the parent's;
   territory root; its dry-stone wall is part of the model.
 -->
-<Entity parent="template_structure_military_fortress">
+<Entity parent="material_stone|template_structure_military_fortress">
   <BuildRestrictions>
     <Category>CentralPlace</Category>
   </BuildRestrictions>

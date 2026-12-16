@@ -108,8 +108,8 @@ changes only names, looks and what its design lists.
 The first dairy technology has one value so that milk per head differs
 between civilisations only by what their designs list.
 
-Damage to the ditch follows the wall parent (no immunity to a damage type),
-halved for attackers on the ditch side (the ditch lies before the bank:
+The ditch is earth ([Materials and fire](#materials-and-fire)); damage to it
+is halved for attackers on the ditch side (the ditch lies before the bank:
 `DitchFront`, developer guide); Linear Pottery's Ditch and palisade has the same rule.
 
 ### Soldiers
@@ -189,6 +189,61 @@ template (to the Advanced one, requiring the rank-2 technology) and on the
 Advanced one (to the Elite one, requiring the rank-3 technology); house
 versions inherit it. Promotion by experience is unchanged. Petra's own research choice ignores these technologies;
 the mod's Petra researches them (developer guide, "The AI").
+
+### Materials and fire
+
+Every structure of the playable civilisations is built of one material,
+which sets its resistances and shows in its tooltip (a layer of its
+template, `mixins/material_<name>.xml`). 0 A.D. multiplies damage by 0.9 to
+the power of the resistance: 3 lets 73 % through, 10 lets 35 %, 18 lets
+15 %, 30 lets 4 %, 50 and more nearly nothing.
+
+| Material | Hack | Pierce | Crush | Fire | What is built of it |
+|---|---|---|---|---|---|
+| Timber | 3 | 50 | 12 | 10 | palisades, posts and gates, yards, pens and folds, wells, landings, the Lookout post, the Cemetery's shelter |
+| Thatch | 18 | 50 | 15 | 0 | wattle and daub under thatch or reed, and mats and hides: the Linear Pottery longhouses and centres, the Yamnaya Valley and Wagon camps, Mat tents, Feasting and Exchange grounds, the Cardial huts, Pioneer camps, Platform huts and reed-shaded workshops |
+| Clay | 18 | 50 | 15 | 7 | thick daub over timber on clay floors (the Cucuteni–Trypillia Houses and Halls, whose houses did not burn by accident, research §9.1) and the Yamnaya Pit-house under sods |
+| Earth | 30 | 100 | 25 | 100 | ditches and causeways, kurgans, the Burnt House Mound, the Ritual enclosure and the Gathering Ditches, storage pits, clay pits, the Potters' Kiln and the Smith's hearth |
+| Stone | 40 | 100 | 30 | 100 | the Yamnaya Walled central place and stela, the Cardial Cave sanctuary and Rock shelter |
+
+A blade cuts timber: an adze or an axe breaks a palisade three to four times
+as fast as a club. Fields keep 0 A.D.'s resistances.
+
+**Fire.** Every soldier (citizen soldiers, champions, heroes) carries a
+torch: an attack *Torch* against structures other than fields, 6 fire
+damage every 2.5 s within 4 m, which sets the status Burning on the
+building (1 fire damage a second for 10 s, one at a time; earth and stone
+do not take it). Ordered to attack a structure, a soldier uses whichever of
+his attacks other than capture hurts it most, so that torches burn thatch
+and clay while blades cut timber. He sets no fire in the 3 s after he was
+hurt, and turns on whoever hurts him. A burning building shows flames.
+
+**Fighting the fire.** Each person inside a timber, thatch or clay building
+(workers and soldiers, not animals) adds 5 to its fire resistance: one
+person inside lets 59 % of the fire through, three 21 %, five 7 %.
+
+**Measured** (`tools/run.py --scenario fire --ai none --size 512`, median of
+three games; Gaia buildings, so without the Linear Pottery *Timber builders*
+−10 % health):
+
+| Attackers | Building (health, material) | Seconds to destroy it |
+|---|---|---|
+| 5 Spearmen | Yamnaya Mat tent (400, thatch), empty | 32 (fire) |
+| 5 Spearmen | Cardial Oval house (720, thatch), empty | 57 (fire) |
+| 5 Spearmen, 5 Adze-men or 5 Clubmen | Linear Pottery Longhouse stage 1 (800, thatch), empty | 62 (each burns it) |
+| 5 Spearmen ordered to capture | the same | 66 to capture it |
+| 5 Spearmen | Longhouse stage 3 (1200, thatch), empty | 95 (fire) |
+| 5 Spearmen | the same, 1 / 3 / 5 Women inside | 152 / 417 / not destroyed in 10 min (it lost 552) |
+| 5 Spearmen | Cucuteni–Trypillia House (1000, clay), empty | 162 (fire) |
+| 5 Spearmen | Yamnaya Pit-house (1320, clay), empty | 215 (fire) |
+| 5 Spearmen, 5 Spearmen coming at them after 10 s | Longhouse stage 1 (800), empty | not destroyed: it lost 208, and the burners died fighting |
+| 10 Adze-men / 10 Clubmen, bank side | Ditch and palisade long (4730, timber) | 86 / 306 (weapons) |
+| 10 Adze-men / 10 Clubmen | Hurdle palisade long (1080, timber) | 21 / 71 (weapons) |
+| 10 Adze-men / 10 Clubmen, bank side | Enclosure Ditch long (1050, earth) | 323 / 267 (weapons) |
+
+Burning an empty thatched house takes about as long as capturing it;
+capture stays as in 0 A.D. and is held off by soldiers inside, fire by
+anyone inside.
 
 ## Single-member cores
 

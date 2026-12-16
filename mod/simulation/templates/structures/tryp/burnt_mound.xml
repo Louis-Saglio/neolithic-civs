@@ -5,7 +5,7 @@
   Aura Remembered House (40 m, not stacking, its range widened by Ritual Vessels and the Keeper
   of the House Fire). Three mounds are the requirement of the Great Assembly House.
 -->
-<Entity parent="template_structure">
+<Entity parent="material_earth|template_structure">
   <Auras datatype="tokens">
     structures/tryp_remembered_house
     structures/tryp_remembered_house_halls

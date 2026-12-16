@@ -3,7 +3,7 @@
   Plaza Hall: elite building (section 4). Health 30 % below the parent's, no default arrow; each Plaza
   Hall raises the Copper-axe Bearer limit by 6 (special/players/tryp.xml).
 -->
-<Entity parent="template_structure_military_fortress">
+<Entity parent="material_clay|template_structure_military_fortress">
   <BuildingAI>
     <DefaultArrowCount>0</DefaultArrowCount>
   </BuildingAI>

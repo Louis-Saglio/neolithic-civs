@@ -3,6 +3,7 @@ import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
 import { isSupplyFull } from "simulation/ai/petra/entityExtend.js";
 import { createObstructionMap } from "simulation/ai/petra/mapModule.js";
 import { promoteSoldiers } from "simulation/ai/petra/neolithicArmy.js";
+import { fightFires } from "simulation/ai/petra/neolithicFire.js";
 import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons, prioritisePhase,
 	researchKeyTechs } from "simulation/ai/petra/neolithicHerders.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
@@ -488,6 +489,8 @@ export function NeolithicManager(Config)
 	this.herders = {};
 	// Specialist units (neolithicUnits.js): next raid time, scouting step.
 	this.units = {};
+	// Fires (neolithicFire.js): building id -> turn of the last call for firefighters.
+	this.fireCalls = {};
 }
 
 /**
@@ -522,11 +525,12 @@ NeolithicManager.prototype.adjustConfig = function(gameState)
 	gameState.ai.queueManager.changePriority("healer", this.Config.priorities.healer);
 };
 
-NeolithicManager.prototype.update = function(gameState, queues)
+NeolithicManager.prototype.update = function(gameState, queues, events)
 {
 	const civ = CIVS[gameState.getPlayerCiv()];
 	if (!civ)
 		return;
+	fightFires(gameState, events, this.fireCalls);
 	const turn = gameState.ai.playedTurn;
 	// Petra caps its fields on a small starting land until it builds a
 	// market, where it can barter for food; a civic centre that is the
@@ -1476,6 +1480,7 @@ NeolithicManager.prototype.Serialize = function()
 		"nextCull": this.nextCull,
 		"heroTurn": this.heroTurn,
 		"units": this.units,
+		"fireCalls": this.fireCalls,
 		"layout": this.layout
 	};
 };

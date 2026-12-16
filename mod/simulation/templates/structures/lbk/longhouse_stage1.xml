@@ -4,7 +4,7 @@
   (the yard of the Hofplatz layout), so that the upgrades never collide with neighbours.
   The house grows one section per phase: the byre in Settlement chamber, the loft in Agglomeration.
 -->
-<Entity parent="template_structure_civic_house_big">
+<Entity parent="material_thatch|template_structure_civic_house_big">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Longhouse</GenericName>

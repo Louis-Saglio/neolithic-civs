@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Material layer of a structure (Stone): stone walls, rock and caves: nothing to burn, hardest to break.
+  Values and the structures of each material: docs/civs/cores.md, "Materials and fire"; a structure
+  takes it as the first layer of its parent ("material_stone|template_...").
+-->
+<Entity>
+  <Identity>
+    <VisibleClasses datatype="tokens">Stone</VisibleClasses>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <ApplyStatus>
+        <Burning>
+          <BlockChance>1</BlockChance>
+        </Burning>
+      </ApplyStatus>
+      <Damage>
+        <Hack>40</Hack>
+        <Pierce>100</Pierce>
+        <Crush>30</Crush>
+        <Fire>100</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+</Entity>

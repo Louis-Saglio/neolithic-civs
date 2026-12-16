@@ -4,7 +4,7 @@
   Gaia unless a unit is garrisoned (no territory root); +3 population; food dropsite; garrison 5 (support,
   infantry, animals); 100 wood, 50 stone; a Village structure; trains Sheep and Goats. Model: tools/blender/card_hills.py.
 -->
-<Entity parent="template_structure_resource_corral">
+<Entity parent="material_stone|template_structure_resource_corral">
   <BuildRestrictions>
     <Territory>own neutral</Territory>
   </BuildRestrictions>

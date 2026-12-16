@@ -3,7 +3,7 @@
   Cattle Pen (section 4): trains Cattle and Pigs; shelters up to 8 animals from a raid and gives nothing
   for it (no garrison trickle: the animals carry no corral aura). Model: tools/blender/tryp_yards.py.
 -->
-<Entity parent="template_structure_resource_corral">
+<Entity parent="material_timber|template_structure_resource_corral">
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Cattle Pen</GenericName>

@@ -3,7 +3,7 @@
   Stock pen: livestock and food dropsite (section 4). Health 20 % below the parent's; takes 6 animals in
   as shelter, which gives nothing (the animals carry no corral aura). Model: tools/blender/yamn_camps.py.
 -->
-<Entity parent="template_structure_resource_corral">
+<Entity parent="material_timber|template_structure_resource_corral">
   <Footprint replace="">
     <Square width="13" depth="13"/>
     <Height>4.0</Height>

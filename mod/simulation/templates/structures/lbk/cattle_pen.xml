@@ -3,7 +3,7 @@
   Stock pen: livestock (section 4). It raises Pigs, the slaughter animal; Cows come from the
   byres of the Longhouses. It holds no animals and gives no trickle.
 -->
-<Entity parent="template_structure_resource_corral">
+<Entity parent="material_timber|template_structure_resource_corral">
   <GarrisonHolder disable=""/>
   <Identity>
     <Civ>lbk</Civ>

@@ -3,7 +3,7 @@
   Oval house: housing (section 4), health 10 % below the parent's; trains Household women after Family
   farms. Model: tools/blender/card_dwellings.py.
 -->
-<Entity parent="template_structure_civic_house">
+<Entity parent="material_thatch|template_structure_civic_house">
   <Footprint replace="">
     <Circle radius="5.0"/>
     <Height>9.0</Height>

@@ -3,7 +3,7 @@
   Timber-lined well (section 4): a farmstead without dropsite, with a grain aura.
   The aura applies to the workers within 30 m, who are the gatherers of the fields there.
 -->
-<Entity parent="template_structure_economic_farmstead">
+<Entity parent="material_timber|template_structure_economic_farmstead">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Timber-lined well</GenericName>

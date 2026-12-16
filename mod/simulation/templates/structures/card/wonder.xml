@@ -3,7 +3,7 @@
   Gathering Ditches: the wonder (section 9): 1500 food, 500 wood, 1000 stone; aura on the whole map:
   Hamlets and Pioneer camps +25 % capture points. Model: tools/blender/card_defences.py.
 -->
-<Entity parent="template_structure_wonder">
+<Entity parent="material_earth|template_structure_wonder">
   <Auras datatype="tokens">
     structures/card_gathering_ditches
   </Auras>

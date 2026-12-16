@@ -18,6 +18,7 @@ copy's mod/ linked in as `neolithic` plus the test harness mod
     tools/run.py --scenario hunting --human 1 --minutes 3     # hunters, dogs and spearmen against wild game
     tools/run.py --ai none --fights fights.json --minutes 4   # scripted fights, no AI
     tools/run.py --comeback 15:1 --civ lbk                    # player 1 loses its army at minute 15
+    tools/run.py --scenario fire --ai none --size 512 --minutes 10  # time to burn or break buildings by material
 
 The JSON lines go to OUT/report.jsonl and the engine's output to
 OUT/stdout.log; errors and warnings of the engine log are printed at the end
@@ -180,8 +181,9 @@ def main():
     parser.add_argument("--validate", action="store_true", help="first create one entity of every template of the mod")
     parser.add_argument(
         "--scenario",
-        choices=["mechanics", "hunting"],
-        help="test scenario of the harness (use with --human 1): mechanics, or hunting (hunters against wild game)",
+        choices=["mechanics", "hunting", "fire"],
+        help="test scenario of the harness: mechanics or hunting (hunters against wild game), with --human 1; "
+        "fire (time to burn or break buildings), with --ai none",
     )
     parser.add_argument(
         "--fights",
@@ -262,6 +264,7 @@ def main():
                         "[NEOLITHIC-MECHANICS] ",
                         "[NEOLITHIC-FIGHT] ",
                         "[NEOLITHIC-COMEBACK] ",
+                        "[NEOLITHIC-FIRE] ",
                         "[CAMERA] ",
                     )
                 ):

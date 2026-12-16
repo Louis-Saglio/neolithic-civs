@@ -4,7 +4,7 @@
   health 30 % below the parent's. Footprint of the Germanic wooden wall; turret points on the defenders' bank
   behind the stakes (tools/blender/lbk_defences.py).
 -->
-<Entity parent="template_structure_defensive_wall_long">
+<Entity parent="material_timber|template_structure_defensive_wall_long">
   <DitchFront>
     <Multiplier>0.5</Multiplier>
   </DitchFront>
@@ -25,7 +25,7 @@
   </Cost>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ditch_long</SpawnEntityOnDeath>
-    <Max>2100</Max>
+    <Max>4730</Max>
   </Health>
   <Loot>
     <wood>9</wood>

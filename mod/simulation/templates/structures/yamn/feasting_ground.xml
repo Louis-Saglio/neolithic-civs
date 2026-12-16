@@ -2,7 +2,7 @@
 <!--
   Feasting ground: military training (section 4). 150 wood, 100 food; health 40 % below the parent's; garrison 5.
 -->
-<Entity parent="template_structure_military_barracks">
+<Entity parent="material_thatch|template_structure_military_barracks">
   <Cost>
     <Resources>
       <food>100</food>

@@ -4,7 +4,7 @@
   temple's garrison healing); keeps the barracks' experience trickle. Aura Neighbourhood (50 m, not
   stacking): Houses +25 % capture points; Radial Streets and Neighbourhood Autonomy add their auras.
 -->
-<Entity parent="template_structure_military_barracks">
+<Entity parent="material_clay|template_structure_military_barracks">
   <Auras datatype="tokens">
     structures/tryp_neighbourhood
     structures/tryp_neighbourhood_autonomy

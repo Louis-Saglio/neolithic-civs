@@ -2,7 +2,7 @@
 <!--
   Storage pits: food dropsite (section 4).
 -->
-<Entity parent="template_structure_economic_farmstead">
+<Entity parent="material_earth|template_structure_economic_farmstead">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Storage pits</GenericName>

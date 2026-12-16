@@ -2,7 +2,7 @@
 <!--
   Cemetery: worship (section 4), health 30 % below the parent's.
 -->
-<Entity parent="template_structure_civic_temple">
+<Entity parent="material_timber|template_structure_civic_temple">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Cemetery</GenericName>

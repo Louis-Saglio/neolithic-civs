@@ -5,7 +5,7 @@
   centre; limit 1, 2 and 3 by phase (PhaseLimit on the player, category PioneerCamp); a Village structure;
   upgrades into a Hamlet from Rooted hamlets. Model: tools/blender/card_dwellings.py.
 -->
-<Entity parent="template_structure_civic_civil_centre_military_colony">
+<Entity parent="material_thatch|template_structure_civic_civil_centre_military_colony">
   <BuildRestrictions>
     <Category>PioneerCamp</Category>
     <Distance>

@@ -4,7 +4,7 @@
   the turret points stand on the defenders' bank behind the stakes (tools/blender/lbk_defences.py),
   where ranged infantry stand in sight and shoot with their own bows: the gate holds no garrison.
 -->
-<Entity parent="template_structure_defensive_wall_gate">
+<Entity parent="material_timber|template_structure_defensive_wall_gate">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Screened gate</GenericName>
@@ -15,6 +15,7 @@
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_screened_gate</SpawnEntityOnDeath>
+    <Max>5630</Max>
   </Health>
   <Attack>
     <Ranged>

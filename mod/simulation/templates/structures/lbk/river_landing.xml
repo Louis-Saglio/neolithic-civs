@@ -2,7 +2,7 @@
 <!--
   River landing: water (section 4, a hypothesis).
 -->
-<Entity parent="template_structure_military_dock">
+<Entity parent="material_timber|template_structure_military_dock">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>River landing</GenericName>

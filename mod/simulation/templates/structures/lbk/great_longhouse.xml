@@ -2,7 +2,7 @@
 <!--
   Great longhouse: elite building (section 4), health 20 % below the parent's.
 -->
-<Entity parent="template_structure_military_fortress">
+<Entity parent="material_thatch|template_structure_military_fortress">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Great longhouse</GenericName>

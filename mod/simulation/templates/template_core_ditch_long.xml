@@ -4,7 +4,7 @@
   Plain ditch shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
   not capturable, no garrison, no arrows; damage follows the wall parent.
 -->
-<Entity parent="template_structure_defensive_wall_long">
+<Entity parent="material_earth|template_structure_defensive_wall_long">
   <Capturable disable=""/>
   <Cost>
     <Resources>

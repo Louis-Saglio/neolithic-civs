@@ -4,7 +4,7 @@
   Build time is the parent's minus 25 % (One house plan across the loess);
   territory radius is the Founders' longhouse's minus 30 %.
 -->
-<Entity parent="template_structure_civic_civil_centre_military_colony">
+<Entity parent="material_thatch|template_structure_civic_civil_centre_military_colony">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Daughter hamlet</GenericName>

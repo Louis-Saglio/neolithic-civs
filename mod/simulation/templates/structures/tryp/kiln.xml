@@ -3,7 +3,7 @@
   Potters' Kiln: craft (section 4), the Forge role, from phase 1 (the parent forge is a phase 2
   Town structure). Model: the communal kiln of Maidanetske.
 -->
-<Entity parent="template_structure_military_forge">
+<Entity parent="material_earth|template_structure_military_forge">
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Potters' Kiln</GenericName>

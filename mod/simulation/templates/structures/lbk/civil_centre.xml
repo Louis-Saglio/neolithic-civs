@@ -4,7 +4,7 @@
   Health: the parent's; the Timber builders bonus takes 10 % off every structure. It has a byre, the
   only one before the Longhouses get theirs in Settlement chamber: Cows from the Pioneer hamlet.
 -->
-<Entity parent="template_structure_civic_civil_centre">
+<Entity parent="material_thatch|template_structure_civic_civil_centre">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Founders' longhouse</GenericName>

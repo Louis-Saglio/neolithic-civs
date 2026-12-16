@@ -3,7 +3,7 @@
   Ditch and palisade, short piece (section 4): the parent's stone cost paid in wood plus half of it in food;
   health 30 % below the parent's. Footprint of the Germanic wooden wall.
 -->
-<Entity parent="template_structure_defensive_wall_short">
+<Entity parent="material_timber|template_structure_defensive_wall_short">
   <DitchFront>
     <Multiplier>0.5</Multiplier>
   </DitchFront>
@@ -24,7 +24,7 @@
   </Cost>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ditch_short</SpawnEntityOnDeath>
-    <Max>700</Max>
+    <Max>1580</Max>
   </Health>
   <Loot>
     <wood>3</wood>

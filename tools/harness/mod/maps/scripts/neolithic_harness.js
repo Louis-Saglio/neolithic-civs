@@ -716,6 +716,147 @@ Trigger.prototype.NeolithicHarnessHuntingReport = function()
 	}) + "\n");
 };
 
+/**
+ * Scenario "fire" (tools/run.py --scenario fire --ai none --size 512): how long soldiers take to destroy
+ * buildings of each material, by fire or by their weapons. Each case is a building of Gaia (which
+ * does not decay outside the players' territories: a giant map keeps them away) on cleared ground near
+ * the map centre, with Gaia Women inside it or not, and
+ * soldiers of player 1 ordered to attack it as a player does (no capture); one case has Gaia
+ * Spearmen come at the soldiers after 10 s. Prints one "[NEOLITHIC-FIRE]" line per case: the
+ * attack the soldiers chose, the seconds until the building fell (or its health left at the end).
+ */
+const NEOLITHIC_FIRE_CASES = [
+	// [label, building, people inside, attacker, attackers, defenders, capture rather than destroy]
+	["Longhouse (stage 3, thatch), empty, 5 Spearmen", "structures/lbk/longhouse_stage3", 0, "units/tryp/infantry_spear_b", 5],
+	["Longhouse (stage 3), 1 inside", "structures/lbk/longhouse_stage3", 1, "units/tryp/infantry_spear_b", 5],
+	["Longhouse (stage 3), 3 inside", "structures/lbk/longhouse_stage3", 3, "units/tryp/infantry_spear_b", 5],
+	["Longhouse (stage 3), 5 inside", "structures/lbk/longhouse_stage3", 5, "units/tryp/infantry_spear_b", 5],
+	["Longhouse (stage 1), empty, 5 Spearmen", "structures/lbk/longhouse_stage1", 0, "units/tryp/infantry_spear_b", 5],
+	["Longhouse (stage 1), empty, 5 Adze-men", "structures/lbk/longhouse_stage1", 0, "units/lbk/infantry_adze_b", 5],
+	["Longhouse (stage 1), empty, 5 Clubmen", "structures/lbk/longhouse_stage1", 0, "units/lbk/infantry_club_b", 5],
+	["Longhouse (stage 1), empty, 5 Spearmen capturing it", "structures/lbk/longhouse_stage1", 0, "units/tryp/infantry_spear_b", 5, 0, true],
+	["Trypillia House (clay), empty, 5 Spearmen", "structures/tryp/house", 0, "units/tryp/infantry_spear_b", 5],
+	["Yamnaya Mat tent (thatch), empty, 5 Spearmen", "structures/yamn/mat_tent", 0, "units/tryp/infantry_spear_b", 5],
+	["Yamnaya Pit-house (clay), empty, 5 Spearmen", "structures/yamn/pit_house", 0, "units/tryp/infantry_spear_b", 5],
+	["Cardial Oval house (thatch), empty, 5 Spearmen", "structures/card/house", 0, "units/tryp/infantry_spear_b", 5],
+	["Ditch and palisade long (timber), 10 Adze-men, bank side", "structures/lbk/ditch_long", 0, "units/lbk/infantry_adze_b", 10],
+	["Ditch and palisade long (timber), 10 Clubmen, bank side", "structures/lbk/ditch_long", 0, "units/lbk/infantry_club_b", 10],
+	["Hurdle palisade long (timber), 10 Adze-men", "structures/card/palisade_long", 0, "units/lbk/infantry_adze_b", 10],
+	["Hurdle palisade long (timber), 10 Clubmen", "structures/card/palisade_long", 0, "units/lbk/infantry_club_b", 10],
+	["Enclosure Ditch long (earth), 10 Adze-men, bank side", "structures/tryp/ditch_long", 0, "units/lbk/infantry_adze_b", 10],
+	["Enclosure Ditch long (earth), 10 Clubmen, bank side", "structures/tryp/ditch_long", 0, "units/lbk/infantry_club_b", 10],
+	["Longhouse (stage 1), 5 Spearmen, 5 Spearmen defend after 10 s", "structures/lbk/longhouse_stage1", 0, "units/tryp/infantry_spear_b", 5, 5]
+];
+
+Trigger.prototype.NeolithicHarnessFireSetup = function()
+{
+	const size = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetMapSize();
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	const spawn = (template, x, z, owner) => {
+		const entity = Engine.AddEntity(template);
+		Engine.QueryInterface(entity, IID_Ownership).SetOwner(owner);
+		Engine.QueryInterface(entity, IID_Position).JumpTo(x, z);
+		return entity;
+	};
+	// No wild animal that could hunt the soldiers, no unit of the players' starting villages that could join in.
+	for (const entity of [0, 1, 2].flatMap(player => cmpRangeManager.GetEntitiesByPlayer(player)))
+		if (Engine.QueryInterface(entity, IID_Identity)?.HasClass("Unit"))
+			Engine.DestroyEntity(entity);
+	const columns = 6;
+	const spacing = 95;
+	const rows = Math.ceil(NEOLITHIC_FIRE_CASES.length / columns);
+	this.neolithicFire = NEOLITHIC_FIRE_CASES.map(([label, template, inside, attacker, count, defenders, capture], index) => {
+		const x = size / 2 + spacing * (index % columns - (columns - 1) / 2);
+		const z = size / 2 + spacing * (Math.floor(index / columns) - (rows - 1) / 2);
+		for (const entity of cmpRangeManager.ExecuteQueryAroundPos(new Vector2D(x, z), 0, 42, [0], IID_Position, false))
+			Engine.DestroyEntity(entity);
+		const building = spawn(template, x, z, 0);
+		const cmpGarrisonHolder = Engine.QueryInterface(building, IID_GarrisonHolder);
+		// Ditch pieces turned with their ditch (front, +Z) away from the attackers.
+		Engine.QueryInterface(building, IID_Position).SetYRotation(0);
+		for (let i = 0; i < inside; ++i)
+			Engine.QueryInterface(spawn("units/lbk/support_female_citizen", x, z - 25, 0), IID_Garrisonable).Garrison(building);
+		const garrisoned = cmpGarrisonHolder ? cmpGarrisonHolder.GetEntities().length : 0;
+		const shape = Engine.QueryInterface(building, IID_Footprint).GetShape();
+		const away = (shape.type == "circle" ? shape.radius : shape.depth / 2) + 8;
+		const attackers = [];
+		for (let i = 0; i < count; ++i)
+		{
+			const unit = spawn(attacker, x + 2.5 * (i - (count - 1) / 2), z - away, 1);
+			Engine.QueryInterface(unit, IID_UnitAI).Attack(building, !!capture);
+			attackers.push(unit);
+		}
+		const fullHealth = Engine.QueryInterface(building, IID_Health).GetMaxHitpoints();
+		return { label, template, inside, garrisoned, building, attackers, "defenders": defenders || 0, fullHealth, x, z };
+	});
+	this.DoAfterDelay(4000, "NeolithicHarnessFireChoice", {});
+	this.DoAfterDelay(10000, "NeolithicHarnessFireDefend", {});
+	this.DoRepeatedly(1000, "NeolithicHarnessFireWatch", {}, 1000);
+};
+
+/** The attack type each case's soldiers chose. */
+Trigger.prototype.NeolithicHarnessFireChoice = function()
+{
+	for (const c of this.neolithicFire)
+	{
+		const types = {};
+		for (const unit of c.attackers)
+		{
+			const type = Engine.QueryInterface(unit, IID_UnitAI)?.order?.data?.attackType || "none";
+			types[type] = (types[type] || 0) + 1;
+		}
+		c.chosen = types;
+	}
+};
+
+Trigger.prototype.NeolithicHarnessFireDefend = function()
+{
+	for (const c of this.neolithicFire.filter(fire => fire.defenders))
+		for (let i = 0; i < c.defenders; ++i)
+		{
+			const unit = Engine.AddEntity("units/tryp/infantry_spear_b");
+			Engine.QueryInterface(unit, IID_Ownership).SetOwner(0);
+			Engine.QueryInterface(unit, IID_Position).JumpTo(c.x + 3 * i, c.z + 30);
+			const cmpUnitAI = Engine.QueryInterface(unit, IID_UnitAI);
+			// Standing their ground once their man is dead, so that they leave the other cases alone.
+			cmpUnitAI.SwitchToStance("standground");
+			cmpUnitAI.Attack(c.attackers[i % c.attackers.length], false);
+		}
+};
+
+Trigger.prototype.NeolithicHarnessFireWatch = function()
+{
+	const now = Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer).GetTime() / 1000;
+	for (const c of this.neolithicFire)
+	{
+		if (c.done)
+			continue;
+		const cmpHealth = Engine.QueryInterface(c.building, IID_Health);
+		// Soldiers promoted by the experience they gain become new entities: count player 1's units near the case.
+		const alive = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).ExecuteQueryAroundPos(
+			new Vector2D(c.x, c.z), 0, 45, [1], IID_UnitAI, false).length;
+		const fallen = !cmpHealth || !cmpHealth.GetHitpoints() ||
+			Engine.QueryInterface(c.building, IID_Ownership).GetOwner() != 0;
+		if (fallen || alive == 0 || now >= this.neolithicFireEnd)
+		{
+			c.done = true;
+			print("[NEOLITHIC-FIRE] " + JSON.stringify({
+				"case": c.label,
+				"health": c.fullHealth,
+				"inside": c.inside,
+				"garrisoned": c.garrisoned,
+				"chosen": c.chosen,
+				"fallenAfter": fallen ? Math.round(now - this.neolithicFireStart) : null,
+				"healthLeft": fallen ? 0 : Math.round(cmpHealth.GetHitpoints()),
+				"attackersAlive": alive,
+				"seconds": Math.round(now - this.neolithicFireStart),
+				// A player's territory here would take the building from Gaia by decay.
+				"territory": Engine.QueryInterface(SYSTEM_ENTITY, IID_TerritoryManager).GetOwner(c.x, c.z)
+			}) + "\n");
+		}
+	}
+};
+
 {
 	const settings = Engine.ReadJSONFile("simulation/data/neolithic_harness.json");
 	const cmpTrigger = Engine.QueryInterface(SYSTEM_ENTITY, IID_Trigger);
@@ -725,6 +866,12 @@ Trigger.prototype.NeolithicHarnessHuntingReport = function()
 		cmpTrigger.DoAfterDelay(500, "NeolithicHarnessMechanicsSetup", {});
 	if (settings.scenario == "hunting")
 		cmpTrigger.DoAfterDelay(500, "NeolithicHarnessHuntingSetup", {});
+	if (settings.scenario == "fire")
+	{
+		cmpTrigger.neolithicFireStart = 0.5;
+		cmpTrigger.neolithicFireEnd = settings.minutes * 60 - 2;
+		cmpTrigger.DoAfterDelay(500, "NeolithicHarnessFireSetup", {});
+	}
 	cmpTrigger.RegisterTrigger("OnTrainingFinished", "NeolithicHarnessTrained", { "enabled": true });
 	cmpTrigger.DoAfterDelay(200, "NeolithicHarnessReport", {});
 	cmpTrigger.DoRepeatedly(settings.reportEvery * 60000, "NeolithicHarnessReport", {}, settings.reportEvery * 60000);

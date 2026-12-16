@@ -3,7 +3,7 @@
   Cave sanctuary: worship (section 4, phase 2): 150 stone, 100 wood; health 20 % above the parent's, capture
   points 50 % above; trains the Ritual healer. Model: tools/blender/card_hills.py.
 -->
-<Entity parent="template_structure_civic_temple">
+<Entity parent="material_stone|template_structure_civic_temple">
   <Capturable>
     <CapturePoints>750</CapturePoints>
   </Capturable>

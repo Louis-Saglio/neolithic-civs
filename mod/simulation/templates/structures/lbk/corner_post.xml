@@ -2,7 +2,7 @@
 <!--
   Corner post: the wall-tower joint of the Ditch and palisade (section 4), health 50 % below the parent's.
 -->
-<Entity parent="template_structure_defensive_wall_tower">
+<Entity parent="material_timber|template_structure_defensive_wall_tower">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Corner post</GenericName>
@@ -20,7 +20,7 @@
   <GarrisonHolder disable=""/>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_ditch_post</SpawnEntityOnDeath>
-    <Max>2000</Max>
+    <Max>4500</Max>
   </Health>
   <Loot>
     <wood>10</wood>

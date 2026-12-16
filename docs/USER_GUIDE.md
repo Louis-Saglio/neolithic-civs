@@ -72,6 +72,20 @@ Yamnaya in the Feasting ground (Archers, Axe-hammer warriors, Staff
 herders, Dart throwers), the Cardial in the Bowyer's shelter (Yew bowmen,
 Spear bearers, Javelin throwers, Axe bearers).
 
+## Fire and buildings
+
+Every soldier carries a torch. Ordered to attack a building, he uses what
+hurts it most: he sets fire to thatch and clay, and cuts timber with an
+adze or an axe; earthworks and stone do not burn and are slow to break.
+The tooltip of a building names its material. Fire takes hold only while
+nobody hurts the one setting it, so an empty house burns in about a
+minute under five torches while a house whose defenders come running does
+not; flames show on a burning building. People inside a building fight the
+fire, workers as well as soldiers: send your workers into a house set
+alight and it holds. Linear Pottery longhouses, Yamnaya tents and Cardial
+huts burn fast; Trypillia clay houses and Yamnaya pit-houses much more
+slowly. Capture works as in 0 A.D.
+
 ## Playing Linear Pottery
 
 The longhouse farmers: a village of timber longhouses, cattle from the first
@@ -121,7 +135,7 @@ source in your territory is the cheap dropsite; a hamlet by a distant flint
 source, full of miners, is worth defending and worth raiding.
 
 **Army.** Adze-men hold the line and Bowmen shoot. **Clubmen** (30 food,
-40 wood) are cheap building breakers that lose to Adze-men. The Herd dog
+40 wood) are cheap fighters that lose to Adze-men. The Herd dog
 scouts; from Phase 2 **Pack dogs** (70 food, at most 8) raid workers, herds
 and lone archers, hunt game and kill enemy dogs; spearmen and staff herders
 beat them.
@@ -285,7 +299,7 @@ loss until *Languedoc–Valencia networks*.
 **Fight.** Yew bowmen are cheap and quick but shoot shorter than other
 bowmen; Spear bearers (no shield) are the guards, with triple damage against
 dogs and runners; Javelin throwers are the fast raiders; Axe bearers (Phase
-2) break buildings. No towers (the Lookout post only watches), no fortress,
+2) cut palisades. No towers (the Lookout post only watches), no fortress,
 and in Phase 3 only a Hurdle palisade. *Bows of standing* (Phase 3) opens
 the two champions, the Elder bowman and the Aurochs hunter; the Hamlet trains
 the three heroes. The Gathering Ditches are the wonder.

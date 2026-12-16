@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Material layer of a structure (Earth): ditches, banks, mounds, pits and open grounds: nothing to burn, slow to dig away.
+  Values and the structures of each material: docs/civs/cores.md, "Materials and fire"; a structure
+  takes it as the first layer of its parent ("material_earth|template_...").
+-->
+<Entity>
+  <Identity>
+    <VisibleClasses datatype="tokens">Earth</VisibleClasses>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <ApplyStatus>
+        <Burning>
+          <BlockChance>1</BlockChance>
+        </Burning>
+      </ApplyStatus>
+      <Damage>
+        <Hack>30</Hack>
+        <Pierce>100</Pierce>
+        <Crush>25</Crush>
+        <Fire>100</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+</Entity>

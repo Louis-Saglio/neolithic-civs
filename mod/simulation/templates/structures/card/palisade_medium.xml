@@ -3,9 +3,9 @@
   Hurdle palisade, medium piece (section 4, phase 3): 0 A.D.'s palisade with health 20 % lower, the only wall
   of the Cardial; Epicardial palisades at Mas d'Is. Model: tools/blender/card_defences.py.
 -->
-<Entity parent="structures/palisades_medium">
+<Entity parent="material_timber|structures/palisades_medium">
   <Health>
-    <Max>320</Max>
+    <Max>720</Max>
     <SpawnEntityOnDeath>decay|rubble/rubble_card_palisade_medium</SpawnEntityOnDeath>
   </Health>
   <Identity>

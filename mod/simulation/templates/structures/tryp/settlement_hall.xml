@@ -4,7 +4,7 @@
   section 4): barter from the start (sell price 0.7 until phase 2, special/players/tryp.xml), trade routes
   to other Settlement Halls and to allied markets. Health 10 % below the parent's.
 -->
-<Entity parent="template_structure_civic_civil_centre">
+<Entity parent="material_clay|template_structure_civic_civil_centre">
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Settlement Hall</GenericName>

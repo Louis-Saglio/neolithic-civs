@@ -4,7 +4,7 @@
   100 flint; build time 400 s (Leapfrog colonists); health 25 % below the parent's; territory radius 15 %
   below; 5 default arrows; garrison 15. Model: tools/blender/card_dwellings.py.
 -->
-<Entity parent="template_structure_civic_civil_centre">
+<Entity parent="material_thatch|template_structure_civic_civil_centre">
   <Cost>
     <BuildTime>400</BuildTime>
     <Resources>

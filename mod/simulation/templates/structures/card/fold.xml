@@ -3,7 +3,7 @@
   Hurdle fold (section 4): trains Sheep, Goats, Cattle (phase 2) and Herding dogs; shelters animals and gives
   nothing for it (no garrison trickle). Each fold allows two more Cattle (player template). Model: tools/blender/card_hills.py.
 -->
-<Entity parent="template_structure_resource_corral">
+<Entity parent="material_timber|template_structure_resource_corral">
   <Footprint replace="">
     <Square width="18" depth="18"/>
     <Height>4.5</Height>

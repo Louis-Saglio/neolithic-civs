@@ -2,7 +2,7 @@
 <!--
   Carpentry yard: wood dropsite (section 4); stone and flint go to the Stone yard.
 -->
-<Entity parent="template_structure_economic_storehouse">
+<Entity parent="material_timber|template_structure_economic_storehouse">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Carpentry yard</GenericName>

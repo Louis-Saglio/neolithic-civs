@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Material layer of a structure (Timber): palisades, posts, plank and pole structures, yards and pens: blades cut it, fire takes it slowly.
+  Values and the structures of each material: docs/civs/cores.md, "Materials and fire"; a structure
+  takes it as the first layer of its parent ("material_timber|template_...").
+-->
+<Entity>
+  <FireFighting>
+    <PerOccupant>5</PerOccupant>
+  </FireFighting>
+  <Identity>
+    <VisibleClasses datatype="tokens">Timber</VisibleClasses>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>3</Hack>
+        <Pierce>50</Pierce>
+        <Crush>12</Crush>
+        <Fire>10</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+</Entity>

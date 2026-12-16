@@ -5,7 +5,7 @@
   each one raises the Horse limit by 6. Cost 100 food, 100 wood, 50 stone: half a Valley camp, which a second
   Valley camp would otherwise beat on radius, health, arrows and roster.
 -->
-<Entity parent="template_structure_civic_civil_centre_military_colony">
+<Entity parent="material_thatch|template_structure_civic_civil_centre_military_colony">
   <Auras datatype="tokens">
       structures/yamn_summer_pasture
     </Auras>

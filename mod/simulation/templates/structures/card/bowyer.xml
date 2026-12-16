@@ -3,7 +3,7 @@
   Bowyer's shelter: military training (section 4): 200 wood, no stone, health 30 % below the parent's; the
   bow and rank technologies. Model: tools/blender/card_yards.py.
 -->
-<Entity parent="template_structure_military_barracks">
+<Entity parent="material_thatch|template_structure_military_barracks">
   <Cost>
     <Resources>
       <wood>200</wood>

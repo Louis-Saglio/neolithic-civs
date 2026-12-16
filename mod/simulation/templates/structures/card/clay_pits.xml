@@ -2,7 +2,7 @@
 <!--
   Clay pits: pottery (section 4), 100 wood; the storehouse parent without its dropsite. Model: tools/blender/card_yards.py.
 -->
-<Entity parent="template_structure_economic_storehouse">
+<Entity parent="material_earth|template_structure_economic_storehouse">
   <Cost>
     <Resources>
       <wood>100</wood>

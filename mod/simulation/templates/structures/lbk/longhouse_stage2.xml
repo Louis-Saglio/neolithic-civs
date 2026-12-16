@@ -4,7 +4,7 @@
   Founders' longhouse does.
   Its cost is the sum paid for stage 1 and the upgrade.
 -->
-<Entity parent="template_structure_civic_house_big">
+<Entity parent="material_thatch|template_structure_civic_house_big">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Longhouse</GenericName>

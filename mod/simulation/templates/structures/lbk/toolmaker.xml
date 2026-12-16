@@ -2,7 +2,7 @@
 <!--
   Toolmaker's yard: craft (section 4).
 -->
-<Entity parent="template_structure_military_forge">
+<Entity parent="material_timber|template_structure_military_forge">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Toolmaker's yard</GenericName>

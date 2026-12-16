@@ -137,7 +137,7 @@ PetraBot.prototype.OnUpdate = function(sharedScript)
 		this.HQ.update(this.gameState, this.queues, this.savedEvents);
 
 		// NEOLITHIC: the civilisation-specific behaviours.
-		this.neolithic.update(this.gameState, this.queues);
+		this.neolithic.update(this.gameState, this.queues, this.savedEvents);
 
 		this.queueManager.update(this.gameState);
 

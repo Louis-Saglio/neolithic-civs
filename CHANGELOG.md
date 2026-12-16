@@ -34,6 +34,19 @@
 
 ### Added
 
+- Fire: every soldier carries a torch and sets fire to buildings, slowly and
+  only while nobody hurts him; a burning building shows flames. Ordered to
+  attack a building, a soldier uses whatever hurts it most: the torch on
+  thatch and clay, his blade on timber. People inside a building (workers
+  as well as soldiers) fight the fire: an empty house burns, a full one
+  holds. `tools/run.py --scenario fire` measures it. The AI sets fire to
+  undefended buildings and sends its workers into its own burning ones.
+- Buildings resist by material (timber, thatch, clay, earth, stone, shown
+  in their tooltips): adzes and axes cut palisades three to four times as
+  fast as clubs; Linear Pottery longhouses, Yamnaya tents and Cardial huts burn
+  fast, Trypillia clay houses and Yamnaya pit-houses much more slowly,
+  ditches, kurgans and stone not at all (`docs/civs/cores.md`, "Materials
+  and fire").
 - `tools/run.py --fights` (scripted fights) and `--comeback` (a player loses
   its army at a given minute).
 - `tools/run.py --scenario hunting`: hunters, dogs and spearmen against
@@ -238,6 +251,11 @@
 
 ### Changed
 
+- Defences are the buildings meant to be attacked: Linear Pottery's Ditch
+  and palisade, Corner posts and Screened gates and the Cardial Hurdle
+  palisade have more than twice their health (long Ditch and palisade
+  4730); maces and clubs are no longer the building breakers (only crush
+  hurt buildings before).
 - Mantles are worn on the body and differ by culture, after the
   dossiers' outer garments: Linear Pottery a hide or fleece wrap, then a long
   open fur wrap; Cucuteni–Trypillia a woven strip over one shoulder, then a

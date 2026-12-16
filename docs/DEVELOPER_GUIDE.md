@@ -31,8 +31,10 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
     data/auras/              structures/, units/, teambonuses/ (<code>_*)
     templates/template_core_*.xml  parents shared by the civilisations (livestock, soldiers, champions, healer, dogs)
     templates/mixins/neolithic_*.xml  layers over vanilla parents (soldier, champion)
+    templates/mixins/material_*.xml  the material layer of every structure (section Fire and materials)
+    templates/template_unit_{infantry,champion,hero}.xml  0 A.D.'s, with the soldiers' torch (section Fire and materials)
     templates/structures/<code>/, units/<code>/, special/players/<code>.xml, special/rallypoints/<code>.xml
-    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps, PhaseLimit, StartingShip, ShoreBeds)
+    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps, PhaseLimit, StartingShip, ShoreBeds, FireFighting) and changes to 0 A.D.'s (`<Component>_<change>.js`)
     ai/petra/                Petra's files that change, and neolithic.js
   maps/random/rmgen-common/player_neolithic.js   starting animals per civilisation
   maps/scenarios/sandbox_<code>.xml, .pmp      the sandbox maps (tools/make_demo_maps.py)
@@ -116,6 +118,7 @@ tools/run.py --civ tryp,lbk                           # one civilisation per pla
 tools/run.py --validate --minutes 1                   # create every template, research every technology
 tools/run.py --scenario mechanics --human 1 --minutes 1
 tools/run.py --scenario hunting --human 1 --minutes 3
+tools/run.py --scenario fire --ai none --size 512 --minutes 10
 tools/run.py --visual --reveal --speed 2 --camera 6   # watch it; the camera tours villages and fights
 tools/run.py --ai none --fights fights.json --minutes 4   # scripted fights
 tools/run.py --comeback 15:1                          # player 1 loses its army at minute 15
@@ -147,7 +150,14 @@ what the engine computes (a Cow's growth and milk, carcasses, carcasses
 rotting 80 s after the deaths, whether
 butchers walk on to live Cows or to the next Pig, the herd limit, heal rates,
 regeneration, structure health, barter price, the damage each ditch piece
-took, what the builders of the centres do once they are finished). Each report line also gives
+took, what the builders of the centres do once they are finished).
+`--scenario fire` (with `--ai none`, on a giant map so that no player's
+territory reaches the buildings) places Gaia buildings of each material on
+cleared ground at the map centre, some with Women inside, and orders
+soldiers of player 1 to attack them as a player does; it prints one
+`[NEOLITHIC-FIRE]` line per case with the attack the soldiers chose and the
+seconds the building lasted (the table of `docs/civs/cores.md`, "Materials
+and fire"). Each report line also gives
 each player's herd: head, limit, food on the hoof, milk per second and milk
 given so far.
 `--scenario hunting` sets lanes of hunters of player 1 against a wild animal
@@ -253,6 +263,53 @@ The wall tool turns pieces by the direction of the drag, so the player
 chooses the side; Petra lays its ditch with the front toward the enemy
 (`buildDitch`). The mechanics scenario hits two Trypillia pieces, one from
 each side, and reports the health each lost (`ditchDamageFrontBack`).
+
+### Fire and materials (`templates/mixins/material_*.xml`, `components/Attack_Fire.js`, `UnitAI_Fire.js`, `FireFighting.js`, `Resistance_Fire.js`, `StatusEffectsReceiver_Flames.js`)
+
+The rules and numbers are in `docs/civs/cores.md`, "Materials and fire".
+
+- **Materials.** Every structure of the playable civilisations takes a
+  material as the first layer of its parent (`parent="material_thatch|template_structure_civic_house"`;
+  0 A.D. looks for a layer in `templates/mixins/`): its resistances, its
+  visible class (`Timber`, `Thatch`, `Clay`, `Earth`, `Stone`), a
+  `FireFighting` component on the three that burn, and on earth and stone
+  a block of the status Burning. A child template (Two-storey House, Deep
+  box well) inherits its parent's.
+- **The torch.** The mod's copies of 0 A.D.'s `template_unit_infantry.xml`,
+  `template_unit_champion.xml` and `template_unit_hero.xml` add an attack
+  `Fire` (Fire damage and the status Burning of 0 A.D.'s
+  `status_effects/burning.json`, restricted to `Structure` and not
+  `Field`), so every soldier has it without a change to the units' own
+  templates. 0 A.D.'s Attack component knows a fixed list of attack types
+  (private to `Attack.js`); `Attack_Fire.js` replaces `GetAttackTypes` with
+  the list plus `Fire`. The attack plays the animation `attack_fire`
+  (`tools/build_actors.py`: the builder's crouch with a flame in the hand).
+- **Which attack against a structure.** 0 A.D. picks an attack by type
+  order and preferred classes. `Attack_Fire.js` wraps
+  `GetBestAttackAgainst`: against a structure, when capture is not chosen,
+  the attack with the most damage a second after the structure's
+  resistance (its status damage included) wins, which follows the material
+  and the people inside.
+- **Undisturbed.** `Attack_Fire.js` wraps `AttackHelper.HandleAttackEffects`
+  to note when a unit loses health (`lastHurt` on its Attack component,
+  serialised with it) and skips a Fire attack in the 3 s after.
+  `UnitAI_Fire.js` changes the `Attacked` handler of
+  `INDIVIDUAL.COMBAT.ATTACKING`: a unit setting fire responds to a unit that
+  hurts it (by its stance), as 0 A.D. does for a unit capturing, even when
+  its order was forced.
+- **Fighting the fire.** `FireFighting` (`PerOccupant`, modifiable as
+  `FireFighting/PerOccupant`) counts the garrisoned units of class `Human`;
+  `Resistance_Fire.js` wraps `Resistance.GetResistanceOfForm` to add their
+  share to the Fire resistance, so the damage and the building's tooltip
+  both follow the garrison. A JavaScript rule rather than 0 A.D.'s
+  stackable garrison auras (`ram_garrison`): an aura would have to be on
+  every unit template, which units replace or disable (`<Auras disable=""/>`).
+- **Flames.** `StatusEffectsReceiver_Flames.js` shows a few
+  `particle/flame_large.xml` along the roof of a structure (at 70 % of its
+  footprint height) while it has the status
+  Burning: local entities (`Engine.AddLocalEntity`), outside the
+  simulation's state, kept in a map of the file (after a saved game is
+  loaded, a building burning shows its flames again at the next spark).
 
 ### Carcasses (`templates/template_unit_fauna_hunt.xml`, `template_unit_fauna_herd.xml`, `components/ResourceSupply_Delay.js`)
 
@@ -1037,12 +1094,12 @@ tools/make_portraits.py --keep /tmp/renders               # also keep the transp
 The mod ships a modified Petra under `mod/simulation/ai/petra/`, which replaces
 0 A.D.'s files by path, so "Petra" in game setup plays the mod. Only the
 changed files are in the mod: `_petrabot.js`, `attackManager.js`,
-`headquarters.js`, `navalManager.js`, `queueplanTraining.js`, `worker.js`
-(0.28.0 copies, each change marked `NEOLITHIC`), `neolithic.js`, which holds the
-civilisation-specific code, `neolithicHerders.js`, which it calls for a
-herding civilisation without fields and for mobile dropsites, and
-`neolithicUnits.js`, which trains and leads the units with a mechanic of
-their own:
+`entityExtend.js`, `headquarters.js`, `navalManager.js`,
+`queueplanTraining.js`, `worker.js` (0.28.0 copies, each change marked
+`NEOLITHIC`), `neolithic.js`, which holds the civilisation-specific code,
+`neolithicHerders.js`, which it calls for a herding civilisation without
+fields and for mobile dropsites, `neolithicUnits.js`, which trains and leads
+the units with a mechanic of their own, and `neolithicFire.js` (fire, below):
 
 - **Roles.** Petra asks for buildings by vanilla template name
   (`structures/{civ}/house`); `ROLES` maps them to each civilisation's own.
@@ -1307,8 +1364,20 @@ on the free turret points of a gate while enemy units are within 60 m of it
 (role `neolithicGate`, plan -2: out of Petra's armies), and sends them back to
 work 20 s after the last enemy has gone or when the gate is lost.
 
+**Fire** (`neolithicFire.js`). Petra chooses per building whether its
+soldiers capture or destroy (`allowCapture`, `entityExtend.js`); a building
+that burns (fire resistance under 50) with nobody inside is destroyed rather
+than captured, and the soldier's attack choice (`Attack_Fire.js`) then sets
+it on fire. Civic centres are still captured. Against fires on its own
+buildings, `fightFires` reads Petra's `Attacked` events of type `Fire` or
+`Burning` and sends the nearest workers (support units within 60 m, at most
+5, not in a plan) into the building with garrison type `emergency`, which
+Petra's garrison manager keeps inside while an enemy unit is near; Petra's
+defence already sends soldiers against units attacking its buildings in its
+territory. `getMaxStrength` leaves the torch out of a unit's strength.
+
 To update Petra to a new 0 A.D. release: copy the new release's versions of
-the six files and reapply each `NEOLITHIC` block.
+the seven files and reapply each `NEOLITHIC` block.
 
 ## Adding a civilisation
 

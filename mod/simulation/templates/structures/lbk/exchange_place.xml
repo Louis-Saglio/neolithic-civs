@@ -2,7 +2,7 @@
 <!--
   Exchange place: barter and trade (section 4).
 -->
-<Entity parent="template_structure_economic_market">
+<Entity parent="material_timber|template_structure_economic_market">
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Exchange place</GenericName>

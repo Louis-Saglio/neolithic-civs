@@ -3,7 +3,7 @@
   Valley camp: the civic centre of the Yamnaya (docs/civs/yamnaya.md, section 4).
   Health 25 % below the parent's; class ValleyCamp (Kurgan limit, Pit-house distance, Stone foundations).
 -->
-<Entity parent="template_structure_civic_civil_centre">
+<Entity parent="material_thatch|template_structure_civic_civil_centre">
   <Cost>
     <Resources>
       <wood>250</wood>

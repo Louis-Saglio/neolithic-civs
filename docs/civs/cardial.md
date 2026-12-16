@@ -91,8 +91,16 @@ same role.
 | 14 | **Cave sanctuary** | Worship; `template_structure_civic_temple` | 2 | Ritual healer; rite techs | 150 stone, 100 wood (parent 300 stone); health +20 %; capture points +50 %; heals garrisoned units as parent. A cave mouth with painted large human figures, a hearth and pots | §9 (Cova de l'Or and Sarsa as ritual places; Macroschematic art; burials) |
 | 15 | **Exchange ground** | Exchange; `template_structure_economic_market` | 2 | Basket carrier, Trade canoe techs; barter; exchange techs | 250 wood (parent 300). An open beach-side ground with mats, baskets of shells and obsidian | §5 (obsidian from Palmarola, Lipari, Sardinia; shells; jasper); form *hypothesis* |
 | 16 | **Lookout post** | Defence (vision only); `template_structure_defensive_outpost` | 1 | — | As parent: vision, no arrows, garrison 1, decays outside own territory | *hypothesis*; no tower attested (§3) |
-| 17 | **Hurdle palisade** and gate | Defence; 0 A.D.'s palisade pieces (`structures/palisades_*`) | 3 | — | Health −20 %; the only wall; its posts have no arrows; no tower, no stone wall | §3 (Epicardial palisades at Mas d'Is) |
+| 17 | **Hurdle palisade** and gate | Defence; 0 A.D.'s palisade pieces (`structures/palisades_*`) | 3 | — | Health 1080 (long), 720 and 360 (medium, short), posts 1260, gate 900: timber, which blades cut, and the defence meant to be attacked; the only wall; its posts have no arrows; no tower, no stone wall | §3 (Epicardial palisades at Mas d'Is) |
 | 18 | **Gathering Ditches** | Wonder; `template_structure_wonder` | 3 | *Gathering feasts* | See section 9 | §3, §10 (Mas d'Is concentric ditches) |
+
+**Materials** (values and fire: [cores.md](cores.md#materials-and-fire)).
+The huts (Hamlet, Pioneer camp, Oval house, Platform hut) and the reed-shaded
+Work camp, Bowyer's shelter, Knapping workshop and Exchange ground are
+wattle and daub or reed, which burns fast; the Hurdle fold, the Hurdle
+palisade, the Lookout post and the Canoe landing are timber; the Storage
+pits, the Clay pits and the Gathering Ditches are earth; the Cave sanctuary
+and the Rock shelter are stone.
 
 **Upgrade path.** Pioneer camp → Hamlet (P2) is the Cardial way to get more
 Centres: a landing that took root. The camp keeps its place and its garrison;
@@ -363,7 +371,7 @@ only. The ditches are Cardial, monumental and collective.
 | Defence towers | **Missing**: no tower attested (§3) | Lookout post for vision; Hamlets keep arrows; Long dugouts as mobile archer platforms along the coast; strong bowmen |
 | Stone walls | **Missing**; hurdle palisade only in phase 3 (§3) | Dispersion: losing one hamlet does not lose the game; Rock shelters and camps as fallback sites |
 | Cavalry (scout, raid, hunt) | **Missing** (DESIGN) | Herding dog (scout), Javelin thrower (runner), Long dugout (strategic mobility by sea) |
-| Siege | **Missing** (DESIGN) | Axe bearers (crush), capture by infantry |
+| Siege | **Missing** (DESIGN) | every soldier's torch, Axe bearers on palisades ([cores.md](cores.md#materials-and-fire)), capture by infantry |
 | Pack-animal land trade | **Weak** (no pack animal, §8) | Trade canoes (+10 % gain, cheap in flint); *Languedoc–Valencia networks* in P3 |
 | Granary (farmstead) | **Reshaped** as Storage pits: cheap and frail (§3, §5) | *Round paved granaries* (P3) harden them; Pioneer camps and Rock shelters also take food |
 | Craft (pottery) | **Split** from the forge: Clay pits | — |

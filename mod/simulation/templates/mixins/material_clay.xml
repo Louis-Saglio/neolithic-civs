@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Material layer of a structure (Clay): thick daub over timber on clay floors, or a sunken house under sods: burns much less than thatch.
+  Values and the structures of each material: docs/civs/cores.md, "Materials and fire"; a structure
+  takes it as the first layer of its parent ("material_clay|template_...").
+-->
+<Entity>
+  <FireFighting>
+    <PerOccupant>5</PerOccupant>
+  </FireFighting>
+  <Identity>
+    <VisibleClasses datatype="tokens">Clay</VisibleClasses>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>18</Hack>
+        <Pierce>50</Pierce>
+        <Crush>15</Crush>
+        <Fire>7</Fire>
+      </Damage>
+    </Entity>
+  </Resistance>
+</Entity>

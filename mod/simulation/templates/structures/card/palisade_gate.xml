@@ -3,9 +3,9 @@
   Hurdle palisade, gate piece (section 4, phase 3): 0 A.D.'s palisade with health 20 % lower, the only wall
   of the Cardial; Epicardial palisades at Mas d'Is. Model: tools/blender/card_defences.py.
 -->
-<Entity parent="structures/palisades_gate">
+<Entity parent="material_timber|structures/palisades_gate">
   <Health>
-    <Max>400</Max>
+    <Max>900</Max>
     <SpawnEntityOnDeath>decay|rubble/rubble_card_palisade_gate</SpawnEntityOnDeath>
   </Health>
   <Identity>

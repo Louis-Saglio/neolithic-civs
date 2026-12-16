@@ -108,6 +108,14 @@ Merging keeps
 the role count of a 0 A.D. civilisation while making the hall and the house
 the two institutions of the culture (§3.3, §9.5).
 
+**Materials** (values and fire: [cores.md](cores.md#materials-and-fire)).
+The Houses and the Halls are clay: thick daub over split timber on clay
+floors, which burns much less than thatch (a house did not burn hot enough
+by accident, §9.1), so that five torches take about two and a half times as
+long on a House as on a Linear Pottery longhouse. The Work Camp, the Cattle Pen and
+the River Landing are timber; the Enclosure Ditch, the Potters' Kiln and
+the Burnt House Mound are earth.
+
 **Burning in numbers.** A House costs 120 wood and holds 8 people; burning it
 costs 100 wood more and its 8 places. A mound gives +1 population to every
 House within 40 m: eight Houses around a mound give back the lost places, and
@@ -362,7 +370,7 @@ ornament (§3.3).
 | Market | **Merged** into the Settlement Hall (§3.3) | barter from phase 1 (at a reduced sell price), trade routes between Settlement Halls and with allied markets |
 | Farmstead | **Merged** into the House (§5.2) | civilisation bonus 1 |
 | Cavalry (raid, hunt, scout) | **Absent** (DESIGN rule; riding not attested, §11) | Dart Thrower (fast, far-seeing), Bowman (+15 % meat gather), a starting Dart Thrower as scout; the Spearman answers the raiders of the other civilisations |
-| Siege | **Absent** (README rule) | Axe-hammer Warriors deal crush damage (the maceman's), which hurts structures; capture |
+| Siege | **Absent** (README rule) | every soldier's torch, and axes on palisades ([cores.md](cores.md#materials-and-fire)); capture |
 | Slinger | **Absent** (sling not attested, §11) | Bowmen and Dart Throwers |
 | Warships | **Absent** (boats not attested, §8) | Dugout Canoe for fishing and short crossings; on water maps the civilisation is weak by design |
 | Dogs | **Absent** (dogs not covered by the sources read, §5.2) | — |

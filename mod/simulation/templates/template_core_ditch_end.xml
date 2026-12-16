@@ -4,7 +4,7 @@
   no garrison, no arrows; 6 food, health 1400 (35 % of the parent's, as the long piece).
   Shared by the civilisations of the mod (docs/civs/cores.md, "Shared items").
 -->
-<Entity parent="template_structure_defensive_wall_tower">
+<Entity parent="material_earth|template_structure_defensive_wall_tower">
   <Attack disable=""/>
   <BuildingAI disable=""/>
   <Capturable disable=""/>

@@ -4,7 +4,7 @@
   (Household Workers); the farming technologies are researched here. Footprint 19 x 8 m at every form.
   Upgrades: Two-storey House (Upper Floors), or burnt into a Burnt House Mound (phase 2).
 -->
-<Entity parent="template_structure_civic_house">
+<Entity parent="material_clay|template_structure_civic_house">
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>House</GenericName>

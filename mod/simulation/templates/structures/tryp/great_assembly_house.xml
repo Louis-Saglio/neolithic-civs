@@ -3,7 +3,7 @@
   Great Assembly House: the wonder (section 9). Requires phase 3 and three Burnt House Mounds.
   Global aura: Houses +2 population, structures +20 % capture points.
 -->
-<Entity parent="template_structure_wonder">
+<Entity parent="material_clay|template_structure_wonder">
   <Auras datatype="tokens">
     structures/tryp_great_assembly
   </Auras>

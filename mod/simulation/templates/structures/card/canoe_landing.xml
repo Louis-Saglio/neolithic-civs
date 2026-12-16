@@ -3,7 +3,7 @@
   Canoe landing: water (section 4): 150 wood, health 30 % below the parent's, food and wood dropsite; trains
   the three canoes. Model: tools/blender/card_shore.py.
 -->
-<Entity parent="template_structure_military_dock">
+<Entity parent="material_timber|template_structure_military_dock">
   <Cost>
     <Resources>
       <wood>150</wood>

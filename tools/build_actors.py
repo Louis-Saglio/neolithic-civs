@@ -585,6 +585,16 @@ def write_variants() -> list[str]:
                     {},
                 ),
             )
+        # Setting fire (the attack Fire, simulation/components/Attack_Fire.js): crouched at the foot of the
+        # building as a builder works, a flame in the hand.
+        put(
+            f"attack_fire_{sex}",
+            variant(
+                "attack_fire",
+                [animation("biped/citizen/build.dae", "attack_fire", 100 if sex == "male" else 70, event=0.5)],
+                {"weapon_R": "particle/flame_jav.xml"},
+            ),
+        )
         # Building: the wooden beetle.
         put(
             f"build_{sex}",
@@ -1863,6 +1873,7 @@ def behaviour(p: Person, pattern: str) -> tuple[list[str], list[str]]:
     actions = ['    <variant frequency="1" name="Idle"/>']
     if p.capture:
         actions.append('    <variant file="biped/attack_capture.xml"/>')
+        actions.append(v(f"attack_fire_{p.sex}"))
     if p.melee:
         actions.append(v(f"attack_melee_{p.melee}"))
     if p.ranged:
