@@ -55,13 +55,20 @@ icon, gathered from the mines of every map. Bowmen, centres, phase 3 and
 many technologies need it. The best supply is often far away: plant a
 Daughter hamlet beside it.
 
-## Fields
+## Fields and hunting
 
 A field holds one worker (a Cucuteni–Trypillia Ploughed field two), on a
 plot several times the ground a 0 A.D. farmer needs: grain is endless, but
 a growing village farms ever farther from its centre. Build a Farmstead or
 Storage pits among the outer fields, and guard them: they lie where raiders
 come first.
+
+Wild game breeds back up to what its land holds, once a minute, as long as
+two animals of a herd are left together; deer, horses and gazelles move
+across the map in herds every few minutes. Deer flee fast and far when hit:
+a man hunting alone runs after every arrow, a dog catches them. Boars fight
+back: send two spearmen, not a dog alone. Over a game, a field feeds a
+worker better than the hunt.
 
 ## Trained soldiers
 

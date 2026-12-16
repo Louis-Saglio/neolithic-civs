@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  0 A.D.'s wild boar made big game that fights back: health 120 (50), so that its tusks (12 hack a
+  second) kill a pack dog or a lone spearman before they kill it, and it takes two spearmen; 200 meat
+  (150). It stays where it is and breeds up to six head
+  in a range of 50 m (WildGame).
+-->
+<Entity parent="template_unit_fauna_hunt_passive-defensive">
+  <Attack>
+    <Melee>
+      <AttackName>Tusks</AttackName>
+      <Damage>
+        <Hack>12</Hack>
+      </Damage>
+      <MaxRange>3</MaxRange>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+      <RestrictedClasses datatype="tokens">Structure Ship Siege</RestrictedClasses>
+    </Melee>
+  </Attack>
+  <Footprint>
+    <Square width="2.0" depth="4.0"/>
+    <Height>2.0</Height>
+  </Footprint>
+  <Health>
+    <Max>120</Max>
+  </Health>
+  <Identity>
+    <GenericName>Wild Boar</GenericName>
+    <SpecificName>Sus scrofa</SpecificName>
+    <Icon>gaia/fauna_boar.png</Icon>
+  </Identity>
+  <Loot>
+    <xp>10</xp>
+  </Loot>
+  <ResourceSupply>
+    <Max>200</Max>
+  </ResourceSupply>
+  <StatusBars>
+    <HeightOffset>3.0</HeightOffset>
+  </StatusBars>
+  <WildGame>
+    <Cap>6</Cap>
+    <Range>50</Range>
+    <BirthRate>0.15</BirthRate>
+  </WildGame>
+  <VisualActor>
+    <Actor>fauna/boar.xml</Actor>
+  </VisualActor>
+</Entity>

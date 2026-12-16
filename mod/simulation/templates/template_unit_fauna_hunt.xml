@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   0 A.D.'s template, with carcasses that rot (docs/DEVELOPER_GUIDE.md, Carcasses): whole for a minute
-  after the death, then 5 food a second while nobody butchers them, so that they do not lie about.
+  after the death, then 5 food a second while nobody butchers them, so that they do not lie about;
+  and wild game that breeds (WildGame, docs/DEVELOPER_GUIDE.md, Wild game): these defaults, changed
+  per species in the mod's copies of gaia/fauna_*.
 -->
 <Entity parent="template_unit_fauna">
   <Identity>
@@ -21,4 +23,9 @@
       </Rotting>
     </Change>
   </ResourceSupply>
+  <WildGame>
+    <Cap>8</Cap>
+    <Range>60</Range>
+    <BirthRate>0.15</BirthRate>
+  </WildGame>
 </Entity>

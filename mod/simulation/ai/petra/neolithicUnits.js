@@ -3,6 +3,7 @@ import { SquareVectorDistance } from "simulation/ai/common-api/utils.js";
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
 import { Worker } from "simulation/ai/petra/worker.js";
+import { isBreedingPair } from "simulation/ai/petra/neolithicLand.js";
 
 /**
  * Neolithic civilisations mod: Petra's use of the units with a mechanic of
@@ -247,14 +248,14 @@ export function managePackDogs(gameState, queues, civ, state)
 			return;
 		}
 	}
-	// Hunting: wild game within 150 m of the centre.
+	// Hunting: wild game within 150 m of the centre, the last pair of a herd left to breed.
 	for (const dog of idle)
 	{
 		let game;
 		let gameDistance = 150 * 150;
 		for (const animal of gameState.getHuntableSupplies().values())
 		{
-			if (animal.owner() != 0 || !animal.position() || !animal.hasClass("Animal"))
+			if (animal.owner() != 0 || !animal.position() || !animal.hasClass("Animal") || isBreedingPair(gameState, animal))
 				continue;
 			const distance = SquareVectorDistance(home, animal.position());
 			if (distance < gameDistance)

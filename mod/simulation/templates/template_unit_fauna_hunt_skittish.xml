@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  0 A.D.'s template, with game that flees fast and far once hit: a run three and a half times its walk
+  (0 A.D.: 1.67; a deer runs 17.6 m/s for 6.3, a Woman 15, a Bowman 17.2, a Pack dog 27) and 40 m beyond
+  its attacker (0 A.D.: 24 m), so that a hunter alone chases it after every arrow and a dog, which
+  catches it, pays (docs/DEVELOPER_GUIDE.md, Wild game). Vision stays 0, as in 0 A.D.: with a sight of
+  20 m, deer fled from every man who came near, and a Bowman alone killed none in 150 s of a scripted
+  hunt.
+-->
+<Entity parent="template_unit_fauna_hunt">
+  <UnitAI>
+    <DefaultStance>skittish</DefaultStance>
+    <FleeDistance>40.0</FleeDistance>
+  </UnitAI>
+  <UnitMotion>
+    <RunMultiplier>3.5</RunMultiplier>
+  </UnitMotion>
+  <Vision>
+    <Range>0</Range>
+  </Vision>
+</Entity>

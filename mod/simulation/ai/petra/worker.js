@@ -5,6 +5,7 @@ import { allowCapture, gatherTreasure, getBuiltEntity, getLandAccess, getSeaAcce
 // NEOLITHIC
 import { isKeptCattle } from "simulation/ai/petra/neolithic.js";
 import { isGeneralBuilder } from "simulation/ai/petra/neolithicArmy.js";
+import { isBreedingPair } from "simulation/ai/petra/neolithicLand.js";
 import { TransportPlan } from "simulation/ai/petra/transportPlan.js";
 
 /**
@@ -823,8 +824,9 @@ Worker.prototype.startHunting = function(gameState, position)
 		if (nbGatherers > 0 && supply.resourceSupplyAmount()/(1+nbGatherers) < 30)
 			continue;
 
-		// NEOLITHIC: live kept animals (Cows giving milk) are not slaughtered.
-		if (isKeptCattle(gameState, supply))
+		// NEOLITHIC: live kept animals (Cows giving milk) are not slaughtered, and the last pair of a
+		// wild herd is left to breed (neolithicLand.js).
+		if (isKeptCattle(gameState, supply) || isBreedingPair(gameState, supply))
 			continue;
 
 		const canFlee = !supply.hasClass("Domestic") && supply.templateName().indexOf("resource|") == -1;

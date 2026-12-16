@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  0 A.D.'s Red Deer, walking faster (0.8 for 0.6: it runs at 17.6 m/s, template_unit_fauna_hunt_skittish),
+  breeding up to 8 head in a herd's range and moving its herds across the map (WildGame).
+-->
+<Entity parent="template_unit_fauna_hunt_skittish">
+  <Footprint>
+    <Square width="2.0" depth="4.0"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Health>
+    <Max>25</Max>
+  </Health>
+  <Identity>
+    <GenericName>Red Deer</GenericName>
+    <SpecificName>Cervus elaphus</SpecificName>
+    <Icon>gaia/fauna_deer.png</Icon>
+  </Identity>
+  <Loot>
+    <xp>5</xp>
+  </Loot>
+  <StatusBars>
+    <HeightOffset>4.0</HeightOffset>
+  </StatusBars>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.8</WalkSpeed>
+  </UnitMotion>
+  <WildGame>
+    <Cap>8</Cap>
+    <BirthRate>0.2</BirthRate>
+    <Migration>
+      <Distance>150</Distance>
+    </Migration>
+  </WildGame>
+  <VisualActor>
+    <Actor>fauna/deer.xml</Actor>
+  </VisualActor>
+</Entity>

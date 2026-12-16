@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  0 A.D.'s gazelle, walking and running as the Red Deer, its herds moving across the map (WildGame).
+-->
+<Entity parent="template_unit_fauna_hunt_skittish">
+  <Footprint>
+    <Square width="1.5" depth="3.0"/>
+    <Height>3.0</Height>
+  </Footprint>
+  <Health>
+    <Max>25</Max>
+  </Health>
+  <Identity>
+    <GenericName>Thomson's Gazelle</GenericName>
+    <SpecificName>Eudorcas thomsonii</SpecificName>
+    <Icon>gaia/fauna_gazelle.png</Icon>
+  </Identity>
+  <Loot>
+    <xp>5</xp>
+  </Loot>
+  <StatusBars>
+    <HeightOffset>4.0</HeightOffset>
+  </StatusBars>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.8</WalkSpeed>
+  </UnitMotion>
+  <WildGame>
+    <Cap>10</Cap>
+    <BirthRate>0.2</BirthRate>
+    <Migration>
+      <Distance>200</Distance>
+    </Migration>
+  </WildGame>
+  <VisualActor>
+    <Actor>fauna/gazelle.xml</Actor>
+  </VisualActor>
+</Entity>

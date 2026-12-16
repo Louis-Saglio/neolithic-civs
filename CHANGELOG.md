@@ -53,6 +53,12 @@
   deer and boars, with the times they die; the reports give each player's
   farmland and the map's wild game.
 
+- Wild game breeds and moves (`WildGame`): once a minute each herd of
+  huntable animals grows back towards the head its land holds (eight deer,
+  six boars, twelve rabbits in a herd's range), as long as two animals are
+  left together; deer, horses and gazelles walk on together every three
+  minutes across the map. The AI leaves the last pair of a herd alone and
+  builds a hunting camp by a rich herd far from its stores.
 - Cucuteni–Trypillia **Ploughed field** (*Ox-drawn Ard*): a long field of
   56 × 28 m for two workers, each 15 % faster than on a Field when both work.
 - `tools/plot_layout.py`: the structures of each player at the end of a
@@ -265,6 +271,11 @@
   among the outer fields and Linear Pottery wells one per six fields.
 - *Ox-drawn Ard* (Cucuteni–Trypillia) unlocks the Ploughed field in Phase 2
   instead of +10 % grain in Phase 3.
+- Deer, horses, gazelles and rabbits flee faster (a run three and a half
+  times their walk: a deer runs 17.6 m/s for 6.3, as fast as a Bowman,
+  slower than a dog) and farther (40 m); deer walk faster (0.8 for 0.6).
+  Boars fight back harder (health 120 for 50, 200 meat): a dog or a lone
+  spearman loses to one.
 - Mantles are worn on the body and differ by culture, after the
   dossiers' outer garments: Linear Pottery a hide or fleece wrap, then a long
   open fur wrap; Cucuteni–Trypillia a woven strip over one shoulder, then a

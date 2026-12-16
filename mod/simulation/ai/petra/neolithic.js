@@ -9,7 +9,8 @@ import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
-import { outlyingFarmsteads, provisionFields, scaleFieldCap, updateLandRoles } from "simulation/ai/petra/neolithicLand.js";
+import { isBreedingPair, manageHunting, outlyingFarmsteads, provisionFields, scaleFieldCap,
+	updateLandRoles } from "simulation/ai/petra/neolithicLand.js";
 import { ROLE_GUARD_DOG, ROLE_PACK_DOG, isSpecialist, manGates, manageGuardDogs, manageMiners, managePackDogs, manageRiders,
 	manageShelterWagons, reclaimSpecialists } from "simulation/ai/petra/neolithicUnits.js";
 
@@ -548,6 +549,8 @@ NeolithicManager.prototype.update = function(gameState, queues, events)
 		updateLandRoles(gameState, civ);
 		outlyingFarmsteads(gameState, queues);
 	}
+	if (turn % 5 == 3)
+		manageHunting(gameState, queues, this.land ??= {});
 	if (turn % 5 == 1)
 		provisionFields(gameState, queues);
 	if (turn % 3 == 0)
@@ -953,7 +956,7 @@ NeolithicManager.prototype.manageDogs = function(gameState)
 		let preyDistance = 120 * 120;
 		for (const animal of gameState.getHuntableSupplies().values())
 		{
-			if (animal.owner() != 0 || !animal.position() || !animal.hasClass("Animal"))
+			if (animal.owner() != 0 || !animal.position() || !animal.hasClass("Animal") || isBreedingPair(gameState, animal))
 				continue;
 			const distance = SquareVectorDistance(origin, animal.position());
 			if (distance < preyDistance)
@@ -1496,7 +1499,8 @@ NeolithicManager.prototype.Serialize = function()
 		"units": this.units,
 		"fireCalls": this.fireCalls,
 		"layout": this.layout,
-		"fieldCapScaled": this.fieldCapScaled
+		"fieldCapScaled": this.fieldCapScaled,
+		"land": this.land
 	};
 };
 

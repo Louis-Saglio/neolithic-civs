@@ -34,7 +34,7 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
     templates/mixins/material_*.xml  the material layer of every structure (section Fire and materials)
     templates/template_unit_{infantry,champion,hero}.xml  0 A.D.'s, with the soldiers' torch (section Fire and materials)
     templates/structures/<code>/, units/<code>/, special/players/<code>.xml, special/rallypoints/<code>.xml
-    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps, PhaseLimit, StartingShip, ShoreBeds, FireFighting) and changes to 0 A.D.'s (`<Component>_<change>.js`)
+    components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps, PhaseLimit, StartingShip, ShoreBeds, FireFighting, WildGame) and changes to 0 A.D.'s (`<Component>_<change>.js`)
     ai/petra/                Petra's files that change, and neolithic.js
   maps/random/rmgen-common/player_neolithic.js   starting animals per civilisation
   maps/scenarios/sandbox_<code>.xml, .pmp      the sandbox maps (tools/make_demo_maps.py)
@@ -104,8 +104,9 @@ the resource subtype they last carried; under `dropsites` the resource supplies 
 each dropsite other than a centre, under `drops` the dropsite nearest to
 each unit gathering that takes what it carries, and under `farmland` the
 built fields, their ground and how far they lie from the nearest own centre;
-for the whole map, under `game`, the wild game alive by template and the
-meat it carries) and ends the game after `--minutes`. The run exits non-zero on any engine
+for the whole map, under `game`, the wild game alive by template, the meat
+it carries and the births and herd moves of `WildGameManager`) and ends the
+game after `--minutes`. The run exits non-zero on any engine
 error or warning, or a crash. An engine error dialog (a failed assertion)
 hangs a headless game: the run kills it a few seconds after the error and
 lists the assertion first among the errors; `--timeout` kills a game that
@@ -359,6 +360,29 @@ gatherers (1 − dⁿ) / (1 − d) / n of his rate (`ResourceSupply.js`,
 `GetDiminishingReturns`, from two gatherers on): below 1 it is a loss per
 extra gatherer, above 1 a gain, so the Ploughed field's 1.3 gives two workers
 +15 % each and one alone nothing more.
+
+### Wild game (`simulation/components/WildGame.js`, `template_unit_fauna_hunt*.xml`, `gaia/fauna_*.xml`)
+
+0 A.D.'s wild animals neither breed nor move far: hunting ran out early. The
+mod's copy of `template_unit_fauna_hunt.xml` gives every huntable animal a
+`WildGame` component (Cap, Range, BirthRate, optional Migration/Distance) and
+the copies of some `gaia/fauna_*` templates and of the elephant templates
+change it per species (the infant elephant has none). `WildGameManager`, a
+system component, settles the map once a minute: births where a herd's range
+holds fewer than its limit, up to one and a half times each species' head at
+the start over the whole map; stragglers walking back to their herd; and
+every three minutes the migrating herds walking on together. Its file
+comment gives the rules. Only live animals of Gaia carry the component:
+carcasses and every player's animals are other templates.
+
+The skittish animals (deer, horses, gazelles, rabbits) run three and a half
+times their walk and flee 40 m beyond their attacker
+(`template_unit_fauna_hunt_skittish.xml`): a deer runs as fast as a Bowman,
+so that a man hunting it chases after every blow, and a dog, faster,
+catches it. Their vision stays 0, as in 0 A.D.: with a sight of 20 m
+(fleeing whoever comes near), a Bowman alone killed no deer in 150 s of the
+hunting scenario. The boar is big game that fights back
+(`gaia/fauna_boar.xml`).
 
 ### Upgrade steps (`simulation/components/UpgradeSteps.js`)
 
@@ -1114,8 +1138,8 @@ changed files are in the mod: `_petrabot.js`, `attackManager.js`,
 `NEOLITHIC`), `neolithic.js`, which holds the civilisation-specific code,
 `neolithicHerders.js`, which it calls for a herding civilisation without
 fields and for mobile dropsites, `neolithicUnits.js`, which trains and leads
-the units with a mechanic of their own, `neolithicLand.js`, fields, and
-`neolithicFire.js` (fire, below):
+the units with a mechanic of their own, `neolithicLand.js`, fields and wild
+game, and `neolithicFire.js` (fire, below):
 
 - **Roles.** Petra asks for buildings by vanilla template name
   (`structures/{civ}/house`); `ROLES` maps them to each civilisation's own.
@@ -1357,7 +1381,7 @@ the units with a mechanic of their own, `neolithicLand.js`, fields, and
   `wagons` entry with a `class` (Cucuteni–Trypillia's Work sledge, class
   `Sledge`) parks that vehicle as the Ox wagons are parked, once its
   technology is researched.
-- **Fields** (`neolithicLand.js`). A field holds one worker, and
+- **Fields and game** (`neolithicLand.js`). A field holds one worker, and
   Petra kept one or two field foundations at a time, enough when a field held
   five: its farmers waited for fields. While the food gatherers who can farm
   outnumber the places on fields and foundations, up to three more fields are
@@ -1368,7 +1392,13 @@ the units with a mechanic of their own, `neolithicLand.js`, fields, and
   planned among the fields that lie more than 50 m from every food dropsite,
   once three of them are within 45 m of one another (`outlyingFarmsteads`;
   Petra itself builds a single farmstead), so that the stores follow the
-  fields outward.
+  fields outward. Petra's hunters, gatherers and dogs leave the last two head
+  of a herd alone, so that it breeds again (`isBreedingPair`); a hunter that
+  the engine moves on to one of them is stopped and given other game. A hunting camp
+  (the farmstead role) is planned by the richest herd within 260 m of a
+  centre, in own territory and more than 70 m from every food dropsite, once
+  it holds 600 meat (twice that for a herd that moves away), while two
+  hunters are out, at most every two minutes (`manageHunting`).
 - **Strategy.** Secondary centres are planted by flint (`headquarters.js`),
   and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`); a
   `CIVS` entry's `phasePopulation` replaces the factors of the Phase 2
