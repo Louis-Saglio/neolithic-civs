@@ -61,6 +61,7 @@ civilisation code (`lbk_`).
 | `tools/play.sh [--quick]` | Starts 0 A.D. with the mod (`--quick`: autostart against Petra). |
 | `tools/run.py` | Runs a game headless (or `--visual`) with the harness and reports; `--help` lists the options. |
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
+| `tools/unit_space.py [--civs ...]` | Weighs the playable civilisations' units from their merged templates, without a game (section Weighing units). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
 | `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins), and likewise on the mod's own binary models with the variant files the actor names (the mantles); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia, Yamnaya and Cardial (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every building of these civilisations has at most ten research buttons, the number 0 A.D.'s research panel draws (a technology that supersedes another of the list shares its button; the panel drops the rest silently); no technology or aura joins classes with `+` in an `affects` (0 A.D. splits it on spaces only, so such a modification changes nothing); every loading-screen tip names only the mod's own text and image (512 x 512). |
 | `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path, and copies 0 A.D.'s fish cursor for shellfish; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
@@ -150,6 +151,36 @@ soldiers, champions and dogs and half its workers at that minute, sets its
 stores to 300 food and 300 wood and disables the listed templates for
 player 1, for comparing rebuilds; a
 `[NEOLITHIC-COMEBACK] {json}` line marks it.
+
+### Weighing units
+
+`tools/unit_space.py` turns each unit of the playable civilisations (heroes,
+ships and ranks other than basic left out) into numbers read from its merged
+template, and prints Markdown tables:
+
+- **Dominance within a role**: fighters on health against hack and pierce
+  and damage per second, per 100 resources, range, speed, and health times
+  damage per population; workers on each gathering rate and the build rate
+  per 100 resources. A unit is listed with the units of its civilisation that
+  are at least as good on every dimension (dominated) and the dimensions where
+  it leads (its niche).
+- **Fights**: a matrix of every fighter against every other at equal cost
+  (1000 resources a side) and at equal population (20), from Lanchester's
+  square law on health after resistance and damage per second, with the
+  shorter reach taking missiles while it walks the range gap, a ranged-only
+  unit keeping 30 % of its damage in contact, dogs' holds and smaller targets.
+  From it: the share of the matrix that is one scale of strength rather than
+  counters (its transitive part, r_i − r_j with r the row means), the army
+  mix no opponent can exploit (the zero-sum game's equilibrium, by
+  multiplicative weights), and the value of that game between each pair of
+  civilisations' armies.
+
+The fight model is first order: no pathing, crowding or AI. `--check
+FIGHTS LOG...` compares it with scripted fights: a `--fights` list and the
+stdout of its runs; it agreed with the engine's winner in 78 of 108 decided
+fights of the wave-1 counter and champion lists, which include fights
+the engine itself splits between seats. Every computation is in O(units²)
+(about 60 units) and takes a few seconds.
 
 `--validate` creates one entity of every template of the mod and researches
 every technology of the mod for player 1 at the start: a schema error, a

@@ -103,6 +103,13 @@
 
 ### Added
 
+- `tools/unit_space.py` weighs the playable civilisations' units from their
+  templates, without a game: dominance within a role, a fight matrix at equal
+  cost and population, its share of counters, the unexploitable army mix and
+  the civilisations' armies against each other. Its template merge (from
+  `tools/check_assets.py`) now applies `op="add"`/`"mul"` and token lists as
+  0 A.D. does.
+
 - Fire: every soldier carries a torch and sets fire to buildings, slowly and
   only while nobody hurts him; a burning building shows flames. Ordered to
   attack a building, a soldier uses whatever hurts it most: the torch on

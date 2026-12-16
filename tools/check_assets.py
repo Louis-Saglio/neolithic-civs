@@ -93,9 +93,27 @@ def merge(base: ET.Element, layer: ET.Element) -> None:
             base.append(ET.fromstring(ET.tostring(child)))
             continue
         if child.text and child.text.strip():
-            existing.text = child.text
+            op = child.get("op")
+            tokens = "tokens" in (child.get("datatype"), existing.get("datatype"))
+            if op in ("add", "mul", "mul_round") and existing.text and existing.text.strip():
+                old, value = float(existing.text), float(child.text)
+                new = old + value if op == "add" else old * value
+                existing.text = str(round(new) if op == "mul_round" else round(new, 4))
+            elif tokens:
+                # Token lists: a token adds itself, "-token" removes one (CParamNode::ApplyLayer).
+                words = (existing.text or "").split()
+                for word in child.text.split():
+                    if word.startswith("-"):
+                        words = [w for w in words if w != word[1:]]
+                    elif word not in words:
+                        words.append(word)
+                existing.text = " ".join(words)
+            else:
+                existing.text = child.text
         # Attributes of a layer override the parent's (an Obstruction's Static width and depth).
-        existing.attrib.update({k: v for k, v in child.attrib.items() if k not in ("replace", "filtered", "merge")})
+        existing.attrib.update(
+            {k: v for k, v in child.attrib.items() if k not in ("replace", "filtered", "merge", "op")}
+        )
         merge(existing, child)
 
 
