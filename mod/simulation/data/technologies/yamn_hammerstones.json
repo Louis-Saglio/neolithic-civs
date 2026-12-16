@@ -2,8 +2,8 @@
 	"genericName": "Hammerstones and drills",
 	"description": "Hammerstones, drills and piercers.",
 	"cost": {
-		"food": 250,
-		"wood": 150
+		"food": 100,
+		"wood": 50
 	},
 	"supersedes": "yamn_bifacial_knapping",
 	"requirements": {
@@ -22,11 +22,11 @@
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Bifacial knapping.",
 	"icon": "yamn/hammerstones.png",
 	"researchTime": 60,
-	"tooltip": "Workers +15 % flint gather rate.",
+	"tooltip": "Flint gather rate +25 %.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/metal.ore",
-			"multiply": 1.15
+			"multiply": 1.25
 		}
 	],
 	"affects": [

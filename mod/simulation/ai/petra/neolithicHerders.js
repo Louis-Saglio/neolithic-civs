@@ -18,7 +18,7 @@ import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
  *  - wagonCamp: template of a secondary centre built in own territory only;
  *  - kurgans: { template, perPhase: [wanted in phase 1, 2, 3] };
  *  - earlyForge: population from which the forge is built in Phase 1;
- *  - keyTechs: [[technology, phase, population]...].
+ *  - keyTechs: [[technology, phase, population, head of Cattle (optional)]...].
  * The state (parked wagons, retry times) lives in the manager and is
  * serialised with it. Nothing here changes the game.
  */
@@ -451,7 +451,8 @@ export function buildEarlyForge(gameState, queues, civ)
 /**
  * Technologies Petra's research manager does not value (housing on wagons,
  * milk, horses, the herd limit, the ditch): one at a time, from its phase and
- * population.
+ * population, and for a milk technology (optional fourth number) from a
+ * number of head of Cattle, below which it does not repay its price.
  */
 export function researchKeyTechs(gameState, queues, civ)
 {
@@ -459,9 +460,10 @@ export function researchKeyTechs(gameState, queues, civ)
 		return;
 	const phase = gameState.currentPhase();
 	const population = gameState.getPopulation();
-	for (const [tech, techPhase, techPopulation] of civ.keyTechs)
+	const cattle = gameState.getEntityCounts().Cattle || 0;
+	for (const [tech, techPhase, techPopulation, techCattle = 0] of civ.keyTechs)
 	{
-		if (techPhase > phase || techPopulation > population || gameState.isResearched(tech) ||
+		if (techPhase > phase || techPopulation > population || techCattle > cattle || gameState.isResearched(tech) ||
 			gameState.isResearching(tech) || !gameState.canResearch(tech))
 			continue;
 		queues.minorTech.addPlan(new ResearchPlan(gameState, tech));

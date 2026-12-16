@@ -31,6 +31,20 @@
   beside its soldiers (more when at peace or when soldiers stand idle),
   trains club soldiers to rebuild after a defeat, keeps Herd dogs at home
   against enemy dogs and raids with Cardial Pack dogs.
+- Yamnaya technologies reworked. Gathering comes in lines, one tier per
+  phase, each priced to repay itself in 3 to 5 minutes: meat (*Hunting on
+  the steppe* now also speeds the Herders' butchering, *Large flint bifaces*),
+  milk (*Milking*, *Soured milk and cheese*, *Mare's milk*, each requiring the
+  one before), wood (*Sleeved copper axes* is the third tier), stone
+  (*Kargaly ore* in Phase 1, then *Cromlechs and ditches* and *Stone
+  foundations*, which no longer raise kurgan territory and building health)
+  and flint. Weapon technologies are per weapon: arrowheads +20 % for
+  Archers, *Drilled axe-hammers* and *Tanged copper daggers* for Axe-hammer
+  warriors, *Large flint bifaces* for Dart throwers, *Porphyrite maces* (now
+  Phase 3) for Mace-bearers. The hides protect champions and heroes too.
+  *Plateau kurgans* widens kurgan territory instead of their health; *Feasts
+  for outside guests* shortens the training of basic soldiers instead of
+  cutting their food cost.
 
 ### Added
 

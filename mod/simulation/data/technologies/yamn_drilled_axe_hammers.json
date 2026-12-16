@@ -3,7 +3,7 @@
 	"description": "Polished stone axe-hammers drilled for the haft, read as weapons.",
 	"cost": {
 		"food": 150,
-		"stone": 50
+		"stone": 75
 	},
 	"requirements": {
 		"all": [
@@ -17,23 +17,15 @@
 	},
 	"icon": "yamn/drilled_axe_hammers.png",
 	"researchTime": 40,
-	"tooltip": "Melee basic soldiers +15 % attack.",
+	"tooltip": "Axe-hammer warriors +20 % hack attack.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",
-			"multiply": 1.15
-		},
-		{
-			"value": "Attack/Melee/Damage/Pierce",
-			"multiply": 1.15
-		},
-		{
-			"value": "Attack/Melee/Damage/Crush",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"CitizenSoldier Melee"
+		"CitizenSoldier Axeman"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

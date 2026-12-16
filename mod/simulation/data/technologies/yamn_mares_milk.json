@@ -5,10 +5,14 @@
 		"food": 600,
 		"wood": 200
 	},
+	"supersedes": "yamn_soured_milk",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_soured_milk"
 			},
 			{
 				"tech": "yamn_horse_keeping"
@@ -18,7 +22,7 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Central place. Requires Horse keeping.",
+	"requirementsTooltip": "Unlocked in Central place. Requires Soured milk and cheese, Horse keeping.",
 	"icon": "yamn/mares_milk.png",
 	"researchTime": 80,
 	"tooltip": "Horses give milk: 1.5 food per 5 s.",

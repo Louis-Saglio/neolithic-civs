@@ -21,17 +21,17 @@
 	"requirementsTooltip": "Unlocked in Seasonal round. Requires Smelting and bivalve moulds.",
 	"icon": "yamn/copper_daggers.png",
 	"researchTime": 60,
-	"tooltip": "Melee basic soldiers +1 hack attack; champions +10 % hack attack.",
+	"tooltip": "Axe-hammer warriors +1 hack attack (a copper dagger at the belt); Dagger bearers +15 % hack attack.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",
 			"add": 1,
-			"affects": "CitizenSoldier Melee"
+			"affects": "CitizenSoldier Axeman"
 		},
 		{
 			"value": "Attack/Melee/Damage/Hack",
-			"multiply": 1.1,
-			"affects": "Champion"
+			"multiply": 1.15,
+			"affects": "Champion Swordsman"
 		}
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

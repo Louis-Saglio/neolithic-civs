@@ -2,13 +2,17 @@
 	"genericName": "Sleeved copper axes",
 	"description": "Single-bladed sleeved shaft-hole axes cast in two-piece moulds.",
 	"cost": {
-		"food": 500,
-		"stone": 300
+		"food": 250,
+		"stone": 150
 	},
+	"supersedes": "yamn_drawknives",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
+			},
+			{
+				"tech": "yamn_drawknives"
 			},
 			{
 				"tech": "yamn_smelting"
@@ -18,25 +22,20 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Central place. Requires Smelting and bivalve moulds.",
+	"requirementsTooltip": "Unlocked in Central place. Requires Drawknives and spokeshaves, Smelting and bivalve moulds.",
 	"icon": "yamn/sleeved_axes.png",
 	"researchTime": 80,
-	"tooltip": "Axe-hammer warriors +10 % hack attack; Copper-axe warriors +15 % hack attack; Workers +10 % wood gather rate.",
+	"tooltip": "Wood gather rate +25 %; Copper-axe warriors +15 % hack attack.",
 	"modifications": [
 		{
-			"value": "Attack/Melee/Damage/Hack",
-			"multiply": 1.1,
-			"affects": "CitizenSoldier Maceman"
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.25,
+			"affects": "Worker"
 		},
 		{
 			"value": "Attack/Melee/Damage/Hack",
 			"multiply": 1.15,
 			"affects": "Champion Axeman"
-		},
-		{
-			"value": "ResourceGatherer/Rates/wood.tree",
-			"multiply": 1.1,
-			"affects": "Worker"
 		}
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"

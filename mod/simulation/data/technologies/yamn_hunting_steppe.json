@@ -1,9 +1,9 @@
 {
 	"genericName": "Hunting on the steppe",
-	"description": "Hunting was a complementary source of meat (Kaiser).",
+	"description": "Hunting was a complementary source of meat (Kaiser); the herds gave the rest.",
 	"cost": {
-		"food": 150,
-		"wood": 50
+		"food": 200,
+		"wood": 150
 	},
 	"requirements": {
 		"all": [
@@ -17,18 +17,15 @@
 	},
 	"icon": "yamn/hunting_steppe.png",
 	"researchTime": 40,
-	"tooltip": "Basic soldiers +25 % meat gather rate; Archers +10 % vision.",
+	"tooltip": "Meat gather rate +20 % (Herders butchering the herd, soldiers hunting).",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/food.meat",
-			"multiply": 1.25,
-			"affects": "CitizenSoldier"
-		},
-		{
-			"value": "Vision/Range",
-			"multiply": 1.1,
-			"affects": "Archer"
+			"multiply": 1.2
 		}
+	],
+	"affects": [
+		"Worker"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

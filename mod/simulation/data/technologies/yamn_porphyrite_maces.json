@@ -8,7 +8,7 @@
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_town"
+				"tech": "phase_city"
 			},
 			{
 				"tech": "yamn_caucasian_exchange"
@@ -18,18 +18,18 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Seasonal round. Requires Caucasian exchange.",
+	"requirementsTooltip": "Unlocked in Central place. Requires Caucasian exchange.",
 	"icon": "yamn/porphyrite_maces.png",
-	"researchTime": 60,
-	"tooltip": "Axe-hammer warriors and Mace-bearers +15 % crush attack.",
+	"researchTime": 80,
+	"tooltip": "Mace-bearers +20 % crush attack.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Crush",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Maceman"
+		"Champion Maceman"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

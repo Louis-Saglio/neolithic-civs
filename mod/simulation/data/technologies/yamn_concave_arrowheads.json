@@ -3,7 +3,7 @@
 	"description": "Triangular arrowheads with a concave base: 97 of them in North Pontic graves.",
 	"cost": {
 		"food": 150,
-		"metal": 50
+		"metal": 75
 	},
 	"requirements": {
 		"all": [
@@ -17,11 +17,11 @@
 	},
 	"icon": "yamn/concave_arrowheads.png",
 	"researchTime": 40,
-	"tooltip": "Archers and Chief's bowmen +15 % pierce attack.",
+	"tooltip": "Archers +20 % pierce attack.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [

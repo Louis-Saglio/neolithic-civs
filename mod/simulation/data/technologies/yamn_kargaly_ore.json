@@ -2,27 +2,26 @@
 	"genericName": "Kargaly ore",
 	"description": "Malachite and azurite from the Kargaly mines, a Yamnaya mining pit with Yamnaya-era dates; ore mortars and crushing hammers.",
 	"cost": {
-		"food": 250,
-		"wood": 150
+		"food": 50,
+		"wood": 50
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_town"
+				"tech": "phase_village"
 			},
 			{
 				"civ": "yamn"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Seasonal round.",
 	"icon": "yamn/kargaly_ore.png",
-	"researchTime": 60,
-	"tooltip": "Workers +20 % stone gather rate.",
+	"researchTime": 40,
+	"tooltip": "Stone gather rate +25 %.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/stone.rock",
-			"multiply": 1.2
+			"multiply": 1.25
 		}
 	],
 	"affects": [

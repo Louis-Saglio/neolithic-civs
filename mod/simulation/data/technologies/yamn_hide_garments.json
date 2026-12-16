@@ -17,7 +17,7 @@
 	},
 	"icon": "yamn/hide_garments.png",
 	"researchTime": 40,
-	"tooltip": "Basic soldiers +1 hack and +1 pierce resistance.",
+	"tooltip": "Soldiers, champions and heroes +1 hack and +1 pierce resistance.",
 	"modifications": [
 		{
 			"value": "Resistance/Entity/Damage/Hack",
@@ -29,7 +29,7 @@
 		}
 	],
 	"affects": [
-		"CitizenSoldier"
+		"Soldier"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

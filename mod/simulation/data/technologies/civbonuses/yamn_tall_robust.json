@@ -13,7 +13,7 @@
 		]
 	},
 	"icon": "yamn/tall_robust.png",
-	"tooltip": "Herders and citizen-soldiers +10 % health.",
+	"tooltip": "Herders and basic soldiers +10 % health.",
 	"modifications": [
 		{
 			"value": "Health/Max",

@@ -3,7 +3,7 @@
 	"description": "Large flint bifaces: knives, daggers and dart heads.",
 	"cost": {
 		"food": 100,
-		"wood": 100
+		"wood": 50
 	},
 	"requirements": {
 		"all": [
@@ -17,11 +17,11 @@
 	},
 	"icon": "yamn/bifacial_knapping.png",
 	"researchTime": 40,
-	"tooltip": "Workers +15 % flint gather rate.",
+	"tooltip": "Flint gather rate +25 %.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/metal.ore",
-			"multiply": 1.15
+			"multiply": 1.25
 		}
 	],
 	"affects": [

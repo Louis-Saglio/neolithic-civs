@@ -18,15 +18,15 @@
 	"requirementsTooltip": "Unlocked in Seasonal round.",
 	"icon": "yamn/plateau_kurgans.png",
 	"researchTime": 60,
-	"tooltip": "Kurgans +30 % vision and +20 % health.",
+	"tooltip": "Kurgans +25 % territory radius and +30 % vision.",
 	"modifications": [
+		{
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.25
+		},
 		{
 			"value": "Vision/Range",
 			"multiply": 1.3
-		},
-		{
-			"value": "Health/Max",
-			"multiply": 1.2
 		}
 	],
 	"affects": [

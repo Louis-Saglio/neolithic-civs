@@ -128,8 +128,9 @@ const ROLES = {
  *  - largeField (optional): [template, technology]: the field Petra builds
  *    once the technology is researched (neolithicLand.js);
  *  - phasePopulation (optional): factors of Petra's phase-up populations;
- *  - keyTechs (optional): [technology, phase, population] researched one at
- *    a time once phase and population allow, for technologies Petra's own
+ *  - keyTechs (optional): [technology, phase, population, head of Cattle
+ *    (optional)] researched one at a time once phase, population and herd
+ *    allow, for technologies Petra's own
  *    research choice would leave out (neolithicHerders.js);
  *  - herd, wagons, wagonCamp, kurgans, earlyForge: herders without fields whose
  *    dropsites are wagons (neolithicHerders.js); a ditch may name the
@@ -195,16 +196,24 @@ const CIVS = {
 		"wagonCamp": "structures/yamn/wagon_camp",
 		"kurgans": { "template": "structures/yamn/kurgan", "perPhase": [0, 2, 3] },
 		"earlyForge": 20,
+		// Petra's own choice takes the wood, fruit, capacity and (from Phase 2)
+		// stone and flint ones; Kargaly ore is the Phase 1 stone one. Milk
+		// technologies wait for the Cattle that repay them.
 		"keyTechs": [
 			["yamn_hunting_steppe", 1, 15],
 			["yamn_stockbreeding", 1, 20],
-			["yamn_milking", 1, 25],
-			["yamn_mat_tilts", 1, 35],
-			["yamn_hide_sacks", 1, 45],
+			["yamn_mat_tilts", 1, 30],
+			["yamn_kargaly_ore", 1, 30],
+			["yamn_concave_arrowheads", 1, 35],
+			["yamn_milking", 1, 0, 10],
+			["yamn_hide_garments", 1, 45],
 			["yamn_large_bifaces", 2, 0],
 			["yamn_horse_keeping", 2, 0],
+			["yamn_tanged_arrowheads", 2, 0],
+			["yamn_soured_milk", 2, 0, 20],
+			["yamn_drilled_axe_hammers", 2, 0],
+			["yamn_layered_hides", 2, 60],
 			["yamn_fortification_ditches", 2, 60],
-			["yamn_soured_milk", 2, 70],
 			["yamn_great_herds", 3, 0],
 			["yamn_mares_milk", 3, 0]
 		],

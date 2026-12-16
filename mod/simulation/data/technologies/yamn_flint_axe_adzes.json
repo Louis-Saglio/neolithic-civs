@@ -2,7 +2,7 @@
 	"genericName": "Ground flint axe-adzes",
 	"description": "Ground flint axe-adzes in the tool kits.",
 	"cost": {
-		"food": 100,
+		"food": 150,
 		"wood": 100
 	},
 	"requirements": {
@@ -17,7 +17,7 @@
 	},
 	"icon": "yamn/flint_axe_adzes.png",
 	"researchTime": 40,
-	"tooltip": "Workers +25 % wood gather rate.",
+	"tooltip": "Wood gather rate +25 %.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/wood.tree",

@@ -2,7 +2,7 @@
 <!--
   Cattle: the kept animal of the cores (template_core_cow; section 5), better milkers than the
   farmers' (2.5 food every 5 s, the core 2): without fields, the herd is the Yamnaya's food
-  economy. Milking and Soured milk and cheese raise it to 3.6 food every 5 s.
+  economy. Milking and Soured milk and cheese raise it to 3.5 food every 5 s.
 -->
 <Entity parent="template_core_cow">
   <Identity>

@@ -165,119 +165,151 @@ vanilla.
 
 ## 6. Technologies
 
-Costs are in the usual 0 A.D. range for their phase; the table gives the effect
-and basis. "Ph" is the phase. Vanilla files reused as patterns are named.
+Each technology starts from what can change a game ([DESIGN](../DESIGN.md),
+"Technologies"); its name comes from the dossier. "Ph" is the phase.
+
+**Gathering.** One line per resource, a tier per phase, each tier requiring
+the one before. The Yamnaya gather no grain: their food lines are meat
+(Herders butchering the herd, soldiers hunting), milk (the herd's own
+income, without workers) and the herd itself. Wood and stone have three
+tiers; flint two, since the late weapons are copper and the dossier shows no
+later flint work. A tier is priced to repay itself in 3 to 5 minutes with the
+gatherers Petra has on that resource in that phase (two 30-minute games;
+Phase 1: 11 on meat, 12 on wood, 5 on stone, 2 on flint, 4 on fruit; Phase 2:
+17 on meat, 12 on wood, 10 on stone, 8 on flint, about 30 head of Cattle),
+the meat ones a little faster, so that a Yamnaya player buys his food first.
+Payback is the price over the extra income, each gatherer's income being
+C / (C / rate + 2 d / v) (capacity C 10, walk speed v 9 m/s, d the walk to the
+dropsite: 8 m for a Sheep at its pen, 20 to 30 m for trees and mines with
+wagons).
+
+| Line | Phase 1 | Phase 2 | Phase 3 |
+|---|---|---|---|
+| Meat | *Hunting on the steppe* | *Large flint bifaces* | — (milk and the herd) |
+| Milk | *Milking* | *Soured milk and cheese* | *Mare's milk* |
+| Herd | *Stockbreeding* | *Horse keeping* | *Great herds* |
+| Wood | *Ground flint axe-adzes* | *Drawknives and spokeshaves* | *Sleeved copper axes* |
+| Stone | *Kargaly ore* | *Cromlechs and ditches* | *Stone foundations* |
+| Flint | *Bifacial knapping* | *Hammerstones and drills* | — |
+
+**Soldiers.** Rank technologies at the Feasting ground; weapon technologies
+per weapon at the Smith's hearth (the arrowheads beside the archers' ranks);
+the two hide technologies for every soldier at the Valley camp. A weapon
+technology's worth is the army it adds: +20 % damage is worth √1.2 ≈ 1.095
+times the units it upgrades (DESIGN's first-order fight value), so it repays
+its price once about ten times the price in that soldier is in the field.
 
 ### Valley camp
 
-| Technology | Ph | Effect | Basis |
-|---|---|---|---|
-| Seasonal round | 1→2 | Phase 2 (vanilla phase effects) | §5 |
-| Central place | 2→3 | Phase 3 (vanilla phase effects) | §3 |
-| Goosefoot and amaranth | 1 | Fruit gather +30 % for Herders (as Cucuteni–Trypillia's fruit technology) | §5 (Anthony proposes wild goosefoot and amaranth were eaten) |
-| Doweled plank wheels | 1 | Ox wagons −25 % train time, +20 % HP | §6 (two- or three-plank doweled wheels) |
-| Painted mat tilts | 1 | Ox wagons become Tilt wagons, +5 pop (pattern: vanilla `wagon_trains`) | §6 (painted reed mats as wagon tilts), §8 |
-| Ox teams | 2 | Ox wagons and Trade wagons +15 % speed | §8 (oxen inferred, hypothesis) |
-| Wagon households | 2 | Tilt wagons train Herders | §8 (Anthony: eastern Yamnaya "spent much of their lives in wagons") |
-| Fortification ditches | 2 | Unlocks Ditch and bank | §3 |
-| Hide garments | 1 | Citizen-soldiers +1 hack, +1 pierce resistance | §4 (hides; clothing not preserved, hypothesis) |
-| Layered hides and furs | 2 | Citizen-soldiers +1 hack, +1 pierce resistance. **No third level** (vanilla has three) | §4 (hypothesis) |
+| Technology | Ph | Cost | Effect | Worth | Basis |
+|---|---|---|---|---|---|
+| Seasonal round | 1→2 | 500 food, 350 wood | Phase 2 (vanilla phase effects) | | §5 |
+| Central place | 2→3 | 300 food, 400 stone, 400 flint | Phase 3 (vanilla phase effects) | | §3 |
+| Goosefoot and amaranth | 1 | 100 food, 50 wood | Herders +30 % fruit gather rate | 4 on berries: +0.63 food/s, 4.0 min | §5 (Anthony proposes wild goosefoot and amaranth were eaten) |
+| Doweled plank wheels | 1 | 100 food, 100 wood | Ox wagons −25 % training time, +20 % health | | §6 (two- or three-plank doweled wheels) |
+| Painted mat tilts | 1 | 150 food, 150 wood | Ox wagons become Tilt wagons, +5 population (pattern: vanilla `wagon_trains`) | | §6 (painted reed mats as wagon tilts), §8 |
+| Ox teams | 2 | 300 food, 150 wood | Ox wagons and Trade wagons +15 % walk speed | | §8 (oxen inferred, hypothesis) |
+| Wagon households | 2 | 300 food, 200 wood | Tilt wagons train Herders | | §8 (Anthony: eastern Yamnaya "spent much of their lives in wagons") |
+| Fortification ditches | 2 | 200 food, 100 wood | Unlocks the Ditch and bank | | §3 |
+| Hide garments | 1 | 200 food, 50 wood | Soldiers, champions and heroes +1 hack and +1 pierce resistance | an arrow does 10 % less: about +5 % army | §4 (hides; clothing not preserved, hypothesis) |
+| Layered hides and furs | 2 | 400 food, 100 wood | The same again (requires *Hide garments*, whose place it takes in the panel). **No third level** | as above | §4 (hypothesis) |
 
-Hides are worked in the camp, by the households that wear them.
+Hides are worked in the camp, by the households that wear them, and every
+warrior wears them: clothing is not a weapon's line.
 
 ### Stock pen
 
-| Technology | Ph | Effect | Basis |
-|---|---|---|---|
-| Milking | 1 | Cattle milk +0.5 (3 food per 5 s): the first dairy technology of every civilisation of the mod, here in phase 1 | §5 (milk proteins in 15 of 16 EBA individuals) |
-| Stockbreeding | 1 | Animals −25 % training time (vanilla `gather_animals_stockbreeding`) | §5 |
-| Herding dogs | 1 | Domestic animals within 20 m of a Herd dog +25 % walk speed; Herd dogs +2 hack resistance | §5 (dogs); herding use hypothesis |
-| Hide sacks | 1 | Workers +5 capacity for every resource (pattern: `gather_wicker_baskets`) | §4 (hides from the herds); sacks hypothesis |
-| Horse keeping | 2 | Horses trainable at the pen | §5, §8 |
-| Soured milk and cheese | 2 | Cattle milk +20 % (3.6 food per 5 s with *Milking*), which keeps the herders ahead in milk per head (the farmers' best is 2.5) | §5 (processed products likely because lactase persistence was rare) |
-| Mare's milk | 3 | Horses give milk, 1.5 food per 5 s | §5 (horse milk proteins, Krivyanskiy 9) |
-| Great herds | 3 | Herd limit one head per 2 population (from 2.5) | §3 (≥1627 cattle at Mikhailovka) |
+| Technology | Ph | Cost | Effect | Worth | Basis |
+|---|---|---|---|---|---|
+| Milking | 1 | 200 food, 100 wood | Cattle +0.5 milk (2.5 → 3 food per 5 s): the first dairy technology of every civilisation of the mod, here in Phase 1 | +0.1 food/s a head: 5.0 min with 10 head, 3.3 with 15 | §5 (milk proteins in 15 of 16 EBA individuals) |
+| Soured milk and cheese | 2 | 450 food, 200 wood | Cattle +20 % milk (3.5 food per 5 s with *Milking*: 0.7 food/s a head, the farmers' best 0.5); requires *Milking*, whose place it takes | +0.1 food/s a head: 3.6 min with 30 head | §5 (processed products likely because lactase persistence was rare) |
+| Mare's milk | 3 | 600 food, 200 wood | Horses give milk, 1.5 food per 5 s; requires *Soured milk and cheese*, whose place it takes, and *Horse keeping* | +0.3 food/s a Horse: 3.7 min with 12 | §5 (horse milk proteins, Krivyanskiy 9) |
+| Stockbreeding | 1 | 100 food | Animals −25 % training time (vanilla `gather_animals_stockbreeding`): a pen raises a Sheep every 15 s instead of 20 | a pen's 7.5 food/s of Sheep becomes 10 | §5 |
+| Herding dogs | 1 | 100 food, 50 wood | Domestic animals within 20 m of a Herd dog +25 % walk speed; Herd dogs +2 hack resistance | | §5 (dogs); herding use hypothesis |
+| Hide sacks | 1 | 150 food, 100 wood | Workers +5 capacity for every resource (pattern: `gather_wicker_baskets`) | 11 butchering, 12 on wood, 5 on stone: +1.4/s, 3 min | §4 (hides from the herds); sacks hypothesis |
+| Horse keeping | 2 | 300 food, 150 wood | Horses trainable at the pen | | §5, §8 |
+| Great herds | 3 | 600 food, 300 wood | Herd limit one head per 2 population (from 2.5) | at 150 population, 15 more head: +10 food/s of milk once bought | §3 (≥1627 cattle at Mikhailovka) |
 
 ### Feasting ground
 
-| Technology | Ph | Effect | Basis |
-|---|---|---|---|
-| Hunting on the steppe | 1 | Citizen-soldiers +25 % meat gather rate; Archers +10 % vision | §5 (hunting a complementary source, Kaiser) |
-| Chiefs' feasts | 2 | Faster batch training at the Feasting ground (vanilla `barracks_batch_training`: batch time exponent −0.1) | §2, §3 (Anthony's sponsored feasts) |
-| Feasts for outside guests | 3 | Citizen-soldiers −15 % food cost | §3 (bone deposit read as feasting for guests) |
-| Concave-based arrowheads | 1 | Archers and Chief's bowmen +15 % pierce | §6, §7 |
-| Tanged arrowheads | 2 | Archers and Chief's bowmen +15 % pierce | §7 (tanged variants) |
-| Arrowmakers' kits | 2 | Archers trained at the Advanced rank (600 food, 400 flint) | §7 (arrowmakers' manufacture kits in graves) |
-| Chiefs' archers | 3 | Archers trained at the Elite rank (1000 food, 600 flint; replaces the above) | §2 (chiefs who sponsored feasts, Anthony); a following of archers is a *hypothesis* |
-| Feasting contests | 2 | Axe-hammer warriors trained at the Advanced rank (600 food, 400 stone) | §2, §3 (Anthony's feasts); contests are a *hypothesis* |
-| Men of forty | 3 | Axe-hammer warriors trained at the Elite rank (1000 food, 600 stone; replaces the above) | §7 (axe-hammers and axe-adzes with men aged 40–50, read as weapons) |
-| Plateau pastures | 2 | Staff herders trained at the Advanced rank (400 food, 300 wood) | §5 (summer pastures 15–50 km from the valley) |
-| Crooks on the stelae | 3 | Staff herders trained at the Elite rank (700 food, 400 wood; replaces the above) | §4, §9 (crooks on the stelae; attribution not secure) |
-| Grave dart heads | 2 | Dart throwers trained at the Advanced rank (600 food, 400 flint) | §7 (24 dart heads among the large bifaces in graves) |
-| Youth bands | 3 | Dart throwers trained at the Elite rank (1000 food, 600 flint; replaces the above) | §7: bands of young warriors (Kristiansen and colleagues), against which Furholt finds no remarkable trauma: **debated** |
+| Technology | Ph | Cost | Effect | Worth | Basis |
+|---|---|---|---|---|---|
+| Hunting on the steppe | 1 | 200 food, 150 wood | Meat gather rate +20 %: Herders butchering the herd, soldiers hunting | 11 butchering Sheep: +1.8 food/s, 3.3 min (hunters add a little) | §5 (hunting a complementary source, Kaiser; meat from the herds) |
+| Chiefs' feasts | 2 | 400 food | Faster batch training at the Feasting ground (vanilla `barracks_batch_training`: batch time exponent −0.1) | | §2, §3 (Anthony's sponsored feasts) |
+| Feasts for outside guests | 3 | 400 food, 200 wood | Basic soldiers −20 % training time | | §3 (bone deposit read as feasting for guests; feasts drew followers, Anthony) |
+| Concave-based arrowheads | 1 | 150 food, 75 flint | Archers +20 % pierce attack | repays with about 24 Archers | §6, §7 |
+| Tanged arrowheads | 2 | 300 food, 150 flint | Archers +20 % pierce attack (requires *Concave-based arrowheads*, whose place it takes) | about 45 Archers | §7 (tanged variants) |
+| Arrowmakers' kits | 2 | 600 food, 400 flint | Archers trained at the Advanced rank | | §7 (arrowmakers' manufacture kits in graves) |
+| Chiefs' archers | 3 | 1000 food, 600 flint | Archers trained at the Elite rank (replaces the above) | | §2 (chiefs who sponsored feasts, Anthony); a following of archers is a *hypothesis* |
+| Feasting contests | 2 | 600 food, 400 stone | Axe-hammer warriors trained at the Advanced rank | | §2, §3 (Anthony's feasts); contests are a *hypothesis* |
+| Men of forty | 3 | 1000 food, 600 stone | Axe-hammer warriors trained at the Elite rank (replaces the above) | | §7 (axe-hammers and axe-adzes with men aged 40–50, read as weapons) |
+| Plateau pastures | 2 | 400 food, 300 wood | Staff herders trained at the Advanced rank | | §5 (summer pastures 15–50 km from the valley) |
+| Crooks on the stelae | 3 | 700 food, 400 wood | Staff herders trained at the Elite rank (replaces the above) | | §4, §9 (crooks on the stelae; attribution not secure) |
+| Grave dart heads | 2 | 600 food, 400 flint | Dart throwers trained at the Advanced rank | | §7 (24 dart heads among the large bifaces in graves) |
+| Youth bands | 3 | 1000 food, 600 flint | Dart throwers trained at the Elite rank (replaces the above) | | §7: bands of young warriors (Kristiansen and colleagues), against which Furholt finds no remarkable trauma: **debated** |
 
 The last eight are the rank technologies of every civilisation of the mod
 (prices, rank effects and mechanism: [cores.md](cores.md#rank-technologies)),
-one chain per citizen soldier, at the ground where the soldiers are made.
+one chain per basic soldier, at the ground where the soldiers are made.
 
 ### Smith's hearth
 
-| Technology | Ph | Effect | Basis |
-|---|---|---|---|
-| Ground flint axe-adzes | 1 | Wood gather +25 % | §6 (ground flint axe-adzes) |
-| Bifacial knapping | 1 | Flint gather +15 % | §6, §7 (large bifaces) |
-| Drilled axe-hammers | 1 | Melee citizen-soldiers +15 % attack | §6, §7 |
-| Drawknives and spokeshaves | 2 | Wood gather +25 % (requires *Ground flint axe-adzes*, whose place it takes in the panel) | §6 (drawknives, spokeshaves) |
-| Hammerstones and drills | 2 | Flint gather +15 % (requires *Bifacial knapping*, whose place it takes in the panel) | §6 (hammerstones, drills, piercers) |
-| Kargaly ore | 2 | Stone gather +20 % | §5 (Kargaly, a Yamnaya mining pit with Yamnaya-era dates; ore mortars and crushing hammers) |
-| Large flint bifaces | 2 | Dart throwers +20 % pierce; Herders +1 hack and +20 % meat gather rate (knife-daggers): the one technology that raises the Herder's staple | §7 (knife-daggers and dart heads) |
-| Smelting and bivalve moulds | 2 | Required by every copper technology; Smith's hearth −15 % research time | §6 (moulds, crucible, slag), §5 (Kargaly) |
-| Copper awls and chisels | 2 | Workers +15 % build rate | §6 (awls, chisels) |
-| Tanged copper daggers | 2 | Melee citizen-soldiers +1 hack; champions +10 % hack | §6, §7 |
-| Sleeved copper axes | 3 | Axe-hammer warriors +10 % hack; Copper-axe warriors +15 % hack; wood gather +10 % | §6, §7 |
-| Arsenical copper | 3 | Champions +10 % attack and +1 hack resistance; melee citizen-soldiers +1 hack (requires *Caucasian exchange*) | §2, §5, §11 (arsenical metal imported from the North Caucasus) |
+| Technology | Ph | Cost | Effect | Worth | Basis |
+|---|---|---|---|---|---|
+| Ground flint axe-adzes | 1 | 150 food, 100 wood | Wood gather rate +25 % | 12 on wood: +1.15 wood/s, 3.6 min | §6 (ground flint axe-adzes) |
+| Drawknives and spokeshaves | 2 | 150 food, 150 wood | Wood gather rate +25 % (requires *Ground flint axe-adzes*, whose place it takes) | 12 on wood: +1.1/s, 4.5 min | §6 (drawknives, spokeshaves) |
+| Sleeved copper axes | 3 | 250 food, 150 stone | Wood gather rate +25 %; Copper-axe warriors +15 % hack attack (requires *Drawknives and spokeshaves*, whose place it takes, and *Smelting and bivalve moulds*) | 15 on wood: +1.2/s, 5.4 min from the wood alone | §6, §7 |
+| Kargaly ore | 1 | 50 food, 50 wood | Stone gather rate +25 % | 5 on stone: +0.32/s, 5.2 min | §5 (Kargaly, a Yamnaya mining pit with Yamnaya-era dates; ore mortars and crushing hammers) |
+| Bifacial knapping | 1 | 100 food, 50 wood | Flint gather rate +25 % | 8 on flint (Phase 2): +0.47/s, 5.3 min; in Phase 1 few gather flint | §6, §7 (large bifaces) |
+| Hammerstones and drills | 2 | 100 food, 50 wood | Flint gather rate +25 % (requires *Bifacial knapping*, whose place it takes) | 8 on flint: +0.54/s, 4.6 min | §6 (hammerstones, drills, piercers) |
+| Large flint bifaces | 2 | 400 food, 150 flint | Meat gather rate +20 % (knife-daggers); Dart throwers +20 % pierce attack (dart heads); requires *Hunting on the steppe* | 17 butchering: +3.0 food/s, 3.0 min | §7 (24 knife-daggers and 24 dart heads among the large bifaces) |
+| Drilled axe-hammers | 1 | 150 food, 75 stone | Axe-hammer warriors +20 % hack attack | about 22 Axe-hammer warriors | §6, §7 |
+| Smelting and bivalve moulds | 2 | 300 food, 300 wood | Required by every copper technology; Smith's hearth −15 % research time | | §6 (moulds, crucible, slag), §5 (Kargaly) |
+| Copper awls and chisels | 2 | 250 food, 250 wood | Workers +15 % build rate | | §6 (awls, chisels) |
+| Tanged copper daggers | 2 | 300 food, 150 stone | Axe-hammer warriors +1 hack attack (a copper dagger at the belt, 7 → 8); Dagger bearers +15 % hack attack | | §6, §7 |
+| Arsenical copper | 3 | 600 food, 400 stone | Champions +10 % attack and +1 hack resistance; Axe-hammer warriors +1 hack attack (requires *Caucasian exchange*) | | §2, §5, §11 (arsenical metal imported from the North Caucasus) |
 
-The Smith's hearth keeps the flint, stone and copper work. A building's
-panel shows ten buttons (a technology that replaces another shares its
-button; `tools/check_assets.py` checks it): the arrowheads went to the
-Feasting ground, beside the archers' rank technologies; the hides to the
-Valley camp; the Porphyrite maces, made of a stone the Caucasian exchange
-brings, to the Exchange ground. With seventeen technologies here, the
-copper line could not be clicked.
+The Smith's hearth keeps the flint, stone and copper work and the weapons
+but the arrowheads, which went to the Feasting ground beside the archers'
+rank technologies; the hides went to the Valley camp, the Porphyrite maces,
+made of a stone the Caucasian exchange brings, to the Exchange ground. A
+building's panel shows ten buttons (a technology that replaces another
+shares its button; `tools/check_assets.py` checks it).
 
 ### Kurgan
 
-| Technology | Ph | Effect | Basis |
-|---|---|---|---|
-| Red ochre | 1 | Ritual elders +20 % heal rate; Kurgans heal garrisoned units +1 HP/s | §4, §9 |
-| Reused ancestral mounds | 2 | Kurgans −30 % build time | §9 (Revova 3, reuse of Eneolithic mounds) |
-| Cromlechs and ditches | 2 | Kurgan territory radius +25 % | §9 (ditches, stone circles, retaining walls) |
-| Carved stelae | 2 | Unlocks the Carved stela | §9 (attribution caution) |
-| Plateau kurgans | 2 | Kurgans +30 % vision and +20 % HP | §3, §4 (summer kurgan groups on the plateaus) |
-| Ancestor cult | 3 | Units within 30 m of a Kurgan +10 % attack | §9 (Anthony's hypothesis) |
+| Technology | Ph | Cost | Effect | Worth | Basis |
+|---|---|---|---|---|---|
+| Red ochre | 1 | 150 food, 50 stone | Ritual elders +20 % heal rate; Kurgans heal garrisoned units +1 health per second | | §4, §9 |
+| Reused ancestral mounds | 2 | 250 food, 100 wood | Kurgans −30 % build time | | §9 (Revova 3, reuse of Eneolithic mounds) |
+| Cromlechs and ditches | 2 | 150 food, 50 wood | Stone gather rate +25 % (requires *Kargaly ore*) | 10 on stone: +0.67/s, 5.0 min | §9 (ditches, stone circles and retaining walls round the mounds: stone dug and moved by the hundred) |
+| Carved stelae | 2 | 200 food, 200 stone | Unlocks the Carved stela | | §9 (attribution caution) |
+| Plateau kurgans | 2 | 250 food, 150 stone | Kurgans +25 % territory radius and +30 % vision | | §3, §4 (summer kurgan groups on the plateaus) |
+| Ancestor cult | 3 | 500 food, 300 stone | Units within 30 m of a Kurgan +10 % attack | | §9 (Anthony's hypothesis) |
 
 ### Exchange ground
 
-| Technology | Ph | Effect | Basis |
-|---|---|---|---|
-| Caucasian exchange | 2 | Trade gain +15 %; required by *Porphyrite maces* and *Arsenical copper* | §5 (Maikop/Novosvobodnaya contact, imports) |
-| Silver hair rings | 3 | Barter fees −10 % (buy prices −5 %, sell prices +5 %) | §4, §5 (silver rings in 42 graves, same silver as Usatovo) |
-| Wagon convoys | 3 | Trade wagons +25 % HP and +10 % speed | §8; hypothesis on use |
-| Porphyrite maces | 2 | Axe-hammer warriors and Mace-bearers +15 % crush (requires *Caucasian exchange*) | §5, §7 (Caucasian porphyrite, Kalmykia) |
+| Technology | Ph | Cost | Effect | Basis |
+|---|---|---|---|---|
+| Caucasian exchange | 2 | 300 food, 200 wood | Trade gain +15 %; required by *Porphyrite maces* and *Arsenical copper* | §5 (Maikop/Novosvobodnaya contact, imports) |
+| Silver hair rings | 3 | 400 food, 200 flint | Barter fees −10 % (buy prices −5 %, sell prices +5 %) | §4, §5 (silver rings in 42 graves, same silver as Usatovo) |
+| Wagon convoys | 3 | 400 food, 300 wood | Trade wagons +25 % health and +10 % walk speed | §8; hypothesis on use |
+| Porphyrite maces | 3 | 300 food, 200 stone | Mace-bearers +20 % crush attack (requires *Caucasian exchange*) | §5, §7 (Caucasian porphyrite, Kalmykia) |
 
 ### Walled central place
 
-| Technology | Ph | Effect | Basis |
-|---|---|---|---|
-| Stone foundations | 3 | Pit-houses, Valley camps and the Walled central place +25 % HP | §3 (stone foundations at Mikhailovka III) |
-| Chiefs' retinues | 3 | Champions −15 % training time | §2 (ranked society, chiefs); retinue hypothesis |
+| Technology | Ph | Cost | Effect | Worth | Basis |
+|---|---|---|---|---|---|
+| Stone foundations | 3 | 150 food, 100 wood | Stone gather rate +25 % (requires *Cromlechs and ditches*) | 12 on stone: +0.83/s, 5.0 min | §3 (stone foundations and dry-stone walls 2.5 m high at Mikhailovka III) |
+| Chiefs' retinues | 3 | 500 food, 200 flint | Champions −15 % training time | | §2 (ranked society, chiefs); retinue hypothesis |
 
 **Total: 55 technologies** (10 + 8 + 13 + 12 + 6 + 4 + 2, the two phase
 technologies included).
 
 Vanilla technologies deliberately left out: every farming technology (no
 field, §5, §11), the third armour level, every ship and siege technology,
-towers, stone walls.
+towers, stone walls. Left out by the direction on technologies: discounts on
+a unit's cost, and health of ordinary buildings.
 
 ## 7. Civilisation bonuses
 
@@ -285,17 +317,17 @@ towers, stone walls.
 |---|---|---|---|
 | **Herders, not farmers** | No field; Cattle from phase 1; a herd limit of one head of cattle per 2.5 population, horses beside it (6, +6 per Wagon camp); Sheep as the slaughter animal; Stock pens are food dropsites | §5, §13 trait 3 | Animals cost food and time and repay slowly (a Cow's milk repays it in 750 s); the herd stands in the open and dies or is taken in a raid; the limit follows the population, so a lost battle stops the herd's growth |
 | **Wagon dwellers** | The Ox wagon is the only dropsite outside the camps and the Stock pen; with *Painted mat tilts* each one houses 5 | §8, §13 trait 1 | Wagons are slow, soft to crush damage, cost food and wood per 5 pop at twice the price of a tent; a lost wagon removes its pop room |
-| **Tall and robust** | Herders and citizen-soldiers +10 % health | §4 (Volga Yamnaya "very tall and robust"; stature figure unverified) | Offsets the lack of shields and of the third armour level |
+| **Tall and robust** | Herders and basic soldiers +10 % health | §4 (Volga Yamnaya "very tall and robust"; stature figure unverified) | Offsets the lack of shields and of the third armour level |
 | **Ancestors' mounds** | Kurgans root their own territory (they keep it when cut off from a camp) and heal garrisoned units | §9, §13 trait 2 | Kurgans are limited by camps, can only be built in own territory, and can be destroyed |
 
 **Expected economy, per food worker** (nominal, before walking; to measure in
 self-play): a vanilla or Linear Pottery farmer without technology makes 0.50
 food/s; a Herder on Sheep (50 food → 150 meat, meat ×1.25) 0.83, 1.0 after
-*Large flint bifaces*; a Stock pen makes a Sheep every 20 s (7.5 food/s
+*Hunting on the steppe*, 1.2 after *Large flint bifaces*; a Stock pen makes a Sheep every 20 s (7.5 food/s
 gross) and feeds six Herders; a Herder on a grown Cow (150 → 300) 0.63 from meat
 plus 300 food of milk given while it grew; milk itself takes no worker, 0.5
-food/s per Cow (0.72 with both dairy technologies). At 100 population the
-limit is 40 head: 20 food/s of milk (28.8 with technologies) for 6,000 food of
+food/s per Cow (0.7 with both dairy technologies). At 100 population the
+limit is 40 head: 20 food/s of milk (28 with technologies) for 6,000 food of
 animals on the map, 12,000 once grown.
 Targets: food income per food worker at minute 10 within 15 % of Linear
 Pottery's, and no more than half of the food from milk at minute 20.

@@ -2,7 +2,7 @@
 	"genericName": "Hide sacks",
 	"description": "Hides from the herds; sacks are a hypothesis.",
 	"cost": {
-		"food": 100,
+		"food": 150,
 		"wood": 100
 	},
 	"requirements": {

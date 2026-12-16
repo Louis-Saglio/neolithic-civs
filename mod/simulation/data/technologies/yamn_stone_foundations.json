@@ -1,9 +1,9 @@
 {
 	"genericName": "Stone foundations",
-	"description": "Houses on stone foundations at Mikhailovka III.",
+	"description": "Houses on stone foundations and dry-stone walls 2.5 m high at Mikhailovka III.",
 	"cost": {
-		"wood": 300,
-		"stone": 400
+		"food": 150,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
@@ -11,24 +11,25 @@
 				"tech": "phase_city"
 			},
 			{
+				"tech": "yamn_cromlechs"
+			},
+			{
 				"civ": "yamn"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Central place.",
+	"requirementsTooltip": "Unlocked in Central place. Requires Cromlechs and ditches.",
 	"icon": "yamn/stone_foundations.png",
 	"researchTime": 80,
-	"tooltip": "Pit-houses, Valley camps and the Walled central place +25 % health.",
+	"tooltip": "Stone gather rate +25 %.",
 	"modifications": [
 		{
-			"value": "Health/Max",
+			"value": "ResourceGatherer/Rates/stone.rock",
 			"multiply": 1.25
 		}
 	],
 	"affects": [
-		"PitHouse",
-		"ValleyCamp",
-		"CentralPlace"
+		"Worker"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

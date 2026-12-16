@@ -1413,7 +1413,9 @@ game, and `neolithicFire.js` (fire, below):
   Petra's limit of 15 units in training (`trainMoreWorkers`), which a few
   pens of Sheep would otherwise fill.
   `keyTechs` lists the technologies Petra's research choice leaves out
-  (meat, herd and house technologies, among others).
+  (meat, herd and house technologies, among others); a milk technology
+  there may wait for a number of head of Cattle, below which it does not
+  repay its price.
 
 The Screened gate holds no garrison, so Petra's own defence (which garrisons
 ranged units in attacked buildings) leaves it alone. `manGates`

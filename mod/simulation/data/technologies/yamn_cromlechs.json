@@ -1,9 +1,9 @@
 {
 	"genericName": "Cromlechs and ditches",
-	"description": "Mounds ringed by ditches, stone circles and retaining walls.",
+	"description": "Mounds ringed by ditches, stone circles and retaining walls: stone dug, moved and set by the hundred.",
 	"cost": {
-		"food": 300,
-		"stone": 200
+		"food": 150,
+		"wood": 50
 	},
 	"requirements": {
 		"all": [
@@ -11,22 +11,25 @@
 				"tech": "phase_town"
 			},
 			{
+				"tech": "yamn_kargaly_ore"
+			},
+			{
 				"civ": "yamn"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"requirementsTooltip": "Unlocked in Seasonal round. Requires Kargaly ore.",
 	"icon": "yamn/cromlechs.png",
 	"researchTime": 60,
-	"tooltip": "Kurgans +25 % territory radius.",
+	"tooltip": "Stone gather rate +25 %.",
 	"modifications": [
 		{
-			"value": "TerritoryInfluence/Radius",
+			"value": "ResourceGatherer/Rates/stone.rock",
 			"multiply": 1.25
 		}
 	],
 	"affects": [
-		"Kurgan"
+		"Worker"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

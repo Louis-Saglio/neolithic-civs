@@ -2,7 +2,7 @@
 	"genericName": "Large flint bifaces",
 	"description": "Knife-daggers and 24 dart heads among the large bifaces.",
 	"cost": {
-		"food": 300,
+		"food": 400,
 		"metal": 150
 	},
 	"requirements": {
@@ -11,29 +11,27 @@
 				"tech": "phase_town"
 			},
 			{
+				"tech": "yamn_hunting_steppe"
+			},
+			{
 				"civ": "yamn"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Seasonal round.",
+	"requirementsTooltip": "Unlocked in Seasonal round. Requires Hunting on the steppe.",
 	"icon": "yamn/large_bifaces.png",
 	"researchTime": 60,
-	"tooltip": "Dart throwers +20 % pierce attack; Herders +1 hack attack and +20 % meat gather rate.",
+	"tooltip": "Meat gather rate +20 % (knife-daggers); Dart throwers +20 % pierce attack (dart heads).",
 	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/food.meat",
+			"multiply": 1.2,
+			"affects": "Worker"
+		},
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
 			"multiply": 1.2,
 			"affects": "Javelineer"
-		},
-		{
-			"value": "Attack/Melee/Damage/Hack",
-			"add": 1,
-			"affects": "Civilian"
-		},
-		{
-			"value": "ResourceGatherer/Rates/food.meat",
-			"multiply": 1.2,
-			"affects": "Civilian"
 		}
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
