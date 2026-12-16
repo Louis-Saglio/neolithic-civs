@@ -13,8 +13,13 @@ A player that is defeated loses. Otherwise the game's advantage is
 (strength1 - strength2) / (strength1 + strength2); player 1 wins above
 +0.15, player 2 below -0.15, else it is a draw.
 
-    tools/matrix.py --civs lbk,tryp,yamn --maps mainland,alpine_lakes --seeds 1,2 --jobs 14
+    tools/matrix.py --civs lbk,tryp,yamn --maps mainland,alpine_lakes --seeds 1,2
     tools/matrix.py --summary OUT            # the tables of a finished batch again
+
+--jobs caps the games this batch runs at once; the machine-wide limit is the
+game slots of tools/run.py, shared by every batch and run, so several batches
+can be started together without overloading the machine. A game killed before
+its end (hung, or an engine error dialog) is not scored.
 
 OUT/<pair>/<map>-seed<N>/ holds each run's report.jsonl, stdout.log and
 errors.txt; OUT/results.json the scores; the tables are printed at the end.
@@ -114,7 +119,9 @@ def play(snap, out, pair, game_map, seed, minutes):
         else ["no errors.txt"]
     )
     result = {"pair": list(pair), "map": game_map, "seed": seed, "exit": code, "errors": len(errors)}
-    result.update(score(run_dir / "report.jsonl") or {"winner": None})
+    # A game killed before its end (a hang, an engine error dialog) has a partial report: no score.
+    killed = any(line.startswith(("TIMEOUT", "ENGINE ERROR DIALOG")) for line in errors)
+    result.update((not killed and score(run_dir / "report.jsonl")) or {"winner": None})
     print(
         f"{'+'.join(pair):10} {game_map:16} seed {seed:2}: exit {code} errors {len(errors)} "
         f"advantage {result.get('advantage')} winner {result.get('winner')}",

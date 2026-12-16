@@ -110,7 +110,18 @@ game after `--minutes`. The run exits non-zero on any engine
 error or warning, or a crash. An engine error dialog (a failed assertion)
 hangs a headless game: the run kills it a few seconds after the error and
 lists the assertion first among the errors; `--timeout` kills a game that
-prints nothing.
+prints nothing for that many seconds (the engine prints every turn, so a slow
+game on a loaded machine is not killed), and such a game is not scored.
+
+Headless runs share game slots across the whole machine, whatever batch,
+worktree or shell starts them: a run waits for a free slot (a `flock`ed file
+in `$XDG_RUNTIME_DIR/neolithic-slots`, released by the kernel when the run
+ends, even by a crash), then, while free memory is under 2 GB and other games
+run, waits again. A game takes about one core, so more games than cores only
+make each slower and push memory into swap; the default is the number of cores
+minus two. `NEOLITHIC_SLOTS` and `NEOLITHIC_MIN_FREE_MB` change the two limits
+(fewer slots while playing on the same machine, for instance). Visual runs
+take no slot.
 
 ```sh
 tools/run.py                                          # Petra vs Petra, 30 min, mainland
