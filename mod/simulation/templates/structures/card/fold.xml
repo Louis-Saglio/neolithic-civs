@@ -34,6 +34,7 @@
       units/card/sheep
       units/card/cattle
       units/card/herd_dog
+      units/card/pack_dog
     </Entities>
   </Trainer>
   <Researcher>

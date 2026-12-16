@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Rooted hamlets.",
 	"icon": "tryp/woven_cloth.png",
 	"researchTime": 60,
-	"tooltip": "Citizen soldiers +1 hack and +1 pierce resistance.",
+	"tooltip": "Basic soldiers +1 hack and +1 pierce resistance.",
 	"modifications": [
 		{
 			"value": "Resistance/Entity/Damage/Hack",

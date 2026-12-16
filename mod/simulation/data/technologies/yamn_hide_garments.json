@@ -17,7 +17,7 @@
 	},
 	"icon": "yamn/hide_garments.png",
 	"researchTime": 40,
-	"tooltip": "Citizen-soldiers +1 hack and +1 pierce resistance.",
+	"tooltip": "Basic soldiers +1 hack and +1 pierce resistance.",
 	"modifications": [
 		{
 			"value": "Resistance/Entity/Damage/Hack",

@@ -17,6 +17,8 @@
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
   </Identity>
   <VisualActor>
     <Actor>units/neolithic/lbk/hero_carpenter.xml</Actor>

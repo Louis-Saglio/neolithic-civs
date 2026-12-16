@@ -9,5 +9,6 @@ parseCmdLineArgs = function(settings, cmdLineArgs)
 {
 	neolithicHarnessBaseParseCmdLineArgs(settings, cmdLineArgs);
 	settings.triggerScripts.customScripts.add("scripts/neolithic_harness.js");
+	settings.triggerScripts.customScripts.add("scripts/neolithic_harness_units.js");
 	return settings;
 };

@@ -1,25 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copper-axe Bearer: champion (section 5). Hack +10 %; 100 food, 50 wood, 60 flint; capped by the
-  category CopperAxe: 6 per Plaza Hall, +4 while the Axe-bearer lives (special/players/tryp.xml).
+  Copper-axe Bearer: champion (docs/civs/cucuteni-trypillia.md, section 5), the champion axe-man of
+  the cores, weaker in Cucuteni-Trypillia (health and damage -10 %); 100 food, 50 wood, 60 flint;
+  capped by the category CopperAxe: 6 per Plaza Hall, +4 while the Axe-bearer lives
+  (special/players/tryp.xml).
 -->
-<Entity parent="template_unit_champion_infantry_axeman">
+<Entity parent="template_core_champion_axe">
   <Attack>
     <Melee>
       <AttackName>Copper hammer-axe</AttackName>
       <Damage>
-        <Hack>19.8</Hack>
+        <Hack op="mul">0.9</Hack>
       </Damage>
     </Melee>
   </Attack>
-  <Auras disable=""/>
   <Cost>
     <Resources>
       <food>100</food>
       <wood>50</wood>
+      <stone>0</stone>
       <metal>60</metal>
     </Resources>
   </Cost>
+  <Health>
+    <Max op="mul">0.9</Max>
+  </Health>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Copper-axe Bearer</GenericName>

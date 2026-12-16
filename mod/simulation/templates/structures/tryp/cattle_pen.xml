@@ -27,6 +27,7 @@
     <Entities datatype="tokens" replace="">
       units/tryp/cattle
       units/tryp/pig
+      units/tryp/herd_dog
     </Entities>
   </Trainer>
   <Researcher>

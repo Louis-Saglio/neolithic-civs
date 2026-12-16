@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Axe bearer: the axe-hammer warrior of the cores (section 5): the line and the building-breaker, from
-  Rooted hamlets.
+  Axe bearer (docs/civs/cardial.md, section 5): the axe-man of the cores, from Rooted hamlets. Builds
+  the Hurdle palisade and the Lookout.
 -->
-<Entity parent="template_core_infantry_axe_hammer">
+<Entity parent="template_core_infantry_axe">
   <Attack>
     <Melee>
       <AttackName>Stone axe</AttackName>
@@ -11,24 +11,8 @@
   </Attack>
   <Builder>
     <Entities datatype="tokens" replace="">
-      structures/card/civil_centre
-      structures/card/pioneer_camp
-      structures/card/house
-      structures/card/platform_hut
-      structures/card/storage_pits
-      structures/card/field
-      structures/card/work_camp
-      structures/card/fold
-      structures/card/rock_shelter
-      structures/card/clay_pits
-      structures/card/canoe_landing
-      structures/card/bowyer
-      structures/card/knapping_workshop
-      structures/card/cave_sanctuary
-      structures/card/exchange_ground
-      structures/card/lookout
       structures/card/wallset_palisade
-      structures/card/wonder
+      structures/card/lookout
     </Entities>
   </Builder>
   <Identity>

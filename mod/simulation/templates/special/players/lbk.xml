@@ -15,7 +15,7 @@
     <Limits>
       <Cattle>2</Cattle>
       <DiscMace>10</DiscMace>
-      <PackDog>8</PackDog>
+      <PackDog>12</PackDog>
     </Limits>
   </EntityLimits>
   <HerdLimit>

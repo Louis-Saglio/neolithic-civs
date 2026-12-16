@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Dart thrower: skirmisher (section 5), the dart thrower of the cores (50 food, 40 wood, 15 flint,
-  health 45, walk speed +10 %).
+  Dart thrower (docs/civs/yamnaya.md, section 5): the dart thrower of the cores. Phase 2.
 -->
 <Entity parent="template_core_infantry_dart">
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/yamn/civil_centre
-      structures/yamn/wagon_camp
-      structures/yamn/mat_tent
-      structures/yamn/pit_house
-      structures/yamn/stock_pen
-      structures/yamn/feasting_ground
-      structures/yamn/smiths_hearth
-      structures/yamn/exchange_ground
-      structures/yamn/kurgan
-      structures/yamn/stela
-      structures/yamn/central_place
-      structures/yamn/great_kurgan
-      structures/yamn/wallset_ditch
-    </Entities>
-  </Builder>
   <Identity>
     <Civ>yamn</Civ>
     <History>Hand-thrown darts with large leaf-shaped flint heads; throwing by hand is a hypothesis.</History>

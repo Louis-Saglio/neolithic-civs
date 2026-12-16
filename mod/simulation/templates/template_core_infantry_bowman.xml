@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Bowman shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
-  50 food, 40 wood, 10 flint for the arrowheads; vanilla archer stats.
-  Flint subtypes (chert, obsidian, radiolarite) gathered at the parent's flint rate.
+  Bowman shared by the civilisations of the mod (docs/civs/cores.md, "Soldiers"): arrows hit hard
+  (10 pierce every 1.5 s, armour was rare) to 60 m, never closer than 10 m (an archer whose target
+  comes nearer steps back before shooting again), and no melee attack: a basic archer owns one
+  weapon. Health 50. Hunts game that flees (meat 0.9) and does no other work. 50 food, 40 wood,
+  10 flint for the arrowheads.
 -->
-<Entity parent="template_unit_infantry_ranged_archer">
-  <Auras disable=""/>
+<Entity parent="neolithic_soldier|template_unit_infantry_ranged_archer">
+  <Attack>
+    <Ranged>
+      <Damage replace="">
+        <Pierce>10</Pierce>
+      </Damage>
+      <MaxRange>60</MaxRange>
+      <MinRange>10</MinRange>
+      <RepeatTime>1500</RepeatTime>
+    </Ranged>
+  </Attack>
   <Cost>
     <Resources>
       <food>50</food>
@@ -13,12 +24,17 @@
       <metal>10</metal>
     </Resources>
   </Cost>
+  <Identity>
+    <GenericName>Bowman</GenericName>
+    <Tooltip>Strong arrows, no melee: keeps its distance. Hunts.</Tooltip>
+  </Identity>
   <Loot>
     <wood>4</wood>
     <metal>1</metal>
   </Loot>
   <ResourceGatherer>
     <Rates>
+      <food.meat>0.9</food.meat>
     </Rates>
   </ResourceGatherer>
 </Entity>

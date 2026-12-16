@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Disc-mace bearer: champion (section 5). Crush +20 %, capture attack +25 %; limited to 10 (EntityLimits of the player).
+  Disc-mace bearer: champion (docs/civs/linear-pottery.md, section 5), the champion mace-bearer of
+  the cores, weaker in Linear Pottery (health and damage -10 %); capture attack +25 %; limited to 10
+  (EntityLimits of the player).
 -->
-<Entity parent="template_unit_champion_infantry_maceman">
+<Entity parent="template_core_champion_mace">
   <Attack>
     <Capture>
       <Capture>6.25</Capture>
@@ -10,11 +12,13 @@
     <Melee>
       <AttackName>Disc mace</AttackName>
       <Damage>
-        <Crush>16.8</Crush>
+        <Crush op="mul">0.9</Crush>
       </Damage>
     </Melee>
   </Attack>
-  <Auras disable=""/>
+  <Health>
+    <Max op="mul">0.9</Max>
+  </Health>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Disc-mace bearer</GenericName>

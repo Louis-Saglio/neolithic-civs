@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Mace-bearer: champion (section 5). Crush +20 %; 80 food, 60 wood, 40 stone, 40 flint.
+  Mace-bearer: champion (docs/civs/yamnaya.md, section 5), the champion mace-bearer of the cores,
+  stronger among the Yamnaya (health and damage +10 %); 80 food, 60 wood, 40 stone, 40 flint (copper
+  or porphyrite).
 -->
-<Entity parent="template_unit_champion_infantry_maceman">
+<Entity parent="template_core_champion_mace">
   <Attack>
     <Melee>
       <AttackName>Copper club</AttackName>
       <Damage>
-        <Crush>16.8</Crush>
+        <Crush op="mul">1.1</Crush>
       </Damage>
     </Melee>
   </Attack>
-  <Auras disable=""/>
   <Cost>
     <Resources>
       <food>80</food>
@@ -20,6 +21,9 @@
       <metal>40</metal>
     </Resources>
   </Cost>
+  <Health>
+    <Max op="mul">1.1</Max>
+  </Health>
   <Identity>
     <Civ>yamn</Civ>
     <GenericName>Mace-bearer</GenericName>

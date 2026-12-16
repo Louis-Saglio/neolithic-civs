@@ -14,6 +14,8 @@
     <Tooltip>Hero. Soldiers within 40 m +10 % walk speed and attack; enemy structures within 20 m -20 % capture points regeneration.</Tooltip>
     <History>An archetype: the leader of the late western raids, whose victims were killed by adze blows and arrows.</History>
     <Icon>units/lbk/hero_raid_leader.png</Icon>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
   </Identity>
   <VisualActor>
     <Actor>units/neolithic/lbk/hero_raid_leader.xml</Actor>

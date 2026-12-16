@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Elder bowman: champion archer (section 5), after Bows of standing: range 10 % below the parent's, pierce
-  10 % above, health 10 % below, flint 25 % below.
+  Elder bowman: champion archer (docs/civs/cardial.md, section 5), the champion archer of the cores
+  with his dagger and a short yew bow: range 10 % below, pierce 10 % above, flint 60 (25 % below),
+  after Bows of standing.
 -->
-<Entity parent="template_unit_champion_infantry_archer">
-  <Auras disable=""/>
+<Entity parent="template_core_champion_archer">
   <Attack>
     <Ranged>
       <MaxRange op="mul">0.9</MaxRange>
@@ -18,9 +18,6 @@
       <metal>60</metal>
     </Resources>
   </Cost>
-  <Health>
-    <Max>108</Max>
-  </Health>
   <Identity>
     <Civ>card</Civ>
     <GenericName>Elder bowman</GenericName>

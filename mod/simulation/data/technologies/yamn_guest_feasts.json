@@ -17,7 +17,7 @@
 	"requirementsTooltip": "Unlocked in Central place.",
 	"icon": "yamn/guest_feasts.png",
 	"researchTime": 80,
-	"tooltip": "Citizen-soldiers −15 % food cost.",
+	"tooltip": "Basic soldiers −15 % food cost.",
 	"modifications": [
 		{
 			"value": "Cost/Resources/food",

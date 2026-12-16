@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Staff herder (section 5): the guard of the cores (3x against dogs and runners) as the herders'
-  cheap, fast guard: 40 food, 30 wood, no flint; attack 2.5 hack and 1.5 pierce (the core's 3 and
-  3); health 90; walk speed +15 % over the core's (about vanilla infantry speed).
+  Staff herder (docs/civs/yamnaya.md, section 5): the club soldier of the cores with a herder's crook
+  or staff: every work badly, cheap and quick, the unit to rebuild with after a lost fight.
 -->
-<Entity parent="template_core_infantry_guard">
+<Entity parent="template_core_infantry_club">
   <Attack>
     <Melee>
       <AttackName>Staff</AttackName>
-      <Damage>
-        <Hack>2.5</Hack>
-        <Pierce>1.5</Pierce>
-      </Damage>
     </Melee>
   </Attack>
   <Builder>
+    <Rate>0.5</Rate>
     <Entities datatype="tokens" replace="">
       structures/yamn/civil_centre
       structures/yamn/wagon_camp
@@ -31,34 +27,16 @@
       structures/yamn/wallset_ditch
     </Entities>
   </Builder>
-  <Cost>
-    <Resources>
-      <food>40</food>
-      <wood>30</wood>
-      <metal>0</metal>
-    </Resources>
-  </Cost>
-  <Health>
-    <Max>90</Max>
-  </Health>
   <Identity>
     <Civ>yamn</Civ>
     <GenericName>Staff herder</GenericName>
     <SelectionGroupName>units/yamn/infantry_staff_b</SelectionGroupName>
-    <Tooltip>Counters: 3x vs Dogs and runners (Dart throwers, Dagger bearers, Mounted herders). Cheap and quick; keeps raiders off the herds.</Tooltip>
     <History>Shepherds' crooks are carved on the stelae (their attribution to the Yamnaya alone is not secure); the staff as a weapon is a hypothesis.</History>
     <Icon>units/yamn/infantry_staff.png</Icon>
   </Identity>
-  <Loot>
-    <wood>3</wood>
-    <metal>0</metal>
-  </Loot>
   <Promotion>
     <Entity>units/yamn/infantry_staff_a</Entity>
   </Promotion>
-  <UnitMotion>
-    <WalkSpeed op="mul">1.15</WalkSpeed>
-  </UnitMotion>
   <VisualActor>
     <Actor>units/neolithic/yamn/staff_b.xml</Actor>
   </VisualActor>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Axe- or adze-man shared by the civilisations of the mod (docs/civs/cores.md, "Soldiers"): the
+  blade fells trees and builds the defences (each civilisation lists its wall set and towers in
+  Builder; Builder_Neolithic.js keeps a builder to the foundations of its list). He fights less
+  well than the spearman (7 hack every second at 2.5 m, health 100) and costs more: the ground
+  stone blade is paid in stone (25). Wood 0.63, a worker's 0.7 less the time spent on war; no
+  other work.
+-->
+<Entity parent="neolithic_soldier|template_unit_infantry_melee_axeman">
+  <Attack>
+    <Melee>
+      <AttackName>Axe</AttackName>
+      <Damage replace="">
+        <Hack>7</Hack>
+      </Damage>
+      <MaxRange>2.5</MaxRange>
+    </Melee>
+  </Attack>
+  <Builder>
+    <Rate>1.0</Rate>
+    <Entities datatype="tokens">
+    </Entities>
+  </Builder>
+  <Cost>
+    <Resources>
+      <food>50</food>
+      <wood>30</wood>
+      <stone>25</stone>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>100</Max>
+  </Health>
+  <Identity>
+    <VisibleClasses datatype="tokens">Builder</VisibleClasses>
+    <GenericName>Axeman</GenericName>
+    <Tooltip>Fells trees and builds defences. Fights less well than a spearman.</Tooltip>
+  </Identity>
+  <Loot>
+    <wood>3</wood>
+    <stone>2</stone>
+    <metal>0</metal>
+  </Loot>
+  <ResourceGatherer>
+    <Rates>
+      <wood.tree>0.63</wood.tree>
+      <wood.ruins>5</wood.ruins>
+    </Rates>
+  </ResourceGatherer>
+</Entity>

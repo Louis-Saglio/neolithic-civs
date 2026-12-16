@@ -29,7 +29,8 @@ mod/                         the mod, as 0 A.D. loads it (name `neolithic`)
     data/resources/food.json   0 A.D.'s food with the subtype `shellfish` (Cardial Cockle beds)
     data/technologies/       <code>_*.json, phase_*_<code>.json, pair_<code>_*.json, civbonuses/
     data/auras/              structures/, units/, teambonuses/ (<code>_*)
-    templates/template_core_*.xml  parents shared by the civilisations (livestock, bowman, axe-hammer warrior, healer, herd dog)
+    templates/template_core_*.xml  parents shared by the civilisations (livestock, soldiers, champions, healer, dogs)
+    templates/mixins/neolithic_*.xml  layers over vanilla parents (soldier, champion)
     templates/structures/<code>/, units/<code>/, special/players/<code>.xml, special/rallypoints/<code>.xml
     components/              new simulation components (TerritoryAura, HerdLimit, UnitAI_KeptAnimals, Auras_Range, UpgradeSteps, PhaseLimit, StartingShip, ShoreBeds)
     ai/petra/                Petra's files that change, and neolithic.js
@@ -112,7 +113,24 @@ tools/run.py --civ tryp,lbk                           # one civilisation per pla
 tools/run.py --validate --minutes 1                   # create every template, research every technology
 tools/run.py --scenario mechanics --human 1 --minutes 1
 tools/run.py --visual --reveal --speed 2 --camera 6   # watch it; the camera tours villages and fights
+tools/run.py --ai none --fights fights.json --minutes 4   # scripted fights
+tools/run.py --comeback 15:1                          # player 1 loses its army at minute 15
 ```
+
+`--fights FILE` (with `--ai none`, so that nobody else gives orders) reads a
+JSON list of fights, each `{"name", "a": [[template, count], ...], "b": ...,
+"distance", "seconds", "mode"}`: side a for player 1 and side b for player 2
+are placed facing each other on a grid round the map centre and attack
+(`"mode": "raid"`: only side a attacks; side b stands idle, as workers caught
+in the open). A `[NEOLITHIC-FIGHT] {json}` line per fight gives the
+survivors and health left on each side, the time, the cost of each side and
+side b's losses per minute; a promoted unit is followed to its new entity
+(`tools/harness/mod/maps/scripts/neolithic_harness_units.js`). `--comeback
+MINUTE:PLAYER[:TEMPLATE...]` kills the player's (0: every player's)
+soldiers, champions and dogs and half its workers at that minute, sets its
+stores to 300 food and 300 wood and disables the listed templates for
+player 1, for comparing rebuilds; a
+`[NEOLITHIC-COMEBACK] {json}` line marks it.
 
 `--validate` creates one entity of every template of the mod and researches
 every technology of the mod for player 1 at the start: a schema error, a
@@ -239,6 +257,29 @@ supply add a `Change` named `Rotting`: `State` `dead notGathered`, `Value`
 optional `Delay` to 0 A.D.'s ResourceSupply: no tick of that Change before
 `Delay` milliseconds have passed since the supply was created, which for a
 carcass (a new entity) is the death.
+
+### Holding bites and two weapons (`simulation/components/Attack_Neolithic.js`, `UnitAI_Contact.js`, `data/status_effects/held.json`)
+
+A dog's bite applies the status `Held` (the attack's `ApplyStatus`): its
+modifier multiplies `UnitMotion/WalkSpeed` by 0.001 for 1.2 s (the engine
+rejects a walk speed of 0), and `Attack.GetAttackTypes` leaves the ranged
+attack out while it lasts, so that a held unit can neither walk nor shoot
+and can still strike in melee. Every unit resists it with a `BlockChance`
+of 0.4 (`Resistance/Entity/ApplyStatus/Held` in the mod's
+`template_unit.xml`). A unit with a melee and a ranged attack (the
+champion archers) strikes in melee a target within its melee range plus
+2 m and shoots at the others (`Attack.GetContactAttackType`, used by
+`GetBestAttackAgainst`); `UnitAI_Contact.js` switches the weapon of an
+attack order under way at each range check, since 0 A.D. keeps the attack
+type chosen when the order is given.
+
+### Builders' lists (`simulation/components/Builder_Neolithic.js`)
+
+A foundation is built only by units whose Builder list holds its template,
+or a wall set whose pieces include it (the set's fort aside). In 0 A.D.
+every builder helps on every foundation of its side; in the mod the
+axe-men's lists hold only their defences ([cores.md](civs/cores.md#soldiers)).
+Repairing a finished building stays open to every builder.
 
 ### Upgrade steps (`simulation/components/UpgradeSteps.js`)
 
@@ -1020,18 +1061,37 @@ their own:
   the best outnumbers it more than twice (`variedSoldier`), so that Dart
   Throwers serve beside Bowmen; the champions that fit a request are
   trained in turn, so that every champion of a design serves. Petra values a soldier by strength for its
-  cost, without counters: a guard (a soldier with a bonus against `Runner`)
-  is chosen only while the guards are fewer than three, plus one per enemy
-  dog or runner, plus a tenth of the citizen soldiers (`guardsAsNeeded`).
-  A building breaker (a melee citizen soldier whose crush damage is more
-  than twice its hack and pierce: the Clubman) is chosen only while the
-  breakers are fewer than two plus an eighth of the citizen soldiers
-  (`breakersAsNeeded`). These rules count a soldier at every rank, in its
+  cost; a club soldier (a citizen soldier who gathers every resource: the
+  Clubman, the Staff herder) is chosen only while the village rebuilds
+  after a defeat, while there is neither stone nor flint for the other
+  soldiers, or while the club soldiers are fewer than two plus an eighth of
+  the citizen soldiers (`clubsAsNeeded`, `neolithicArmy.js`).
+  This rule counts a soldier at every rank, in its
   house versions and in the plans waiting in Petra's queues
   (`rankFamilyCount`): after a rank technology the trainers list the higher
   rank, and a batch is planned before any of it is trained. A house ordered to upgrade in the last minute is given no unit to
   train, and a house that trains is not upgraded: the engine refuses both
   orders.
+- **Soldiers' work** (`neolithicArmy.js`; [cores.md](civs/cores.md#soldiers)).
+  A soldier whose only rate is meat is a hunter; Petra sends only units
+  whose Builder list holds a House or a Field (workers and club soldiers)
+  to foundations, fields and dropsites (`isGeneralBuilder`), since the
+  engine keeps the axe-men to their defences. The soldier trained as part
+  of the workforce is one whose weapon does the work most needed among
+  the soldiers' trades: an archer while food is needed before wood and
+  game stands near, else an axe-man; a club soldier while the village
+  rebuilds (`workingSoldierClass`). The village rebuilds when its
+  population falls below 65 % of the highest it reached (once that was 30
+  or more), for at most five minutes (`isRebuilding`). The share of
+  workers among the workforce is 0.75 at peace, 0.55 when an enemy army
+  is in the territory, a rush is being prepared or the village rebuilds,
+  and 0.9 while more than six soldiers stand idle
+  (`neolithicSupportRatio`).
+- **Guard dogs** (`manageGuardDogs`, `neolithicUnits.js`). Herd dogs are
+  kept at home by phase (`guardDogs` of each civilisation in `CIVS`), two
+  more for three enemy dogs seen; every guard attacks an enemy dog within
+  90 m of the civic centre, and an idle guard comes back near it. The
+  other Herd dogs scout and hunt (`manageDogs`).
 - **Rank technologies** ([cores.md](civs/cores.md#rank-technologies)).
   Petra's research choice reads attack, armour and gather modifications and
   ignores a swap of training lists, so `researchRankTechs` researches a

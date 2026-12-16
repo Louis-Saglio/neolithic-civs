@@ -2,8 +2,12 @@
 <!--
   Herder: the support worker, men and women (docs/civs/yamnaya.md, section 5): meat gather rate +25 %.
   Health +10 % comes with the civilisation bonus Tall and robust.
+  Does not fight (the Staff herders do); slaughters the flocks.
 -->
 <Entity parent="template_unit_support_civilian">
+  <Attack>
+    <Melee disable=""/>
+  </Attack>
   <Builder>
     <Entities datatype="tokens" replace="">
       structures/yamn/civil_centre

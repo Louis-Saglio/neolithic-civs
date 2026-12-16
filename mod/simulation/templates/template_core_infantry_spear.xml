@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spearman shared by the civilisations of the mod (docs/civs/cores.md, "Soldiers"): the best
+  basic melee fighter by reach, damage and health, and a hunter of big game. Thrust 7 pierce and
+  1 hack every second at a reach of 4.5 m (more ranks strike at once than with a 2.5 m blade),
+  health 110, a little slower than the axe-men. Hunts (meat 0.9, a worker's 1.0 less the time
+  spent on war) and does no other work. 50 food, 40 wood, 10 flint for the point.
+-->
+<Entity parent="neolithic_soldier|template_unit_infantry_melee_spearman">
+  <Attack>
+    <Melee>
+      <AttackName>Spear</AttackName>
+      <Damage replace="">
+        <Hack>1</Hack>
+        <Pierce>7</Pierce>
+      </Damage>
+      <MaxRange>4.5</MaxRange>
+      <Bonuses disable=""/>
+      <PreferredClasses datatype="tokens" replace="">Unit+!Ship</PreferredClasses>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>50</food>
+      <wood>40</wood>
+      <metal>10</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>110</Max>
+  </Health>
+  <Identity>
+    <GenericName>Spearman</GenericName>
+    <Tooltip>Best basic melee fighter: long reach. Hunts.</Tooltip>
+  </Identity>
+  <Loot>
+    <wood>4</wood>
+    <metal>1</metal>
+  </Loot>
+  <ResourceGatherer>
+    <Rates>
+      <food.meat>0.9</food.meat>
+    </Rates>
+  </ResourceGatherer>
+  <UnitMotion>
+    <WalkSpeed>9</WalkSpeed>
+  </UnitMotion>
+</Entity>

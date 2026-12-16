@@ -1,24 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Dart Thrower (section 5): the dart thrower of the cores (50 food, 40 wood, 15 flint, health 45,
-  walk speed +10 %), a scout with vision +20 %. Phase 2.
+  Dart Thrower (docs/civs/cucuteni-trypillia.md, section 5): the dart thrower of the cores, cheaper
+  as all Cucuteni-Trypillia basic soldiers (cost and training time -20 %); a scout with vision +20 %.
+  Phase 2.
 -->
 <Entity parent="template_core_infantry_dart">
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/tryp/settlement_hall
-      structures/tryp/house
-      structures/tryp/field
-      structures/tryp/cattle_pen
-      structures/tryp/work_camp
-      structures/tryp/kiln
-      structures/tryp/neighbourhood_hall
-      structures/tryp/river_landing
-      structures/tryp/plaza_hall
-      structures/tryp/great_assembly_house
-      structures/tryp/wallset_ditch
-    </Entities>
-  </Builder>
+  <Cost>
+    <BuildTime>8</BuildTime>
+    <Resources>
+      <food>40</food>
+      <wood>32</wood>
+      <metal>12</metal>
+    </Resources>
+  </Cost>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Dart Thrower</GenericName>

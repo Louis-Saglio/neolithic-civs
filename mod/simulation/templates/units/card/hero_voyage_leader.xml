@@ -15,6 +15,8 @@
     <Tooltip>Hero. Own ships within 60 m +15 % speed. Garrisoned in a Long dugout: that dugout +25 % speed and health.</Tooltip>
     <History>The head of a pioneer voyage that took people, seed and flocks down the coast: the farming package spread over 2,500 km of coast in about 300 years. No individual is known.</History>
     <Icon>units/card/hero_voyage_leader.png</Icon>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
   </Identity>
   <VisualActor>
     <Actor>units/neolithic/card/hero_voyage_leader.xml</Actor>

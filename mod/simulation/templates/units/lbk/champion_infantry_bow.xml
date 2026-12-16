@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Raider bowman: champion (section 5). Walk speed +10 %, health 10 % below the parent's.
+  Raider bowman: champion (docs/civs/linear-pottery.md, section 5), the champion archer of the cores
+  with his dagger, weaker in Linear Pottery (health and damage -10 %), walk speed +10 %.
 -->
-<Entity parent="template_unit_champion_infantry_archer">
-  <Auras disable=""/>
+<Entity parent="template_core_champion_archer">
+  <Attack>
+    <Melee>
+      <Damage>
+        <Hack op="mul">0.9</Hack>
+      </Damage>
+    </Melee>
+    <Ranged>
+      <Damage>
+        <Pierce op="mul">0.9</Pierce>
+      </Damage>
+    </Ranged>
+  </Attack>
   <Health>
-    <Max>108</Max>
+    <Max op="mul">0.9</Max>
   </Health>
   <Identity>
     <Civ>lbk</Civ>

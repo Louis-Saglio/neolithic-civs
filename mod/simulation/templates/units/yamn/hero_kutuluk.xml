@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The Mace-bearer of Kutuluk: hero (section 8). Aura: soldiers within 30 m +15 % melee attack; his crush +25 % against structures.
+  The Mace-bearer of Kutuluk: hero (section 8). Aura: soldiers within 30 m +15 % melee attack.
 -->
 <Entity parent="template_unit_hero_infantry_maceman">
   <Auras datatype="tokens">
@@ -10,21 +10,17 @@
   <Attack>
     <Melee>
       <AttackName>Copper club</AttackName>
-      <Bonuses>
-        <BonusStructure>
-          <Classes>Structure</Classes>
-          <Multiplier>1.25</Multiplier>
-        </BonusStructure>
-      </Bonuses>
     </Melee>
   </Attack>
   <Identity>
     <Civ>yamn</Civ>
     <GenericName>The Mace-bearer of Kutuluk</GenericName>
     <SpecificName>The Mace-bearer of Kutuluk</SpecificName>
-    <Tooltip>Hero. Soldiers within 30 m +15 % melee attack. His crush +25 % against Structures.</Tooltip>
+    <Tooltip>Hero. Soldiers within 30 m +15 % melee attack.</Tooltip>
     <History>The man of Kutuluk I, kurgan 4 (Samara), buried with a 48.7 cm, 750 g copper club on his left arm, 2900 to 2700 BC.</History>
     <Icon>units/yamn/hero_kutuluk.png</Icon>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
   </Identity>
   <VisualActor>
     <Actor>units/neolithic/yamn/hero_kutuluk.xml</Actor>

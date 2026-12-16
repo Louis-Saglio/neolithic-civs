@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Woman (section 5): grain gather rate +10 % (saddle querns).
+  Does not fight (Linear Pottery workers are women; the men are the Adze-men); slaughters kept
+  animals. Citizen is a class, not shown.
 -->
 <Entity parent="template_unit_support_female_citizen">
+  <Attack>
+    <Melee disable=""/>
+  </Attack>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Woman</GenericName>
     <History>Querns, sickles and hide scrapers: the work of the household.</History>
     <Icon>units/lbk/support_female_citizen.png</Icon>
+    <Classes datatype="tokens">Citizen</Classes>
+    <VisibleClasses datatype="tokens">-Citizen</VisibleClasses>
   </Identity>
   <Builder>
     <Entities datatype="tokens" replace="">

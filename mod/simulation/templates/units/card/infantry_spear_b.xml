@@ -1,55 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Spear bearer: the guard of the cores (section 5), 3x against dogs and runners, without a shield: the core
-  guard's +1 hack and +1 pierce resistance taken off; walk speed 15 % above the core guard's.
+  Spear bearer (docs/civs/cardial.md, section 5): the spearman of the cores, light (no shield is
+  reported): walk speed +5 %.
 -->
-<Entity parent="template_core_infantry_guard">
+<Entity parent="template_core_infantry_spear">
   <Attack>
     <Melee>
       <AttackName>Spear</AttackName>
     </Melee>
   </Attack>
-  <Resistance>
-    <Entity>
-      <Damage>
-        <Hack op="add">-1</Hack>
-        <Pierce op="add">-1</Pierce>
-      </Damage>
-    </Entity>
-  </Resistance>
-  <UnitMotion>
-    <WalkSpeed op="mul">1.15</WalkSpeed>
-  </UnitMotion>
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/card/civil_centre
-      structures/card/pioneer_camp
-      structures/card/house
-      structures/card/platform_hut
-      structures/card/storage_pits
-      structures/card/field
-      structures/card/work_camp
-      structures/card/fold
-      structures/card/rock_shelter
-      structures/card/clay_pits
-      structures/card/canoe_landing
-      structures/card/bowyer
-      structures/card/knapping_workshop
-      structures/card/cave_sanctuary
-      structures/card/exchange_ground
-      structures/card/lookout
-      structures/card/wallset_palisade
-      structures/card/wonder
-    </Entities>
-  </Builder>
   <Identity>
     <Civ>card</Civ>
     <GenericName>Spear bearer</GenericName>
-    <Tooltip>Counters: 3x vs Dogs and runners (Javelin throwers, Dart throwers, Dagger bearers, Mounted herders). No shield.</Tooltip>
     <History>Wooden pointed shafts and bone-tipped spears; no shield is reported.</History>
     <Icon>units/card/infantry_spear.png</Icon>
     <SelectionGroupName>units/card/infantry_spear_b</SelectionGroupName>
   </Identity>
+  <UnitMotion>
+    <WalkSpeed op="mul">1.05</WalkSpeed>
+  </UnitMotion>
   <Promotion>
     <Entity>units/card/infantry_spear_a</Entity>
   </Promotion>

@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/status_by_age.png",
 	"researchTime": 60,
-	"tooltip": "Citizen soldiers need −25 % experience to promote.",
+	"tooltip": "Basic soldiers need −25 % experience to promote.",
 	"modifications": [
 		{
 			"value": "Promotion/RequiredXp",

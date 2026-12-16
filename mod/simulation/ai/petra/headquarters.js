@@ -24,8 +24,10 @@ import "simulation/ai/petra/startingStrategy.js";
 import { TradeManager } from "simulation/ai/petra/tradeManager.js";
 import { VictoryManager } from "simulation/ai/petra/victoryManager.js";
 // NEOLITHIC
-import { breakersAsNeeded, colonyOnNeutralGround, guardsAsNeeded, herdersWithoutFields, isHouseSoldier,
-	isNeolithicCiv, phaseClassPlacedByNeolithic, variedSoldier } from "simulation/ai/petra/neolithic.js";
+import { colonyOnNeutralGround, herdersWithoutFields, isHouseSoldier, isNeolithicCiv, phaseClassPlacedByNeolithic,
+	variedSoldier } from "simulation/ai/petra/neolithic.js";
+// NEOLITHIC
+import { clubsAsNeeded, neolithicSupportRatio, workingSoldierClass } from "simulation/ai/petra/neolithicArmy.js";
 import { Worker } from "simulation/ai/petra/worker.js";
 
 /**
@@ -479,7 +481,8 @@ Headquarters.prototype.trainMoreWorkers = function(gameState, queues)
 	// This gives back supportRatio*targetNumWorkers when currentWorkers >> supportRatio*targetNumWorkers
 	// and gives a ratio alfa at startup.
 
-	let supportRatio = this.supportRatio;
+	// NEOLITHIC: soldiers work only at their weapon's trade: more workers, fewer when threatened.
+	let supportRatio = neolithicSupportRatio(gameState, this.supportRatio);
 	let alpha = 0.85;
 	// NEOLITHIC: herders without fields gather meat better than soldiers.
 	if (!gameState.isTemplateAvailable(gameState.applyCiv("structures/{civ}/field")) && !herdersWithoutFields(gameState))
@@ -505,7 +508,10 @@ Headquarters.prototype.trainMoreWorkers = function(gameState, queues)
 
 		const classes = [["CitizenSoldier", "Infantry"]];
 		// We want at least 33% ranged and 33% melee.
-		classes[0].push(pickRandom(["Ranged", "Melee", "Infantry"]));
+		// NEOLITHIC: a soldier whose weapon does the work needed (neolithicArmy.js).
+		classes[0].push(workingSoldierClass(gameState) || pickRandom(["Ranged", "Melee", "Infantry"]));
+		if (!this.findBestTrainableUnit(gameState, classes, requirements))
+			classes[0][2] = pickRandom(["Ranged", "Melee", "Infantry"]);
 
 		template = this.findBestTrainableUnit(gameState, classes, requirements);
 	}
@@ -533,9 +539,8 @@ Headquarters.prototype.findBestTrainableUnit = function(gameState, classes, requ
 	const ordinary = units.filter(unit => !isHouseSoldier(gameState, unit[0]));
 	if (ordinary.length)
 		units = ordinary;
-	// NEOLITHIC: guards only as many as the enemy's dogs and runners call for,
-	// building breakers only a share of the army.
-	units = breakersAsNeeded(gameState, guardsAsNeeded(gameState, units));
+	// NEOLITHIC: club soldiers only when they pay (neolithicArmy.js).
+	units = clubsAsNeeded(gameState, units);
 
 	if (!units.length)
 		return undefined;

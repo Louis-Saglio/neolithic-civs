@@ -16,18 +16,21 @@ import { Worker } from "simulation/ai/petra/worker.js";
  * The civilisation's entry in CIVS (neolithic.js) names them:
  *  - miners: { template, perPhase: [phase 1, phase 2, phase 3], minPop };
  *  - packDogs: { template, perPhase };
+ *  - guardDogs: { template, perPhase }, Herd dogs kept at home as guards, two
+ *    more per three enemy dogs seen (at most maxExtra more);
  *  - shelterWagons: { template, perPhase, archers };
  *  - riders: { template, perPhase }.
  */
 
 export const ROLE_MINER = "neolithicMiner";
 export const ROLE_PACK_DOG = "neolithicPackDog";
+export const ROLE_GUARD_DOG = "neolithicGuardDog";
 export const ROLE_SHELTER = "neolithicShelter";
 export const ROLE_SHELTERED = "neolithicSheltered";
 export const ROLE_RIDER = "neolithicRider";
 export const ROLE_GATE = "neolithicGate";
 
-const SPECIALISTS = ["miners", "packDogs", "shelterWagons", "riders"];
+const SPECIALISTS = ["miners", "packDogs", "guardDogs", "shelterWagons", "riders"];
 
 // Petra's garrison manager takes charge of a holder that is attacked; units of
 // this garrison type stay inside it (the type of traders on ships), so that
@@ -62,7 +65,7 @@ export function isSpecialist(civ, type)
 }
 
 /** Petra roles (unit metadata) of the units this file leads. */
-const OWN_ROLES = [ROLE_MINER, ROLE_PACK_DOG, ROLE_SHELTER, ROLE_RIDER];
+const OWN_ROLES = [ROLE_MINER, ROLE_PACK_DOG, ROLE_GUARD_DOG, ROLE_SHELTER, ROLE_RIDER];
 
 /**
  * Petra's defence enlists any unit near a fight and leaves it out of every
@@ -265,6 +268,42 @@ export function managePackDogs(gameState, queues, civ, state)
 		else if (SquareVectorDistance(dog.position(), home) > 40 * 40)
 			dog.move(home[0] + 12, home[1] - 12);
 	}
+}
+
+/**
+ * Guard dogs (Herd dogs kept at home): a few by phase, and two more for three
+ * enemy dogs seen. An idle guard stays by the civic centre; an enemy dog
+ * within 90 m of it is attacked by every guard (the Herd dog goes for dogs
+ * first, and its bite holds them for the workers' defenders).
+ */
+export function manageGuardDogs(gameState, queues, civ, state)
+{
+	const config = civ.guardDogs;
+	const enemyDogs = gameState.getEnemyUnits().filter(filters.byClass("Dog")).toEntityArray().filter(ent => ent.position());
+	const extra = Math.min(config.maxExtra, Math.floor(2 * enemyDogs.length / 3));
+	const wanted = { "template": config.template, "perPhase": config.perPhase.map(n => n ? n + extra : 0) };
+	const guards = keepNumber(gameState, queues.citizenSoldier, wanted, ROLE_GUARD_DOG).toEntityArray()
+		.filter(ent => ent.position() && ent.getMetadata(PlayerID, "plan") === undefined);
+	const centre = mainCentre(gameState);
+	if (!guards.length || !centre)
+		return;
+	const home = centre.position();
+	let intruder;
+	let intruderDistance = 90 * 90;
+	for (const dog of enemyDogs)
+	{
+		const distance = SquareVectorDistance(home, dog.position());
+		if (distance < intruderDistance)
+		{
+			intruderDistance = distance;
+			intruder = dog;
+		}
+	}
+	for (const guard of guards)
+		if (intruder && (guard.isIdle() || guard.unitAIOrderData()?.[0]?.target != intruder.id()))
+			guard.attack(intruder.id(), false);
+		else if (!intruder && guard.isIdle() && SquareVectorDistance(guard.position(), home) > 30 * 30)
+			guard.move(home[0] - 12, home[1] + 12);
 }
 
 function raidTarget(gameState, home)

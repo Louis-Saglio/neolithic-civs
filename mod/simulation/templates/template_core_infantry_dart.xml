@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Dart thrower shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
-  a skirmisher with flint-tipped darts; 50 food, 40 wood, 15 flint; health 10 % below the
-  parent's (45), walk speed +10 %.
-  Class Runner: the guards' bonus reaches it (template_core_infantry_guard). Flint subtypes gathered at the parent's flint rate.
+  Dart or javelin thrower shared by the civilisations of the mod (docs/civs/cores.md, "Soldiers"):
+  a fast skirmisher (walk speed +10 % over vanilla's javelineer, health 45) whose darts hit
+  hardest of all missiles (14 pierce every 1.5 s) but only to 30 m, never closer than 6 m, with no
+  melee attack. Hunts game that flees (meat 0.9) and does no other work. 50 food, 40 wood,
+  15 flint for the heads.
 -->
-<Entity parent="template_unit_infantry_ranged_javelineer">
+<Entity parent="neolithic_soldier|template_unit_infantry_ranged_javelineer">
   <Attack>
     <Ranged>
       <AttackName>Darts</AttackName>
+      <Damage replace="">
+        <Pierce>14</Pierce>
+      </Damage>
+      <MaxRange>30</MaxRange>
+      <MinRange>6</MinRange>
+      <RepeatTime>1500</RepeatTime>
     </Ranged>
   </Attack>
-  <Auras disable=""/>
   <Cost>
     <Resources>
       <food>50</food>
@@ -24,7 +30,7 @@
   </Health>
   <Identity>
     <GenericName>Dart thrower</GenericName>
-    <Classes datatype="tokens">Runner</Classes>
+    <Tooltip>Fast, hard-hitting darts at short range, no melee. Hunts.</Tooltip>
     <Icon>units/tryp/infantry_dart.png</Icon>
   </Identity>
   <Loot>
@@ -33,6 +39,7 @@
   </Loot>
   <ResourceGatherer>
     <Rates>
+      <food.meat>0.9</food.meat>
     </Rates>
   </ResourceGatherer>
   <UnitMotion>

@@ -24,7 +24,7 @@
 	"requirementsTooltip": "Unlocked in Central place. Requires Smelting and bivalve moulds, Caucasian exchange.",
 	"icon": "yamn/arsenical_copper.png",
 	"researchTime": 80,
-	"tooltip": "Champions +10 % attack and +1 hack resistance; melee citizen-soldiers +1 hack attack.",
+	"tooltip": "Champions +10 % attack and +1 hack resistance; melee basic soldiers +1 hack attack.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",

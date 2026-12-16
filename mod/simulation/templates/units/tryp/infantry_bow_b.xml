@@ -1,31 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Bowman (section 5): the bowman of the cores (50 food, 40 wood, 10 flint), attack 10 % below it;
-  meat gather rate +15 %.
+  Bowman (docs/civs/cucuteni-trypillia.md, section 5): the bowman of the cores, cheaper as all
+  Cucuteni-Trypillia basic soldiers (cost and training time -20 %); meat gather rate +15 % (1.03:
+  more than half of the meat came from hunting early on).
 -->
 <Entity parent="template_core_infantry_bowman">
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/tryp/settlement_hall
-      structures/tryp/house
-      structures/tryp/field
-      structures/tryp/cattle_pen
-      structures/tryp/work_camp
-      structures/tryp/kiln
-      structures/tryp/neighbourhood_hall
-      structures/tryp/river_landing
-      structures/tryp/plaza_hall
-      structures/tryp/great_assembly_house
-      structures/tryp/wallset_ditch
-    </Entities>
-  </Builder>
-  <Attack>
-    <Ranged>
-      <Damage>
-        <Pierce>6.48</Pierce>
-      </Damage>
-    </Ranged>
-  </Attack>
+  <Cost>
+    <BuildTime>8</BuildTime>
+    <Resources>
+      <food>40</food>
+      <wood>32</wood>
+      <metal>8</metal>
+    </Resources>
+  </Cost>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Bowman</GenericName>
@@ -35,7 +22,7 @@
   </Identity>
   <ResourceGatherer>
     <Rates>
-      <food.meat>1.15</food.meat>
+      <food.meat>1.03</food.meat>
     </Rates>
   </ResourceGatherer>
   <Promotion>

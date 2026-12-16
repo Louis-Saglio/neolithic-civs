@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Stone-mace Bearer: second champion (section 5). The champion maceman with crush +15 % (16.1),
-  1.5x against structures and capture +50 % (7.5); paid in stone, not flint (80 food, 40 wood,
-  100 stone), so it is not capped like the Copper-axe Bearer.
+  Stone-mace Bearer: second champion (docs/civs/cucuteni-trypillia.md, section 5), the champion
+  mace-bearer of the cores, weaker in Cucuteni-Trypillia (health and damage -10 %); capture +50 %
+  (7.5); paid in stone, not flint (80 food, 40 wood, 100 stone), so it is not capped like the
+  Copper-axe Bearer.
 -->
-<Entity parent="template_unit_champion_infantry_maceman">
+<Entity parent="template_core_champion_mace">
   <Attack>
     <Capture>
       <Capture>7.5</Capture>
@@ -12,17 +13,10 @@
     <Melee>
       <AttackName>Stone mace</AttackName>
       <Damage>
-        <Crush>16.1</Crush>
+        <Crush op="mul">0.9</Crush>
       </Damage>
-      <Bonuses>
-        <BonusStructures>
-          <Classes>Structure</Classes>
-          <Multiplier>1.5</Multiplier>
-        </BonusStructures>
-      </Bonuses>
     </Melee>
   </Attack>
-  <Auras disable=""/>
   <Cost>
     <Resources>
       <food>80</food>
@@ -31,15 +25,18 @@
       <metal>0</metal>
     </Resources>
   </Cost>
+  <Health>
+    <Max op="mul">0.9</Max>
+  </Health>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Stone-mace Bearer</GenericName>
-    <Tooltip>Champion breaker. Counters: 1.5x vs Structures; strong capture.</Tooltip>
     <History>Mace heads and battle axes of stone, several hundred according to Videiko; read as weapons and as symbols of power (an interpretive reading).</History>
     <Icon>units/tryp/champion_stone_mace.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_city</Techs>
     </Requirements>
+    <Tooltip>Champion. Strong capture.</Tooltip>
   </Identity>
   <Loot>
     <stone>10</stone>

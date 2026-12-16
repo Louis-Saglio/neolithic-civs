@@ -7,7 +7,7 @@ import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
-import { ROLE_PACK_DOG, isSpecialist, manGates, manageMiners, managePackDogs, manageRiders,
+import { ROLE_GUARD_DOG, ROLE_PACK_DOG, isSpecialist, manGates, manageGuardDogs, manageMiners, managePackDogs, manageRiders,
 	manageShelterWagons, reclaimSpecialists } from "simulation/ai/petra/neolithicUnits.js";
 
 /**
@@ -22,6 +22,7 @@ import { ROLE_PACK_DOG, isSpecialist, manGates, manageMiners, managePackDogs, ma
  */
 const ROLES = {
 	"lbk": {
+		"guardDogs": { "template": "units/lbk/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"structures/{civ}/civil_centre": "structures/lbk/civil_centre",
 		"structures/{civ}/military_colony": "structures/lbk/daughter_hamlet",
 		"structures/{civ}/house": "structures/lbk/longhouse_stage1",
@@ -40,6 +41,7 @@ const ROLES = {
 	},
 	// No field, no storehouse (the Ox wagon), no dock, no tower.
 	"yamn": {
+		"guardDogs": { "template": "units/yamn/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"structures/{civ}/civil_centre": "structures/yamn/civil_centre",
 		"structures/{civ}/military_colony": "structures/yamn/wagon_camp",
 		"structures/{civ}/house": "structures/yamn/mat_tent",
@@ -59,6 +61,7 @@ const ROLES = {
 	// class Farmstead. The Neighbourhood Hall is barracks and temple; the
 	// Settlement Hall is the market (no market template).
 	"tryp": {
+		"guardDogs": { "template": "units/tryp/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"structures/{civ}/civil_centre": "structures/tryp/settlement_hall",
 		"structures/{civ}/house": "structures/tryp/house",
 		"structures/{civ}/storehouse": "structures/tryp/work_camp",
@@ -75,6 +78,7 @@ const ROLES = {
 	},
 	// The Pioneer camp is the colony; no fortress, no tower.
 	"card": {
+		"guardDogs": { "template": "units/card/herd_dog", "perPhase": [0, 2, 3], "maxExtra": 6 },
 		"structures/{civ}/military_colony": "structures/card/pioneer_camp",
 		"structures/{civ}/farmstead": "structures/card/storage_pits",
 		"structures/{civ}/storehouse": "structures/card/work_camp",
@@ -253,6 +257,7 @@ const CIVS = {
 		"cattle": "units/card/goat",
 		"cattleTrainer": "Fold",
 		"moreKept": [["units/card/cattle", "Fold"]],
+		"packDogs": { "template": "units/card/pack_dog", "perPhase": [0, 4, 6] },
 		"herdTechs": [["card_flocks", 4], ["card_goat_milk", 6]],
 		"keyTechs": [
 			["card_family_farms", 1, 15],
@@ -389,7 +394,7 @@ export function isHouseSoldier(gameState, type)
  * and "_e" (a rank technology makes the trainers list a higher rank, so
  * counting the listed template alone misses the soldiers trained before it).
  */
-function rankFamilyCount(gameState, name)
+export function rankFamilyCount(gameState, name)
 {
 	const match = name.match(/^(.*)_[bae]$/);
 	const types = match ? ["_b", "_a", "_e"].map(rank => match[1] + rank) : [name];
@@ -445,63 +450,6 @@ export function variedSoldier(gameState, units)
 	if (!first[1].hasClass("CitizenSoldier") || !second[1].hasClass("CitizenSoldier"))
 		return first[0];
 	return count(first[0]) > 2 * (count(second[0]) + 1) ? second[0] : first[0];
-}
-
-/**
- * Petra chooses soldiers by strength for their cost, without counters: the
- * guards (Spearmen, Staff herders: sturdy and cheap, their bonus against dogs
- * and runners left out of that strength) would make most of the army. A
- * guard is trained while the guards are fewer than three, plus one for each
- * enemy dog or runner, plus a tenth of the citizen soldiers; otherwise the
- * other soldiers fitting the request are chosen.
- */
-export function guardsAsNeeded(gameState, units)
-{
-	if (!isNeolithicCiv(gameState))
-		return units;
-	const isGuard = template => {
-		const bonuses = template.get("Attack/Melee/Bonuses");
-		return !!bonuses && Object.values(bonuses).some(bonus =>
-			(bonus.Classes?._string || bonus.Classes || "").split(/\s+/).includes("Runner"));
-	};
-	const guards = units.filter(unit => isGuard(unit[1]));
-	if (!guards.length || guards.length == units.length)
-		return units;
-	const fast = gameState.getEnemyUnits().filter(filters.byClasses(["Dog", "Runner"])).length;
-	const soldiers = gameState.getOwnEntitiesByClass("CitizenSoldier", true).length;
-	const own = guards.reduce((sum, unit) => sum + rankFamilyCount(gameState, unit[0]), 0);
-	if (own < 3 + fast + Math.floor(soldiers / 10))
-		return units;
-	return units.filter(unit => !isGuard(unit[1]));
-}
-
-/**
- * A building breaker: a melee citizen soldier whose crush damage is more than
- * twice its hack and pierce damage together (the Linear Pottery Clubman).
- * Petra values it by strength for its cost, and the cheap club made it half
- * the melee army, though against soldiers it is worth about half an Adze-man
- * for its cost: one is trained while the breakers are fewer than two plus an
- * eighth of the citizen soldiers, otherwise the other soldiers fitting the
- * request are chosen.
- */
-export function breakersAsNeeded(gameState, units)
-{
-	if (!isNeolithicCiv(gameState))
-		return units;
-	const isBreaker = template => {
-		if (!template.hasClass("CitizenSoldier") || !template.hasClass("Melee"))
-			return false;
-		const damage = type => +(template.get("Attack/Melee/Damage/" + type) || 0);
-		return damage("Crush") > 2 * (damage("Hack") + damage("Pierce"));
-	};
-	const breakers = units.filter(unit => isBreaker(unit[1]));
-	if (!breakers.length || breakers.length == units.length)
-		return units;
-	const soldiers = gameState.getOwnEntitiesByClass("CitizenSoldier", true).length;
-	const own = breakers.reduce((sum, unit) => sum + rankFamilyCount(gameState, unit[0]), 0);
-	if (own < 2 + Math.floor(soldiers / 8))
-		return units;
-	return units.filter(unit => !isBreaker(unit[1]));
 }
 
 function mainCentre(gameState)
@@ -634,6 +582,8 @@ NeolithicManager.prototype.update = function(gameState, queues)
 		manageMiners(gameState, queues, civ, this.units);
 	if (turn % 2 == 1 && civ.packDogs)
 		managePackDogs(gameState, queues, civ, this.units);
+	if (turn % 2 == 0 && civ.guardDogs)
+		manageGuardDogs(gameState, queues, civ, this.units);
 	if (turn % 3 == 2 && civ.shelterWagons)
 		manageShelterWagons(gameState, queues, civ, this.units);
 	if (turn % 4 == 2 && civ.riders)
@@ -969,7 +919,7 @@ export function fullHerdCull(gameState, state)
 NeolithicManager.prototype.manageDogs = function(gameState)
 {
 	const dogs = gameState.getOwnUnits().filter(filters.byClass("Dog"))
-		.filter(ent => ent.getMetadata(PlayerID, "role") != ROLE_PACK_DOG);
+		.filter(ent => ![ROLE_PACK_DOG, ROLE_GUARD_DOG].includes(ent.getMetadata(PlayerID, "role")));
 	const centre = mainCentre(gameState);
 	if (!dogs.hasEntities() || !centre)
 		return;

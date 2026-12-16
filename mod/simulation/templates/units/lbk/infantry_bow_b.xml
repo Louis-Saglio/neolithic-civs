@@ -1,28 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Bowman (section 5): the bowman of the cores (50 food, 40 wood, 10 flint, vanilla archer stats).
+  Bowman (docs/civs/linear-pottery.md, section 5): the bowman of the cores with the quality of Linear
+  Pottery's basic soldiers (health and damage +10 %).
 -->
 <Entity parent="template_core_infantry_bowman">
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/lbk/civil_centre
-      structures/lbk/daughter_hamlet
-      structures/lbk/longhouse_stage1
-      structures/lbk/storage_pits
-      structures/lbk/carpentry_yard
-      structures/lbk/stone_yard
-      structures/lbk/field
-      structures/lbk/cattle_pen
-      structures/lbk/well
-      structures/lbk/toolmaker
-      structures/lbk/cemetery
-      structures/lbk/exchange_place
-      structures/lbk/river_landing
-      structures/lbk/great_longhouse
-      structures/lbk/ritual_enclosure
-      structures/lbk/wallset_ditch
-    </Entities>
-  </Builder>
+  <Attack>
+    <Ranged>
+      <Damage>
+        <Pierce op="mul">1.1</Pierce>
+      </Damage>
+    </Ranged>
+  </Attack>
+  <Health>
+    <Max op="mul">1.1</Max>
+  </Health>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Bowman</GenericName>

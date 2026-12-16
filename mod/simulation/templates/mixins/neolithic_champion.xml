@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Layer of every champion of the mod (docs/civs/cores.md, "Champions"), put over the vanilla
+  champion template by the core champion templates. Champions do not work (no gathering, no
+  building); hides and better clothing give 3 levels of resistance to every damage type. The
+  visible class is Warrior, as for basic soldiers; Soldier stays a class.
+-->
+<Entity>
+  <Auras disable=""/>
+  <Builder disable=""/>
+  <Identity>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>3</Hack>
+        <Pierce>3</Pierce>
+        <Crush>3</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <ResourceGatherer disable=""/>
+</Entity>

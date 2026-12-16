@@ -23,6 +23,8 @@
     <Tooltip>Hero. Weak fighter. Smith's hearths within 30 m −30 % research time and −20 % research cost. Copper-axe warriors and Mace-bearers within 30 m +1 hack and pierce resistance.</Tooltip>
     <History>A man buried with a two-piece mould for a sleeved axe, Orenburg region, about 2900 to 2700 BC.</History>
     <Icon>units/yamn/hero_pershin.png</Icon>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
   </Identity>
   <VisualActor>
     <Actor>units/neolithic/yamn/hero_pershin.xml</Actor>

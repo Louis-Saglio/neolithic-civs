@@ -1,47 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Pack dog shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"): the hunting
-  and raiding dog beside the scouting Herd dog, the light raider of a mod without cavalry. 70 food,
-  1 population, Phase 2; health 90 (vanilla 110), bite 6 hack and 1.5 pierce (vanilla 7 and 2),
-  vanilla speed; 1.5x against dogs; at most 8 at a time (category PackDog of the player).
-  Class Runner: the guards' bonus reaches it (template_core_infantry_guard).
+  Pack dog shared by the civilisations of the mod (docs/civs/cores.md, "Dogs"): the fast, fragile
+  raiding and hunting dog. Health 40, no resistance, walk speed 13.5 (people 9 to 10.5). Its bite
+  does little (2 hack every second) but holds: the bitten unit can neither move nor shoot for
+  1.2 s (status Held; Attack_Neolithic.js takes the ranged attack away), though it still strikes
+  in melee. Each bite fails to hold 2 times in 5 (template_unit.xml), so one dog lets go in time
+  and a pack holds for good; game that flees is held for the hunters the same way. 50 food,
+  1 population, Phase 2; at most 12 at a time (category PackDog of the player).
 -->
 <Entity parent="template_unit_dog">
   <Attack>
     <Melee>
       <AttackName>Bite</AttackName>
-      <Damage>
-        <Hack>6</Hack>
-        <Pierce>1.5</Pierce>
+      <Damage replace="">
+        <Hack>1</Hack>
       </Damage>
-      <Bonuses>
-        <BonusDogs>
-          <Classes>Dog</Classes>
-          <Multiplier>1.5</Multiplier>
-        </BonusDogs>
-      </Bonuses>
-      <PreferredClasses datatype="tokens">Dog Support Archer</PreferredClasses>
+      <MaxRange>2</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <ApplyStatus>
+        <Held>
+          <Duration>1200</Duration>
+          <Stackability>Replace</Stackability>
+          <Modifiers>
+            <Hold>
+              <Paths datatype="tokens">UnitMotion/WalkSpeed</Paths>
+              <Affects datatype="tokens">Unit</Affects>
+              <Multiply>0.001</Multiply>
+            </Hold>
+          </Modifiers>
+        </Held>
+      </ApplyStatus>
+      <PreferredClasses datatype="tokens">Support Ranged Animal Unit</PreferredClasses>
     </Melee>
   </Attack>
   <Cost>
-    <BuildTime>12</BuildTime>
+    <BuildTime>10</BuildTime>
     <Population>1</Population>
     <Resources>
-      <food>70</food>
+      <food>50</food>
     </Resources>
   </Cost>
   <Health>
-    <Max>90</Max>
+    <Max>40</Max>
   </Health>
   <Identity>
     <GenericName>Pack dog</GenericName>
-    <Tooltip>Fast raider and hunter. Counters: 1.5x vs Dogs. Cannot attack Structures; cannot capture. At most 8 at a time.</Tooltip>
-    <Classes datatype="tokens">Runner</Classes>
+    <Tooltip>Fast raider and hunter. Its bite holds: the bitten unit can neither move nor shoot. Fragile. At most 12 at a time.</Tooltip>
     <Icon>units/lbk/pack_dog.png</Icon>
     <Requirements>
       <Techs datatype="tokens" replace="">phase_town</Techs>
     </Requirements>
   </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>0</Hack>
+        <Pierce>0</Pierce>
+        <Crush>0</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
   <TrainingRestrictions>
     <Category>PackDog</Category>
   </TrainingRestrictions>

@@ -1,16 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Herd dog shared by the civilisations of the mod (docs/civs/cores.md, "Shared items"):
-  fills the scouting role of cavalry. 40 food, 1 population, no kennel limit;
-  attack 60 % and health 30 % below the parent's, vision +20 %.
+  Herd dog shared by the civilisations of the mod (docs/civs/cores.md, "Dogs"): the guard dog of
+  the herds and the village, and the scout that replaces cavalry. Slower than the Pack dog (walk
+  speed 10.8) but sturdier (health 80, 1 level of resistance), it goes for dogs first; its bite
+  (4 hack every second) holds as the Pack dog's does. 40 food, 1 population, no limit.
 -->
 <Entity parent="template_unit_dog">
   <Attack>
     <Melee>
-      <Damage>
-        <Hack>2.8</Hack>
-        <Pierce>0.8</Pierce>
+      <AttackName>Bite</AttackName>
+      <Damage replace="">
+        <Hack>4</Hack>
       </Damage>
+      <MaxRange>2</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+      <ApplyStatus>
+        <Held>
+          <Duration>1200</Duration>
+          <Stackability>Replace</Stackability>
+          <Modifiers>
+            <Hold>
+              <Paths datatype="tokens">UnitMotion/WalkSpeed</Paths>
+              <Affects datatype="tokens">Unit</Affects>
+              <Multiply>0.001</Multiply>
+            </Hold>
+          </Modifiers>
+        </Held>
+      </ApplyStatus>
+      <PreferredClasses datatype="tokens">Dog Unit</PreferredClasses>
     </Melee>
   </Attack>
   <Cost>
@@ -20,15 +37,18 @@
     </Resources>
   </Cost>
   <Health>
-    <Max>77</Max>
+    <Max>80</Max>
   </Health>
   <Identity>
     <GenericName>Herd dog</GenericName>
-    <Tooltip>Scout. Cannot attack Structures, Ships, or Siege Engines; cannot capture.</Tooltip>
+    <Tooltip>Scout and guard: goes for dogs first; its bite holds. Cannot attack Structures; cannot capture.</Tooltip>
     <VisibleClasses datatype="tokens">Scout</VisibleClasses>
     <Icon>units/lbk/herd_dog.png</Icon>
   </Identity>
   <TrainingRestrictions disable=""/>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.8</WalkSpeed>
+  </UnitMotion>
   <Vision>
     <Range>36</Range>
   </Vision>

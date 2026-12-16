@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Pack dog (section 5): the pack dog of the cores (70 food, Phase 2, health 90, bite 6 hack and 1.5
-  pierce, 1.5x against dogs, at most 8), trained at the Stock pen beside the Herd dog.
+  Pack dog (docs/civs/yamnaya.md, section 5): the pack dog of the cores, the raiding and hunting dog
+  whose bite holds, trained at the Stock pen beside the Herd dog.
 -->
 <Entity parent="template_core_pack_dog">
   <Identity>

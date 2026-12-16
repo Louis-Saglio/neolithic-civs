@@ -2,7 +2,36 @@
 
 ## Unreleased
 
+### Changed
+
+- Soldiers work only at the trade of their weapon: axe- and adze-men fell
+  trees and build their civilisation's defences; spearmen, bowmen and dart
+  or javelin throwers hunt; Clubmen and Staff herders do every work badly
+  and build everything at half rate; workers gather and build everything.
+  Only workers and flint miners mine.
+- New soldier statistics, without any bonus against a class: the spearman
+  is the best basic melee fighter (reach 4.5 m, health 110); axe-men fight
+  less well and pay their blade in stone; bowmen and dart throwers hit hard,
+  keep a minimum range and have no melee attack; club soldiers are cheap
+  and quick to train. Linear Pottery's basic soldiers are 10 % stronger,
+  Cucuteni–Trypillia's 20 % cheaper and quicker to train; their champions
+  are 10 % weaker, the Yamnaya's 10 % stronger. Champions do not work;
+  champion archers strike with a dagger what reaches them.
+- Dogs: a bite holds the bitten unit (it cannot move or shoot for a moment;
+  each bite may fail). Pack dogs (Linear Pottery, Yamnaya and now Cardial)
+  are fast, fragile raiders and hunters, at most 12; Herd dogs (now also
+  Cucuteni–Trypillia) are sturdier guards that go for dogs first.
+- The interface no longer shows "Citizen": soldiers, champions and heroes
+  show Warrior.
+- The AI sends each soldier to the work of his weapon, keeps more workers
+  beside its soldiers (more when at peace or when soldiers stand idle),
+  trains club soldiers to rebuild after a defeat, keeps Herd dogs at home
+  against enemy dogs and raids with Cardial Pack dogs.
+
 ### Added
+
+- `tools/run.py --fights` (scripted fights) and `--comeback` (a player loses
+  its army at a given minute).
 
 - `tools/plot_layout.py`: the structures of each player at the end of a
   `tools/run.py` game, drawn from above.

@@ -2,8 +2,12 @@
 <!--
   Household woman: the support worker (docs/civs/cardial.md, section 5): fruit gather rate +20 %; she
   alone gathers the Cockle beds (food.shellfish, the fruit rate of 0 A.D.'s women).
+  Does not fight; slaughters kept animals. Citizen is a class, not shown.
 -->
 <Entity parent="template_unit_support_female_citizen">
+  <Attack>
+    <Melee disable=""/>
+  </Attack>
   <Builder>
     <Entities datatype="tokens" replace="">
       structures/card/civil_centre
@@ -32,6 +36,8 @@
     <History>Wild fruit and nuts (cornel, hazelnut, acorn, grape) outnumber the crops at some early sites; boxwood digging sticks and flint-bladed sickles.</History>
     <Icon>units/card/support_female_citizen.png</Icon>
     <SelectionGroupName>units/card/support_female_citizen</SelectionGroupName>
+    <Classes datatype="tokens">Citizen</Classes>
+    <VisibleClasses datatype="tokens">-Citizen</VisibleClasses>
   </Identity>
   <ResourceGatherer>
     <Rates>

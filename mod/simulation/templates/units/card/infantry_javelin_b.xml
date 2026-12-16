@@ -1,31 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Javelin thrower: the dart thrower of the cores (section 5): 50 food, 40 wood, 15 flint, health 45, walk
-  speed +10 %, class Runner.
+  Javelin thrower (docs/civs/cardial.md, section 5): the dart thrower of the cores with wooden
+  javelins.
 -->
 <Entity parent="template_core_infantry_dart">
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/card/civil_centre
-      structures/card/pioneer_camp
-      structures/card/house
-      structures/card/platform_hut
-      structures/card/storage_pits
-      structures/card/field
-      structures/card/work_camp
-      structures/card/fold
-      structures/card/rock_shelter
-      structures/card/clay_pits
-      structures/card/canoe_landing
-      structures/card/bowyer
-      structures/card/knapping_workshop
-      structures/card/cave_sanctuary
-      structures/card/exchange_ground
-      structures/card/lookout
-      structures/card/wallset_palisade
-      structures/card/wonder
-    </Entities>
-  </Builder>
+  <Attack>
+    <Ranged>
+      <AttackName>Javelins</AttackName>
+    </Ranged>
+  </Attack>
   <Identity>
     <Civ>card</Civ>
     <GenericName>Javelin thrower</GenericName>

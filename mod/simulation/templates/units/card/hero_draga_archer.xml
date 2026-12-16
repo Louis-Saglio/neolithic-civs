@@ -13,6 +13,8 @@
     <Tooltip>Hero. Archers within 50 m +10 % range and -15 % attack repeat time.</Tooltip>
     <History>The owner of one of the three yew bows of La Draga, 5300 to 5000 BC, which the excavators tie to social standing more than to hunting.</History>
     <Icon>units/card/hero_draga_archer.png</Icon>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
   </Identity>
   <VisualActor>
     <Actor>units/neolithic/card/hero_draga_archer.xml</Actor>

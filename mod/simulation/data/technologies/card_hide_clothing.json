@@ -22,7 +22,7 @@
 	"requirementsTooltip": "Unlocked in Lake villages and great ditches. Requires Woven garments.",
 	"icon": "lbk/thick_hide_wraps.png",
 	"researchTime": 90,
-	"tooltip": "Citizen soldiers +1 hack resistance.",
+	"tooltip": "Basic soldiers +1 hack resistance.",
 	"modifications": [
 		{
 			"value": "Resistance/Entity/Damage/Hack",

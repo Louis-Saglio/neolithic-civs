@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Herd dog (section 5): the herd dog of the cores, which fills the scouting role of cavalry
-  (40 food, 1 population, attack 60 % and health 30 % below vanilla's dog, vision +20 %, no kennel limit).
+  Herd dog (docs/civs/linear-pottery.md, section 5): the herd dog of the cores, scout and guard dog.
 -->
 <Entity parent="template_core_herd_dog">
   <Identity>

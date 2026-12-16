@@ -21,6 +21,8 @@
     <Tooltip>Hero. Technologies -15 % research time; own structures within 50 m +50 % capture regeneration.</Tooltip>
     <History>An archetype: the assembly houses were places of joint decision-making; no leader is known.</History>
     <Icon>units/tryp/hero_speaker.png</Icon>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
   </Identity>
   <VisualActor>
     <Actor>units/neolithic/tryp/hero_speaker.xml</Actor>

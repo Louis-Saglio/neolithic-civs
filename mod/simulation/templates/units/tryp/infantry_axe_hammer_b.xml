@@ -1,27 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Axe-hammer Warrior (section 5): the axe-hammer warrior of the cores (maceman stats, 50 food,
-  30 wood, 20 stone), health +5 %.
+  Axe-hammer Warrior (docs/civs/cucuteni-trypillia.md, section 5): the axe-man of the cores, cheaper
+  as all Cucuteni-Trypillia basic soldiers (cost and training time -20 %): numbers rather than
+  quality. Builds the Enclosure Ditch.
 -->
-<Entity parent="template_core_infantry_axe_hammer">
+<Entity parent="template_core_infantry_axe">
+  <Attack>
+    <Melee>
+      <AttackName>Axe-hammer</AttackName>
+    </Melee>
+  </Attack>
   <Builder>
     <Entities datatype="tokens" replace="">
-      structures/tryp/settlement_hall
-      structures/tryp/house
-      structures/tryp/field
-      structures/tryp/cattle_pen
-      structures/tryp/work_camp
-      structures/tryp/kiln
-      structures/tryp/neighbourhood_hall
-      structures/tryp/river_landing
-      structures/tryp/plaza_hall
-      structures/tryp/great_assembly_house
       structures/tryp/wallset_ditch
     </Entities>
   </Builder>
-  <Health>
-    <Max>105</Max>
-  </Health>
+  <Cost>
+    <BuildTime>8</BuildTime>
+    <Resources>
+      <food>40</food>
+      <wood>24</wood>
+      <stone>20</stone>
+    </Resources>
+  </Cost>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Axe-hammer Warrior</GenericName>

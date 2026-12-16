@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Herd dog (docs/civs/cucuteni-trypillia.md, section 5): the herd dog of the cores, scout and guard
+  dog of the cattle, trained at the Cattle Pen. The sources read do not cover the dog: a
+  hypothesis (every farming neighbour kept dogs).
+-->
+<Entity parent="template_core_herd_dog">
+  <Identity>
+    <Civ>tryp</Civ>
+    <History>The sources read do not report dogs; every farming neighbour of the culture kept them, so the herd dog is a hypothesis.</History>
+    <Icon>units/lbk/herd_dog.png</Icon>
+  </Identity>
+</Entity>

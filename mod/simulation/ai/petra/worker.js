@@ -4,6 +4,7 @@ import { allowCapture, gatherTreasure, getBuiltEntity, getLandAccess, getSeaAcce
 	isSupplyFull, returnResources } from "simulation/ai/petra/entityExtend.js";
 // NEOLITHIC
 import { isKeptCattle } from "simulation/ai/petra/neolithic.js";
+import { isGeneralBuilder } from "simulation/ai/petra/neolithicArmy.js";
 import { TransportPlan } from "simulation/ai/petra/transportPlan.js";
 
 /**
@@ -613,7 +614,8 @@ Worker.prototype.startGathering = function(gameState)
 	// Okay may-be we haven't found any appropriate dropsite anywhere.
 	// Try to help building one if any accessible foundation available
 	const foundations = gameState.getOwnFoundations().toEntityArray();
-	let shouldBuild = this.ent.isBuilder() && foundations.some(function(foundation) {
+	// NEOLITHIC: only units that build everything help on a dropsite.
+	let shouldBuild = isGeneralBuilder(gameState, this.ent) && foundations.some(function(foundation) {
 		if (!foundation || getLandAccess(gameState, foundation) != this.entAccess)
 			return false;
 		const structure = gameState.getBuiltTemplate(foundation.templateName());
@@ -680,7 +682,7 @@ Worker.prototype.startGathering = function(gameState)
 	}
 	// Okay so we haven't found any appropriate dropsite anywhere.
 	// Try to help building one if any non-accessible foundation available
-	shouldBuild = this.ent.isBuilder() && foundations.some(function(foundation) {
+	shouldBuild = isGeneralBuilder(gameState, this.ent) && foundations.some(function(foundation) {
 		if (!foundation || getLandAccess(gameState, foundation) == this.entAccess)
 			return false;
 		const structure = gameState.getBuiltTemplate(foundation.templateName());
@@ -1015,7 +1017,8 @@ Worker.prototype.gatherNearestField = function(gameState, baseID)
  */
 Worker.prototype.buildAnyField = function(gameState, baseID)
 {
-	if (!this.ent.isBuilder())
+	// NEOLITHIC: only units that build everything build fields.
+	if (!isGeneralBuilder(gameState, this.ent))
 		return false;
 	let bestFarmEnt = false;
 	let bestFarmDist = 10000000;

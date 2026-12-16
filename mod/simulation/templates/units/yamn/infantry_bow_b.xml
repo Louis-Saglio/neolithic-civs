@@ -1,25 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Archer: the bowman of the cores (section 5).
+  Archer (docs/civs/yamnaya.md, section 5): the bowman of the cores.
 -->
 <Entity parent="template_core_infantry_bowman">
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/yamn/civil_centre
-      structures/yamn/wagon_camp
-      structures/yamn/mat_tent
-      structures/yamn/pit_house
-      structures/yamn/stock_pen
-      structures/yamn/feasting_ground
-      structures/yamn/smiths_hearth
-      structures/yamn/exchange_ground
-      structures/yamn/kurgan
-      structures/yamn/stela
-      structures/yamn/central_place
-      structures/yamn/great_kurgan
-      structures/yamn/wallset_ditch
-    </Entities>
-  </Builder>
   <Identity>
     <Civ>yamn</Civ>
     <GenericName>Archer</GenericName>

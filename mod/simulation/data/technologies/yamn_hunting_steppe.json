@@ -17,7 +17,7 @@
 	},
 	"icon": "yamn/hunting_steppe.png",
 	"researchTime": 40,
-	"tooltip": "Citizen-soldiers +25 % meat gather rate; Archers +10 % vision.",
+	"tooltip": "Basic soldiers +25 % meat gather rate; Archers +10 % vision.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/food.meat",

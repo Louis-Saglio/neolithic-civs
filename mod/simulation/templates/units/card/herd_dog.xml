@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Herding dog: the herd dog of the cores (section 5), trained at the Hurdle fold; the scout.
+  Herding dog (docs/civs/cardial.md, section 5): the herd dog of the cores, scout and guard dog,
+  trained at the Hurdle fold.
 -->
 <Entity parent="template_core_herd_dog">
   <Identity>
     <Civ>card</Civ>
     <GenericName>Herding dog</GenericName>
-    <Tooltip>Scout. Cannot attack Structures; cannot capture.</Tooltip>
     <History>Dogs are found at every well-sampled site, in two sizes at La Marmotta.</History>
     <Icon>units/lbk/herd_dog.png</Icon>
     <VisibleClasses datatype="tokens">Scout</VisibleClasses>

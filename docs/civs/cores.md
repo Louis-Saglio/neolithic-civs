@@ -89,13 +89,15 @@ changes only names, looks and what its design lists.
 
 | Item | Values | Used by |
 |---|---|---|
-| Bowman | 50 food, 40 wood, 10 flint; vanilla archer stats | Linear Pottery (Bowman), Cucuteni–Trypillia (Bowman: attack −10 %, meat gather +15 %), Yamnaya (Archer), Cardial (Yew bowman: range −10 %, walk speed +5 %) |
-| Axe-hammer warrior | 50 food, 30 wood, 20 stone; vanilla maceman stats, except hack 7 (vanilla 5) | Cucuteni–Trypillia (health +5 %), Yamnaya, Cardial (Axe bearer) |
-| Dart thrower | 50 food, 40 wood, 15 flint; vanilla javelineer stats, health 45 (−10 %), walk speed +10 %; class `Runner` | Cucuteni–Trypillia (Dart Thrower: vision +20 %), Yamnaya, Cardial (Javelin thrower) |
+| Bowman (`template_core_infantry_bowman`) | 50 food, 40 wood, 10 flint; health 50; arrows 10 pierce every 1.5 s, range 10 to 60 m; no melee attack; hunts (meat 0.9), no other work | Linear Pottery (Bowman: health and attack +10 %), Cucuteni–Trypillia (Bowman: 40 food, 32 wood, 8 flint, 8 s; meat 1.03), Yamnaya (Archer), Cardial (Yew bowman: range −10 %, walk speed +5 %) |
+| Axe-man (`template_core_infantry_axe`) | 50 food, 30 wood, 25 stone; health 100; 7 hack every second at 2.5 m; fells trees (wood 0.63) and builds his civilisation's defences, no other work | Linear Pottery (Adze-man: health and attack +10 %, wood 0.72), Cucuteni–Trypillia (Axe-hammer Warrior: 40 food, 24 wood, 20 stone, 8 s), Yamnaya (Axe-hammer warrior), Cardial (Axe bearer) |
+| Dart thrower (`template_core_infantry_dart`) | 50 food, 40 wood, 15 flint; health 45, walk speed +10 % over vanilla's javelineer; darts 14 pierce every 1.5 s, range 6 to 30 m; no melee attack; hunts (meat 0.9), no other work | Cucuteni–Trypillia (Dart Thrower: 40 food, 32 wood, 12 flint, 8 s; vision +20 %), Yamnaya, Cardial (Javelin thrower) |
 | Healer | 100 food, 20 stone; heal rate −10 %; one rank | Linear Pottery (Elder, with an aura), Cucuteni–Trypillia, Yamnaya (Ritual elder), Cardial (Ritual healer) |
-| Herd dog | 40 food, 1 population; attack −60 %, health −30 %, vision +20 %, no limit | Linear Pottery, Yamnaya, Cardial (Herding dog) |
-| Pack dog (`template_core_pack_dog`) | 70 food, 1 population, Phase 2; health 90, bite 6 hack and 1.5 pierce (vanilla war dog 110, 7 and 2), vanilla speed, vision 40; ×1.5 against dogs; at most 8 at a time (category `PackDog`); class `Runner` | Linear Pottery, Yamnaya |
-| Guard (`template_core_infantry_guard`) | 50 food, 40 wood, 10 flint; the spearman with attack 3 hack and 3 pierce (vanilla 4.5 and 4), ×3 against `Dog` and `Runner` in place of vanilla's ×2.5 against cavalry, health 110, resistance +1 hack and +1 pierce, walk speed −10 % | Cucuteni–Trypillia (Spearman), Yamnaya (Staff herder: 40 food, 30 wood, no flint; attack 2.5 hack, 1.5 pierce; health 90; walk speed +15 %), Cardial (Spear bearer: no shield, without the +1 hack and +1 pierce resistance; walk speed +15 %) |
+| Herd dog (`template_core_herd_dog`) | 40 food, 1 population, no limit; health 80, 1 resistance of each type, walk speed 10.8, vision 36; bite 4 hack that holds (below); goes for dogs first | Linear Pottery, Cucuteni–Trypillia (a hypothesis: the sources read do not report the dog), Yamnaya, Cardial (Herding dog) |
+| Pack dog (`template_core_pack_dog`) | 50 food, 1 population, Phase 2, at most 12 at a time (category `PackDog`); health 40, no resistance, walk speed 13.5, vision 40; bite 1 hack that holds (below); goes for support units, archers and game first | Linear Pottery, Yamnaya, Cardial |
+| Spearman (`template_core_infantry_spear`) | 50 food, 40 wood, 10 flint; health 110, walk speed 9; 7 pierce and 1 hack every second at 4.5 m; hunts (meat 0.9), no other work | Cucuteni–Trypillia (Spearman: 40 food, 32 wood, 8 flint, 8 s), Cardial (Spear bearer: walk speed +5 %) |
+| Club soldier (`template_core_infantry_club`) | 35 food, 25 wood, 6 s; health 80; 5 crush every second at 2.5 m; every work at about 40 % of a worker (fruit and meat 0.4, wood 0.28, grain 0.15, stone and flint 0.14), builds everything at half a worker's rate | Linear Pottery (Clubman: health and attack +10 %), Yamnaya (Staff herder) |
+| Champions (`template_core_champion_*`) | 3 resistance of each type, no work; axe-man 80 food, 60 wood, 40 stone, 40 flint, health 200, 16 hack a second; mace-bearer 80 food, 60 wood, 80 stone, health 200, 16 crush; spearman 80 food, 70 wood, 70 flint, health 220, 16 pierce and 2 hack at 4.5 m; dagger-man 80 food, 40 wood, 100 flint, health 160, 1 resistance, walk speed 12.5, 10 hack every 0.75 s; archer 80 food, 60 wood, 80 flint, health 110, arrows 20 pierce every 1.5 s at 10 to 60 m and a dagger (6 hack) | Linear Pottery and Cucuteni–Trypillia (health and attack −10 %), Yamnaya (health and attack +10 %), Cardial (no change of strength); each design lists its own costs and speeds |
 | Flint miner (`template_core_support_flint_miner`) | 60 food, 20 wood, health 40; flint 0.85 a second (soldiers 0.5, women 0.35), stone 0.55, carries 15 of either; food 0.2 to 0.4, wood 0.35; no attack, no capture | Linear Pottery, Cucuteni–Trypillia |
 | Draught trader | 100 food, 80 wood; walk speed −20 %, trade gain +25 %, health 150 | Cucuteni–Trypillia (Ox Sledge), Yamnaya (Trade wagon) |
 | Kept animal (`template_core_cow`) | 150 food; born carrying 150 food, grows to 300 in 10 minutes, milk 2 food per 5 s (0.4 food/s: below a worker on a field, but without taking anyone's work); the carcass rots while nobody butchers it (after a minute, 5 food a second); herd limited by population (developer guide, "Livestock") | Linear Pottery (Cow), Cucuteni–Trypillia (Cattle: cost and food ×0.8), Yamnaya (Cattle with milk 2.5 food per 5 s, the better milkers of a people without fields; Horse, a second kept animal), Cardial (Goat at half size: 75 food, grows from 75 to 150, milk 1 food per 5 s, one head per 2.5 population; Cattle, a second kept animal, cost +10 %) |
@@ -103,25 +105,43 @@ changes only names, looks and what its design lists.
 | First dairy technology | milk +0.5 (2 → 2.5 food per 5 s; Yamnaya 2.5 → 3), 200 food, 100 wood; the phase is the design's | Linear Pottery (*Dairying*, Phase 2), Cucuteni–Trypillia (*Milking*, Phase 2), Yamnaya (*Milking*, Phase 1; *Soured milk and cheese* adds 20 % in Phase 2), Cardial (*Goat milk*, Phase 2: +25 %, Goats 1 → 1.25) |
 | Plain ditch | long piece 24 food, 6 wood, health 1050, not capturable, no garrison, no arrows; medium and short pieces in proportion; **Causeway** (its opening, which cannot be closed: no gate is known) 12 food, no garrison, no arrows; plain ends, no tower | Cucuteni–Trypillia (Enclosure Ditch), Yamnaya (Ditch and bank) |
 
-The axe-hammer warrior's hack is raised above the maceman's so that the melee
-citizen-soldier of Cucuteni–Trypillia and the Yamnaya does 7.1 damage/s
-against a melee citizen-soldier (hack 2, crush 15 resistance), close to the
-Linear Pottery Adze-man's 8.3; with the maceman's 5 hack it did 5.5 for the
-same price. It keeps the maceman's crush and stays the better building
-breaker. The first dairy technology has one value so that milk per head
-differs between civilisations only by what their designs list.
+The first dairy technology has one value so that milk per head differs
+between civilisations only by what their designs list.
 
 Damage to the ditch follows the wall parent (no immunity to a damage type),
 halved for attackers on the ditch side (the ditch lies before the bank:
 `DitchFront`, developer guide); Linear Pottery's Ditch and palisade has the same rule.
 
-With no cavalry in the mod, the fast units carry the class `Runner` (Dart
-throwers and the Cardial Javelin throwers, Pack dogs, the Yamnaya Dagger bearer and Mounted herder): the
-guard's bonus is against it and against `Dog`, so that the slow, sturdy guard
-counters the raiders, the line (axes, adzes, maces) beats the guard, and
-archers beat the line. The pack dog and the flint miner give two civilisations
-the same answer to the same role: a raider that hunts, and a reason to hold an
-outpost by a distant flint source.
+### Soldiers
+
+A soldier works only at the trade of his weapon; workers gather and build
+everything. Axe- and adze-men fell trees and build the defences, and fight
+less well than the spearmen; spearmen, bowmen and dart throwers hunt (meat:
+spearmen for big game that fights back, archers and dogs for game that
+flees); club soldiers do every work badly and are the unit to rebuild with
+after a lost army; mining is for workers and the flint miners. A soldier's
+rate is about 0.9 of a worker's at the same work (the time given to war).
+
+No attack has a bonus against a class: the counters come from the numbers.
+The spearman's reach and health beat the axe-men at an equal cost; archers
+shoot hard but have no melee and keep their distance; the fast pack dogs
+reach the archers and the workers, and lose to the line; herd dogs beat pack
+dogs. Basic soldiers have 1 resistance of each type, champions 3, workers
+and pack dogs none. Linear Pottery's soldiers are better (quality),
+Cucuteni–Trypillia's cheaper and quicker to train (numbers); both have weaker
+champions; the Yamnaya have the strongest champions.
+
+A dog's bite holds: the bitten unit gets the status `Held` for 1.2 s (it
+cannot move or shoot, and can still strike in melee); each bite fails to
+hold 2 times in 5. One dog lets go in time; a pack holds for good, while the
+spearmen with it do the killing. Game is held the same way. The pack dog and
+the flint miner give two civilisations the same answer to the same role: a
+raider that hunts, and a reason to hold an outpost by a distant flint
+source.
+
+The interface shows no Citizen: workers show Worker, soldiers, champions and
+heroes Warrior (classes `Citizen`, `Soldier` and `Worker` stay for the
+engine, the technologies and Petra).
 
 ### Rank technologies
 

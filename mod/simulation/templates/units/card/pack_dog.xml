@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pack dog (docs/civs/cardial.md, section 5): the pack dog of the cores, the raiding and hunting dog
+  whose bite holds, trained at the Hurdle fold beside the Herding dog (dogs of two sizes at
+  La Marmotta).
+-->
+<Entity parent="template_core_pack_dog">
+  <Identity>
+    <Civ>card</Civ>
+    <History>Dogs are found at every well-sampled site, in two sizes at La Marmotta; their use for hunting and raiding is a hypothesis.</History>
+    <Icon>units/lbk/pack_dog.png</Icon>
+  </Identity>
+</Entity>

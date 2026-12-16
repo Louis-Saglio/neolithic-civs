@@ -14,6 +14,8 @@
     <History>An archetype: copper and stone axe-hammers read as symbols of power.</History>
     <Classes datatype="tokens">AxeBearer</Classes>
     <Icon>units/tryp/hero_axe_bearer.png</Icon>
+    <Classes datatype="tokens">Soldier</Classes>
+    <VisibleClasses datatype="tokens">-Soldier Warrior</VisibleClasses>
   </Identity>
   <VisualActor>
     <Actor>units/neolithic/tryp/hero_axe_bearer.xml</Actor>

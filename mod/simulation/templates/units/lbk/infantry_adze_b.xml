@@ -1,46 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Adze-man (section 5): +2 crush damage, wood gather rate +15 %, meat gather rate +10 %;
-  the adze blade is ground rock, so its cost is in stone, not flint.
+  Adze-man (docs/civs/linear-pottery.md, section 5): the axe-man of the cores with the quality of
+  Linear Pottery's basic soldiers (health and damage +10 %) and the adze carpenter's wood rate
+  +15 % (0.72). The blade is ground amphibolite, paid in stone. Builds the Ditch and palisade.
 -->
-<Entity parent="template_unit_infantry_melee_axeman">
+<Entity parent="template_core_infantry_axe">
   <Attack>
     <Melee>
       <AttackName>Adze</AttackName>
       <Damage>
-        <Crush>5</Crush>
+        <Hack op="mul">1.1</Hack>
       </Damage>
     </Melee>
   </Attack>
-  <Auras disable=""/>
   <Builder>
     <Entities datatype="tokens" replace="">
-      structures/lbk/civil_centre
-      structures/lbk/daughter_hamlet
-      structures/lbk/longhouse_stage1
-      structures/lbk/storage_pits
-      structures/lbk/carpentry_yard
-      structures/lbk/stone_yard
-      structures/lbk/field
-      structures/lbk/cattle_pen
-      structures/lbk/well
-      structures/lbk/toolmaker
-      structures/lbk/cemetery
-      structures/lbk/exchange_place
-      structures/lbk/river_landing
-      structures/lbk/great_longhouse
-      structures/lbk/ritual_enclosure
       structures/lbk/wallset_ditch
     </Entities>
   </Builder>
-  <Cost>
-    <Resources>
-      <food>50</food>
-      <wood>40</wood>
-      <stone>10</stone>
-      <metal>0</metal>
-    </Resources>
-  </Cost>
+  <Health>
+    <Max op="mul">1.1</Max>
+  </Health>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Adze-man</GenericName>
@@ -48,20 +28,14 @@
     <History>The hafted shoe-last adze felled the oaks and was the weapon of every man.</History>
     <Icon>units/lbk/infantry_adze.png</Icon>
   </Identity>
-  <Loot>
-    <wood>4</wood>
-    <stone>1</stone>
-    <metal>0</metal>
-  </Loot>
-  <ResourceGatherer>
-    <Rates>
-      <food.meat>1.1</food.meat>
-      <wood.tree>0.8625</wood.tree>
-    </Rates>
-  </ResourceGatherer>
   <Promotion>
     <Entity>units/lbk/infantry_adze_a</Entity>
   </Promotion>
+  <ResourceGatherer>
+    <Rates>
+      <wood.tree>0.72</wood.tree>
+    </Rates>
+  </ResourceGatherer>
   <VisualActor>
     <Actor>units/neolithic/lbk/adze_b.xml</Actor>
   </VisualActor>

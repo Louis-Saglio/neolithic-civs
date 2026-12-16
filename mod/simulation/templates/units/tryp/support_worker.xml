@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Household Worker (section 5): the support worker, female and male, as the parent.
+  Armed worker: defends himself weakly with his knife and tools (at Verteba, people were killed
+  with blows of tools). Citizen is a class, not shown.
 -->
 <Entity parent="template_unit_support_female_citizen">
+  <Attack>
+    <Melee>
+      <AttackName>Knife</AttackName>
+    </Melee>
+  </Attack>
   <Builder>
     <Entities datatype="tokens" replace="">
       structures/tryp/settlement_hall
@@ -25,6 +32,8 @@
     <History>Households built, plastered and farmed together: five people raised a house in four weeks in the Talianky experiment.</History>
     <Phenotype datatype="tokens" replace="">female male</Phenotype>
     <Icon>units/tryp/support_worker.png</Icon>
+    <Classes datatype="tokens">Citizen</Classes>
+    <VisibleClasses datatype="tokens">-Citizen</VisibleClasses>
   </Identity>
   <ResourceGatherer>
     <Rates>

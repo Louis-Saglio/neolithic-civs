@@ -15,6 +15,8 @@ copy's mod/ linked in as `neolithic` plus the test harness mod
     tools/run.py --civ tryp,lbk                    # one civilisation per player, in order
     tools/run.py --validate --minutes 1            # create one entity of every template of the mod first
     tools/run.py --scenario mechanics --human 1 --minutes 1   # check the new code and key mechanics
+    tools/run.py --ai none --fights fights.json --minutes 4   # scripted fights, no AI
+    tools/run.py --comeback 15:1 --civ lbk                    # player 1 loses its army at minute 15
 
 The JSON lines go to OUT/report.jsonl and the engine's output to
 OUT/stdout.log; errors and warnings of the engine log are printed at the end
@@ -57,6 +59,18 @@ def prepare_home(home, args):
         settings["camera"] = args.camera
     if args.scenario:
         settings["scenario"] = args.scenario
+    if args.fights:
+        settings["units"] = {"fights": json.loads(args.fights.read_text())}
+    if args.comeback:
+        minute, player, *disable = args.comeback.split(":")
+        settings["units"] = {
+            "comeback": {
+                "minute": float(minute),
+                "player": int(player),
+                "disablePlayer": 1,
+                "disable": disable,
+            }
+        }
     if args.validate:
         settings["validate"] = mod_templates()
         settings["techs"] = mod_techs()
@@ -96,7 +110,7 @@ def build_command(args):
     civs = args.civ.split(",")
     for player in range(1, args.players + 1):
         cmd.append(f"-autostart-civ={player}:{civs[(player - 1) % len(civs)]}")
-        if player != args.human:
+        if player != args.human and args.ai != "none":
             cmd += [f"-autostart-ai={player}:{args.ai}", f"-autostart-aidiff={player}:{args.difficulty}"]
     if args.visual:
         # Sound stays on (muted): the session GUI assumes music exists.
@@ -148,7 +162,7 @@ def main():
     parser.add_argument(
         "--civ", default="lbk", help="civilisation of every player, or a comma list (one per player, in turn)"
     )
-    parser.add_argument("--ai", default="petra")
+    parser.add_argument("--ai", default="petra", help="AI of the players not played by hand (none: no AI)")
     parser.add_argument("--difficulty", type=int, default=3, help="AI difficulty (0 sandbox .. 5 very hard)")
     parser.add_argument("--human", type=int, default=0, help="visual: this player is played by hand (0: none)")
     parser.add_argument("--size", type=int, default=256)
@@ -165,6 +179,16 @@ def main():
     parser.add_argument("--validate", action="store_true", help="first create one entity of every template of the mod")
     parser.add_argument(
         "--scenario", choices=["mechanics"], help="test scenario of the harness (mechanics: use with --human 1)"
+    )
+    parser.add_argument(
+        "--fights",
+        type=Path,
+        help="JSON list of scripted fights (sides a and b of [template, count]; use with --ai none)",
+    )
+    parser.add_argument(
+        "--comeback",
+        help="MINUTE:PLAYER[:TEMPLATE...]: the player (0: every player) loses its army and half its workers and "
+        "keeps 300 food and 300 wood; player 1 loses the listed templates",
     )
     args = parser.parse_args()
 
@@ -229,7 +253,15 @@ def main():
                         dialog.append("engine error dialog")
                     kill("engine error dialog")
                     break
-                if line.startswith(("[NEOLITHIC-VALIDATE] ", "[NEOLITHIC-MECHANICS] ", "[CAMERA] ")):
+                if line.startswith(
+                    (
+                        "[NEOLITHIC-VALIDATE] ",
+                        "[NEOLITHIC-MECHANICS] ",
+                        "[NEOLITHIC-FIGHT] ",
+                        "[NEOLITHIC-COMEBACK] ",
+                        "[CAMERA] ",
+                    )
+                ):
                     print(line.rstrip(), flush=True)
                 if line.startswith("[NEOLITHIC-LAYOUT] "):
                     with open(out / "layout.jsonl", "a") as layout:

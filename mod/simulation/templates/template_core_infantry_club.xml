@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Club soldier shared by the civilisations of the mod that have one (docs/civs/cores.md,
+  "Soldiers"): the poor man's weapon and the unit a player falls back on to rebuild after
+  losing an army. He does every work at about 40 % of a worker (fields 30 %, 0.15 grain),
+  builds everything at half a worker's rate, costs food and wood only and trains fast (6 s);
+  in a fight he loses to an equal cost of spearmen (5 crush every second at 2.5 m, health 80).
+  Dominated in each role, useful where both are needed and stone and flint are short.
+-->
+<Entity parent="neolithic_soldier|template_unit_infantry_melee_maceman">
+  <Attack>
+    <Melee>
+      <AttackName>Club</AttackName>
+      <Damage replace="">
+        <Crush>5</Crush>
+      </Damage>
+      <MaxRange>2.5</MaxRange>
+    </Melee>
+  </Attack>
+  <Builder>
+    <Rate>0.5</Rate>
+    <Entities datatype="tokens">
+    </Entities>
+  </Builder>
+  <Cost>
+    <BuildTime>6</BuildTime>
+    <Resources>
+      <food>35</food>
+      <wood>25</wood>
+      <stone>0</stone>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>80</Max>
+  </Health>
+  <Identity>
+    <VisibleClasses datatype="tokens">Builder</VisibleClasses>
+    <GenericName>Club soldier</GenericName>
+    <Tooltip>Does every work and fights, both badly. Cheap and quick to train: the unit to rebuild with.</Tooltip>
+  </Identity>
+  <Loot>
+    <wood>3</wood>
+    <stone>0</stone>
+    <metal>0</metal>
+  </Loot>
+  <ResourceGatherer>
+    <Rates>
+      <food.fruit>0.4</food.fruit>
+      <food.grain>0.15</food.grain>
+      <food.meat>0.4</food.meat>
+      <wood.tree>0.28</wood.tree>
+      <wood.ruins>2</wood.ruins>
+      <stone.rock>0.14</stone.rock>
+      <stone.ruins>1</stone.ruins>
+      <metal.ore>0.14</metal.ore>
+      <metal.ruins>1</metal.ruins>
+    </Rates>
+  </ResourceGatherer>
+</Entity>

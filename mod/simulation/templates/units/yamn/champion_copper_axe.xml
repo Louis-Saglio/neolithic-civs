@@ -1,26 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copper-axe warrior: champion (section 5). Hack +10 %, attack speed +10 %.
+  Copper-axe warrior: champion (docs/civs/yamnaya.md, section 5), the champion axe-man of the cores,
+  stronger among the Yamnaya (health and damage +10 %: the chiefs' retinues).
 -->
-<Entity parent="template_unit_champion_infantry_axeman">
+<Entity parent="template_core_champion_axe">
   <Attack>
     <Melee>
       <AttackName>Sleeved copper axe</AttackName>
       <Damage>
-        <Hack>19.8</Hack>
+        <Hack op="mul">1.1</Hack>
       </Damage>
-      <RepeatTime>909</RepeatTime>
     </Melee>
   </Attack>
-  <Auras disable=""/>
-  <Cost>
-    <Resources>
-      <food>80</food>
-      <wood>60</wood>
-      <stone>40</stone>
-      <metal>40</metal>
-    </Resources>
-  </Cost>
+  <Health>
+    <Max op="mul">1.1</Max>
+  </Health>
   <Identity>
     <Civ>yamn</Civ>
     <GenericName>Copper-axe warrior</GenericName>

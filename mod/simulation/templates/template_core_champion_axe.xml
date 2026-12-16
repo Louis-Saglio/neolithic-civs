@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Champion axe-man shared by the civilisations of the mod (docs/civs/cores.md, "Champions"):
+  about twice a basic soldier, as 0 A.D.'s champions stand to its citizen soldiers: health 200,
+  16 hack every second at 2.5 m, 3 levels of resistance; does not work. 80 food, 60 wood,
+  40 stone, 40 flint. Each civilisation scales health and damage by its design (weaker in Linear
+  Pottery and Cucuteni-Trypillia, stronger among the Yamnaya).
+-->
+<Entity parent="neolithic_champion|template_unit_champion_infantry_axeman">
+  <Attack>
+    <Melee>
+      <Damage replace="">
+        <Hack>16</Hack>
+      </Damage>
+      <MaxRange>2.5</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>80</food>
+      <wood>60</wood>
+      <stone>40</stone>
+      <metal>40</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>200</Max>
+  </Health>
+</Entity>

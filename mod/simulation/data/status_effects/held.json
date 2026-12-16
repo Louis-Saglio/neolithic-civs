@@ -1,0 +1,7 @@
+{
+	"applierTooltip": "Its bite holds: the bitten unit can neither move nor shoot (it can still strike in melee).",
+	"code": "Held",
+	"icon": "default",
+	"statusName": "Held",
+	"receiverTooltip": "Held by a dog: cannot move or shoot."
+}

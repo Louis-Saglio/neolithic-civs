@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Clubman (section 5): a cheap breaker paid mostly in wood. The maceman's attack turned to crush
-  (hack 2, crush 10), health 80, hack resistance 1; 30 food, 40 wood. Weak against the Adze-men's
-  line, strong against buildings.
+  Clubman (docs/civs/linear-pottery.md, section 5): the club soldier of the cores with the quality of
+  Linear Pottery's basic soldiers (health and damage +10 %): every work badly, cheap, the unit to
+  rebuild with after a lost fight.
 -->
-<Entity parent="template_unit_infantry_melee_maceman">
+<Entity parent="template_core_infantry_club">
   <Attack>
     <Melee>
       <AttackName>Club</AttackName>
       <Damage>
-        <Hack>2</Hack>
-        <Crush>10</Crush>
+        <Crush op="mul">1.1</Crush>
       </Damage>
     </Melee>
   </Attack>
-  <Auras disable=""/>
   <Builder>
+    <Rate>0.5</Rate>
     <Entities datatype="tokens" replace="">
       structures/lbk/civil_centre
       structures/lbk/daughter_hamlet
@@ -35,40 +34,19 @@
       structures/lbk/wallset_ditch
     </Entities>
   </Builder>
-  <Cost>
-    <Resources>
-      <food>30</food>
-      <wood>40</wood>
-    </Resources>
-  </Cost>
   <Health>
-    <Max>80</Max>
+    <Max op="mul">1.1</Max>
   </Health>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Clubman</GenericName>
     <SelectionGroupName>units/lbk/infantry_club_b</SelectionGroupName>
-    <Tooltip>Cheap building breaker: strong crush damage, fragile. The Adze-men beat it.</Tooltip>
     <History>The weapons of the late culture are summed up as adzes, clubs and arrows; no club survives, and a wooden club is a hypothesis.</History>
     <Icon>units/lbk/infantry_club.png</Icon>
   </Identity>
-  <Loot>
-    <wood>4</wood>
-  </Loot>
   <Promotion>
     <Entity>units/lbk/infantry_club_a</Entity>
   </Promotion>
-  <Resistance>
-    <Entity>
-      <Damage>
-        <Hack>1</Hack>
-      </Damage>
-    </Entity>
-  </Resistance>
-  <ResourceGatherer>
-    <Rates>
-    </Rates>
-  </ResourceGatherer>
   <VisualActor>
     <Actor>units/neolithic/lbk/club_b.xml</Actor>
   </VisualActor>

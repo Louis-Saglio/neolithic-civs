@@ -1,24 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Spearman (section 5): the guard of the cores (50 food, 40 wood, 10 flint; 3x against dogs and
-  runners instead of vanilla's bonus against cavalry; health 110, slow and sturdy).
+  Spearman (docs/civs/cucuteni-trypillia.md, section 5): the spearman of the cores, cheaper as all
+  Cucuteni-Trypillia basic soldiers (cost and training time -20 %).
 -->
-<Entity parent="template_core_infantry_guard">
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/tryp/settlement_hall
-      structures/tryp/house
-      structures/tryp/field
-      structures/tryp/cattle_pen
-      structures/tryp/work_camp
-      structures/tryp/kiln
-      structures/tryp/neighbourhood_hall
-      structures/tryp/river_landing
-      structures/tryp/plaza_hall
-      structures/tryp/great_assembly_house
-      structures/tryp/wallset_ditch
-    </Entities>
-  </Builder>
+<Entity parent="template_core_infantry_spear">
+  <Cost>
+    <BuildTime>8</BuildTime>
+    <Resources>
+      <food>40</food>
+      <wood>32</wood>
+      <metal>8</metal>
+    </Resources>
+  </Cost>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Spearman</GenericName>

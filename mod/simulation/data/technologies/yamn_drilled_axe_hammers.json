@@ -17,7 +17,7 @@
 	},
 	"icon": "yamn/drilled_axe_hammers.png",
 	"researchTime": 40,
-	"tooltip": "Melee citizen-soldiers +15 % attack.",
+	"tooltip": "Melee basic soldiers +15 % attack.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",

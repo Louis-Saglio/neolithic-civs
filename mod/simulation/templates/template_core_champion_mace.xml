@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Champion mace-bearer shared by the civilisations of the mod (docs/civs/cores.md, "Champions"):
+  the mace is a prestige weapon against people. Health 200, 16 crush every second at 2.5 m,
+  3 levels of resistance; does not work. 80 food, 60 wood, 80 stone (a ground stone head).
+-->
+<Entity parent="neolithic_champion|template_unit_champion_infantry_maceman">
+  <Attack>
+    <Melee>
+      <Damage replace="">
+        <Crush>16</Crush>
+      </Damage>
+      <MaxRange>2.5</MaxRange>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>80</food>
+      <wood>60</wood>
+      <stone>80</stone>
+      <metal>0</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>200</Max>
+  </Health>
+</Entity>

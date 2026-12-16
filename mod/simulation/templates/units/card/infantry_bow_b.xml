@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Yew bowman: the bowman of the cores (section 5) with a short bow: range 10 % below, walk speed 5 % above.
+  Yew bowman (docs/civs/cardial.md, section 5): the bowman of the cores with a short bow: range 10 %
+  below, walk speed 5 % above.
 -->
 <Entity parent="template_core_infantry_bowman">
   <Attack>
@@ -8,31 +9,6 @@
       <MaxRange op="mul">0.9</MaxRange>
     </Ranged>
   </Attack>
-  <UnitMotion>
-    <WalkSpeed op="mul">1.05</WalkSpeed>
-  </UnitMotion>
-  <Builder>
-    <Entities datatype="tokens" replace="">
-      structures/card/civil_centre
-      structures/card/pioneer_camp
-      structures/card/house
-      structures/card/platform_hut
-      structures/card/storage_pits
-      structures/card/field
-      structures/card/work_camp
-      structures/card/fold
-      structures/card/rock_shelter
-      structures/card/clay_pits
-      structures/card/canoe_landing
-      structures/card/bowyer
-      structures/card/knapping_workshop
-      structures/card/cave_sanctuary
-      structures/card/exchange_ground
-      structures/card/lookout
-      structures/card/wallset_palisade
-      structures/card/wonder
-    </Entities>
-  </Builder>
   <Identity>
     <Civ>card</Civ>
     <GenericName>Yew bowman</GenericName>
@@ -40,6 +16,9 @@
     <Icon>units/card/infantry_bow.png</Icon>
     <SelectionGroupName>units/card/infantry_bow_b</SelectionGroupName>
   </Identity>
+  <UnitMotion>
+    <WalkSpeed op="mul">1.05</WalkSpeed>
+  </UnitMotion>
   <Promotion>
     <Entity>units/card/infantry_bow_a</Entity>
   </Promotion>

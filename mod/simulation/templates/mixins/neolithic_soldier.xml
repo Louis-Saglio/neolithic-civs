@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Layer of every basic soldier of the mod (docs/civs/cores.md, "Soldiers"), put over the vanilla
+  role template by the core templates: parent="neolithic_soldier|template_unit_infantry_...".
+  A soldier works only at the trade of his weapon, so the core template gives the gather rates
+  and the Builder list; nothing is inherited from vanilla's citizen soldier, who gathers and
+  builds everything. Clothing gives 1 level of resistance to every damage type (vanilla's
+  15 crush made crush an anti-building damage). The interface never says citizen: Citizen,
+  Soldier and Worker stay classes (the idle-worker button, Petra and the technologies use them)
+  but are not shown; the visible class is Warrior.
+-->
+<Entity>
+  <Auras disable=""/>
+  <Builder disable=""/>
+  <Identity>
+    <Classes datatype="tokens">Citizen Soldier Worker</Classes>
+    <VisibleClasses datatype="tokens">-Builder -Citizen -Soldier -Worker Warrior</VisibleClasses>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>1</Hack>
+        <Pierce>1</Pierce>
+        <Crush>1</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <ResourceGatherer>
+    <Rates replace="">
+    </Rates>
+  </ResourceGatherer>
+</Entity>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Champion dagger-man shared by the civilisations of the mod (docs/civs/cores.md, "Champions"):
+  fast and lightly protected, he reaches archers before they can step back. Health 160,
+  10 hack every 0.75 s at 2 m, 1 level of resistance, walk speed 12.5; does not work.
+  80 food, 40 wood, 100 flint.
+-->
+<Entity parent="neolithic_champion|template_unit_champion_infantry_swordsman">
+  <Attack>
+    <Melee>
+      <AttackName>Dagger</AttackName>
+      <Damage replace="">
+        <Hack>10</Hack>
+      </Damage>
+      <MaxRange>2</MaxRange>
+      <RepeatTime>750</RepeatTime>
+    </Melee>
+  </Attack>
+  <Cost>
+    <Resources>
+      <food>80</food>
+      <wood>40</wood>
+      <metal>100</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>160</Max>
+  </Health>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>1</Hack>
+        <Pierce>1</Pierce>
+        <Crush>1</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <UnitMotion>
+    <WalkSpeed>12.5</WalkSpeed>
+  </UnitMotion>
+</Entity>
