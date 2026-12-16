@@ -11,18 +11,28 @@
 				"tech": "phase_city"
 			},
 			{
+				"any": [
+					{
+						"tech": "lbk_elongated_points"
+					},
+					{
+						"tech": "lbk_bone_points"
+					}
+				]
+			},
+			{
 				"civ": "lbk"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"requirementsTooltip": "Unlocked in Agglomeration, after Elongated points or Bone points.",
 	"icon": "lbk/retouched_armatures.png",
 	"researchTime": 80,
-	"tooltip": "Archers +15 % pierce damage.",
+	"tooltip": "Archers +20 % pierce damage.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [

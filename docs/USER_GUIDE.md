@@ -80,8 +80,8 @@ gold chevrons). Each costs about as much as a phase, in food and the
 material of the soldier's weapon, and the soldier keeps its price, but
 trains longer and gathers less, as every promoted unit: pick the type your
 army is made of. Linear Pottery
-researches them in the Toolmaker's yard (Adze-men, Bowmen, Clubmen; the
-Longhouses then train the higher rank too), Cucuteni–Trypillia in the
+researches them in the Founders' longhouse and the Daughter hamlets (Adze-men,
+Bowmen, Clubmen; the Longhouses then train the higher rank too), Cucuteni–Trypillia in the
 Settlement Hall (Axe-hammer Warriors, Bowmen, Spearmen, Dart Throwers), the
 Yamnaya in the Feasting ground (Archers, Axe-hammer warriors, Staff
 herders, Dart throwers), the Cardial in the Bowyer's shelter (Yew bowmen,
@@ -149,9 +149,9 @@ and do not fight; they build only the Stone yard. A Stone yard by a flint
 source in your territory is the cheap dropsite; a hamlet by a distant flint
 source, full of miners, is worth defending and worth raiding.
 
-**Army.** Adze-men hold the line and Bowmen shoot. **Clubmen** (30 food,
-40 wood) are cheap fighters that lose to Adze-men. The Herd dog
-scouts; from Phase 2 **Pack dogs** (70 food, at most 8) raid workers, herds
+**Army.** Adze-men hold the line and Bowmen shoot. **Clubmen** (35 food,
+25 wood) are cheap fighters that lose to Adze-men. The Herd dog
+scouts; from Phase 2 **Pack dogs** (50 food, at most 12) raid workers, herds
 and lone archers, hunt game and kill enemy dogs; spearmen and staff herders
 beat them.
 
@@ -160,7 +160,9 @@ beat them.
 Bowmen (not Adze-men or Women) stand on the bank of the gates (6) and of the
 long and medium pieces, in sight, and shoot from there. The Great longhouse
 and the centres shoot as usual. *Bowmen at the door* (Phase 3) lets full
-Longhouses take Bowmen in and shoot up to 3 arrows.
+Longhouses take Bowmen in and shoot up to 3 arrows. Against torches,
+*Wattle and daub* (Phase 1, at a Longhouse) thickens the daub of every
+thatched building: an empty Longhouse then burns about twice as long.
 
 **Win.** The Great longhouse (Phase 3) trains the champions (Veteran
 adze-bearer, Disc-mace bearer, Raider bowman) and heroes; two of the heroes,

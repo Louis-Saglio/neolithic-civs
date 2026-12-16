@@ -2,27 +2,27 @@
 	"genericName": "Blanks at the source",
 	"description": "Adze blanks roughed out at the quarry, as at Wange.",
 	"cost": {
-		"food": 400,
-		"wood": 200
+		"food": 200,
+		"wood": 150
 	},
-	"supersedes": "lbk_adze_rock",
 	"requirements": {
 		"all": [
 			{
 				"tech": "phase_city"
 			},
 			{
-				"tech": "lbk_adze_rock"
+				"tech": "lbk_basalt_eifel"
 			},
 			{
 				"civ": "lbk"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Agglomeration. Requires Adze-rock quarries.",
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"supersedes": "lbk_basalt_eifel",
 	"icon": "lbk/blanks_source.png",
 	"researchTime": 80,
-	"tooltip": "Workers +25 % stone gather rate.",
+	"tooltip": "Workers and Flint miners +25 % stone gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/stone.rock",

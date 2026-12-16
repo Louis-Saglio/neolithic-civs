@@ -26,7 +26,9 @@
     <Technologies datatype="tokens" replace="">
       lbk_residual_loam
       lbk_producer_settlements
+      lbk_banholt_mines
       lbk_adze_rock
+      lbk_basalt_eifel
       lbk_blanks_source
     </Technologies>
   </Researcher>

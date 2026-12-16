@@ -5,7 +5,6 @@
 		"wood": 500,
 		"stone": 150
 	},
-	"supersedes": "lbk_wedges_mauls",
 	"requirements": {
 		"all": [
 			{
@@ -19,10 +18,11 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Agglomeration. Requires Wedges and mauls.",
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"supersedes": "lbk_wedges_mauls",
 	"icon": "lbk/split_planks.png",
 	"researchTime": 80,
-	"tooltip": "Workers +25 % wood gather rate.",
+	"tooltip": "Workers and Adze-men +25 % wood gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/wood.tree",

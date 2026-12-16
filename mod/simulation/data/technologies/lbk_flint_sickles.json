@@ -2,8 +2,8 @@
 	"genericName": "Flint sickle blades",
 	"description": "Flint blades set in wooden sickles, glossy from the cereal stems.",
 	"cost": {
-		"wood": 200,
-		"metal": 50
+		"wood": 100,
+		"metal": 25
 	},
 	"requirements": {
 		"all": [

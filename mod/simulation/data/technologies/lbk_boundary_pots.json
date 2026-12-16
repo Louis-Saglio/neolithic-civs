@@ -2,8 +2,8 @@
 	"genericName": "Boundary pots",
 	"description": "Limburg ware, read as objects exchanged across boundaries.",
 	"cost": {
-		"food": 200,
-		"wood": 100
+		"food": 250,
+		"wood": 150
 	},
 	"requirements": {
 		"all": [
@@ -18,12 +18,15 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/boundary_pots.png",
 	"researchTime": 60,
-	"tooltip": "See what your allies see.",
+	"tooltip": "Founders' longhouse and Daughter hamlets +15 % territory radius: more ground for the fields.",
 	"modifications": [
 		{
-			"value": "Player/sharedLos",
-			"replace": true
+			"value": "TerritoryInfluence/Radius",
+			"multiply": 1.15
 		}
+	],
+	"affects": [
+		"CivCentre"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

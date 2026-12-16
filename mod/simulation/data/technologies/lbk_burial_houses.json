@@ -18,15 +18,16 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/burial_houses.png",
 	"researchTime": 60,
-	"tooltip": "Structures (except walls) heal garrisoned units +1 health per second.",
+	"tooltip": "Longhouses and centres heal the people inside +2 health a second.",
 	"modifications": [
 		{
 			"value": "GarrisonHolder/BuffHeal",
-			"add": 1
+			"add": 2
 		}
 	],
 	"affects": [
-		"Structure !Wall"
+		"House",
+		"CivCentre"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

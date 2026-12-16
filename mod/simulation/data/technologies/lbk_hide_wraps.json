@@ -3,7 +3,7 @@
 	"description": "Hide working is attested; its use as protection is a hypothesis.",
 	"cost": {
 		"food": 200,
-		"wood": 50
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
@@ -18,10 +18,14 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/hide_wraps.png",
 	"researchTime": 60,
-	"tooltip": "Soldiers +1 hack resistance.",
+	"tooltip": "Soldiers, champions and heroes +1 hack and +1 pierce resistance.",
 	"modifications": [
 		{
 			"value": "Resistance/Entity/Damage/Hack",
+			"add": 1
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
 			"add": 1
 		}
 	],

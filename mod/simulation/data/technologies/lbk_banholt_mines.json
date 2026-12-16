@@ -1,0 +1,36 @@
+{
+	"genericName": "Banholt mines",
+	"description": "The cluster of mining sites around Banholt, where the Rijckholt flint was dug for villages 25 to 30 km away.",
+	"cost": {
+		"food": 250,
+		"wood": 150
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"tech": "lbk_producer_settlements"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"supersedes": "lbk_producer_settlements",
+	"icon": "lbk/banholt_mines.png",
+	"researchTime": 80,
+	"tooltip": "Workers and Flint miners +25 % flint gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/metal.ore",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

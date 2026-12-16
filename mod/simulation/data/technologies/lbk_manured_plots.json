@@ -2,10 +2,9 @@
 	"genericName": "Manured plots",
 	"description": "Long-lived, manured plots, as the crops of Vaihingen show.",
 	"cost": {
-		"food": 200,
-		"wood": 400
+		"food": 150,
+		"wood": 100
 	},
-	"supersedes": "lbk_saddle_querns",
 	"requirements": {
 		"all": [
 			{
@@ -19,7 +18,8 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Agglomeration. Requires Saddle querns.",
+	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"supersedes": "lbk_saddle_querns",
 	"icon": "lbk/manured_plots.png",
 	"researchTime": 80,
 	"tooltip": "Workers +20 % grain gather rate.",

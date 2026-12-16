@@ -1,8 +1,8 @@
 {
 	"genericName": "Wattle and daub",
-	"description": "Clay dug from the pits along the walls was daubed on the wattle.",
+	"description": "Clay dug from the pits along the walls was daubed thick on the wattle.",
 	"cost": {
-		"wood": 150
+		"wood": 200
 	},
 	"requirements": {
 		"all": [
@@ -17,16 +17,15 @@
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
 	"icon": "lbk/wattle_daub.png",
 	"researchTime": 40,
-	"tooltip": "Longhouses and the Founders' longhouse +20 % health.",
+	"tooltip": "Thatched buildings (Longhouses, Founders' longhouse, Daughter hamlets, Great longhouse) +7 fire resistance: an empty Longhouse burns about twice as long.",
 	"modifications": [
 		{
-			"value": "Health/Max",
-			"multiply": 1.2
+			"value": "Resistance/Entity/Damage/Fire",
+			"add": 7
 		}
 	],
 	"affects": [
-		"House",
-		"CivCentre !Colony"
+		"Thatch"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

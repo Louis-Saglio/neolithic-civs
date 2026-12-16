@@ -1,9 +1,9 @@
 {
 	"genericName": "Beehive pits",
-	"description": "Sealed pits shaped like beehives below the ground, one per house at Vráble.",
+	"description": "Sealed pits shaped like beehives below the ground, one per house at Vráble: the harvest was brought in by the load and stored whole.",
 	"cost": {
-		"wood": 150,
-		"stone": 50
+		"food": 200,
+		"wood": 100
 	},
 	"requirements": {
 		"all": [
@@ -18,18 +18,15 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/beehive_pits.png",
 	"researchTime": 60,
-	"tooltip": "Storage pits +50 % health; Women +5 food capacity.",
+	"tooltip": "Everyone who gathers food carries +5 food: fewer trips to the stores from fields far out.",
 	"modifications": [
 		{
-			"value": "Health/Max",
-			"multiply": 1.5,
-			"affects": "Farmstead"
-		},
-		{
 			"value": "ResourceGatherer/Capacities/food",
-			"add": 5,
-			"affects": "FemaleCitizen"
+			"add": 5
 		}
+	],
+	"affects": [
+		"Worker"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

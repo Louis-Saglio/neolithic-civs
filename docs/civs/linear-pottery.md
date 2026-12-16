@@ -62,15 +62,15 @@ civic centre territory ×1.25) are kept.
 
 | Building | Role (vanilla parent) | Phase | Trains / researches | What sets it apart | Basis |
 |---|---|---|---|---|---|
-| **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Clubman, Flint miner, Herd dog, Cow, from Phase 2 the Pack dog, the Master carpenter and the Arm-ring bearer; phase techs, household techs | A full longhouse beside a yard (pits, woodstack, small pen) that shows its dropsite roles, 27 × 33 m (vanilla centre 32 × 32). Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health as parent (Timber builders: −10 %); pop bonus 20 as vanilla. Its byre is the only one in Phase 1 (class `Byre`); the two starting Cows stand in its yard. | §3.2 |
-| **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman, Clubman, Flint miner | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. Producer settlement aura (civ bonus): workers within 50 m +15 % flint and stone rate. The settlement chamber of up to forty sites in one valley; planted beside a distant flint source, the mining village. | §3.1, §1, §5.3 |
+| **Founders' longhouse** | Centre (`template_structure_civic_civil_centre`) | 1 | Woman, Adze-man, Bowman, Clubman, Flint miner, Herd dog, Cow, from Phase 2 the Pack dog, the Master carpenter and the Arm-ring bearer; phase, household and rank techs | A full longhouse beside a yard (pits, woodstack, small pen) that shows its dropsite roles, 27 × 33 m (vanilla centre 32 × 32). Cost 550 wood, 100 stone, 200 flint (vanilla 300/300 stone/250 flint); health as parent (Timber builders: −10 %); pop bonus 20 as vanilla. Its byre is the only one in Phase 1 (class `Byre`); the two starting Cows stand in its yard. | §3.2 |
+| **Daughter hamlet** | Secondary centre (`template_structure_civic_civil_centre_military_colony`) | 2 | Woman, Adze-man, Bowman, Clubman, Flint miner; rank techs | Cost 350 wood, 100 flint, build time −25 % (civ bonus); territory radius −30 % and pop bonus 10 vs the Founders' longhouse; roots territory. Producer settlement aura (civ bonus): workers within 50 m +15 % flint and stone rate. The settlement chamber of up to forty sites in one valley; planted beside a distant flint source, the mining village. | §3.1, §1, §5.3 |
 | **Longhouse** | Housing (`template_structure_civic_house_big`), built in three stages by upgrade | 1 | Adze-man and Bowman (slowly, every stage); Woman (after *Extended households*); from stage 2 (Phase 2) Cow; herd and house techs | See below: grows by sections; every stage trains soldiers slowly; the byre raises the cattle; the full house is also a food dropsite. Large footprint (about 1.5× the big house), forcing space between houses as in the Hofplatz layout. | §3.1, §3.2 |
 | **Storage pits** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming and gathering techs | A cluster of sealed beehive pits under a small shelter. As parent. | §3.3, §5.3 |
 | **Carpentry yard** | Wood dropsite (`template_structure_economic_storehouse`) | 1 | wood techs, *Bark bags and cord*, *Tusk-tenon joinery* | Timber stacks, split planks, adze work. Takes wood only; otherwise as parent. | §3.4, §6.4 |
 | **Stone yard** | Stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | flint and stone techs | Heaps of flint nodules and adze-rock blocks brought from the sources, querns being pecked into shape, a shelter. Takes stone and flint only; cost 100 wood, 15 × 15 m, health 800, as parent; no build limit. | §5.3, §5.1, §6.1, §6.4 |
 | **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. A small hoed plot for one worker (parent five): the parent's 28 × 28 m and 22 × 22 m obstruction, so about 480 m² of ground per worker (parent about 100), and a village of farmers spreads far from its centre; cost 40 wood (parent 100), build time 20 s (parent 50). No larger ploughed field: no ard is attested | §5.1 (small long-lived plots; one person needed about 0.4 ha a year), §8 (no plough or draught animal attested) |
 | **Stock pen** | Livestock (`template_structure_resource_corral`) | 1 | Pig; *Mixed herds*, *Hide scraping* | Raises Pigs for slaughter. No garrison and no trickle: the Cows live in the open and come from the byres (section 7). | §5.2 |
-| **Toolmaker's yard** | Craft (`template_structure_military_forge`) | 2 | weapon, armour and rank techs | Knapping floor and adze grinding stones; cost 150 wood, 50 stone (vanilla 200 wood). | §6.1, §6.4 |
+| **Toolmaker's yard** | Craft (`template_structure_military_forge`) | 2 | weapon and clothing techs | Knapping floor and adze grinding stones; cost 150 wood, 50 stone (vanilla 200 wood). | §6.1, §6.4 |
 | **Cemetery** | Worship (`template_structure_civic_temple`) | 2 | Elder healer; rite techs | A flat-grave cemetery with a small timber shelter; heals garrisoned units as the vanilla temple. Cost 200 wood, 100 stone (vanilla 300 stone); health −30 %. | §9.1 |
 | **Exchange place** | Exchange (`template_structure_economic_market`) | 2 | Exchange carrier; exchange techs | Barter and trade as vanilla; open ground with racks, no stalls. | §5.3, §9.4 |
 | **Timber-lined well** | Unique economic (`template_structure_economic_farmstead` stripped of its dropsite) | 2 | upgrade to *Deep box well* | Non-stackable aura: Emmer fields within 30 m +10 % grain rate. Minimum 60 m between wells. Cost 150 wood, 50 stone. | §3.4, §5.1 |
@@ -117,8 +117,8 @@ yards of the vanilla storehouse's size and price: the **Carpentry yard**
 takes wood and holds the wood chain, *Bark bags and cord* (bark is a forest
 product, and the first yard every village builds is the timber one) and
 *Tusk-tenon joinery*; the **Stone yard** takes stone and flint and holds the
-flint chain (*Residual-loam pits*, *Producer settlements*) and the stone chain
-(*Adze-rock quarries*, *Blanks at the source*). A yard of its own for this
+flint chain (*Residual-loam pits*, *Producer settlements*, *Banholt mines*) and the
+stone chain (*Adze-rock quarries*, *Basalt from the Eifel*, *Blanks at the source*). A yard of its own for this
 trade is not attested (*hypothesis*, section 13). Each building keeps one
 role that no other fills:
 
@@ -184,80 +184,73 @@ the Herxheim clay pellets are debated (§7.1, §11).
 ## 6. Technologies
 
 Costs in food (F), wood (W), stone (S), flint (Fl). Basis in the last column.
-Vanilla analogues are named so that templates can be copied.
+What decides a Linear Pottery game, and so what the technologies act on:
+the early economy (fields, wood, the herd), the army of strong basic
+soldiers before the opponent's champions come, raids with torches on a
+village of thatch, and the ditch of the last phase. House health, capture
+of ordinary buildings, unit discounts and shared vision are left out.
+
+### Gathering
+
+One technology per resource and phase, each tier after the one before and
+in its place in the panel (`supersedes`); grain at the Storage pits, wood
+at the Carpentry yard, stone and flint at the Stone yard. They are priced
+to pay back in about 3 to 5 minutes with the gatherers the AI has on that
+resource in that phase, grain and wood first.
+
+Payback: a gatherer carrying C who gathers at r a second and walks w
+seconds a trip brings C / (C / r + w) a second; the technology's gain is
+that rate after minus before, times the gatherers, and the payback its
+price over the gain, from the end of the research. Walks: 8 s a trip from
+a field (one worker a plot, a store within about 35 m), 4 s from the wood
+and the mines (a yard beside them), 5 s from fruit. Rates: a Woman's
+(grain 0.55, wood 0.7, stone and flint 0.35, carrying 10); flint is mined
+by the two Flint miners in Phase 1 (0.85, carrying 15) and by miners and
+Women about half and half later. Gatherers: the means of the AI's Linear
+Pottery at the minutes it researches the technology (twelve 30-minute
+games against the three other civilisations).
+
+| # | Technology | Building | Phase | Cost | Effect | Gatherers | Gain a minute | Payback | Basis |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 | **Flint sickle blades** | Storage pits | 1 | 100 W, 25 Fl | Grain rate ×1.2 | 12 | 36 | 3.5 min | §5.1 |
+| 11 | **Saddle querns** | Storage pits | 2 | 150 W, 75 S | Grain rate ×1.2 | 17 | 54 | 4.2 min | §5.1, §6.1 |
+| 12 | **Manured plots** | Storage pits | 3 | 150 F, 100 W | Grain rate ×1.2 | 15 | 50 | 5.0 min | §5.1 (manured crops at Vaihingen, long-lived plots) |
+| 18 | **Hafted adzes** | Carpentry yard | 1 | 200 W, 50 S | Wood rate ×1.25 | 11 | 67 | 3.7 min | §6.1 |
+| 19 | **Wedges and mauls** | Carpentry yard | 2 | 300 W, 100 S | Wood rate ×1.25 | 16 | 108 | 3.7 min | §3.4 |
+| 20 | **Split planks** | Carpentry yard | 3 | 500 W, 150 S | Wood rate ×1.25 | 24 | 177 | 3.7 min | §3.4, §6.4 |
+| 24 | **Adze-rock quarries** | Stone yard | 1 | 50 F, 25 W | Stone rate ×1.25 | 3 (5) | 12 (20) | 6.4 (3.8) min | §5.3 (amphibolite, Jistebsko) |
+| 50 | **Basalt from the Eifel** | Stone yard | 2 | 100 F, 75 W | Stone rate ×1.25 | 8 | 37 | 4.7 min | §5.3 (basalt from the Siebengebirge or Eifel) |
+| 25 | **Blanks at the source** | Stone yard | 3 | 200 F, 150 W | Stone rate ×1.25 | 13 | 69 | 5.1 min | §5.3, §6.4 (adze blanks at Wange) |
+| 22 | **Residual-loam pits** | Stone yard | 1 | 50 F, 25 W | Flint rate ×1.25 | 2 miners | 16 | 4.7 min | §5.3 (Rijckholt-type flint from loams) |
+| 23 | **Producer settlements** | Stone yard | 2 | 150 F, 100 W | Flint rate ×1.25 | 8 | 55 | 4.5 min | §5.3 |
+| 51 | **Banholt mines** | Stone yard | 3 | 250 F, 150 W | Flint rate ×1.25 | 12 | 87 | 4.6 min | §5.3 (the mining sites of the Rijckholt flint, 25–30 km from its users) |
+| 17 | **Bark bags and cord** | Carpentry yard | 1 | 150 F, 150 W | Everyone who gathers carries +5 of every resource | 28 | 72 | 4.2 min | §3.4 (Altscherbitz bark bags, cords) |
+| 14 | **Beehive pits** | Storage pits | 2 | 200 F, 100 W | Everyone who gathers food carries +5 food | 19 | 83 | 3.6 min | §3.3 (sealed pits, one per house at Vráble) |
+| 13 | **Wild apples and berries** | Storage pits | 1 | 100 W | Fruit rate ×1.5 | 3 | 34 | 2.9 min | §5.1 |
+
+Stone and flint have few gatherers in Phase 1 (the AI keeps two or three),
+so their first tier is cheap; a player who arms early with Adze-men (25
+stone each) puts more on stone and repays it sooner. Grain gains less from
+a rate than wood, since the walk from a far field takes a larger share of
+each trip; carrying more (*Bark bags and cord*, *Beehive pits*) acts on the
+walk instead. The rates act on everyone who gathers the resource: Women,
+Adze-men on wood, Clubmen, Flint miners.
 
 ### Founders' longhouse
+
+The rank technologies sit in the buildings that train the soldier at full
+speed, the Founders' longhouse and the Daughter hamlets (the Longhouses
+train them slowly and have no room left in their panel). Researching one
+there holds that centre's training for a minute or more; a village with a
+hamlet researches in one and trains in the other.
 
 | # | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|
 | 1 | **Settlement chamber** (phase 2) | 1 | 500 F, 500 W | Phase 2; vanilla phase effects. | §3.1 |
 | 2 | **Agglomeration** (phase 3) | 2 | 750 W, 500 Fl, 200 S | Phase 3; vanilla phase effects. | §3.1, §10 |
-| 3 | **Extended households** | 1 | 200 F, 100 W | Longhouses train Women at every stage (analogue `unlock_females_house`). | §3.2 (extended families [16]) |
+| 3 | **Extended households** | 1 | 200 F, 100 W | Longhouses train Women at every stage (analogue `unlock_females_house`): every house a worker trainer. | §3.2 (extended families [16]) |
 | 4 | **Wives from other villages** | 2 | 200 F | Women train 20 % faster. | §4.1 (virilocal pattern) |
-| 5 | **Status by age** | 2 | 300 F, 100 Fl | Citizen-soldiers need −25 % experience to promote. | §4.4 |
-
-### Longhouse
-
-| # | Technology | Phase | Cost | Effect | Basis |
-|---|---|---|---|---|---|
-| 6 | **Wattle and daub** | 1 | 150 W | Longhouses and Founders' longhouse +20 % health. | §3.2 (clay pits for daub) |
-| 7 | **Bowmen at the door** | 3 | 200 W, 100 Fl | Full Longhouses take Infantry in their garrison and shoot 1 arrow per garrisoned Bowman, at most 3 (`BuildingAI`, no default arrow). | *hypothesis* (compensates the missing tower) |
-| 8 | **Dairying** | 2 | 200 F, 100 W | Cows +0.5 milk (2.5 food every 5 s): the value and price of the first dairy technology of every civilisation of the mod ([cores.md](cores.md#shared-items)). | §5.2 (milk fats in pots), §6.2 |
-| 9 | **Neighbourhood herds** | 3 | 400 F, 200 W | Herd limit one Cow per 4 population instead of 5. | §5.2 (Vráble neighbourhoods specialised in sheep, pigs, cattle) |
-
-(The byre and grain-loft upgrades are listed in section 4 and not counted here.)
-
-### Storage pits
-
-| # | Technology | Phase | Cost | Effect | Basis |
-|---|---|---|---|---|---|
-| 10 | **Flint sickle blades** | 1 | 200 W, 50 Fl | Grain rate ×1.2 (replaces vanilla `gather_farming_plows`). | §5.1 |
-| 11 | **Saddle querns** | 2 | 200 W, 200 S | Grain rate ×1.2 (stone resource). | §5.1, §6.1 |
-| 12 | **Manured plots** | 3 | 400 W, 200 F | Grain rate ×1.2. | §5.1 (manured crops at Vaihingen, long-lived plots) |
-| 13 | **Wild apples and berries** | 1 | 100 W | Fruit rate ×1.5 (analogue `gather_wicker_baskets`). | §5.1 |
-| 14 | **Beehive pits** | 2 | 150 W, 50 S | Storage pits +50 % health; Women +5 food capacity. | §3.3 (sealed pits, one per house at Vráble) |
-
-### Stock pen
-
-| # | Technology | Phase | Cost | Effect | Basis |
-|---|---|---|---|---|---|
-| 15 | **Mixed herds** | 1 | 100 F | Cows and Pigs train −25 % time (analogue `gather_animals_stockbreeding`). | §5.2 |
-| 16 | **Hide scraping** | 1 | 100 F | Women health ×1.5 (hide garments; analogue `health_females_01`). | §4.2, §4.4, §6.4 |
-
-### Carpentry yard
-
-| # | Technology | Phase | Cost | Effect | Basis |
-|---|---|---|---|---|---|
-| 17 | **Bark bags and cord** | 1 | 150 F, 150 W | Workers +5 capacity for every resource (analogue `gather_capacity_basket`). | §3.4 (Altscherbitz bark bags, cords) |
-| 18 | **Hafted adzes** | 1 | 200 W, 50 S | Wood rate ×1.25. | §6.1 |
-| 19 | **Wedges and mauls** | 2 | 300 W, 100 S | Wood rate ×1.25. | §3.4 |
-| 20 | **Split planks** | 3 | 500 W, 150 S | Wood rate ×1.25. | §3.4, §6.4 |
-| 21 | **Tusk-tenon joinery** | 3 | 400 W, 200 Fl | Structures +15 % health. | §3.4, §6.4 |
-
-### Stone yard
-
-| # | Technology | Phase | Cost | Effect | Basis |
-|---|---|---|---|---|---|
-| 22 | **Residual-loam pits** | 1 | 200 F, 100 W | Flint rate ×1.25. | §5.3 (Rijckholt-type flint from loams) |
-| 23 | **Producer settlements** | 2 | 400 F, 150 W | Flint rate ×1.25. | §5.3 |
-| 24 | **Adze-rock quarries** | 1 | 200 F, 100 W | Stone rate ×1.25. | §5.3 (amphibolite, Jistebsko) |
-| 25 | **Blanks at the source** | 3 | 400 F, 200 W | Stone rate ×1.25. | §5.3, §6.4 (adze blanks at Wange) |
-
-Each gathering line is a chain, as vanilla's: a level requires the one before
-(wood 18 → 19 → 20, flint 22 → 23, stone 24 → 25, grain 10 → 11 → 12) and
-takes its place in the building's panel (`supersedes`).
-
-### Toolmaker's yard
-
-| # | Technology | Phase | Cost | Effect | Basis |
-|---|---|---|---|---|---|
-| 26 | **Shoe-last adzes** | 2 | 200 F, 100 S | Melee infantry hack damage +15 %. | §6.1 |
-| 27 | **Heavy adze heads** | 3 | 400 F, 200 S | Melee infantry hack and crush damage +15 %. | §4.4 (100–400 g U-section adzes), §6.1 |
-| 28a | **Elongated points** (pair with 28b) | 2 | 200 F, 150 Fl | Archers pierce damage +15 %. | §7.1 (western triangular, retouched points) |
-| 28b | **Bone points** (pair with 28a) | 2 | 200 F, 100 W | Bowmen −10 flint cost (to 0): numbers against quality. | §7.1 (bone arrowpoints at Schwetzingen; eastern trapezes) |
-| 29 | **Retouched armatures** | 3 | 400 F, 250 Fl | Archers pierce damage +15 %. | §6.1, §7.1 |
-| 30 | **Hide wraps** | 2 | 200 F, 50 W | Soldiers +1 hack resistance. | §4.2, §6.4; protective use *hypothesis* |
-| 31 | **Thick hide wraps** | 3 | 400 F, 100 W | Soldiers +1 hack and +1 pierce resistance. | as 30, *hypothesis* |
+| 5 | **Status by age** | 2 | 300 F, 100 Fl | Basic soldiers need −40 % experience to rise to the next rank (60 instead of 100: a little more than the worth of one basic soldier in damage dealt). | §4.4 (status came with age) |
 | 44 | **Felling crews** | 2 | 600 F, 400 S | Adze-men trained at the Advanced rank, in the Longhouses too. | §3.4, §6.1 (oaks up to 1 m felled with hafted adzes), §7.1 (the adze as weapon) |
 | 45 | **Adzes of the old men** (replaces 44) | 3 | 1000 F, 600 S | Adze-men trained at the Elite rank. | §4.4 (only older men buried with ground-stone adzes: status came with age) |
 | 46 | **Hunting parties** | 2 | 600 F, 400 Fl | Bowmen trained at the Advanced rank, in the Longhouses too. | §5.2 (red deer, wild pig), §7.1 (arrowheads against game and people) |
@@ -266,18 +259,64 @@ takes its place in the building's panel (`supersedes`).
 | 49 | **Village feuds** (replaces 48) | 3 | 700 F, 400 W | Clubmen trained at the Elite rank. | §7.3 (Vráble: tensions inside the large late villages) |
 
 Techs 44 to 49 are the rank technologies of every civilisation of the mod
-(prices, rank effects and mechanism: [cores.md](cores.md#rank-technologies)),
-one chain per citizen soldier, in the Toolmaker's yard with the other
-military technologies.
+(prices, rank effects, promotion of the soldiers alive, mechanism:
+[cores.md](cores.md#rank-technologies)), one chain per citizen soldier;
+the Daughter hamlet lists them too.
+
+### Longhouse
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 6 | **Wattle and daub** | 1 | 200 W | Thatched buildings (Longhouses, Founders' longhouse, Daughter hamlets, Great longhouse) +7 fire resistance, as thick daub: an empty Longhouse takes about twice as long to burn (×0.48 of the fire). | §3.2 (clay pits for daub) |
+| 7 | **Bowmen at the door** | 3 | 200 W, 100 Fl | Full Longhouses take Infantry in their garrison and shoot 1 arrow per garrisoned Bowman, at most 3 (`BuildingAI`, no default arrow). | *hypothesis* (compensates the missing tower) |
+| 8 | **Dairying** | 2 | 200 F, 100 W | Cows +0.5 milk (2.5 food every 5 s): the value and price of the first dairy technology of every civilisation of the mod ([cores.md](cores.md#shared-items)); pays back in 5 min with 10 Cows, 1.7 min with 30. | §5.2 (milk fats in pots), §6.2 |
+| 9 | **Neighbourhood herds** | 3 | 400 F, 200 W | Herd limit one Cow per 4 population instead of 5. | §5.2 (Vráble neighbourhoods specialised in sheep, pigs, cattle) |
+
+(The byre and grain-loft upgrades are listed in section 4 and not counted here.)
+
+### Stock pen
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 15 | **Mixed herds** | 1 | 100 F | Cows and Pigs train −25 % time (analogue `gather_animals_stockbreeding`). | §5.2 |
+| 16 | **Hide scraping** | 1 | 100 F | Women and Flint miners health ×1.5 (hide garments; analogue `health_females_01`): workers caught by a raid live longer. | §4.2, §4.4, §6.4 |
+
+### Carpentry yard
+
+Besides the wood line and *Bark bags and cord* (above):
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 21 | **Tusk-tenon joinery** | 3 | 300 W, 150 Fl | Builders (Women, Adze-men, Clubmen, Flint miners) +25 % build and repair rate: the ditch, the Great longhouse and the monument go up faster, and a palisade under attack is mended faster. | §3.4, §6.4 (the joints of the Altscherbitz well) |
+
+### Toolmaker's yard
+
+The weapon technologies go by weapon, each a line of two: adzes for the
+Adze-men and every adze-bearer, arrowheads for every archer; clothing for
+every soldier.
+
+| # | Technology | Phase | Cost | Effect | Basis |
+|---|---|---|---|---|---|
+| 26 | **Shoe-last adzes** | 2 | 200 F, 100 S | Adze-men, Veteran adze-bearers and the adze heroes (class `Axeman`) +20 % hack damage. | §6.1 |
+| 27 | **Heavy adze heads** (replaces 26) | 3 | 400 F, 200 S | The same again (+20 %). | §4.4 (100–400 g U-section adzes), §6.1 |
+| 28a | **Elongated points** (pair with 28b) | 2 | 200 F, 150 Fl | Archers +20 % pierce damage: better Bowmen. | §7.1 (western triangular, retouched points) |
+| 28b | **Bone points** (pair with 28a) | 2 | 200 F, 100 W | Bowmen −30 % training time, in the Longhouses too: more Bowmen sooner. | §7.1 (bone arrowpoints at Schwetzingen; eastern trapezes) |
+| 29 | **Retouched armatures** | 3 | 400 F, 250 Fl | Archers +20 % pierce damage; after either arrowhead. | §6.1, §7.1 |
+| 30 | **Hide wraps** | 2 | 200 F, 100 W | Soldiers, champions and heroes +1 hack and +1 pierce resistance (−10 % of each). | §4.2, §6.4; protective use *hypothesis* |
+| 31 | **Thick hide wraps** (replaces 30) | 3 | 400 F, 200 W | The same again. | as 30, *hypothesis* |
+
+A weapon technology of +20 % damage is worth about 10 % more soldiers of
+the type in a fight (the fight value goes with the square root of damage
+times health), so it repays its price for an army of about 30 of them.
 
 ### Cemetery
 
 | # | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|
-| 32 | **Burial among the houses** | 2 | 300 F, 100 W | Structures except walls heal garrisoned units +1 hp/s (analogue `garrison_heal`). | §9.1 (settlement burials beside houses) |
-| 33 | **Red ochre** | 2 | 200 F, 50 S | Elders heal rate +20 %. | §4.3, §9.1 (ochre in graves); healing *hypothesis* |
-| 34 | **Broken figurines** | 2 | 200 F, 100 W | Structures +1 capture regeneration per garrisoned unit. | §9.3 |
-| 35 | **Grave goods for the old** | 3 | 400 F, 200 S | Veteran adze-bearer and Elder −15 % cost. | §4.4, §9.1 |
+| 32 | **Burial among the houses** | 2 | 300 F, 100 W | Longhouses and centres heal the people inside +2 health a second (analogue `garrison_heal`): the workers who shelter from a raid or fight a fire come out healed. | §9.1 (settlement burials beside houses) |
+| 33 | **Red ochre** | 2 | 200 F, 50 S | Elders +25 % heal rate. | §4.3, §9.1 (ochre in graves); healing *hypothesis* |
+| 34 | **Broken figurines** | 2 | 200 F, 100 W | Founders' longhouse and Daughter hamlets +1 capture regeneration per person inside (2 instead of 1): the centre, whose capture ends a game, holds longer. | §9.3 (figurines broken in the settlements) |
+| 35 | **Grave goods for the old** | 3 | 400 F, 200 S | Elite soldiers (Adze-men, Bowmen and Clubmen of the third rank) +15 % health: the old men honoured. | §4.4, §9.1 (older men and women buried with grave goods) |
 
 ### Exchange place
 
@@ -285,19 +324,19 @@ military technologies.
 |---|---|---|---|---|---|
 | 36 | **Spondylus exchange** | 2 | 150 W, 150 Fl | Trade gain +15 %. | §4.3, §5.3 |
 | 37 | **Obsidian from the east** | 3 | 300 W, 200 Fl | Trade gain +15 %; Exchange carriers +10 % walk speed. | §5.3 (obsidian at Vráble) |
-| 38 | **Boundary pots** | 2 | 200 F, 100 W | Shared vision with allies (analogue `unlock_shared_los`). | §9.4 (Limburg ware as boundary objects) |
+| 38 | **Boundary pots** | 2 | 250 F, 150 W | Founders' longhouse and Daughter hamlets +15 % territory radius (+32 % ground): room for fields, which each need about 480 m². | §9.4 (Limburg ware as boundary objects) |
 
 ### Great longhouse
 
 | # | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|
-| 39 | **Raiding parties** | 3 | 500 F, 200 Fl | Champions +10 % walk speed and +15 % capture attack. | §7.2, §7.3 |
+| 39 | **Raiding parties** | 3 | 500 F, 200 Fl | Champions +10 % walk speed and their torches +50 % fire damage. | §7.2, §7.3 |
 
 ### Ditch and palisade
 
 | # | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|---|
-| 40 | **V-section ditch** | 3 | 300 F, 300 W | Ditch and palisade and gates +25 % health. | §3.5 (V and Y sections) |
+| 40 | **V-section ditch** | 3 | 300 F, 300 W | Ditch and palisade, Corner posts and Screened gates +25 % health. | §3.5 (V and Y sections) |
 | 41 | **Baffled gates** | 3 | 300 W, 150 Fl | Screened gates +2 arrows. | §3.5 (baffled, offset, crab-claw gates) |
 
 ### Timber-lined well (upgrade)
@@ -312,7 +351,7 @@ military technologies.
 |---|---|---|---|---|---|
 | 43 | **Fire-hollowed hulls** | 2 | 200 W | Dugout canoes +20 % health and fish capacity +5. | *hypothesis* (§3.4 charring, §8) |
 
-**Count: 49 technologies** (two of them a choice pair, 28a/28b), plus the two
+**Count: 51 technologies** (two of them a choice pair, 28a/28b), plus the two
 Longhouse upgrades. Each one has an effect worth its price in the phase where
 it comes: a technology whose effect is worth a few resources, or that unlocks
 a single limited unit, is left out. Vanilla techs the civilisation does **not** get:

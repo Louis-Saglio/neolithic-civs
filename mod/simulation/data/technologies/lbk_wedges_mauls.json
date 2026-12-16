@@ -5,7 +5,6 @@
 		"wood": 300,
 		"stone": 100
 	},
-	"supersedes": "lbk_hafted_adzes",
 	"requirements": {
 		"all": [
 			{
@@ -19,10 +18,11 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Settlement chamber. Requires Hafted adzes.",
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"supersedes": "lbk_hafted_adzes",
 	"icon": "lbk/wedges_mauls.png",
 	"researchTime": 60,
-	"tooltip": "Workers +25 % wood gather rate.",
+	"tooltip": "Workers and Adze-men +25 % wood gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/wood.tree",

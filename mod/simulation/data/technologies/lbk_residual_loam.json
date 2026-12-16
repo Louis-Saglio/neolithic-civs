@@ -2,8 +2,8 @@
 	"genericName": "Residual-loam pits",
 	"description": "Flint dug from the loams of the Rijckholt type.",
 	"cost": {
-		"food": 200,
-		"wood": 100
+		"food": 50,
+		"wood": 25
 	},
 	"requirements": {
 		"all": [
@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
 	"icon": "lbk/residual_loam.png",
 	"researchTime": 40,
-	"tooltip": "Workers +25 % flint gather rate.",
+	"tooltip": "Workers and Flint miners +25 % flint gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/metal.ore",

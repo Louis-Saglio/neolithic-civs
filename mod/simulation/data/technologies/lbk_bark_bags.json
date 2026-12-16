@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
 	"icon": "lbk/bark_bags.png",
 	"researchTime": 40,
-	"tooltip": "Workers +5 capacity for every resource.",
+	"tooltip": "Everyone who gathers carries +5 of every resource.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Capacities/food",

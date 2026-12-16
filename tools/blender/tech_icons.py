@@ -602,6 +602,67 @@ def _blanks_source(p):
         place(flake, (0.3 * math.cos(a), 0.2 * math.sin(a), -0.02), (0, 0, k * 40))
 
 
+@scene("basalt_eifel", frame={"azimuth": -25, "elevation": 34, "roll": -15})
+def _basalt_eifel(p):
+    # A second adze rock: dark grey basalt, a six-sided column as it breaks from the flow, a block split from
+    # it and a ground basalt adze blade beside the green amphibolite one.
+    basalt = material("basalt", (40, 40, 44), (22, 22, 26), scale=40, rough=0.7, bump=0.5)
+    hexagon = [
+        (0.11 * math.cos(math.radians(60 * k + 10)), 0.11 * math.sin(math.radians(60 * k + 10))) for k in range(6)
+    ]
+    column = prism("column", hexagon, 0.34, basalt)
+    place(column, (-0.16, 0.12, 0.0), (90, 0, 25))
+    block = knapped_stone("block", 0.11, basalt, seed=5, squash=(1.3, 0.8, 0.7), cuts=9)
+    place(block, (0.2, 0.14, 0.02), (0, 0, -20))
+    polished = material("basalt_polished", (70, 70, 76), (40, 40, 46), scale=50, rough=0.3, bump=0.15, specular=0.5)
+    a = adze_blade(p, 0.24, 0.08, 0.05, seed=3, mat=polished)
+    place(a, (0.06, -0.14, 0.0), (0, 0, 15))
+    b = adze_blade(p, 0.17, 0.06, 0.04, seed=4, mat=p["amphibolite_polished"])
+    place(b, (-0.2, -0.2, 0.0), (0, 0, -25))
+
+
+@scene("banholt_mines", frame={"azimuth": -20, "elevation": 46, "roll": -10})
+def _banholt_mines(p):
+    # A mining pit sunk into the red-brown loam down to the band of flint nodules, nodules heaped at its lip
+    # for the carriers, and the antler pick left in the spoil.
+    loam = material("residual_loam", (150, 82, 48), (98, 50, 30), scale=8, rough=1.0, bump=0.7)
+    ground = blob("loam", 0.62, loam, seed=12, squash=(1.2, 1.0, 0.12), rough=0.15)
+    cut(ground, [((0, 0, 0), (0, 0, -1))])
+    place(ground, (0, 0, -0.06))
+    nofit(ground)
+    # The pit mouth, dark below the lip, ringed by heaps of the spoil thrown out of it.
+    mouth = cylinder(
+        "pit",
+        0.15,
+        0.012,
+        material("pit_dark", (30, 18, 12), (14, 8, 6), scale=10),
+        loc=(-0.1, 0.06, -0.004),
+        segments=40,
+    )
+    place(mouth, (-0.1, 0.06, -0.004), (0, 0, 0), (1.25, 1.0, 1.0))
+    for k in range(6):
+        a = math.radians(30 + k * 52)
+        spoil = blob("spoil", 0.07, loam, seed=70 + k, squash=(1.3, 1.0, 0.45), rough=0.3)
+        place(spoil, (-0.1 + 0.25 * math.cos(a), 0.06 + 0.2 * math.sin(a), 0.0))
+    flint_black = material(
+        "flint_black", (22, 22, 26), (52, 52, 58), kind="voronoi", scale=6, rough=0.2, bump=0.4, contrast=1.0
+    )
+    heap = [(0.22, -0.12, 0.04), (0.3, -0.06, 0.04), (0.26, -0.2, 0.04), (0.18, -0.03, 0.04), (0.25, -0.1, 0.11)]
+    for k, (x, y, z) in enumerate(heap):
+        nod = blob("nodule", 0.06, p["cortex"], seed=60 + k, squash=(1.3, 0.9, 0.8), rough=0.3, freq=1.0)
+        if k % 2 == 0:
+            cut(nod, [((0, 0, 0), (0, 0, 1))], cap=flint_black)
+        place(nod, (x, y, z), (0, 0, 35 * k))
+    tube(
+        "antler_pick",
+        [(-0.38, -0.2, 0.02), (-0.24, -0.16, 0.05), (-0.17, -0.08, 0.11)],
+        [0.026, 0.022, 0.012],
+        p["antler"],
+        segments=12,
+    )
+    tube("tine", [(-0.31, -0.18, 0.03), (-0.33, -0.05, 0.06)], [0.016, 0.007], p["antler"], segments=10)
+
+
 def fluted_core(mat):
     """A prismatic blade core: a cone fluted by the scars of the blades taken from it."""
     n = 14

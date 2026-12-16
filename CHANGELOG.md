@@ -27,6 +27,22 @@
   rank. The AI promotes soldiers that are not working.
 - The interface no longer shows "Citizen": soldiers, champions and heroes
   show Warrior.
+- Linear Pottery technologies reworked. Gathering: one technology per
+  resource and phase (grain, wood, stone, flint), each priced to repay
+  itself in 3 to 5 minutes; new *Basalt from the Eifel* (stone, Phase 2)
+  and *Banholt mines* (flint, Phase 3); *Beehive pits* lets workers carry
+  more food. Weapons by weapon: the adze line for every adze-bearer, the
+  arrowhead line for every archer (+20 % each), *Bone points* trains
+  Bowmen 30 % faster instead of saving flint; *Hide wraps* clothe every
+  soldier against blades and arrows. *Wattle and daub* now makes thatched
+  buildings resist fire (an empty Longhouse burns twice as long) instead of
+  adding health; *Boundary pots* widens the centres' territory instead of
+  sharing vision; *Tusk-tenon joinery* speeds building and repair;
+  *Broken figurines* helps a garrisoned centre resist capture; *Grave goods
+  for the old* strengthens Elite soldiers instead of cutting costs;
+  *Raiding parties* gives champions hotter torches. The rank technologies
+  moved from the Toolmaker's yard to the Founders' longhouse and the
+  Daughter hamlets, which train the soldiers. The AI researches them.
 - The AI sends each soldier to the work of his weapon, keeps more workers
   beside its soldiers (more when at peace or when soldiers stand idle),
   trains club soldiers to rebuild after a defeat, keeps Herd dogs at home

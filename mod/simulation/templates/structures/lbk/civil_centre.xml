@@ -58,6 +58,12 @@
       lbk_extended_households
       lbk_wives
       lbk_status_by_age
+      lbk_rank2_adze
+      lbk_rank3_adze
+      lbk_rank2_bow
+      lbk_rank3_bow
+      lbk_rank2_club
+      lbk_rank3_club
     </Technologies>
   </Researcher>
   <VisualActor>

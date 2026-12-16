@@ -2,8 +2,8 @@
 	"genericName": "Adze-rock quarries",
 	"description": "Amphibolite from the quarries of Jistebsko.",
 	"cost": {
-		"food": 200,
-		"wood": 100
+		"food": 50,
+		"wood": 25
 	},
 	"requirements": {
 		"all": [
@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
 	"icon": "lbk/adze_rock.png",
 	"researchTime": 40,
-	"tooltip": "Workers +25 % stone gather rate.",
+	"tooltip": "Workers and Flint miners +25 % stone gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/stone.rock",

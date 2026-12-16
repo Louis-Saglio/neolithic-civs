@@ -19,11 +19,11 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/bone_points.png",
 	"researchTime": 60,
-	"tooltip": "Bowmen −10 flint cost.",
+	"tooltip": "Bowmen −30 % training time, in the Longhouses too: more Bowmen sooner rather than better ones.",
 	"modifications": [
 		{
-			"value": "Cost/Resources/metal",
-			"add": -10
+			"value": "Cost/BuildTime",
+			"multiply": 0.7
 		}
 	],
 	"affects": [

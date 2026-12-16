@@ -18,15 +18,15 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/shoe_last_adzes.png",
 	"researchTime": 60,
-	"tooltip": "Melee infantry +15 % hack damage.",
+	"tooltip": "Adze-men, Veteran adze-bearers and adze heroes +20 % hack damage.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Infantry Melee"
+		"Axeman"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

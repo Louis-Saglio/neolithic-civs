@@ -18,11 +18,11 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/red_ochre.png",
 	"researchTime": 60,
-	"tooltip": "Elders +20 % heal rate.",
+	"tooltip": "Elders +25 % heal rate.",
 	"modifications": [
 		{
 			"value": "Heal/Health",
-			"multiply": 1.2
+			"multiply": 1.25
 		}
 	],
 	"affects": [

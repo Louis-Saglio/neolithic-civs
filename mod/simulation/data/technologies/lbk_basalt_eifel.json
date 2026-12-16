@@ -1,0 +1,36 @@
+{
+	"genericName": "Basalt from the Eifel",
+	"description": "Adze blades of basalt from the Siebengebirge or the Eifel, beside the amphibolite of Bohemia.",
+	"cost": {
+		"food": 100,
+		"wood": 75
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"tech": "lbk_adze_rock"
+			},
+			{
+				"civ": "lbk"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"supersedes": "lbk_adze_rock",
+	"icon": "lbk/basalt_eifel.png",
+	"researchTime": 60,
+	"tooltip": "Workers and Flint miners +25 % stone gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/stone.rock",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Worker"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

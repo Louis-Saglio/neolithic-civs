@@ -2,8 +2,8 @@
 	"genericName": "Tusk-tenon joinery",
 	"description": "Notched and tenoned corners, the carpentry of the wells.",
 	"cost": {
-		"wood": 400,
-		"metal": 200
+		"wood": 300,
+		"metal": 150
 	},
 	"requirements": {
 		"all": [
@@ -18,15 +18,15 @@
 	"requirementsTooltip": "Unlocked in Agglomeration.",
 	"icon": "lbk/tusk_tenon.png",
 	"researchTime": 80,
-	"tooltip": "Structures +15 % health.",
+	"tooltip": "Builders +25 % build and repair rate.",
 	"modifications": [
 		{
-			"value": "Health/Max",
-			"multiply": 1.15
+			"value": "Builder/Rate",
+			"multiply": 1.25
 		}
 	],
 	"affects": [
-		"Structure"
+		"Builder"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

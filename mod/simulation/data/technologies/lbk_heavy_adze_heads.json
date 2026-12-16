@@ -11,26 +11,26 @@
 				"tech": "phase_city"
 			},
 			{
+				"tech": "lbk_shoe_last_adzes"
+			},
+			{
 				"civ": "lbk"
 			}
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"supersedes": "lbk_shoe_last_adzes",
 	"icon": "lbk/heavy_adze_heads.png",
 	"researchTime": 80,
-	"tooltip": "Melee infantry +15 % hack and crush damage.",
+	"tooltip": "Adze-men, Veteran adze-bearers and adze heroes +20 % hack damage.",
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",
-			"multiply": 1.15
-		},
-		{
-			"value": "Attack/Melee/Damage/Crush",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [
-		"Infantry Melee"
+		"Axeman"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

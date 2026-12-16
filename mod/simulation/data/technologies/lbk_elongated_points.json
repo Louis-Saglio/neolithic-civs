@@ -19,11 +19,11 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/elongated_points.png",
 	"researchTime": 60,
-	"tooltip": "Archers +15 % pierce damage.",
+	"tooltip": "Archers +20 % pierce damage.",
 	"modifications": [
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.15
+			"multiply": 1.2
 		}
 	],
 	"affects": [

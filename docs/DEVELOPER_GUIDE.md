@@ -1293,7 +1293,9 @@ game, and `neolithicFire.js` (fire, below):
   price in every resource, since Petra's own rule waits for the population
   cap; the phase research given the income first while it runs. For Linear
   Pottery also: Timber-lined wells from Phase 2, one per six fields, in the
-  middle of a group of fields no well serves, deepened in Phase 3. For
+  middle of a group of fields no well serves, deepened in Phase 3; the fire,
+  territory, weapon and clothing technologies and the first stone and flint
+  tiers from Phase 2 (`keyTechs`). For
   Cucuteni–Trypillia also: idle Cattle led to graze beside the fields (the
   manure aura), a first field from population 15 (every House is a food
   dropsite, so Petra's own trigger for fields comes late), no field cap
@@ -1415,7 +1417,9 @@ game, and `neolithicFire.js` (fire, below):
   `keyTechs` lists the technologies Petra's research choice leaves out
   (meat, herd and house technologies, among others); a milk technology
   there may wait for a number of head of Cattle, below which it does not
-  repay its price.
+  repay its price. Each is researched once the player owns a building that
+  researches it, so that a plan never waits in the queue for a researcher
+  (a ditch technology before any ditch).
 
 The Screened gate holds no garrison, so Petra's own defence (which garrisons
 ranged units in attacked buildings) leaves it alone. `manGates`

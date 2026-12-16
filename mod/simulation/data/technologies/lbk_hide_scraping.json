@@ -17,7 +17,7 @@
 	"requirementsTooltip": "Unlocked in Pioneer hamlet.",
 	"icon": "lbk/hide_scraping.png",
 	"researchTime": 40,
-	"tooltip": "Women +50 % health.",
+	"tooltip": "Women and Flint miners +50 % health.",
 	"modifications": [
 		{
 			"value": "Health/Max",
@@ -25,7 +25,7 @@
 		}
 	],
 	"affects": [
-		"FemaleCitizen"
+		"Support Worker"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

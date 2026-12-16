@@ -464,7 +464,7 @@ export function researchKeyTechs(gameState, queues, civ)
 	for (const [tech, techPhase, techPopulation, techCattle = 0] of civ.keyTechs)
 	{
 		if (techPhase > phase || techPopulation > population || techCattle > cattle || gameState.isResearched(tech) ||
-			gameState.isResearching(tech) || !gameState.canResearch(tech))
+			gameState.isResearching(tech) || !gameState.hasResearchers(tech))
 			continue;
 		queues.minorTech.addPlan(new ResearchPlan(gameState, tech));
 		return;

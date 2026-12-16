@@ -18,28 +18,15 @@
 	"requirementsTooltip": "Unlocked in Agglomeration.",
 	"icon": "lbk/grave_goods.png",
 	"researchTime": 80,
-	"tooltip": "Veteran adze-bearers and Elders −15 % cost.",
+	"tooltip": "Elite soldiers +15 % health (Adze-men, Bowmen and Clubmen of the third rank).",
 	"modifications": [
 		{
-			"value": "Cost/Resources/food",
-			"multiply": 0.85
-		},
-		{
-			"value": "Cost/Resources/wood",
-			"multiply": 0.85
-		},
-		{
-			"value": "Cost/Resources/stone",
-			"multiply": 0.85
-		},
-		{
-			"value": "Cost/Resources/metal",
-			"multiply": 0.85
+			"value": "Health/Max",
+			"multiply": 1.15
 		}
 	],
 	"affects": [
-		"Veteran",
-		"Healer"
+		"Elite CitizenSoldier"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

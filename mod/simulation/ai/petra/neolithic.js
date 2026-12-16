@@ -165,6 +165,25 @@ const CIVS = {
 			"units/lbk/infantry_bow_e": "units/lbk/infantry_bow_house_e"
 		},
 		"houseSoldiersPerTrainer": 8,
+		// Petra's own choice reads only gather, trade and arrow technologies
+		// before Phase 3 (and picks at random after): the fire, territory,
+		// weapon and clothing ones come from here, after the Phase 1 economy;
+		// so do the first stone and flint tiers, which its choice reached
+		// only in Phase 3, after the wood and grain ones.
+		"keyTechs": [
+			["lbk_wattle_daub", 2, 0],
+			["lbk_residual_loam", 2, 0],
+			["lbk_adze_rock", 2, 0],
+			["lbk_shoe_last_adzes", 2, 0],
+			["lbk_elongated_points", 2, 0],
+			["lbk_hide_wraps", 2, 80],
+			["lbk_boundary_pots", 2, 100],
+			["lbk_heavy_adze_heads", 3, 0],
+			["lbk_retouched_armatures", 3, 0],
+			["lbk_thick_hide_wraps", 3, 0],
+			["lbk_v_ditch", 3, 0],
+			["lbk_raiding_parties", 3, 150]
+		],
 		"cattle": "units/lbk/cow",
 		"cattleTrainer": "Byre",
 		"miners": { "template": "units/lbk/support_flint_miner", "perPhase": [2, 4, 5], "minPop": 25 },

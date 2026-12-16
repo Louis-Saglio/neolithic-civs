@@ -3,7 +3,7 @@
 	"description": "Thicker hides, a hypothesis as the hide wraps.",
 	"cost": {
 		"food": 400,
-		"wood": 100
+		"wood": 200
 	},
 	"requirements": {
 		"all": [
@@ -19,9 +19,10 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Agglomeration.",
+	"supersedes": "lbk_hide_wraps",
 	"icon": "lbk/thick_hide_wraps.png",
 	"researchTime": 80,
-	"tooltip": "Soldiers +1 hack and +1 pierce resistance.",
+	"tooltip": "Soldiers, champions and heroes +1 hack and +1 pierce resistance.",
 	"modifications": [
 		{
 			"value": "Resistance/Entity/Damage/Hack",

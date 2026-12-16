@@ -18,11 +18,11 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/status_by_age.png",
 	"researchTime": 60,
-	"tooltip": "Basic soldiers need −25 % experience to promote.",
+	"tooltip": "Basic soldiers need −40 % experience to rise to the next rank.",
 	"modifications": [
 		{
 			"value": "Promotion/RequiredXp",
-			"multiply": 0.75
+			"multiply": 0.6
 		}
 	],
 	"affects": [

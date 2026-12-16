@@ -55,7 +55,14 @@
     </Entities>
   </Trainer>
   <Researcher>
-    <Technologies datatype="tokens" replace=""/>
+    <Technologies datatype="tokens" replace="">
+      lbk_rank2_adze
+      lbk_rank3_adze
+      lbk_rank2_bow
+      lbk_rank3_bow
+      lbk_rank2_club
+      lbk_rank3_club
+    </Technologies>
   </Researcher>
   <VisualActor>
     <Actor>structures/neolithic/longhouse_hamlet.xml</Actor>

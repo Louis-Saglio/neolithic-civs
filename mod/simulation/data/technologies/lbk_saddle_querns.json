@@ -2,10 +2,9 @@
 	"genericName": "Saddle querns",
 	"description": "Grinding slabs of sandstone in every house.",
 	"cost": {
-		"wood": 200,
-		"stone": 200
+		"wood": 150,
+		"stone": 75
 	},
-	"supersedes": "lbk_flint_sickles",
 	"requirements": {
 		"all": [
 			{
@@ -19,7 +18,8 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Settlement chamber. Requires Flint sickle blades.",
+	"requirementsTooltip": "Unlocked in Settlement chamber.",
+	"supersedes": "lbk_flint_sickles",
 	"icon": "lbk/saddle_querns.png",
 	"researchTime": 60,
 	"tooltip": "Workers +20 % grain gather rate.",

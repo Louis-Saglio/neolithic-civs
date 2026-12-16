@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Settlement chamber.",
 	"icon": "lbk/broken_figurines.png",
 	"researchTime": 60,
-	"tooltip": "Structures +1 capture points regeneration per garrisoned unit.",
+	"tooltip": "Founders' longhouse and Daughter hamlets +1 capture regeneration per person inside (2 instead of 1).",
 	"modifications": [
 		{
 			"value": "Capturable/GarrisonRegenRate",
@@ -26,7 +26,7 @@
 		}
 	],
 	"affects": [
-		"Structure"
+		"CivCentre"
 	],
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }
