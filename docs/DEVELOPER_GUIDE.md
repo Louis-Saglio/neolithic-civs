@@ -346,6 +346,20 @@ every builder helps on every foundation of its side; in the mod the
 axe-men's lists hold only their defences ([cores.md](civs/cores.md#soldiers)).
 Repairing a finished building stays open to every builder.
 
+### Fields
+
+A field's ground is its static obstruction (`Obstruction/Static`), not its
+footprint: fields may overlap by the difference (0 A.D.'s 28 m field has a
+22 m obstruction), so the ground a worker needs is the obstruction's area
+divided by `ResourceSupply/MaxGatherers`. The fields hold one worker (two on
+the Trypillia Ploughed field), each on several hundred square metres, so a
+village of farmers spreads far from its centre; the numbers are in each
+civilisation's design. 0 A.D.'s `DiminishingReturns` d gives each of n
+gatherers (1 − dⁿ) / (1 − d) / n of his rate (`ResourceSupply.js`,
+`GetDiminishingReturns`, from two gatherers on): below 1 it is a loss per
+extra gatherer, above 1 a gain, so the Ploughed field's 1.3 gives two workers
++15 % each and one alone nothing more.
+
 ### Upgrade steps (`simulation/components/UpgradeSteps.js`)
 
 0 A.D.'s `Upgrade` component swaps the entity for its upgraded template when
@@ -713,7 +727,7 @@ under `actors/structures/neolithic/yamn/`, their ruins `rubble/rubble_yamn_<name
 Cucuteni–Trypillia's buildings are the scripts `tools/blender/tryp_houses.py`
 (House, Two-storey House, Burnt House Mound), `tryp_halls.py` (Settlement
 Hall, Neighbourhood Hall, Plaza Hall, Great Assembly House), `tryp_yards.py`
-(Potters' Kiln, Work Camp, Cattle Pen, River Landing, Field) and
+(Potters' Kiln, Work Camp, Cattle Pen, River Landing, Field, Ploughed field) and
 `tryp_defences.py` (Enclosure Ditch, ditch end, Causeway), on an atlas of
 their own (`neolithic_art/tryp_atlas.py`, `tryp_structures.png`), laid out
 like Linear Pottery's so that `lbk_parts` works on it: white lime plaster
@@ -744,6 +758,7 @@ archaeology reads the assembly houses. Their actors are under
 | Cattle Pen | 13 × 13 m | a wattle fence round a yard of 11 m with a gap for a gate, a thatched byre against a painted daub wall, hay, a trough |
 | River Landing | 22 × 22 m | two rows of mooring posts out into the water (the front), two dugouts afloat, two pulled up on the bank, a fish rack, a net, a shelter, a pole with a painted hide |
 | Field | 28 × 28 m | emmer and einkorn (barley has no card texture of its own: einkorn stands for it) on two plots, a plot of peas, a strip of flax: Linear Pottery's crop cards (`lbk_crop.Plot`) laid out as `tryp/field_crop`; dung heaped at the edge, no fence. One of five looks drawn at random for each field (`FIELD_LOOKS`, `neolithic_art/field_looks.py`): this one, barley with a strip of bitter vetch, peas on dark manured soil beside emmer behind a wattle fence, emmer half reaped with stooks, stubble burnt after the harvest beside standing einkorn |
+| Ploughed field | 56 × 28 m | three long strips (emmer, barley shown with einkorn's cards, peas) furrowed along the field's length, bare headlands at both ends where the oxen turn, a wooden ard and its yoke left on a headland, dung heaped at the edge, sheaves and a painted jar; no fence |
 | Enclosure Ditch | 39, 27, 15 × 10 m | the ditch 4 m wide on the outer side (decal, stopping 1.4 m short of the ends), a bank of black earth grown with turf 2.4 m high on the inner side; ruin: the bank slumped |
 | Causeway | 27 × 10 m | an undug strip of 8 m between two lines of segmented pits (Maidanetske), the bank's ends rounded, a post with cattle horns either side |
 | Ditch end | 8 × 10 m | a short bank with rounded ends |
@@ -1099,7 +1114,8 @@ changed files are in the mod: `_petrabot.js`, `attackManager.js`,
 `NEOLITHIC`), `neolithic.js`, which holds the civilisation-specific code,
 `neolithicHerders.js`, which it calls for a herding civilisation without
 fields and for mobile dropsites, `neolithicUnits.js`, which trains and leads
-the units with a mechanic of their own, and `neolithicFire.js` (fire, below):
+the units with a mechanic of their own, `neolithicLand.js`, fields, and
+`neolithicFire.js` (fire, below):
 
 - **Roles.** Petra asks for buildings by vanilla template name
   (`structures/{civ}/house`); `ROLES` maps them to each civilisation's own.
@@ -1252,7 +1268,7 @@ the units with a mechanic of their own, and `neolithicFire.js` (fire, below):
   (Petra's wonder role) in the last phase once the stores hold half its
   price in every resource, since Petra's own rule waits for the population
   cap; the phase research given the income first while it runs. For Linear
-  Pottery also: Timber-lined wells from Phase 2, one per four fields, in the
+  Pottery also: Timber-lined wells from Phase 2, one per six fields, in the
   middle of a group of fields no well serves, deepened in Phase 3. For
   Cucuteni–Trypillia also: idle Cattle led to graze beside the fields (the
   manure aura), a first field from population 15 (every House is a food
@@ -1341,6 +1357,18 @@ the units with a mechanic of their own, and `neolithicFire.js` (fire, below):
   `wagons` entry with a `class` (Cucuteni–Trypillia's Work sledge, class
   `Sledge`) parks that vehicle as the Ox wagons are parked, once its
   technology is researched.
+- **Fields** (`neolithicLand.js`). A field holds one worker, and
+  Petra kept one or two field foundations at a time, enough when a field held
+  five: its farmers waited for fields. While the food gatherers who can farm
+  outnumber the places on fields and foundations, up to three more fields are
+  planned at a time (`provisionFields`); Petra's cap of one or two fields on a
+  small starting land (until a market) is scaled to the workers a field
+  holds. A `CIVS` entry's `largeField` makes the field role the Ploughed field
+  once its technology is researched. A food dropsite (the farmstead role) is
+  planned among the fields that lie more than 50 m from every food dropsite,
+  once three of them are within 45 m of one another (`outlyingFarmsteads`;
+  Petra itself builds a single farmstead), so that the stores follow the
+  fields outward.
 - **Strategy.** Secondary centres are planted by flint (`headquarters.js`),
   and Phase 2 starts at 70 % of Petra's usual population (`adjustConfig`); a
   `CIVS` entry's `phasePopulation` replaces the factors of the Phase 2

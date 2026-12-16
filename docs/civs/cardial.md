@@ -80,7 +80,7 @@ same role.
 | 3 | **Oval house** | Housing; `template_structure_civic_house` | 1 | Household woman (after *Family farms*) | +5 population, 75 wood as parent; health −10 % | §3 (oval post-and-daub house at Peiro Signado; "family units with a degree of self-sufficiency", house pits at Mas d'Is) |
 | 4 | **Platform hut** | Housing + wood dropsite; `template_structure_civic_house` | 3 | — | +5 population; 100 wood; placement `land-shore` (also on a lake or sea edge, as vanilla walls); wood dropsite; health +10 % | §3 (La Draga: oak Y-piles, split boards, 22 m² platform, hut of c. 3 m with 3.3 m of open work space) |
 | 5 | **Work camp** | Wood, stone and flint dropsite; `template_structure_economic_storehouse` | 1 | wood, stone and flint gathering techs | 80 wood (−20) | form *hypothesis*; materials §5 |
-| 6 | **Hoed plot** | Crops; `template_structure_resource_field` | 1 | — | Wood cost −20 %; four gatherers (parent five). Emmer and einkorn first, naked wheat and six-row barley later, peas and lentils | §5 (hulled wheats at the Impressa sites, then naked wheat and naked barley; pulses; digging sticks and sickles, no plough) |
+| 6 | **Hoed plot** | Crops; `template_structure_resource_field` | 1 | — | A garden plot for one worker (parent five), 24 × 24 m with a 20 × 20 m obstruction: about 400 m² of ground per worker, the smallest of the mod (Linear Pottery and Trypillia about 480); cost 32 wood and build time 16 s, 20 % below the other civilisations' fields. Emmer and einkorn first, naked wheat and six-row barley later, peas and lentils | §5 (hulled wheats at the Impressa sites, then naked wheat and naked barley; pulses; digging sticks and sickles, no plough) |
 | 7 | **Hurdle fold** | Livestock; `template_structure_resource_corral` | 1 | Sheep, Goat, Cattle (P2), Herding dog; herding techs | As parent; no garrison trickle (sheltering is not a farm). Each fold allows 2 more Cattle | §5 (sheep and goats first, then cattle and pigs) |
 | 8 | **Rock shelter** | Seasonal herding base; `template_structure_resource_corral` | 1 | Sheep, Goat | Buildable in own **or neutral** territory; does not root territory, so in neutral land it decays to Gaia like a vanilla outpost unless a unit is garrisoned; +3 population; food dropsite; garrison 5 (support, infantry, animals); 100 wood, 50 stone; counts as a Village structure. A rock overhang closed by hurdles, with a hearth | §3 (caves and rock-shelters as dwellings, sheepfolds, seasonal herding or hunting places with villages at the centre of the territory [15][16]) |
 | 9 | **Clay pits** | Craft (pottery); `template_structure_economic_storehouse` without its dropsite | 1 | pottery techs | 100 wood; Village class. Open pits, a drying area and an open-firing hearth | §3 (clay-extraction pits reused as dumps, Peiro Signado); §6 (hand-built shell-impressed pottery) |
@@ -315,7 +315,7 @@ Knapping workshop 6, Canoe landing 7, the others fewer.
    "family units with a degree of self-sufficiency"), §5 (Mas Neuf cereal pit,
    Cova de l'Or cereal stores); the cost is a game choice *(hypothesis)*.
    *Damping:* Storage pits are frail (health −30 %) until *Round paved
-   granaries* (P3); Hoed plots take one gatherer fewer.
+   granaries* (P3).
 4. **Little flint, carried far.** Champions −25 % flint; *Pressure-flaked
    bladelets* cuts flint costs further; but every unit gathers flint −10 %
    (no close sources; the technology `card_little_flint`, researched at the
@@ -383,7 +383,7 @@ it and how they differ.
 
 | Core item | Cardial |
 |---|---|
-| Barley field | the Hoed plot: one gatherer fewer, cheaper; naked wheat and six-row barley techs (§5) |
+| Barley field | the Hoed plot: the smallest field, cheaper; naked wheat and six-row barley techs (§5) |
 | Sheep | the Sheep, the slaughter animal (the pig of the cores, −10 % cost) |
 | Cattle | the Cattle, a second kept animal from phase 2 with a limit of its own |
 | Pottery | a building of its own, the Clay pits (§6) |
@@ -461,9 +461,9 @@ reported).
     stores are attested (§3, §5); their low cost and frailty are game
     choices, and the round paved granaries rest only on an older, partly
     speculative museum page (§3 [11]).
-12. **Hoed plot with one gatherer fewer** — fits small garden-like
+12. **Hoed plot, the smallest field** — fits small garden-like
     cultivation and the "significant but variable" role of farming (§5); the
-    number is a game choice.
+    size is a game choice.
 13. **Effects tied to pottery** (storage, cohesion, bottles at sea) — the
     pots are attested (§6), the mechanical links are game abstractions.
 14. **Garments** (plant fibre and hide) — tools attested, garments not (§4).
@@ -707,7 +707,7 @@ weakens a human player; the design's numbers above are the changed ones.
 | Change | Before | Reason |
 |---|---|---|
 | *Stone wedges* wood +25 %, *Polished axes and adzes* +20 % | +15 %, +15 % | Every other civilisation's wood chain gives +25 % at each of its first two tiers (+72 % to +95 % in all); the Cardial chain gave +52 %, the least per worker by a wide margin. It now gives +73 %, level with the Yamnaya's (+72 %) |
-| *Boxwood digging sticks* and *Composite sickles* grain +20 % | +15 %, +15 % | The grain techs of Linear Pottery and Cucuteni–Trypillia give +20 % per tier; Cardial women also start lower than Linear Pottery's (0.5 against 0.55), on fields of four |
+| *Boxwood digging sticks* and *Composite sickles* grain +20 % | +15 %, +15 % | The grain techs of Linear Pottery and Cucuteni–Trypillia give +20 % per tier; Cardial women also start lower than Linear Pottery's (0.5 against 0.55) |
 | *Coiled baskets* (+5 capacity) in phase 1 | phase 2 | The other three carry +5 from phase 1 (all resources or food); the coiled baskets of La Marmotta (5700–5150 BC, §3, analogy) are as old as the pioneer landings |
 | Yew bowman range −10 % | −15 % | Outranged by 9 m by every other bowman of phase 1, the Cardial archers lost each exchange before they could answer; −10 % keeps it the shortest bow of the mod |
 

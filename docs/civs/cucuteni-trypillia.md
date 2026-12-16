@@ -88,7 +88,8 @@ Eleven buildable structures plus two forms a House can take by upgrade.
 | **House** | Housing + Food dropsite (`template_structure_civic_house`, adds `ResourceDropsite` food and class `DropsiteFood`) | 1 | Household Worker (P2, *Household Workers*), Pig (*Household Pigs*). House and farming techs | Population 8 (parent 5); cost 120 wood (parent 75); build time 40 s; health 1000; capture points +25 %; garrison 3; footprint 19 × 8 m (the 12.7 × 4.8 m house at ×1.5, beside 3.8 m tall people). No Farmstead exists | rectangular clay-platform house, 61 m² standard; grain kept in vessels on ledges and in bins; no granaries known (§3.2, §5.2) |
 | ↳ **Two-storey House** | upgrade of the House (`Upgrade` component, as `structures/cart/house` → `apartment`) | 2, *Upper Floors* | as the House | Upgrade 80 wood, 40 s; population 12; health 1300; garrison 8, infantry as well as support units; shoots arrows: 0 by default, +1 per garrisoned ranged infantry, at most 4, at the sentry tower's range and rate (60 m, every 3.5 s), so that Bowmen inside are not outranged by Bowmen outside; same footprint; still a food dropsite | painted clay models of two-storey houses; full storeys disputed (§3.2, §12) — *hypothesis* for the arrows |
 | ↳ **Burnt House Mound** | upgrade result of either House form (`template_structure`) | 2 | — | "Burn the House": 100 wood and 20 s (Two-storey: 150 wood, 30 s); the house's population, garrison and dropsite are lost. Health 1500, capturable, subject to territory decay like any structure; class `BurntHouse`. Aura *Remembered House* (40 m, not stacking): own Houses +1 population; own Houses, Halls and Pens +20 % capture points and +50 % capture-point regeneration; Workers +15 % build rate. Three mounds are the wonder's requirement | deliberate burning at the end of a house's life over ~70 generations; burning took up to ten times the timber of building; ~9 % of burnings left a mound that became a landmark; rituals at the ruin (§3.1, §9.1) |
-| **Field** | Crops (`template_structure_resource_field`) | 1 | — | Crops shown: emmer, einkorn, barley, pea. Manured by the Cattle (*Manuring*) | §5.1 |
+| **Field** | Crops (`template_structure_resource_field`) | 1 | — | Crops shown: emmer, einkorn, barley, pea. Manured by the Cattle (*Manuring*). One worker (parent five) on the parent's 28 × 28 m and 22 × 22 m obstruction: about 480 m² of ground per worker (parent about 100); cost 40 wood (parent 100), build time 20 s (parent 50) | §5.1 |
+| **Ploughed field** | Crops (`template_structure_resource_field`) | 2 (*Ox-drawn Ard*) | — | Long strips of emmer, barley and peas turned by an ard, 56 × 28 m (obstruction 50 × 22 m) for two workers: about 550 m² of ground each; two together gather 15 % faster each (`DiminishingReturns` 1.3), one alone as on a Field; cost 80 wood, build time 40 s, health 400. More food per worker for more ground: small Fields pack near the dropsites, Ploughed fields go farther out | §5.1 (plough disputed: *hypothesis*), §8 (ox traction) |
 | **Cattle Pen** | Livestock (`template_structure_resource_corral`) | 1 | Cattle, Pig. Animal techs | 100 wood; takes up to 8 animals in as shelter from a raid and gives nothing for it (no garrison trickle) | intensive household cattle keeping in restricted pastures inside the settlement (§5.2) |
 | **Work Camp** | Wood, stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | Flint Miner; wood, stone, flint and capacity techs; stone axe and flint point techs | 100 wood; receives wood, stone and flint, like every storehouse; trains Flint Miners at the outcrop; a knapping floor beside the timber stack | no storehouse building is known; work was done in houses and pits — *hypothesis* (a dropsite is needed by the mechanics); flint extraction at Bodaky and the Bila Hora mines (§5.3) |
 | **Potters' Kiln** | Craft (`template_structure_military_forge`) | 1 | Pottery, clothing and copper techs | Cost 180 wood (parent 200 wood) | a communal multi-channel kiln at Maidanetske; dozens to 100+ kilns per mega-site, scattered through neighbourhoods; ceramic crucibles and a casting mould (§3.1, §6, §5.3) |
@@ -203,26 +204,27 @@ queue stays free for workers.
 | Technology | Phase | Cost | Effect | Basis |
 |---|---|---|---|---|
 | Clay Platforms | 1 | 150 wood | Houses +25 % health, +1 garrison | the *ploshchadka*: clay floor up to 25 cm thick on logs (§3.2) |
-| Household Pigs | 2 | 200 food, 100 wood | Houses train Pigs. Phase 2 and this price because a House that trains pigs and receives their meat gives a worker 0.6 food/s without walking, more than a Phase 1 field (0.41) and without a Cattle Pen | pigs fed on household waste (§5.2) |
+| Household Pigs | 2 | 200 food, 100 wood | Houses train Pigs. Phase 2 and this price because a House that trains pigs and receives their meat gives a worker 0.6 food/s without walking, more than a Phase 1 field (0.5) and without a Cattle Pen | pigs fed on household waste (§5.2) |
 | Fruit and Nut Gathering (`gather_wicker_baskets`) | 1 | 100 wood | fruit gather +30 % | wild apple, pear, cherry, sloe, hazel, acorn, wild grape (§5.1) |
 | Flint Sickle Inserts (`gather_farming_training`) | 1 | 150 food, 50 flint | grain gather +20 % | sickles with several small flint inserts, sickle gloss (§6) |
 | Long Serrated Sickle Blades | 2 | 200 food, 100 flint | grain gather +20 % | later sickles with a single serrated blade up to 20 cm (§6) |
-| Stubble Burning | 2 | 75 wood | Fields −30 % build time (15 s of one builder per Field; at 200 wood it paid back after about twenty Fields) | burnt straw and chaff after harvest imply stubble-burning (§5.1) |
-| Ox-drawn Ard | 3 | 300 wood, 200 food | grain gather +10 %; requires *Ox Traction* | plough disputed: possible, undocumented (§5.1, §11) — *hypothesis*, kept weaker than vanilla's +20 % plough |
+| Stubble Burning | 2 | 75 wood | Fields −30 % build time (6 s of one builder per Field) | burnt straw and chaff after harvest imply stubble-burning (§5.1) |
+| Ox-drawn Ard | 2 | 300 wood, 200 food | unlocks the Ploughed field (section 4); requires *Ox Traction* | plough disputed: possible, undocumented (§5.1, §11) — *hypothesis*; oxen hauled sledges (§8). A field type rather than a rate: the ard turns more ground per farmer, which is the choice between small fields near the dropsites and large ones farther out |
 | Household Workers (`unlock_females_house`) | 2 | 200 food, 150 wood | Houses train Household Workers | the house as the culture's institution, "intensification of the house" (§9.5, §3.2) |
 | Repainted Floors | 2 | 150 wood, 100 food | Houses and Halls regenerate +1 health/s | red floor plaster repainted from time to time; ovens with three to five coats of plaster (§3.2) |
 | Horned Façades | 2 | 200 wood | Houses +25 % capture points | house models with wooden cattle-horn façades (§3.2) |
 | Upper Floors | 2 | 200 wood, 100 stone | unlocks the Two-storey House upgrade | two-storey house models; storeys disputed (§3.2, §12) |
 
-Grain chain: 1.20 × 1.20 (sickles) × 1.15 (manure) × 1.10 (ard) = 1.82
-(Linear Pottery: 0.55 base × 1.73). Trypillia's edge in farming is that every
+Grain chain: 1.20 × 1.20 (sickles) × 1.15 (manure) = 1.66, and 1.90 for two
+workers together on a Ploughed field (+15 %) (Linear Pottery: 0.55 base ×
+1.73, 1.99 with the deep well). Trypillia's edge in farming is that every
 House, from the first, is a food dropsite beside the fields (Linear Pottery's
 full longhouse is one too, from its third stage), not the rate.
 
 Each gathering line is a chain, as vanilla's: a level requires the one before
 and takes its place in the building's panel (`supersedes`): grain *Flint
-Sickle Inserts* → *Long Serrated Sickle Blades* → *Ox-drawn Ard* (which also
-requires *Ox Traction*), wood *Polished Stone Axes* → *Wedge-split Timber* →
+Sickle Inserts* → *Long Serrated Sickle Blades* (*Ox-drawn Ard*, a field
+type, has its own button), wood *Polished Stone Axes* → *Wedge-split Timber* →
 *Copper Axes and Adzes*, flint *Volhynian Flint* → *Prepared Long-blade Cores*
 → *Flint Mines*.
 
@@ -419,7 +421,7 @@ Every row of the dossier's §11, checked against this design.
 | Wheel (functional) | absent as practice | none: Ox *Sledge*, no cart, no wheelbarrow tech ✔ |
 | Wheeled vehicles, chariots | absent | none ✔ |
 | Sledge | present as model, use inferred | Ox Sledge, Work Sledge ✔ (inference flagged, section 13) |
-| Plough/ard | disputed | Ox-drawn Ard as a weaker, phase 3 *hypothesis* tech ✔ |
+| Plough/ard | disputed | Ox-drawn Ard, a phase 2 *hypothesis* tech that unlocks the Ploughed field ✔ |
 | Draught animals | present (cattle) | Ox Traction, Ox Sledge ✔ |
 | Domestic horse, riding, cavalry | not demonstrated | no horse, no cavalry ✔ |
 | Bow and arrow | arrowheads (few); bow inferred | Bowman, weakened, two ranged upgrades ✔ |
@@ -470,8 +472,9 @@ Elements of the design not directly attested, with the reasoning.
   armour, which is not attested (§11).
 - **Dart Thrower as a fast runner.** Dart tips are Videiko's interpretive
   reading (§7); the speed bonus is a gameplay substitute for cavalry.
-- **Ox-drawn Ard.** Disputed (§5.1); included as a weaker late tech, and the
-  first to remove if the dispute is settled against it.
+- **Ox-drawn Ard and the Ploughed field.** Disputed (§5.1); included as the
+  field type of the civilisation's height, and the first to remove if the
+  dispute is settled against it.
 - **Ox Sledge as trader.** Sledge models and traction pathologies are attested;
   sledges carrying trade goods are Chapman's suggestion for salt (§8).
 - **Spearman.** Flint spear points are Videiko's interpretive reading (§7);
@@ -531,6 +534,7 @@ at ×1.5.
 | Plaza Hall | a long, narrow hall at ground level, fully roofed, the smoke of its fires in a line along the ridge; an open porch | 34 × 16 m; ridge 12.5 m |
 | Great Assembly House | a roofed range over two thirds of its length and a walled court before it, entered through a raised entrance with a red clay door frame; fire platforms (two cross-shaped) and a long podium of small vessels in the court (§3.3) | 60 × 22 m; hall 36 m, ridge 17.9 m |
 | Field | emmer, einkorn, barley and pea plots, a strip of flax, dung heaped at the edge | as vanilla (28 × 28 m) |
+| Ploughed field | long strips of emmer, barley and peas furrowed along the field, bare headlands where the oxen turn, the ard and its yoke left on one | 56 × 28 m |
 | Cattle Pen | wattle fence near houses, a byre roof against a painted wall | 13 × 13 m |
 | Work Camp | timber stack, split logs, ground-stone working area, a knapping floor with heaps of grey and black Volhynian flint, under a lean-to | 9 × 9 m |
 | Potters' Kiln | the Maidanetske communal kiln: a clay dome over three channels, a firing pit, stacked painted pots, a drying shelter | 20 × 20 m; dome 4.6 m high |

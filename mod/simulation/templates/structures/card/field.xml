@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Hoed plot (section 4): wood cost 20 % below the parent's, four gatherers. Model: tools/blender/card_shore.py.
+  Hoed plot (section 4): a small garden plot for one worker, 24 x 24 m with a 20 x 20 m obstruction
+  (about 400 square metres of ground per worker, the smallest of the mod); wood cost and build time
+  20 % below the other civilisations' fields. Model: tools/blender/card_shore.py.
 -->
 <Entity parent="template_structure_resource_field">
   <Cost>
+    <BuildTime>16</BuildTime>
     <Resources>
-      <wood>80</wood>
+      <wood>32</wood>
     </Resources>
   </Cost>
   <Footprint replace="">
@@ -27,9 +30,10 @@
     <GenericName>Hoed plot</GenericName>
     <SpecificName>Hoed plot</SpecificName>
     <History>Small plots worked with boxwood digging sticks and reaped with flint-bladed sickles: hulled wheats first, then naked wheat and six-row barley, with peas and lentils.</History>
+    <Tooltip>Harvest grain for food. One worker per plot: a growing village farms ever farther from its centre.</Tooltip>
     <Icon>structures/card/field.png</Icon>
   </Identity>
   <ResourceSupply>
-    <MaxGatherers>4</MaxGatherers>
+    <MaxGatherers>1</MaxGatherers>
   </ResourceSupply>
 </Entity>

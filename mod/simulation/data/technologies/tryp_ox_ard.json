@@ -5,14 +5,10 @@
 		"food": 200,
 		"wood": 300
 	},
-	"supersedes": "tryp_serrated_sickles",
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_city"
-			},
-			{
-				"tech": "tryp_serrated_sickles"
+				"tech": "phase_town"
 			},
 			{
 				"tech": "tryp_ox_traction"
@@ -22,18 +18,9 @@
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Mega-site. Requires Ox Traction and Long Serrated Sickle Blades.",
+	"requirementsTooltip": "Unlocked in Ringed Settlement. Requires Ox Traction.",
 	"icon": "tryp/ox_ard.png",
-	"researchTime": 80,
-	"tooltip": "Workers +10 % grain gather rate.",
-	"modifications": [
-		{
-			"value": "ResourceGatherer/Rates/food.grain",
-			"multiply": 1.1
-		}
-	],
-	"affects": [
-		"Worker"
-	],
+	"researchTime": 60,
+	"tooltip": "Household Workers can build Ploughed fields: two workers on a long field, each 15 % faster than on a Field when both work, on more ground.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

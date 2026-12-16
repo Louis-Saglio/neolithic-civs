@@ -53,6 +53,8 @@
   deer and boars, with the times they die; the reports give each player's
   farmland and the map's wild game.
 
+- Cucuteni–Trypillia **Ploughed field** (*Ox-drawn Ard*): a long field of
+  56 × 28 m for two workers, each 15 % faster than on a Field when both work.
 - `tools/plot_layout.py`: the structures of each player at the end of a
   `tools/run.py` game, drawn from above.
 - Ditches have a side: attacks on a Linear Pottery, Cucuteni–Trypillia or
@@ -256,6 +258,13 @@
   palisade have more than twice their health (long Ditch and palisade
   4730); maces and clubs are no longer the building breakers (only crush
   hurt buildings before).
+- Fields cost space: an Emmer field, a Field and a Hoed plot hold one worker
+  (0 A.D.: five), on about 480 m² of ground (Hoed plot 400; 0 A.D. about
+  100), and cost 40 wood (Hoed plot 32), so a village of farmers spreads far
+  from its centre. The AI plans several fields at a time, builds a Farmstead
+  among the outer fields and Linear Pottery wells one per six fields.
+- *Ox-drawn Ard* (Cucuteni–Trypillia) unlocks the Ploughed field in Phase 2
+  instead of +10 % grain in Phase 3.
 - Mantles are worn on the body and differ by culture, after the
   dossiers' outer garments: Linear Pottery a hide or fleece wrap, then a long
   open fur wrap; Cucuteni–Trypillia a woven strip over one shoulder, then a

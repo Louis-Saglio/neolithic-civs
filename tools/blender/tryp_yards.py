@@ -659,6 +659,100 @@ def build_field_ruin(atlas):
     return b
 
 
+# ------------------------------------------------------------------ Ploughed field (56 x 28 m)
+
+# The field of the Ox-drawn Ard (a hypothesis: the plough is disputed, dossier 5.1): long strips turned by
+# an ard along the field's length, a bare headland at each end where the oxen turn, the ard and its yoke
+# left on one headland, dung heaped along the edge.
+LARGE_HALF_X = 26.6
+LARGE_HALF_Y = 12.6
+LARGE_CROPS = 24.4  # the strips stop short of the headlands
+LARGE_PLOTS = [
+    lbk_crop.Plot("emmer", (-LARGE_CROPS, -12.0, LARGE_CROPS, -4.6), CROP, 0.8, "x"),
+    lbk_crop.Plot("einkorn", (-LARGE_CROPS, -3.0, LARGE_CROPS, 5.0), 1.25, 0.75, "x"),  # barley: einkorn's texture
+    lbk_crop.Plot("pulses", (-LARGE_CROPS, 6.6, LARGE_CROPS, 12.0), 0.8, 0.95, "x"),
+]
+
+
+def ard(b, atlas, x, y, seed):
+    """A wooden ard lying on the headland: the beam, the share and the stilt, and the yoke beside it."""
+    log(b, atlas, (x - 2.6, y, 0.25), (x + 2.2, y + 0.3, 0.75), 0.11, seed=seed)  # the beam
+    log(b, atlas, (x - 2.9, y - 0.1, 0.05), (x - 1.6, y + 0.05, 0.5), 0.09, seed=seed + 1)  # share and sole
+    log(b, atlas, (x - 2.0, y, 0.4), (x - 2.6, y + 0.1, 1.5), 0.06, seed=seed + 2)  # the stilt
+    log(b, atlas, (x + 2.6, y - 1.4, 0.12), (x + 2.8, y + 2.0, 0.12), 0.09, seed=seed + 3)  # the yoke
+
+
+def build_field_large(atlas):
+    b = MeshBuilder()
+    b.prop_point("crop", (0.0, 0.0, 0.0))
+    for k, (x, y) in enumerate([(-14.0, -13.3), (6.0, -13.3), (20.0, 13.3)]):
+        dome(b, atlas, "dark", x, y, 1.2, 1.6, 0.8, seed=2100 + k, lump=0.2, sides=10, stacks=3)
+    for k, (sx, sy) in enumerate([(-27.4, -13.4), (27.4, -13.4), (27.4, 13.4), (-27.4, 13.4), (0.0, 13.4)]):
+        stake(b, atlas, sx, sy, 2.6, 0.14, seed=2110 + k)
+    ard(b, atlas, 25.4, -6.0, seed=2120)
+    for k, (sx, sy) in enumerate([(-25.8, 2.0), (-25.6, 2.8), (-25.9, 3.6)]):
+        sheaf(b, atlas, sx, sy, height=1.8, radius=0.3, lean=0.2, seed=2130 + k)
+    tp.painted_jar(b, atlas, -25.4, -1.0, scale=0.6, seed=2135)
+    return b
+
+
+def paint_field_large_ground(h, w):
+    c = tp.canvas(
+        h, w, 58.0, 30.0, seed=2140, half_x=LARGE_HALF_X + 0.6, half_y=LARGE_HALF_Y + 0.6, sharp=6.0, opacity=0.95
+    )
+    # Ard furrows along the whole length, headlands included.
+    ground.furrows(
+        c, (-LARGE_HALF_X, -LARGE_HALF_Y, LARGE_HALF_X, LARGE_HALF_Y), spacing=0.8, colour="#3E2F22", along="x"
+    )
+    rows = c.noise(1.2, 11)
+    for plot, colour, share in zip(LARGE_PLOTS, ("#6E5A36", "#6A5A38", "#4F5A2C"), (0.5, 0.5, 0.55), strict=True):
+        x0, y0, x1, y1 = plot.rect
+        inside = ((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1)).astype(float)
+        c.rgb = mix(c.rgb, hex_rgb(colour) * (0.8 + 0.3 * rows)[..., None], (inside * share)[..., None])
+    ground.stain(c, [(-14.0, -13.3, 2.2), (6.0, -13.3, 2.2), (20.0, 13.3, 2.2)], "#2C231A", 0.6)
+    # The headlands, trodden by the oxen as they turn.
+    headland = (np.abs(c.x) > LARGE_CROPS + 0.4) & (np.abs(c.x) < LARGE_HALF_X) & (np.abs(c.y) < LARGE_HALF_Y)
+    c.rgb = mix(c.rgb, hex_rgb("#4A3A2A"), headland[..., None] * 0.5)
+    return c.done()
+
+
+def build_field_large_foundation(atlas):
+    b = MeshBuilder()
+    corners = [
+        (-LARGE_HALF_X, -LARGE_HALF_Y),
+        (LARGE_HALF_X, -LARGE_HALF_Y),
+        (LARGE_HALF_X, LARGE_HALF_Y),
+        (-LARGE_HALF_X, LARGE_HALF_Y),
+    ]
+    for k, (sx, sy) in enumerate(corners):
+        stake(b, atlas, sx, sy, 2.2, 0.14, seed=2150 + k)
+    pts = [(x, y, 1.8) for x, y in corners + corners[:1]]
+    b.tube(pts, [0.035] * 5, 4, atlas.uv("cord"))
+    ard(b, atlas, 22.0, -6.0, seed=2155)
+    return b
+
+
+def build_field_large_ruin(atlas):
+    b = MeshBuilder()
+    rng = np.random.RandomState(2160)
+    for k in range(70):
+        x, y = rng.uniform(-25, 25), rng.uniform(-11, 11)
+        dome(
+            b,
+            atlas,
+            "charred",
+            x,
+            y,
+            rng.uniform(0.8, 1.6),
+            rng.uniform(0.8, 1.6),
+            0.25,
+            seed=2161 + k,
+            sides=7,
+            stacks=2,
+        )
+    return b
+
+
 # ------------------------------------------------------------------ the structure
 
 GROUNDS = {
@@ -670,6 +764,9 @@ GROUNDS = {
     ),
     "tryp_field_ground": Ground(
         "tryp_field_ground", 30.0, 30.0, paint_field_ground, pixels_per_metre=34.0, normal_strength=3.0
+    ),
+    "tryp_field_large_ground": Ground(
+        "tryp_field_large_ground", 58.0, 30.0, paint_field_large_ground, pixels_per_metre=17.0, normal_strength=3.0
     ),
     **{
         f"tryp_field_{look.name}_ground": Ground(
@@ -756,6 +853,13 @@ ACTORS = [
             for look in FIELD_LOOKS
         ],
     ),
+    *building(
+        "field_large",
+        "Ploughed field: long strips of emmer, barley and peas turned by an ard along its length, bare headlands "
+        "where the oxen turn, the ard and its yoke left on one of them, dung heaped at the edge.",
+        props=[("structures/neolithic/tryp/field_large_crop.xml", "crop")],
+        garrison=False,
+    ),
 ]
 
 MESHES = {
@@ -775,6 +879,9 @@ MESHES = {
     **{f"tryp_field_{look.name}": fl.builder(look) for look in FIELD_LOOKS},
     "fndn_tryp_field": build_field_foundation,
     "tryp_field_rubble": build_field_ruin,
+    "tryp_field_large": build_field_large,
+    "fndn_tryp_field_large": build_field_large_foundation,
+    "tryp_field_large_rubble": build_field_large_ruin,
 }
 
 STRUCTURE = Structure("tryp_yards", MESHES, ACTORS, list(GROUNDS.values()), ambient_occlusion=True, atlas=tryp_atlas)
@@ -801,6 +908,13 @@ def build_crop() -> None:
         lbk_crop.actor_xml("tryp_field_crop", "the Cucuteni-Trypillia Field")
     )
     fl.crop_actors(out, "tryp", "tryp_field_crop", FIELD_LOOKS, "a Cucuteni-Trypillia Field")
+    b = lbk_crop.crop(LARGE_PLOTS, seed=2170)
+    b.rotate_z(math.pi)
+    stats = write_dae(b.to_blender("tryp_field_large_crop"), out / MESH_DIR / "tryp_field_large_crop.dae")
+    print(f"[art] tryp_field_large_crop: {stats['vertices']} vertices, {stats['triangles']} triangles")
+    (out / ACTOR_DIR / "tryp" / "field_large_crop.xml").write_text(
+        lbk_crop.actor_xml("tryp_field_large_crop", "the Cucuteni-Trypillia Ploughed field")
+    )
 
 
 if __name__ == "__main__":

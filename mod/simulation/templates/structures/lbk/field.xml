@@ -1,18 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Emmer field (section 4), as the parent.
+  Emmer field (section 4): a hoed plot for one worker (no ard or plough is attested, dossier section 8).
+  The model keeps 0 A.D.'s 28 x 28 m and its 22 x 22 m obstruction: about 480 square metres of ground per
+  worker (0 A.D.: five workers on a field, about 100), so that a growing village farms ever farther out.
 -->
 <Entity parent="template_structure_resource_field">
+  <Cost>
+    <BuildTime>20</BuildTime>
+    <Resources>
+      <wood>40</wood>
+    </Resources>
+  </Cost>
   <Identity>
     <Civ>lbk</Civ>
     <GenericName>Emmer field</GenericName>
     <SpecificName>Emmer field</SpecificName>
-    <History>Emmer and einkorn with plots of lentil, pea and flax.</History>
+    <History>Emmer and einkorn with plots of lentil, pea and flax, hoed and kept for generations by one household.</History>
+    <Tooltip>Harvest grain for food. One worker per plot: a growing village farms ever farther from its centre.</Tooltip>
     <Icon>structures/lbk/field.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_lbk_field</SpawnEntityOnDeath>
   </Health>
+  <ResourceSupply>
+    <MaxGatherers>1</MaxGatherers>
+  </ResourceSupply>
   <VisualActor>
     <Actor>structures/neolithic/field.xml</Actor>
     <FoundationActor>structures/neolithic/fndn_field.xml</FoundationActor>

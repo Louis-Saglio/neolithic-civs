@@ -1,18 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Field (section 4), as the parent: emmer, einkorn, barley and pea.
+  Field (section 4): emmer, einkorn, barley and pea, hoed by one worker; about 480 square metres of
+  ground per worker (the 28 x 28 m model, 22 x 22 m obstruction). The Ploughed field (field_large)
+  comes with the Ox-drawn Ard.
 -->
 <Entity parent="template_structure_resource_field">
+  <Cost>
+    <BuildTime>20</BuildTime>
+    <Resources>
+      <wood>40</wood>
+    </Resources>
+  </Cost>
   <Identity>
     <Civ>tryp</Civ>
     <GenericName>Field</GenericName>
     <SpecificName>Field</SpecificName>
     <History>Emmer, einkorn and barley with plots of pea and bitter vetch, manured by the cattle.</History>
+    <Tooltip>Harvest grain for food. One worker per field: a growing village farms ever farther from its centre.</Tooltip>
     <Icon>structures/tryp/field.png</Icon>
   </Identity>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_tryp_field</SpawnEntityOnDeath>
   </Health>
+  <ResourceSupply>
+    <MaxGatherers>1</MaxGatherers>
+  </ResourceSupply>
   <VisualActor>
     <Actor>structures/neolithic/tryp/field.xml</Actor>
     <FoundationActor>structures/neolithic/tryp/fndn_field.xml</FoundationActor>

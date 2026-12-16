@@ -9,6 +9,7 @@ import { buildEarlyForge, buildKurgans, buildWagonCamp, manageHerd, manageWagons
 import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
 import { ResearchPlan } from "simulation/ai/petra/queueplanResearch.js";
 import { TrainingPlan } from "simulation/ai/petra/queueplanTraining.js";
+import { outlyingFarmsteads, provisionFields, scaleFieldCap, updateLandRoles } from "simulation/ai/petra/neolithicLand.js";
 import { ROLE_GUARD_DOG, ROLE_PACK_DOG, isSpecialist, manGates, manageGuardDogs, manageMiners, managePackDogs, manageRiders,
 	manageShelterWagons, reclaimSpecialists } from "simulation/ai/petra/neolithicUnits.js";
 
@@ -123,6 +124,8 @@ const ROLES = {
  *    line toward the enemy (buildDitchRing);
  *  - well (optional): a building with a gather aura for the fields around
  *    it, and its deeper upgrade;
+ *  - largeField (optional): [template, technology]: the field Petra builds
+ *    once the technology is researched (neolithicLand.js);
  *  - phasePopulation (optional): factors of Petra's phase-up populations;
  *  - keyTechs (optional): [technology, phase, population] researched one at
  *    a time once phase and population allow, for technologies Petra's own
@@ -221,6 +224,7 @@ const CIVS = {
 			["tryp_intensive_cattle", 1, 25],
 			["tryp_upper_floors", 2, 0],
 			["tryp_ox_traction", 2, 40],
+			["tryp_ox_ard", 2, 60],
 			["tryp_crucible_casting", 3, 0]
 		],
 		"soldierTrainers": ["Barracks", "CivCentre", "Fortress"],
@@ -230,6 +234,7 @@ const CIVS = {
 		"wagons": { "template": "units/tryp/support_sledge", "class": "Sledge", "perGatherers": 10, "max": 3 },
 		"herdTechs": [["tryp_manuring", 4], ["tryp_milking", 6]],
 		"grazeByFields": true,
+		"largeField": ["structures/tryp/field_large", "tryp_ox_ard"],
 		"houseDropsites": true,
 		"marketCentre": true,
 		// Its housing (Two-storey Houses) and the burning rite come with
@@ -329,7 +334,7 @@ export function installNeolithicRoles(gameState)
 	const applyCiv = Object.getPrototypeOf(gameState).applyCiv;
 	gameState.applyCiv = function(str)
 	{
-		return applyCiv.call(this, roles[str] ?? str);
+		return applyCiv.call(this, this.neolithicRoles?.[str] ?? roles[str] ?? str);
 	};
 	// The list of phases was read at init from the civic centre named
 	// "structures/{civ}/civil_centre"; read it again through the roles, for a
@@ -537,6 +542,14 @@ NeolithicManager.prototype.update = function(gameState, queues, events)
 	// market lifts the cap from the start.
 	if (civ.marketCentre && gameState.ai.HQ.maxFields)
 		gameState.ai.HQ.maxFields = false;
+	scaleFieldCap(gameState, this);
+	if (turn % 10 == 2)
+	{
+		updateLandRoles(gameState, civ);
+		outlyingFarmsteads(gameState, queues);
+	}
+	if (turn % 5 == 1)
+		provisionFields(gameState, queues);
 	if (turn % 3 == 0)
 		this.upgradeHouses(gameState, civ);
 	if (civ.herd || civ.cattle)
@@ -1420,7 +1433,8 @@ NeolithicManager.prototype.buildMonument = function(gameState, queues)
 };
 
 /**
- * Wells among the fields (Phase 2 and later): one per four fields, on the
+ * Wells among the fields (Phase 2 and later): one per six fields (a field
+ * holds one worker; the aura's 30 m reach about six of them), on the
  * middle of a group of fields that no well serves (the aura reaches 30 m;
  * wells stand 60 m apart), then deepened in Phase 3 when wood and stone
  * allow.
@@ -1445,7 +1459,7 @@ NeolithicManager.prototype.buildWells = function(gameState, queues, civ)
 	}
 	const fields = gameState.getOwnEntitiesByClass("Field", true).filter(filters.isBuilt()).toEntityArray()
 		.filter(ent => ent.position());
-	if (wells.length >= Math.floor(fields.length / 4) || queues.economicBuilding.hasQueuedUnits() ||
+	if (wells.length >= Math.floor(fields.length / 6) || queues.economicBuilding.hasQueuedUnits() ||
 		resources.wood < 300 || !gameState.ai.HQ.canBuild(gameState, well.template))
 		return;
 	let best;
@@ -1481,7 +1495,8 @@ NeolithicManager.prototype.Serialize = function()
 		"heroTurn": this.heroTurn,
 		"units": this.units,
 		"fireCalls": this.fireCalls,
-		"layout": this.layout
+		"layout": this.layout,
+		"fieldCapScaled": this.fieldCapScaled
 	};
 };
 

@@ -68,7 +68,7 @@ civic centre territory ×1.25) are kept.
 | **Storage pits** | Food dropsite (`template_structure_economic_farmstead`) | 1 | farming and gathering techs | A cluster of sealed beehive pits under a small shelter. As parent. | §3.3, §5.3 |
 | **Carpentry yard** | Wood dropsite (`template_structure_economic_storehouse`) | 1 | wood techs, *Bark bags and cord*, *Tusk-tenon joinery* | Timber stacks, split planks, adze work. Takes wood only; otherwise as parent. | §3.4, §6.4 |
 | **Stone yard** | Stone and flint dropsite (`template_structure_economic_storehouse`) | 1 | flint and stone techs | Heaps of flint nodules and adze-rock blocks brought from the sources, querns being pecked into shape, a shelter. Takes stone and flint only; cost 100 wood, 15 × 15 m, health 800, as parent; no build limit. | §5.3, §5.1, §6.1, §6.4 |
-| **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. As parent. | §5.1 |
+| **Emmer field** | Crops (`template_structure_resource_field`) | 1 | — | Emmer and einkorn with plots of lentil, pea and flax. A small hoed plot for one worker (parent five): the parent's 28 × 28 m and 22 × 22 m obstruction, so about 480 m² of ground per worker (parent about 100), and a village of farmers spreads far from its centre; cost 40 wood (parent 100), build time 20 s (parent 50). No larger ploughed field: no ard is attested | §5.1 (small long-lived plots; one person needed about 0.4 ha a year), §8 (no plough or draught animal attested) |
 | **Stock pen** | Livestock (`template_structure_resource_corral`) | 1 | Pig; *Mixed herds*, *Hide scraping* | Raises Pigs for slaughter. No garrison and no trickle: the Cows live in the open and come from the byres (section 7). | §5.2 |
 | **Toolmaker's yard** | Craft (`template_structure_military_forge`) | 2 | weapon, armour and rank techs | Knapping floor and adze grinding stones; cost 150 wood, 50 stone (vanilla 200 wood). | §6.1, §6.4 |
 | **Cemetery** | Worship (`template_structure_civic_temple`) | 2 | Elder healer; rite techs | A flat-grave cemetery with a small timber shelter; heals garrisoned units as the vanilla temple. Cost 200 wood, 100 stone (vanilla 300 stone); health −30 %. | §9.1 |
@@ -338,13 +338,15 @@ towers, siege, ships beyond fishing, cavalry,
    *Neighbourhood herds*). Slaughtering a Cow early wastes it: killed at birth
    it returns its price for the work of butchering it, and milk repays it in
    375 s (300 s with *Dairying*), so a Cow is kept. A Cow gives less food than
-   a Woman on a field (0.4 food/s, 0.5 with *Dairying*, against about 0.45 in
-   Phase 1 and 0.9 with every grain technology and the deep well) but takes
+   a Woman on a field (0.4 food/s, 0.5 with *Dairying*, against 0.55 in
+   Phase 1 and 1.1 with every grain technology and the deep well, alone on
+   her plot) but takes
    nobody's work. Damping: the limit follows
    the population, so the herd grows with the village and never alone (at 200
    population, 40 Cows give 16 food/s, 20 with *Dairying*, the work of about
-   twenty Women on equipped fields); a Cow costs no population but a Phase 1
-   Woman on a field repays in 155 s, so Cows are a poor early boom; the herd
+   eighteen Women on equipped fields); a Cow costs no population but a Phase 1
+   Woman on a field repays her price and her plot's in 164 s, so Cows are a
+   poor early boom; the herd
    grazes in the open, 300 food a head for a raider to kill and butcher, and
    a carcass left unbutchered rots away (after a minute, 5 food a second). A
    lower limit (after losses) refuses new Cows and kills none. Pigs are the

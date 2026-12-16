@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ploughed field (section 4), unlocked by the Ox-drawn Ard: a long field of 56 x 28 m (obstruction
+  50 x 22 m) for two workers, about 550 square metres of ground each against 480 on a Field. Two
+  workers together gather 15 % faster each (DiminishingReturns above 1: the second worker drives the
+  oxen); one alone gathers as on a Field. Model: tools/blender/tryp_yards.py.
+-->
+<Entity parent="template_structure_resource_field">
+  <Cost>
+    <BuildTime>40</BuildTime>
+    <Resources>
+      <wood>80</wood>
+    </Resources>
+  </Cost>
+  <Footprint replace="">
+    <Square width="56.0" depth="28.0"/>
+    <Height>2.0</Height>
+  </Footprint>
+  <Health>
+    <Max>400</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_tryp_field_large</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>tryp</Civ>
+    <GenericName>Ploughed field</GenericName>
+    <SpecificName>Ploughed field</SpecificName>
+    <History>Long strips of emmer, einkorn and barley turned with a wooden ard behind a pair of oxen: possible, but the evidence is disputed (hypothesis).</History>
+    <Tooltip>Harvest grain for food. Two workers: together, each gathers 15 % faster than on a Field, on more ground.</Tooltip>
+    <Icon>structures/tryp/field.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens">tryp_ox_ard</Techs>
+    </Requirements>
+  </Identity>
+  <Loot>
+    <food>80</food>
+  </Loot>
+  <Obstruction>
+    <Static width="50.0" depth="22.0"/>
+  </Obstruction>
+  <ResourceSupply>
+    <MaxGatherers>2</MaxGatherers>
+    <DiminishingReturns>1.3</DiminishingReturns>
+  </ResourceSupply>
+  <VisualActor>
+    <Actor>structures/neolithic/tryp/field_large.xml</Actor>
+    <FoundationActor>structures/neolithic/tryp/fndn_field_large.xml</FoundationActor>
+  </VisualActor>
+</Entity>

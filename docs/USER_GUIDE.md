@@ -55,6 +55,14 @@ icon, gathered from the mines of every map. Bowmen, centres, phase 3 and
 many technologies need it. The best supply is often far away: plant a
 Daughter hamlet beside it.
 
+## Fields
+
+A field holds one worker (a Cucuteni–Trypillia Ploughed field two), on a
+plot several times the ground a 0 A.D. farmer needs: grain is endless, but
+a growing village farms ever farther from its centre. Build a Farmstead or
+Storage pits among the outer fields, and guard them: they lie where raiders
+come first.
+
 ## Trained soldiers
 
 Soldiers are trained at the basic rank and rise by fighting. Each
