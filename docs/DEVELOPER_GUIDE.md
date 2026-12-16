@@ -1065,16 +1065,22 @@ their own:
   instead (the slot is free when the building's rectangle and 2 m round it
   are free ground of a base's territory; a slot the engine refused is left
   out for five minutes), and Petra's placement takes over when no slot is
-  free. Cucuteni–Trypillia: Houses on rings of radius 36, 64 and 92 m, their
-  long axes radial, with six radial streets left open, one running straight
-  away from the nearest enemy centre, each ring filled from the side away
-  from the enemy (rings of 44 and 90 m with fields on belts between them cost
+  free. Cucuteni–Trypillia: Houses on rings of radius 36, 72 and 100 m, their
+  long axes radial and their doors towards the centre, with six radial
+  streets left open, one running straight away from the nearest enemy
+  centre, each ring filled from the side away from the enemy; Neighbourhood
+  Halls in the ring corridor between the first two rings (radius 54 m), one
+  in the middle of each sector between two streets, their long axes along
+  the corridor, so that their aura (50 m) reaches the houses of both rings
+  (rings of 44 and 90 m with fields on belts between them cost
   about a tenth of the population at 25 minutes in `tools/matrix.py`; the
   closer rings without field belts keep the economy of Petra's own
-  placement). Linear Pottery: Longhouses
+  placement; a corridor 19 m wide between the ends of the houses takes no
+  22 m field). Linear Pottery: Longhouses
   side by side at a pitch of 18 m in wards of four, rows of wards 46 m
   apart, all parallel to the Founders' longhouse, nearest slots first.
-  Sources and reasons: the dossiers (Trypillia 3.1, Linear Pottery 3.1–3.2).
+  Sources and reasons: the dossiers (Trypillia 3.1 and 3.3, Linear Pottery
+  3.1–3.2).
   `tools/run.py` writes every structure at the end of a game to
   `OUT/layout.jsonl`, which `tools/plot_layout.py` draws from above.
 - **NeolithicManager**, called each turn after Petra's headquarters: house

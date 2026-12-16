@@ -14,11 +14,17 @@ import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
  * over, so that the village never stops growing:
  *
  * - Cucuteni-Trypillia: Houses on concentric rings round an empty centre,
- *   their long axes radial, with radial streets left open (dossier 3.1:
- *   "concentric circuits of houses facing at right angles to the circuit",
- *   radial streets, an empty central space). The rings are closer than at
- *   the mega-sites: wider ones, and fields placed between them, cost the AI
- *   a tenth of its population at 25 minutes (tools/matrix.py).
+ *   their long axes radial and their doors towards the centre, with radial
+ *   streets left open (dossier 3.1: "concentric circuits of houses facing at
+ *   right angles to the circuit", radial streets, an empty central space;
+ *   the gable end fronts the open area). Neighbourhood Halls stand in a
+ *   house-free ring corridor between the first two rings, one per sector
+ *   between two streets, their long axes along the corridor (dossier 3.3:
+ *   assembly houses in the ring corridor at regular intervals, parallel to
+ *   the circuits), so that their aura reaches the houses of both rings. The
+ *   rings are closer than at the mega-sites: wider ones, and fields placed
+ *   between them, cost the AI a tenth of its population at 25 minutes
+ *   (tools/matrix.py).
  * - Linear Pottery: Longhouses in rows, side by side with their gables in
  *   line, in wards of four, parallel to the Founders' longhouse (dossier
  *   3.1-3.2: rows of longhouses with aligned gables, wards of two to five
@@ -31,7 +37,8 @@ import { ConstructionPlan } from "simulation/ai/petra/queueplanBuilding.js";
  */
 const LAYOUTS = {
 	"tryp": {
-		"House": tripolyeHouseSlots
+		"House": tripolyeHouseSlots,
+		"NeighbourhoodHall": tripolyeHallSlots
 	},
 	"lbk": {
 		"House": rowHouseSlots
@@ -61,7 +68,7 @@ export function installNeolithicLayout()
 		if (!layout || this.position || this.template.buildPlacementType() == "shore")
 			return findGoodPosition.call(this, gameState);
 		const role = Object.keys(layout).find(cls => this.template.hasClass(cls));
-		const spot = role && layoutSpot(gameState, this.template, layout[role]);
+		const spot = role && layoutSpot(gameState, this.template, role, layout[role]);
 		return spot || findGoodPosition.call(this, gameState);
 	};
 }
@@ -70,7 +77,7 @@ export function installNeolithicLayout()
  * The first free slot of a layout, as Petra's placement returns it
  * ({ x, z, angle, base }), or undefined.
  */
-function layoutSpot(gameState, template, slots)
+function layoutSpot(gameState, template, role, slots)
 {
 	const centre = startCentre(gameState);
 	const size = staticSize(template);
@@ -83,7 +90,7 @@ function layoutSpot(gameState, template, slots)
 	// The slot proposed last time: if nothing of the template stands on it now, the engine refused it.
 	if (state.last && state.last.template == name && now - state.last.time > 10)
 	{
-		const built = gameState.getOwnStructures().filter(filters.byClass(template.hasClass("Field") ? "Field" : "House"))
+		const built = gameState.getOwnStructures().filter(filters.byClass(role))
 			.toEntityArray().some(ent => ent.position() && SquareVectorDistance(ent.position(), [state.last.x, state.last.z]) < 9);
 		if (!built)
 			state.refused[state.last.key] = now + REFUSED_FOR;
@@ -175,24 +182,34 @@ function angleGap(a, b)
 
 /**
  * Cucuteni-Trypillia rings: radii of the house rings round the main centre
- * (the inner ends of the first ring's houses leave the centre's yard empty),
- * the number of radial streets, and the arc between two houses.
+ * (the inner ends of the first ring's houses leave the centre's yard empty;
+ * the first two rings leave a corridor of 19 m between the ends of their
+ * houses, where the Neighbourhood Halls stand, 10 m deep), the radius of
+ * that corridor, the number of radial streets, and the arc between two
+ * houses.
  */
 const TRYPILLIA = {
-	"rings": [36, 64, 92],
+	"rings": [36, 72, 100],
+	"corridor": 54,
 	"streets": 6,
 	"streetWidth": 14,
 	"pitch": 11
 };
 
+/** The directions of the radial streets: one of them runs straight away from the enemy. */
+function streetAngles(back)
+{
+	const angles = [];
+	for (let k = 0; k < TRYPILLIA.streets; ++k)
+		angles.push(back + Math.PI / TRYPILLIA.streets + 2 * Math.PI * k / TRYPILLIA.streets);
+	return angles;
+}
+
 function tripolyeHouseSlots(gameState, centre, size)
 {
 	const origin = centre.position();
 	const back = backAngle(gameState, centre);
-	// The streets run out from the centre, one of them straight away from the enemy.
-	const streetAngles = [];
-	for (let k = 0; k < TRYPILLIA.streets; ++k)
-		streetAngles.push(back + Math.PI / TRYPILLIA.streets + 2 * Math.PI * k / TRYPILLIA.streets);
+	const streets = streetAngles(back);
 	const slots = [];
 	for (const radius of TRYPILLIA.rings)
 	{
@@ -201,14 +218,14 @@ function tripolyeHouseSlots(gameState, centre, size)
 		for (let i = 0; i < count; ++i)
 		{
 			const phi = back + 2 * Math.PI * i / count;
-			if (streetAngles.some(street => angleGap(phi, street) * radius < (TRYPILLIA.streetWidth + size.width) / 2))
+			if (streets.some(street => angleGap(phi, street) * radius < (TRYPILLIA.streetWidth + size.width) / 2))
 				continue;
 			const direction = [Math.cos(phi), Math.sin(phi)];
 			ring.push({
 				"x": origin[0] + radius * direction[0],
 				"z": origin[1] + radius * direction[1],
-				// The long axis (local z) radial.
-				"angle": Math.atan2(direction[0], direction[1]),
+				// The long axis (local z) radial, the door (the house's +z gable) towards the centre.
+				"angle": Math.atan2(-direction[0], -direction[1]),
 				"order": angleGap(phi, back)
 			});
 		}
@@ -216,6 +233,42 @@ function tripolyeHouseSlots(gameState, centre, size)
 		slots.push(...ring.sort((a, b) => a.order - b.order));
 	}
 	return slots;
+}
+
+/**
+ * Neighbourhood Halls: in the corridor between the first two rings, the
+ * long axis along the corridor, one per sector between two streets; from the
+ * sector away from the enemy round to the one facing it, each sector from its
+ * middle towards the streets (fields often take part of the corridor), never
+ * across a street.
+ */
+function tripolyeHallSlots(gameState, centre, size)
+{
+	const origin = centre.position();
+	const back = backAngle(gameState, centre);
+	const radius = TRYPILLIA.corridor;
+	const sector = 2 * Math.PI / TRYPILLIA.streets;
+	// How far from the middle of a sector a hall may stand, clear of the streets on both sides.
+	const room = sector / 2 - (TRYPILLIA.streetWidth + size.depth) / 2 / radius;
+	const step = 2 / radius;
+	const slots = [];
+	for (const street of streetAngles(back))
+	{
+		const middle = street - sector / 2;
+		for (let offset = 0; offset <= room; offset += step)
+			for (const phi of offset ? [middle - offset, middle + offset] : [middle])
+			{
+				const direction = [Math.cos(phi), Math.sin(phi)];
+				slots.push({
+					"x": origin[0] + radius * direction[0],
+					"z": origin[1] + radius * direction[1],
+					// The long axis (local z) along the tangent of the corridor.
+					"angle": Math.atan2(-direction[1], direction[0]),
+					"order": angleGap(middle, back) * 100 + offset
+				});
+			}
+	}
+	return slots.sort((a, b) => a.order - b.order);
 }
 
 /**

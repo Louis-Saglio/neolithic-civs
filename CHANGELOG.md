@@ -236,7 +236,9 @@
   Cardial: each Hoed plot one of four (naked barley and peas, naked wheat
   half reaped, fallow beside lentils, or the beds).
 - AI: Cucuteni–Trypillia villages are laid out in rings of houses, long axes
-  radial, round an empty centre, with radial streets; Linear Pottery
+  radial and doors towards the centre, round an empty centre, with radial
+  streets, the Neighbourhood Halls in a corridor between the first two
+  rings, among the houses their aura strengthens; Linear Pottery
   longhouses stand in parallel rows of wards, aligned
   on the Founders' longhouse. Linear Pottery, Cucuteni–Trypillia and the
   Yamnaya (round their Central place) enclose the village with a ring of
