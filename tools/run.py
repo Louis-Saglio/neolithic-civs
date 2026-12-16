@@ -15,6 +15,7 @@ copy's mod/ linked in as `neolithic` plus the test harness mod
     tools/run.py --civ tryp,lbk                    # one civilisation per player, in order
     tools/run.py --validate --minutes 1            # create one entity of every template of the mod first
     tools/run.py --scenario mechanics --human 1 --minutes 1   # check the new code and key mechanics
+    tools/run.py --scenario hunting --human 1 --minutes 3     # hunters, dogs and spearmen against wild game
     tools/run.py --ai none --fights fights.json --minutes 4   # scripted fights, no AI
     tools/run.py --comeback 15:1 --civ lbk                    # player 1 loses its army at minute 15
 
@@ -178,7 +179,9 @@ def main():
     parser.add_argument("--quiet", action="store_true", help="print only the final summary")
     parser.add_argument("--validate", action="store_true", help="first create one entity of every template of the mod")
     parser.add_argument(
-        "--scenario", choices=["mechanics"], help="test scenario of the harness (mechanics: use with --human 1)"
+        "--scenario",
+        choices=["mechanics", "hunting"],
+        help="test scenario of the harness (use with --human 1): mechanics, or hunting (hunters against wild game)",
     )
     parser.add_argument(
         "--fights",

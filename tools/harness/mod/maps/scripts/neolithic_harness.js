@@ -135,6 +135,33 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		drops[unit.name] ??= {};
 		drops[unit.name][unit.type + ">" + best] = (drops[unit.name][unit.type + ">" + best] || 0) + 1;
 	}
+	// Farmland: the built fields, their ground (footprint area) and how far their centres lie from the
+	// nearest own civic centre.
+	const centres = [];
+	const fields = [];
+	for (const entity of cmpRangeManager.GetEntitiesByPlayer(player))
+	{
+		const cmpIdentity = Engine.QueryInterface(entity, IID_Identity);
+		const cmpPlace = Engine.QueryInterface(entity, IID_Position);
+		if (!cmpIdentity || !cmpPlace?.IsInWorld() || Engine.QueryInterface(entity, IID_Foundation))
+			continue;
+		if (cmpIdentity.HasClass("CivCentre"))
+			centres.push(cmpPlace.GetPosition2D());
+		else if (cmpIdentity.HasClass("Field"))
+		{
+			const shape = Engine.QueryInterface(entity, IID_Footprint)?.GetShape();
+			fields.push({ "at": cmpPlace.GetPosition2D(), "area": shape?.width * shape?.depth || 0 });
+		}
+	}
+	const fieldDistances = fields.map(field => Math.min(...centres.map(centre => centre.distanceTo(field.at)))).
+		filter(Number.isFinite).sort((a, b) => a - b);
+	const quantile = q => fieldDistances.length ? Math.round(fieldDistances[Math.min(fieldDistances.length - 1, Math.floor(q * fieldDistances.length))]) : null;
+	const farmland = {
+		"fields": fields.length,
+		"area": Math.round(fields.reduce((sum, field) => sum + field.area, 0)),
+		"distanceMedian": quantile(0.5),
+		"distanceMax": quantile(1)
+	};
 	const statistics = QueryPlayerIDInterface(player, IID_StatisticsTracker).GetStatistics();
 	let phase = "village";
 	if (cmpTechnologyManager.IsTechnologyResearched("phase_city"))
@@ -185,6 +212,7 @@ Trigger.prototype.NeolithicHarnessPlayerState = function(player)
 		"counts": counts,
 		"usage": usage,
 		"gathering": gatheringBy,
+		"farmland": farmland,
 		"dropsites": around,
 		"drops": drops
 	};
@@ -230,7 +258,32 @@ Trigger.prototype.NeolithicHarnessReport = function()
 	for (let player = 1; player < cmpPlayerManager.GetNumPlayers(); ++player)
 		players.push(this.NeolithicHarnessPlayerState(player));
 	const time = Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer).GetTime();
-	print("[NEOLITHIC] " + JSON.stringify({ "minute": time / 60000, "players": players }) + "\n");
+	print("[NEOLITHIC] " + JSON.stringify({ "minute": time / 60000, "players": players, "game": this.NeolithicHarnessGame() }) + "\n");
+};
+
+/**
+ * The wild game of the map (Gaia animals alive that give meat): head by template and the meat they
+ * carry.
+ */
+Trigger.prototype.NeolithicHarnessGame = function()
+{
+	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
+	const head = {};
+	let meat = 0;
+	for (const entity of Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).GetEntitiesByPlayer(0))
+	{
+		const cmpSupply = Engine.QueryInterface(entity, IID_ResourceSupply);
+		if (!cmpSupply || cmpSupply.GetType().generic != "food" || !Engine.QueryInterface(entity, IID_Health) ||
+			!Engine.QueryInterface(entity, IID_UnitAI))
+			continue;
+		const name = cmpTemplateManager.GetCurrentTemplateName(entity);
+		head[name] = (head[name] || 0) + 1;
+		meat += cmpSupply.GetCurrentAmount();
+	}
+	// Births and herd moves of the wild game since the start (WildGameManager).
+	const totals = typeof IID_WildGameManager == "undefined" ? undefined :
+		Engine.QueryInterface(SYSTEM_ENTITY, IID_WildGameManager)?.GetTotals();
+	return { "head": head, "meat": Math.round(meat), ...totals };
 };
 
 /**
@@ -562,6 +615,107 @@ Trigger.prototype.NeolithicHarnessMechanicsReport = function()
 	}) + "\n");
 };
 
+/**
+ * Scenario "hunting" (player 1 without AI, tools/run.py --human 1): lanes
+ * 50 m apart behind player 1's centre, each a hunter (or a pair) of
+ * player 1 and a wild animal of Gaia 30 m away, ordered as a player orders;
+ * every second it notes when each animal and each hunter dies, and after
+ * 150 s prints those times, the meat each lane's hunters gathered, and how
+ * far each animal ran from its start (the fleeing game).
+ */
+Trigger.prototype.NeolithicHarnessHuntingSetup = function()
+{
+	const cmpRangeManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+	const centreOf = player => cmpRangeManager.GetEntitiesByPlayer(player).find(entity =>
+		Engine.QueryInterface(entity, IID_Identity)?.HasClass("CivCentre"));
+	const own = Engine.QueryInterface(centreOf(1), IID_Position).GetPosition2D();
+	const enemy = Engine.QueryInterface(centreOf(2), IID_Position).GetPosition2D();
+	const toward = Vector2D.sub(enemy, own).normalize();
+	const side = toward.perpendicular();
+	const size = Engine.QueryInterface(SYSTEM_ENTITY, IID_Terrain).GetMapSize();
+	const inside = point => new Vector2D(Math.max(40, Math.min(size - 40, point.x)), Math.max(40, Math.min(size - 40, point.y)));
+	const spawn = (template, point, owner) => {
+		const entity = Engine.AddEntity(template);
+		Engine.QueryInterface(entity, IID_Ownership).SetOwner(owner);
+		Engine.QueryInterface(entity, IID_Position).JumpTo(point.x, point.y);
+		return entity;
+	};
+	const lanes = [
+		["deer, bowman", ["units/lbk/infantry_bow_b"], "gaia/fauna_deer"],
+		["deer, spearman", ["units/tryp/infantry_spear_b"], "gaia/fauna_deer"],
+		["deer, pack dog", ["units/lbk/pack_dog"], "gaia/fauna_deer"],
+		["deer, pack dog and bowman", ["units/lbk/pack_dog", "units/lbk/infantry_bow_b"], "gaia/fauna_deer"],
+		["boar, pack dog", ["units/lbk/pack_dog"], "gaia/fauna_boar"],
+		["boar, bowman", ["units/lbk/infantry_bow_b"], "gaia/fauna_boar"],
+		["boar, spearman", ["units/tryp/infantry_spear_b"], "gaia/fauna_boar"],
+		["boar, two spearmen", ["units/tryp/infantry_spear_b", "units/tryp/infantry_spear_b"], "gaia/fauna_boar"]
+	];
+	this.neolithicHunting = lanes.map(([name, hunters, animal], k) => {
+		const base = Vector2D.add(own, Vector2D.mult(toward, -70)).add(Vector2D.mult(side, (k - (lanes.length - 1) / 2) * 50));
+		const preyAt = inside(Vector2D.add(base, Vector2D.mult(toward, -30)));
+		const prey = spawn(animal, preyAt, 0);
+		const men = hunters.map((template, i) => spawn(template, inside(Vector2D.add(base, Vector2D.mult(side, 3 * i))), 1));
+		return { name, prey, preyAt, men, "preyDied": null, "menDied": men.map(() => null), "farthest": 0 };
+	});
+	this.DoAfterDelay(500, "NeolithicHarnessHuntingOrder", {});
+	for (let time = 1000; time <= 150000; time += 1000)
+		this.DoAfterDelay(time, "NeolithicHarnessHuntingWatch", {});
+	this.DoAfterDelay(150500, "NeolithicHarnessHuntingReport", {});
+};
+
+Trigger.prototype.NeolithicHarnessHuntingOrder = function()
+{
+	for (const lane of this.neolithicHunting)
+		for (const man of lane.men)
+		{
+			const cmpUnitAI = Engine.QueryInterface(man, IID_UnitAI);
+			// A dog cannot gather: it attacks; men gather, which kills the animal first.
+			if (Engine.QueryInterface(man, IID_ResourceGatherer))
+				cmpUnitAI.Gather(lane.prey, false);
+			else
+				cmpUnitAI.Attack(lane.prey, false);
+		}
+};
+
+Trigger.prototype.NeolithicHarnessHuntingWatch = function()
+{
+	const time = Engine.QueryInterface(SYSTEM_ENTITY, IID_Timer).GetTime() / 1000;
+	const alive = entity => !!Engine.QueryInterface(entity, IID_Health)?.GetHitpoints();
+	for (const lane of this.neolithicHunting)
+	{
+		if (lane.preyDied === null)
+		{
+			if (!alive(lane.prey))
+				lane.preyDied = Math.round(time - 0.5);
+			else
+			{
+				const at = Engine.QueryInterface(lane.prey, IID_Position)?.GetPosition2D();
+				if (at)
+					lane.farthest = Math.max(lane.farthest, Math.round(at.distanceTo(lane.preyAt)));
+			}
+		}
+		lane.men.forEach((man, i) => {
+			if (lane.menDied[i] === null && !alive(man))
+				lane.menDied[i] = Math.round(time - 0.5);
+		});
+	}
+};
+
+Trigger.prototype.NeolithicHarnessHuntingReport = function()
+{
+	const meat = QueryPlayerIDInterface(1, IID_StatisticsTracker).GetStatistics().resourcesGathered;
+	print("[NEOLITHIC-MECHANICS] " + JSON.stringify({
+		"hunting": this.neolithicHunting.map(lane => ({
+			"lane": lane.name,
+			"preyDiedAt": lane.preyDied,
+			"preyFarthest": lane.farthest,
+			"huntersDiedAt": lane.menDied,
+			"carrying": lane.men.map(man => Engine.QueryInterface(man, IID_ResourceGatherer)?.GetCarryingStatus()?.[0]?.amount ?? 0)
+		})),
+		"foodGathered": meat.food
+	}) + "\n");
+};
+
 {
 	const settings = Engine.ReadJSONFile("simulation/data/neolithic_harness.json");
 	const cmpTrigger = Engine.QueryInterface(SYSTEM_ENTITY, IID_Trigger);
@@ -569,6 +723,8 @@ Trigger.prototype.NeolithicHarnessMechanicsReport = function()
 		cmpTrigger.DoAfterDelay(100, "NeolithicHarnessValidate", { "templates": settings.validate, "keep": settings.keep, "techs": settings.techs });
 	if (settings.scenario == "mechanics")
 		cmpTrigger.DoAfterDelay(500, "NeolithicHarnessMechanicsSetup", {});
+	if (settings.scenario == "hunting")
+		cmpTrigger.DoAfterDelay(500, "NeolithicHarnessHuntingSetup", {});
 	cmpTrigger.RegisterTrigger("OnTrainingFinished", "NeolithicHarnessTrained", { "enabled": true });
 	cmpTrigger.DoAfterDelay(200, "NeolithicHarnessReport", {});
 	cmpTrigger.DoRepeatedly(settings.reportEvery * 60000, "NeolithicHarnessReport", {}, settings.reportEvery * 60000);

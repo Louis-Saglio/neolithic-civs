@@ -36,6 +36,9 @@
 
 - `tools/run.py --fights` (scripted fights) and `--comeback` (a player loses
   its army at a given minute).
+- `tools/run.py --scenario hunting`: hunters, dogs and spearmen against
+  deer and boars, with the times they die; the reports give each player's
+  farmland and the map's wild game.
 
 - `tools/plot_layout.py`: the structures of each player at the end of a
   `tools/run.py` game, drawn from above.

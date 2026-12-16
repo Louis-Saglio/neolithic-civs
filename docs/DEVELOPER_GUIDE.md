@@ -99,8 +99,11 @@ and under `usage` what the units other than citizen soldiers and animals do:
 their order states, the resource they last carried, the units inside a
 holder that moves; under `gathering` the units of every kind gathering, by
 the resource subtype they last carried; under `dropsites` the resource supplies within 40 m of
-each dropsite other than a centre, and under `drops` the dropsite nearest to
-each unit gathering that takes what it carries) and ends the game after `--minutes`. The run exits non-zero on any engine
+each dropsite other than a centre, under `drops` the dropsite nearest to
+each unit gathering that takes what it carries, and under `farmland` the
+built fields, their ground and how far they lie from the nearest own centre;
+for the whole map, under `game`, the wild game alive by template and the
+meat it carries) and ends the game after `--minutes`. The run exits non-zero on any engine
 error or warning, or a crash. An engine error dialog (a failed assertion)
 hangs a headless game: the run kills it a few seconds after the error and
 lists the assertion first among the errors; `--timeout` kills a game that
@@ -112,6 +115,7 @@ tools/run.py --map random/alpine_lakes --seed 3
 tools/run.py --civ tryp,lbk                           # one civilisation per player, in turn
 tools/run.py --validate --minutes 1                   # create every template, research every technology
 tools/run.py --scenario mechanics --human 1 --minutes 1
+tools/run.py --scenario hunting --human 1 --minutes 3
 tools/run.py --visual --reveal --speed 2 --camera 6   # watch it; the camera tours villages and fights
 tools/run.py --ai none --fights fights.json --minutes 4   # scripted fights
 tools/run.py --comeback 15:1                          # player 1 loses its army at minute 15
@@ -146,6 +150,10 @@ regeneration, structure health, barter price, the damage each ditch piece
 took, what the builders of the centres do once they are finished). Each report line also gives
 each player's herd: head, limit, food on the hoof, milk per second and milk
 given so far.
+`--scenario hunting` sets lanes of hunters of player 1 against a wild animal
+each (a Bowman, a Spearman, a Pack dog, a dog and a Bowman against a deer; a
+Pack dog, a Bowman, one and two Spearmen against a boar) and prints, after 150 s, when
+each animal and each hunter died and how far each animal ran.
 `--camera N` (visual) moves the camera every N seconds to player 1's
 village, the largest fight between players, player 2's village, and prints a
 `[CAMERA] {json}` line at each move, for screenshots.
