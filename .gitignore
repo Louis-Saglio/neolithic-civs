@@ -3,3 +3,4 @@ CLAUDE.local.md
 node_modules/
 __pycache__/
 tools/.voice-cache/
+tools/.music-cache/

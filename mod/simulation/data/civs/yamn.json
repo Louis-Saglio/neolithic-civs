@@ -3,24 +3,32 @@
 	"Culture": "yamn",
 	"Music": [
 		{
-			"File": "Highland_Mist.ogg",
+			"File": "neolithic/yamn/yamn_peace_praise_singer.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Mountain_Idyll.ogg",
+			"File": "neolithic/yamn/yamn_peace_horn_over_the_grass.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "As_Seasons_Change.ogg",
+			"File": "neolithic/yamn/yamn_peace_herders_chant.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Celtica.ogg",
+			"File": "neolithic/yamn/yamn_peace_feast_at_the_mound.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Whistler.ogg",
-			"Type": "peace"
+			"File": "neolithic/yamn/yamn_battle_drive_on.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "neolithic/yamn/yamn_victory.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "neolithic/yamn/yamn_defeat.ogg",
+			"Type": "defeat"
 		}
 	],
 	"CivBonuses": [

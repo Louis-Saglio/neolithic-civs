@@ -63,11 +63,12 @@ civilisation code (`lbk_`).
 | `tools/matrix.py` | Plays every ordered pair of civilisations headless in parallel on several maps and seeds, and scores each game (section Running games). |
 | `tools/unit_space.py [--civs ...]` | Weighs the playable civilisations' units from their merged templates, without a game (section Weighing units). |
 | `tools/lint.sh` | ESLint with 0 A.D.'s configuration, ruff, shellcheck, and `check_assets.py`. |
-| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins), and likewise on the mod's own binary models with the variant files the actor names (the mantles); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia, Yamnaya and Cardial (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every building of these civilisations has at most ten research buttons, the number 0 A.D.'s research panel draws (a technology that supersedes another of the list shares its button; the panel drops the rest silently); no technology or aura joins classes with `+` in an `affects` (0 A.D. splits it on spaces only, so such a modification changes nothing); every loading-screen tip names only the mod's own text and image (512 x 512). |
+| `tools/check_assets.py` | Every cursor, icon and actor that templates, resources, technologies and auras name exists in the mod or in 0 A.D.'s `public` mod; every prop point an actor attaches to on one of the mod's static meshes exists in the mesh (garrison flags, smoke and embers of ruins), and likewise on the mod's own binary models with the variant files the actor names (the mantles); every piece of a wall set, its fort included, has a `WallPiece`; every playable civilisation has its rally point flag and the music tracks its `Music` list names; every file that the mod's actors and variants name exists; every unit actor of Linear Pottery, Cucuteni–Trypillia, Yamnaya and Cardial (`ANIMATED_CIVS`) has an animation for each action its template allows (gather and approach per resource subtype, carry, attack per type, build, heal, promotion, treasure, walk, run, death); every building of these civilisations has at most ten research buttons, the number 0 A.D.'s research panel draws (a technology that supersedes another of the list shares its button; the panel drops the rest silently); no technology or aura joins classes with `+` in an `affects` (0 A.D. splits it on spaces only, so such a modification changes nothing); every loading-screen tip names only the mod's own text and image (512 x 512). |
 | `tools/build_cursors.py [--sheet out.png]` | Draws the gather and return cursors of Stone and Flint in 0 A.D.'s style (its arrow, the mod's resource icon as the picture), replacing 0 A.D.'s by path, and copies 0 A.D.'s fish cursor for shellfish; `--sheet` lays them beside 0 A.D.'s cursors. Rerun after the resource icons change. |
 | `tools/make_icons.py` | Writes the GUI definitions of the Flint subtypes' icons, draws the civilisations' emblems and their backgrounds. |
 | `tools/import_woikos_art.py` | Copies the Woikos models (pen and work camp of other civilisations, LBK people) with their props, meshes and textures; gives the people a mining animation for every stone and Flint subtype. |
 | `tools/make_demo_maps.py [civ...]` | Writes the sandbox maps (`mod/maps/scenarios/sandbox_<code>.xml` and `.pmp`, keyword `demo`): one of every building and every unit of a civilisation (house versions and wall sets aside) for player 1, with 100 000 of each resource and no victory condition, on a flat map with a lake to the north, a forest, mines, game and fish in the civilisation's landscape. `--preview CIV SHOT` makes the map's preview (`art/textures/ui/session/icons/mappreview/sandbox_<code>.png`) from a 1600 x 900 screenshot of the game. Rerun after a building or unit is added or removed. |
+| `tools/build_music.py [civ...]` | Generates the civilisations' music from `tools/music_tracks.json` and levels it to 0 A.D.'s (section Music). |
 | `tools/hide_vanilla_civs.py` | Writes the copies of 0 A.D.'s civ files with `SelectableInGameSetup: false`. |
 | `tools/build_skins.py [name...]` | Re-dyes 0 A.D.'s citizen textures into the clothes of the playable civilisations (linen, flax, hide, fur, paint), their mantles and the ochre faces. |
 | `tools/build_actors.py` | Writes the actors and variants of the people of the playable civilisations: one actor per unit and rank, its looks drawn at random for each person, an animation and a tool for every action; the heads; the dugout and its crew. |
@@ -642,6 +643,8 @@ anachronistic or out of the look is the mod's own.
 | Sounds of actions (footsteps, weapons, impacts, gathering, animals, alarms, selection, building complete) | 0 A.D.'s | no language and no period in them |
 | Voices | the mod's (`tools/build_voices.py`): lines from the language sheets in `docs/sound/`, synthesised | 0 A.D.'s spoke Greek (Voices) |
 | Dog barks | 0 A.D.'s `voice/global/` | a dog |
+| Music in a game | the mod's (`tools/build_music.py`, Music) | 0 A.D.'s were Celtic and Mediterranean pieces, on instruments of later millennia |
+| Music of the menus | 0 A.D.'s | shared with 0 A.D.'s civilisations |
 | Loading-screen quotes and tips | the mod's (Loading-screen tips) | 0 A.D.'s quoted ancient authors |
 | Abstract ditch cores (`template_core_ditch_*`, `template_core_causeway`) | 0 A.D.'s wall icons, foundations and stone-wall ruins | never placed: every civilisation's pieces override them with the mod's |
 
@@ -1010,6 +1013,21 @@ and writes every sound group the units play (`civ_male_attack`...) as
 lines not yet in its cache, `tools/.voice-cache/` (not committed); rerun it
 after a sheet changes or a template plays a new group.
 `tools/check_assets.py` fails on a group or clip that is missing.
+
+### Music
+
+A civilisation's `Music` list in `simulation/data/civs/<civ>.json` names the
+tracks 0 A.D. plays for it, by type (`peace`, `battle`, `victory`, `defeat`),
+as paths under `audio/music/`. Each playable civilisation has seven or eight, in
+`audio/music/neolithic/<civ>/`, planned in `tools/music_tracks.json` (when it
+plays, title, length, the description and lyrics given to the music model,
+seed) on the ground described in [sound/music.md](sound/music.md).
+`tools/build_music.py` generates the tracks missing from its cache,
+`tools/.music-cache/` (not committed), with ACE Music v1 Flash run through
+audio.cpp (`--cli` and `--model`, or `AUDIOCPP_CLI` and `ACE_MUSIC_MODEL`),
+then trims, fades and levels them to 0 A.D.'s music (-14.3 LUFS) and
+rewrites the `Music` lists. A changed description, lyric, length or seed
+gives a new take: listen to it before committing.
 
 ### Vehicles
 
@@ -1538,7 +1556,8 @@ the seven files and reapply each `NEOLITHIC` block.
    name the civilisations one by one: `CIVS` in `tools/build_actors.py` (its
    people, with clothes in `tools/build_skins.py`), `tools/make_icons.py`
    (emblem, banner, minimap background), a language sheet in `docs/sound/`
-   and `SHEET` in `tools/build_voices.py` with `voiced` in
+   and `SHEET` in `tools/build_voices.py`, its tracks in
+   `tools/music_tracks.json` (section Music), with `voiced` in
    `simulation/components/Identity_Lang.js`, `EXTRA` in
    `tools/blender/portrait_scenes.py` (portraits), and `ANIMATED_CIVS` in
    `tools/check_assets.py` (animations and the ten research buttons).

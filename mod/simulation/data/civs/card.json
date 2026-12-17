@@ -3,24 +3,32 @@
 	"Culture": "card",
 	"Music": [
 		{
-			"File": "Mediterranean_Waves.ogg",
+			"File": "neolithic/card/card_peace_bone_pipes.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Harvest_Festival.ogg",
+			"File": "neolithic/card/card_peace_linked_hands.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "The_Pillars_of_Hercules.ogg",
+			"File": "neolithic/card/card_peace_shell_horns_at_sea.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Water's_Edge.ogg",
+			"File": "neolithic/card/card_peace_shore_song.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Land_between_the_two_Seas.ogg",
-			"Type": "peace"
+			"File": "neolithic/card/card_battle_shell_alarm.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "neolithic/card/card_victory.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "neolithic/card/card_defeat.ogg",
+			"Type": "defeat"
 		}
 	],
 	"CivBonuses": [

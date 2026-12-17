@@ -3,24 +3,36 @@
 	"Culture": "lbk",
 	"Music": [
 		{
-			"File": "Highland_Mist.ogg",
+			"File": "neolithic/lbk/lbk_peace_flute_at_dawn.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Mountain_Idyll.ogg",
+			"File": "neolithic/lbk/lbk_peace_bean_pulling_song.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "As_Seasons_Change.ogg",
+			"File": "neolithic/lbk/lbk_peace_two_flutes.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Celtica.ogg",
+			"File": "neolithic/lbk/lbk_peace_hearth_humming.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Whistler.ogg",
-			"Type": "peace"
+			"File": "neolithic/lbk/lbk_battle_stamp_and_shout.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "neolithic/lbk/lbk_battle_signal_flutes.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "neolithic/lbk/lbk_victory.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "neolithic/lbk/lbk_defeat.ogg",
+			"Type": "defeat"
 		}
 	],
 	"CivBonuses": [

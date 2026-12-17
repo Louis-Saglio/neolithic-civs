@@ -4,7 +4,8 @@ What the people of each civilisation say, and how it is made. The ground is
 each culture's language-and-music dossier in
 [../research/language-and-music/](../research/language-and-music/); a sheet
 here turns it into the lines the units speak, and `tools/build_voices.py`
-turns the sheet into the game's sound files.
+turns the sheet into the game's sound files. The civilisations' music, on the
+same ground, is in [music.md](music.md).
 
 ## What a sheet holds
 

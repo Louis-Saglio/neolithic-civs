@@ -3,24 +3,36 @@
 	"Culture": "tryp",
 	"Music": [
 		{
-			"File": "Highland_Mist.ogg",
+			"File": "neolithic/tryp/tryp_peace_ring_dance.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Mountain_Idyll.ogg",
+			"File": "neolithic/tryp/tryp_peace_grinding_song.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "As_Seasons_Change.ogg",
+			"File": "neolithic/tryp/tryp_peace_painted_houses.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Celtica.ogg",
+			"File": "neolithic/tryp/tryp_peace_assembly_chant.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Whistler.ogg",
-			"Type": "peace"
+			"File": "neolithic/tryp/tryp_battle_clay_drums.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "neolithic/tryp/tryp_battle_horn_and_whistle.ogg",
+			"Type": "battle"
+		},
+		{
+			"File": "neolithic/tryp/tryp_victory.ogg",
+			"Type": "victory"
+		},
+		{
+			"File": "neolithic/tryp/tryp_defeat.ogg",
+			"Type": "defeat"
 		}
 	],
 	"CivBonuses": [

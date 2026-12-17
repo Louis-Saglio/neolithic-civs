@@ -13,8 +13,8 @@ house-builders of the largest settlements of their time, the **Yamnaya**
 (Pontic–Caspian steppe, 3300–2600 BC), herders without fields who live from
 their herds and wagons, and the **Cardial** (western Mediterranean,
 5600–5000 BC), farmers who spread along the coasts by canoe. The others are
-at the research and design stage. The buildings, people, livestock, voices
-and tips are the mod's own (the Cardial canoes still show Linear Pottery's
+at the research and design stage. The buildings, people, livestock, voices,
+music and tips are the mod's own (the Cardial canoes still show Linear Pottery's
 dugout); the horse, wild animals and generic interface and sounds are 0 A.D.'s
 (`docs/DEVELOPER_GUIDE.md`, "What is borrowed from 0 A.D.").
 
@@ -41,4 +41,5 @@ tools/play.sh --quick   # straight into Linear Pottery against the AI
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). The music was generated with
+[ACE Music](https://acemusic.ai) (`docs/sound/music.md`).

@@ -1,0 +1,297 @@
+{
+ "tracks": [
+  {
+   "civ": "lbk",
+   "type": "peace",
+   "id": "lbk_peace_flute_at_dawn",
+   "title": "Flute at Dawn",
+   "duration": 150.0,
+   "seed": 2,
+   "prompt": "Monophonic field recording of one archaic clay vessel flute played alone outdoors at dawn, a single melodic line with no accompaniment and no harmony. Breathy, airy, slightly shrill hollow tone with a soft chiff at each note, like a small ocarina; only five notes within a major sixth, small half-tone bends, slow free rhythm without any beat, long pauses filled by quiet natural ambience. Unprocessed, dry, close."
+  },
+  {
+   "civ": "lbk",
+   "type": "peace",
+   "id": "lbk_peace_bean_pulling_song",
+   "title": "Bean-pulling Song",
+   "duration": 150.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic work song, a cappella. A small group of women sing in a field: a leader calls a short phrase on a few notes and the others answer in unison. The only accompaniment is hand clapping on the walking pulse and the dry clicking of shell bead necklaces. Plain, earthy voices, no harmony, open air, dry acoustics.",
+   "lyrics": "[Verse]\nmbawa suka, mbawa suka\nlina suka, ha\n[Verse]\nmbawa suka, mbawa suka\nlina suka, ha\n[Verse]\nkae tu, kae tu\nlina suka, ha"
+  },
+  {
+   "civ": "lbk",
+   "type": "peace",
+   "id": "lbk_peace_two_flutes",
+   "title": "Two Flutes over the Loess",
+   "duration": 150.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of archaic prehistoric music. Two clay vessel flutes, breathy and shrill with a soft chiff, each playing only five notes, call and answer from two sides, one higher than the other. The only percussion is two wooden sticks tapped together and a few strings of bone beads shaken softly. Calm, sparse, open air, dry acoustics. Only clay flutes and wooden sticks."
+  },
+  {
+   "civ": "lbk",
+   "type": "peace",
+   "id": "lbk_peace_hearth_humming",
+   "title": "Hearth Humming",
+   "duration": 140.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording, very intimate, evening by a hearth. A woman hums a slow wordless lullaby on a few notes, a man joins with a low hum, a clay vessel flute plays a few soft breathy notes between the phrases, a bead rattle rustles softly. Voices, one clay flute and a rattle only. Warm, sparse, dry room.",
+   "lyrics": "[Verse]\nmm, mm, wiri, wiri\nha, wiri\n[Verse]\nmm, mm, ilassa\nha, ilassa"
+  },
+  {
+   "civ": "lbk",
+   "type": "battle",
+   "id": "lbk_battle_stamp_and_shout",
+   "title": "Stamp and Shout",
+   "duration": 95.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic war dance, without any drum. A group of men stamp bare feet on hard earth in a fast steady pulse, strike wooden clubs together, shake rattles of shell and bone hard, and shout short war cries together. A shrill clay vessel flute blows piercing signal calls. Only voices, stamping, wooden clubs, rattles and one clay flute. Raw, urgent, driving.",
+   "lyrics": "[Chant]\nkuru! kuru!\na-kuru-ssa!\nkuru! kuru!\nha! ha!"
+  },
+  {
+   "civ": "lbk",
+   "type": "battle",
+   "id": "lbk_battle_signal_flutes",
+   "title": "Signal Flutes",
+   "duration": 95.0,
+   "seed": 3,
+   "prompt": "Raw outdoor field recording of a village alarm, tense, with no steady beat: a shrill clay flute blows short piercing calls again and again, a second answers farther off, people shout and run, wooden sticks clack. No drums, no music production, unprocessed."
+  },
+  {
+   "civ": "lbk",
+   "type": "victory",
+   "id": "lbk_victory",
+   "title": "The Houses Stand",
+   "duration": 40.0,
+   "excerpt": {
+    "of": "lbk_peace_bean_pulling_song",
+    "start": 100.0
+   }
+  },
+  {
+   "civ": "lbk",
+   "type": "defeat",
+   "id": "lbk_defeat",
+   "title": "Lament for the Longhouse",
+   "duration": 60.0,
+   "seed": 2,
+   "prompt": "Field recording of a lament: a lone woman keens and weeps a slow falling melody on a few notes, a clay vessel flute answers with long breathy falling notes, silence between the phrases. Only one voice and one flute, no beat. Grief, sparse, dry.",
+   "lyrics": "[Verse]\nwiri, wiri, oh\npamba, oh, pamba"
+  },
+  {
+   "civ": "tryp",
+   "type": "peace",
+   "id": "tryp_peace_ring_dance",
+   "title": "Ring Dance",
+   "duration": 160.0,
+   "seed": 3,
+   "prompt": "Raw outdoor field recording of an archaic ring dance at a slow walking pace: a circle of women sing in unison and in call and response with plain chest voices on a few notes; the slow beat comes only from stamping feet, hand claps, a clay rattle with pellets and a clay goblet drum struck by hand. No band, no melody instrument, no groove, unprocessed. Earthy, communal, hypnotic.",
+   "lyrics": "[Verse]\nsitya lumba, lumba lumba\nanga, anga, tyatya\n[Chorus]\nlumba lumba, kwanda-ssa\nlumba lumba, ha\n[Verse]\nsitya lumba, lumba lumba\nalissa, anga\n[Chorus]\nlumba lumba, kwanda-ssa\nlumba lumba, ha"
+  },
+  {
+   "civ": "tryp",
+   "type": "peace",
+   "id": "tryp_peace_grinding_song",
+   "title": "Grinding Song",
+   "duration": 150.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic grain-grinding song. The rhythmic scraping of a stone quern grinding grain sets a steady pulse, a woman sings a slow plain melody over it, a clay pellet rattle and soft taps on a clay hand drum follow the grinding. Only voice, the stone quern, a clay rattle and a clay hand drum. Domestic, calm, hypnotic.",
+   "lyrics": "[Verse]\nsitya, sitya, lumba\nalissa, anga\n[Verse]\nkanta kanta, sitya\nlumba, alissa"
+  },
+  {
+   "civ": "tryp",
+   "type": "peace",
+   "id": "tryp_peace_painted_houses",
+   "title": "Painted Houses",
+   "duration": 150.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of archaic prehistoric instrumental music. A small globular clay flute with a few finger holes plays a slow simple melody, two clay hand drums with hide heads play soft patterns, a clay pellet rattle shakes gently, and a short bone whistle answers from afar. Only a clay flute, clay hand drums, a clay rattle and a bone whistle. Warm, spacious, calm."
+  },
+  {
+   "civ": "tryp",
+   "type": "peace",
+   "id": "tryp_peace_assembly_chant",
+   "title": "Assembly Chant",
+   "duration": 140.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of a large archaic assembly. A crowd of men and women chant together on a low drone and a few notes, in call and response, slow heavy beats on large clay hand drums with hide heads, clay pellet rattles, clapping. Only voices, clay drums, clay rattles and clapping. Solemn, collective, wide open space.",
+   "lyrics": "[Chant]\nanga! tumba kanta\nanga! tumba kanta\n[Chant]\nkwanda-ssa, kwanda-ssa\nalissa, anga"
+  },
+  {
+   "civ": "tryp",
+   "type": "battle",
+   "id": "tryp_battle_clay_drums",
+   "title": "Clay Drums",
+   "duration": 95.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic war dance. Many clay hand drums with hide heads are beaten hard in a fast driving rhythm, clay pellet rattles shake, shrill bone whistles blow, a deep clay horn sounds long calls, and men shout war cries. Only clay drums, rattles, bone whistles, a clay horn and voices. Intense, primal.",
+   "lyrics": "[Chant]\nkyankya! kyankya!\npwulu! pwulu!\nkyankya!"
+  },
+  {
+   "civ": "tryp",
+   "type": "battle",
+   "id": "tryp_battle_horn_and_whistle",
+   "title": "Horn and Whistle",
+   "duration": 95.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic alarm. Long raw blasts of a clay horn, shrill bone whistle signals, fast hand drumming on clay drums with hide heads, rattles shaken in rhythm, stamping and shouting. Only a clay horn, bone whistles, clay drums, rattles and voices. Tense, urgent."
+  },
+  {
+   "civ": "tryp",
+   "type": "victory",
+   "id": "tryp_victory",
+   "title": "Feast of the Ring",
+   "duration": 40.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of a short archaic victory feast. A chorus of women sings a bright refrain, clay hand drums and pellet rattles play a lively dance rhythm, clapping and a final shout. Only voices, clay drums, rattles and clapping. Festive.",
+   "lyrics": "[Chorus]\nlumba lumba, anga!\nalissa, alissa, ha!"
+  },
+  {
+   "civ": "tryp",
+   "type": "defeat",
+   "id": "tryp_defeat",
+   "title": "The Burning of the House",
+   "duration": 60.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic funeral lament. A group of women wail and chant a slow falling melody, a single clay drum beats slowly, a clay rattle shakes softly, long silences. Only voices, one clay drum and one rattle. Grief, sparse.",
+   "lyrics": "[Verse]\nkanta, oh, kanta\ntumba, oh"
+  },
+  {
+   "civ": "yamn",
+   "type": "peace",
+   "id": "yamn_peace_praise_singer",
+   "title": "The Praise Singer",
+   "duration": 160.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic praise chant. A solo male poet chants in a free recitative, the melody follows the rise and fall of the words, lines of equal length with a pause between them; a few men hold a low unison drone underneath; a hide frame drum beats a soft slow pulse. Only male voices and one frame drum. Plain chest voice, no overtone singing. Vast, open, solemn.",
+   "lyrics": "[Verse]\nklewos ndhgwhitom\nklewos weru\n[Verse]\nwiros pekwu-kwe\nklewos ndhgwhitom\n[Verse]\no, klewos weru\ntod hestu"
+  },
+  {
+   "civ": "yamn",
+   "type": "peace",
+   "id": "yamn_peace_horn_over_the_grass",
+   "title": "Horn over the Grass",
+   "duration": 150.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording on an open grassland. A natural animal horn, blown by a herdsman, sounds long low raw calls that echo far, a bone whistle with a single pitch answers, a hide frame drum keeps a slow walking pace like an ox wagon. Only an animal horn, a bone whistle and a frame drum. Wide, lonely, windswept."
+  },
+  {
+   "civ": "yamn",
+   "type": "peace",
+   "id": "yamn_peace_herders_chant",
+   "title": "Herders' Chant",
+   "duration": 150.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of archaic herdsmen. A group of men chant together while driving cattle, deep unison chest voices on a simple repeated melody of few notes, steady walking rhythm on a hide frame drum, occasional calls. Only male voices and a frame drum, no overtone singing. Earthy, strong, open air.",
+   "lyrics": "[Chant]\nhimes, himes\nwerghomes, o\n[Chant]\nhimes, himes\npeku, pekwu-kwe\n[Chant]\nwai, himes\ntod hestu"
+  },
+  {
+   "civ": "yamn",
+   "type": "peace",
+   "id": "yamn_peace_feast_at_the_mound",
+   "title": "Feast at the Mound",
+   "duration": 140.0,
+   "seed": 3,
+   "prompt": "A cappella outdoor field recording of an archaic feast on open grassland: a lead singer chants a line and a chorus of men answers in unison with plain chest voices, everyone claps hands, and two hide frame drums struck by hand keep a loose festive beat. Only voices, claps and two hand drums, no band, unprocessed. Proud, communal.",
+   "lyrics": "[Verse]\nklewos ndhgwhitom\n[Chorus]\no! o! klewos weru\n[Verse]\nwiros pekwu-kwe\n[Chorus]\no! o! klewos weru"
+  },
+  {
+   "civ": "yamn",
+   "type": "battle",
+   "id": "yamn_battle_drive_on",
+   "title": "Drive On",
+   "duration": 95.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic war dance. Hide frame drums beaten hard and fast like galloping, blasts of animal horns, men shout war cries in unison, piercing bone whistles. Only frame drums, animal horns, bone whistles and voices. Fierce, driving.",
+   "lyrics": "[Chant]\nhaghomes! haghomes!\ngwhndhi! gwhndhi!\nwai! wai!"
+  },
+  {
+   "civ": "yamn",
+   "type": "victory",
+   "id": "yamn_victory",
+   "title": "Imperishable Fame",
+   "duration": 40.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of a short archaic victory chant. A men's chorus shouts a praise refrain, animal horn blasts, hide frame drums, clapping. Only male voices, horns, frame drums and clapping. Proud.",
+   "lyrics": "[Chorus]\nklewos ndhgwhitom!\no! o! wai!"
+  },
+  {
+   "civ": "yamn",
+   "type": "defeat",
+   "id": "yamn_defeat",
+   "title": "Dirge",
+   "duration": 60.0,
+   "seed": 1,
+   "prompt": "Ethnographic field recording of an archaic dirge. A single male voice chants a mourning song in short parallel lines, a hide frame drum beats very slowly, long silences. Only one voice and one frame drum. Grief, sparse.",
+   "lyrics": "[Verse]\nwai, wai\nklewos, o\nwai"
+  },
+  {
+   "civ": "card",
+   "type": "peace",
+   "id": "card_peace_bone_pipes",
+   "title": "Vulture-bone Pipes",
+   "duration": 150.0,
+   "seed": 2,
+   "prompt": "Monophonic field recording in a sea cave: a single end-blown pipe cut from a long bird bone, a pure, breathy, hollow whistle tone, plays short phrases of two or three notes, then a second bone pipe answers higher. Free rhythm without any beat, long natural cave echo, sea waves faintly outside. Only bone pipes."
+  },
+  {
+   "civ": "card",
+   "type": "peace",
+   "id": "card_peace_linked_hands",
+   "title": "Linked Hands",
+   "duration": 150.0,
+   "seed": 2,
+   "prompt": "A cappella field recording of an archaic circle dance on a beach: men and women sing a simple repeated song in unison with plain voices, the dance beat is only stamping feet on sand and hand claps, seashell rattles shake; between verses a bone pipe whistles the tune. No drums. Joyful, communal, outdoor, raw.",
+   "lyrics": "[Verse]\ngali bili, bili bili\netse egini, bai\n[Chorus]\non, on, bai, bai\non egini, ha\n[Verse]\ngali bili, bili bili\nnoa, eoani\n[Chorus]\non, on, bai, bai\non egini, ha"
+  },
+  {
+   "civ": "card",
+   "type": "peace",
+   "id": "card_peace_shell_horns_at_sea",
+   "title": "Shell Horns over the Sea",
+   "duration": 140.0,
+   "seed": 3,
+   "prompt": "Raw outdoor field recording at the seashore: a big seashell is blown like a horn, one long raw hollow hooting note that swells and fades like a distant foghorn, and another seashell answers far away across the water, again and again with long pauses; waves break, pebbles roll. No band, no melody instruments, only seashells and the sea."
+  },
+  {
+   "civ": "card",
+   "type": "peace",
+   "id": "card_peace_shore_song",
+   "title": "Shore Song",
+   "duration": 140.0,
+   "seed": 3,
+   "prompt": "A cappella outdoor field recording on a rocky shore at evening: one woman sings a slow plain folk melody on a few notes with her natural voice, two other women hum along, now and then hand claps; waves wash on the rocks. Only human voices and claps, nothing else, unprocessed.",
+   "lyrics": "[Verse]\nbai, etse, egoni\non, on\n[Verse]\nnoa, eoani\nbai, on"
+  },
+  {
+   "civ": "card",
+   "type": "battle",
+   "id": "card_battle_shell_alarm",
+   "title": "Shell Alarm",
+   "duration": 95.0,
+   "seed": 3,
+   "prompt": "Raw outdoor field recording of an alarm on a beach, tense, with no steady beat: someone blows a big seashell like a horn, a raw hollow hooting note like a foghorn, again and again; men shout to each other from different places, shell rattles are shaken in bursts, bare feet run on sand. No drums, no band, no music production, just people and a seashell.",
+   "lyrics": "[Chant]\nhots! hots!\nindar! indar!\negotzi!"
+  },
+  {
+   "civ": "card",
+   "type": "victory",
+   "id": "card_victory",
+   "title": "Dance of the Feathers",
+   "duration": 40.0,
+   "seed": 4,
+   "prompt": "Short a cappella outdoor field recording on a beach: a crowd of men and women sing a bright simple refrain together with plain voices, clap their hands and stamp, shake shell rattles, and cheer and whoop at the end. Only voices, claps, stamping and shell rattles, no instruments, no band, unprocessed.",
+   "lyrics": "[Chorus]\non, on, bai!\non egini, ha!"
+  },
+  {
+   "civ": "card",
+   "type": "defeat",
+   "id": "card_defeat",
+   "title": "Cave Lament",
+   "duration": 60.0,
+   "seed": 3,
+   "prompt": "A cappella field recording of a lament in a deep cave: one woman's voice mourns on a few falling notes with long silences, a bone pipe answers with a few long breathy whistled tones, water drips, long natural echo. Only one voice and one bone pipe, no accompaniment.",
+   "lyrics": "[Verse]\noh, etse\noh, on"
+  }
+ ]
+}

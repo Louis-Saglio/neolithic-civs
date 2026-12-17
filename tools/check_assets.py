@@ -561,6 +561,9 @@ def main() -> int:
             missing.append(f"rally point template special/rallypoints/{code}.xml ({f.name})")
         if not exists(f"art/actors/props/special/common/{code}_waypoint_flag.xml"):
             missing.append(f"rally point flag actor props/special/common/{code}_waypoint_flag.xml ({f.name})")
+        for track in civ.get("Music", []):
+            if not exists(f"audio/music/{track['File']}"):
+                missing.append(f"music audio/music/{track['File']} ({f.name})")
 
     for f in sorted((MOD / "simulation/data/resources").glob("*.json")):
         res = json.loads(f.read_text())
